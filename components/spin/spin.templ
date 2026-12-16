@@ -1,0 +1,37 @@
+package spin
+import "github.com/haokejie/antgo-ui/content"
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "github.com/haokejie/antgo-ui/internal/protocol"
+
+templ template(v view){
+ <div id={v.ID} class={v.Classes,v.Hash,v.Selected.ClassNames["root"],templ.KV(v.Prefix+"-section",!v.Nested),templ.KV(v.Selected.ClassNames["section"],!v.Nested),templ.KV(v.Props.WrapperClass,v.Nested),templ.KV(v.Selected.ClassNames["mask"],v.Props.Fullscreen),v.CSSVar} data-antgo-component="spin" data-antgo-props={v.Config} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-state-key={v.StateKey} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-spin-base={v.Classes} data-antgo-spin-wrapper={v.Props.WrapperClass} data-antgo-spin-root-prefix={v.RootPrefix} data-antgo-reset="false" {v.Props.Attrs...}>
+  if v.Active {
+   if v.Nested {
+<div class={v.Prefix+"-section",v.Selected.ClassNames["section"]} data-antgo-spin-section={v.ID} data-antgo-semantic-part="section" data-antgo-semantic-part-owner={v.ID}>@v.Prepared</div>
+} else {
+@v.Prepared
+}
+  }
+  <template data-antgo-spin-source={v.ID}>@v.Prepared</template>
+  if v.HasChildren {
+<div class={v.Prefix+"-container",v.Selected.ClassNames["container"]} data-antgo-spin-container={v.ID} data-antgo-semantic-part="container" data-antgo-semantic-part-owner={v.ID}>@v.Body</div>
+}
+ </div>
+}
+
+templ indicatorTemplate(id,prefix string,s protocol.SemanticState,custom templ.Component,percent float64,description content.Node){
+ if custom!=nil {
+@custom
+} else {
+@dotsTemplate(id,prefix,s,percent)
+ }
+ if truthy(description) {
+<div class={prefix+"-description",s.ClassNames["tip"],s.ClassNames["description"]} data-antgo-semantic-part="description" data-antgo-semantic-part-owner={id}>@contents.Render(description,nil)</div>
+} else if description.Kind()=="number" && description.NumberValue()==0 {
+@contents.Render(description,nil)
+}
+}
+
+templ dotsTemplate(id,prefix string,s protocol.SemanticState,percent float64){
+  <span class={prefix+"-dot-holder",s.ClassNames["indicator"],templ.KV(prefix+"-dot-holder-hidden",percent>0)} data-antgo-spin-holder={id} data-antgo-semantic-part="indicator" data-antgo-semantic-part-owner={id}><span class={prefix+"-dot",prefix+"-dot-spin"}><i class={prefix+"-dot-item"}></i><i class={prefix+"-dot-item"}></i><i class={prefix+"-dot-item"}></i><i class={prefix+"-dot-item"}></i></span></span>
+}

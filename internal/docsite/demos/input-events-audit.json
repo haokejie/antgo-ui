@@ -1,0 +1,1259 @@
+{
+  "nativeOnly": true,
+  "profileCount": 35,
+  "profiles": [
+    {
+      "id": "bare-keyboard-order",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        },
+        {
+          "op": "press",
+          "key": "Shift+Enter"
+        },
+        {
+          "op": "press",
+          "key": "x"
+        },
+        {
+          "op": "press",
+          "key": "ArrowLeft"
+        },
+        {
+          "op": "press",
+          "key": "Backspace"
+        }
+      ]
+    },
+    {
+      "id": "bare-enter-lock-repeat-and-blur",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "up",
+          "key": "Enter"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "click",
+          "target": "after"
+        },
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "up",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "bare-press-prevent-default",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "pressPrevent": true
+    },
+    {
+      "id": "bare-keydown-prevent-default",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "keyDownPrevent": true
+    },
+    {
+      "id": "bare-press-stop-propagation",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "pressStop": true
+    },
+    {
+      "id": "bare-ime-composing-nativeflag",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "composition",
+          "kind": "compositionstart",
+          "data": ""
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keydown",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 229,
+          "isComposing": true
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keyup",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 229,
+          "isComposing": true
+        },
+        {
+          "op": "composition",
+          "kind": "compositionend",
+          "data": "文"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "syntheticIME": true
+    },
+    {
+      "id": "bare-ime-229-without-composing-flag",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keydown",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 229,
+          "isComposing": false
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keyup",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 229,
+          "isComposing": false
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "syntheticIME": true
+    },
+    {
+      "id": "bare-ime-composition-ref-only",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "composition",
+          "kind": "compositionstart",
+          "data": ""
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keydown",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 13,
+          "isComposing": false
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keyup",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 13,
+          "isComposing": false
+        },
+        {
+          "op": "composition",
+          "kind": "compositionend",
+          "data": "文"
+        }
+      ],
+      "syntheticIME": true
+    },
+    {
+      "id": "bare-ref-cursors-focus-blur",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "start",
+              "preventScroll": true
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "end"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "setSelectionRange",
+          "args": [
+            1,
+            3,
+            "backward"
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": []
+        },
+        {
+          "op": "ref",
+          "method": "select"
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        }
+      ]
+    },
+    {
+      "id": "bare-readonly-focus-keyboard",
+      "input": {
+        "readOnly": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "press",
+          "key": "x"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bare-disabled-ref-and-tab",
+      "input": {
+        "disabled": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "start"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        }
+      ]
+    },
+    {
+      "id": "bare-disabled-change-releases-enter-lock",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "input": {
+              "disabled": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "input": {
+              "disabled": false
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": []
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "up",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "bare-focus-related-target-tab",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Shift+Tab"
+        }
+      ]
+    },
+    {
+      "id": "bare-ref-prevent-scroll-false",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "scroll",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": false
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        }
+      ],
+      "far": true
+    },
+    {
+      "id": "bare-ref-prevent-scroll-true",
+      "input": {},
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "scroll",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": true
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        }
+      ],
+      "far": true
+    },
+    {
+      "id": "affix-keyboard-order",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        },
+        {
+          "op": "press",
+          "key": "Shift+Enter"
+        },
+        {
+          "op": "press",
+          "key": "x"
+        },
+        {
+          "op": "press",
+          "key": "ArrowLeft"
+        },
+        {
+          "op": "press",
+          "key": "Backspace"
+        }
+      ]
+    },
+    {
+      "id": "affix-enter-lock-repeat-and-blur",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "up",
+          "key": "Enter"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "click",
+          "target": "after"
+        },
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "up",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "affix-press-prevent-default",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "pressPrevent": true
+    },
+    {
+      "id": "affix-keydown-prevent-default",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "keyDownPrevent": true
+    },
+    {
+      "id": "affix-press-stop-propagation",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "pressStop": true
+    },
+    {
+      "id": "affix-ime-composing-nativeflag",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "composition",
+          "kind": "compositionstart",
+          "data": ""
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keydown",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 229,
+          "isComposing": true
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keyup",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 229,
+          "isComposing": true
+        },
+        {
+          "op": "composition",
+          "kind": "compositionend",
+          "data": "文"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "syntheticIME": true
+    },
+    {
+      "id": "affix-ime-229-without-composing-flag",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keydown",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 229,
+          "isComposing": false
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keyup",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 229,
+          "isComposing": false
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ],
+      "syntheticIME": true
+    },
+    {
+      "id": "affix-ime-composition-ref-only",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "composition",
+          "kind": "compositionstart",
+          "data": ""
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keydown",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 13,
+          "isComposing": false
+        },
+        {
+          "op": "keyboardEvent",
+          "kind": "keyup",
+          "key": "Enter",
+          "code": "Enter",
+          "keyCode": 13,
+          "isComposing": false
+        },
+        {
+          "op": "composition",
+          "kind": "compositionend",
+          "data": "文"
+        }
+      ],
+      "syntheticIME": true
+    },
+    {
+      "id": "affix-ref-cursors-focus-blur",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "start",
+              "preventScroll": true
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "end"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "setSelectionRange",
+          "args": [
+            1,
+            3,
+            "backward"
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": []
+        },
+        {
+          "op": "ref",
+          "method": "select"
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        }
+      ]
+    },
+    {
+      "id": "affix-readonly-focus-keyboard",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true,
+        "readOnly": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "press",
+          "key": "x"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affix-disabled-ref-and-tab",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true,
+        "disabled": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "start"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        }
+      ]
+    },
+    {
+      "id": "affix-disabled-change-releases-enter-lock",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "input": {
+              "disabled": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "input": {
+              "disabled": false
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": []
+        },
+        {
+          "op": "down",
+          "key": "Enter"
+        },
+        {
+          "op": "up",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "affix-focus-related-target-tab",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Shift+Tab"
+        }
+      ]
+    },
+    {
+      "id": "affix-ref-prevent-scroll-false",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "scroll",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": false
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        }
+      ],
+      "far": true
+    },
+    {
+      "id": "affix-ref-prevent-scroll-true",
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "scroll",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": true
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        }
+      ],
+      "far": true
+    },
+    {
+      "id": "affix-clear-keyboard-enter",
+      "input": {
+        "prefix": "P",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "affix-clear-keyboard-space",
+      "input": {
+        "prefix": "P",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Space"
+        }
+      ]
+    },
+    {
+      "id": "affix-clear-pointer",
+      "input": {
+        "prefix": "P",
+        "allowClear": true
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "click",
+          "target": "clear"
+        }
+      ]
+    },
+    {
+      "id": "bare-ref-cursor-type-email",
+      "input": {
+        "type": "email",
+        "defaultValue": "a@b.test"
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": true
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        }
+      ],
+      "nativeEdge": "Valid native HTML type; focus succeeds, cursor selection throws InvalidStateError. Kept as required native evidence, no implicit product exclusion."
+    },
+    {
+      "id": "bare-ref-cursor-type-number",
+      "input": {
+        "type": "number",
+        "defaultValue": "12"
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "before"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": true
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        }
+      ],
+      "nativeEdge": "Valid native HTML type; focus succeeds, cursor selection throws InvalidStateError. Kept as required native evidence, no implicit product exclusion."
+    }
+  ],
+  "noExpectedValues": true,
+  "adapterNotes": "input is finite native Input props, descriptor flags configure event callback cancellation, actions invoke natural browser input or documented Ref. Native IME actions are explicitly synthetic; targets input/before/after/clear use native IDs. No product-specific input, expected, or fallback."
+}

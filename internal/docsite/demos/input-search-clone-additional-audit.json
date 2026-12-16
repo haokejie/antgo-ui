@@ -1,0 +1,695 @@
+{
+  "format": "phase71-native-clone-additional-input-v1",
+  "nativeOnly": true,
+  "productExecuted": false,
+  "profiles": [
+    {
+      "id": "clone-native-preserve-native-attrs",
+      "search": {
+        "size": "large",
+        "variant": "filled",
+        "classNames": {
+          "button": {
+            "root": "search-ignore",
+            "content": "search-content-ignore"
+          }
+        },
+        "styles": {
+          "button": {
+            "root": {
+              "color": "red",
+              "padding": "30px"
+            }
+          }
+        }
+      },
+      "customButton": {
+        "kind": "native",
+        "props": {
+          "type": {
+            "$undefined": true
+          },
+          "name": "submitter",
+          "value": "own-value",
+          "title": "Native title",
+          "aria-label": "Own native",
+          "data-probe": "native",
+          "className": "own-native-preserved",
+          "style": {
+            "fontFamily": "Courier",
+            "padding": "2px 5px",
+            "color": "rgb(12, 34, 56)"
+          }
+        },
+        "children": [
+          "Native"
+        ]
+      }
+    },
+    {
+      "id": "clone-native-provider-disabled",
+      "providers": [
+        {
+          "componentDisabled": true
+        }
+      ],
+      "customButton": {
+        "kind": "native",
+        "props": {
+          "disabled": false
+        },
+        "children": [
+          "Native"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-own-color-variant-placement",
+      "providers": [
+        {
+          "variant": "filled",
+          "inputSearch": {
+            "variant": "underlined"
+          }
+        }
+      ],
+      "search": {
+        "size": "large",
+        "variant": "borderless"
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "color": "danger",
+          "variant": "outlined",
+          "iconPlacement": "end",
+          "size": "small",
+          "icon": {
+            "element": "i",
+            "children": [
+              "B"
+            ]
+          },
+          "className": "own-variant",
+          "style": {
+            "padding": "3px 11px"
+          }
+        },
+        "children": [
+          "Own"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-search-loading-overrides-own-object",
+      "search": {
+        "loading": true
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "loading": {
+            "delay": 150,
+            "icon": {
+              "element": "i",
+              "children": [
+                "L"
+              ]
+            }
+          },
+          "icon": {
+            "element": "i",
+            "children": [
+              "B"
+            ]
+          }
+        },
+        "children": [
+          "Own"
+        ]
+      },
+      "awaitDelay": 220
+    },
+    {
+      "id": "clone-native-button-defaults-ignored",
+      "providers": [
+        {
+          "button": {
+            "className": "button-provider-ignored",
+            "styles": {
+              "root": {
+                "color": "red",
+                "padding": "20px"
+              }
+            }
+          }
+        }
+      ],
+      "customButton": {
+        "kind": "native",
+        "props": {
+          "className": "native-own"
+        },
+        "children": [
+          "Native"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-local-style-layer",
+      "providers": [
+        {
+          "button": {
+            "style": {
+              "color": "rgb(1, 2, 3)"
+            },
+            "styles": {
+              "root": {
+                "backgroundColor": "rgb(230, 231, 232)"
+              },
+              "icon": {
+                "color": "rgb(20, 30, 40)"
+              }
+            }
+          }
+        }
+      ],
+      "search": {
+        "styles": {
+          "button": {
+            "root": {
+              "color": "red"
+            }
+          }
+        }
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "icon": {
+            "element": "i",
+            "children": [
+              "B"
+            ]
+          },
+          "styles": {
+            "root": {
+              "color": "rgb(40, 50, 60)"
+            },
+            "content": {
+              "fontWeight": 600
+            }
+          },
+          "style": {
+            "color": "rgb(70, 80, 90)"
+          }
+        },
+        "children": [
+          "Own"
+        ]
+      }
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "clone-native-keyboard-activation",
+      "initial": {
+        "customButton": {
+          "kind": "native",
+          "props": {
+            "value": "button-value"
+          },
+          "children": [
+            "Native"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus-button"
+        },
+        {
+          "op": "button-key",
+          "key": "Enter"
+        },
+        {
+          "op": "button-key",
+          "key": "Space"
+        },
+        {
+          "op": "focus"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-keyboard-activation",
+      "initial": {
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            }
+          },
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus-button"
+        },
+        {
+          "op": "button-key",
+          "key": "Enter"
+        },
+        {
+          "op": "button-key",
+          "key": "Space"
+        },
+        {
+          "op": "focus"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-ref-kind-and-methods",
+      "initial": {
+        "customButton": {
+          "kind": "native",
+          "children": [
+            "Native"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "ref clone draft"
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "customButton": {
+              "kind": "antd",
+              "props": {
+                "href": "#target"
+              },
+              "children": [
+                "Link"
+              ]
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "start"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "select"
+        },
+        {
+          "op": "enter"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "customButton": {
+              "kind": "native",
+              "children": [
+                "Native"
+              ]
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "end"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clone-native-form-default-submit",
+      "initial": {
+        "form": {
+          "initialValues": {
+            "query": "Form draft"
+          }
+        },
+        "formField": true,
+        "search": {
+          "defaultValue": {
+            "$undefined": true
+          }
+        },
+        "customButton": {
+          "kind": "native",
+          "props": {
+            "type": {
+              "$undefined": true
+            }
+          },
+          "behavior": {},
+          "children": [
+            "Submit"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "Edited form"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-native-form-prevent-submit",
+      "initial": {
+        "form": {
+          "initialValues": {
+            "query": "Form draft"
+          }
+        },
+        "formField": true,
+        "search": {
+          "defaultValue": {
+            "$undefined": true
+          }
+        },
+        "customButton": {
+          "kind": "native",
+          "props": {
+            "type": {
+              "$undefined": true
+            }
+          },
+          "behavior": {
+            "click": "preventDefault"
+          },
+          "children": [
+            "Submit"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "focus"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-form-submit",
+      "initial": {
+        "form": {
+          "initialValues": {
+            "query": "Form draft"
+          }
+        },
+        "formField": true,
+        "search": {
+          "defaultValue": {
+            "$undefined": true
+          }
+        },
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "htmlType": "submit"
+          },
+          "behavior": {},
+          "children": [
+            "Submit"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "Antd form"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-global-variant-stable-scope",
+      "initial": {
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "color": "danger",
+            "variant": "outlined",
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            }
+          },
+          "children": [
+            "Own"
+          ]
+        },
+        "search": {
+          "size": "middle"
+        },
+        "providers": [
+          {}
+        ]
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "variant draft"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "filled"
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "underlined"
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "outlined"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "clone-native-own-click-live-value",
+      "initial": {
+        "customButton": {
+          "kind": "native",
+          "behavior": {
+            "click": "setInputValue",
+            "value": "from original click"
+          },
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "before own click"
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-own-click-live-value",
+      "initial": {
+        "customButton": {
+          "kind": "antd",
+          "behavior": {
+            "click": "setInputValue",
+            "value": "from original click"
+          },
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "before own click"
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-native-original-mousedown-blur",
+      "initial": {
+        "customButton": {
+          "kind": "native",
+          "behavior": {
+            "mouseDown": "blurInput"
+          },
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "mousedown"
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-original-mousedown-blur",
+      "initial": {
+        "customButton": {
+          "kind": "antd",
+          "behavior": {
+            "mouseDown": "blurInput"
+          },
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "mousedown"
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-own-delay-early-late-click",
+      "initial": {
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "loading": {
+              "delay": 1000,
+              "icon": {
+                "element": "i",
+                "children": [
+                  "L"
+                ]
+              }
+            }
+          },
+          "children": [
+            "Delay"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "wait",
+          "ms": 1100
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    }
+  ]
+}

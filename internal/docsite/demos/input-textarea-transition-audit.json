@@ -1,0 +1,539 @@
+{
+  "format": "native-input-textarea-inputs-v2",
+  "component": "Input.TextArea",
+  "defaultValue": "TextArea73",
+  "profileMerge": "textarea shallow per patch; other fields including providers/Form/host/theme replace whole object; $undefined materializes actual JS undefined. No Go product read.",
+  "profiles": [],
+  "dynamics": [
+    {
+      "id": "textarea-transition-none",
+      "initial": {
+        "providers": [
+          {
+            "textArea": {
+              "allowClear": true,
+              "autoComplete": "off",
+              "className": "outer-area",
+              "variant": "filled"
+            }
+          },
+          {}
+        ],
+        "textarea": {
+          "style": {
+            "transition": "none"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "provider draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "textArea": {
+                  "allowClear": true,
+                  "autoComplete": "off",
+                  "className": "outer-area",
+                  "variant": "filled"
+                }
+              },
+              {
+                "textArea": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "borderless",
+                "textArea": {
+                  "className": "new-area",
+                  "allowClear": true
+                }
+              },
+              {
+                "textArea": {
+                  "classNames": {
+                    "root": "inner-area"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "allowClear": true,
+                  "variant": "filled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-transition-color",
+      "initial": {
+        "providers": [
+          {
+            "textArea": {
+              "allowClear": true,
+              "autoComplete": "off",
+              "className": "outer-area",
+              "variant": "filled"
+            }
+          },
+          {}
+        ],
+        "textarea": {
+          "style": {
+            "transition": "color 0.3s"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "provider draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "textArea": {
+                  "allowClear": true,
+                  "autoComplete": "off",
+                  "className": "outer-area",
+                  "variant": "filled"
+                }
+              },
+              {
+                "textArea": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "borderless",
+                "textArea": {
+                  "className": "new-area",
+                  "allowClear": true
+                }
+              },
+              {
+                "textArea": {
+                  "classNames": {
+                    "root": "inner-area"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "allowClear": true,
+                  "variant": "filled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-transition-top",
+      "initial": {
+        "providers": [
+          {
+            "textArea": {
+              "allowClear": true,
+              "autoComplete": "off",
+              "className": "outer-area",
+              "variant": "filled"
+            }
+          },
+          {}
+        ],
+        "textarea": {
+          "style": {
+            "transition": "padding-top 0.3s"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "provider draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "textArea": {
+                  "allowClear": true,
+                  "autoComplete": "off",
+                  "className": "outer-area",
+                  "variant": "filled"
+                }
+              },
+              {
+                "textArea": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "borderless",
+                "textArea": {
+                  "className": "new-area",
+                  "allowClear": true
+                }
+              },
+              {
+                "textArea": {
+                  "classNames": {
+                    "root": "inner-area"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "allowClear": true,
+                  "variant": "filled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-transition-mixed-list",
+      "initial": {
+        "providers": [
+          {
+            "textArea": {
+              "allowClear": true,
+              "autoComplete": "off",
+              "className": "outer-area",
+              "variant": "filled"
+            }
+          },
+          {}
+        ],
+        "textarea": {
+          "style": {
+            "transitionProperty": "color, padding-top",
+            "transitionDuration": ".2s"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "provider draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "textArea": {
+                  "allowClear": true,
+                  "autoComplete": "off",
+                  "className": "outer-area",
+                  "variant": "filled"
+                }
+              },
+              {
+                "textArea": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "borderless",
+                "textArea": {
+                  "className": "new-area",
+                  "allowClear": true
+                }
+              },
+              {
+                "textArea": {
+                  "classNames": {
+                    "root": "inner-area"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "allowClear": true,
+                  "variant": "filled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-transition-duplicate-last-zero",
+      "initial": {
+        "providers": [
+          {
+            "textArea": {
+              "allowClear": true,
+              "autoComplete": "off",
+              "className": "outer-area",
+              "variant": "filled"
+            }
+          },
+          {}
+        ],
+        "textarea": {
+          "style": {
+            "transitionProperty": "all, padding-top",
+            "transitionDuration": ".3s, 0s"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "provider draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "textArea": {
+                  "allowClear": true,
+                  "autoComplete": "off",
+                  "className": "outer-area",
+                  "variant": "filled"
+                }
+              },
+              {
+                "textArea": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "borderless",
+                "textArea": {
+                  "className": "new-area",
+                  "allowClear": true
+                }
+              },
+              {
+                "textArea": {
+                  "classNames": {
+                    "root": "inner-area"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "allowClear": true,
+                  "variant": "filled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-transition-negative-delay",
+      "initial": {
+        "providers": [
+          {
+            "textArea": {
+              "allowClear": true,
+              "autoComplete": "off",
+              "className": "outer-area",
+              "variant": "filled"
+            }
+          },
+          {}
+        ],
+        "textarea": {
+          "style": {
+            "transition": "padding-top .3s -.1s"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "provider draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "textArea": {
+                  "allowClear": true,
+                  "autoComplete": "off",
+                  "className": "outer-area",
+                  "variant": "filled"
+                }
+              },
+              {
+                "textArea": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "borderless",
+                "textArea": {
+                  "className": "new-area",
+                  "allowClear": true
+                }
+              },
+              {
+                "textArea": {
+                  "classNames": {
+                    "root": "inner-area"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "allowClear": true,
+                  "variant": "filled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+package splitter
+
+import "fmt"
+import "strconv"
+
+templ template(v view) {
+ <div id={v.ID} class={v.Class,v.CSSVar,v.Prefix+"-css-var",v.Hash,v.State.ClassNames["root"]} data-antgo-component="splitter" if v.Consumer {data-antgo-token-consumer="Splitter"} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class+" "+v.State.ClassNames["root"]} data-antgo-css-var-caller={v.Caller} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false" data-antgo-splitter-baseclass={v.Class} {v.Attrs...}>
+  for index,panel := range v.Panels {
+   @panelTemplate(v,panel)@barAt(v,index)
+  }
+  for _,panel := range v.Panels {
+   if panel.Source {
+    <template data-antgo-splitter-panel-source={strconv.Itoa(panel.Index)} data-antgo-splitter-owner={v.ID}>@panel.Body</template>
+   }
+  }
+  for _,bar := range v.Bars {
+   if bar.HasCollapse {
+    <template data-antgo-splitter-icon-source="start" data-antgo-splitter-index={strconv.Itoa(bar.Index)} data-antgo-splitter-owner={v.ID}>@bar.Start</template>
+    <template data-antgo-splitter-icon-source="end" data-antgo-splitter-index={strconv.Itoa(bar.Index)} data-antgo-splitter-owner={v.ID}>@bar.End</template>
+   }
+  }
+ </div>
+}
+
+templ barAt(v view,index int) {
+ if index < len(v.Bars) {
+  @barTemplate(v,v.Bars[index])
+ }
+}
+
+templ panelTemplate(v view,panel panelView) {
+ <div class={v.Prefix+"-panel",panel.Class,templ.KV(v.Prefix+"-panel-hidden",panel.Collapsed),templ.KV(v.Prefix+"-panel-transition",v.Props.Collapsible!=nil&&v.Props.Collapsible.Motion)} data-antgo-splitter-panel={strconv.Itoa(panel.Index)} data-antgo-splitter-owner={v.ID} data-antgo-splitter-baseclass={v.Prefix+"-panel "+panel.Class} data-antgo-semantic-part={fmt.Sprintf("panel-%d",panel.Index)} data-antgo-semantic-part-owner={v.ID}>@panelBody(panel)</div>
+}
+
+templ panelBody(panel panelView) {
+ if !panel.Source {
+  @panel.Body
+ }
+}
+
+templ barTemplate(v view,bar barView) {
+ <div class={v.Prefix+"-bar"} data-antgo-splitter-bar={strconv.Itoa(bar.Index)} data-antgo-splitter-owner={v.ID}>@previewTemplate(v,bar)@draggerTemplate(v,bar)</div>
+}
+
+templ previewTemplate(v view,bar barView) {
+ if v.Props.Lazy {
+  <div class={v.Prefix+"-bar-preview"} data-antgo-splitter-preview={strconv.Itoa(bar.Index)} data-antgo-splitter-owner={v.ID} data-antgo-semantic-part={fmt.Sprintf("preview-%d",bar.Index)} data-antgo-semantic-part-owner={v.ID}></div>
+ }
+}
+
+templ draggerTemplate(v view,bar barView) {
+ <div class={v.Prefix+"-bar-dragger",templ.KV(v.Prefix+"-bar-dragger-disabled",!bar.Info.Resizable),templ.KV(v.Prefix+"-bar-dragger-customize",bar.CustomDragger),v.State.ClassNames["dragger.default"]} data-antgo-splitter-dragger={strconv.Itoa(bar.Index)} data-antgo-splitter-owner={v.ID} data-antgo-semantic-part="dragger.default" data-antgo-semantic-part-owner={v.ID} role="separator" aria-disabled={strconv.FormatBool(!bar.Info.Resizable)} aria-orientation={barOrientation(v)} aria-valuenow={strconv.FormatFloat(bar.Info.Now,'f',-1,64)} aria-valuemin={strconv.FormatFloat(bar.Info.Min,'f',-1,64)} aria-valuemax={strconv.FormatFloat(bar.Info.Max,'f',-1,64)}>@draggerContent(v,bar)</div>
+}
+
+templ draggerContent(v view,bar barView) {
+ if bar.CustomDragger {
+  <div class={v.Prefix+"-bar-dragger-icon"}>@bar.Dragger</div>
+ }
+}

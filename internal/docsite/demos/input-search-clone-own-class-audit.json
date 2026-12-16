@@ -1,0 +1,33 @@
+{
+  "nativeOnly": true,
+  "productExecuted": false,
+  "profiles": [],
+  "dynamics": [
+    {
+      "id": "clone-antd-own-loading-class-is-not-state",
+      "initial": {
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "loading": false,
+            "className": "ant-btn-loading",
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            }
+          },
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "click-button"
+        }
+      ]
+    }
+  ]
+}

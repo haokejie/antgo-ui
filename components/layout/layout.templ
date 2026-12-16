@@ -1,0 +1,51 @@
+package layout
+
+import "github.com/haokejie/antgo-ui/internal/icons"
+import rules "github.com/haokejie/antgo-ui/internal/schema/layoutstyles"
+
+templ builtinIcon(v view) {
+ @icons.Icon(v.Icon,templ.Attributes{"data-antgo-layout-icon-owner":v.ID},iconSVG(v.Icon))
+}
+templ iconSVG(name string) {
+ <svg data-icon={name} viewBox={rules.Source().ViewBoxes[name]} focusable="false" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d={rules.Source().Icons[name]}></path></svg>
+}
+templ trigger(v view) {
+ if v.Zero {
+  <span class={v.Prefix+"-zero-width-trigger",v.Prefix+"-zero-width-trigger-"+v.TriggerSide} data-antgo-layout-trigger-owner={v.ID} data-antgo-semantic-part="trigger" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">
+   if v.Trigger!=nil {
+ @v.Trigger
+ } else {
+ @builtinIcon(v)
+ }
+  </span>
+ } else {
+  <div class={v.Prefix+"-trigger"} data-antgo-layout-trigger-owner={v.ID} data-antgo-semantic-part="trigger" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">
+   if v.Trigger!=nil {
+ @v.Trigger
+ } else {
+ @builtinIcon(v)
+ }
+  </div>
+ }
+}
+templ template(v view) {
+ if v.Kind=="sider" {
+  <aside id={v.ID} class={v.CSSVar,v.Class,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Class,v.Hash).String()} data-antgo-component="layout" if v.Consumer {data-antgo-token-consumer="Layout"} data-antgo-layout-kind={v.Kind} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-reset="false" data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} if v.Key!="" {data-antgo-state-key={v.Key}} {v.Attrs...}>
+   <div class={v.Prefix+"-children",v.Semantics.ClassNames["body"]} data-antgo-semantic-part="body" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">@v.Children</div>
+   if v.TriggerVisible {
+ @trigger(v)
+ }
+   if v.Prepared {
+    <template data-antgo-layout-trigger-source={v.ID}>@v.Trigger</template>
+   }
+  </aside>
+ } else if v.Kind=="header" {
+  <header id={v.ID} class={v.CSSVar,v.Class,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Class,v.Hash).String()} data-antgo-component="layout" if v.Consumer {data-antgo-token-consumer="Layout"} data-antgo-layout-kind={v.Kind} data-antgo-layout-base={boolString(v.Base)} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-reset="false" data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} if v.Key!="" {data-antgo-state-key={v.Key}} {v.Attrs...}>@v.Children</header>
+ } else if v.Kind=="footer" {
+  <footer id={v.ID} class={v.CSSVar,v.Class,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Class,v.Hash).String()} data-antgo-component="layout" if v.Consumer {data-antgo-token-consumer="Layout"} data-antgo-layout-kind={v.Kind} data-antgo-layout-base={boolString(v.Base)} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-reset="false" data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} if v.Key!="" {data-antgo-state-key={v.Key}} {v.Attrs...}>@v.Children</footer>
+ } else if v.Kind=="content" {
+  <main id={v.ID} class={v.CSSVar,v.Class,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Class,v.Hash).String()} data-antgo-component="layout" if v.Consumer {data-antgo-token-consumer="Layout"} data-antgo-layout-kind={v.Kind} data-antgo-layout-base={boolString(v.Base)} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-reset="false" data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} if v.Key!="" {data-antgo-state-key={v.Key}} {v.Attrs...}>@v.Children</main>
+ } else {
+  <div id={v.ID} class={v.CSSVar,v.Class,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Class,v.Hash).String()} data-antgo-component="layout" if v.Consumer {data-antgo-token-consumer="Layout"} data-antgo-layout-kind={v.Kind} data-antgo-layout-base={boolString(v.Base)} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-reset="false" data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} if v.Key!="" {data-antgo-state-key={v.Key}} {v.Attrs...}>@v.Children</div>
+ }
+}

@@ -1,0 +1,116 @@
+{
+  "format": "native-textarea-style-collapse-inputs-v1",
+  "sourceReason": "Pinned BaseInput bare clone merges textarea child style then root style; wrapped owns separate nodes; Rc internal resize can change rootheight auto on authored textarea height. Four semantic slots must preserve actual topology.",
+  "profiles": [
+    {
+      "id": "textarea-style-collapse-bare",
+      "textarea": {
+        "classNames": {
+          "root": "collapse-root",
+          "textarea": "collapse-field",
+          "clear": "collapse-clear"
+        },
+        "styles": {
+          "root": {
+            "color": "rgb(11, 22, 33)",
+            "backgroundColor": "rgb(240, 241, 242)",
+            "padding": "6px",
+            "height": 90
+          },
+          "textarea": {
+            "color": "rgb(33, 44, 55)",
+            "backgroundColor": "rgb(250, 220, 230)",
+            "padding": "2px",
+            "height": 60
+          }
+        },
+        "style": {
+          "color": "rgb(66, 77, 88)",
+          "borderColor": "purple"
+        }
+      }
+    },
+    {
+      "id": "textarea-style-collapse-wrapper",
+      "textarea": {
+        "classNames": {
+          "root": "collapse-root",
+          "textarea": "collapse-field",
+          "clear": "collapse-clear"
+        },
+        "styles": {
+          "root": {
+            "color": "rgb(11, 22, 33)",
+            "backgroundColor": "rgb(240, 241, 242)",
+            "padding": "6px",
+            "height": 90
+          },
+          "textarea": {
+            "color": "rgb(33, 44, 55)",
+            "backgroundColor": "rgb(250, 220, 230)",
+            "padding": "2px",
+            "height": 60
+          }
+        },
+        "style": {
+          "color": "rgb(66, 77, 88)",
+          "borderColor": "purple"
+        },
+        "allowClear": true
+      }
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "textarea-style-collapse-switch",
+      "initial": {
+        "textarea": {
+          "classNames": {
+            "root": "collapse-root",
+            "textarea": "collapse-field",
+            "clear": "collapse-clear"
+          },
+          "styles": {
+            "root": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)",
+              "padding": "6px",
+              "height": 90
+            },
+            "textarea": {
+              "color": "rgb(33, 44, 55)",
+              "backgroundColor": "rgb(250, 220, 230)",
+              "padding": "2px",
+              "height": 60
+            }
+          },
+          "style": {
+            "color": "rgb(66, 77, 88)",
+            "borderColor": "purple"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "allowClear": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "allowClear": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+package divider
+
+import "fmt"
+
+templ template(v view) {
+ <div id={v.ID} role="separator" class={v.rootClasses(v.Hash,v.CSSVar)} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.rootClasses("","")} data-antgo-css-var-caller={v.callerClasses()} data-antgo-state-key={v.StateKey} data-antgo-component="divider" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-divider-orientation={v.Props.Orientation} data-antgo-divider-placement={v.Props.TitlePlacement} data-antgo-divider-size={v.Props.Size} data-antgo-divider-plain={fmt.Sprint(v.Props.Plain)} data-antgo-divider-dashed={fmt.Sprint(v.Props.Dashed)} data-antgo-divider-variant={v.Props.Variant} data-antgo-divider-title={fmt.Sprint(v.HasTitle)} data-antgo-divider-margin-start={fmt.Sprint(v.MarginStart)} data-antgo-divider-margin-end={fmt.Sprint(v.MarginEnd)} data-antgo-reset="false" {v.attrs()...}>
+  if v.HasTitle && v.Props.Orientation != Vertical {
+   <div class={v.Prefix+"-rail",v.Prefix+"-rail-start",v.Semantics.ClassNames["rail"]} data-antgo-reset="false" data-antgo-semantic-part="rail" data-antgo-divider-rail="start"></div>
+   <span class={v.Prefix+"-inner-text",v.Semantics.ClassNames["content"]} data-antgo-reset="false" data-antgo-semantic-part="content">@v.Content</span>
+   <div class={v.Prefix+"-rail",v.Prefix+"-rail-end",v.Semantics.ClassNames["rail"]} data-antgo-reset="false" data-antgo-semantic-part="rail" data-antgo-divider-rail="end"></div>
+  }
+ </div>
+}

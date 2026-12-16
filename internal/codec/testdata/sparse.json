@@ -1,0 +1,375 @@
+[
+  {
+    "name": "empty",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 0,
+      "entries": {}
+    },
+    "valid": true
+  },
+  {
+    "name": "false and holes",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 4,
+      "entries": {
+        "0": false,
+        "2": true
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "maximum length",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 4294967295,
+      "entries": {
+        "4294967294": false
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "null slot",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "string",
+        "nullable": true
+      }
+    },
+    "value": {
+      "length": 3,
+      "entries": {
+        "1": null,
+        "2": "tail"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "null container",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": null,
+    "valid": false
+  },
+  {
+    "name": "dense array",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": [],
+    "valid": false
+  },
+  {
+    "name": "missing length",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "entries": {}
+    },
+    "valid": false
+  },
+  {
+    "name": "missing entries",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 0
+    },
+    "valid": false
+  },
+  {
+    "name": "null entries",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 0,
+      "entries": null
+    },
+    "valid": false
+  },
+  {
+    "name": "array entries",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 0,
+      "entries": []
+    },
+    "valid": false
+  },
+  {
+    "name": "negative length",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": -1,
+      "entries": {}
+    },
+    "valid": false
+  },
+  {
+    "name": "fractional length",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 1.5,
+      "entries": {}
+    },
+    "valid": false
+  },
+  {
+    "name": "too long",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 4294967296,
+      "entries": {}
+    },
+    "valid": false
+  },
+  {
+    "name": "string length",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": "1",
+      "entries": {}
+    },
+    "valid": false
+  },
+  {
+    "name": "extra metadata",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 0,
+      "entries": {},
+      "extra": true
+    },
+    "valid": false
+  },
+  {
+    "name": "out of bounds",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 1,
+      "entries": {
+        "1": false
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "leading zero",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 1,
+      "entries": {
+        "00": false
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "negative zero",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 1,
+      "entries": {
+        "-0": false
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "prototype key",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 1,
+      "entries": {
+        "__proto__": false
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "wrong value type",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 1,
+      "entries": {
+        "0": "false"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "nonnullable slot",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": {
+      "length": 1,
+      "entries": {
+        "0": null
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "invalid format kind",
+    "codec": {
+      "kind": "object",
+      "format": "sparse"
+    },
+    "value": {},
+    "valid": false
+  },
+  {
+    "name": "missing item codec",
+    "codec": {
+      "kind": "array",
+      "format": "sparse"
+    },
+    "value": {
+      "length": 0,
+      "entries": {}
+    },
+    "valid": false
+  },
+  {
+    "name": "nullable container",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "nullable": true,
+      "items": {
+        "kind": "boolean"
+      }
+    },
+    "value": null,
+    "valid": true
+  },
+  {
+    "name": "nullable missing item codec",
+    "codec": {
+      "kind": "array",
+      "format": "sparse",
+      "nullable": true
+    },
+    "value": null,
+    "valid": false
+  }
+]

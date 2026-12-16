@@ -1,0 +1,284 @@
+package table
+
+import "github.com/haokejie/antgo-ui/components/spin"
+import "github.com/haokejie/antgo-ui/internal/icons"
+import "fmt"
+
+templ template(v view) {
+ <div id={v.ID} class={v.CSSVar,v.Classes} data-antgo-component="table" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Caller} data-antgo-table-style data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-semantic-part="root" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false" {v.Attrs...}>
+  @spin.New(v.Spin,tableContent(v))
+ </div><template data-antgo-table-sources={v.ID}>
+  for _,source:=range v.Sources {
+   <template data-antgo-table-source={source.Name}>@source.Content</template>
+  }
+ </template>
+}
+
+templ tableContent(v view) {
+ @v.TopPagination
+ <div class={v.Prefix,templ.KV(v.Prefix+"-virtual",v.VirtualEnabled),templ.KV(v.Prefix+"-medium",v.Size=="middle"),templ.KV(v.Prefix+"-small",v.Size=="small"),templ.KV(v.Prefix+"-bordered",v.Bordered),templ.KV(v.Prefix+"-empty",len(v.Rows)==0&&v.Virtual==nil),templ.KV(v.Prefix+"-no-header",!v.HasTitle&&!v.ShowHeader),v.CSSVar,v.Prefix+"-css-var",v.Hash,v.State.ClassNames["section"],layoutClasses(v.Layout.Classes)} data-antgo-table-section data-antgo-table-geometry-owner={v.ID} data-antgo-table-style data-antgo-semantic-part="section" data-antgo-semantic-part-owner={v.ID}>
+  if v.HasTitle {
+   <div class={v.Prefix+"-title",v.State.ClassNames["title"]} data-antgo-table-title data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID}>@v.Title</div>
+  }
+  <div class={v.Prefix+"-container"} data-antgo-table-container>
+   if v.Layout.FixHeader||v.Layout.IsSticky {
+    if v.ShowHeader {
+     <div class={v.Layout.HeaderHolderClass} data-antgo-table-header-holder data-antgo-table-geometry-owner={v.ID}>
+      @nativeElement(v.Components.Table,"table","div",templ.Attributes{"data-antgo-table-header-table":true,"data-antgo-table-geometry-owner":v.ID}) {
+       @columnGroup(v,true)
+       @headerRowsTemplate(v)
+       if v.Summary.Native.Placement=="top" {
+        @summaryTemplate(v)
+       }
+      }
+     </div>
+    }
+    if v.Virtual!=nil {
+     @virtualTemplate(v)
+    } else {
+    <div class={v.Prefix+"-body"} data-antgo-table-scroll-body data-antgo-table-geometry-owner={v.ID}>
+     @nativeElement(v.Components.Table,"table","div",templ.Attributes{"data-antgo-table-body-table":true,"data-antgo-table-geometry-owner":v.ID}) {
+      @columnGroup(v,false)
+      @bodyRowsTemplate(v)
+      if v.Summary.Native.Placement=="body" {
+       @summaryTemplate(v)
+      }
+     }
+    </div>
+    }
+    if v.Summary.Native.Placement=="bottom" {
+     <div class={v.Summary.Native.HolderClass} data-antgo-table-summary-holder data-antgo-table-geometry-owner={v.ID}>
+      @nativeElement(v.Components.Table,"table","div",templ.Attributes{"data-antgo-table-summary-table":true,"data-antgo-table-geometry-owner":v.ID}) {
+       <colgroup>
+        for _,column:=range v.Summary.Native.ColGroup {
+         <col class={column.ClassName} data-antgo-table-summary-col={fmt.Sprint(column.Index)} data-antgo-table-geometry-owner={v.ID}/>
+        }
+       </colgroup>
+       @summaryTemplate(v)
+      }
+     </div>
+    }
+   } else {
+    <div class={v.Prefix+"-content",v.State.ClassNames["content"]} data-antgo-table-content data-antgo-table-geometry-owner={v.ID} data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID}>
+     @nativeElement(v.Components.Table,"table","div",templ.Attributes{"data-antgo-table-body-table":true,"data-antgo-table-geometry-owner":v.ID}) {
+      @inlineTableRows(v)
+     }
+    </div>
+   }
+  </div>
+  if v.HasFooter {
+   <div class={v.Prefix+"-footer",v.State.ClassNames["footer"]} data-antgo-table-footer data-antgo-semantic-part="footer" data-antgo-semantic-part-owner={v.ID}>@v.Footer</div>
+  }
+ </div>
+ @v.Pagination
+}
+
+templ inlineTableRows(v view) {
+ @columnGroup(v,false)
+ if v.ShowHeader {
+  @headerRowsTemplate(v)
+ }
+ @bodyRowsTemplate(v)
+ if v.Summary.Native.Placement=="body" {
+  @summaryTemplate(v)
+ }
+}
+
+templ summaryTemplate(v view) {
+ <tfoot class={v.Summary.Native.TfootClass} data-antgo-table-summary data-antgo-table-geometry-owner={v.ID}>
+  for rowIndex,row:=range v.Summary.Rows {
+   <tr id={row.ID} class={row.Class} data-antgo-table-summary-row={fmt.Sprint(rowIndex)} data-antgo-table-geometry-owner={v.ID} data-antgo-semantic-owner={row.ID} data-antgo-semantic-state="static" data-antgo-semantic-part="root" data-antgo-semantic-part-owner={row.ID} {row.Attrs...}>
+    for _,cell:=range row.Cells {
+     <td class={cell.Native.ClassName} data-antgo-table-summary-position={cell.Position} data-antgo-table-geometry-owner={v.ID} {cell.attrs()...}>@cell.Content</td>
+    }
+   </tr>
+  }
+ </tfoot>
+}
+
+templ columnGroup(v view,header bool) {
+ if header&&len(v.Layout.HeaderColGroup)>0||!header&&len(v.Layout.BodyColGroup)>0 {
+ <colgroup>
+  if header {
+   for _,column:=range v.Layout.HeaderColGroup {
+    <col class={column.ClassName} data-antgo-table-header-col={fmt.Sprint(column.Index)} data-antgo-table-geometry-owner={v.ID}/>
+   }
+  } else {
+   for _,column:=range v.Layout.BodyColGroup {
+    <col class={column.ClassName} data-antgo-table-body-col={fmt.Sprint(column.Index)} data-antgo-table-geometry-owner={v.ID}/>
+   }
+  }
+ </colgroup>
+ }
+}
+
+templ headerRowsTemplate(v view) {
+ @nativeElement(v.Components.HeaderWrapper,"thead","table",templ.Attributes{"class":templ.Classes(v.Prefix+"-thead",v.State.ClassNames["header.wrapper"]).String(),"data-antgo-semantic-part":"header.wrapper","data-antgo-semantic-part-owner":v.ID}) {
+  for rowIndex,line:=range v.Headers {
+   @nativeElement(v.Components.HeaderRow,"tr","thead",templ.Attributes{"class":v.Presentation.Header[rowIndex].ClassName,"data-antgo-table-present":fmt.Sprintf("header-%d",rowIndex),"data-antgo-table-geometry-owner":v.ID,"data-antgo-semantic-part":"header.row","data-antgo-semantic-part-owner":v.ID},presentedAttributes(v.Presentation.Header[rowIndex].Attrs)) {
+    for _,cell:=range line {
+     if cell.Native.Visible {
+      @headerTemplate(v,cell)
+     }
+    }
+   }
+  }
+ }
+}
+
+templ bodyRowsTemplate(v view) {
+ @nativeElement(v.Components.BodyWrapper,"tbody","table",templ.Attributes{"class":templ.Classes(v.Prefix+"-tbody",v.State.ClassNames["body.wrapper"]).String(),"data-antgo-table-body":"","data-antgo-semantic-part":"body.wrapper","data-antgo-semantic-part-owner":v.ID}) {
+  @bodyRows(v)
+ }
+}
+
+templ bodyRows(v view) {
+ if v.Layout.MeasureColumnWidth {
+  <tr aria-hidden="true" class={v.Prefix+"-measure-row"} data-antgo-table-measure data-antgo-table-geometry-owner={v.ID}>
+   for index,title:=range v.MeasureTitles {
+    <td data-antgo-table-measure-cell={fmt.Sprint(index)} data-antgo-table-geometry-owner={v.ID}><div data-antgo-table-measure-inner data-antgo-table-geometry-owner={v.ID}>@title</div></td>
+   }
+  </tr>
+ }
+ if len(v.Rows)==0 {
+  <tr class={v.Prefix+"-placeholder"}><td class={v.Prefix+"-cell"} colspan={fmt.Sprint(len(v.Leaves))}>
+   if v.Layout.EmptyStyle!="" {
+    <div class={v.Prefix+"-expanded-row-fixed"} data-antgo-table-empty-fixed data-antgo-table-geometry-owner={v.ID}>@v.Empty</div>
+   } else {
+    @v.Empty
+   }
+  </td></tr>
+ }
+ for _,row:=range v.Rows {
+  @rowTemplate(v,row)
+ }
+}
+
+templ headerTemplate(v view,h headerView) {
+ @nativeElement(v.Components.HeaderCell,"th","tr",templ.Attributes{"class":h.Native.ClassName,"data-antgo-table-present":h.PresentationPosition,"data-antgo-table-header":h.Key,"data-antgo-table-header-position":h.Position,"data-antgo-table-geometry-owner":v.ID,"data-antgo-semantic-part":"header.cell","data-antgo-semantic-part-owner":v.ID},h.Native.attributes()) {
+  if h.Filter!=nil {
+   <div class={v.Prefix+"-filter-column"}>
+    <span class={v.Prefix+"-column-title"}>@headerTitleTemplate(v,h)</span>
+    @h.Filter
+   </div>
+  } else {
+   @headerTitleTemplate(v,h)
+  }
+ }
+}
+
+templ headerTitleTemplate(v view,h headerView) {
+ if h.Sortable {
+   if h.Sorter!=nil {
+    @h.Sorter
+   } else {
+    @sorterHeader(v.Prefix,h,templ.Attributes{"class":v.Prefix+"-column-sorters","data-antgo-table-sort":h.Key},nil)
+   }
+  } else {
+   if h.Content!=nil {
+    @h.Content
+   }
+  }
+}
+
+templ sorterHeader(prefix string,h headerView,attrs templ.Attributes,sorter templ.Component) {
+ <div {attrs...}>
+  <span class={prefix+"-column-title"}>@h.Content</span>@sorterContent(prefix,h,sorter)
+ </div>
+}
+
+templ sorterContent(prefix string,h headerView,sorter templ.Component) {
+  if sorter!=nil {
+   @sorter
+  } else if h.SortIcon!=nil {
+   @customSorterIcon(h,nil)
+  } else {
+   <span class={prefix+"-column-sorter",templ.KV(prefix+"-column-sorter-full",h.ShowUp&&h.ShowDown)}>
+    @sorterIcons(prefix,h)
+   </span>
+  }
+}
+
+templ customSorterIcon(h headerView,attrs templ.Attributes) {
+ <span data-antgo-table-sort-icon={h.SortIconKey} {attrs...}>@h.SortIcon</span>
+}
+
+templ sortIconState(order string, child templ.Component) {
+ <span data-antgo-table-sort-order={order}>@child</span>
+}
+
+templ sorterIcons(prefix string,h headerView) {
+ <span class={prefix+"-column-sorter-inner"} aria-hidden="true">
+  if h.ShowUp {
+   @icons.Builtin("caret-up",templ.Attributes{"class":templ.Classes(prefix+"-column-sorter-up",templ.KV("active",h.SortOrder=="ascend")).String()})
+  }
+  if h.ShowDown {
+   @icons.Builtin("caret-down",templ.Attributes{"class":templ.Classes(prefix+"-column-sorter-down",templ.KV("active",h.SortOrder=="descend")).String()})
+  }
+ </span>
+}
+
+templ expandIconTemplate(key string,icon *nativeIcon, body templ.Component, wrap bool) {
+ if icon!=nil {
+  if wrap {
+   <span data-antgo-table-expand-wrapper>@expandButtonTemplate(key,icon,body)</span>
+  } else {
+   @expandButtonTemplate(key,icon,body)
+  }
+ }
+}
+
+templ expandButtonTemplate(key string,icon *nativeIcon, body templ.Component) {
+ <button type="button" class={icon.ClassNames} aria-label={icon.AriaLabel} aria-expanded={fmt.Sprint(icon.AriaExpanded)} data-antgo-table-expand={key} data-antgo-table-custom-expand?={body!=nil}>
+  if body!=nil {
+   @body
+  }
+ </button>
+}
+
+templ rowTemplate(v view,r rowView) {
+ @nativeElement(v.Components.BodyRow,"tr","tbody",templ.Attributes{"class":r.Native.ClassName,"data-antgo-table-row":r.Key,"data-antgo-table-present":fmt.Sprintf("body-%d",r.Index),"data-antgo-table-geometry-owner":v.ID,"data-antgo-semantic-part":"body.row","data-antgo-semantic-part-owner":v.ID},presentedAttributes(r.Native.Attrs)) {
+  for _,cell:=range r.Cells {
+   @nativeElement(v.Components.BodyCell,cell.Native.Component,"tr",templ.Attributes{"class":cell.Native.ClassName,"data-antgo-table-cell":cell.Column,"data-antgo-table-cell-index":fmt.Sprint(cell.Index),"data-antgo-table-present":fmt.Sprintf("body-%d-cell-%d",r.Index,cell.Index),"data-antgo-table-geometry-owner":v.ID,"data-antgo-semantic-part":"body.cell","data-antgo-semantic-part-owner":v.ID},cell.Native.attributes()) {
+    @bodyCellContent(v,r,cell)
+   }
+  }
+ }
+ if r.Detail!=nil {
+  <tr class={v.Prefix+"-expanded-row",fmt.Sprintf("%s-expanded-row-level-%d",v.Prefix,r.Indent+1),r.DetailClass} data-antgo-table-expanded-row={r.Key} data-antgo-table-expanded-open={fmt.Sprint(r.Expanded)} data-antgo-table-expanded-class={r.DetailClass}>
+   <td class={v.Prefix+"-cell"} colspan={fmt.Sprint(len(v.Leaves))}>
+    if v.Layout.ExpandedStyle!="" {
+     <div class={v.Prefix+"-expanded-row-fixed"} data-antgo-table-expanded-fixed data-antgo-table-geometry-owner={v.ID}>@r.Detail</div>
+    } else {
+     @r.Detail
+    }
+   </td>
+  </tr>
+ }
+}
+
+templ bodyCellContent(v view,r rowView,cell cellView) {
+ if cell.Nest {
+  <span class={v.Prefix+"-row-indent",fmt.Sprintf("indent-level-%d",r.Indent)} data-antgo-table-indent-row={r.Canonical}></span>
+ }
+ if cell.Expand||cell.Nest {
+  @expandIconTemplate(r.Key,cell.Icon,r.IconContent,cell.Expand&&v.ExpandRowByClick)
+ }
+ if cell.Content!=nil {
+  @cell.Content
+ } else {
+  {cell.Text}
+ }
+}
+
+templ filterTemplate(v filterView) {
+ <div data-antgo-table-filter-popup={v.Owner} data-antgo-table-filter-column={v.Key} {v.Attrs...}>
+  @v.Content
+  if v.Menu!=nil {
+   <template data-antgo-table-filter-template="menu">@v.Menu</template>
+  }
+  if v.Empty!=nil {
+   <template data-antgo-table-filter-template="empty">@v.Empty</template>
+  }
+ </div>
+}

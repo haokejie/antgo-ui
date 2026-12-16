@@ -1,0 +1,25 @@
+package demos
+import "github.com/haokejie/antgo-ui/element"
+import "context"
+import "io"
+
+templ tagAuditHost(child templ.Component) {
+ <div class="tag-audit-scroll"><div class="tag-audit-host" data-antgo-reset="false">@child</div></div>
+}
+templ tagAuditGlyph(attrs templ.Attributes) {
+ <svg data-native-icon="true" width="16" height="16" viewBox="0 0 16 16" {attrs...}><path d="M1 1h14v14H1z"></path></svg>
+}
+func tagAuditSVG(attrs templ.Attributes,_ templ.Component)templ.Component{return tagAuditGlyph(attrs)}
+func tagAuditClose(attrs templ.Attributes,_ templ.Component)templ.Component{
+ attrs["class"]=templ.Classes(attrs["class"],"tag-custom-close").String()
+ attrs["data-native-close"]="true"
+ return element.HTML("span")(attrs,templ.ComponentFunc(func(ctx context.Context,w io.Writer)error{_,err:=io.WriteString(w,"custom");return err}))
+}
+
+templ tagRowTemplate(nodes []templ.Component) {
+ <div class="tag-demo-row">
+  for _,node:=range nodes {
+   @node
+  }
+ </div>
+}

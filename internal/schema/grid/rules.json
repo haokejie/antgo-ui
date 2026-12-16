@@ -1,0 +1,62 @@
+{
+  "points": [
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "xxl",
+    "xxxl"
+  ],
+  "align": [
+    "top",
+    "middle",
+    "bottom",
+    "stretch"
+  ],
+  "justify": [
+    "start",
+    "end",
+    "center",
+    "space-around",
+    "space-between",
+    "space-evenly"
+  ],
+  "observerTokens": {
+    "xs": "screenXSMax",
+    "sm": "screenSM",
+    "md": "screenMD",
+    "lg": "screenLG",
+    "xl": "screenXL",
+    "xxl": "screenXXL",
+    "xxxl": "screenXXXL"
+  },
+  "mediaTokens": {
+    "sm": "screenSMMin",
+    "md": "screenMDMin",
+    "lg": "screenLGMin",
+    "xl": "screenXLMin",
+    "xxl": "screenXXLMin",
+    "xxxl": "screenXXXLMin"
+  },
+  "columnProperties": [
+    "display",
+    "flex",
+    "max-width",
+    "inset-inline-start",
+    "inset-inline-end",
+    "margin-inline-start",
+    "order"
+  ],
+  "resetSelectors": [
+    "",
+    "::before",
+    "::after",
+    " [class^=\"__PREFIX__\"]",
+    " [class^=\"__PREFIX__\"]::before",
+    " [class^=\"__PREFIX__\"]::after",
+    " [class*=\" __PREFIX__\"]",
+    " [class*=\" __PREFIX__\"]::before",
+    " [class*=\" __PREFIX__\"]::after"
+  ]
+}

@@ -1,0 +1,106 @@
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+
+const exec = promisify(execFile);
+const buildSource = await readFile(new URL("./build.mjs", import.meta.url));
+const esbuild = path.dirname(path.dirname(fileURLToPath(import.meta.resolve("esbuild"))));
+
+test("asset names and bytes track production inputs independently of workspace layout and tests", async (t) => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), "antgo-build-"));
+  t.after(() => rm(temp, { recursive: true, force: true }));
+  const dependencies = path.join(temp, "dependencies");
+  await mkdir(path.join(dependencies, "fixture-dependency"), { recursive: true });
+  await symlink(esbuild, path.join(dependencies, "esbuild"), "dir");
+  await writeFile(
+    path.join(dependencies, "fixture-dependency/package.json"),
+    JSON.stringify({ name: "fixture-dependency", type: "module", exports: "./index.js" }),
+  );
+  await writeFile(
+    path.join(dependencies, "fixture-dependency/index.js"),
+    'export const text = () => ["dependency", "fixture"].join(" ");',
+  );
+
+  async function buildFixture(name, overrides = {}) {
+    const root = path.join(temp, name);
+    const files = {
+      "tools/web/build.mjs": buildSource,
+      "tools/web/package-lock.json": '{"lockfileVersion": 3, "packages": {}}\n',
+      "go.mod": "module fixture\n\ngo 1.26.0\n",
+      "THIRD_PARTY_NOTICES.md": "Fixture license.\n",
+      "internal/schema/protocol.json": '{"version": 1}\n',
+      "internal/schema/modalstyles/rules.json": '{"component": ".__PREFIX__{}"}\n',
+      "internal/schema/sharedlinkstyles/rules.json": '{"component": ""}\n',
+      "internal/browser/base.css": "body { margin: 0; }\n",
+      "internal/browser/runtime/index.ts":
+        "export function boot(build, registry) { globalThis.fixture = { build, registry }; } export function mount() {} export function destroy() {}",
+      "components/widget/client.ts":
+        'import { text } from "fixture-dependency"; export const mount = () => text();',
+      "components/modal/service-client.ts": "export const mount = () => {};\n",
+      ...overrides,
+    };
+    for (const [name, content] of Object.entries(files)) {
+      const target = path.join(root, name);
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, content);
+    }
+    await symlink(dependencies, path.join(root, "tools/web/node_modules"), "dir");
+    await exec(process.execPath, ["tools/web/build.mjs"], { cwd: root });
+    const dist = path.join(root, "internal/assets/dist");
+    const output = {};
+    for (const name of (await readdir(dist)).sort()) {
+      output[name] = await readFile(path.join(dist, name), "utf8");
+    }
+    const manifest = JSON.parse(output["manifest.json"]);
+    assert.equal(manifest.resources.widget.js.length, 1);
+    assert.ok(output[manifest.runtime]);
+    return output;
+  }
+
+  const first = await buildFixture("workspace");
+  const relocated = await buildFixture("different/depth/workspace");
+  assert.deepEqual(relocated, first);
+  const tests = {
+    "components/widget/logic.test.mjs": "throw new Error('test fixture must never be bundled');\n",
+    "components/widget/view.test.mts": "export const testOnly = 1;\n",
+    "internal/browser/runtime/index.test.ts": "export const testOnly = 1;\n",
+    "components/widget/widget_test.go": "package widget\n",
+  };
+  assert.deepEqual(await buildFixture("with-tests", tests), first);
+  assert.deepEqual(
+    await buildFixture("changed-tests", {
+      ...tests,
+      "components/widget/logic.test.mjs": "throw new Error('different test fixture');\n",
+      "components/widget/view.test.mts": "export const testOnly = 2;\n",
+      "internal/browser/runtime/index.test.ts": "export const testOnly = 2;\n",
+      "components/widget/widget_test.go": "package widget\n// changed test\n",
+    }),
+    first,
+  );
+  const originalManifest = JSON.parse(first["manifest.json"]);
+  const changedClient = await buildFixture("changed-client", {
+    "components/widget/client.ts": 'export const mount = () => "changed behavior";',
+  });
+  const changedManifest = JSON.parse(changedClient["manifest.json"]);
+  assert.notEqual(changedManifest.build, originalManifest.build);
+  assert.notEqual(
+    changedClient[changedManifest.resources.widget.js[0]],
+    first[originalManifest.resources.widget.js[0]],
+  );
+  const firstGo = await buildFixture("ssr-first", {
+    "components/widget/widget.go": "package widget\nconst value = 1\n",
+  });
+  const changedGo = await buildFixture("ssr-changed", {
+    "components/widget/widget.go": "package widget\nconst value = 2\n",
+  });
+  assert.notEqual(JSON.parse(firstGo["manifest.json"]).build, originalManifest.build);
+  assert.notEqual(
+    JSON.parse(changedGo["manifest.json"]).build,
+    JSON.parse(firstGo["manifest.json"]).build,
+  );
+});

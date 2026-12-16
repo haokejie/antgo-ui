@@ -1,0 +1,1812 @@
+{
+  "source": {
+    "pin": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "antdVersion": "6.6.7",
+    "sourceProofSHA256": "6203772066532d874b57392969cb24a533573f64a9074d5b6b53c7fccf6d5a55",
+    "packageLockSHA256": "ebcb5f917b9656be2319455132f3cf24d63c741120c8d48135a1611e757f8ef7",
+    "browserVersion": "156.0.8078.4",
+    "reactVersion": "19.2.5"
+  },
+  "cases": [
+    {
+      "id": "default",
+      "input": {}
+    },
+    {
+      "id": "global-outlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-outlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-component-outlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless",
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "global-borderless",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-borderless",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-component-borderless",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless",
+              "input": {
+                "variant": "borderless"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "global-filled",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-filled",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-component-filled",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless",
+              "input": {
+                "variant": "filled"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "global-underlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-underlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-component-underlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless",
+              "input": {
+                "variant": "underlined"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-component-outlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "outlined"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-outlined",
+      "input": {
+        "card": {
+          "variant": "outlined"
+        },
+        "input": {
+          "variant": "outlined"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "underlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-component-borderless",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-borderless",
+      "input": {
+        "card": {
+          "variant": "borderless"
+        },
+        "input": {
+          "variant": "borderless"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "underlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-explicit-filled",
+      "input": {
+        "input": {
+          "variant": "filled"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-explicit-underlined",
+      "input": {
+        "input": {
+          "variant": "underlined"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bordered-true",
+      "input": {
+        "card": {
+          "bordered": true
+        },
+        "input": {
+          "bordered": true
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-with-bordered-true",
+      "input": {
+        "card": {
+          "variant": "outlined",
+          "bordered": true
+        },
+        "input": {
+          "variant": "outlined",
+          "bordered": true
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bordered-false",
+      "input": {
+        "card": {
+          "bordered": false
+        },
+        "input": {
+          "bordered": false
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-with-bordered-false",
+      "input": {
+        "card": {
+          "variant": "outlined",
+          "bordered": false
+        },
+        "input": {
+          "variant": "outlined",
+          "bordered": false
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-provider-inherit",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "provider",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-provider-component-empty",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "provider",
+            "props": {
+              "card": {},
+              "input": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-provider-global-overrides",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-provider-global-undefined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "provider",
+            "props": {
+              "variant": {
+                "$undefined": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-provider-component-undefined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "provider",
+            "props": {
+              "card": {
+                "$undefined": true
+              },
+              "input": {
+                "$undefined": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "component-replace-styles-only",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "provider",
+            "props": {
+              "card": {
+                "styles": {
+                  "$callback": true
+                }
+              },
+              "input": {
+                "styles": {
+                  "$callback": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-form-undefined-clears-outer",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-form-explicit-undefined-clears-outer",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": {
+                "$undefined": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-undefined-uses-components",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "provider-form-variant-not-consumed",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "form": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "provider-form-variant-without-form",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "form": {
+                "variant": "filled"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-provider-component-under-form",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          },
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "borderless"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-nostyle",
+      "input": {
+        "noStyle": true,
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-component-false-nonfield-card",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "borderless",
+              "component": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-size-disabled",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "componentSize": "large"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "underlined",
+              "size": "small",
+              "disabled": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "provider-size-disabled",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "componentSize": "large",
+              "componentDisabled": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-explicit-enabled",
+      "input": {
+        "input": {
+          "disabled": false,
+          "size": "large"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "underlined",
+              "size": "small",
+              "disabled": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bare-input-filled",
+      "input": {
+        "affix": false,
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bare-input-underlined",
+      "input": {
+        "affix": false,
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bare-input-borderless",
+      "input": {
+        "affix": false,
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bare-input-outlined",
+      "input": {
+        "affix": false,
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark-filled",
+      "input": {
+        "theme": "dark",
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dark-underlined",
+      "input": {
+        "theme": "dark",
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "compact-filled",
+      "input": {
+        "theme": "compact",
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "compact-underlined",
+      "input": {
+        "theme": "compact",
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtl-customprefix",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "direction": "rtl",
+              "prefixCls": "custom"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "local-prefixes",
+      "input": {
+        "card": {
+          "prefixCls": "v-card"
+        },
+        "input": {
+          "prefixCls": "v-input",
+          "status": "error"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "direction": "rtl"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-error-small",
+      "input": {
+        "input": {
+          "status": "error",
+          "size": "small"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-warning-large",
+      "input": {
+        "input": {
+          "status": "warning",
+          "size": "large"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "disabled-filled",
+      "input": {
+        "input": {
+          "disabled": true
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "disabled-underlined",
+      "input": {
+        "input": {
+          "disabled": true
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ordinary-semantic-layers",
+      "input": {
+        "card": {
+          "styles": {
+            "root": {
+              "borderColor": "rgb(21,31,41)"
+            }
+          }
+        },
+        "input": {
+          "styles": {
+            "root": {
+              "borderColor": "rgb(31,41,51)"
+            }
+          }
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "classNames": {
+                  "$callback": true
+                },
+                "styles": {
+                  "$callback": true
+                }
+              },
+              "input": {
+                "classNames": {
+                  "$callback": true
+                },
+                "styles": {
+                  "$callback": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "global-token-theme",
+      "input": {
+        "themeConfig": {
+          "token": {
+            "colorPrimary": "#654321",
+            "colorBgContainer": "#eef4f8",
+            "controlHeight": 38
+          }
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "global-null",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "global-empty",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "global-invalid",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "bogus"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-null",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-empty",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-invalid",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "bogus"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-null",
+      "input": {
+        "card": {
+          "variant": null
+        },
+        "input": {
+          "variant": null
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-empty",
+      "input": {
+        "card": {
+          "variant": ""
+        },
+        "input": {
+          "variant": ""
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit-invalid",
+      "input": {
+        "card": {
+          "variant": "bogus"
+        },
+        "input": {
+          "variant": "bogus"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "component-null",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": null
+              },
+              "input": {
+                "variant": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "component-empty",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": ""
+              },
+              "input": {
+                "variant": ""
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "component-invalid",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "bogus"
+              },
+              "input": {
+                "variant": "bogus"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-explicit-filled-reference",
+      "input": {
+        "card": {
+          "variant": "filled"
+        }
+      }
+    },
+    {
+      "id": "card-explicit-underlined-reference",
+      "input": {
+        "card": {
+          "variant": "underlined"
+        }
+      }
+    },
+    {
+      "id": "bare-default",
+      "input": {
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-form-outlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-form-borderless",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-form-filled",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-form-underlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "outlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-input-component-filled",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless",
+              "input": {
+                "variant": "filled"
+              }
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-input-component-underlined",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless",
+              "input": {
+                "variant": "underlined"
+              }
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-explicit-outlined",
+      "input": {
+        "card": {
+          "variant": "outlined"
+        },
+        "input": {
+          "variant": "outlined"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "underlined"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-input-explicit-filled",
+      "input": {
+        "input": {
+          "variant": "filled"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-bordered-false",
+      "input": {
+        "card": {
+          "bordered": false
+        },
+        "input": {
+          "bordered": false
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-bordered-true",
+      "input": {
+        "card": {
+          "bordered": true
+        },
+        "input": {
+          "bordered": true
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-nested-provider-component-empty",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "provider",
+            "props": {
+              "card": {},
+              "input": {}
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-form-undefined-uses-components",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "card": {
+                "variant": "borderless"
+              },
+              "input": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {}
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-provider-form-variant-not-consumed",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "form": {
+                "variant": "filled"
+              }
+            }
+          },
+          {
+            "kind": "form",
+            "props": {}
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-form-nostyle",
+      "input": {
+        "noStyle": true,
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-form-size-disabled",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "componentSize": "large"
+            }
+          },
+          {
+            "kind": "form",
+            "props": {
+              "variant": "underlined",
+              "size": "small",
+              "disabled": true
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-status-error-small",
+      "input": {
+        "input": {
+          "status": "error",
+          "size": "small"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-status-warning-large",
+      "input": {
+        "input": {
+          "status": "warning",
+          "size": "large"
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-rtl-customprefix",
+      "input": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled",
+              "direction": "rtl",
+              "prefixCls": "custom"
+            }
+          }
+        ],
+        "affix": false
+      }
+    },
+    {
+      "id": "bare-global-token-theme",
+      "input": {
+        "themeConfig": {
+          "token": {
+            "colorPrimary": "#654321",
+            "colorBgContainer": "#eef4f8",
+            "controlHeight": 38
+          }
+        },
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "affix": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+package listy
+
+templ row(v view, r rowView) {
+ if r.Type=="group" {
+  <div class={partClasses(v,"groupHeader")} data-antgo-listy-row={r.Key} data-antgo-listy-source-live={r.Source} data-antgo-semantic-part="groupHeader" data-antgo-semantic-part-owner={v.ID} data-antgo-listy-owner={v.ID}>@templ.Raw(v.BySource[r.Source])</div>
+ } else {
+  <div class={partClasses(v,"item")} data-antgo-listy-row={r.Key} data-antgo-listy-source-live={r.Source} if !v.Virtual {data-key={r.Key}} data-antgo-semantic-part="item" data-antgo-semantic-part-owner={v.ID} data-antgo-listy-owner={v.ID}>@templ.Raw(v.BySource[r.Source])</div>
+ }
+}
+templ template(v view) {
+ <div id={v.ID} class={v.Classes} data-antgo-component="listy" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-token-consumer="Listy" data-antgo-listy-style="" data-antgo-reset="false" data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" if v.RTL {dir="rtl"} {v.Attrs...}>
+  if v.Virtual {
+   <div class={v.Prefix+"-holder"} data-antgo-listy-holder="" data-antgo-listy-owner={v.ID}><div data-antgo-reset="false" data-antgo-listy-filler="" data-antgo-listy-owner={v.ID}><div class={v.Prefix+"-holder-inner"} data-antgo-listy-inner="" data-antgo-listy-owner={v.ID}>
+    for _,r:=range v.Rows {
+     @row(v,r)
+    }
+   </div></div></div>
+  } else if v.Grouped {
+   for _,g:=range v.Groups {
+    <div class={v.Prefix+"-group-section"} data-key={g.TaggedKey} data-antgo-listy-owner={v.ID}>
+     @row(v,rowView{Key:g.TaggedKey,Type:"group",Source:g.Source})
+     for _,r:=range g.Rows {
+      @row(v,r)
+     }
+    </div>
+   }
+  } else {
+   for _,r:=range v.Rows {
+    @row(v,r)
+   }
+  }
+  if v.Bar {
+   <div class={v.BarClass} data-antgo-listy-bar="" data-antgo-listy-owner={v.ID}><div class={v.ThumbClass} data-antgo-listy-thumb="" data-antgo-listy-owner={v.ID}></div></div>
+  }
+  for _,source:=range v.Sources {
+   <template data-antgo-listy-source={source.Name} data-antgo-content-owner={source.Name}>@templ.Raw(source.HTML)</template>
+  }
+ </div>
+}

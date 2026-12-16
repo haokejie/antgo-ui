@@ -1,0 +1,16 @@
+package dropdown
+
+import "github.com/haokejie/antgo-ui/internal/icons"
+
+templ template(v view) {
+ @v.Trigger
+ <template id={v.ID} data-antgo-component="dropdown" if v.Consumer {data-antgo-token-consumer="Dropdown"} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-dropdown-source={v.ID}>@v.Popup</template>
+}
+
+templ submenuIcon(prefix string,rtl bool) {
+ if rtl {
+  @icons.Builtin("left",templ.Attributes{"class":prefix+"-menu-submenu-arrow-icon"})
+ } else {
+  @icons.Builtin("right",templ.Attributes{"class":prefix+"-menu-submenu-arrow-icon"})
+ }
+}

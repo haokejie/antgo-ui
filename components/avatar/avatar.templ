@@ -1,0 +1,26 @@
+package avatar
+
+templ template(v view) {
+ <span id={v.ID} class={v.CSSVar,v.Class,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Class,v.Hash).String()} data-antgo-component="avatar" data-antgo-avatar-kind={v.Kind} data-antgo-avatar-mode={v.Mode} data-antgo-avatar-exists="true" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false" lang={v.Lang} {v.Attrs...}>
+  if v.Mode=="image" {
+   @image(v)
+  } else if v.Mode=="letter" {
+   @letters(v)
+  } else {
+   @v.Body
+  }
+  for _, source:=range v.Sources {
+   <template data-antgo-avatar-source={source.Kind}>@source.Body</template>
+  }
+ </span>
+}
+templ groupTemplate(v view) {
+ <div id={v.ID} class={v.CSSVar,v.Class,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Class,v.Hash).String()} data-antgo-component="avatar" data-antgo-avatar-kind="group" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false">@v.Body</div>
+}
+
+templ image(v view) {
+ <img data-antgo-reset="false" if v.Src!="" {src={v.Src}} if v.SrcSet.IsSet() && !v.SrcSet.IsNull() {srcset={v.SrcSet.Or("")}} if v.Alt.IsSet() && !v.Alt.IsNull() {alt={v.Alt.Or("")}} if v.CrossOrigin.IsSet() && !v.CrossOrigin.IsNull() {crossorigin={v.CrossOrigin.Or("")}} if v.Draggable.IsSet() {draggable={v.Draggable.Or(false)}}/>
+}
+templ letters(v view) {
+ <span class={v.LetterClass} data-antgo-avatar-letter={v.ID}>@v.Body</span>
+}

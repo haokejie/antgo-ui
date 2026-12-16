@@ -1,0 +1,9 @@
+package demos
+
+import "github.com/haokejie/antgo-ui/components/form"
+
+templ initialRow(field form.ListField, content templ.Component) {
+ <section data-default-key={field.Key} class="docs-list-row">
+  @content
+ </section>
+}

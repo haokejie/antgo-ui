@@ -1,0 +1,16 @@
+package demos
+
+import "github.com/haokejie/antgo-ui/components/input"
+import "github.com/haokejie/antgo-ui/content"
+import "github.com/haokejie/antgo-ui/option"
+import "github.com/haokejie/antgo-ui/semantic"
+
+templ inputTempl() {
+ @input.New(input.Props{ID:"input-templ",Prefix:content.Text("templ"),ShowCount:true,DefaultValue:option.Some("同一 Go API"),Styles:semantic.Styles{"input":{"font-weight":"600"}}})
+}
+
+// The native context-only Form probe uses component=false. Only the audit
+// wrapper is neutralized; this does not claim that API in the Go library.
+templ InputAuditHead(nonce string) {
+ <style nonce={nonce}>html body{margin:8px}#native-host form[data-antgo-component="form"]{display:contents;font:inherit;color:inherit}</style>
+}

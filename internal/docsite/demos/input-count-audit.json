@@ -1,0 +1,1453 @@
+{
+  "nativeOnly": true,
+  "staticProfiles": [
+    {
+      "id": "absent-count",
+      "input": {}
+    },
+    {
+      "id": "default-utf16",
+      "input": {
+        "showCount": true
+      }
+    },
+    {
+      "id": "maxLength-display",
+      "input": {
+        "showCount": true,
+        "maxLength": 3
+      }
+    },
+    {
+      "id": "count-max-0",
+      "input": {
+        "showCount": true,
+        "maxLength": 3,
+        "count": {
+          "max": 0
+        }
+      }
+    },
+    {
+      "id": "count-max--1",
+      "input": {
+        "showCount": true,
+        "maxLength": 3,
+        "count": {
+          "max": -1
+        }
+      }
+    },
+    {
+      "id": "count-max-2",
+      "input": {
+        "showCount": true,
+        "maxLength": 3,
+        "count": {
+          "max": 2
+        }
+      }
+    },
+    {
+      "id": "count-max-2.5",
+      "input": {
+        "showCount": true,
+        "maxLength": 3,
+        "count": {
+          "max": 2.5
+        }
+      }
+    },
+    {
+      "id": "count-max-9",
+      "input": {
+        "showCount": true,
+        "maxLength": 3,
+        "count": {
+          "max": 9
+        }
+      }
+    },
+    {
+      "id": "count-max-null",
+      "input": {
+        "showCount": {
+          "formatter": {
+            "$show": "summary"
+          }
+        },
+        "maxLength": 3,
+        "count": {
+          "max": null
+        }
+      },
+      "referenceOnlyJS": true
+    },
+    {
+      "id": "count-max-undefined",
+      "input": {
+        "showCount": {
+          "formatter": {
+            "$show": "summary"
+          }
+        },
+        "maxLength": 3,
+        "count": {
+          "max": {
+            "$undefined": true
+          }
+        }
+      },
+      "referenceOnlyJS": false
+    },
+    {
+      "id": "count-max-wins-display-not-native-cap",
+      "input": {
+        "maxLength": 2,
+        "count": {
+          "max": 5,
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "hidden-count-still-outofrange",
+      "input": {
+        "count": {
+          "max": 2,
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "count-empty-keeps-showCount",
+      "input": {
+        "showCount": true,
+        "count": {}
+      }
+    },
+    {
+      "id": "count-null-keeps-showCount",
+      "input": {
+        "showCount": true,
+        "count": null
+      },
+      "referenceOnlyJS": true
+    },
+    {
+      "id": "count-show-undefined-overrides",
+      "input": {
+        "showCount": true,
+        "count": {
+          "show": {
+            "$undefined": true
+          }
+        }
+      }
+    },
+    {
+      "id": "count-show-false-overrides",
+      "input": {
+        "showCount": {
+          "formatter": {
+            "$show": "summary"
+          }
+        },
+        "count": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "count-show-true-overrides-formatter",
+      "input": {
+        "showCount": {
+          "formatter": {
+            "$show": "summary"
+          }
+        },
+        "count": {
+          "show": true
+        }
+      }
+    },
+    {
+      "id": "count-show-function-wins",
+      "input": {
+        "showCount": {
+          "formatter": {
+            "$show": "label"
+          }
+        },
+        "count": {
+          "max": 6,
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "show-function-result-null",
+      "input": {
+        "count": {
+          "max": 8,
+          "show": {
+            "$show": "constant",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "id": "show-function-result-false",
+      "input": {
+        "count": {
+          "max": 8,
+          "show": {
+            "$show": "constant",
+            "result": false
+          }
+        }
+      }
+    },
+    {
+      "id": "show-function-result-true",
+      "input": {
+        "count": {
+          "max": 8,
+          "show": {
+            "$show": "constant",
+            "result": true
+          }
+        }
+      }
+    },
+    {
+      "id": "show-function-result-zero",
+      "input": {
+        "count": {
+          "max": 8,
+          "show": {
+            "$show": "constant",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "show-function-result-empty",
+      "input": {
+        "count": {
+          "max": 8,
+          "show": {
+            "$show": "constant",
+            "result": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "show-function-result-negativezero",
+      "input": {
+        "count": {
+          "max": 8,
+          "show": {
+            "$show": "constant",
+            "result": {
+              "$number": "-0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "show-function-element",
+      "input": {
+        "count": {
+          "show": {
+            "$show": "element"
+          },
+          "max": 7
+        },
+        "allowClear": true,
+        "suffix": "S"
+      }
+    },
+    {
+      "id": "show-function-fragment",
+      "input": {
+        "count": {
+          "show": {
+            "$show": "fragment"
+          },
+          "max": 7
+        },
+        "allowClear": true,
+        "suffix": "S"
+      }
+    },
+    {
+      "id": "show-function-array",
+      "input": {
+        "count": {
+          "show": {
+            "$show": "array"
+          },
+          "max": 7
+        },
+        "allowClear": true,
+        "suffix": "S"
+      }
+    },
+    {
+      "id": "showCount-formatter-node",
+      "input": {
+        "showCount": {
+          "formatter": {
+            "$show": "element"
+          }
+        }
+      }
+    },
+    {
+      "id": "showCount-object-without-formatter",
+      "input": {
+        "showCount": {}
+      }
+    },
+    {
+      "id": "strategy-codepoints",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "codepoints"
+          },
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "strategy-graphemes",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "graphemes"
+          },
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "strategy-weighted",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "weighted"
+          },
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "strategy-fraction",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "fraction"
+          },
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "strategy-negative",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "negative"
+          },
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "unicode-family-utf16",
+      "input": {
+        "defaultValue": "A👨‍👩‍👧‍👦é🇨🇳",
+        "count": {
+          "strategy": {
+            "$strategy": "utf16"
+          },
+          "show": {
+            "$show": "summary"
+          },
+          "max": 4
+        }
+      }
+    },
+    {
+      "id": "unicode-family-codepoints",
+      "input": {
+        "defaultValue": "A👨‍👩‍👧‍👦é🇨🇳",
+        "count": {
+          "strategy": {
+            "$strategy": "codepoints"
+          },
+          "show": {
+            "$show": "summary"
+          },
+          "max": 4
+        }
+      }
+    },
+    {
+      "id": "unicode-family-graphemes",
+      "input": {
+        "defaultValue": "A👨‍👩‍👧‍👦é🇨🇳",
+        "count": {
+          "strategy": {
+            "$strategy": "graphemes"
+          },
+          "show": {
+            "$show": "summary"
+          },
+          "max": 4
+        }
+      }
+    },
+    {
+      "id": "grapheme-indic",
+      "input": {
+        "defaultValue": "नमस्ते क्‍ष",
+        "count": {
+          "strategy": {
+            "$strategy": "graphemes"
+          },
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "native-text-newline-sanitization",
+      "input": {
+        "defaultValue": "A\nB\rC",
+        "count": {
+          "max": 4,
+          "show": {
+            "$show": "summary"
+          }
+        }
+      }
+    },
+    {
+      "id": "initial-exceed-not-invoked-trimUTF16",
+      "input": {
+        "defaultValue": "ABCDE",
+        "count": {
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          },
+          "exceedFormatter": {
+            "$exceed": "trimUTF16"
+          }
+        }
+      }
+    },
+    {
+      "id": "initial-exceed-not-invoked-trimCodepoints",
+      "input": {
+        "defaultValue": "ABCDE",
+        "count": {
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          },
+          "exceedFormatter": {
+            "$exceed": "trimCodepoints"
+          }
+        }
+      }
+    },
+    {
+      "id": "initial-exceed-not-invoked-trimGraphemes",
+      "input": {
+        "defaultValue": "ABCDE",
+        "count": {
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          },
+          "exceedFormatter": {
+            "$exceed": "trimGraphemes"
+          }
+        }
+      }
+    },
+    {
+      "id": "initial-exceed-not-invoked-identity",
+      "input": {
+        "defaultValue": "ABCDE",
+        "count": {
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          },
+          "exceedFormatter": {
+            "$exceed": "identity"
+          }
+        }
+      }
+    },
+    {
+      "id": "initial-exceed-not-invoked-grow",
+      "input": {
+        "defaultValue": "ABCDE",
+        "count": {
+          "max": 3,
+          "show": {
+            "$show": "summary"
+          },
+          "exceedFormatter": {
+            "$exceed": "grow"
+          }
+        }
+      }
+    },
+    {
+      "id": "prefix-zero-count-null",
+      "input": {
+        "prefix": 0,
+        "allowClear": true,
+        "count": {
+          "show": {
+            "$show": "constant",
+            "result": null
+          }
+        }
+      }
+    },
+    {
+      "id": "suffix-zero-count-zero",
+      "input": {
+        "suffix": 0,
+        "count": {
+          "show": {
+            "$show": "constant",
+            "result": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "readonly-clear-count",
+      "input": {
+        "readOnly": true,
+        "allowClear": true,
+        "count": {
+          "show": {
+            "$show": "summary"
+          },
+          "max": 3
+        }
+      }
+    },
+    {
+      "id": "disabled-count",
+      "input": {
+        "disabled": true,
+        "count": {
+          "show": {
+            "$show": "summary"
+          },
+          "max": 3
+        }
+      }
+    },
+    {
+      "id": "semantic-count-root-input",
+      "input": {
+        "count": {
+          "show": {
+            "$show": "element"
+          },
+          "max": 7
+        },
+        "classNames": {
+          "count": "local-count"
+        },
+        "styles": {
+          "count": {
+            "color": "rgb(120,1,2)",
+            "fontWeight": 700
+          }
+        }
+      },
+      "provider": {
+        "input": {
+          "classNames": {
+            "count": "provider-count"
+          },
+          "styles": {
+            "count": {
+              "paddingInlineStart": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "count-dark",
+      "input": {
+        "count": {
+          "show": {
+            "$show": "summary"
+          },
+          "max": 3
+        }
+      },
+      "theme": [
+        "dark"
+      ]
+    },
+    {
+      "id": "count-compact-rtl-prefix",
+      "input": {
+        "prefixCls": "custom-input",
+        "count": {
+          "show": {
+            "$show": "element"
+          },
+          "max": 3
+        }
+      },
+      "provider": {
+        "direction": "rtl"
+      },
+      "theme": [
+        "compact"
+      ]
+    },
+    {
+      "id": "count-token",
+      "input": {
+        "count": {
+          "show": {
+            "$show": "summary"
+          },
+          "max": 3
+        }
+      },
+      "themeToken": {
+        "colorTextDescription": "#246810",
+        "fontSize": 18
+      }
+    },
+    {
+      "id": "raw-max-nan",
+      "input": {
+        "count": {
+          "max": {
+            "$number": "NaN"
+          },
+          "show": {
+            "$show": "summary"
+          }
+        }
+      },
+      "referenceOnlyJS": true
+    },
+    {
+      "id": "raw-max-infinity",
+      "input": {
+        "count": {
+          "max": {
+            "$number": "Infinity"
+          },
+          "show": {
+            "$show": "summary"
+          }
+        }
+      },
+      "referenceOnlyJS": true
+    },
+    {
+      "id": "raw-strategy-nan",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "nan"
+          },
+          "show": {
+            "$show": "summary"
+          },
+          "max": 3
+        }
+      },
+      "referenceOnlyJS": true
+    },
+    {
+      "id": "raw-strategy-infinity",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "infinity"
+          },
+          "show": {
+            "$show": "summary"
+          },
+          "max": 3
+        }
+      },
+      "referenceOnlyJS": true
+    },
+    {
+      "id": "raw-strategy-string",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "string"
+          },
+          "show": {
+            "$show": "summary"
+          },
+          "max": 3
+        }
+      },
+      "referenceOnlyJS": true
+    },
+    {
+      "id": "raw-show-object-error",
+      "input": {
+        "count": {
+          "show": {
+            "$show": "constant",
+            "result": {
+              "invalid": "object"
+            }
+          }
+        }
+      },
+      "referenceOnlyJS": true,
+      "expectNativeError": true
+    },
+    {
+      "id": "raw-strategy-throws",
+      "input": {
+        "count": {
+          "strategy": {
+            "$strategy": "throw"
+          },
+          "show": true
+        }
+      },
+      "referenceOnlyJS": true,
+      "expectNativeError": true
+    }
+  ],
+  "dynamicProfiles": [
+    {
+      "id": "exceed-trimUTF16",
+      "initial": {
+        "input": {
+          "defaultValue": "AB",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "range",
+          "start": 2,
+          "end": 2
+        },
+        {
+          "op": "insertText",
+          "text": "CDE"
+        }
+      ]
+    },
+    {
+      "id": "exceed-identity",
+      "initial": {
+        "input": {
+          "defaultValue": "AB",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "identity"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "range",
+          "start": 2,
+          "end": 2
+        },
+        {
+          "op": "insertText",
+          "text": "CDE"
+        }
+      ]
+    },
+    {
+      "id": "exceed-grow",
+      "initial": {
+        "input": {
+          "defaultValue": "AB",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "grow"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "range",
+          "start": 2,
+          "end": 2
+        },
+        {
+          "op": "insertText",
+          "text": "CDE"
+        }
+      ]
+    },
+    {
+      "id": "exceed-codepoint-split",
+      "initial": {
+        "input": {
+          "defaultValue": "A",
+          "count": {
+            "max": 2,
+            "strategy": {
+              "$strategy": "codepoints"
+            },
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimCodepoints"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "😀B"
+        }
+      ]
+    },
+    {
+      "id": "exceed-grapheme",
+      "initial": {
+        "input": {
+          "defaultValue": "",
+          "count": {
+            "max": 2,
+            "strategy": {
+              "$strategy": "graphemes"
+            },
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimGraphemes"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "👨‍👩‍👧‍👦é🇨🇳"
+        }
+      ]
+    },
+    {
+      "id": "exceed-max-0",
+      "initial": {
+        "input": {
+          "defaultValue": "AB",
+          "count": {
+            "max": 0,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "CD"
+        }
+      ]
+    },
+    {
+      "id": "exceed-max--1",
+      "initial": {
+        "input": {
+          "defaultValue": "AB",
+          "count": {
+            "max": -1,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "CD"
+        }
+      ]
+    },
+    {
+      "id": "maxLength-browser-cap-v-countmax",
+      "initial": {
+        "input": {
+          "defaultValue": "",
+          "maxLength": 2,
+          "count": {
+            "max": 5,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "pressSequentially",
+          "text": "ABCD"
+        }
+      ]
+    },
+    {
+      "id": "controlled-echo",
+      "initial": {
+        "input": {
+          "value": "AB",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        },
+        "control": "echo"
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "CDE"
+        },
+        {
+          "op": "setControlledValue",
+          "value": "TOO LONG"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "controlled-fixed",
+      "initial": {
+        "input": {
+          "value": "AB",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        },
+        "control": "fixed"
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "CDE"
+        },
+        {
+          "op": "setControlledValue",
+          "value": "TOO LONG"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uncontrolled-prop-and-count-change",
+      "initial": {
+        "input": {
+          "defaultValue": "AB",
+          "allowClear": true,
+          "count": {
+            "show": {
+              "$show": "summary"
+            },
+            "max": 7
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "😀"
+        },
+        {
+          "op": "range",
+          "start": 1,
+          "end": 3,
+          "direction": "backward"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "input": {
+              "defaultValue": "RESET IGNORED",
+              "count": {
+                "strategy": {
+                  "$strategy": "codepoints"
+                },
+                "show": {
+                  "$show": "element"
+                },
+                "max": 2
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "input": {
+              "count": {
+                "show": {
+                  "$show": "constant",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "input": {
+              "count": {
+                "show": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-clear-ref-order",
+      "initial": {
+        "input": {
+          "defaultValue": "ABCDE",
+          "allowClear": true,
+          "count": {
+            "show": {
+              "$show": "element"
+            },
+            "max": 3,
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        },
+        {
+          "op": "press",
+          "key": "Tab"
+        },
+        {
+          "op": "press",
+          "key": "Enter"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        },
+        {
+          "op": "insertText",
+          "text": "12345"
+        }
+      ]
+    },
+    {
+      "id": "composition-cut-and-dedup",
+      "initial": {
+        "input": {
+          "defaultValue": "",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "composition",
+          "kind": "compositionstart",
+          "data": ""
+        },
+        {
+          "op": "nativeInput",
+          "value": "ABCDE",
+          "data": "ABCDE",
+          "isComposing": true
+        },
+        {
+          "op": "composition",
+          "kind": "compositionend",
+          "data": "ABCDE"
+        },
+        {
+          "op": "composition",
+          "kind": "compositionend",
+          "data": "ABC"
+        }
+      ],
+      "syntheticIME": true
+    },
+    {
+      "id": "composition-without-cut-no-duplicate",
+      "initial": {
+        "input": {
+          "defaultValue": "",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "identity"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "composition",
+          "kind": "compositionstart",
+          "data": ""
+        },
+        {
+          "op": "nativeInput",
+          "value": "ABCDE",
+          "data": "ABCDE",
+          "isComposing": true
+        },
+        {
+          "op": "composition",
+          "kind": "compositionend",
+          "data": "ABCDE"
+        }
+      ],
+      "syntheticIME": true
+    },
+    {
+      "id": "exceed-selection-type-email",
+      "initial": {
+        "input": {
+          "type": "email",
+          "defaultValue": "12",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "fill",
+          "value": "12345"
+        }
+      ],
+      "expectNativeError": true,
+      "referenceOnlyJS": false
+    },
+    {
+      "id": "exceed-selection-type-number",
+      "initial": {
+        "input": {
+          "type": "number",
+          "defaultValue": "12",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "fill",
+          "value": "12345"
+        }
+      ],
+      "expectNativeError": true,
+      "referenceOnlyJS": true
+    },
+    {
+      "id": "exceed-callback-throws",
+      "initial": {
+        "input": {
+          "defaultValue": "AB",
+          "count": {
+            "max": 3,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "throw"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "CDE"
+        }
+      ],
+      "expectNativeError": true
+    },
+    {
+      "id": "controlled-release-count",
+      "initial": {
+        "input": {
+          "value": "ABC",
+          "defaultValue": "seed",
+          "count": {
+            "show": {
+              "$show": "summary"
+            }
+          }
+        },
+        "control": "fixed"
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "Z"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "control": "uncontrolled",
+            "input": {
+              "value": {
+                "$undefined": true
+              }
+            }
+          }
+        }
+      ],
+      "referenceOnly": "Controlled release lifecycle raw evidence; Go binding mode mapping must be declared, not assumed."
+    },
+    {
+      "id": "exceed-utf16-splits-surrogate",
+      "initial": {
+        "input": {
+          "defaultValue": "A",
+          "count": {
+            "max": 2,
+            "show": {
+              "$show": "summary"
+            },
+            "exceedFormatter": {
+              "$exceed": "trimUTF16"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "click",
+          "target": "input"
+        },
+        {
+          "op": "insertText",
+          "text": "😀B"
+        }
+      ],
+      "referenceOnly": "Valid JS UTF16 slicing may produce isolated surrogate; native raw code units retained, Go JSON/string representation mapping must be declared."
+    }
+  ]
+}

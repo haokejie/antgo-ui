@@ -1,0 +1,1929 @@
+{
+  "scope": "InputSearch independent defaults/semantics and native/Antd custom button clone",
+  "profiles": [
+    {
+      "id": "provider-basic",
+      "providers": [
+        {
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "provider-inner-empty",
+      "providers": [
+        {
+          "variant": "underlined",
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        },
+        {
+          "inputSearch": {}
+        }
+      ]
+    },
+    {
+      "id": "provider-inner-replaces",
+      "providers": [
+        {
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        },
+        {
+          "inputSearch": {
+            "className": "inner-search"
+          }
+        }
+      ]
+    },
+    {
+      "id": "provider-inner-inherits",
+      "providers": [
+        {
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        },
+        {}
+      ]
+    },
+    {
+      "id": "icon-local-null",
+      "providers": [
+        {
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        }
+      ],
+      "search": {
+        "searchIcon": null
+      }
+    },
+    {
+      "id": "icon-local-false",
+      "providers": [
+        {
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        }
+      ],
+      "search": {
+        "searchIcon": false
+      }
+    },
+    {
+      "id": "icon-local-zero",
+      "providers": [
+        {
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        }
+      ],
+      "search": {
+        "searchIcon": 0
+      }
+    },
+    {
+      "id": "icon-local-overrides",
+      "providers": [
+        {
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        }
+      ],
+      "search": {
+        "searchIcon": {
+          "element": "i",
+          "children": [
+            "LOCAL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "icon-provider-null",
+      "providers": [
+        {
+          "inputSearch": {
+            "searchIcon": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "icon-text-enter-ignored",
+      "providers": [
+        {
+          "inputSearch": {
+            "className": "ctx-search",
+            "style": {
+              "color": "rgb(11, 22, 33)",
+              "backgroundColor": "rgb(240, 241, 242)"
+            },
+            "searchIcon": {
+              "element": "i",
+              "children": [
+                "CTX"
+              ]
+            },
+            "variant": "filled"
+          }
+        }
+      ],
+      "search": {
+        "enterButton": "Find",
+        "searchIcon": {
+          "element": "i",
+          "children": [
+            "LOCAL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "variant-search-over-input-global",
+      "providers": [
+        {
+          "variant": "outlined",
+          "input": {
+            "variant": "filled"
+          },
+          "inputSearch": {
+            "variant": "underlined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "variant-form-over-search",
+      "providers": [
+        {
+          "variant": "outlined",
+          "input": {
+            "variant": "filled"
+          },
+          "inputSearch": {
+            "variant": "underlined"
+          }
+        }
+      ],
+      "form": {
+        "variant": "borderless"
+      }
+    },
+    {
+      "id": "variant-local-over-form",
+      "providers": [
+        {
+          "variant": "underlined",
+          "inputSearch": {
+            "variant": "borderless"
+          }
+        }
+      ],
+      "form": {
+        "variant": "outlined"
+      },
+      "search": {
+        "variant": "filled",
+        "enterButton": "Find"
+      }
+    },
+    {
+      "id": "variant-bordered-false",
+      "providers": [
+        {
+          "variant": "outlined",
+          "inputSearch": {
+            "variant": "filled"
+          }
+        }
+      ],
+      "form": {
+        "variant": "underlined"
+      },
+      "search": {
+        "bordered": false
+      }
+    },
+    {
+      "id": "variant-input-only-fallback",
+      "providers": [
+        {
+          "input": {
+            "variant": "filled"
+          },
+          "inputSearch": {}
+        }
+      ]
+    },
+    {
+      "id": "provider-input-isolation",
+      "providers": [
+        {
+          "input": {
+            "className": "ctx-input-root",
+            "autoComplete": "off",
+            "allowClear": true,
+            "variant": "filled",
+            "styles": {
+              "root": {
+                "fontFamily": "Courier"
+              },
+              "input": {
+                "color": "rgb(15, 25, 35)"
+              }
+            }
+          },
+          "inputSearch": {
+            "className": "ctx-search-root",
+            "style": {
+              "color": "rgb(75, 85, 95)"
+            }
+          }
+        }
+      ],
+      "search": {
+        "showCount": true
+      }
+    },
+    {
+      "id": "semantic-all-objects",
+      "providers": [
+        {
+          "button": {
+            "classNames": {
+              "root": "button-provider-root",
+              "icon": "button-provider-icon",
+              "content": "button-provider-content"
+            },
+            "styles": {
+              "root": {
+                "color": "rgb(111, 122, 133)"
+              },
+              "icon": {
+                "color": "rgb(121, 132, 143)"
+              }
+            }
+          },
+          "inputSearch": {
+            "classNames": {
+              "root": "ctx-root",
+              "input": "ctx-input",
+              "prefix": "ctx-prefix",
+              "suffix": "ctx-suffix",
+              "clear": "ctx-clear",
+              "count": "ctx-count",
+              "button": {
+                "root": "ctx-button-root",
+                "icon": "ctx-button-icon",
+                "content": "ctx-button-content"
+              }
+            },
+            "styles": {
+              "root": {
+                "color": "rgb(11, 22, 33)"
+              },
+              "input": {
+                "color": "rgb(21, 32, 43)"
+              },
+              "prefix": {
+                "color": "rgb(31, 42, 53)"
+              },
+              "suffix": {
+                "color": "rgb(41, 52, 63)"
+              },
+              "clear": {
+                "color": "rgb(51, 62, 73)"
+              },
+              "count": {
+                "color": "rgb(61, 72, 83)"
+              },
+              "button": {
+                "root": {
+                  "color": "rgb(71, 82, 93)",
+                  "borderColor": "rgb(171, 182, 193)"
+                },
+                "icon": {
+                  "color": "rgb(81, 92, 103)"
+                },
+                "content": {
+                  "color": "rgb(91, 102, 113)"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "search": {
+        "size": "middle",
+        "disabled": false,
+        "enterButton": "Find",
+        "allowClear": true,
+        "showCount": true,
+        "prefix": {
+          "element": "span",
+          "children": [
+            "P"
+          ]
+        },
+        "suffix": {
+          "element": "span",
+          "children": [
+            "S"
+          ]
+        },
+        "classNames": {
+          "root": "local-root",
+          "input": "local-input",
+          "prefix": "local-prefix",
+          "suffix": "local-suffix",
+          "clear": "local-clear",
+          "count": "local-count",
+          "button": {
+            "root": "local-button-root",
+            "icon": "local-button-icon",
+            "content": "local-button-content"
+          }
+        },
+        "styles": {
+          "root": {
+            "backgroundColor": "rgb(241, 242, 243)"
+          },
+          "input": {
+            "fontWeight": 500
+          },
+          "prefix": {
+            "fontWeight": 600
+          },
+          "suffix": {
+            "fontWeight": 500
+          },
+          "clear": {
+            "opacity": 0.7
+          },
+          "count": {
+            "fontWeight": 600
+          },
+          "button": {
+            "root": {
+              "backgroundColor": "rgb(221, 232, 243)"
+            },
+            "icon": {
+              "opacity": 0.8
+            },
+            "content": {
+              "fontWeight": 500
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "semantic-root-style-order",
+      "providers": [
+        {
+          "inputSearch": {
+            "styles": {
+              "root": {
+                "color": "rgb(1, 2, 3)",
+                "backgroundColor": "rgb(231, 232, 233)"
+              }
+            },
+            "style": {
+              "color": "rgb(4, 5, 6)"
+            }
+          }
+        }
+      ],
+      "search": {
+        "styles": {
+          "root": {
+            "color": "rgb(7, 8, 9)"
+          }
+        },
+        "style": {
+          "color": "rgb(10, 11, 12)"
+        }
+      }
+    },
+    {
+      "id": "semantic-button-string-default",
+      "providers": [
+        {
+          "inputSearch": {
+            "classNames": {
+              "button": "ctx-button-string"
+            }
+          }
+        }
+      ],
+      "search": {
+        "classNames": {
+          "button": {
+            "root": "local-button-root",
+            "icon": "local-button-icon"
+          }
+        }
+      }
+    },
+    {
+      "id": "semantic-button-style-shallow",
+      "providers": [
+        {
+          "inputSearch": {
+            "styles": {
+              "button": {
+                "root": {
+                  "color": "rgb(201, 22, 33)",
+                  "borderColor": "rgb(101, 12, 23)"
+                },
+                "icon": {
+                  "color": "rgb(22, 133, 44)"
+                },
+                "content": {
+                  "fontWeight": 600
+                }
+              }
+            }
+          }
+        }
+      ],
+      "search": {
+        "enterButton": true,
+        "styles": {
+          "button": {
+            "root": {
+              "backgroundColor": "rgb(212, 223, 234)"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "semantic-button-root-empty",
+      "providers": [
+        {
+          "inputSearch": {
+            "styles": {
+              "button": {
+                "root": {
+                  "color": "rgb(201, 22, 33)"
+                },
+                "icon": {
+                  "color": "rgb(22, 133, 44)"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "search": {
+        "enterButton": true,
+        "styles": {
+          "button": {
+            "root": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "semantic-button-provider-only",
+      "providers": [
+        {
+          "inputSearch": {
+            "classNames": {
+              "root": "ctx-root",
+              "input": "ctx-input",
+              "prefix": "ctx-prefix",
+              "suffix": "ctx-suffix",
+              "clear": "ctx-clear",
+              "count": "ctx-count",
+              "button": {
+                "root": "ctx-button-root",
+                "icon": "ctx-button-icon",
+                "content": "ctx-button-content"
+              }
+            },
+            "styles": {
+              "root": {
+                "color": "rgb(11, 22, 33)"
+              },
+              "input": {
+                "color": "rgb(21, 32, 43)"
+              },
+              "prefix": {
+                "color": "rgb(31, 42, 53)"
+              },
+              "suffix": {
+                "color": "rgb(41, 52, 63)"
+              },
+              "clear": {
+                "color": "rgb(51, 62, 73)"
+              },
+              "count": {
+                "color": "rgb(61, 72, 83)"
+              },
+              "button": {
+                "root": {
+                  "color": "rgb(71, 82, 93)",
+                  "borderColor": "rgb(171, 182, 193)"
+                },
+                "icon": {
+                  "color": "rgb(81, 92, 103)"
+                },
+                "content": {
+                  "color": "rgb(91, 102, 113)"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "search": {
+        "size": "middle",
+        "disabled": false,
+        "enterButton": true,
+        "allowClear": true,
+        "showCount": true,
+        "prefix": {
+          "element": "span",
+          "children": [
+            "P"
+          ]
+        },
+        "suffix": {
+          "element": "span",
+          "children": [
+            "S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "semantic-function-default-raw",
+      "search": {
+        "classNames": {
+          "$semantic": "search-classes"
+        },
+        "styles": {
+          "$semantic": "search-styles"
+        }
+      },
+      "referenceOnly": "Raw native undefined size/disabled props; Go Search resolver explicitly normalizes size/disabled as its public API contract."
+    },
+    {
+      "id": "semantic-function-provider-disabled-raw",
+      "providers": [
+        {
+          "componentDisabled": true,
+          "inputSearch": {
+            "classNames": {
+              "$semantic": "search-classes"
+            },
+            "styles": {
+              "$semantic": "search-styles"
+            }
+          }
+        }
+      ],
+      "referenceOnly": "Provider disabled remains undefined in native Search resolver raw props; Go Search resolver receives normalized effective disabled."
+    },
+    {
+      "id": "semantic-function-explicit-enabled",
+      "providers": [
+        {
+          "inputSearch": {
+            "classNames": {
+              "$semantic": "search-classes"
+            },
+            "styles": {
+              "$semantic": "search-styles"
+            }
+          }
+        }
+      ],
+      "search": {
+        "size": "middle",
+        "disabled": false,
+        "classNames": {
+          "$semantic": "search-classes"
+        },
+        "styles": {
+          "$semantic": "search-styles"
+        }
+      }
+    },
+    {
+      "id": "semantic-function-explicit-disabled",
+      "search": {
+        "size": "small",
+        "disabled": true,
+        "variant": "filled",
+        "enterButton": true,
+        "classNames": {
+          "$semantic": "search-classes"
+        },
+        "styles": {
+          "$semantic": "search-styles"
+        }
+      }
+    },
+    {
+      "id": "semantic-function-configured-variant",
+      "providers": [
+        {
+          "inputSearch": {
+            "variant": "underlined",
+            "classNames": {
+              "$semantic": "search-classes"
+            },
+            "styles": {
+              "$semantic": "search-styles"
+            }
+          }
+        }
+      ],
+      "search": {
+        "size": "middle",
+        "disabled": false,
+        "enterButton": "Find"
+      }
+    },
+    {
+      "id": "clone-native-basic",
+      "search": {
+        "size": "small"
+      },
+      "customButton": {
+        "kind": "native",
+        "props": {
+          "className": "own-native",
+          "style": {
+            "color": "rgb(12, 23, 34)",
+            "padding": "3px 9px"
+          }
+        },
+        "children": [
+          "Native"
+        ]
+      }
+    },
+    {
+      "id": "clone-native-own-disabled",
+      "search": {
+        "disabled": false
+      },
+      "customButton": {
+        "kind": "native",
+        "props": {
+          "disabled": true
+        },
+        "children": [
+          "Native"
+        ]
+      }
+    },
+    {
+      "id": "clone-native-search-loading",
+      "search": {
+        "loading": true
+      },
+      "customButton": {
+        "kind": "native",
+        "children": [
+          "Native"
+        ]
+      }
+    },
+    {
+      "id": "clone-native-explicit-enabled",
+      "providers": [
+        {
+          "componentDisabled": true
+        }
+      ],
+      "search": {
+        "disabled": false
+      },
+      "customButton": {
+        "kind": "native",
+        "props": {
+          "disabled": false
+        },
+        "children": [
+          "Native"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-size-overrides-own",
+      "search": {
+        "size": "small"
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "type": "primary",
+          "size": "large",
+          "className": "own-antd",
+          "icon": {
+            "element": "i",
+            "children": [
+              "B"
+            ]
+          },
+          "style": {
+            "color": "rgb(12, 23, 34)"
+          }
+        },
+        "children": [
+          "Custom"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-own-disabled",
+      "search": {
+        "disabled": false
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "disabled": true
+        },
+        "children": [
+          "Custom"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-own-loading",
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "loading": true
+        },
+        "children": [
+          "Custom"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-search-loading",
+      "search": {
+        "loading": true
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "loading": false
+        },
+        "children": [
+          "Custom"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-loading-delay",
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "loading": {
+            "delay": 150,
+            "icon": {
+              "element": "i",
+              "children": [
+                "L"
+              ]
+            }
+          }
+        },
+        "children": [
+          "Custom"
+        ]
+      },
+      "awaitDelay": 220
+    },
+    {
+      "id": "clone-antd-own-semantics-ignore-search",
+      "providers": [
+        {
+          "button": {
+            "classNames": {
+              "root": "button-context-root",
+              "icon": "button-context-icon",
+              "content": "button-context-content"
+            },
+            "styles": {
+              "root": {
+                "color": "rgb(11, 22, 33)"
+              },
+              "icon": {
+                "color": "rgb(21, 32, 43)"
+              }
+            }
+          },
+          "inputSearch": {
+            "classNames": {
+              "root": "ctx-root",
+              "input": "ctx-input",
+              "prefix": "ctx-prefix",
+              "suffix": "ctx-suffix",
+              "clear": "ctx-clear",
+              "count": "ctx-count",
+              "button": {
+                "root": "ctx-button-root",
+                "icon": "ctx-button-icon",
+                "content": "ctx-button-content"
+              }
+            },
+            "styles": {
+              "root": {
+                "color": "rgb(11, 22, 33)"
+              },
+              "input": {
+                "color": "rgb(21, 32, 43)"
+              },
+              "prefix": {
+                "color": "rgb(31, 42, 53)"
+              },
+              "suffix": {
+                "color": "rgb(41, 52, 63)"
+              },
+              "clear": {
+                "color": "rgb(51, 62, 73)"
+              },
+              "count": {
+                "color": "rgb(61, 72, 83)"
+              },
+              "button": {
+                "root": {
+                  "color": "rgb(71, 82, 93)",
+                  "borderColor": "rgb(171, 182, 193)"
+                },
+                "icon": {
+                  "color": "rgb(81, 92, 103)"
+                },
+                "content": {
+                  "color": "rgb(91, 102, 113)"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "search": {
+        "size": "middle",
+        "disabled": false,
+        "enterButton": "Find",
+        "allowClear": true,
+        "showCount": true,
+        "prefix": {
+          "element": "span",
+          "children": [
+            "P"
+          ]
+        },
+        "suffix": {
+          "element": "span",
+          "children": [
+            "S"
+          ]
+        },
+        "classNames": {
+          "root": "local-root",
+          "input": "local-input",
+          "prefix": "local-prefix",
+          "suffix": "local-suffix",
+          "clear": "local-clear",
+          "count": "local-count",
+          "button": {
+            "root": "local-button-root",
+            "icon": "local-button-icon",
+            "content": "local-button-content"
+          }
+        },
+        "styles": {
+          "root": {
+            "backgroundColor": "rgb(241, 242, 243)"
+          },
+          "input": {
+            "fontWeight": 500
+          },
+          "prefix": {
+            "fontWeight": 600
+          },
+          "suffix": {
+            "fontWeight": 500
+          },
+          "clear": {
+            "opacity": 0.7
+          },
+          "count": {
+            "fontWeight": 600
+          },
+          "button": {
+            "root": {
+              "backgroundColor": "rgb(221, 232, 243)"
+            },
+            "icon": {
+              "opacity": 0.8
+            },
+            "content": {
+              "fontWeight": 500
+            }
+          }
+        }
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "icon": {
+            "element": "i",
+            "children": [
+              "B"
+            ]
+          },
+          "classNames": {
+            "root": "own-root",
+            "icon": "own-icon",
+            "content": "own-content"
+          },
+          "styles": {
+            "root": {
+              "color": "rgb(31, 42, 53)"
+            },
+            "icon": {
+              "color": "rgb(41, 52, 63)"
+            },
+            "content": {
+              "fontWeight": 600
+            }
+          }
+        },
+        "children": [
+          "Custom"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-own-semantic-function",
+      "search": {
+        "size": "small",
+        "disabled": false,
+        "classNames": {
+          "$semantic": "search-classes"
+        },
+        "styles": {
+          "$semantic": "search-styles"
+        }
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "type": "primary",
+          "icon": {
+            "element": "i",
+            "children": [
+              "B"
+            ]
+          },
+          "classNames": {
+            "$semantic": "button-classes"
+          },
+          "styles": {
+            "$semantic": "button-styles"
+          }
+        },
+        "children": [
+          "Custom"
+        ]
+      }
+    },
+    {
+      "id": "semantic-dark",
+      "theme": [
+        "dark"
+      ],
+      "providers": [
+        {
+          "inputSearch": {
+            "classNames": {
+              "root": "ctx-root",
+              "input": "ctx-input",
+              "prefix": "ctx-prefix",
+              "suffix": "ctx-suffix",
+              "clear": "ctx-clear",
+              "count": "ctx-count",
+              "button": {
+                "root": "ctx-button-root",
+                "icon": "ctx-button-icon",
+                "content": "ctx-button-content"
+              }
+            },
+            "styles": {
+              "button": {
+                "icon": {
+                  "color": "rgb(221, 232, 243)"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "search": {
+        "enterButton": true,
+        "size": "middle",
+        "disabled": false
+      }
+    },
+    {
+      "id": "semantic-compact",
+      "theme": [
+        "compact"
+      ],
+      "providers": [
+        {
+          "inputSearch": {
+            "classNames": {
+              "root": "ctx-root",
+              "input": "ctx-input",
+              "prefix": "ctx-prefix",
+              "suffix": "ctx-suffix",
+              "clear": "ctx-clear",
+              "count": "ctx-count",
+              "button": {
+                "root": "ctx-button-root",
+                "icon": "ctx-button-icon",
+                "content": "ctx-button-content"
+              }
+            },
+            "styles": {
+              "button": {
+                "root": {
+                  "borderColor": "rgb(91, 102, 113)"
+                },
+                "content": {
+                  "fontWeight": 600
+                }
+              }
+            }
+          }
+        }
+      ],
+      "search": {
+        "enterButton": "Find",
+        "size": "small",
+        "disabled": false
+      }
+    },
+    {
+      "id": "clone-native-rtl",
+      "providers": [
+        {
+          "direction": "rtl"
+        }
+      ],
+      "search": {
+        "size": "small"
+      },
+      "customButton": {
+        "kind": "native",
+        "props": {
+          "className": "rtl-own",
+          "style": {
+            "padding": "2px 6px"
+          }
+        },
+        "children": [
+          "Native"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-custom-prefix",
+      "providers": [
+        {
+          "prefixCls": "custom",
+          "inputSearch": {
+            "variant": "filled"
+          }
+        }
+      ],
+      "search": {
+        "prefixCls": "lookup",
+        "inputPrefixCls": "field"
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "prefixCls": "action",
+          "icon": {
+            "element": "i",
+            "children": [
+              "B"
+            ]
+          },
+          "className": "own-action"
+        },
+        "children": [
+          "Custom"
+        ]
+      }
+    },
+    {
+      "id": "clone-antd-link",
+      "search": {
+        "size": "middle"
+      },
+      "customButton": {
+        "kind": "antd",
+        "props": {
+          "href": "#target",
+          "type": "primary",
+          "icon": {
+            "element": "i",
+            "children": [
+              "B"
+            ]
+          }
+        },
+        "children": [
+          "Link"
+        ]
+      }
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "provider-replacement",
+      "initial": {
+        "providers": [
+          {
+            "variant": "underlined",
+            "inputSearch": {
+              "className": "ctx-search",
+              "style": {
+                "color": "rgb(11, 22, 33)",
+                "backgroundColor": "rgb(240, 241, 242)"
+              },
+              "searchIcon": {
+                "element": "i",
+                "children": [
+                  "CTX"
+                ]
+              },
+              "variant": "filled"
+            }
+          },
+          {
+            "inputSearch": {
+              "className": "inner",
+              "searchIcon": {
+                "element": "i",
+                "children": [
+                  "INNER"
+                ]
+              },
+              "variant": "filled"
+            }
+          }
+        ],
+        "search": {
+          "size": "middle",
+          "disabled": false
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "kept draft"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "underlined",
+                "inputSearch": {
+                  "className": "ctx-search",
+                  "style": {
+                    "color": "rgb(11, 22, 33)",
+                    "backgroundColor": "rgb(240, 241, 242)"
+                  },
+                  "searchIcon": {
+                    "element": "i",
+                    "children": [
+                      "CTX"
+                    ]
+                  },
+                  "variant": "filled"
+                }
+              },
+              {
+                "inputSearch": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "outlined",
+                "inputSearch": {
+                  "variant": "filled",
+                  "searchIcon": {
+                    "element": "i",
+                    "children": [
+                      "NEXT"
+                    ]
+                  }
+                }
+              },
+              {}
+            ]
+          }
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "semantic-disabled-switch",
+      "initial": {
+        "search": {
+          "size": "middle",
+          "disabled": false,
+          "enterButton": true,
+          "classNames": {
+            "$semantic": "search-classes"
+          },
+          "styles": {
+            "$semantic": "search-styles"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "state"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "disabled": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "disabled": false,
+              "variant": "filled"
+            }
+          }
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "semantic-enter-button-switch",
+      "initial": {
+        "search": {
+          "size": "middle",
+          "disabled": false,
+          "classNames": {
+            "$semantic": "search-classes"
+          },
+          "styles": {
+            "$semantic": "search-styles"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "stable"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "enterButton": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "enterButton": "Find"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "enterButton": null
+            }
+          }
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-native-callback-order",
+      "initial": {
+        "customButton": {
+          "kind": "native",
+          "props": {
+            "className": "native-custom"
+          },
+          "children": [
+            "Native"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "focus"
+        },
+        {
+          "op": "mousedown"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-native-own-event-options",
+      "initial": {
+        "customButton": {
+          "kind": "native",
+          "behavior": {
+            "mouseDown": "preventDefault",
+            "click": "both"
+          },
+          "children": [
+            "Native"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "mousedown"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-own-loading-switch",
+      "initial": {
+        "search": {
+          "size": "middle"
+        },
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            }
+          },
+          "children": [
+            "Custom"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "customButton": {
+              "kind": "antd",
+              "props": {
+                "loading": true,
+                "icon": {
+                  "element": "i",
+                  "children": [
+                    "B"
+                  ]
+                }
+              },
+              "children": [
+                "Custom"
+              ]
+            }
+          }
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "enter"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "customButton": {
+              "kind": "antd",
+              "props": {
+                "loading": false,
+                "icon": {
+                  "element": "i",
+                  "children": [
+                    "B"
+                  ]
+                }
+              },
+              "children": [
+                "Custom"
+              ]
+            }
+          }
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-search-loading-clear",
+      "initial": {
+        "search": {
+          "allowClear": true
+        },
+        "customButton": {
+          "kind": "antd",
+          "children": [
+            "Custom"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "loading": true
+            }
+          }
+        },
+        {
+          "op": "enter"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "clear"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "loading": false
+            }
+          }
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-native-disabled-sources",
+      "initial": {
+        "providers": [
+          {
+            "componentDisabled": true
+          }
+        ],
+        "search": {
+          "disabled": false
+        },
+        "customButton": {
+          "kind": "native",
+          "props": {
+            "disabled": false
+          },
+          "children": [
+            "Native"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "customButton": {
+              "kind": "native",
+              "props": {
+                "disabled": true
+              },
+              "children": [
+                "Native"
+              ]
+            }
+          }
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "disabled": true
+            },
+            "customButton": {
+              "kind": "native",
+              "props": {
+                "disabled": false
+              },
+              "children": [
+                "Native"
+              ]
+            }
+          }
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "disabled": false
+            }
+          }
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "form-variant-switch",
+      "initial": {
+        "providers": [
+          {
+            "variant": "filled",
+            "inputSearch": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "form": {
+          "variant": {
+            "$undefined": true
+          }
+        },
+        "search": {
+          "size": "middle",
+          "disabled": false,
+          "enterButton": true,
+          "classNames": {
+            "$semantic": "search-classes"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "form keep"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "form": {
+              "variant": "borderless"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "form": {
+              "variant": {
+                "$undefined": true
+              }
+            }
+          }
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-native-to-antd",
+      "initial": {
+        "customButton": {
+          "kind": "native",
+          "children": [
+            "Native"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "same input"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "customButton": {
+              "kind": "antd",
+              "props": {
+                "type": "primary",
+                "icon": {
+                  "element": "i",
+                  "children": [
+                    "B"
+                  ]
+                }
+              },
+              "children": [
+                "Custom"
+              ]
+            }
+          }
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "customButton": {
+              "kind": "native",
+              "children": [
+                "Native"
+              ]
+            }
+          }
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-semantic-switch",
+      "initial": {
+        "search": {
+          "size": "small",
+          "disabled": false,
+          "classNames": {
+            "$semantic": "search-classes"
+          },
+          "styles": {
+            "$semantic": "search-styles"
+          }
+        },
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "type": "primary",
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            },
+            "classNames": {
+              "$semantic": "button-classes"
+            },
+            "styles": {
+              "$semantic": "button-styles"
+            }
+          },
+          "children": [
+            "Custom"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "disabled": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "search": {
+              "disabled": false,
+              "size": "large"
+            }
+          }
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-own-event-options",
+      "initial": {
+        "search": {
+          "size": "middle"
+        },
+        "customButton": {
+          "kind": "antd",
+          "behavior": {
+            "mouseDown": "both",
+            "click": "both"
+          },
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            }
+          },
+          "children": [
+            "Custom"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "mousedown"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    }
+  ]
+}

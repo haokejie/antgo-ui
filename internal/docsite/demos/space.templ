@@ -1,0 +1,57 @@
+package demos
+import "github.com/haokejie/antgo-ui/components/space"
+import "github.com/haokejie/antgo-ui/components/button"
+import "github.com/haokejie/antgo-ui/content"
+import "github.com/haokejie/antgo-ui/config"
+import antgo "github.com/haokejie/antgo-ui"
+
+templ spaceTemplItems(){
+ @space.New(space.Props{ID:"space-templ"}) {
+  @space.Child() { <span>templ 逻辑项 A</span> }
+  @space.Child() { <a href="/getting-started">逻辑项 B</a> }
+ }
+}
+templ spaceCompactTempl(){
+ @space.Compact(space.CompactProps{ID:"compact-templ",Size:config.Small}) {
+  @space.Child() { @button.New(button.Props{ID:"compact-templ-a"}) { A } }
+  @space.NoCompactStyle() {
+   @space.Child() { @button.New(button.Props{ID:"compact-templ-clear"}) { 显式清空 } }
+  }
+  @space.Child() { @button.New(button.Props{ID:"compact-templ-b",Size:button.Large}) { B } }
+ }
+}
+templ spaceHost(){
+ <div class="space-host">
+  @space.New(space.Props{ID:"space-host"}) { @space.Child() { 宿主字体 } @space.Child() { 不重置 } }
+  @space.Compact(space.CompactProps{ID:"compact-host"}) { @space.Child() { 原样继承 } }
+ </div>
+}
+templ spacePresence(){
+ <div class="space-presence">
+  @space.New(space.Props{ID:"space-presence-zero",Separator:content.Number(0)}) { @space.Child() { A } @space.Child() { B } }
+  @space.New(space.Props{ID:"space-presence-true",Separator:content.Bool(true)}) { @space.Child() { A } @space.Child() { B } }
+  @space.New(space.Props{ID:"space-presence-empty-first",Separator:content.Text("|")}) { @space.Child() {} @space.Child() { A } }
+  @space.New(space.Props{ID:"space-presence-empty-last",Separator:content.Text("|")}) { @space.Child() { A } @space.Child() {} }
+  @space.New(space.Props{ID:"space-value-true"}) { @space.Value(content.Bool(true)) }
+  @space.New(space.Props{ID:"space-value-false"}) { @space.Value(content.Bool(false)) }
+  @space.New(space.Props{ID:"space-value-empty"}) { @space.Value(content.Text("")) }
+  @space.New(space.Props{ID:"space-value-zero"}) { @space.Value(content.Number(0)) }
+  @space.New(space.Props{ID:"space-value-absent"}) { @space.Value(content.Node{}) }
+ </div>
+}
+
+templ spaceAuditCell(label string,body templ.Component){
+ <div class="space-audit-cell"><p>{label}</p>@body</div>
+}
+templ spaceAuditGrid(title string,body templ.Component){
+ <div class="space-audit"><h4>{title}</h4><div class="space-audit-grid">@body</div></div>
+}
+templ spaceAuditDetails(body templ.Component){
+ <details id="space-addon-audit"><summary>展开全部 144 个附加单元状态</summary>@body</details>
+}
+
+templ spaceMixedItems(){
+ @space.Compact(space.CompactProps{ID:"compact-mixed",Size:config.Small},button.New(button.Props{ID:"compact-mixed-first"})) {
+  @antgo.Region("compact-mixed-tail",button.New(button.Props{ID:"compact-mixed-last"}))
+ }
+}

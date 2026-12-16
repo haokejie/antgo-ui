@@ -1,0 +1,211 @@
+{
+  "format": "native-clone-ancestor-input-v1",
+  "profiles": [],
+  "dynamics": [
+    {
+      "id": "clone-antd-ancestor-enabled",
+      "initial": {
+        "search": {},
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            }
+          },
+          "behavior": {},
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-ancestor-own-loading",
+      "initial": {
+        "search": {},
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            },
+            "loading": true
+          },
+          "behavior": {},
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-ancestor-search-loading",
+      "initial": {
+        "search": {
+          "loading": true
+        },
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            }
+          },
+          "behavior": {},
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "enter"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-ancestor-delay-early-late",
+      "initial": {
+        "search": {},
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            },
+            "loading": {
+              "delay": 1000,
+              "icon": {
+                "element": "i",
+                "children": [
+                  "L"
+                ]
+              }
+            }
+          },
+          "behavior": {},
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "click-button"
+        },
+        {
+          "op": "wait",
+          "ms": 1100
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-ancestor-disabled-anchor",
+      "initial": {
+        "search": {},
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            },
+            "href": "#target",
+            "disabled": true
+          },
+          "behavior": {},
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "dispatch-click-button"
+        },
+        {
+          "op": "click-at-button"
+        }
+      ]
+    },
+    {
+      "id": "clone-antd-ancestor-own-stop",
+      "initial": {
+        "search": {},
+        "customButton": {
+          "kind": "antd",
+          "props": {
+            "icon": {
+              "element": "i",
+              "children": [
+                "B"
+              ]
+            }
+          },
+          "behavior": {
+            "click": "both"
+          },
+          "children": [
+            "Own"
+          ]
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    }
+  ],
+  "nativeOnly": true,
+  "productExecuted": false
+}

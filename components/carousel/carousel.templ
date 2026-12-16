@@ -1,0 +1,90 @@
+package carousel
+import "strconv"
+import "strings"
+
+templ template(v view) {
+ <div id={v.ID} class={v.Classes} data-antgo-component="carousel" data-antgo-reset="false" data-antgo-prefix={v.Prefix} data-antgo-carousel-style={v.ID} data-antgo-carousel-owner={v.ID} if v.Consumer {data-antgo-token-consumer="Carousel"} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static">
+  <div class={v.InnerClass} if !v.Native.Unslick {dir="ltr"} data-antgo-carousel-inner data-antgo-semantic-part="inner" data-antgo-semantic-part-owner={v.ID}>@arrow(v,false)<div class="slick-list" data-antgo-carousel-list><div class="slick-track" data-antgo-carousel-track>@slides(v)</div></div>@arrow(v,true)@dots(v)</div>
+  if v.Paging!=nil {
+   <template data-antgo-carousel-dots-source>
+    if len(v.Native.Dots)==0 {
+     @v.Paging
+    }
+   </template>
+   <template data-antgo-carousel-page-source>
+    if v.ExtraPages!=nil {
+     @v.ExtraPages
+    }
+   </template>
+  }
+  if !v.Native.Arrows {
+   if v.PrevArrow!=nil {
+    <template data-antgo-carousel-arrow-source="previous">@v.PrevArrow</template>
+   }
+   if v.NextArrow!=nil {
+    <template data-antgo-carousel-arrow-source="next">@v.NextArrow</template>
+   }
+  }
+  for _, slide := range v.Dormant {
+   <template data-antgo-carousel-dormant>@slideRow(slide)</template>
+  }
+ </div>
+}
+
+templ slides(v view) {
+ for _,slide:=range v.Slides {
+  @slideRow(slide)
+ }
+}
+
+templ slideRow(slide slideView) {
+ <div class={strings.Join(slide.Classes," ")} data-index={strconv.Itoa(slide.Index)} tabindex="-1" aria-hidden={strconv.FormatBool(slide.AriaHidden)} data-antgo-carousel-slide={strconv.Itoa(slide.Index)} data-antgo-carousel-role={string(slide.Role)} data-antgo-carousel-source={strconv.Itoa(slide.SourceIndex)}>
+  if slide.Present {
+   @slideBody(slide)
+  } else {
+   <div></div><template data-antgo-carousel-lazy>@slideBody(slide)</template>
+  }
+ </div>
+}
+
+templ slideBody(slide slideView) {
+ for _,row:=range slide.Rows {
+  <div>
+   for _,item:=range row {
+    <div {item.Attrs...} if item.Class!="" {class={item.Class}} tabindex="-1" data-antgo-carousel-child={strconv.Itoa(item.Index)}>@item.Body</div>
+   }
+  </div>
+ }
+}
+
+templ arrow(v view,next bool) {
+ if v.Native.Arrows {
+  if next && v.NextArrow!=nil {
+   @v.NextArrow
+  } else if !next && v.PrevArrow!=nil {
+   @v.PrevArrow
+  } else {
+  <button type="button" data-role="none" class={"slick-arrow",templ.KV("slick-prev",!next),templ.KV("slick-next",next),templ.KV("slick-disabled",(!next&&v.Native.PreviousDisabled)||(next&&v.Native.NextDisabled))} aria-label={arrowLabel(v,next)} data-antgo-carousel-arrow={arrowName(next)}></button>
+  }
+ }
+}
+
+templ dots(v view) {
+ if v.Paging!=nil {
+  if len(v.Native.Dots)>0 {
+   @v.Paging
+  }
+ } else if len(v.Native.Dots)>0 {
+  <ul class={v.DotsClass} data-antgo-carousel-dots>
+   for i,dot:=range v.Native.Dots {
+    <li class={templ.KV("slick-active",dot.Active)}><button data-antgo-carousel-dot={strconv.Itoa(i)}>{strconv.Itoa(i+1)}</button></li>
+   }
+  </ul>
+ }
+}
+
+templ pageItems(items []templ.Component, start int, visible []dot) {
+ for i,item:=range items {
+  <li data-antgo-carousel-page={strconv.Itoa(start+i)} class={templ.KV("slick-active",start+i<len(visible)&&visible[start+i].Active)}>@item</li>
+ }
+}

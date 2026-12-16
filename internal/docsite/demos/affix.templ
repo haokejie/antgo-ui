@@ -1,0 +1,13 @@
+package demos
+
+templ affixDemoFrame(kind, title string) {
+ <iframe class={"affix-demo-frame", "affix-demo-frame-"+kind} src={"/components/affix?frame="+kind+"&csp=strict"} title={title}></iframe>
+}
+
+templ affixDemoSurface(body templ.Component) {
+ <div class="affix-demo-surface">@body</div>
+}
+
+templ AffixAuditHead(nonce string) {
+ <style nonce={nonce}>html:root{font:16px "Times New Roman";color:#000}body{margin:8px}#affix79-region{font:inherit;color:inherit}.native-root{margin:13px;padding:9px;line-height:3;color:rgb(1,2,3)}</style>
+}

@@ -1,0 +1,15 @@
+package affix
+
+templ template(v view) {
+ <div {v.Props.Attrs...} id={v.ID} class={v.Props.Class} data-antgo-component="affix" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-reset="false" data-antgo-css-var-caller={v.Props.Class} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static">
+  if v.Track {
+   <div data-antgo-affix-track="">@fixedContent(v)</div>
+  } else {
+   @fixedContent(v)
+  }
+ </div>
+}
+
+templ fixedContent(v view) {
+ <div id={v.ID+"-fixed"} data-antgo-affix-fixed="true" class="">@v.Content</div>
+}

@@ -1,0 +1,20 @@
+package space
+
+templ template(v view) {
+ <div id={v.ID} class={v.CSSVar,v.Classes,v.Hash} data-antgo-component="space" data-antgo-space-kind={v.Kind} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-space-orientation={v.Orientation} data-antgo-space-align={v.Props.Align} data-antgo-space-row={v.Row} data-antgo-space-col={v.Col} data-antgo-space-rtl={boolText(v.Direction=="rtl"&&v.Kind!="addon")} data-antgo-space-size={v.AddonSize} data-antgo-space-variant={v.Variant} data-antgo-space-status={v.Status} data-antgo-space-disabled={boolText(v.Disabled)} data-antgo-space-block={boolText(v.Block)} if v.Kind!="addon" { data-antgo-reset="false" } {v.Attrs...}>
+  if v.Kind=="space" {
+   for _,item:=range v.Items {
+    <div class={v.Prefix+"-item",v.Semantics.ClassNames["item"]} data-antgo-semantic-part="item" data-antgo-reset="false">@item.Body</div>
+    if item.HasSeparator {
+     if item.BareSeparator {
+      @item.Separator
+     } else {
+      <span class={v.Prefix+"-item-separator",v.Semantics.ClassNames["separator"]} data-antgo-semantic-part="separator" data-antgo-reset="false">@item.Separator</span>
+     }
+    }
+   }
+  } else {
+   @v.Content
+  }
+ </div>
+}

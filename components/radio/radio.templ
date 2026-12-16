@@ -1,0 +1,18 @@
+package radio
+import "github.com/haokejie/antgo-ui/internal/protocol"
+
+templ template(v view){
+ <label id={v.RootID} class={v.Classes,v.Hash,v.CSSVar,v.BasePrefix+"-css-var"} data-antgo-component="radio" data-antgo-radio-kind="item" data-antgo-radio-base={v.BaseClasses} data-antgo-css-var-caller={v.BaseClasses} data-antgo-prefix={v.BasePrefix} data-antgo-theme={v.Theme} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-semantic-owner={v.RootID} data-antgo-semantic-state={v.Semantics.Key} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-reset="false" if v.HasTitle {title={v.Title}} {v.FieldRoot...}>
+  <span id={v.HolderID} class={v.Prefix,templ.KV("ant-wave-target",!v.ConfigButton()),templ.KV(v.Prefix+"-checked",v.Checked),templ.KV(v.Prefix+"-disabled",v.Disabled),v.Semantics.ClassNames["icon"]} data-antgo-part="radio-holder" data-antgo-semantic-part="icon" data-antgo-semantic-part-owner={v.RootID}>
+   <input id={v.ID} class={v.Prefix+"-input"} type="radio" data-antgo-part="radio-input" checked?={v.Checked} disabled?={v.Disabled} autofocus?={v.Props.AutoFocus} required?={v.Props.Required}
+    if v.HasName {name={v.Name}}
+    if v.HasValue {value={v.NativeValue}}
+    {v.Props.Attrs...}/>
+  </span>
+  @v.Label
+ </label>
+}
+
+templ labelTemplate(id,prefix string,s protocol.SemanticState,body templ.Component){
+ <span class={prefix+"-label",s.ClassNames["label"]} data-antgo-part="radio-label" data-antgo-semantic-part="label" data-antgo-semantic-part-owner={id}>@body</span>
+}

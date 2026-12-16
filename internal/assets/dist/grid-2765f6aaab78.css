@@ -1,0 +1,6 @@
+/*! AntGo UI; adapted from Ant Design 6.6.7 Grid. MIT; see THIRD_PARTY_NOTICES.md. */
+[data-antgo-component="grid"]:where(:not([data-antgo-grid-kind="observer"])){font-family:var(--ant-font-family);font-size:var(--ant-font-size);box-sizing:border-box}
+[data-antgo-component="grid"]::before,[data-antgo-component="grid"]::after{box-sizing:border-box}
+[data-antgo-component="grid"]:where([data-antgo-grid-kind="row"]){display:flex;flex-flow:row wrap;min-width:0}
+[data-antgo-component="grid"]:where([data-antgo-grid-kind="row"])::before,[data-antgo-component="grid"]:where([data-antgo-grid-kind="row"])::after{display:flex}
+[data-antgo-component="grid"]:where([data-antgo-grid-kind="col"]){position:relative;max-width:100%;min-height:1px}

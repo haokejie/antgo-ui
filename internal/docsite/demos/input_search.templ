@@ -1,0 +1,27 @@
+package demos
+
+import "github.com/haokejie/antgo-ui/components/input"
+import "github.com/haokejie/antgo-ui/state"
+
+templ inputSearchTempl() {
+ @input.Search(input.SearchProps{Props: input.Props{ID:"search-templ",Placeholder:"templ 搜索",Attrs:templ.Attributes{"aria-label":"templ 搜索"}},EnterButton:true})
+}
+
+templ inputSearchAuditTemplate(body templ.Component) {
+ <div id="native-host">@body</div>
+ <div hidden>@input.New(input.Props{ID:"search-report",Bind:state.Bind(state.New("search-report","尚未搜索")),ReadOnly:true})</div>
+}
+
+templ InputSearchAuditHead(nonce string) {
+ <style nonce={nonce}>html:root{font:16px "Times New Roman";color:#000}body{margin:8px}#native-host{width:600px}#native-host>#search70-region,#native-host #search71-region{font:inherit;color:inherit}</style>
+}
+
+templ search71AuditTemplate(body,drivers,report templ.Component) {
+ <div id="native-host">@body</div>
+ <div hidden>@drivers @report</div>
+}
+
+templ search70AuditTemplate(body,drivers templ.Component) {
+ @inputSearchAuditTemplate(body)
+ <div hidden>@drivers</div>
+}

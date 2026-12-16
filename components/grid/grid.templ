@@ -1,0 +1,9 @@
+package grid
+
+templ template(v view) {
+ if v.Kind=="observer" {
+  <template id={v.ID} data-antgo-component="grid" data-antgo-state-key={v.StateKey} data-antgo-grid-kind={v.Kind} data-antgo-grid-observer="true" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config}></template>
+ } else {
+  <div id={v.ID} class={v.CSSVar,v.Class} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class} data-antgo-component="grid" data-antgo-state-key={v.StateKey} data-antgo-grid-kind={v.Kind} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-reset="false" data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} if v.Kind=="row" { data-antgo-grid-observer="true" data-antgo-grid-row={v.ID} } if v.Kind=="col" { data-antgo-grid-column={v.ID} } {v.Attrs...}>@v.Children</div>
+ }
+}

@@ -1,0 +1,297 @@
+package datepicker
+
+import "github.com/haokejie/antgo-ui/date"
+import "fmt"
+
+templ template(v view) {
+ <div {v.rootAttrs()...}>
+  if v.HasPrefix {
+   <div class={v.Prefix+"-prefix",v.State.ClassNames["prefix"]} data-antgo-semantic-part="prefix" data-antgo-semantic-part-owner={v.Root}>@v.PrefixNode</div>
+  }
+  if v.Range {
+   @rangeSelector(v)
+  } else if v.Multiple {
+   @multipleSelector(v)
+  } else {
+ <div class={v.Prefix+"-input"} data-antgo-part="datepicker-input-holder">
+   @nativeTemplate(v)
+   if v.HasSuffix {
+    @suffixTemplate(v)
+   }
+   if v.AllowClear && v.ClearVisible {
+    @clearTemplate(v)
+   }
+  </div>
+  }
+ </div><template data-antgo-datepicker-sources={v.Root}>
+  for _,s:=range v.Sources {
+   <template data-antgo-datepicker-source={s.Name}>@s.Content</template>
+  }
+ </template>
+}
+
+templ nativeTemplate(v view) {
+ if v.InputComponent != nil {
+  @v.customInput(v.nativeAttrs())
+ } else {
+  <input {v.nativeAttrs()...}/>
+ }
+}
+
+templ suffixTemplate(v view) {
+ <span class={v.Prefix+"-suffix",v.State.ClassNames["suffix"]} data-antgo-part="datepicker-suffix" data-antgo-semantic-part-owner={v.Root}>@v.SuffixNode@v.Feedback</span>
+}
+
+templ clearTemplate(v view) {
+ <button type="button" aria-label={v.ClearLabel} class={v.Prefix+"-clear",v.State.ClassNames["suffix"]} data-antgo-part="datepicker-clear" data-antgo-semantic-part="suffix" data-antgo-semantic-part-owner={v.Root}>@v.ClearIcon</button>
+}
+
+templ panelTemplate(v panelView) {
+ <div class={v.Prefix+"-panel-container",templ.KV(v.Prefix+"-date-panel-container",!v.TimeOnly&&!v.ShowTime),templ.KV(v.Prefix+"-time-panel-container",v.TimeOnly),templ.KV(v.Prefix+"-datetime-panel-container",!v.TimeOnly&&v.ShowTime),v.State.ClassNames["popup.container"]} tabindex="-1" data-antgo-part="datepicker-container" data-antgo-semantic-part="popup.container" data-antgo-semantic-part-owner={v.Owner}>
+  <div class={v.Prefix+"-panel-layout"}>@presetPanel(v)<div>
+   @panelNode(v)
+   @panelFooter(v)
+  </div></div>
+ </div>
+}
+
+templ presetPanel(v panelView) {
+ if len(v.Presets) > 0 {
+  <div class={v.Prefix+"-presets"}><ul>
+   for index, label := range v.Presets {
+    <li role="button" tabindex="0" data-antgo-datepicker-preset={fmt.Sprint(index)}>@label</li>
+   }
+  </ul></div>
+ }
+}
+
+templ panelHeader(v panelView) {
+ <div class={v.Prefix+"-header",v.State.ClassNames["popup.header"]} data-antgo-semantic-part="popup.header" data-antgo-semantic-part-owner={v.Owner}>
+  for _,a:=range v.Actions {
+   if a.Key=="superPrev" || a.Key=="prev" {
+ @headerAction(v,a)
+ }
+  }
+  <div class={v.Prefix+"-header-view"}>
+   for _,h:=range v.Views {
+    if h.Mode!=nil {
+ <button type="button" tabindex="-1" {headerViewAttrs(h)...} class={v.Prefix+"-"+h.Key+"-btn"} data-antgo-datepicker-view={h.Key}>{h.Text}</button>
+ } else {
+ {h.Text}
+ }
+   }
+  </div>
+  for _,a:=range v.Actions {
+   if a.Key=="next" || a.Key=="superNext" {
+ @headerAction(v,a)
+ }
+  }
+ </div>
+}
+
+templ headerAction(v panelView,a nativeHeaderAction) {
+ <button type="button" tabindex="-1" {headerActionAttrs(a)...} class={v.Prefix+"-header-"+actionName(a.Key)+"-btn",templ.KV(v.Prefix+"-header-"+actionName(a.Key)+"-btn-disabled",a.Disabled)} disabled?={a.Disabled} data-antgo-datepicker-header={a.Key}>
+ if v.Navigation[a.Key]!=nil {
+   @v.Navigation[a.Key]
+ } else {
+   <span class={v.Prefix+"-"+actionName(a.Key)+"-icon"}></span>
+ }
+ </button>
+}
+
+templ tableHead(headers []headerCellView) {
+ <thead><tr>
+  for _,h:=range headers {
+ <th>
+  if h.LabelMarker!="" {
+   <span data-antgo-datepicker-header-label={h.LabelMarker}>{h.Text}</span>
+  } else {
+   {h.Text}
+  }
+ </th>
+ }
+ </tr></thead>
+}
+
+templ originTemplate(prefix,text string) {
+ <div class={prefix+"-cell-inner"}>{text}</div>
+}
+
+templ feedbackTemplate(owner,initial string,child templ.Component) {
+ <span data-antgo-part="form-feedback" data-antgo-feedback-owner={owner} aria-hidden="true" inert hidden?={initial==""}>@child</span>
+}
+
+ templ datePanel(v panelView) {
+    <div class={v.ClassName} data-antgo-datepicker-panel-type={v.Type} data-antgo-datepicker-date-panel>
+     @panelHeader(v)
+     <div class={v.Prefix+"-body",v.State.ClassNames["popup.body"]} data-antgo-semantic-part="popup.body" data-antgo-semantic-part-owner={v.Owner}>
+      <table class={v.Prefix+"-content",v.State.ClassNames["popup.content"]} data-antgo-semantic-part="popup.content" data-antgo-semantic-part-owner={v.Owner}>
+       if len(v.HeaderCells)>0 {
+        @tableHead(v.HeaderCells)
+       }
+       <tbody>
+        for _,row:=range v.Rows {
+         <tr data-antgo-datepicker-row={row.Key} if row.ClassName!="" {class={row.ClassName}}>
+          if row.Week!=nil {
+           <td class={row.Week.ClassName} data-antgo-datepicker-cell={row.Week.Key} data-antgo-datepicker-value={string(row.Week.Value)}>@originTemplate(v.Prefix,row.Week.Text)</td>
+          }
+          for _,cell:=range row.Cells {
+           <td {cell.attrs()...}>@cell.Content</td>
+          }
+         </tr>
+        }
+       </tbody>
+      </table>
+     </div>
+    </div>
+}
+
+templ timePanel(v panelView) {
+ <div class={v.Prefix+"-time-panel"} data-antgo-datepicker-time-panel>
+  if !v.TimeOnly {
+   <div class={v.Prefix+"-header",v.State.ClassNames["popup.header"]} data-antgo-semantic-part="popup.header" data-antgo-semantic-part-owner={v.Owner}><div class={v.Prefix+"-header-view"} data-antgo-datepicker-time-header>{v.Time.HeaderText}</div></div>
+  }
+  <div class={v.Prefix+"-content",v.State.ClassNames["popup.content"]} data-antgo-semantic-part="popup.content" data-antgo-semantic-part-owner={v.Owner}>
+   for _,column:=range v.Time.Columns {
+    <ul class={v.Prefix+"-time-panel-column"} data-type={column.Type} data-antgo-datepicker-time-column={column.Type}>
+     for _,unit:=range column.Units {
+      <li class={v.Prefix+"-time-panel-cell",v.State.ClassNames["popup.item"],templ.KV(v.Prefix+"-time-panel-cell-selected",unit.Selected),templ.KV(v.Prefix+"-time-panel-cell-disabled",unit.Disabled)} data-value={timeValueText(unit.Value)} data-antgo-datepicker-time-unit={string(unit.Value)} data-antgo-datepicker-time-key={unit.Key} data-antgo-semantic-part="popup.item" data-antgo-semantic-part-owner={v.Owner}>@unit.Content</li>
+     }
+    </ul>
+   }
+  </div>
+ </div>
+}
+
+templ timeOriginTemplate(prefix,text string) {
+ <div class={prefix+"-time-panel-cell-inner"}>{text}</div>
+}
+
+templ multipleSelector(v view) {
+ <div class={v.Prefix+"-selector"} data-antgo-datepicker-selector>
+  <div class={v.Prefix+"-selection-overflow"} data-antgo-datepicker-overflow>
+   for _,tag:=range v.Tags {
+    <div {tag.overflowAttrs()...}>@tag.Content</div>
+   }
+   if v.TagRest!=nil {
+    <div {v.restAttrs()...}>@defaultTag(v.Prefix,*v.TagRest,date.Value{},false,v.RemoveIcon)</div>
+   }
+  </div>
+  if len(v.Text)==0 {
+   <span class={v.Prefix+"-selection-placeholder"} data-antgo-datepicker-placeholder>{v.Placeholder}</span>
+  }
+ </div>
+ @multipleInput(v)
+ if v.HasSuffix {
+ @suffixTemplate(v)
+ }
+ if v.AllowClear&&v.ClearVisible {
+ @clearTemplate(v)
+ }
+}
+
+templ defaultTag(prefix,label string,value date.Value,closable bool,removeIcon templ.Component) {
+ <span class={prefix+"-selection-item"} title={label}>
+  @tagLabel(prefix,label)
+  if closable {
+   @tagClose(prefix,value,removeIcon)
+  }
+ </span>
+}
+
+templ multipleInput(v view) {
+ if v.InputComponent != nil {
+  @v.customInput(v.multipleInputAttrs())
+ } else {
+  <input class={v.Prefix+"-multiple-input"} value={v.Text} readonly autofocus?={v.AutoFocus} data-antgo-datepicker-multiple-input/>
+ }
+}
+templ tagLabel(prefix,label string) {
+ <span class={prefix+"-selection-item-content"}>{label}</span>
+}
+templ tagClose(prefix string,value date.Value,removeIcon templ.Component) {
+ <span class={prefix+"-selection-item-remove"} data-antgo-datepicker-tag-remove={tagValue(value)}>@removeIcon</span>
+}
+
+
+templ panelNode(v panelView) {
+ if v.Component != nil {
+  @v.customPanel()
+ } else {
+  <div {v.nativeAttrs()...}>@panelBody(v)</div>
+ }
+}
+
+templ panelBody(v panelView) {
+    if v.Time!=nil && !v.TimeOnly {
+     <div class={v.Prefix+"-datetime-panel"} data-antgo-datepicker-datetime>
+      @datePanel(v)
+      @timePanel(v)
+     </div>
+    } else if v.TimeOnly {
+     @timePanel(v)
+    } else {
+     @datePanel(v)
+    }
+}
+
+templ panelFooter(v panelView) {
+   if v.Footer!=nil || v.ShowNow || v.NeedConfirm {
+    <div class={v.Prefix+"-footer",v.State.ClassNames["popup.footer"]} data-antgo-semantic-part="popup.footer" data-antgo-semantic-part-owner={v.Owner}>
+     if v.Footer!=nil {
+ <div class={v.Prefix+"-footer-extra"} data-antgo-part="datepicker-extra-footer">@v.Footer</div>
+ }
+     if v.ShowNow || v.NeedConfirm {
+      <ul class={v.Prefix+"-ranges"}>
+       if v.ShowNow {
+ <li class={v.Prefix+"-now"}><a class={v.Prefix+"-now-btn"} aria-disabled="false" data-antgo-part="datepicker-now">{v.Today}</a></li>
+ }
+       if v.NeedConfirm {
+ <li class={v.Prefix+"-ok"}>@v.OK</li>
+ }
+      </ul>
+     }
+    </div>
+   }
+}
+
+templ rangePanelTemplate(v panelView, panels []panelView) {
+ <div class={v.Prefix+"-range-wrapper",v.Prefix+"-"+func()string{if v.TimeOnly{return "time"};return "date"}()+"-range-wrapper"}><div class={v.Prefix+"-range-arrow"}></div><div class={v.Prefix+"-panel-container",templ.KV(v.Prefix+"-date-panel-container",!v.TimeOnly&&!v.ShowTime),templ.KV(v.Prefix+"-time-panel-container",v.TimeOnly),templ.KV(v.Prefix+"-datetime-panel-container",!v.TimeOnly&&v.ShowTime),v.State.ClassNames["popup.container"]} tabindex="-1" data-antgo-part="datepicker-container" data-antgo-semantic-part="popup.container" data-antgo-semantic-part-owner={v.Owner}>
+ <div class={v.Prefix+"-panel-layout"}>@presetPanel(v)<div>
+  if len(panels)>1 {
+   <div class={v.Prefix+"-panels"}>
+    for _,panel:=range panels {
+ @panelNode(panel)
+ }
+   </div>
+  } else if len(panels)==1 {
+ @panelNode(panels[0])
+ }
+  @panelFooter(v)
+ </div></div>
+ </div></div>
+}
+
+templ rangeSelector(v view) {
+ @rangeInput(v,0)<div class={v.Prefix+"-range-separator"}>@v.Separator</div>@rangeInput(v,1)<div class={v.Prefix+"-active-bar"} data-antgo-datepicker-active-bar></div>
+ if v.HasSuffix {
+ @suffixTemplate(v)
+ }
+ if v.AllowClear&&v.ClearVisible {
+ @clearTemplate(v)
+ }
+}
+
+templ rangeInput(v view,i int) {
+ <div class={v.Prefix+"-input",v.Prefix+"-input-"+[]string{"start","end"}[i],templ.KV(v.Prefix+"-input-active",v.RangeInputs[i].Active),templ.KV(v.Prefix+"-input-placeholder",v.RangeInputs[i].Helped)} data-antgo-datepicker-range-holder={fmt.Sprint(i)}>
+  if v.InputComponent != nil {
+   @v.customInput(v.rangeInputAttrs(i))
+  } else {
+   <input {v.rangeInputAttrs(i)...}/>
+  }
+ </div>
+}
+
+templ rangeSeparator(prefix string,hidden bool,child templ.Component) {
+ <span class={prefix+"-separator"} if hidden { aria-hidden="true" }>@child</span>
+}

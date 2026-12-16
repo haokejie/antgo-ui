@@ -1,0 +1,956 @@
+{
+  "factory": "factory.cjs",
+  "profiles": [
+    {
+      "id": "outlined-idle",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ]
+      },
+      "state": "idle",
+      "interaction": "none"
+    },
+    {
+      "id": "outlined-hover",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ]
+      },
+      "state": "hover",
+      "interaction": "hover-root"
+    },
+    {
+      "id": "outlined-keyboard-focus-visible",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ]
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "outlined-pointer-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ]
+      },
+      "state": "pointer-focus",
+      "interaction": "pointer-input-click"
+    },
+    {
+      "id": "outlined-disabled-hover",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "input": {
+          "disabled": true
+        }
+      },
+      "state": "disabled-hover",
+      "interaction": "hover-root"
+    },
+    {
+      "id": "outlined-error-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "input": {
+          "status": "error"
+        }
+      },
+      "state": "error-focus",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "outlined-warning-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "input": {
+          "status": "warning"
+        }
+      },
+      "state": "warning-focus",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "borderless-idle",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      },
+      "state": "idle",
+      "interaction": "none"
+    },
+    {
+      "id": "borderless-hover",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      },
+      "state": "hover",
+      "interaction": "hover-root"
+    },
+    {
+      "id": "borderless-keyboard-focus-visible",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "borderless-pointer-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ]
+      },
+      "state": "pointer-focus",
+      "interaction": "pointer-input-click"
+    },
+    {
+      "id": "borderless-disabled-hover",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "input": {
+          "disabled": true
+        }
+      },
+      "state": "disabled-hover",
+      "interaction": "hover-root"
+    },
+    {
+      "id": "borderless-error-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "input": {
+          "status": "error"
+        }
+      },
+      "state": "error-focus",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "borderless-warning-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "input": {
+          "status": "warning"
+        }
+      },
+      "state": "warning-focus",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "filled-idle",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      },
+      "state": "idle",
+      "interaction": "none"
+    },
+    {
+      "id": "filled-hover",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      },
+      "state": "hover",
+      "interaction": "hover-root"
+    },
+    {
+      "id": "filled-keyboard-focus-visible",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "filled-pointer-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ]
+      },
+      "state": "pointer-focus",
+      "interaction": "pointer-input-click"
+    },
+    {
+      "id": "filled-disabled-hover",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "input": {
+          "disabled": true
+        }
+      },
+      "state": "disabled-hover",
+      "interaction": "hover-root"
+    },
+    {
+      "id": "filled-error-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "input": {
+          "status": "error"
+        }
+      },
+      "state": "error-focus",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "filled-warning-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "input": {
+          "status": "warning"
+        }
+      },
+      "state": "warning-focus",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "underlined-idle",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      },
+      "state": "idle",
+      "interaction": "none"
+    },
+    {
+      "id": "underlined-hover",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      },
+      "state": "hover",
+      "interaction": "hover-root"
+    },
+    {
+      "id": "underlined-keyboard-focus-visible",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "underlined-pointer-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      },
+      "state": "pointer-focus",
+      "interaction": "pointer-input-click"
+    },
+    {
+      "id": "underlined-disabled-hover",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "input": {
+          "disabled": true
+        }
+      },
+      "state": "disabled-hover",
+      "interaction": "hover-root"
+    },
+    {
+      "id": "underlined-error-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "input": {
+          "status": "error"
+        }
+      },
+      "state": "error-focus",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "underlined-warning-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "input": {
+          "status": "warning"
+        }
+      },
+      "state": "warning-focus",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "borderless-small-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "input": {
+          "size": "small"
+        }
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "borderless-large-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "input": {
+          "size": "large"
+        }
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "underlined-small-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "input": {
+          "size": "small"
+        }
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "underlined-large-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "input": {
+          "size": "large"
+        }
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "dark-outlined-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "theme": "dark"
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "dark-borderless-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "theme": "dark"
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "dark-filled-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "theme": "dark"
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "dark-underlined-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "theme": "dark"
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "compact-outlined-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "theme": "compact"
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "compact-borderless-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "theme": "compact"
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "compact-filled-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "theme": "compact"
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "compact-underlined-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "theme": "compact"
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "rtl-borderless-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless",
+              "direction": "rtl"
+            }
+          }
+        ]
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "rtl-underlined-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined",
+              "direction": "rtl"
+            }
+          }
+        ]
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "custom-tokens-outlined-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "themeConfig": {
+          "token": {
+            "colorPrimary": "#654321",
+            "lineWidth": 2
+          },
+          "components": {
+            "Input": {
+              "activeBg": "#fef9e7",
+              "activeBorderColor": "#654321",
+              "activeShadow": "0 0 0 3px rgba(101,67,33,.2)",
+              "hoverBg": "#faf3e0",
+              "hoverBorderColor": "#996633",
+              "paddingBlockSM": 2,
+              "paddingBlockLG": 9
+            }
+          }
+        }
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "custom-tokens-borderless-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "themeConfig": {
+          "token": {
+            "colorPrimary": "#654321",
+            "lineWidth": 2
+          },
+          "components": {
+            "Input": {
+              "activeBg": "#fef9e7",
+              "activeBorderColor": "#654321",
+              "activeShadow": "0 0 0 3px rgba(101,67,33,.2)",
+              "hoverBg": "#faf3e0",
+              "hoverBorderColor": "#996633",
+              "paddingBlockSM": 2,
+              "paddingBlockLG": 9
+            }
+          }
+        }
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "custom-tokens-filled-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "themeConfig": {
+          "token": {
+            "colorPrimary": "#654321",
+            "lineWidth": 2
+          },
+          "components": {
+            "Input": {
+              "activeBg": "#fef9e7",
+              "activeBorderColor": "#654321",
+              "activeShadow": "0 0 0 3px rgba(101,67,33,.2)",
+              "hoverBg": "#faf3e0",
+              "hoverBorderColor": "#996633",
+              "paddingBlockSM": 2,
+              "paddingBlockLG": 9
+            }
+          }
+        }
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "custom-tokens-underlined-keyboard",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "themeConfig": {
+          "token": {
+            "colorPrimary": "#654321",
+            "lineWidth": 2
+          },
+          "components": {
+            "Input": {
+              "activeBg": "#fef9e7",
+              "activeBorderColor": "#654321",
+              "activeShadow": "0 0 0 3px rgba(101,67,33,.2)",
+              "hoverBg": "#faf3e0",
+              "hoverBorderColor": "#996633",
+              "paddingBlockSM": 2,
+              "paddingBlockLG": 9
+            }
+          }
+        }
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "bare-outlined-keyboard-focus-visible",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "affix": false
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "bare-outlined-pointer-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "outlined"
+            }
+          }
+        ],
+        "affix": false
+      },
+      "state": "pointer-focus",
+      "interaction": "pointer-input-click"
+    },
+    {
+      "id": "bare-borderless-keyboard-focus-visible",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "affix": false
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "bare-borderless-pointer-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "borderless"
+            }
+          }
+        ],
+        "affix": false
+      },
+      "state": "pointer-focus",
+      "interaction": "pointer-input-click"
+    },
+    {
+      "id": "bare-filled-keyboard-focus-visible",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "affix": false
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "bare-filled-pointer-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "filled"
+            }
+          }
+        ],
+        "affix": false
+      },
+      "state": "pointer-focus",
+      "interaction": "pointer-input-click"
+    },
+    {
+      "id": "bare-underlined-keyboard-focus-visible",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "affix": false
+      },
+      "state": "keyboard-focus-visible",
+      "interaction": "keyboard-Tab"
+    },
+    {
+      "id": "bare-underlined-pointer-focus",
+      "factoryInput": {
+        "layers": [
+          {
+            "kind": "provider",
+            "props": {
+              "variant": "underlined"
+            }
+          }
+        ],
+        "affix": false
+      },
+      "state": "pointer-focus",
+      "interaction": "pointer-input-click"
+    }
+  ],
+  "idlePreviousSourceReferences": {
+    "outlined": "oracle/variants.json#global-outlined",
+    "borderless": "oracle/variants.json#global-borderless",
+    "filled": "oracle/variants.json#global-filled",
+    "underlined": "oracle/variants.json#global-underlined"
+  },
+  "note": "Existing idle data remains authoritative and immutable. This supplement observes all CSSOM keys including outline-offset and finite transition handshakes not captured by old selected-key schema."
+}

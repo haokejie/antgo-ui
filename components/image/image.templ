@@ -1,0 +1,31 @@
+package image
+
+templ rootTemplate(v view) {
+ if v.Group {
+  <template id={v.ID} data-antgo-component="image" data-antgo-image-source={v.ID} data-antgo-token-consumer="Image" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey}>@v.Bank</template>
+ } else if v.Progress {
+  <div class={v.RootBase,v.Hash,v.CSSVar} data-antgo-image-style="true" data-antgo-image-progress={v.ID} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.RootBase} data-antgo-css-var-caller={v.RootBase} data-antgo-image-baseclass={v.RootBase} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="false" data-antgo-reset="false" if v.Percent!=nil {role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressNumber(v)} aria-label={progressValue(v)}} if v.Percent==nil {aria-busy="true"}>@v.Body</div><template id={v.ID} data-antgo-component="image" data-antgo-image-source={v.ID} data-antgo-token-consumer="Image" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey}></template>
+ } else {
+  <div id={v.ID} class={v.RootBase,v.Hash,v.CSSVar,templ.KV(v.State.ClassNames["root"],!v.Progress)} data-antgo-component="image" data-antgo-token-consumer="Image" data-antgo-image-style="true" data-antgo-image-progress={v.Progress} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.RootBase} data-antgo-css-var-caller={v.RootBase} data-antgo-image-baseclass={v.RootBase} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="false" data-antgo-reset="false" if v.Progress && v.Percent!=nil {role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressNumber(v)} aria-label={progressValue(v)}} if v.Progress && v.Percent==nil {aria-busy="true"} {v.Attrs...}>@v.Body</div><template data-antgo-image-bank={v.ID}>@v.Bank</template>
+ }
+}
+
+templ sourceTemplate(attrs templ.Attributes,body templ.Component){<template {attrs...}>@body</template>}
+templ imgTemplate(v view){<img class={v.ImageBase,v.State.ClassNames["image"]} data-antgo-image-img={v.ID} data-antgo-image-baseclass={v.ImageBase} data-antgo-semantic-part="image" data-antgo-semantic-part-owner={v.ID} {v.ImageAttrs...}/>}
+templ placeholderTemplate(v view,body templ.Component){<div class={v.Prefix+"-placeholder"} aria-hidden="true" data-antgo-image-placeholder={v.ID}>@body</div>}
+templ coverTemplate(v view,placement string,body templ.Component){<div class={v.Prefix+"-cover",v.Prefix+"-cover-"+placement,v.State.ClassNames["cover"]} data-antgo-semantic-part="cover" data-antgo-semantic-part-owner={v.ID}>@body</div>}
+templ progressTemplate(v view,body templ.Component){@progressStatus(v)<div class={v.Prefix+"-progress-ink-1"}></div><div class={v.Prefix+"-progress-ink-2"}></div><div class={v.Prefix+"-progress-content"} data-antgo-semantic-part="placeholder.progress.content" data-antgo-semantic-part-owner={v.ID}>@body</div>}
+templ progressStatus(v view) {
+ if v.Percent==nil {
+  <span role="status" aria-live="polite" data-antgo-image-status={v.ID}>Loading</span>
+ }
+}
+templ progressRail(v view){<div class={v.Prefix+"-progress-rail"} data-antgo-semantic-part="placeholder.progress.rail" data-antgo-semantic-part-owner={v.ID}></div>}
+templ progressIndicator(v view) {
+ if v.Percent!=nil {
+  <div class={v.Prefix+"-progress-indicator"} data-antgo-semantic-part="placeholder.progress.indicator" data-antgo-semantic-part-owner={v.ID}>{progressValue(v)}</div>
+ }
+}
+templ previewImage(v view){<img class={v.PreviewPrefix+"-img"} data-antgo-image-preview-img={v.ID}/>}
+templ actionsTemplate(v view,iconPrefix string){<div class={v.PreviewPrefix+"-actions"} data-antgo-semantic-part="actions" data-antgo-semantic-part-owner={v.ID+"-preview"}>@actions(v,iconPrefix)</div>}
+templ actionTemplate(v view,action string,icon templ.Component){<button type="button" class={v.PreviewPrefix+"-actions-action",v.PreviewPrefix+"-actions-action-"+action} aria-label={action} data-antgo-image-action={action}>@icon</button>}

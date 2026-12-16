@@ -1,0 +1,29 @@
+package tag
+
+import "fmt"
+
+templ template(v view) {
+ if v.HasHref {
+  <a if !v.Disabled {href={templ.SafeURL(v.Href)}} if v.Disabled {aria-disabled="true"} target={v.Target} id={v.ID} class={v.CSSVar,v.Classes,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-component="tag" data-antgo-tag-kind={v.Kind} data-antgo-tag-variant={v.Variant} data-antgo-tag-color={v.Color} data-antgo-tag-disabled={fmt.Sprint(v.Disabled)} data-antgo-tag-checked={fmt.Sprint(v.Checked)} data-antgo-tag-hidden="false" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false" lang={v.Lang} {v.Attrs...}>@tagBody(v)</a>
+ } else {
+  <span id={v.ID} class={v.CSSVar,v.Classes,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-component="tag" data-antgo-tag-kind={v.Kind} data-antgo-tag-variant={v.Variant} data-antgo-tag-color={v.Color} data-antgo-tag-disabled={fmt.Sprint(v.Disabled)} data-antgo-tag-checked={fmt.Sprint(v.Checked)} data-antgo-tag-hidden="false" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false" lang={v.Lang} {v.FieldAttrs...} {v.Attrs...}>
+   if v.Kind!="tag" {
+    @v.Icon
+    <span>@v.Content</span>
+   } else {
+    @tagBody(v)
+   }
+  </span>
+ }
+}
+templ tagBody(v view) {
+ if v.HasIcon {
+  @v.Icon
+  if v.HasContent {
+   <span class={v.ContentClass} data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID}>@v.Content</span>
+  }
+ } else {
+  @v.Content
+ }
+ @v.Close
+}

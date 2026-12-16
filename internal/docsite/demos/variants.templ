@@ -1,0 +1,7 @@
+package demos
+
+// Native Form uses component=false for context-only probes. This audit harness
+// neutralizes only the Go Form wrapper typography; Card/Input are unmodified.
+templ VariantAuditHead(nonce string) {
+ <style nonce={nonce}>#variant-audit-host [data-antgo-component="form"]{font-family:inherit;font-size:inherit;line-height:inherit;color:inherit}</style>
+}

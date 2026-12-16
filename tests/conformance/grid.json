@@ -1,0 +1,5995 @@
+{
+  "formatVersion": 1,
+  "purpose": "Fixed native Grid curated reference; 56vectors from existing captures, no new browser measurement.",
+  "upstream": {
+    "package": "antd",
+    "version": "6.6.7",
+    "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "pinnedFileSHA256": {
+      "components/grid/RowContext.ts": "cf9fda7a5629c924ec06f41b061435621dce31459d0a8c42954b9ceb6ee3acc8",
+      "components/grid/__tests__/a11y.test.ts": "14aab917133488ad4c523b658f2a8d17745d7bc6dfe6c146718b50747f82a2a5",
+      "components/grid/__tests__/cached-row-context.test.tsx": "158e32697d2083641c2236bac28d494b66dcbb7ee00347e2b9bab6592a588979",
+      "components/grid/__tests__/demo-extend.test.ts": "f09aca4d021375c4a631b613e476fbc5c0c54a2c0dde04e13738a0d3a110a161",
+      "components/grid/__tests__/demo.test.ts": "16962b4c18b45b6f1cb3508ed83f4fab24a07cc74d980d67a20b0f0d67f9c3ee",
+      "components/grid/__tests__/gap.test.tsx": "8b2ec53f8f192c67ca4f09592916570b7322189e530cb2f8f22f5375398a9b13",
+      "components/grid/__tests__/image.test.ts": "fe72c99225bb73b27d0410dd9d383f29e857195208462987e165f28968f38bc3",
+      "components/grid/__tests__/index.test.tsx": "ef7e915e12ca18de4fea1e86cee08126e14ae6999e40c660fb2d7f7aa043d405",
+      "components/grid/__tests__/server.test.tsx": "980d060ded67cce142994c98ebf9dd76198569e75b9549757c1212ba1d0f2881",
+      "components/grid/col.tsx": "169165b3a6e7695aa5584dee0cb7905ad16fe08e46b1b500d518d35f3c29f789",
+      "components/grid/hooks/useBreakpoint.tsx": "3275f04945a0391eed9cdbe56fe44d9efbd00246c865aae79b5e06213afadbf7",
+      "components/grid/hooks/useGutter.ts": "03d108db3713c903142b9e1cb4dfead02d2c0a156951699fac1430866d657a4f",
+      "components/grid/index.en-US.md": "217ac26fc150c0b99423530cdba17cc2e3927e723cf3ba28c167b792735c5f53",
+      "components/grid/index.tsx": "70a92ab9af1d8b58635366fa101541bee9bfb72070addd3af5f33a2ab6be0500",
+      "components/grid/index.zh-CN.md": "92ec5da463bd5e88fd55cb16516ef86eb40461b1836efb4cb265268ba2e2b9ae",
+      "components/grid/row.tsx": "1d4a602c669e7ffa61812df8d3901bf5940b095737e7a3403b6e80d2252a67b6",
+      "components/grid/style/index.ts": "ebf4a5186fffcfc4b2da4ac7c94bb5310570bb9406aee271506be4de3d2a2cc2",
+      "components/_util/responsiveObserver.ts": "08340675f5125610ed292c14f121bbd30226dfdcf565e4c4eb1ee9c91fb8fd8a",
+      "components/_util/__tests__/responsiveObserve.test.tsx": "93a85e2327733d331993280f5b0e0597a9239a5d126e17b27b3b69b90af6ff52",
+      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667",
+      "components/config-provider/index.tsx": "96e49116cc16174689f1b6c3ad78c4fbabf114f2fc047ad4af5deeac97893f8e",
+      "components/config-provider/hooks/useCSSVarCls.ts": "1af4c3ae5166d1e8f3e1a8af0826afad7c4be85ffdf1b24fad35522c410850bb",
+      "components/style/index.tsx": "01787d0b5ef07dc98e18f89fa25113c6c2eef7d99bc591e76808de91dc594180"
+    },
+    "sourceManifestSHA256": "1d83ce62c4ad167c672637393f0ce3457b52d5d2e9027c7ef85bb3739004c058"
+  },
+  "runtimePackages": {
+    "antd": {
+      "version": "6.6.7",
+      "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+    },
+    "react": {
+      "version": "19.2.5",
+      "packageJSONSHA256": "ce01a280a6109d1a837e88ce99784f318785079dbffda086a870aad61adc94e1"
+    },
+    "react-dom": {
+      "version": "19.2.5",
+      "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
+    },
+    "@playwright/test": {
+      "version": "1.64.1",
+      "packageJSONSHA256": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6"
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "packageJSONSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+    },
+    "@rc-component/util": {
+      "version": "1.14.0",
+      "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+    },
+    "@ant-design/cssinjs": {
+      "version": "2.1.2",
+      "packageJSONSHA256": "2b047e5831445ea9944beac00703589c3c26f7f3c51626894394835671744095"
+    }
+  },
+  "count": 56,
+  "groups": {
+    "static": 40,
+    "viewport": 14,
+    "theme": 2
+  },
+  "propertiesPolicy": {
+    "computed": "Exact getComputedStyle().getPropertyValue(kebab-case-key) strings. No rect/width/height/max-width/fontglyph geometry.",
+    "notComputed": "Only2positive push/pull controls compare logicalinset !=0px; reset controls expect exact0px. Avoid raw150px dependence on hostwidth.",
+    "classes": "Contains/notcontains tokens; automatic cssVar/hash classes omitted.",
+    "screens": "Exact seven-key boolean map after media settle; use Go observer/model output, not server viewport guessing.",
+    "propertyNames": "Computed/notComputed use kebabcase. Input style retains source React camelCase for translating to Go semanticStyle.",
+    "inputHost": "Go audit normalized600px/CourierNew27px/lineHeight2/color1,2,3; capturedHost preserved percase. Remove inheritednormal lineheight outside matchinghostcases, keep only font-independent layout values."
+  },
+  "goConstruction": {
+    "api": "API names not frozen; use announced public Row/Col/Observe types rather than inventing methods.",
+    "static": "Render Row input.rowProps containing Col input.colProps as target a and optional secondCol. For input.kind=col render target root Col, inside a Row only when withRow=true.",
+    "nesting": "nested-default: outerRow contains span12Col(a) with innerRow(inner), flex0Col(deep); sibling ordinarydiv contains flex1Col(b). InnerRow omittedgutter/wrap clears outer context; normaldiv keeps it.",
+    "viewport": "14vectors reuse one responsive Row/Col+Observe model with identicalprops. Test sequential setViewportSize(width,height), await seven-key model settle, then compare listed targets; do not hardcode SSR screens pervector.",
+    "theme": "Two fresh-native theme vectors need isolated Provider scopes. Grid font19/lineHeight3/controlHeight50 do not mean CSS lineHeight57 or SMMin500; global breakpoint case deliberately has500CSS vs600observer.",
+    "style": "Preserve primitive string versus responsive object distinction. flex0 number differsstring0. User Go Style map ordering needs explicit layout/style priority contract; do not silently sort away native shorthand cases.",
+    "audit": "Each Goaudit host width600px/font CourierNew27px/lineHeight2/color1,2,3 inside min-width0/overflow:auto shell. Do not change viewport media conditions basedonhost600.",
+    "selectors": "Assign stablecase rootID and logicaltarget+name (row-root/col-a/row-inner/col-deep etc). target/name identifies listed nodes, not every unlisted wrapper.",
+    "compare": "For each part: map target/name to DOMnode; tag exact, computed kebabproperty via getPropertyValue exact, optionalnotComputed unequal, class tokenmembership. expectedScreens compare exact seven-key model.",
+    "extras": "Native dynamic CSS-in-JS cache and sameprefix/differentnamespace collision are documented separately, excluded from static curated parity."
+  },
+  "excluded": {
+    "nativeMixedNamespaceCollision": "static custom-cssvar font16 was mixedsameprefix/namespace collision; independent fresh Acme/acme14px proof in native-grid-fresh.json. Not a GoGrid requirement.",
+    "dynamicNativeCache": "Use native-grid-dynamic.json/final-questions for known non-resubscribe/non-media-reinjection behavior; no fakecurated expected of automatic native reactivity."
+  },
+  "cases": [
+    {
+      "id": "row-default",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-row-default"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {},
+        "otherColProps": {},
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "row-default",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "0px",
+            "margin-inline-end": "0px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "align-middle",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-align-middle"
+            }
+          }
+        },
+        "rowProps": {
+          "align": "middle"
+        },
+        "colProps": {},
+        "otherColProps": {},
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "align-middle",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "center",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "0px",
+            "margin-inline-end": "0px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-middle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "align-stretch",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-align-stretch"
+            }
+          }
+        },
+        "rowProps": {
+          "align": "stretch"
+        },
+        "colProps": {},
+        "otherColProps": {},
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "align-stretch",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "0px",
+            "margin-inline-end": "0px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-stretch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "justify-space-between",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-justify-space-between"
+            }
+          }
+        },
+        "rowProps": {
+          "justify": "space-between"
+        },
+        "colProps": {},
+        "otherColProps": {},
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "justify-space-between",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "space-between",
+            "min-width": "0px",
+            "margin-inline-start": "0px",
+            "margin-inline-end": "0px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-space-between"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gutter-0",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-gutter-0"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": 0
+        },
+        "colProps": {
+          "span": 12
+        },
+        "otherColProps": {
+          "span": 12
+        },
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "gutter-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "0px",
+            "margin-inline-end": "0px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "b",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gutter-1",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-gutter-1"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": 16
+        },
+        "colProps": {
+          "span": 12
+        },
+        "otherColProps": {
+          "span": 12
+        },
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "gutter-1",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "-8px",
+            "margin-inline-end": "-8px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "b",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rtl-context",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "rtl",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-rtl-context"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": 16
+        },
+        "colProps": {
+          "span": 6,
+          "push": 2,
+          "offset": 3
+        },
+        "otherColProps": {},
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "rtl-context",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "-8px",
+            "margin-inline-end": "-8px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-rtl"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-offset-3",
+            "ant-col-push-2",
+            "ant-col-rtl"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "b",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-rtl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gutter-6",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-gutter-6"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": [
+            16,
+            24
+          ]
+        },
+        "colProps": {
+          "span": 12
+        },
+        "otherColProps": {
+          "span": 12
+        },
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "gutter-6",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "-8px",
+            "margin-inline-end": "-8px",
+            "row-gap": "24px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "b",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gutter-7",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-gutter-7"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": [
+            0,
+            0
+          ]
+        },
+        "colProps": {
+          "span": 12
+        },
+        "otherColProps": {
+          "span": 12
+        },
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "gutter-7",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "0px",
+            "margin-inline-end": "0px",
+            "row-gap": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "b",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "row-style",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-row-style"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": [
+            16,
+            24
+          ],
+          "style": {
+            "margin": 3,
+            "marginInline": 7,
+            "rowGap": 9,
+            "display": "grid",
+            "alignItems": "baseline"
+          }
+        },
+        "colProps": {},
+        "otherColProps": {},
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "row-style",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "grid",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "baseline",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "3px",
+            "margin-inline-end": "3px",
+            "row-gap": "9px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "span-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-span-0"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 0
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "span-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "none",
+            "flex": "0 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "span-string-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-span-string-0"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": "0"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "span-string-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "none",
+            "flex": "0 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "span-6",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-span-6"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 6
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "span-6",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rtl-host",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-rtl-host"
+            }
+          }
+        },
+        "rowProps": {
+          "dir": "rtl",
+          "gutter": 16
+        },
+        "colProps": {
+          "span": 6,
+          "push": 2,
+          "offset": 3
+        },
+        "otherColProps": {},
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "rtl-host",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "-8px",
+            "margin-inline-end": "-8px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "rtl"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "rtl"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-offset-3",
+            "ant-col-push-2"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "b",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "rtl"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive-primitive-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-responsive-primitive-0"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 12,
+          "sm": "6"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "responsive-primitive-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ],
+          "classNotContains": [
+            "ant-col-sm-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive-primitive-1",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-responsive-primitive-1"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 12,
+          "sm": "0"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "responsive-primitive-1",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ],
+          "classNotContains": [
+            "ant-col-sm-0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive-primitive-2",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-responsive-primitive-2"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 12,
+          "sm": 0
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "responsive-primitive-2",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "none",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12",
+            "ant-col-sm-0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive-span-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-responsive-span-0"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 6,
+          "sm": {
+            "span": 0
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "responsive-span-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "none",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-sm-0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive-order-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-responsive-order-0"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 6,
+          "sm": {
+            "order": 0
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "responsive-order-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-sm-order-0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive-offset-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-responsive-offset-0"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 6,
+          "sm": {
+            "offset": 0
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "responsive-offset-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-sm-offset-0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-cascade-push-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-zero-cascade-push-0"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 6,
+          "push": 0,
+          "xs": {
+            "push": 6
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "zero-cascade-push-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "notComputed": {
+            "inset-inline-start": "0px"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-xs-push-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-cascade-push-1",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-zero-cascade-push-1"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 6,
+          "push": "0",
+          "xs": {
+            "push": 6
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "zero-cascade-push-1",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr",
+            "inset-inline-start": "0px"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-push-0",
+            "ant-col-xs-push-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-cascade-pull-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-zero-cascade-pull-0"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 6,
+          "pull": 0,
+          "xs": {
+            "pull": 6
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "zero-cascade-pull-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "notComputed": {
+            "inset-inline-end": "0px"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-xs-pull-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-cascade-pull-1",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-zero-cascade-pull-1"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 6,
+          "pull": "0",
+          "xs": {
+            "pull": 6
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "zero-cascade-pull-1",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 25%",
+            "flex-basis": "25%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr",
+            "inset-inline-end": "0px"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-6",
+            "ant-col-pull-0",
+            "ant-col-xs-pull-6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-0",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-0"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": 0
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-0",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-1",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-1"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": "0"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-1",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 1 0%",
+            "flex-basis": "0%",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-2",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-2"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": 1
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-2",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "1 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-3",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-3"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": "1"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-3",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "1 1 0%",
+            "flex-basis": "0%",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-4",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-4"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": ""
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-4",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-5",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-5"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": "auto"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-5",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "1 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-6",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-6"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": "none"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-6",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-7",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-7"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": "24px"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-7",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 24px",
+            "flex-basis": "24px",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-8",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-8"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": ".5px"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-8",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "1 1 0.5px",
+            "flex-basis": "0.5px",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flex-10",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-flex-10"
+            }
+          }
+        },
+        "rowProps": {
+          "wrap": false,
+          "gutter": 16
+        },
+        "colProps": {
+          "flex": "50%"
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "flex-10",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "col-style",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-col-style"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": 16,
+          "wrap": false
+        },
+        "colProps": {
+          "flex": 1,
+          "style": {
+            "padding": 3,
+            "paddingInlineStart": 9,
+            "minWidth": 37,
+            "flex": "2 3 100px"
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "col-style",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "2 3 100px",
+            "flex-basis": "100px",
+            "order": "0",
+            "min-width": "37px",
+            "min-height": "1px",
+            "padding-inline-start": "9px",
+            "padding-inline-end": "3px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "col-responsive-var",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-col-responsive-var"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "flex": 1,
+          "sm": {
+            "flex": 2
+          },
+          "style": {
+            "--ant-col-sm-flex": "7 7 auto"
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "col-responsive-var",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "1 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr",
+            "--ant-col-sm-flex": "2 2 auto"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-sm-flex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-default",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-nested-default"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": [
+            16,
+            24
+          ],
+          "wrap": false
+        },
+        "colProps": {},
+        "otherColProps": {},
+        "withRow": false,
+        "nested": true,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "nested-default",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row nowrap",
+            "flex-wrap": "nowrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "-8px",
+            "margin-inline-end": "-8px",
+            "row-gap": "24px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-no-wrap"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        },
+        {
+          "target": "row",
+          "name": "inner",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "0px",
+            "margin-inline-end": "0px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "deep",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "b",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "1 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "0px",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "host-font",
+      "group": "static",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-host-font"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": 16
+        },
+        "colProps": {
+          "span": 12
+        },
+        "otherColProps": {},
+        "withRow": false,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "host-font",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12,
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1,2,3)"
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "flex",
+            "flex-flow": "row wrap",
+            "flex-wrap": "wrap",
+            "align-items": "normal",
+            "justify-content": "normal",
+            "min-width": "0px",
+            "margin-inline-start": "-8px",
+            "margin-inline-end": "-8px",
+            "row-gap": "normal",
+            "font-size": "14px",
+            "line-height": "28px",
+            "box-sizing": "border-box",
+            "direction": "ltr",
+            "color": "rgb(1, 2, 3)"
+          },
+          "classContains": [
+            "ant-row"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 0 50%",
+            "flex-basis": "50%",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "line-height": "28px",
+            "box-sizing": "border-box",
+            "direction": "ltr",
+            "color": "rgb(1, 2, 3)"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-12"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "b",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "0 1 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "8px",
+            "padding-inline-end": "8px",
+            "font-size": "14px",
+            "line-height": "28px",
+            "box-sizing": "border-box",
+            "direction": "ltr",
+            "color": "rgb(1, 2, 3)"
+          },
+          "classContains": [
+            "ant-col"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "custom-root-prefix",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "brand",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-custom-root-prefix"
+            }
+          }
+        },
+        "rowProps": {},
+        "colProps": {
+          "span": 12,
+          "sm": {
+            "flex": 2
+          },
+          "style": {
+            "--brand-col-sm-flex": "7 7 auto"
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "custom-root-prefix",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "2 2 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr",
+            "--brand-col-sm-flex": "2 2 auto"
+          },
+          "classContains": [
+            "brand-col",
+            "brand-col-12",
+            "brand-col-sm-flex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "custom-component-prefix",
+      "group": "static",
+      "input": {
+        "kind": "col",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "grid-custom-component-prefix"
+            }
+          }
+        },
+        "rowProps": {
+          "prefixCls": "custom-row"
+        },
+        "colProps": {
+          "prefixCls": "custom-col",
+          "span": 12,
+          "sm": {
+            "flex": 2
+          },
+          "style": {
+            "--ant-col-sm-flex": "7 7 auto"
+          }
+        },
+        "otherColProps": {},
+        "withRow": true,
+        "nested": false,
+        "innerGutter": null,
+        "innerWrap": null
+      },
+      "provenance": {
+        "receipt": "native-grid-static.json",
+        "receiptSHA256": "9e0eb9891b8e8c25b6711c4b7574463504ed5799f2ec034fc4d8509e6a1c638f",
+        "batch": "default",
+        "caseID": "custom-component-prefix",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "marginBottom": 12
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1000,
+        "height": 1000
+      },
+      "parts": [
+        {
+          "target": "col",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "display": "block",
+            "flex": "2 2 auto",
+            "flex-basis": "auto",
+            "order": "0",
+            "min-width": "auto",
+            "min-height": "1px",
+            "padding-inline-start": "0px",
+            "padding-inline-end": "0px",
+            "font-size": "14px",
+            "box-sizing": "border-box",
+            "direction": "ltr",
+            "--ant-col-sm-flex": "2 2 auto"
+          },
+          "classContains": [
+            "custom-col",
+            "custom-col-12",
+            "custom-col-sm-flex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-400",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": true,
+        "sm": false,
+        "md": false,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-400",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 400,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-4px",
+            "row-gap": "normal",
+            "align-items": "flex-start",
+            "justify-content": "flex-start"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-start",
+            "ant-row-top"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 25%",
+            "flex-basis": "25%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-480",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": true,
+        "sm": false,
+        "md": false,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-480",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 480,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-4px",
+            "row-gap": "normal",
+            "align-items": "flex-start",
+            "justify-content": "flex-start"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-start",
+            "ant-row-top"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 25%",
+            "flex-basis": "25%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-575",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": true,
+        "sm": false,
+        "md": false,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-575",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 575,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-4px",
+            "row-gap": "normal",
+            "align-items": "flex-start",
+            "justify-content": "flex-start"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-start",
+            "ant-row-top"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 25%",
+            "flex-basis": "25%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-576",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": false,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-576",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 576,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-8px",
+            "row-gap": "normal",
+            "align-items": "center",
+            "justify-content": "center"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-center",
+            "ant-row-middle"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 50%",
+            "flex-basis": "50%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-767",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": false,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-767",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 767,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-8px",
+            "row-gap": "normal",
+            "align-items": "center",
+            "justify-content": "center"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-center",
+            "ant-row-middle"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 50%",
+            "flex-basis": "50%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-768",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-768",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 768,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-12px",
+            "row-gap": "normal",
+            "align-items": "flex-end",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-bottom"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-991",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-991",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 991,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-12px",
+            "row-gap": "normal",
+            "align-items": "flex-end",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-bottom"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-992",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": true,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-992",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 992,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-16px",
+            "row-gap": "normal",
+            "align-items": "normal",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-stretch"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-1199",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": true,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-1199",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1199,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-16px",
+            "row-gap": "normal",
+            "align-items": "normal",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-stretch"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-1200",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": true,
+        "xl": true,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-1200",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1200,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-20px",
+            "row-gap": "normal",
+            "align-items": "normal",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-stretch"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-1599",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": true,
+        "xl": true,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-1599",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1599,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-20px",
+            "row-gap": "normal",
+            "align-items": "normal",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-stretch"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-1600",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": true,
+        "xl": true,
+        "xxl": true,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-1600",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-24px",
+            "row-gap": "normal",
+            "align-items": "normal",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-stretch"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-1919",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": true,
+        "xl": true,
+        "xxl": true,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-1919",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1919,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-24px",
+            "row-gap": "normal",
+            "align-items": "normal",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-stretch"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakpoint-1920",
+      "group": "viewport",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": true,
+        "md": true,
+        "lg": true,
+        "xl": true,
+        "xxl": true,
+        "xxxl": true
+      },
+      "provenance": {
+        "receipt": "native-grid-dynamic.json",
+        "receiptSHA256": "2e87e0f7198067fb0518e3aedd86809aeef527f6d4d247a2e90bbac6eed0bd28",
+        "snapshot": "width-1920",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 1920,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "-28px",
+            "row-gap": "normal",
+            "align-items": "normal",
+            "justify-content": "flex-end"
+          },
+          "classContains": [
+            "ant-row",
+            "ant-row-end",
+            "ant-row-stretch"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 33.3333%",
+            "flex-basis": "33.3333%"
+          },
+          "classContains": [
+            "ant-col",
+            "ant-col-24",
+            "ant-col-xs-6",
+            "ant-col-sm-12",
+            "ant-col-md-8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "global-breakpoint-min-vs-screen",
+      "group": "theme",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            },
+            "token": {
+              "screenXSMax": 499,
+              "screenSMMin": 500,
+              "screenSM": 600
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": false,
+        "sm": false,
+        "md": false,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-fresh.json",
+        "receiptSHA256": "870fea9ccead593d1579f5e4a4693d89e7c6d7a7b4b7b27cff196ad9f226b363",
+        "snapshot": "global fresh mount",
+        "capturedHost": {
+          "width": 600,
+          "style": {},
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 0,
+              "fontSize": "16px",
+              "lineHeight": "normal",
+              "color": "rgb(0, 0, 0)"
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 550,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "margin-inline": "0px",
+            "align-items": "normal"
+          },
+          "classContains": [
+            "ant-row"
+          ],
+          "classNotContains": [
+            "ant-row-top",
+            "ant-row-middle"
+          ]
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "flex": "0 0 50%",
+            "flex-basis": "50%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Grid-token-font-vs-global-breakpoints",
+      "group": "theme",
+      "input": {
+        "kind": "row",
+        "host": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1, 2, 3)"
+          },
+          "normalization": "Equivalent font-independent comparison environment; originalhost preserved in provenance."
+        },
+        "config": {
+          "prefixCls": "ant",
+          "direction": "ltr",
+          "theme": {
+            "hashed": false,
+            "cssVar": {
+              "key": "dynamic-grid"
+            },
+            "components": {
+              "Grid": {
+                "fontSize": 19,
+                "lineHeight": 3,
+                "controlHeight": 50,
+                "screenSMMin": 500
+              }
+            }
+          }
+        },
+        "rowProps": {
+          "gutter": {
+            "xs": 8,
+            "sm": 16,
+            "md": 24,
+            "lg": 32,
+            "xl": 40,
+            "xxl": 48,
+            "xxxl": 56
+          },
+          "align": {
+            "xs": "top",
+            "sm": "middle",
+            "md": "bottom",
+            "lg": "stretch"
+          },
+          "justify": {
+            "xs": "start",
+            "sm": "center",
+            "md": "end"
+          }
+        },
+        "colProps": {
+          "span": 24,
+          "xs": 6,
+          "sm": 12,
+          "md": 8
+        },
+        "observe": true
+      },
+      "expectedScreens": {
+        "xs": true,
+        "sm": false,
+        "md": false,
+        "lg": false,
+        "xl": false,
+        "xxl": false,
+        "xxxl": false
+      },
+      "provenance": {
+        "receipt": "native-grid-final-questions.json",
+        "receiptSHA256": "fd9c46517e72c796e5f27e86142f469df50b9e2c9b4eb249967ba07bd4432739",
+        "snapshot": "fresh-Grid-components-aliases",
+        "alsoVerifiedDefaultHashedTrue": "native-grid-final-questions-hashed.json",
+        "capturedHost": {
+          "width": 600,
+          "style": {
+            "fontFamily": "Courier New",
+            "fontSize": 27,
+            "lineHeight": 2,
+            "color": "rgb(1,2,3)"
+          },
+          "document": {
+            "lang": "zh-CN",
+            "bodyStyle": {
+              "margin": 8
+            }
+          }
+        }
+      },
+      "viewport": {
+        "width": 550,
+        "height": 900
+      },
+      "parts": [
+        {
+          "target": "row",
+          "name": "root",
+          "tag": "DIV",
+          "computed": {
+            "font-size": "19px",
+            "line-height": "38px",
+            "box-sizing": "border-box"
+          }
+        },
+        {
+          "target": "col",
+          "name": "a",
+          "tag": "DIV",
+          "computed": {
+            "font-size": "19px",
+            "line-height": "38px",
+            "box-sizing": "border-box",
+            "flex-basis": "25%",
+            "min-height": "1px"
+          }
+        }
+      ]
+    }
+  ]
+}

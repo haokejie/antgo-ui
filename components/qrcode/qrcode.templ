@@ -1,0 +1,28 @@
+package qrcode
+
+templ template(v view) {
+ <div id={v.ID} class={v.Class,v.CSSVar,v.Hash} data-antgo-component="qrcode" data-antgo-prefix={v.Prefix} data-antgo-state-key={v.StateKey} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class} data-antgo-css-var-caller={v.CallerClass} data-antgo-reset="false" {v.Attrs...}>@status(v)@code(v)</div>
+}
+templ status(v view) {
+ if v.Props.Status!=Active {
+<div class={v.Prefix+"-cover",v.State.ClassNames["cover"]} data-antgo-semantic-part="cover" data-antgo-semantic-part-owner={v.ID}>@v.Status</div>
+ }
+}
+templ code(v view) {
+ if v.Props.Type==SVG {
+<svg height={numeral(v.Props.Size.Or(160))} width={numeral(v.Props.Size.Or(160))} viewBox={"0 0 "+numeral(v.Plan.NumCells)+" "+numeral(v.Plan.NumCells)} data-antgo-qrcode-code="svg" data-antgo-semantic-part="code" data-antgo-semantic-part-owner={v.ID} {v.CodeAttrs...}><path fill={v.Background} d={"M0,0 h"+numeral(v.Plan.NumCells)+"v"+numeral(v.Plan.NumCells)+"H0z"} shape-rendering="crispEdges"/><path fill={v.Foreground} d={v.Plan.SvgPath} shape-rendering="crispEdges"/>@svgImage(v)</svg>
+ } else {
+<canvas height={numeral(v.Props.Size.Or(160))} width={numeral(v.Props.Size.Or(160))} data-antgo-qrcode-code="canvas" data-antgo-semantic-part="code" data-antgo-semantic-part-owner={v.ID} {v.CodeAttrs...}></canvas>@canvasImage(v)
+ }
+}
+templ svgImage(v view){
+ if image:=v.Plan.Image;image!=nil {
+<image href={v.Props.Icon} height={numeral(image.H)} width={numeral(image.W)} x={numeral(image.X+v.Plan.Margin)} y={numeral(image.Y+v.Plan.Margin)} preserveAspectRatio="none" opacity={numeral(image.Opacity)} crossorigin="anonymous"/>
+ }
+}
+templ canvasImage(v view){
+ if v.Props.Icon!="" {
+<img alt="QR-Code" src={v.Props.Icon} crossorigin="anonymous" data-antgo-qrcode-image={v.ID} data-antgo-semantic-part="image" data-antgo-semantic-part-owner={v.ID}/>
+ }
+}
+templ message(class,text string){<p class={class}>{text}</p>}

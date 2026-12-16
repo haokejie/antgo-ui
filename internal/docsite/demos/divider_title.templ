@@ -1,0 +1,21 @@
+package demos
+
+import "github.com/haokejie/antgo-ui/components/divider"
+
+templ dividerTemplTitle() {
+ @divider.New(divider.Props{ID: "divider-templ", Plain: true}) {
+  <strong>templ 标题</strong>
+ }
+}
+
+templ dividerVerticalDemo() {
+ <div data-antgo-divider-inline-demo>
+  概览
+  @divider.New(divider.Props{ID: "divider-v", Orientation: divider.Vertical})
+  文档
+  @divider.New(divider.Props{ID: "divider-v-dashed", Orientation: divider.Vertical, Variant: divider.Dashed})
+  设置
+  @divider.New(divider.Props{ID: "divider-v-dotted", Orientation: divider.Vertical, Variant: divider.Dotted})
+  更多
+ </div>
+}

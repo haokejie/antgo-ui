@@ -1,0 +1,52 @@
+{
+  "format": "native-textarea-no-user-resize-inputs-v1",
+  "sourceReason": "Antd andRc always supply internal onResize even without externalcallback. Paired sameprops as primary resizeboth; factory variant only deletes externalcallback.",
+  "profiles": [
+    {
+      "id": "textarea-no-user-resize-callback",
+      "textarea": {
+        "allowClear": true,
+        "showCount": true,
+        "style": {
+          "resize": "both",
+          "height": 100
+        }
+      },
+      "observeResize": false
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "textarea-no-user-resize-dirty",
+      "initial": {
+        "textarea": {
+          "allowClear": true,
+          "showCount": true,
+          "style": {
+            "resize": "both",
+            "height": 100
+          }
+        },
+        "observeResize": false
+      },
+      "actions": [
+        {
+          "op": "drag-resize",
+          "dx": 50,
+          "dy": 30
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "style": {
+                "resize": "both",
+                "height": 120
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

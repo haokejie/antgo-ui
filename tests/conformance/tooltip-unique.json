@@ -1,0 +1,3960 @@
+{
+  "upstream": {
+    "antdVersion": "6.6.7",
+    "pinnedCommit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "pinnedFileSHA256": {
+      "components/_util/PurePanel.tsx": "8677aac323037e4e032c333acebf84b91be2a2da0880f86104da9061f52fe1fe",
+      "components/_util/getRenderPropValue.ts": "13879a43e43e06ca8f1dc5ae98ca973b5bac01b5966cb99f9b0e44726cb37397",
+      "components/_util/placements.ts": "0d89a2d2b6cf1c25250adb2a27a947819bc0a0647bcc49a59c25cd49641d70af",
+      "components/tooltip/PurePanel.tsx": "1cfb56f39687d4a3a6fac9d0dd2c207ee0420dc2b4430f1f0b27143db8bfae07",
+      "components/tooltip/UniqueProvider/MotionContent.tsx": "3bae057793592cb289823ffdbe222a282b0abbba12c6117103c07c6e4654136c",
+      "components/tooltip/UniqueProvider/index.tsx": "5bee4b525aeac8994d3a99fa6438d348648b6151a611a0e9ef253e265a7a0647",
+      "components/tooltip/__tests__/a11y.test.ts": "ae6546e0d1e9b2bf9b083a4c64be25d0137746991d71c6ed952b0fb5e39f546f",
+      "components/tooltip/__tests__/demo-extend.test.ts": "926132162bd46404632975fdad22ada3231a4de8377d3bf999a3e09a5588e632",
+      "components/tooltip/__tests__/demo-semantic.test.tsx": "8798abef2bc32bd03949a8ffb1169884e07bf1d8d7d98820848abe2c919d7036",
+      "components/tooltip/__tests__/demo.test.tsx": "54c1ef0ccceee23c12192658c600655a5bc93ccbc3921e0b6acaf7c9bae35caf",
+      "components/tooltip/__tests__/image.test.ts": "f665d1cc81c7995578753cda3e277f08e35c15bb0efc805d27a96ec3c2c90705",
+      "components/tooltip/__tests__/semantic.test.tsx": "684494c425626458d4a70906cf180e0707e35847b829c563cbf61de1f1f2bce4",
+      "components/tooltip/__tests__/tooltip.test.tsx": "eb2488304250628f4d3008b85b3aff187886d8caba7c15cf5e22dd007e300276",
+      "components/tooltip/__tests__/type.test.tsx": "7f6fdf6f69b7590d0dda9c8f5282d820bdd823c21a8ed6a245d505612d9a4ef6",
+      "components/tooltip/__tests__/unique.test.tsx": "28f5d071a235f3e7cf951a3ab6bc2daae58c4f881b216e08efe133c4157d846c",
+      "components/tooltip/__tests__/util.ts": "e6fa2dafdffd64199c86d3ded8cf82d10fd9ffed6c0e98eb86be153c0431df12",
+      "components/tooltip/hook/useMergedArrow.ts": "bb58bb42af857588d890aa74c0cb76a44641558f12d2426f7b99a9fc62c11b4a",
+      "components/tooltip/index.en-US.md": "38e3481e07799b64eb8d49a52c6a1d9888caec00c921d372726ab5a88ceb6553",
+      "components/tooltip/index.tsx": "2356a8c1ef81665fb69bb70b0496b481f5bf24454e2bf5f2b4f32dab32b6fb0d",
+      "components/tooltip/index.zh-CN.md": "ef442d786cb5e2b9cc9ca32c43b11e6ccef8dc448f2062c73aa09879ee63d919",
+      "components/tooltip/shared/sharedFAQ.en-US.md": "d28d4e4ccfc73f5b581d284a054b21276027ec28b51e488088cc43aca8d5306b",
+      "components/tooltip/shared/sharedFAQ.zh-CN.md": "9d413635685310ef8775d1c5f8b680ca97d2597a0067bfedc865772a565bfefb",
+      "components/tooltip/shared/sharedProps.en-US.md": "e0f754aebf931fb2fb74363f3e1765f13159c01d692c9d51487c32e0f4b3c873",
+      "components/tooltip/shared/sharedProps.zh-CN.md": "6330ffff903df229db163c95cf3b2bceb99757384ff188c2ed2be3ae491f1110",
+      "components/tooltip/style/index.ts": "1aa36381cf7a0ebe26a5941a222076c085a2ee625d5c60f8c10336a524fdb1c3",
+      "components/tooltip/util.ts": "3d206b75bce5fcc3033cf39abbb7be19805d3c1cdc3fefe6d1b1f3dd21082c5e",
+      "components/style/placementArrow.ts": "0fde3f8bee8f34e6bae7c2abc61edbca50394929398a77c544a5eabf1e47e1a3",
+      "components/style/roundedArrow.ts": "dcac30de25bc4789449fbf3ca7a7ddbdef5d150cc7607d76435e0cfb782e4361",
+      "components/_util/hooks/useZIndex.ts": "6c9524c5b50b4bccdc3a3f3ebea23fad73a8ae744a9b2f640114ec842b1130d7",
+      "components/_util/ContextIsolator.tsx": "259ae0a45e3b612d600ad347d05407fc3be98426ab346db7a36ef3e18d640508",
+      "components/config-provider/hooks/useCSSVarCls.ts": "1af4c3ae5166d1e8f3e1a8af0826afad7c4be85ffdf1b24fad35522c410850bb",
+      "components/_util/hooks/useMergeSemantic/index.ts": "f7104ca04ae094c721a418e65959a0e168ffd2d65cc55186e45f858a876e160b",
+      "components/_util/hooks/useMergeSemantic/utils.ts": "e15b25454b2cbd40695fe608fb5b4e046d480579082772d918af07dd60d27656",
+      "components/_util/hooks/useMergeSemantic/semanticType.ts": "b65357dbe1f316ed27767b78261519bb46f763f6681903a036d8d537db7af0d5",
+      "components/theme/util/genStyleUtils.ts": "38192218b1acca0fbaa067877b61574cbca441aa16a1a63d5bf97c50544fd34f",
+      "components/config-provider/index.tsx": "96e49116cc16174689f1b6c3ad78c4fbabf114f2fc047ad4af5deeac97893f8e",
+      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667"
+    }
+  },
+  "runtimePackages": {
+    "antd": {
+      "version": "6.6.7",
+      "path": "tools/web/node_modules/antd",
+      "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+    },
+    "react": {
+      "version": "19.2.5",
+      "path": "tools/web/node_modules/react",
+      "packageJSONSHA256": "ce01a280a6109d1a837e88ce99784f318785079dbffda086a870aad61adc94e1"
+    },
+    "react-dom": {
+      "version": "19.2.5",
+      "path": "tools/web/node_modules/react-dom",
+      "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
+    },
+    "@rc-component/tooltip": {
+      "version": "1.5.2",
+      "path": "tools/web/node_modules/@rc-component/tooltip",
+      "packageJSONSHA256": "234a3de8caafa6cb7e14a1d33fb1874baf8221a84bf84c81b4f3931c8702798a"
+    },
+    "@rc-component/trigger": {
+      "version": "3.10.1",
+      "path": "tools/web/node_modules/@rc-component/trigger",
+      "packageJSONSHA256": "93809ebf8fe501d347023b4a6eaf72c5efba31c15fb5e08fa61f54572957dc96"
+    },
+    "@rc-component/portal": {
+      "version": "2.2.1",
+      "path": "tools/web/node_modules/@rc-component/portal",
+      "packageJSONSHA256": "412adf13159fa171bc0922c5f29604db94dd9b5b4a397fd55f892d90bab3fde9"
+    },
+    "@rc-component/motion": {
+      "version": "1.3.3",
+      "path": "tools/web/node_modules/@rc-component/motion",
+      "packageJSONSHA256": "f62f24dce90f466fa1eb3ac9ecea62fd21df6856e33dd76da6f3c92cff02ac33"
+    },
+    "@rc-component/resize-observer": {
+      "version": "1.1.2",
+      "path": "tools/web/node_modules/@rc-component/resize-observer",
+      "packageJSONSHA256": "71116defdb1dab244fcc22ce1f5725aab50b7f7406b5bb8dffe710cf0f0ba8a0"
+    },
+    "@rc-component/util": {
+      "version": "1.14.0",
+      "path": "tools/web/node_modules/@rc-component/util",
+      "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+    },
+    "@ant-design/cssinjs": {
+      "version": "2.1.2",
+      "path": "tools/web/node_modules/@ant-design/cssinjs",
+      "packageJSONSHA256": "2b047e5831445ea9944beac00703589c3c26f7f3c51626894394835671744095"
+    },
+    "@ant-design/cssinjs-utils": {
+      "version": "2.1.2",
+      "path": "tools/web/node_modules/@ant-design/cssinjs-utils",
+      "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470"
+    },
+    "@ant-design/fast-color": {
+      "version": "3.0.1",
+      "path": "tools/web/node_modules/@ant-design/fast-color",
+      "packageJSONSHA256": "c9b6e1654f2470bdba2064602c7f9ed3794b4a049631d426ded8bfaab125f9e7"
+    },
+    "@ant-design/colors": {
+      "version": "8.0.1",
+      "path": "tools/web/node_modules/@ant-design/colors",
+      "packageJSONSHA256": "4c3af6bffa7f19b5c2eb4f94ab0c7df5aaec61b3c075b54150bdc2881cabe447"
+    },
+    "@playwright/test": {
+      "version": "1.64.1",
+      "path": "tools/web/node_modules/@playwright/test",
+      "packageJSONSHA256": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6"
+    },
+    "playwright": {
+      "version": "1.64.1",
+      "path": "tools/web/node_modules/playwright",
+      "packageJSONSHA256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39"
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "path": "tools/web/node_modules/esbuild",
+      "packageJSONSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+    }
+  },
+  "lockedRuntimeFileSHA256": {
+    "tools/web/node_modules/antd/lib/tooltip/index.js": "c440e88625cad9b3dbd7534fa0b671e8b00479b370c299a89475e9c56211efbe",
+    "tools/web/node_modules/antd/lib/tooltip/style/index.js": "a6f8234cd6b09f10365fc60500b4e186633cfac8c3b5c71347b3b4d70a87fcba",
+    "tools/web/node_modules/antd/lib/tooltip/util.js": "e1d0bfa5c32ca8e93c3fec9ccddd61e11b0b76676f5cde5f39bf0e2198f5c6cb",
+    "tools/web/node_modules/antd/lib/tooltip/hook/useMergedArrow.js": "7cd7e3fe11d0bcf90c0a00b6154d54b3677fe0f060f0b06822bb1513607ea5db",
+    "tools/web/node_modules/antd/lib/_util/placements.js": "6caf8d7b67aa6ad111b8d4d2036e2651f95088c05e0209900b42a395239854c7",
+    "tools/web/node_modules/antd/lib/tooltip/UniqueProvider/index.js": "1536f31b350d279a9cdf03f42125f1452f529e828118e99cd9fcb52559443c5f",
+    "tools/web/node_modules/antd/lib/tooltip/UniqueProvider/MotionContent.js": "b30ea5ec214c80d373d50e2f3283d753304a06f44fa45296e5529b1a6c60cb75",
+    "tools/web/node_modules/@rc-component/tooltip/lib/Tooltip.js": "a2f5d3a68394bc5c89d3244435693c36ea91cdeb5e1625d1a37f2548593af399",
+    "tools/web/node_modules/@rc-component/tooltip/lib/Popup.js": "da55151a78456f6b823f0f94dd4123b53f7b57e8476064e5b84f9ab59403ce1f",
+    "tools/web/node_modules/@rc-component/trigger/lib/index.js": "f9c4b18b8e16d996f048ece69cfbc51c1ce8fdaf111898ef6ffd5c94d10ffb19",
+    "tools/web/node_modules/@rc-component/trigger/lib/hooks/useAlign.js": "c1145f66dfac02491fdb56b39c32eabfd4488f388cbe5ddc27de06aa257e6d97",
+    "tools/web/node_modules/@rc-component/trigger/lib/hooks/useAction.js": "42727c9fd8f22c401e309929dd211faed19a852e2d0f633013388329f06f05ac",
+    "tools/web/node_modules/@rc-component/trigger/lib/hooks/useWinClick.js": "5155ce37b5ee0d3485785eb39491b55736865fc04807e9a0c7d41ede2cf41147",
+    "tools/web/node_modules/@rc-component/trigger/lib/hooks/useWatch.js": "8c4a20e009ad92fedc3d182ac2e96a74e3aa640b331cd94cd2d1687262891db1",
+    "tools/web/node_modules/@rc-component/trigger/lib/hooks/useDelay.js": "2652bc7abba8e59bb4b926d39b6a6c0bad5a3f209e8f2d321471f7bc9a1d5c59",
+    "tools/web/node_modules/@rc-component/trigger/lib/Popup/index.js": "66533cf30963df03182702a76d436bf6cd5c73a0dfe64a676488dcbd2747df00",
+    "tools/web/node_modules/@rc-component/trigger/lib/Popup/PopupContent.js": "8f9c2687047c99ba896cf596f716a26f09cbccf9718efacabf04b26a17dc8712",
+    "tools/web/node_modules/@rc-component/trigger/lib/UniqueProvider/index.js": "00c3e2025e41ae176a65bf376aee3c2acf33db324ed6cc9d36c60665c4d43b73",
+    "tools/web/node_modules/@rc-component/portal/lib/Portal.js": "a9b925705cebd9e68a7565d2ca97146d76614a3697c627f10edabfdd98e03782",
+    "tools/web/node_modules/@rc-component/portal/lib/useEscKeyDown.js": "e82c56c8934e1a0daa5a6038cac3a0e14f8dc67f35f6da0fef07218bcfbb19a4",
+    "tools/web/node_modules/@rc-component/portal/lib/useDom.js": "de0c55d6d95e934a75bdbbc1213c588702093e99664958dd89478abdacf31dc1",
+    "tools/web/node_modules/react-dom/cjs/react-dom-client.production.js": "4931d9b3a01afb23f7e2b8472e1290c67a8a009697926b5a7a7b3d4949ff015f",
+    "tools/web/node_modules/@rc-component/trigger/lib/UniqueProvider/useTargetState.js": "4566868c51f93200bbd74954f91862e17f42ac4697f17a1e8154d849a4eb7220",
+    "tools/web/node_modules/@rc-component/trigger/lib/UniqueProvider/UniqueContainer.js": "18dcd7ec4eba6bb385b81701b63c903d17f59b7d6afc1ba4c3ae8e6f4add3fd0",
+    "tools/web/node_modules/@rc-component/util/lib/hooks/useControlledState.js": "583d7caa7fa38201a20c5778fc8b0199acdb17c9d0070077c837a8def21d4153",
+    "tools/web/node_modules/antd/lib/config-provider/index.js": "cd2b29d4c43dbfc49c2447fb5bbada8eab6df51c86b4d291ac2ceaaf3fe0a2e5"
+  },
+  "capture": {
+    "nativeOnly": true,
+    "productTestsNotClaimed": true,
+    "browserVersion": "156.0.8078.4",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "uniqueMotionTokens": {
+      "motionDurationFast": "0.6s",
+      "motionDurationMid": "0.6s",
+      "motionDurationSlow": "0.6s"
+    },
+    "normalization": "No timestamps, localpaths or raw node serial IDs. Publicclasses/ARIA/selectedstyle/motion/callback values preserved. Relative physicalidentity is within each native sequence. Raw runtime reports retained externally.",
+    "motionDeadline": 1000,
+    "comparisonMilestones": "Initial asynchronous snapshots are native reference; assertions should rendezvous with the named active/settled/public-action milestone. Physical identity is null when first snapshot has no corresponding node, not a negative identity claim.",
+    "outerZoomVsInnerFade": "Pause only outer unique-controlled zoom; child container fade runs. Dispatch matching outerAnimationName before1000ms deadline.",
+    "knownHarnessCorrection": "First pause-hide sample at150ms preceded actualhide due two100ms delay layers; authoritative hide waits leave-active milestone. Originalsample remains external, not used as expected."
+  },
+  "nativeFactories": {
+    "original": {
+      "sha256": "087cdc48562ef6b68a76abc665bfd37141f675fc7c902f90d11a064ebf4725d6",
+      "source": "const React=require('react'),{createRoot}=require('react-dom/client'),{flushSync}=require('react-dom'),{Tooltip,ConfigProvider,theme}=require('antd'),useTargetState=require('@rc-component/trigger/lib/UniqueProvider/useTargetState').default,h=React.createElement;\nlet root,logs=[],titleSetter,hookAPI,currentDescriptor;\nfunction log(kind,owner,value){logs.push({at:performance.now(),kind,owner,value})}\nconst baseTheme={hashed:false,cssVar:{key:'native56'},token:{motionDurationFast:'0.6s',motionDurationMid:'0.6s',motionDurationSlow:'0.6s'}};\nfunction tip(name,props={},child){return h(Tooltip,{id:'role-'+name,title:'Owner '+name.toUpperCase(),trigger:'hover',mouseEnterDelay:0,mouseLeaveDelay:.1,onOpenChange:v=>log('open',name,v),afterOpenChange:v=>log('after',name,v),...props},child||h('button',{id:'trigger-'+name,type:'button',style:{position:'absolute',left:100+['a','b','c'].indexOf(name)*220,top:180,width:140,height:36}},name.toUpperCase()))}\nfunction Queue(){return h(ConfigProvider,{tooltip:{unique:true},theme:baseTheme},...['a','b','c'].map(name=>h(React.Fragment,{key:name},tip(name,{color:{a:'#ffffff',b:'#123456',c:'#246810'}[name],classNames:{container:'container-'+name}}))))}\nfunction Groups({variant}){const content=tip('b',{open:true,trigger:[]});let inner;if(variant==='direct')inner=content;else if(variant==='theme')inner=h(ConfigProvider,{theme:{algorithm:theme.darkAlgorithm,cssVar:{key:'native-inner'}}},content);else if(variant==='empty')inner=h(ConfigProvider,{tooltip:{}},content);else if(variant==='false')inner=h(ConfigProvider,{tooltip:{unique:false}},content);else if(variant==='true')inner=h(ConfigProvider,{tooltip:{unique:true}},content);else if(variant==='prefix')inner=h(ConfigProvider,{prefixCls:'inner',theme:{cssVar:{key:'native-inner'}}},content);else throw Error('unknown group variant');return h(ConfigProvider,{theme:baseTheme,tooltip:{unique:true,className:'outer-tip',styles:{container:{fontWeight:700}}}},tip('a',{open:true,trigger:[]}),inner)}\nfunction Nested({unique,innerProvider}){let inner=tip('inner',{title:'Inner title',trigger:'click'},h('button',{id:'trigger-inner',type:'button'},'Inner trigger'));if(innerProvider)inner=h(Tooltip.UniqueProvider,null,inner);return h(ConfigProvider,{theme:baseTheme,tooltip:unique?{unique:true}:{}},tip('outer',{title:h('div',{id:'outer-title'},h('span',null,'Outer title'),inner),trigger:'click'},h('button',{id:'trigger-outer',type:'button',style:{position:'absolute',left:350,top:240}},'Outer trigger')))}\nfunction RawTitle({descriptor}){const[title,setTitle]=React.useState(descriptor.title??'');titleSetter=setTitle;const p={id:'role-raw',title,trigger:'click',defaultOpen:descriptor.defaultOpen??true,mouseEnterDelay:0,mouseLeaveDelay:0,onOpenChange:v=>log('open','raw',v),afterOpenChange:v=>log('after','raw',v)};if(descriptor.openPresence==='undefined')p.open=undefined;else if(descriptor.openPresence==='null')p.open=null;else if(descriptor.openPresence==='true')p.open=true;else if(descriptor.openPresence==='false')p.open=false;return h(ConfigProvider,{theme:baseTheme},h(Tooltip,p,h('button',{id:'trigger-raw',type:'button',style:{position:'absolute',left:350,top:200}},'Raw title trigger')))}\nfunction Hook(){const[trigger,open,options,visibleChanged]=useTargetState();hookAPI={trigger,visibleChanged,snapshot:()=>({open,id:options?.id??null,title:options?.title??null})};return h('pre',{id:'hook-state'},JSON.stringify(hookAPI.snapshot()))}\nfunction render(mode,descriptor={}){logs=[];currentDescriptor=descriptor;root=createRoot(document.getElementById('root'));let body;if(mode==='queue')body=h(Queue);else if(mode==='groups')body=h(Groups,{variant:descriptor.variant});else if(mode==='nested')body=h(Nested,descriptor);else if(mode==='raw')body=h(RawTitle,{descriptor});else if(mode==='hook')body=h(Hook);else throw Error('unknown native mode');flushSync(()=>root.render(body));}\nwindow.native56={render,logs:()=>logs,setTitle(v){flushSync(()=>titleSetter(v))},hook(action,value){flushSync(()=>{if(action==='trigger')hookAPI.trigger(value);else hookAPI.visibleChanged(value)});return hookAPI.snapshot()},hookSnapshot:()=>hookAPI.snapshot(),unmount(){flushSync(()=>root?.unmount())}};\n"
+    },
+    "supplemental": {
+      "sha256": "cb6fcfe1388eba6cfc5bf8b0ec1ca7fff8e7829281ba4be6dc8c0d587fb69939",
+      "source": "const React=require('react'),{createRoot}=require('react-dom/client'),{flushSync}=require('react-dom'),{Tooltip,ConfigProvider,theme}=require('antd'),useTargetState=require('@rc-component/trigger/lib/UniqueProvider/useTargetState').default,h=React.createElement;\nlet root,logs=[],titleSetter,hookAPI,currentDescriptor,queueControl;\nfunction log(kind,owner,value){logs.push({at:performance.now(),kind,owner,value})}\nconst baseTheme={hashed:false,cssVar:{key:'native56'},token:{motionDurationFast:'0.6s',motionDurationMid:'0.6s',motionDurationSlow:'0.6s'}};\nfunction tip(name,props={},child){return h(Tooltip,{id:'role-'+name,title:'Owner '+name.toUpperCase(),trigger:'hover',mouseEnterDelay:0,mouseLeaveDelay:.1,onOpenChange:v=>log('open',name,v),afterOpenChange:v=>log('after',name,v),...props},child||h('button',{id:'trigger-'+name,type:'button',style:{position:'absolute',left:100+['a','b','c'].indexOf(name)*220,top:180,width:140,height:36}},name.toUpperCase()))}\nfunction Queue(){const[bTitle,setBTitle]=React.useState('Owner B'),[keepA,setKeepA]=React.useState(true);queueControl={bTitle,keepA,setBTitle,setKeepA};return h(ConfigProvider,{tooltip:{unique:true},theme:baseTheme},...['a','b','c'].filter(name=>name!=='a'||keepA).map(name=>h(React.Fragment,{key:name},tip(name,{title:name==='b'?bTitle:'Owner '+name.toUpperCase(),color:{a:'#ffffff',b:'#123456',c:'#246810'}[name],classNames:{container:'container-'+name}}))))}\nfunction Groups({variant}){const content=tip('b',{open:true,trigger:[]});let inner;if(variant==='direct')inner=content;else if(variant==='theme')inner=h(ConfigProvider,{theme:{algorithm:theme.darkAlgorithm,cssVar:{key:'native-inner'}}},content);else if(variant==='empty')inner=h(ConfigProvider,{tooltip:{}},content);else if(variant==='false')inner=h(ConfigProvider,{tooltip:{unique:false}},content);else if(variant==='true')inner=h(ConfigProvider,{tooltip:{unique:true}},content);else if(variant==='prefix')inner=h(ConfigProvider,{prefixCls:'inner',theme:{cssVar:{key:'native-inner'}}},content);else throw Error('unknown group variant');return h(ConfigProvider,{theme:baseTheme,tooltip:{unique:true,className:'outer-tip',styles:{container:{fontWeight:700}}}},tip('a',{open:true,trigger:[]}),inner)}\nfunction Nested({unique,innerProvider}){let inner=tip('inner',{title:'Inner title',trigger:'click'},h('button',{id:'trigger-inner',type:'button'},'Inner trigger'));if(innerProvider)inner=h(Tooltip.UniqueProvider,null,inner);return h(ConfigProvider,{theme:baseTheme,tooltip:unique?{unique:true}:{}},tip('outer',{title:h('div',{id:'outer-title'},h('span',null,'Outer title'),inner),trigger:'click'},h('button',{id:'trigger-outer',type:'button',style:{position:'absolute',left:350,top:240}},'Outer trigger')))}\nfunction RawTitle({descriptor}){const[title,setTitle]=React.useState(descriptor.title??'');titleSetter=setTitle;const p={id:'role-raw',title,trigger:'click',defaultOpen:descriptor.defaultOpen??true,mouseEnterDelay:0,mouseLeaveDelay:0,onOpenChange:v=>log('open','raw',v),afterOpenChange:v=>log('after','raw',v)};if(descriptor.openPresence==='undefined')p.open=undefined;else if(descriptor.openPresence==='null')p.open=null;else if(descriptor.openPresence==='true')p.open=true;else if(descriptor.openPresence==='false')p.open=false;return h(ConfigProvider,{theme:baseTheme},h(Tooltip,p,h('button',{id:'trigger-raw',type:'button',style:{position:'absolute',left:350,top:200}},'Raw title trigger')))}\nfunction Hook(){const[trigger,open,options,visibleChanged]=useTargetState();hookAPI={trigger,visibleChanged,snapshot:()=>({open,id:options?.id??null,title:options?.title??null})};return h('pre',{id:'hook-state'},JSON.stringify(hookAPI.snapshot()))}\nfunction render(mode,descriptor={}){logs=[];currentDescriptor=descriptor;root=createRoot(document.getElementById('root'));let body;if(mode==='queue')body=h(Queue);else if(mode==='groups')body=h(Groups,{variant:descriptor.variant});else if(mode==='nested')body=h(Nested,descriptor);else if(mode==='raw')body=h(RawTitle,{descriptor});else if(mode==='hook')body=h(Hook);else throw Error('unknown native mode');flushSync(()=>root.render(body));}\nwindow.native56={render,logs:()=>logs,setTitle(v){flushSync(()=>titleSetter(v))},hook(action,value){flushSync(()=>{if(action==='trigger')hookAPI.trigger(value);else hookAPI.visibleChanged(value)});return hookAPI.snapshot()},hookSnapshot:()=>hookAPI.snapshot(),setPendingTitle(v){flushSync(()=>queueControl.setBTitle(v))},removeA(){flushSync(()=>queueControl.setKeepA(false))},queueState:()=>({title:queueControl.bTitle,keepA:queueControl.keepA}),unmount(){flushSync(()=>root?.unmount())}};\n"
+    }
+  },
+  "caseCount": 19,
+  "cases": [
+    {
+      "id": "hook-latest-slot-and-hide-clear",
+      "nativeRuntimeErrors": [],
+      "kind": "hook-state",
+      "input": {
+        "module": "@rc-component/trigger/lib/UniqueProvider/useTargetState.js"
+      },
+      "expected": [
+        {
+          "action": "initial",
+          "state": {
+            "open": false,
+            "id": null,
+            "title": null
+          }
+        },
+        {
+          "action": "trigger",
+          "value": {
+            "id": "A",
+            "title": "A"
+          },
+          "state": {
+            "open": true,
+            "id": "A",
+            "title": "A"
+          }
+        },
+        {
+          "action": "trigger",
+          "value": {
+            "id": "B",
+            "title": "B"
+          },
+          "state": {
+            "open": true,
+            "id": "A",
+            "title": "A"
+          }
+        },
+        {
+          "action": "trigger",
+          "value": {
+            "id": "C",
+            "title": "C"
+          },
+          "state": {
+            "open": true,
+            "id": "A",
+            "title": "A"
+          }
+        },
+        {
+          "action": "visible",
+          "value": true,
+          "state": {
+            "open": true,
+            "id": "C",
+            "title": "C"
+          }
+        },
+        {
+          "action": "trigger",
+          "value": {
+            "id": "D",
+            "title": "D"
+          },
+          "state": {
+            "open": true,
+            "id": "D",
+            "title": "D"
+          }
+        },
+        {
+          "action": "trigger",
+          "value": false,
+          "state": {
+            "open": false,
+            "id": "D",
+            "title": "D"
+          }
+        },
+        {
+          "action": "visible",
+          "value": false,
+          "state": {
+            "open": false,
+            "id": "D",
+            "title": "D"
+          }
+        },
+        {
+          "action": "trigger",
+          "value": {
+            "id": "E"
+          },
+          "state": {
+            "open": true,
+            "id": "E",
+            "title": null
+          }
+        },
+        {
+          "action": "trigger",
+          "value": {
+            "id": "F"
+          },
+          "state": {
+            "open": true,
+            "id": "E",
+            "title": null
+          }
+        },
+        {
+          "action": "trigger",
+          "value": false,
+          "state": {
+            "open": false,
+            "id": "E",
+            "title": null
+          }
+        },
+        {
+          "action": "visible",
+          "value": true,
+          "state": {
+            "open": false,
+            "id": "E",
+            "title": null
+          }
+        },
+        {
+          "action": "visible",
+          "value": false,
+          "state": {
+            "open": false,
+            "id": "E",
+            "title": null
+          }
+        },
+        {
+          "action": "trigger",
+          "value": {
+            "id": "G"
+          },
+          "state": {
+            "open": true,
+            "id": "G",
+            "title": null
+          }
+        },
+        {
+          "action": "visible",
+          "value": true,
+          "state": {
+            "open": true,
+            "id": "G",
+            "title": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "real-hover-A-B-C-during-enter-latest-only",
+      "nativeRuntimeErrors": [],
+      "kind": "actual-hover",
+      "input": {
+        "factory": "Queue",
+        "enterDelay": 0,
+        "leaveDelay": 0.1,
+        "motionDuration": "0.6s",
+        "actions": [
+          "A-enter-active",
+          "B-requested-during-A-enter",
+          "C-requested-during-A-enter",
+          "after-enter",
+          "steady-C-to-B"
+        ]
+      },
+      "expectedTimelineRoleIDs": [
+        "role-a",
+        "role-c"
+      ],
+      "expectedSteps": [
+        {
+          "step": "A-enter-active",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-c",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-a",
+              "text": "Owner A",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear-active",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "antZoomBigIn",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-a",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-a",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(0, 0, 0)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "B-requested-during-A-enter",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            },
+            {
+              "id": "trigger-c",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-a",
+              "text": "Owner A",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear-active",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "antZoomBigIn",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-a",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-a",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(0, 0, 0)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "C-requested-during-A-enter",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            },
+            {
+              "id": "trigger-c",
+              "openClass": true,
+              "ariaDescribedBy": "role-c"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-a",
+              "text": "Owner A",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear-active",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "antZoomBigIn",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-a",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-a",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(0, 0, 0)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "c",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "after-enter",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-b",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-c",
+              "openClass": true,
+              "ariaDescribedBy": "role-c"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-c",
+              "text": "Owner C",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-c",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-c",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(249, 249, 249)",
+              "backgroundColor": "rgb(41, 107, 21)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "c",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": false
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": false
+            }
+          ]
+        },
+        {
+          "step": "steady-C-to-B",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            },
+            {
+              "id": "trigger-c",
+              "openClass": true,
+              "ariaDescribedBy": "role-c"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-b",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-b",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(253, 253, 253)",
+              "backgroundColor": "rgb(39, 104, 22)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "c",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": false
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": false
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "real-hide-clears-enter-pending",
+      "nativeRuntimeErrors": [],
+      "kind": "actual-hover",
+      "input": {
+        "factory": "Queue",
+        "enterDelay": 0,
+        "leaveDelay": 0.1,
+        "motionDuration": "0.6s",
+        "actions": [
+          "A-enter",
+          "B-pending",
+          "hide-and-animation-complete",
+          "fresh-C-after-hide"
+        ]
+      },
+      "expectedTimelineRoleIDs": [
+        "role-a"
+      ],
+      "expectedSteps": [
+        {
+          "step": "A-enter",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-c",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-a",
+              "text": "Owner A",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear-active",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "antZoomBigIn",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-a",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-a",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(0, 0, 0)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "B-pending",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            },
+            {
+              "id": "trigger-c",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-a",
+              "text": "Owner A",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear-active",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "antZoomBigIn",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-a",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-active",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-a",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(0, 0, 0)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "hide-and-animation-complete",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-b",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-c",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-a",
+              "text": "Owner A",
+              "popupDisplay": "none",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-hidden",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-a",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-unique-container-hidden",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-a",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(0, 0, 0)",
+              "backgroundColor": "rgb(255, 255, 255)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": false
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": false
+            }
+          ]
+        },
+        {
+          "step": "fresh-C-after-hide",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-b",
+              "openClass": false,
+              "ariaDescribedBy": null
+            },
+            {
+              "id": "trigger-c",
+              "openClass": true,
+              "ariaDescribedBy": "role-c"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-c",
+              "text": "Owner C",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "container-c",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "container-c",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(36, 104, 16)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "a",
+              "value": false
+            },
+            {
+              "kind": "open",
+              "owner": "b",
+              "value": false
+            },
+            {
+              "kind": "open",
+              "owner": "c",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group-direct",
+      "nativeRuntimeErrors": [],
+      "kind": "provider-group",
+      "input": {
+        "outerTooltip": {
+          "unique": true
+        },
+        "variant": "direct",
+        "bothChildrenOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "initial",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear",
+              "innerMotion": "appear",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-prepare",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "outer-tip",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-start",
+                "ant-fade"
+              ],
+              "fontWeight": "700",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-start",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "700",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        },
+        {
+          "step": "settled",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "outer-tip",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "700",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "700",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "group-theme",
+      "nativeRuntimeErrors": [],
+      "kind": "provider-group",
+      "input": {
+        "outerTooltip": {
+          "unique": true
+        },
+        "variant": "theme",
+        "bothChildrenOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "initial",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear",
+              "innerMotion": "appear",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-prepare",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native-inner",
+                "outer-tip",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-start",
+                "ant-fade"
+              ],
+              "fontWeight": "700",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-start",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native-inner",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(66, 66, 66)",
+              "fontSize": "27px",
+              "fontWeight": "700",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        },
+        {
+          "step": "settled",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native-inner",
+                "outer-tip",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "700",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native-inner",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgb(66, 66, 66)",
+              "fontSize": "27px",
+              "fontWeight": "700",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "group-empty",
+      "nativeRuntimeErrors": [],
+      "kind": "provider-group",
+      "input": {
+        "outerTooltip": {
+          "unique": true
+        },
+        "variant": "empty",
+        "bothChildrenOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "initial",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear",
+              "innerMotion": "appear",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-prepare",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-start",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-start",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        },
+        {
+          "step": "settled",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "group-false",
+      "nativeRuntimeErrors": [],
+      "kind": "provider-group",
+      "input": {
+        "outerTooltip": {
+          "unique": true
+        },
+        "variant": "false",
+        "bothChildrenOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "initial",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear",
+              "innerMotion": "appear",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-prepare",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-start",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-start",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        },
+        {
+          "step": "settled",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "group-true",
+      "nativeRuntimeErrors": [],
+      "kind": "provider-group",
+      "input": {
+        "outerTooltip": {
+          "unique": true
+        },
+        "variant": "true",
+        "bothChildrenOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "initial",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear",
+              "innerMotion": "appear",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-prepare",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-start",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            },
+            {
+              "id": "role-a",
+              "text": "Owner A",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear",
+              "innerMotion": "appear",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": false,
+              "classes": [
+                "ant-tooltip",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-prepare",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "outer-tip",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-start",
+                "ant-fade"
+              ],
+              "fontWeight": "700",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-start",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            },
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-zoom-big-fast-appear",
+                "ant-zoom-big-fast-appear-start",
+                "ant-zoom-big-fast",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "700",
+              "samePhysicalBackgroundAsFirst": false
+            }
+          ],
+          "callbacks": []
+        },
+        {
+          "step": "settled",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            },
+            {
+              "id": "role-a",
+              "text": "Owner A",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": false,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "outer-tip",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "700",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            },
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "700",
+              "samePhysicalBackgroundAsFirst": false
+            }
+          ],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "group-prefix",
+      "nativeRuntimeErrors": [],
+      "kind": "provider-group",
+      "input": {
+        "outerTooltip": {
+          "unique": true
+        },
+        "variant": "prefix",
+        "bothChildrenOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "initial",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "appear",
+              "innerMotion": "appear",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "inner-tooltip",
+                "inner-zoom-big-fast-appear",
+                "inner-zoom-big-fast-appear-prepare",
+                "inner-zoom-big-fast",
+                "inner-tooltip-css-var",
+                "native-inner",
+                "outer-tip",
+                "inner-tooltip-placement-top",
+                "inner-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "inner-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-start",
+                "ant-fade"
+              ],
+              "fontWeight": "700",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "inner-tooltip-unique-container",
+                "inner-zoom-big-fast-appear",
+                "inner-zoom-big-fast-appear-start",
+                "inner-zoom-big-fast",
+                "inner-tooltip-css-var",
+                "native-inner",
+                "inner-tooltip-placement-top"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "700",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        },
+        {
+          "step": "settled",
+          "triggers": [
+            {
+              "id": "trigger-a",
+              "openClass": true,
+              "ariaDescribedBy": "role-a"
+            },
+            {
+              "id": "trigger-b",
+              "openClass": true,
+              "ariaDescribedBy": "role-b"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-b",
+              "text": "Owner B",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "inner-tooltip",
+                "inner-tooltip-css-var",
+                "native-inner",
+                "outer-tip",
+                "inner-tooltip-placement-top",
+                "inner-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "inner-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "700",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "inner-tooltip-unique-container",
+                "inner-tooltip-css-var",
+                "native-inner",
+                "inner-tooltip-placement-top",
+                "inner-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "700",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "nested-content-unique",
+      "nativeRuntimeErrors": [],
+      "kind": "nested-popup",
+      "input": {
+        "unique": true,
+        "innerProvider": false
+      },
+      "expectedSteps": [
+        {
+          "step": "outer-open",
+          "triggers": [
+            {
+              "id": "trigger-outer",
+              "openClass": true,
+              "ariaDescribedBy": "role-outer"
+            },
+            {
+              "id": "trigger-inner",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-outer",
+              "text": "Outer titleInner trigger",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "outer",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "inner-clicked",
+          "triggers": [
+            {
+              "id": "trigger-outer",
+              "openClass": true,
+              "ariaDescribedBy": "role-outer"
+            },
+            {
+              "id": "trigger-inner",
+              "openClass": true,
+              "ariaDescribedBy": "role-inner"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-outer",
+              "text": "Outer titleInner trigger",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "outer",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "inner",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-content-unique-newprovider",
+      "nativeRuntimeErrors": [],
+      "kind": "nested-popup",
+      "input": {
+        "unique": true,
+        "innerProvider": true
+      },
+      "expectedSteps": [
+        {
+          "step": "outer-open",
+          "triggers": [
+            {
+              "id": "trigger-outer",
+              "openClass": true,
+              "ariaDescribedBy": "role-outer"
+            },
+            {
+              "id": "trigger-inner",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-outer",
+              "text": "Outer titleInner trigger",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "outer",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "inner-clicked",
+          "triggers": [
+            {
+              "id": "trigger-outer",
+              "openClass": true,
+              "ariaDescribedBy": "role-outer"
+            },
+            {
+              "id": "trigger-inner",
+              "openClass": true,
+              "ariaDescribedBy": "role-inner"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-outer",
+              "text": "Outer titleInner trigger",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "appear-active",
+              "outerAnimationName": "none",
+              "innerAnimationName": "antFadeIn",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-controlled"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container",
+                "ant-fade-appear",
+                "ant-fade-appear-active",
+                "ant-fade"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [
+            {
+              "classes": [
+                "ant-tooltip-unique-container",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top",
+                "ant-tooltip-unique-container-visible"
+              ],
+              "color": "rgb(255, 255, 255)",
+              "backgroundColor": "rgba(0, 0, 0, 0.85)",
+              "fontSize": "27px",
+              "fontWeight": "400",
+              "samePhysicalBackgroundAsFirst": true
+            }
+          ],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "outer",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "inner",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-content-normal",
+      "nativeRuntimeErrors": [],
+      "kind": "nested-popup",
+      "input": {
+        "unique": false,
+        "innerProvider": false
+      },
+      "expectedSteps": [
+        {
+          "step": "outer-open",
+          "triggers": [
+            {
+              "id": "trigger-outer",
+              "openClass": true,
+              "ariaDescribedBy": "role-outer"
+            },
+            {
+              "id": "trigger-inner",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-outer",
+              "text": "Outer titleInner trigger",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "outer",
+              "value": true
+            },
+            {
+              "kind": "after",
+              "owner": "outer",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "inner-clicked",
+          "triggers": [
+            {
+              "id": "trigger-outer",
+              "openClass": true,
+              "ariaDescribedBy": "role-outer"
+            },
+            {
+              "id": "trigger-inner",
+              "openClass": true,
+              "ariaDescribedBy": "role-inner"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-outer",
+              "text": "Outer titleInner trigger",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            },
+            {
+              "id": "role-inner",
+              "text": "Inner title",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": false,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "open",
+              "owner": "outer",
+              "value": true
+            },
+            {
+              "kind": "after",
+              "owner": "outer",
+              "value": true
+            },
+            {
+              "kind": "open",
+              "owner": "inner",
+              "value": true
+            },
+            {
+              "kind": "after",
+              "owner": "inner",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-title-omitted-true",
+      "nativeRuntimeErrors": [],
+      "kind": "raw-open-title",
+      "input": {
+        "openPresence": "omitted",
+        "defaultOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "empty-initial",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "nonempty-without-new-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "Nonempty title",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": null,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "empty-again",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "Nonempty title",
+              "popupDisplay": "none",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": null,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-hidden",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            },
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": false
+            }
+          ]
+        },
+        {
+          "step": "second-without-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "Second title",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": null,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            },
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": false
+            },
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-title-omitted-true-clickempty",
+      "nativeRuntimeErrors": [],
+      "kind": "raw-open-title",
+      "input": {
+        "openPresence": "omitted",
+        "defaultOpen": true,
+        "clickEmpty": true
+      },
+      "expectedSteps": [
+        {
+          "step": "empty-initial",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "clicked-empty",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "nonempty-without-new-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "empty-again",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "second-without-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "raw-title-undefined-true",
+      "nativeRuntimeErrors": [],
+      "kind": "raw-open-title",
+      "input": {
+        "openPresence": "undefined",
+        "defaultOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "empty-initial",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "nonempty-without-new-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "Nonempty title",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "empty-again",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "second-without-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "Second title",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-title-null-true",
+      "nativeRuntimeErrors": [],
+      "kind": "raw-open-title",
+      "input": {
+        "openPresence": "null",
+        "defaultOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "empty-initial",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "nonempty-without-new-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "empty-again",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "second-without-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "raw-title-true-true",
+      "nativeRuntimeErrors": [],
+      "kind": "raw-open-title",
+      "input": {
+        "openPresence": "true",
+        "defaultOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "empty-initial",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "nonempty-without-new-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "Nonempty title",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "empty-again",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        },
+        {
+          "step": "second-without-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": true,
+              "ariaDescribedBy": "role-raw"
+            }
+          ],
+          "roles": [
+            {
+              "id": "role-raw",
+              "text": "Second title",
+              "popupDisplay": "block",
+              "popupVisibility": "visible",
+              "outerMotion": "none",
+              "innerMotion": "none",
+              "outerAnimationName": "none",
+              "innerAnimationName": "none",
+              "samePhysicalPopupAsFirst": true,
+              "classes": [
+                "ant-tooltip",
+                "ant-tooltip-css-var",
+                "native56",
+                "ant-tooltip-placement-top"
+              ],
+              "containerClasses": [
+                "ant-tooltip-container"
+              ],
+              "fontWeight": "400",
+              "fontSize": "14px"
+            }
+          ],
+          "backgrounds": [],
+          "callbacks": [
+            {
+              "kind": "after",
+              "owner": "raw",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raw-title-false-true",
+      "nativeRuntimeErrors": [],
+      "kind": "raw-open-title",
+      "input": {
+        "openPresence": "false",
+        "defaultOpen": true
+      },
+      "expectedSteps": [
+        {
+          "step": "empty-initial",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "nonempty-without-new-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "empty-again",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "second-without-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        }
+      ]
+    },
+    {
+      "id": "raw-title-omitted-false",
+      "nativeRuntimeErrors": [],
+      "kind": "raw-open-title",
+      "input": {
+        "openPresence": "omitted",
+        "defaultOpen": false
+      },
+      "expectedSteps": [
+        {
+          "step": "empty-initial",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "nonempty-without-new-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "empty-again",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        },
+        {
+          "step": "second-without-trigger",
+          "triggers": [
+            {
+              "id": "trigger-raw",
+              "openClass": false,
+              "ariaDescribedBy": null
+            }
+          ],
+          "roles": [],
+          "backgrounds": [],
+          "callbacks": []
+        }
+      ]
+    }
+  ],
+  "SSR": {
+    "caseCount": 9,
+    "cases": [
+      {
+        "input": {
+          "id": "empty-omitted-defaulttrue",
+          "title": ""
+        },
+        "rawHTML": "<button id=\"native-trigger\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\">",
+          "triggerOpenClass": false,
+          "ariaDescribedBy": null,
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 0
+        }
+      },
+      {
+        "input": {
+          "id": "empty-ownundefined-defaulttrue",
+          "title": "",
+          "openPresence": "undefined"
+        },
+        "rawHTML": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">",
+          "triggerOpenClass": true,
+          "ariaDescribedBy": "native-role",
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 0
+        }
+      },
+      {
+        "input": {
+          "id": "empty-null-defaulttrue",
+          "title": "",
+          "openPresence": "null"
+        },
+        "rawHTML": "<button id=\"native-trigger\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\">",
+          "triggerOpenClass": false,
+          "ariaDescribedBy": null,
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 0
+        }
+      },
+      {
+        "input": {
+          "id": "empty-true-defaulttrue",
+          "title": "",
+          "openPresence": "true"
+        },
+        "rawHTML": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">",
+          "triggerOpenClass": true,
+          "ariaDescribedBy": "native-role",
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 0
+        }
+      },
+      {
+        "input": {
+          "id": "empty-false-defaulttrue",
+          "title": "",
+          "openPresence": "false"
+        },
+        "rawHTML": "<button id=\"native-trigger\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\">",
+          "triggerOpenClass": false,
+          "ariaDescribedBy": null,
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 0
+        }
+      },
+      {
+        "input": {
+          "id": "text-omitted-defaulttrue",
+          "title": "Title"
+        },
+        "rawHTML": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">",
+          "triggerOpenClass": true,
+          "ariaDescribedBy": "native-role",
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 0
+        }
+      },
+      {
+        "input": {
+          "id": "zero-omitted-defaulttrue",
+          "title": 0
+        },
+        "rawHTML": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">",
+          "triggerOpenClass": true,
+          "ariaDescribedBy": "native-role",
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 0
+        }
+      },
+      {
+        "input": {
+          "id": "fragment-omitted-defaulttrue",
+          "titleKind": "emptyFragment"
+        },
+        "rawHTML": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">",
+          "triggerOpenClass": true,
+          "ariaDescribedBy": "native-role",
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 0
+        }
+      },
+      {
+        "input": {
+          "id": "function-empty-defaulttrue",
+          "titleKind": "functionEmpty"
+        },
+        "rawHTML": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">Trigger</button>",
+        "observed": {
+          "buttonOpening": "<button id=\"native-trigger\" class=\"ant-tooltip-open\" aria-describedby=\"native-role\">",
+          "triggerOpenClass": true,
+          "ariaDescribedBy": "native-role",
+          "portalRoleRendered": false,
+          "titleFunctionCalls": 1
+        }
+      }
+    ]
+  },
+  "CSSPause": {
+    "caseCount": 2,
+    "cases": [
+      {
+        "id": "CSS-pause-enter-applies-latest",
+        "states": [
+          {
+            "label": "A-outer-zoom-paused",
+            "id": "role-a",
+            "text": "Owner A",
+            "rootClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "roleClasses": "ant-tooltip-container container-a ant-fade-appear ant-fade-appear-active ant-fade",
+            "rootAnimation": "antZoomBigIn",
+            "rootAnimationPlayState": "paused",
+            "roleAnimation": "antFadeIn",
+            "roleAnimationPlayState": "running",
+            "rootDisplay": "block",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "C-pending-after700ms-pause",
+            "id": "role-a",
+            "text": "Owner A",
+            "rootClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "roleClasses": "ant-tooltip-container container-a ant-fade-appear ant-fade-appear-active ant-fade",
+            "rootAnimation": "antZoomBigIn",
+            "rootAnimationPlayState": "paused",
+            "roleAnimation": "antFadeIn",
+            "roleAnimationPlayState": "running",
+            "rootDisplay": "block",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "c",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": false
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": false
+              }
+            ]
+          },
+          {
+            "label": "after-correct-outer-animationend",
+            "id": "role-c",
+            "text": "Owner C",
+            "rootClasses": "ant-tooltip ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "roleClasses": "ant-tooltip-container container-c ant-fade-appear ant-fade-appear-active ant-fade",
+            "rootAnimation": "none",
+            "rootAnimationPlayState": "paused",
+            "roleAnimation": "antFadeIn",
+            "roleAnimationPlayState": "running",
+            "rootDisplay": "block",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "c",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": false
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "event": {
+          "targetClass": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+          "animationName": "antZoomBigIn"
+        },
+        "errors": []
+      },
+      {
+        "id": "CSS-pause-hide-clears-pending",
+        "states": [
+          {
+            "label": "A-outer-zoom-paused",
+            "id": "role-a",
+            "text": "Owner A",
+            "rootClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "roleClasses": "ant-tooltip-container container-a ant-fade-appear ant-fade-appear-active ant-fade",
+            "rootAnimation": "antZoomBigIn",
+            "rootAnimationPlayState": "paused",
+            "roleAnimation": "antFadeIn",
+            "roleAnimationPlayState": "running",
+            "rootDisplay": "block",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "leave-paused-pending-cleared",
+            "id": "role-a",
+            "text": "Owner A",
+            "rootClasses": "ant-tooltip ant-zoom-big-fast-leave ant-zoom-big-fast-leave-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "roleClasses": "ant-tooltip-container container-a ant-fade-appear ant-fade-appear-active ant-fade",
+            "rootAnimation": "antZoomBigOut",
+            "rootAnimationPlayState": "paused",
+            "roleAnimation": "antFadeIn",
+            "roleAnimationPlayState": "running",
+            "rootDisplay": "block",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": false
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": false
+              }
+            ]
+          },
+          {
+            "label": "after-correct-outer-animationend",
+            "id": "role-a",
+            "text": "Owner A",
+            "rootClasses": "ant-tooltip ant-tooltip-hidden ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "roleClasses": "ant-tooltip-container container-a ant-fade-appear ant-fade-appear-active ant-fade",
+            "rootAnimation": "none",
+            "rootAnimationPlayState": "paused",
+            "roleAnimation": "antFadeIn",
+            "roleAnimationPlayState": "running",
+            "rootDisplay": "none",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": false
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "event": {
+          "targetClass": "ant-tooltip ant-zoom-big-fast-leave ant-zoom-big-fast-leave-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+          "animationName": "antZoomBigOut"
+        },
+        "errors": []
+      }
+    ]
+  },
+  "supplemental": {
+    "caseCount": 2,
+    "cases": [
+      {
+        "id": "pending-options-retains-request-time-title",
+        "states": [
+          {
+            "label": "A-enter-paused",
+            "queueState": {
+              "title": "Owner B",
+              "keepA": true
+            },
+            "triggerAConnected": true,
+            "roleId": "role-a",
+            "roleText": "Owner A",
+            "popupClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "antZoomBigIn",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "B-request-pending",
+            "queueState": {
+              "title": "Owner B",
+              "keepA": true
+            },
+            "triggerAConnected": true,
+            "roleId": "role-a",
+            "roleText": "Owner A",
+            "popupClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "antZoomBigIn",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "after-title-before-enter-end",
+            "queueState": {
+              "title": "Updated B during pending",
+              "keepA": true
+            },
+            "triggerAConnected": true,
+            "roleId": "role-a",
+            "roleText": "Owner A",
+            "popupClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "antZoomBigIn",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "after-enter-end",
+            "queueState": {
+              "title": "Updated B during pending",
+              "keepA": true
+            },
+            "triggerAConnected": true,
+            "roleId": "role-b",
+            "roleText": "Owner B",
+            "popupClasses": "ant-tooltip ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "none",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "settled-post-end",
+            "queueState": {
+              "title": "Updated B during pending",
+              "keepA": true
+            },
+            "triggerAConnected": true,
+            "roleId": "role-b",
+            "roleText": "Owner B",
+            "popupClasses": "ant-tooltip ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "none",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "event": {
+          "name": "antZoomBigIn",
+          "targetClass": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled"
+        },
+        "errors": []
+      },
+      {
+        "id": "unmount-current-A-with-surviving-pending-B",
+        "states": [
+          {
+            "label": "A-enter-paused",
+            "queueState": {
+              "title": "Owner B",
+              "keepA": true
+            },
+            "triggerAConnected": true,
+            "roleId": "role-a",
+            "roleText": "Owner A",
+            "popupClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "antZoomBigIn",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "B-request-pending",
+            "queueState": {
+              "title": "Owner B",
+              "keepA": true
+            },
+            "triggerAConnected": true,
+            "roleId": "role-a",
+            "roleText": "Owner A",
+            "popupClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "antZoomBigIn",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "after-removeA-before-enter-end",
+            "queueState": {
+              "title": "Owner B",
+              "keepA": false
+            },
+            "triggerAConnected": false,
+            "roleId": "role-a",
+            "roleText": "Owner A",
+            "popupClasses": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "antZoomBigIn",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "after-enter-end",
+            "queueState": {
+              "title": "Owner B",
+              "keepA": false
+            },
+            "triggerAConnected": false,
+            "roleId": "role-b",
+            "roleText": "Owner B",
+            "popupClasses": "ant-tooltip ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "none",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              }
+            ]
+          },
+          {
+            "label": "settled-post-end",
+            "queueState": {
+              "title": "Owner B",
+              "keepA": false
+            },
+            "triggerAConnected": false,
+            "roleId": "role-b",
+            "roleText": "Owner B",
+            "popupClasses": "ant-tooltip ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled",
+            "popupDisplay": "block",
+            "animation": "none",
+            "callbacks": [
+              {
+                "kind": "open",
+                "owner": "a",
+                "value": true
+              },
+              {
+                "kind": "open",
+                "owner": "b",
+                "value": true
+              }
+            ]
+          }
+        ],
+        "event": {
+          "name": "antZoomBigIn",
+          "targetClass": "ant-tooltip ant-zoom-big-fast-appear ant-zoom-big-fast-appear-active ant-zoom-big-fast ant-tooltip-css-var native56 ant-tooltip-placement-top ant-tooltip-unique-controlled"
+        },
+        "errors": []
+      }
+    ]
+  },
+  "scopeBoundaries": [
+    "Native experimentalreferences do not mean currentGo products pass; noexistingfixture changed.",
+    "NestedUnique content internalTooltip emitsopen/ARIA but has noinnerpopup even with a nestedUniqueProvider; preservedpin behavior.",
+    "Pending payload retains request-time title; currentmodeltitle maydiffer whilepopupstale.",
+    "RemovingactiveA doesnotdeleteglobalpresentation: pendingB appliesatouterenter-end.",
+    "Theme/tooltipempty/false stillinherit outerUniquegroup; localtruthyunique createsnewgroup.",
+    "Go explicitUniqueProvider.Disabled clearing is an extension, not inferred nativeConfigfalsebehavior."
+  ]
+}

@@ -1,0 +1,15 @@
+export type Key = string | number;
+export type TimerState = { passed: number; last: number | null; walking: boolean };
+export type Stack = { offset?: number; threshold?: number };
+export function nativeOpen<T extends { key: Key; times?: number }>(list: T[], config: T, maxCount?: number): T[];
+export function nativePositions(configList: { key: Key }[], sizeMap: Record<string, { width: number; height: number }>, stack?: Stack, gap?: number): [Map<string, number>, number, number | undefined, number | undefined];
+export function mergeConfig<T>(...objects: Partial<T>[]): T;
+export function nativeIndex(keys: { key: string }[], key: Key): number | undefined;
+export function nativeStack(config: boolean | Stack): [boolean, { offset: number; threshold: number }];
+export function nativeDurationMs(duration: unknown): number;
+export function nativeHolderDuration(duration: unknown): number|false;
+export function nativeSyncPassTime(state: TimerState, clock: number): void;
+export function nativePause(state: TimerState, clock: number): void;
+export function nativeResume(state: TimerState, clock: number, durationMs: number, onUpdate: (percent: number) => void): void;
+export function nativeStep(state: TimerState, clock: number, durationMs: number, onUpdate: (percent: number) => void, onClose: () => void): boolean;
+export function nativeReset(state: TimerState, durationMs: number): void;

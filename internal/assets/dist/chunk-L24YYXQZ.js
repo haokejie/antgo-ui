@@ -1,0 +1,1 @@
+var n=new WeakMap;function r(o,t){if(n.has(o))throw Error("focus: duplicate component controller");if(typeof t.focus!="function"||typeof t.blur!="function")throw Error("focus: invalid component controller");let e={control:t};return n.set(o,e),()=>{n.get(o)===e&&n.delete(o)}}function i(o,t){let e=n.get(o);return e?(e.control[t](),!0):!1}export{r as a,i as b};

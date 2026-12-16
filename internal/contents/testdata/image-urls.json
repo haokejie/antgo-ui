@@ -1,0 +1,242 @@
+[
+  {
+    "value": "",
+    "valid": true
+  },
+  {
+    "value": "/image.svg?a=1&b=2",
+    "valid": true
+  },
+  {
+    "value": "#picture",
+    "valid": true
+  },
+  {
+    "value": "../image.png",
+    "valid": true
+  },
+  {
+    "value": "https://example.test/a.svg",
+    "valid": true
+  },
+  {
+    "value": "HTTP://example.test/a",
+    "valid": true
+  },
+  {
+    "value": "blob:https://example.test/123",
+    "valid": true
+  },
+  {
+    "value": "data:image/png;base64,aA==",
+    "valid": true
+  },
+  {
+    "value": "data:image/webp,hello",
+    "valid": true
+  },
+  {
+    "value": "//example.test/img.png",
+    "valid": true
+  },
+  {
+    "value": "/hello%20world.png",
+    "valid": true
+  },
+  {
+    "value": "https://example.test/%FF",
+    "valid": true
+  },
+  {
+    "value": "https://example.test:8443/a",
+    "valid": true
+  },
+  {
+    "value": "https://[::1]/a",
+    "valid": true
+  },
+  {
+    "value": "/图片.png",
+    "valid": true
+  },
+  {
+    "value": "javascript:alert(1)",
+    "valid": false
+  },
+  {
+    "value": " JAVASCRIPT:alert(1)",
+    "valid": false
+  },
+  {
+    "value": "data:text/html,x",
+    "valid": false
+  },
+  {
+    "value": "data:image/svg+xml,<svg/>",
+    "valid": false
+  },
+  {
+    "value": "data:image/pngx,xxx",
+    "valid": false
+  },
+  {
+    "value": "file:///etc/passwd",
+    "valid": false
+  },
+  {
+    "value": "https://x/\t",
+    "valid": false
+  },
+  {
+    "value": "https://x/\n",
+    "valid": false
+  },
+  {
+    "value": "https://x/\u0000",
+    "valid": false
+  },
+  {
+    "value": "https://x/\u0007",
+    "valid": false
+  },
+  {
+    "value": "http://",
+    "valid": false
+  },
+  {
+    "value": "https://",
+    "valid": false
+  },
+  {
+    "value": "http:///path",
+    "valid": false
+  },
+  {
+    "value": "http:relative",
+    "valid": false
+  },
+  {
+    "value": "a%ZZ",
+    "valid": false
+  },
+  {
+    "value": "https://x/%ZZ",
+    "valid": false
+  },
+  {
+    "value": "/image%",
+    "valid": false
+  },
+  {
+    "value": "//",
+    "valid": false
+  },
+  {
+    "value": "https://x\\y",
+    "valid": false
+  },
+  {
+    "value": " image.png",
+    "valid": false
+  },
+  {
+    "value": "/hello world.png",
+    "valid": false
+  },
+  {
+    "value": "data:image/png,a%ZZ",
+    "valid": false
+  },
+  {
+    "value": "blob:invalid%ZZ",
+    "valid": false
+  },
+  {
+    "value": ":img",
+    "valid": true
+  },
+  {
+    "value": "1:img",
+    "valid": true
+  },
+  {
+    "value": "https://x:65536/a",
+    "valid": true
+  },
+  {
+    "value": "https://x:99999/a",
+    "valid": true
+  },
+  {
+    "value": "https://256.256.256.256/a",
+    "valid": true
+  },
+  {
+    "value": "https://1.2.3.999/a",
+    "valid": true
+  },
+  {
+    "value": "https://09/a",
+    "valid": true
+  },
+  {
+    "value": "https://x:/a",
+    "valid": true
+  },
+  {
+    "value": "https://x/%2f",
+    "valid": true
+  },
+  {
+    "value": "https://[::1]:65536/a",
+    "valid": true
+  },
+  {
+    "value": "//x:99999/img",
+    "valid": true
+  },
+  {
+    "value": "https://%65xample.test/a",
+    "valid": true
+  },
+  {
+    "value": "//[bad]/a",
+    "valid": true
+  },
+  {
+    "value": "https://[bad]/a",
+    "valid": true
+  },
+  {
+    "value": "https://x|y/a",
+    "valid": true
+  },
+  {
+    "value": "https://x^y/a",
+    "valid": true
+  },
+  {
+    "value": "https://x<y/a",
+    "valid": true
+  },
+  {
+    "value": "/relative:ok",
+    "valid": true
+  },
+  {
+    "value": ":file.png",
+    "valid": true
+  },
+  {
+    "value": "http://x:0/a",
+    "valid": true
+  },
+  {
+    "value": "https://user:pass@x/a",
+    "valid": true
+  },
+  {
+    "value": "/normal.svg",
+    "valid": true
+  }
+]

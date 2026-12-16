@@ -1,0 +1,1141 @@
+{
+  "Button": {
+    "selectors": [
+      "[data-antgo-component=\"button\"]",
+      "[data-antgo-button-family=\"floatbutton\"]"
+    ],
+    "union": [
+      "fontWeight",
+      "iconGap",
+      "paddingInline",
+      "paddingInlineLG",
+      "paddingInlineSM",
+      "paddingBlock",
+      "paddingBlockLG",
+      "paddingBlockSM",
+      "onlyIconSize",
+      "onlyIconSizeLG",
+      "onlyIconSizeSM"
+    ],
+    "unitless": [
+      "fontWeight",
+      "contentLineHeight",
+      "contentLineHeightSM",
+      "contentLineHeightLG"
+    ],
+    "resource": "button"
+  },
+  "Input": {
+    "selectors": [
+      "[data-antgo-component=\"input\"]",
+      "[data-antgo-search=\"true\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "input"
+  },
+  "Checkbox": {
+    "selectors": [
+      "[data-antgo-component=\"checkbox\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "checkbox"
+  },
+  "Message": {
+    "selectors": [
+      "[data-antgo-message-style]"
+    ],
+    "union": [
+      "contentPadding"
+    ],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "message"
+  },
+  "Form": {
+    "selectors": [
+      "[data-antgo-component=\"form\"]",
+      "[data-antgo-part=\"form-item\"]"
+    ],
+    "union": [
+      "labelHeight",
+      "verticalLabelHeight",
+      "verticalLabelPadding",
+      "verticalLabelMargin"
+    ],
+    "unitless": [],
+    "resource": "form"
+  },
+  "Switch": {
+    "selectors": [
+      "[data-antgo-component=\"switcher\"]"
+    ],
+    "union": [
+      "trackHeight",
+      "trackHeightSM",
+      "trackMinWidth",
+      "trackMinWidthSM"
+    ],
+    "unitless": [],
+    "resource": "switcher"
+  },
+  "Divider": {
+    "selectors": [
+      "[data-antgo-component=\"divider\"]"
+    ],
+    "union": [
+      "textPaddingInline",
+      "verticalMarginInline"
+    ],
+    "unitless": [
+      "orientationMargin"
+    ],
+    "resource": "divider"
+  },
+  "Flex": {
+    "selectors": [
+      "[data-antgo-component=\"flex\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "flex"
+  },
+  "Empty": {
+    "selectors": [
+      "[data-antgo-component=\"empty\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "empty"
+  },
+  "Space": {
+    "selectors": [
+      ":where([data-antgo-component=\"space\"]:not([data-antgo-space-kind=\"addon\"]))"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "space"
+  },
+  "Addon": {
+    "selectors": [
+      ":where([data-antgo-component=\"space\"][data-antgo-space-kind=\"addon\"])"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "space"
+  },
+  "Skeleton": {
+    "selectors": [
+      ":where([data-antgo-component=\"skeleton\"])"
+    ],
+    "union": [
+      "titleHeight"
+    ],
+    "unitless": [],
+    "resource": "skeleton"
+  },
+  "Grid": {
+    "selectors": [
+      ":where([data-antgo-component=\"grid\"])"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "grid"
+  },
+  "Layout": {
+    "selectors": [
+      ":where([data-antgo-component=\"layout\"][data-antgo-layout-base=\"true\"])",
+      ":where([data-antgo-component=\"layout\"][data-antgo-layout-kind=\"sider\"])"
+    ],
+    "union": [
+      "headerHeight",
+      "headerPadding",
+      "footerPadding",
+      "triggerHeight"
+    ],
+    "unitless": [],
+    "resource": "layout"
+  },
+  "Tag": {
+    "selectors": [
+      ":where([data-antgo-component=\"tag\"])"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "tag"
+  },
+  "Alert": {
+    "selectors": [
+      ":where([data-antgo-alert-native])"
+    ],
+    "union": [
+      "borderRadius",
+      "defaultPadding",
+      "withDescriptionPadding",
+      "withDescriptionIconSize"
+    ],
+    "unitless": [],
+    "resource": "alert"
+  },
+  "Result": {
+    "selectors": [
+      ":where([data-antgo-component=\"result\"])"
+    ],
+    "union": [
+      "titleFontSize",
+      "iconFontSize",
+      "extraMargin",
+      "subtitleFontSize"
+    ],
+    "unitless": [],
+    "resource": "result"
+  },
+  "Radio": {
+    "selectors": [
+      ":where([data-antgo-component=\"radio\"])"
+    ],
+    "union": [],
+    "unitless": [
+      "radioSize",
+      "dotSize"
+    ],
+    "resource": "radio"
+  },
+  "Spin": {
+    "selectors": [
+      ":where([data-antgo-component=\"spin\"])"
+    ],
+    "union": [
+      "contentHeight"
+    ],
+    "unitless": [],
+    "resource": "spin"
+  },
+  "Badge": {
+    "selectors": [
+      ":where([data-antgo-component=\"badge\"])"
+    ],
+    "union": [
+      "indicatorZIndex",
+      "indicatorHeight",
+      "indicatorHeightSM",
+      "textFontWeight",
+      "paddingInline"
+    ],
+    "unitless": [
+      "indicatorZIndex",
+      "textFontWeight"
+    ],
+    "resource": "badge"
+  },
+  "Tooltip": {
+    "selectors": [
+      ":where([data-antgo-tooltip-popup]:not([data-antgo-popup-kind=\"popover\"]):not([data-antgo-theme-unregistered]))",
+      ":where([data-antgo-tooltip-unique]:not([data-antgo-popup-kind=\"popover\"]):not([data-antgo-theme-unregistered]))"
+    ],
+    "union": [
+      "maxWidth",
+      "zIndexPopup",
+      "arrowOffsetHorizontal"
+    ],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "tooltip"
+  },
+  "Progress": {
+    "selectors": [
+      ":where([data-antgo-component=\"progress\"]:not([data-antgo-progress-kind=\"indicator\"]))"
+    ],
+    "union": [
+      "circleTextFontSize",
+      "circleIconFontSize"
+    ],
+    "unitless": [],
+    "resource": "progress"
+  },
+  "Popover": {
+    "selectors": [
+      ":where([data-antgo-tooltip-popup][data-antgo-popup-kind=\"popover\"]:not([data-antgo-theme-unregistered]))",
+      ":where([data-antgo-tooltip-unique][data-antgo-popup-kind=\"popover\"]:not([data-antgo-theme-unregistered]))",
+      ":where([data-antgo-popover-panel])"
+    ],
+    "union": [
+      "titleMinWidth",
+      "width",
+      "minWidth",
+      "titlePadding",
+      "innerContentPadding",
+      "zIndexPopup",
+      "arrowOffsetHorizontal"
+    ],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "popover",
+    "aliases": {
+      "width": [
+        "number",
+        "string"
+      ],
+      "minWidth": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "Avatar": {
+    "selectors": [
+      ":where([data-antgo-component=\"avatar\"])"
+    ],
+    "union": [
+      "iconFontSizeLG"
+    ],
+    "unitless": [],
+    "resource": "avatar"
+  },
+  "Card": {
+    "selectors": [
+      ":where([data-antgo-component=\"card\"][data-antgo-card-kind=\"card\"])"
+    ],
+    "union": [
+      "headerFontSize",
+      "headerFontSizeSM",
+      "headerHeight",
+      "headerHeightSM"
+    ],
+    "unitless": [],
+    "resource": "card"
+  },
+  "Tabs": {
+    "selectors": [
+      ":where([data-antgo-component=\"tabs\"])",
+      ":where([data-antgo-tabs-popup]:not([data-antgo-theme-unregistered]))"
+    ],
+    "union": [],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "tabs"
+  },
+  "Affix": {
+    "selectors": [
+      "[data-antgo-component=\"affix\"]",
+      "[data-antgo-affix-fixed]"
+    ],
+    "union": [],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "affix"
+  },
+  "Select": {
+    "selectors": [
+      "[data-antgo-component=\"selectbox\"]",
+      "[data-antgo-select-popup]"
+    ],
+    "union": [
+      "optionSelectedFontWeight",
+      "optionPadding",
+      "optionLineHeight"
+    ],
+    "unitless": [
+      "optionSelectedFontWeight",
+      "optionLineHeight",
+      "zIndexPopup"
+    ],
+    "resource": "selectbox"
+  },
+  "Descriptions": {
+    "selectors": [
+      ":where([data-antgo-component=\"descriptions\"])"
+    ],
+    "union": [
+      "titleMarginBottom",
+      "itemPaddingBottom",
+      "itemPaddingEnd",
+      "colonMarginRight",
+      "colonMarginLeft"
+    ],
+    "unitless": [],
+    "resource": "descriptions"
+  },
+  "Segmented": {
+    "selectors": [
+      "[data-antgo-component=\"segmented\"]"
+    ],
+    "union": [
+      "trackPadding"
+    ],
+    "unitless": [],
+    "resource": "segmented"
+  },
+  "Steps": {
+    "selectors": [
+      "[data-antgo-component=\"steps\"]",
+      "[data-antgo-steps-family=\"timeline\"]"
+    ],
+    "union": [
+      "iconSizeSM",
+      "titleLineHeight",
+      "navContentMaxWidth"
+    ],
+    "kinds": {
+      "descriptionMaxWidth": [
+        "number"
+      ]
+    },
+    "unitless": [],
+    "resource": "steps",
+    "optionalDefaults": [
+      "descriptionMaxWidth"
+    ]
+  },
+  "Timeline": {
+    "selectors": [
+      "[data-antgo-component=\"timeline\"]"
+    ],
+    "union": [
+      "tailWidth",
+      "dotBorderWidth",
+      "dotSize"
+    ],
+    "kinds": {
+      "dotBg": [
+        "string"
+      ],
+      "dotSize": [
+        "number",
+        "string"
+      ]
+    },
+    "optionalDefaults": [
+      "dotBg",
+      "dotSize"
+    ],
+    "unitless": [],
+    "resource": "timeline"
+  },
+  "Statistic": {
+    "selectors": [
+      "[data-antgo-component=\"statistic\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "statistic"
+  },
+  "FloatButton": {
+    "selectors": [
+      "[data-antgo-component=\"floatbutton\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "floatbutton"
+  },
+  "QRCode": {
+    "selectors": [
+      "[data-antgo-component=\"qrcode\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "qrcode"
+  },
+  "BorderBeam": {
+    "selectors": [
+      "[data-antgo-component=\"borderbeam\"]",
+      "[data-antgo-borderbeam-effect]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "borderbeam"
+  },
+  "Collapse": {
+    "selectors": [
+      "[data-antgo-component=\"collapse\"]"
+    ],
+    "union": [
+      "headerPadding",
+      "headerPaddingSM",
+      "headerPaddingLG",
+      "contentPadding",
+      "contentPaddingSM",
+      "contentPaddingLG",
+      "borderlessContentPadding"
+    ],
+    "unitless": [],
+    "resource": "collapse"
+  },
+  "Anchor": {
+    "selectors": [
+      "[data-antgo-component=\"anchor\"][data-antgo-anchor-kind=\"root\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "anchor"
+  },
+  "Rate": {
+    "selectors": [
+      "[data-antgo-component=\"rate\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "rate"
+  },
+  "Menu": {
+    "selectors": [
+      "[data-antgo-component=\"menu\"]:not([data-antgo-theme-context-only])",
+      "[data-antgo-menu-popup]:not([data-antgo-theme-unregistered])"
+    ],
+    "union": [
+      "dropdownWidth",
+      "groupTitleLineHeight",
+      "colorActiveBarWidth",
+      "activeBarWidth",
+      "activeBarBorderWidth",
+      "itemHeight",
+      "collapsedWidth",
+      "itemMarginBlock",
+      "itemPaddingInline",
+      "horizontalLineHeight",
+      "iconMarginInlineEnd",
+      "itemWidth"
+    ],
+    "unitless": [
+      "zIndexPopup",
+      "groupTitleLineHeight"
+    ],
+    "resource": "menu"
+  },
+  "BackTop": {
+    "selectors": [
+      ":where([data-antgo-component=\"backtop\"][data-antgo-backtop-vars=\"true\"])"
+    ],
+    "union": [],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "backtop"
+  },
+  "Dropdown": {
+    "selectors": [
+      "[data-antgo-dropdown-style]"
+    ],
+    "union": [
+      "paddingBlock"
+    ],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "dropdown"
+  },
+  "Breadcrumb": {
+    "selectors": [
+      "[data-antgo-component=\"breadcrumb\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "breadcrumb"
+  },
+  "Popconfirm": {
+    "selectors": [
+      "[data-antgo-popconfirm-popup]"
+    ],
+    "union": [],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "popconfirm"
+  },
+  "Splitter": {
+    "selectors": [
+      "[data-antgo-component=\"splitter\"]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "splitter"
+  },
+  "Drawer": {
+    "selectors": [
+      "[data-antgo-drawer-portal]"
+    ],
+    "union": [],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "drawer",
+    "kinds": {
+      "zIndexPopup": [
+        "number"
+      ],
+      "footerPaddingBlock": [
+        "number"
+      ],
+      "footerPaddingInline": [
+        "number"
+      ],
+      "draggerSize": [
+        "number"
+      ]
+    }
+  },
+  "Pagination": {
+    "selectors": [
+      "[data-antgo-pagination-root]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "pagination",
+    "kinds": {
+      "itemBg": [
+        "string"
+      ],
+      "itemSize": [
+        "number"
+      ],
+      "itemSizeSM": [
+        "number"
+      ],
+      "itemSizeLG": [
+        "number"
+      ],
+      "itemActiveBg": [
+        "string"
+      ],
+      "itemActiveColor": [
+        "string"
+      ],
+      "itemActiveColorHover": [
+        "string"
+      ],
+      "itemLinkBg": [
+        "string"
+      ],
+      "itemActiveColorDisabled": [
+        "string"
+      ],
+      "itemActiveBgDisabled": [
+        "string"
+      ],
+      "itemInputBg": [
+        "string"
+      ],
+      "miniOptionsSizeChangerTop": [
+        "number"
+      ],
+      "lineWidthFocus": [
+        "number"
+      ],
+      "paddingBlock": [
+        "number"
+      ],
+      "paddingBlockSM": [
+        "number"
+      ],
+      "paddingBlockLG": [
+        "number"
+      ],
+      "paddingInline": [
+        "number"
+      ],
+      "paddingInlineSM": [
+        "number"
+      ],
+      "paddingInlineLG": [
+        "number"
+      ],
+      "addonBg": [
+        "string"
+      ],
+      "activeBorderColor": [
+        "string"
+      ],
+      "hoverBorderColor": [
+        "string"
+      ],
+      "activeShadow": [
+        "string"
+      ],
+      "errorActiveShadow": [
+        "string"
+      ],
+      "warningActiveShadow": [
+        "string"
+      ],
+      "hoverBg": [
+        "string"
+      ],
+      "activeBg": [
+        "string"
+      ],
+      "inputFontSize": [
+        "number"
+      ],
+      "inputFontSizeLG": [
+        "number"
+      ],
+      "inputFontSizeSM": [
+        "number"
+      ]
+    }
+  },
+  "Modal": {
+    "selectors": [
+      "[data-antgo-modal-portal]"
+    ],
+    "union": [
+      "titleLineHeight",
+      "titleFontSize",
+      "contentPadding",
+      "headerPadding",
+      "footerPadding",
+      "footerBorderRadius",
+      "footerMarginTop",
+      "confirmBodyPadding",
+      "confirmIconMarginInlineEnd",
+      "confirmBtnsMarginTop"
+    ],
+    "unitless": [
+      "titleLineHeight"
+    ],
+    "resource": "modal",
+    "kinds": {
+      "footerBg": [
+        "string"
+      ],
+      "headerBg": [
+        "string"
+      ],
+      "titleLineHeight": [
+        "number",
+        "string"
+      ],
+      "titleFontSize": [
+        "number",
+        "string"
+      ],
+      "contentBg": [
+        "string"
+      ],
+      "titleColor": [
+        "string"
+      ],
+      "contentPadding": [
+        "number",
+        "string"
+      ],
+      "headerPadding": [
+        "number",
+        "string"
+      ],
+      "headerBorderBottom": [
+        "string"
+      ],
+      "headerMarginBottom": [
+        "number"
+      ],
+      "bodyPadding": [
+        "number"
+      ],
+      "footerPadding": [
+        "number",
+        "string"
+      ],
+      "footerBorderTop": [
+        "string"
+      ],
+      "footerBorderRadius": [
+        "number",
+        "string"
+      ],
+      "footerMarginTop": [
+        "number",
+        "string"
+      ],
+      "confirmBodyPadding": [
+        "number",
+        "string"
+      ],
+      "confirmIconMarginInlineEnd": [
+        "number",
+        "string"
+      ],
+      "confirmBtnsMarginTop": [
+        "number",
+        "string"
+      ],
+      "mask": [
+        "boolean"
+      ]
+    }
+  },
+  "InputNumber": {
+    "selectors": [
+      "[data-antgo-component=\"inputnumber\"]"
+    ],
+    "union": [
+      "handleVisible"
+    ],
+    "unitless": [
+      "handleOpacity"
+    ],
+    "resource": "inputnumber",
+    "kinds": {
+      "lineWidthFocus": [
+        "number"
+      ],
+      "paddingBlock": [
+        "number"
+      ],
+      "paddingBlockSM": [
+        "number"
+      ],
+      "paddingBlockLG": [
+        "number"
+      ],
+      "paddingInline": [
+        "number"
+      ],
+      "paddingInlineSM": [
+        "number"
+      ],
+      "paddingInlineLG": [
+        "number"
+      ],
+      "addonBg": [
+        "string"
+      ],
+      "activeBorderColor": [
+        "string"
+      ],
+      "hoverBorderColor": [
+        "string"
+      ],
+      "activeShadow": [
+        "string"
+      ],
+      "errorActiveShadow": [
+        "string"
+      ],
+      "warningActiveShadow": [
+        "string"
+      ],
+      "hoverBg": [
+        "string"
+      ],
+      "activeBg": [
+        "string"
+      ],
+      "inputFontSize": [
+        "number"
+      ],
+      "inputFontSizeLG": [
+        "number"
+      ],
+      "inputFontSizeSM": [
+        "number"
+      ],
+      "controlWidth": [
+        "number"
+      ],
+      "handleWidth": [
+        "number"
+      ],
+      "handleFontSize": [
+        "number"
+      ],
+      "handleVisible": [
+        "string",
+        "boolean"
+      ],
+      "handleActiveBg": [
+        "string"
+      ],
+      "handleBg": [
+        "string"
+      ],
+      "filledHandleBg": [
+        "string"
+      ],
+      "handleHoverColor": [
+        "string"
+      ],
+      "handleBorderColor": [
+        "string"
+      ],
+      "handleOpacity": [
+        "number"
+      ],
+      "handleVisibleWidth": [
+        "number"
+      ]
+    }
+  },
+  "Slider": {
+    "selectors": [
+      "[data-antgo-component=\"slider\"]"
+    ],
+    "union": [
+      "handleLineWidth",
+      "handleLineWidthHover"
+    ],
+    "unitless": [],
+    "resource": "slider"
+  },
+  "Tree": {
+    "selectors": [
+      "[data-antgo-component=\"tree\"]:where(:not([data-antgo-theme-context-only]))"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "tree"
+  },
+  "List": {
+    "selectors": [
+      "[data-antgo-component=\"list\"]",
+      ".antgo-list-container"
+    ],
+    "union": [
+      "contentWidth",
+      "emptyTextPadding",
+      "metaMarginBottom",
+      "avatarMarginRight",
+      "titleMarginBottom"
+    ],
+    "unitless": [],
+    "resource": "list"
+  },
+  "Masonry": {
+    "selectors": [
+      ":where([data-antgo-component=\"masonry\"][data-antgo-masonry-vars=\"true\"])"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "masonry"
+  },
+  "Typography": {
+    "selectors": [
+      "[data-antgo-typography-root]"
+    ],
+    "union": [
+      "titleMarginTop",
+      "titleMarginBottom"
+    ],
+    "unitless": [],
+    "resource": "typography",
+    "kinds": {
+      "titleMarginTop": [
+        "number",
+        "string"
+      ],
+      "titleMarginBottom": [
+        "number",
+        "string"
+      ]
+    }
+  },
+  "Image": {
+    "selectors": [
+      "[data-antgo-image-style]"
+    ],
+    "union": [],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "image",
+    "kinds": {
+      "zIndexPopup": [
+        "number"
+      ],
+      "previewOperationSize": [
+        "number"
+      ],
+      "previewOperationColor": [
+        "string"
+      ],
+      "previewOperationHoverColor": [
+        "string"
+      ],
+      "previewOperationColorDisabled": [
+        "string"
+      ],
+      "progressAnimationDuration": [
+        "string"
+      ]
+    }
+  },
+  "Notification": {
+    "selectors": [
+      "[data-antgo-notification-style]"
+    ],
+    "union": [
+      "width"
+    ],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "notification",
+    "optionalDefaults": [
+      "colorSuccessBg",
+      "colorErrorBg",
+      "colorInfoBg",
+      "colorWarningBg"
+    ],
+    "kinds": {
+      "colorSuccessBg": [
+        "string"
+      ],
+      "colorErrorBg": [
+        "string"
+      ],
+      "colorInfoBg": [
+        "string"
+      ],
+      "colorWarningBg": [
+        "string"
+      ]
+    }
+  },
+  "Transfer": {
+    "selectors": [
+      "[data-antgo-transfer-style]"
+    ],
+    "union": [
+      "listWidth",
+      "listWidthLG",
+      "listHeight",
+      "headerHeight",
+      "itemHeight",
+      "itemPaddingBlock"
+    ],
+    "unitless": [],
+    "resource": "transfer"
+  },
+  "Mentions": {
+    "selectors": [
+      "[data-antgo-mentions-style]"
+    ],
+    "union": [
+      "dropdownHeight",
+      "controlItemWidth"
+    ],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "mentions"
+  },
+  "Carousel": {
+    "selectors": [
+      "[data-antgo-carousel-style]"
+    ],
+    "union": [
+      "dotWidth",
+      "dotHeight",
+      "dotActiveWidth"
+    ],
+    "unitless": [],
+    "resource": "carousel"
+  },
+  "Tour": {
+    "selectors": [
+      "[data-antgo-tour-style]"
+    ],
+    "union": [],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "tour"
+  },
+  "Calendar": {
+    "selectors": [
+      "[data-antgo-calendar-style]"
+    ],
+    "union": [
+      "yearControlWidth",
+      "monthControlWidth",
+      "miniContentHeight"
+    ],
+    "unitless": [],
+    "resource": "calendar"
+  },
+  "DatePicker": {
+    "selectors": [
+      "[data-antgo-datepicker-style]"
+    ],
+    "union": [],
+    "unitless": [
+      "zIndexPopup"
+    ],
+    "resource": "datepicker"
+  },
+  "Table": {
+    "selectors": [
+      "[data-antgo-table-style]"
+    ],
+    "union": [
+      "selectionColumnWidth"
+    ],
+    "unitless": [
+      "expandIconScale"
+    ],
+    "resource": "table"
+  },
+  "ColorPicker": {
+    "selectors": [
+      "[data-antgo-colorpicker-vars]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "colorpicker"
+  },
+  "Listy": {
+    "selectors": [
+      ":where([data-antgo-component=\"listy\"][data-antgo-listy-style])"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "listy"
+  },
+  "Cascader": {
+    "selectors": [
+      ":where([data-antgo-cascader-style])"
+    ],
+    "union": [
+      "controlWidth",
+      "controlItemWidth",
+      "dropdownHeight",
+      "optionPadding",
+      "menuPadding",
+      "optionSelectedFontWeight"
+    ],
+    "unitless": [
+      "optionSelectedFontWeight"
+    ],
+    "resource": "cascader"
+  },
+  "TreeSelect": {
+    "selectors": [
+      ":where([data-antgo-treeselect-style])"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "treeselect"
+  },
+  "App": {
+    "selectors": [
+      "[data-antgo-app-style]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "app"
+  },
+  "Upload": {
+    "selectors": [
+      "[data-antgo-upload-style]"
+    ],
+    "union": [],
+    "unitless": [],
+    "resource": "upload"
+  }
+}

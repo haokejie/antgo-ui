@@ -1,0 +1,17 @@
+package popover
+
+import "github.com/haokejie/antgo-ui/content"
+
+templ panelTemplate(v panelView) {
+ <div id={v.ID} class={v.Prefix,v.Prefix+"-pure",v.Prefix+"-placement-"+v.Placement,v.Class,v.CSSVar} data-antgo-component="popover" if v.Consumer {data-antgo-token-consumer="Popover"} data-antgo-popover-panel="true" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false">
+ <div class={v.Prefix+"-arrow"} data-antgo-reset="false"></div>
+ <div id={v.ContentID} class={v.Prefix+"-container",v.Selected.ClassNames["container"]} role="tooltip" {v.attrs("container")...}>
+  @panelOverlay(v)
+ </div>
+ </div>
+}
+
+
+templ panelSlot(v panelView,part string,n content.Node) {
+ <div class={v.Prefix+"-"+part,v.Selected.ClassNames[part]} {v.attrs(part)...}>@slotContent(n)</div>
+}

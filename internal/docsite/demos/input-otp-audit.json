@@ -1,0 +1,2732 @@
+{
+  "format": "input-only-otp-native-v1",
+  "component": "Input.OTP",
+  "rootID": "native-otp",
+  "cellsSelector": "#native-otp input[aria-label^=\"OTP Input \"]",
+  "profileMerge": "top-level patch replacement, otp object shallow merge; providers/form/formItem replace as complete objects",
+  "noNativeCellIDsInjected": true,
+  "profiles": [
+    {
+      "id": "otp-default"
+    },
+    {
+      "id": "otp-length-0",
+      "otp": {
+        "length": 0
+      }
+    },
+    {
+      "id": "otp-length-1",
+      "otp": {
+        "length": 1
+      }
+    },
+    {
+      "id": "otp-length-4",
+      "otp": {
+        "length": 4
+      }
+    },
+    {
+      "id": "otp-length-8",
+      "otp": {
+        "length": 8
+      }
+    },
+    {
+      "id": "otp-length-2.5",
+      "otp": {
+        "length": 2.5,
+        "separator": "-"
+      }
+    },
+    {
+      "id": "otp-length--1",
+      "otp": {
+        "length": -1
+      }
+    },
+    {
+      "id": "otp-default-partial",
+      "otp": {
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-default-full",
+      "otp": {
+        "defaultValue": "123456"
+      }
+    },
+    {
+      "id": "otp-default-overlong",
+      "otp": {
+        "defaultValue": "123456789"
+      }
+    },
+    {
+      "id": "otp-default-unicode",
+      "otp": {
+        "defaultValue": "A😀B"
+      }
+    },
+    {
+      "id": "otp-default-spaces",
+      "otp": {
+        "defaultValue": " A B "
+      }
+    },
+    {
+      "id": "otp-value-partial",
+      "otp": {
+        "value": "12"
+      }
+    },
+    {
+      "id": "otp-value-full",
+      "otp": {
+        "value": "123456"
+      }
+    },
+    {
+      "id": "otp-value-empty",
+      "otp": {
+        "value": ""
+      }
+    },
+    {
+      "id": "otp-value-overlong",
+      "otp": {
+        "value": "123456789"
+      }
+    },
+    {
+      "id": "otp-value-null",
+      "otp": {
+        "value": null
+      }
+    },
+    {
+      "id": "otp-default-and-value",
+      "otp": {
+        "defaultValue": "abc",
+        "value": "XYZ"
+      }
+    },
+    {
+      "id": "otp-formatter-upper-default",
+      "otp": {
+        "defaultValue": "aßz",
+        "formatter": {
+          "$formatter": "upper"
+        }
+      }
+    },
+    {
+      "id": "otp-formatter-digits-default",
+      "otp": {
+        "defaultValue": "a1b2-3",
+        "formatter": {
+          "$formatter": "digits"
+        }
+      }
+    },
+    {
+      "id": "otp-formatter-not-controlled",
+      "otp": {
+        "value": "a1b2-3",
+        "formatter": {
+          "$formatter": "digits"
+        }
+      }
+    },
+    {
+      "id": "otp-formatter-space",
+      "otp": {
+        "formatter": {
+          "$formatter": "space"
+        }
+      }
+    },
+    {
+      "id": "otp-mask-false",
+      "otp": {
+        "defaultValue": "A😀B",
+        "mask": false
+      }
+    },
+    {
+      "id": "otp-mask-true",
+      "otp": {
+        "defaultValue": "A😀B",
+        "mask": true
+      }
+    },
+    {
+      "id": "otp-mask-star",
+      "otp": {
+        "defaultValue": "A😀B",
+        "mask": "*"
+      }
+    },
+    {
+      "id": "otp-mask-emoji",
+      "otp": {
+        "defaultValue": "A😀B",
+        "mask": "🔒"
+      }
+    },
+    {
+      "id": "otp-mask-multi",
+      "otp": {
+        "defaultValue": "A😀B",
+        "mask": "XX"
+      }
+    },
+    {
+      "id": "otp-mask-empty",
+      "otp": {
+        "defaultValue": "A😀B",
+        "mask": ""
+      }
+    },
+    {
+      "id": "otp-type-number",
+      "otp": {
+        "defaultValue": "A1B2",
+        "type": "number",
+        "mask": true
+      }
+    },
+    {
+      "id": "otp-type-tel",
+      "otp": {
+        "defaultValue": "A1B2",
+        "type": "tel",
+        "mask": false
+      }
+    },
+    {
+      "id": "otp-type-password",
+      "otp": {
+        "defaultValue": "A1B2",
+        "type": "password",
+        "mask": true
+      }
+    },
+    {
+      "id": "otp-type-email",
+      "otp": {
+        "defaultValue": "A1B2",
+        "type": "email",
+        "mask": false
+      }
+    },
+    {
+      "id": "otp-type-search",
+      "otp": {
+        "defaultValue": "A1B2",
+        "type": "search",
+        "mask": false
+      }
+    },
+    {
+      "id": "otp-type-otp-token",
+      "otp": {
+        "defaultValue": "A1B2",
+        "type": "otp-token",
+        "mask": false
+      }
+    },
+    {
+      "id": "otp-autofill",
+      "otp": {
+        "autoComplete": "one-time-code",
+        "inputMode": "numeric",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-size-small",
+      "otp": {
+        "size": "small",
+        "defaultValue": "12",
+        "separator": "-"
+      }
+    },
+    {
+      "id": "otp-size-middle",
+      "otp": {
+        "size": "middle",
+        "defaultValue": "12",
+        "separator": "-"
+      }
+    },
+    {
+      "id": "otp-size-large",
+      "otp": {
+        "size": "large",
+        "defaultValue": "12",
+        "separator": "-"
+      }
+    },
+    {
+      "id": "otp-variant-outlined",
+      "otp": {
+        "variant": "outlined",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-variant-filled",
+      "otp": {
+        "variant": "filled",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-variant-borderless",
+      "otp": {
+        "variant": "borderless",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-variant-underlined",
+      "otp": {
+        "variant": "underlined",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-disabled",
+      "otp": {
+        "disabled": true,
+        "defaultValue": "123456"
+      }
+    },
+    {
+      "id": "otp-context-disabled",
+      "otp": {
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "componentDisabled": true
+        }
+      ]
+    },
+    {
+      "id": "otp-explicit-enabled",
+      "otp": {
+        "disabled": false,
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "componentDisabled": true
+        }
+      ]
+    },
+    {
+      "id": "otp-autofocus",
+      "otp": {
+        "autoFocus": true,
+        "defaultValue": "AB"
+      }
+    },
+    {
+      "id": "otp-controlled-autofocus",
+      "otp": {
+        "autoFocus": true,
+        "value": "AB"
+      }
+    },
+    {
+      "id": "otp-rtl",
+      "otp": {
+        "defaultValue": "123"
+      },
+      "providers": [
+        {
+          "direction": "rtl"
+        }
+      ]
+    },
+    {
+      "id": "otp-custom-prefix",
+      "otp": {
+        "prefixCls": "custom-otp",
+        "defaultValue": "12",
+        "mask": true,
+        "separator": "|"
+      }
+    },
+    {
+      "id": "otp-global-prefix",
+      "otp": {
+        "defaultValue": "12",
+        "mask": true,
+        "separator": "|"
+      },
+      "providers": [
+        {
+          "prefixCls": "brand"
+        }
+      ]
+    },
+    {
+      "id": "otp-status-error",
+      "otp": {
+        "status": "error",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-status-warning",
+      "otp": {
+        "status": "warning",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-text",
+      "otp": {
+        "length": 4,
+        "separator": "|",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-zero",
+      "otp": {
+        "length": 4,
+        "separator": 0,
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-false",
+      "otp": {
+        "length": 4,
+        "separator": false,
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-null",
+      "otp": {
+        "length": 4,
+        "separator": null,
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-empty",
+      "otp": {
+        "length": 4,
+        "separator": "",
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-fragment",
+      "otp": {
+        "length": 4,
+        "separator": {
+          "fragment": [
+            "(",
+            0,
+            ")"
+          ]
+        },
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-element",
+      "otp": {
+        "length": 4,
+        "separator": {
+          "element": "b",
+          "props": {
+            "data-sep": "native"
+          },
+          "children": [
+            ":"
+          ]
+        },
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-index",
+      "otp": {
+        "length": 4,
+        "separator": {
+          "$separator": "index"
+        },
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-alternate",
+      "otp": {
+        "length": 4,
+        "separator": {
+          "$separator": "alternate"
+        },
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-false-zero",
+      "otp": {
+        "length": 4,
+        "separator": {
+          "$separator": "false-zero"
+        },
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-separator-editor",
+      "otp": {
+        "length": 4,
+        "separator": {
+          "$separator": "editor"
+        },
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-root-attributes",
+      "otp": {
+        "defaultValue": "12",
+        "tabIndex": 3,
+        "title": "OTP root",
+        "role": "application",
+        "name": "root-name",
+        "aria-label": "Verification group",
+        "data-probe": "74",
+        "className": "local-otp",
+        "rootClassName": "root-otp",
+        "style": {
+          "padding": 3
+        }
+      }
+    },
+    {
+      "id": "otp-semantics-objects",
+      "otp": {
+        "length": 4,
+        "separator": "-",
+        "classNames": {
+          "root": "local-root",
+          "input": "local-input",
+          "separator": "local-separator"
+        },
+        "styles": {
+          "root": {
+            "border": "1px solid rgb(11, 22, 33)"
+          },
+          "input": {
+            "color": "rgb(44, 55, 66)"
+          },
+          "separator": {
+            "color": "rgb(77, 88, 99)"
+          }
+        },
+        "defaultValue": "123"
+      }
+    },
+    {
+      "id": "otp-semantics-function",
+      "otp": {
+        "length": 4,
+        "separator": "-",
+        "classNames": {
+          "$semantic": "otp-classes"
+        },
+        "styles": {
+          "$semantic": "otp-styles"
+        },
+        "defaultValue": "12"
+      }
+    },
+    {
+      "id": "otp-provider-otp",
+      "otp": {
+        "length": 4,
+        "separator": "-",
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "otp": {
+            "className": "provider-otp",
+            "classNames": {
+              "root": "provider-root",
+              "input": "provider-input",
+              "separator": "provider-separator"
+            },
+            "styles": {
+              "root": {
+                "padding": 4
+              },
+              "input": {
+                "color": "rgb(11, 22, 33)"
+              },
+              "separator": {
+                "color": "rgb(44, 55, 66)"
+              }
+            },
+            "variant": "filled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-provider-otp-function",
+      "otp": {
+        "separator": "-",
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "otp": {
+            "classNames": {
+              "$semantic": "otp-classes"
+            },
+            "styles": {
+              "$semantic": "otp-styles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-provider-input",
+      "otp": {
+        "length": 4,
+        "defaultValue": "1234"
+      },
+      "providers": [
+        {
+          "input": {
+            "allowClear": true,
+            "autoComplete": "off",
+            "className": "provider-inner",
+            "classNames": {
+              "$semantic": "input-classes"
+            },
+            "styles": {
+              "$semantic": "input-styles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-provider-input-variant",
+      "otp": {
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "input": {
+            "variant": "filled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-provider-otp-over-input",
+      "otp": {
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "input": {
+            "variant": "filled"
+          },
+          "otp": {
+            "variant": "underlined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-provider-empty-replace",
+      "otp": {
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "otp": {
+            "className": "outer-otp",
+            "variant": "filled"
+          }
+        },
+        {
+          "otp": {}
+        }
+      ]
+    },
+    {
+      "id": "otp-global-size",
+      "otp": {
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "componentSize": "large"
+        }
+      ]
+    },
+    {
+      "id": "otp-form-status-feedback",
+      "otp": {
+        "length": 4,
+        "defaultValue": "123"
+      },
+      "form": {},
+      "formItem": {
+        "hasFeedback": true,
+        "validateStatus": "error"
+      }
+    },
+    {
+      "id": "otp-form-variant",
+      "otp": {
+        "defaultValue": "12"
+      },
+      "providers": [
+        {
+          "otp": {
+            "variant": "filled"
+          }
+        }
+      ],
+      "form": {
+        "variant": "underlined"
+      }
+    },
+    {
+      "id": "otp-form-field-initial",
+      "otp": {},
+      "formField": true,
+      "form": {
+        "initialValues": {
+          "query": "123456"
+        }
+      }
+    },
+    {
+      "id": "otp-theme-dark",
+      "otp": {
+        "defaultValue": "12",
+        "separator": "-"
+      },
+      "theme": [
+        "dark"
+      ]
+    },
+    {
+      "id": "otp-theme-compact",
+      "otp": {
+        "defaultValue": "12",
+        "separator": "-"
+      },
+      "theme": [
+        "compact"
+      ]
+    },
+    {
+      "id": "otp-theme-tokens",
+      "otp": {
+        "defaultValue": "12",
+        "separator": "-"
+      },
+      "token": {
+        "fontSize": 16,
+        "controlHeight": 38,
+        "paddingXS": 10
+      }
+    },
+    {
+      "id": "otp-length-1.5-separator",
+      "otp": {
+        "length": 1.5,
+        "separator": {
+          "$separator": "index"
+        }
+      }
+    },
+    {
+      "id": "otp-length-6.7-separator",
+      "otp": {
+        "length": 6.7,
+        "separator": "|"
+      }
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "otp-sequential",
+      "initial": {},
+      "actions": [
+        {
+          "op": "fill",
+          "index": 0,
+          "value": "1"
+        },
+        {
+          "op": "fill",
+          "index": 1,
+          "value": "2"
+        },
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "3"
+        },
+        {
+          "op": "fill",
+          "index": 3,
+          "value": "4"
+        },
+        {
+          "op": "fill",
+          "index": 4,
+          "value": "5"
+        },
+        {
+          "op": "fill",
+          "index": 5,
+          "value": "6"
+        },
+        {
+          "op": "direct-input",
+          "index": 5,
+          "value": "6"
+        },
+        {
+          "op": "fill",
+          "index": 5,
+          "value": "X"
+        }
+      ]
+    },
+    {
+      "id": "otp-paste-full",
+      "initial": {},
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "clipboard-paste",
+          "value": "123456789"
+        },
+        {
+          "op": "clipboard-paste",
+          "value": "ABCDEF"
+        }
+      ]
+    },
+    {
+      "id": "otp-paste-middle",
+      "initial": {
+        "otp": {
+          "defaultValue": "123456"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "clipboard-paste",
+          "value": "ABC"
+        },
+        {
+          "op": "fill",
+          "index": 5,
+          "value": "Z"
+        },
+        {
+          "op": "key",
+          "key": "Backspace"
+        },
+        {
+          "op": "key",
+          "key": "Backspace"
+        }
+      ]
+    },
+    {
+      "id": "otp-paste-filter",
+      "initial": {
+        "otp": {
+          "defaultValue": "12",
+          "formatter": {
+            "$formatter": "digits"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "clipboard-paste",
+          "value": "ab3cd4"
+        },
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "clipboard-paste",
+          "value": "x3-y4!5?678"
+        },
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "clipboard-paste",
+          "value": "!@#"
+        },
+        {
+          "op": "clipboard-paste",
+          "value": "00"
+        }
+      ]
+    },
+    {
+      "id": "otp-paste-event-only",
+      "initial": {},
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "paste-event",
+          "value": "123456"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "123456",
+          "inputType": "insertFromPaste"
+        }
+      ]
+    },
+    {
+      "id": "otp-holes",
+      "initial": {
+        "otp": {
+          "length": 4
+        }
+      },
+      "actions": [
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "3"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "1"
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": "2"
+        },
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": "4"
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": ""
+        },
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "otp-formatter-space-hole",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "formatter": {
+            "$formatter": "space"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": ""
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "A"
+        },
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "B"
+        }
+      ]
+    },
+    {
+      "id": "otp-formatter-prefix-spaces",
+      "initial": {
+        "otp": {
+          "length": 6,
+          "formatter": {
+            "$formatter": "prefix-spaces"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "A"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": ""
+        },
+        {
+          "op": "focus",
+          "index": 4
+        },
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "B"
+        }
+      ]
+    },
+    {
+      "id": "otp-formatter-upper-expansion",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "formatter": {
+            "$formatter": "upper"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "fill",
+          "index": 0,
+          "value": "ß"
+        },
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "a"
+        },
+        {
+          "op": "fill",
+          "index": 3,
+          "value": "b"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "ß"
+        }
+      ]
+    },
+    {
+      "id": "otp-formatter-switch",
+      "initial": {
+        "otp": {
+          "defaultValue": "a1b2",
+          "formatter": {
+            "$formatter": "upper"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "formatter": {
+                "$formatter": "digits"
+              }
+            }
+          }
+        },
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "x3"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "formatter": {
+                "$undefined": true
+              }
+            }
+          }
+        },
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "z"
+        }
+      ]
+    },
+    {
+      "id": "otp-unicode-cells",
+      "initial": {
+        "otp": {
+          "length": 4
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "fill",
+          "index": 0,
+          "value": "😀"
+        },
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "A"
+        },
+        {
+          "op": "fill",
+          "index": 3,
+          "value": "B"
+        },
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "key",
+          "key": "Backspace"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "é"
+        }
+      ]
+    },
+    {
+      "id": "otp-focus-guard",
+      "initial": {},
+      "actions": [
+        {
+          "op": "focus",
+          "index": 5
+        },
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": "X"
+        },
+        {
+          "op": "focus",
+          "index": 5
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "A"
+        },
+        {
+          "op": "focus",
+          "index": 5
+        },
+        {
+          "op": "click",
+          "index": 3
+        }
+      ]
+    },
+    {
+      "id": "otp-keyboard",
+      "initial": {
+        "otp": {
+          "defaultValue": "123456"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "key",
+          "key": "ArrowLeft"
+        },
+        {
+          "op": "key",
+          "key": "ArrowRight"
+        },
+        {
+          "op": "key",
+          "key": "Home"
+        },
+        {
+          "op": "key",
+          "key": "End"
+        },
+        {
+          "op": "key",
+          "key": "Shift+ArrowLeft"
+        },
+        {
+          "op": "dispatch-key",
+          "key": "z",
+          "ctrlKey": true
+        },
+        {
+          "op": "dispatch-key",
+          "key": "z",
+          "metaKey": true
+        },
+        {
+          "op": "dispatch-key",
+          "key": "Z",
+          "ctrlKey": true
+        },
+        {
+          "op": "key",
+          "key": "Enter"
+        },
+        {
+          "op": "dispatch-key",
+          "key": "Enter",
+          "repeat": true
+        }
+      ]
+    },
+    {
+      "id": "otp-keyboard-boundaries",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "12"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "key",
+          "key": "ArrowLeft"
+        },
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "key",
+          "key": "Backspace"
+        },
+        {
+          "op": "key",
+          "key": "Backspace"
+        },
+        {
+          "op": "focus",
+          "index": 3
+        },
+        {
+          "op": "key",
+          "key": "ArrowRight"
+        }
+      ]
+    },
+    {
+      "id": "otp-keyboard-root-options",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "12"
+        },
+        "eventOptions": {
+          "keyDown": {
+            "preventDefault": true
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 1
+        },
+        {
+          "op": "key",
+          "key": "ArrowRight"
+        },
+        {
+          "op": "key",
+          "key": "Backspace"
+        },
+        {
+          "op": "key",
+          "key": "A"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "eventOptions": {}
+          }
+        },
+        {
+          "op": "key",
+          "key": "A"
+        }
+      ]
+    },
+    {
+      "id": "otp-rtl-keyboard",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "1234"
+        },
+        "providers": [
+          {
+            "direction": "rtl"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 1
+        },
+        {
+          "op": "key",
+          "key": "ArrowLeft"
+        },
+        {
+          "op": "key",
+          "key": "ArrowRight"
+        },
+        {
+          "op": "key",
+          "key": "Backspace"
+        },
+        {
+          "op": "fill",
+          "index": 1,
+          "value": "X"
+        }
+      ]
+    },
+    {
+      "id": "otp-mouse-selection",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "ABCD"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 1
+        },
+        {
+          "op": "selection",
+          "index": 1,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "op": "click",
+          "index": 1
+        },
+        {
+          "op": "selection",
+          "index": 1,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "op": "dispatch-mouse",
+          "index": 1,
+          "type": "mousedown"
+        },
+        {
+          "op": "dispatch-mouse",
+          "index": 1,
+          "type": "mouseup"
+        }
+      ]
+    },
+    {
+      "id": "otp-ref",
+      "initial": {
+        "otp": {
+          "defaultValue": "ABC"
+        }
+      },
+      "actions": [
+        {
+          "op": "ref",
+          "method": "focus"
+        },
+        {
+          "op": "selection",
+          "index": 0,
+          "start": 0,
+          "end": 0
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "ref",
+          "method": "focus"
+        }
+      ]
+    },
+    {
+      "id": "otp-controlled-hold",
+      "initial": {
+        "control": "hold",
+        "initialValue": "12"
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "3456"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "className": "same-controlled"
+            }
+          }
+        },
+        {
+          "op": "set-controlled-value",
+          "value": "ABCDEF"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "X"
+        },
+        {
+          "op": "set-controlled-value",
+          "value": "ABCDEF"
+        }
+      ]
+    },
+    {
+      "id": "otp-controlled-echo-input",
+      "initial": {
+        "control": "echo-input",
+        "initialValue": ""
+      },
+      "actions": [
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "3"
+        },
+        {
+          "op": "fill",
+          "index": 0,
+          "value": "12"
+        },
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "3456"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "X"
+        }
+      ]
+    },
+    {
+      "id": "otp-controlled-echo-change",
+      "initial": {
+        "control": "echo-change",
+        "initialValue": ""
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "index": 0,
+          "value": "12"
+        },
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "3456"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "X"
+        },
+        {
+          "op": "set-controlled-value",
+          "value": "654321"
+        }
+      ]
+    },
+    {
+      "id": "otp-controlled-unset",
+      "initial": {
+        "otp": {
+          "value": "12"
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "34"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": {
+                "$undefined": true
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "defaultValue": "NEW"
+            }
+          }
+        },
+        {
+          "op": "direct-input",
+          "index": 4,
+          "value": "56"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": null
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": "ABCDEF"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": {
+                "$undefined": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-default-ignored-key",
+      "initial": {
+        "otp": {
+          "defaultValue": "12"
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "34"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "defaultValue": "NEW"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "componentKey": "new-component"
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus"
+        }
+      ]
+    },
+    {
+      "id": "otp-length-switch",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "1234"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 3
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "length": 2
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "length": 6
+            }
+          }
+        },
+        {
+          "op": "direct-input",
+          "index": 4,
+          "value": "56"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "length": 0
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "length": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-fraction-length",
+      "initial": {
+        "otp": {
+          "length": 2.5,
+          "separator": {
+            "$separator": "index"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "index": 0,
+          "value": "ABC"
+        },
+        {
+          "op": "focus",
+          "index": 1
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": "Z"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "length": 2
+            }
+          }
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": "Y"
+        }
+      ]
+    },
+    {
+      "id": "otp-mask-type",
+      "initial": {
+        "otp": {
+          "defaultValue": "123456"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 1
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "mask": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "mask": "🔒"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "mask": false
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "type": "text",
+              "mask": ""
+            }
+          }
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": "A"
+        }
+      ]
+    },
+    {
+      "id": "otp-number-type",
+      "initial": {
+        "otp": {
+          "type": "number",
+          "mask": true,
+          "defaultValue": "12"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 1
+        },
+        {
+          "op": "key",
+          "key": "ArrowUp"
+        },
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "A"
+        },
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "3"
+        },
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": "45"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "type": "text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-disabled-switch",
+      "initial": {
+        "otp": {
+          "defaultValue": "12"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 1
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "disabled": true
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus"
+        },
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "3"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "disabled": false
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus"
+        }
+      ]
+    },
+    {
+      "id": "otp-provider-disabled",
+      "initial": {
+        "otp": {
+          "classNames": {
+            "$semantic": "otp-classes"
+          },
+          "styles": {
+            "$semantic": "otp-styles"
+          }
+        },
+        "providers": [
+          {
+            "componentDisabled": true
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "ref",
+          "method": "focus"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "componentDisabled": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "fill",
+          "index": 0,
+          "value": "123456"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "disabled": false
+            },
+            "providers": [
+              {
+                "componentDisabled": true
+              }
+            ]
+          }
+        },
+        {
+          "op": "focus",
+          "index": 4
+        }
+      ]
+    },
+    {
+      "id": "otp-provider-replacement",
+      "initial": {
+        "otp": {
+          "defaultValue": "12"
+        },
+        "providers": [
+          {
+            "otp": {
+              "variant": "filled",
+              "className": "outer"
+            }
+          },
+          {}
+        ]
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "34"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "otp": {
+                  "variant": "filled",
+                  "className": "outer"
+                }
+              },
+              {
+                "otp": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "otp": {
+                  "variant": "filled"
+                }
+              },
+              {
+                "otp": {
+                  "classNames": {
+                    "root": "inner"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "variant": "underlined"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-provider-input-clear",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "1234"
+        },
+        "providers": [
+          {
+            "input": {
+              "allowClear": true
+            }
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 1
+        },
+        {
+          "op": "clear",
+          "index": 1
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": "X"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "allowClear": true,
+                  "autoComplete": "off"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "clear",
+          "index": 2
+        }
+      ]
+    },
+    {
+      "id": "otp-semantic-variant",
+      "initial": {
+        "otp": {
+          "classNames": {
+            "$semantic": "otp-classes"
+          },
+          "styles": {
+            "$semantic": "otp-styles"
+          },
+          "separator": "-"
+        },
+        "providers": [
+          {
+            "input": {
+              "classNames": {
+                "$semantic": "input-classes"
+              },
+              "styles": {
+                "$semantic": "input-styles"
+              }
+            }
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "variant": "filled"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "variant": "underlined",
+              "size": "large"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "disabled": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "disabled": false,
+              "variant": {
+                "$undefined": true
+              },
+              "length": 4
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "borderless",
+                "otp": {
+                  "classNames": {
+                    "$semantic": "otp-classes"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-variant-priority",
+      "initial": {
+        "otp": {
+          "defaultValue": "12"
+        },
+        "providers": [
+          {
+            "variant": "filled",
+            "input": {
+              "variant": "underlined"
+            }
+          }
+        ]
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "filled",
+                "input": {
+                  "variant": "underlined"
+                },
+                "otp": {
+                  "variant": "borderless"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "form": {
+              "variant": "outlined"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "variant": "filled"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "variant": {
+                "$undefined": true
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "form": {
+              "variant": {
+                "$undefined": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-separator-switch",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "1234",
+          "separator": {
+            "$separator": "editor"
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "separator-fill",
+          "index": 0,
+          "value": "draft"
+        },
+        {
+          "op": "separator-key",
+          "index": 0,
+          "key": "ArrowLeft"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "mask": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "separator": false
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "separator": {
+                "$separator": "editor"
+              }
+            }
+          }
+        },
+        {
+          "op": "separator-fill",
+          "index": 1,
+          "value": "new"
+        }
+      ]
+    },
+    {
+      "id": "otp-separator-kinds",
+      "initial": {
+        "otp": {
+          "length": 4
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "separator": 0
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "separator": {
+                "$separator": "false-zero"
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "separator": {
+                "$separator": "fragment"
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "separator": ""
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "separator": {
+                "$separator": "index"
+              },
+              "length": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-composition",
+      "initial": {
+        "otp": {
+          "length": 4
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "composition",
+          "index": 0,
+          "type": "compositionstart"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "拼音",
+          "isComposing": true,
+          "inputType": "insertCompositionText",
+          "data": "拼音"
+        },
+        {
+          "op": "composition",
+          "index": 0,
+          "type": "compositionupdate",
+          "data": "拼音"
+        },
+        {
+          "op": "composition",
+          "index": 0,
+          "type": "compositionend",
+          "data": "拼音"
+        },
+        {
+          "op": "direct-input",
+          "index": 2,
+          "value": "😀",
+          "isComposing": true,
+          "inputType": "insertCompositionText",
+          "data": "😀"
+        }
+      ]
+    },
+    {
+      "id": "otp-form-value-reset",
+      "initial": {
+        "formField": true,
+        "form": {
+          "initialValues": {
+            "query": "12"
+          }
+        },
+        "otp": {
+          "length": 4
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "3"
+        },
+        {
+          "op": "form-submit"
+        },
+        {
+          "op": "fill",
+          "index": 3,
+          "value": "4"
+        },
+        {
+          "op": "form-submit"
+        },
+        {
+          "op": "form-set",
+          "value": {
+            "query": "ABCD"
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus"
+        },
+        {
+          "op": "form-reset"
+        },
+        {
+          "op": "form-submit"
+        }
+      ]
+    },
+    {
+      "id": "otp-form-status-proxy",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "12"
+        },
+        "form": {},
+        "formItem": {
+          "hasFeedback": true,
+          "validateStatus": "error"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 2
+        },
+        {
+          "op": "patch",
+          "value": {
+            "formItem": {
+              "hasFeedback": true,
+              "validateStatus": "warning"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "status": "error"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "formItem": {}
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "status": {
+                "$undefined": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-form-enter-one",
+      "initial": {
+        "otp": {
+          "length": 1
+        },
+        "formField": true,
+        "form": {}
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "index": 0,
+          "value": "A"
+        },
+        {
+          "op": "key",
+          "key": "Enter"
+        },
+        {
+          "op": "dispatch-key",
+          "key": "Enter",
+          "repeat": true
+        },
+        {
+          "op": "form-reset"
+        }
+      ]
+    },
+    {
+      "id": "otp-theme-prefix",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "12",
+          "mask": true,
+          "separator": "-"
+        },
+        "providers": [
+          {}
+        ]
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "theme": [
+              "dark"
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "theme": [
+              "compact"
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "prefixCls": "brand"
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "prefixCls": "custom-otp"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "prefixCls": {
+                "$undefined": true
+              },
+              "mask": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-noop",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "1234"
+        }
+      },
+      "actions": [
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": "4"
+        },
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": "4"
+        },
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": "X"
+        },
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": "X"
+        }
+      ]
+    },
+    {
+      "id": "otp-destroy-lifetime",
+      "initial": {
+        "otp": {
+          "length": 4,
+          "defaultValue": "1234"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "unmount"
+        },
+        {
+          "op": "wait",
+          "ms": 50
+        },
+        {
+          "op": "mount-again"
+        },
+        {
+          "op": "ref",
+          "method": "focus"
+        }
+      ],
+      "referenceOnly": "React root unmount/mount identity; Go public destroy/remount lifecycle receives separate tests, not same native JS Ref object"
+    },
+    {
+      "id": "otp-hydrate-controlled",
+      "hydrate": true,
+      "initial": {
+        "otp": {
+          "defaultValue": "123456",
+          "value": "AB"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "fill",
+          "index": 2,
+          "value": "CD"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": "654321"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-hydrate-masked-unicode",
+      "hydrate": true,
+      "initial": {
+        "otp": {
+          "defaultValue": "A😀B",
+          "mask": true,
+          "length": 4
+        }
+      },
+      "actions": [
+        {
+          "op": "ref",
+          "method": "focus"
+        },
+        {
+          "op": "direct-input",
+          "index": 3,
+          "value": "Z"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "mask": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "otp-overlength-noop",
+      "initial": {
+        "otp": {
+          "value": "123456789"
+        }
+      },
+      "actions": [
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "1"
+        },
+        {
+          "op": "direct-input",
+          "index": 0,
+          "value": "ABCDEF"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": "ABCDEFZZ"
+            }
+          }
+        },
+        {
+          "op": "direct-input",
+          "index": 5,
+          "value": "F"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": {
+                "$undefined": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

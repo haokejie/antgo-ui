@@ -1,0 +1,75 @@
+package input
+
+import "fmt"
+
+// Component boundaries keep templ from inserting anonymous inline whitespace.
+templ template(v view) {
+ if !v.Affix {
+  @nativeInput(v)
+ } else {
+  <span {v.rootAttributes()...}>
+   @prefixTemplate(v)
+   @nativeInput(v)
+   @suffixTemplate(v)
+  </span>
+ }
+}
+
+templ nativeInput(v view) {
+ if v.TextArea != nil {
+  <textarea {v.textAreaAttributes()...}>{v.textAreaValue()}</textarea>
+ } else {
+  <input {v.inputAttributes()...}/>
+ }
+}
+
+templ prefixTemplate(v view) {
+ if v.HasPrefix {
+  <span data-antgo-part="input-prefix" data-antgo-semantic-part="prefix" data-antgo-semantic-part-owner={v.RootID} class={v.Prefix+"-prefix",v.Semantics.ClassNames["prefix"]}>@v.PrefixContent</span>
+ } else {
+  @v.PrefixContent
+ }
+}
+
+templ suffixTemplate(v view) {
+ if v.AllowClear || v.HasSuffix || v.ShowCount {
+  <span {v.suffixAttributes()...} class={v.Prefix+"-suffix",v.Semantics.ClassNames["suffix"]}>
+   @clearTemplate(v)
+   @countTemplate(v)
+   @suffixContentTemplate(v)
+   @feedbackContentTemplate(v)
+  </span>
+ }
+}
+
+templ clearTemplate(v view) {
+ if v.AllowClear {
+  <button type="button" data-antgo-part="input-clear-icon" data-antgo-semantic-part="clear" data-antgo-semantic-part-owner={v.RootID} data-antgo-clear-has-suffix={fmt.Sprint(v.clearHasSuffix())} class={v.Prefix+"-clear-icon",v.Semantics.ClassNames["clear"],templ.KV(v.Prefix+"-clear-icon-has-suffix",v.clearHasSuffix()),templ.KV(v.Prefix+"-clear-icon-hidden",v.clearHidden())} aria-label={v.ClearLabel} data-antgo-clear-hidden={fmt.Sprint(v.clearHidden())}>@v.ClearIcon</button>
+ }
+}
+
+templ countTemplate(v view) {
+ if v.ShowCount {
+  <span data-antgo-part="input-count" data-antgo-semantic-part="count" data-antgo-semantic-part-owner={v.RootID} data-antgo-count-has-suffix={fmt.Sprint(v.countHasSuffix())} class={v.countClass(),v.Semantics.ClassNames["count"],templ.KV(v.Prefix+"-show-count-has-suffix",v.countHasSuffix())}>@templ.Raw(v.CountView.HTML)</span>
+ }
+}
+
+templ suffixContentTemplate(v view) {
+ if v.HasSuffix || v.ShowCount {
+  @v.SuffixContent
+ }
+}
+
+templ feedbackContentTemplate(v view) {
+ if v.Feedback != nil {
+  if v.TextArea != nil {
+   <span data-antgo-part="textarea-feedback" class={v.Prefix+"-textarea-suffix"}>@v.Feedback</span>
+  } else {
+   @v.Feedback
+  }
+ }
+}
+
+templ feedbackTemplate(owner, initial string, content templ.Component) {
+ <span data-antgo-part="form-feedback" data-antgo-feedback-owner={owner} aria-hidden="true" inert hidden?={initial==""}>@content</span>
+}

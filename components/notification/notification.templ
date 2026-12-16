@@ -1,0 +1,15 @@
+package notification
+
+templ holderTemplate(v view) {
+	<span id={v.ID} hidden data-antgo-component="notification" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-layout={v.Layout} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-reset="false">
+		<template data-antgo-notification-sources={v.ID}>@v.Sources</template>
+	</span>
+}
+
+templ sourceTemplate(source string, body templ.Component) {
+	<template data-antgo-notification-source={source}>@body</template>
+}
+
+templ roleTemplate(role string, body templ.Component) {
+	<template data-antgo-notification-role={role}>@body</template>
+}

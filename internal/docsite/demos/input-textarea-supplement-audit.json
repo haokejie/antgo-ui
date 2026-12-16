@@ -1,0 +1,197 @@
+{
+  "format": "native-input-textarea-supplement-inputs-v1",
+  "sourceReason": "Pinned rc height object distinguishes own undefined overflowY (clears user) versus absent minHeight (retains user). Antd textarea hidden CSS overrides HTML hidden; hosthidden probes initial real0. No Go product source used.",
+  "profiles": [
+    {
+      "id": "textarea-observer-initial-zero",
+      "textarea": {
+        "autoSize": {
+          "minRows": 2,
+          "maxRows": 4
+        },
+        "defaultValue": "A\nB\nC"
+      },
+      "hostHidden": true
+    },
+    {
+      "id": "textarea-autosize-owned-overflow",
+      "textarea": {
+        "autoSize": {
+          "minRows": 2,
+          "maxRows": 3
+        },
+        "defaultValue": "A\nB\nC\nD\nE",
+        "styles": {
+          "textarea": {
+            "overflowY": "scroll",
+            "height": 123,
+            "minHeight": 77,
+            "maxHeight": 500,
+            "resize": "both"
+          }
+        }
+      }
+    },
+    {
+      "id": "textarea-autosize-owned-min",
+      "textarea": {
+        "autoSize": {
+          "maxRows": 2
+        },
+        "defaultValue": "A\nB\nC\nD\nE",
+        "styles": {
+          "textarea": {
+            "minHeight": 100,
+            "maxHeight": 500,
+            "overflowY": "scroll",
+            "resize": "both"
+          }
+        }
+      }
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "textarea-observer-zero-positive",
+      "initial": {
+        "textarea": {
+          "autoSize": {
+            "minRows": 2,
+            "maxRows": 4
+          },
+          "defaultValue": "A\nB\nC"
+        },
+        "hostHidden": true
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "hostHidden": false
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "hostWidth": 260
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "hostHidden": true
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "hostHidden": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-autosize-owned-style-clearing",
+      "initial": {
+        "textarea": {
+          "autoSize": {
+            "minRows": 2,
+            "maxRows": 3
+          },
+          "defaultValue": "A\nB\nC\nD\nE",
+          "styles": {
+            "textarea": {
+              "overflowY": "scroll",
+              "height": 123,
+              "minHeight": 77,
+              "maxHeight": 500,
+              "resize": "both"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "value": "short"
+        },
+        {
+          "op": "fill",
+          "value": "A\nB\nC\nD\nE"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": false
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "styles": {
+                "textarea": {
+                  "overflowY": "visible",
+                  "resize": "vertical"
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-autosize-owned-min-switch",
+      "initial": {
+        "textarea": {
+          "autoSize": {
+            "maxRows": 2
+          },
+          "defaultValue": "A\nB\nC\nD\nE",
+          "styles": {
+            "textarea": {
+              "minHeight": 100,
+              "maxHeight": 500,
+              "overflowY": "scroll",
+              "resize": "both"
+            }
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "value": "short"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": {
+                "maxRows": 4
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

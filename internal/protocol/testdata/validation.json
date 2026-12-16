@@ -1,0 +1,219 @@
+[
+  {
+    "name": "complete page",
+    "type": "PageConfig",
+    "value": {
+      "protocol": 1,
+      "build": "0123456789abcdef",
+      "scope": "page-test",
+      "resources": [
+        "base"
+      ],
+      "models": [],
+      "transport": {
+        "headers": {},
+        "credentials": "same-origin"
+      },
+      "assetPrefix": "/_antgo/",
+      "themes": [],
+      "themeRuntime": {
+        "algorithms": [],
+        "stamp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "missing model collection",
+    "type": "PageConfig",
+    "value": {
+      "protocol": 1,
+      "build": "0123456789abcdef",
+      "scope": "page-test",
+      "resources": [
+        "base"
+      ],
+      "transport": {
+        "headers": {},
+        "credentials": "same-origin"
+      },
+      "assetPrefix": "/_antgo/",
+      "themes": [],
+      "themeRuntime": {
+        "algorithms": [],
+        "stamp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "fractional protocol",
+    "type": "PageConfig",
+    "value": {
+      "protocol": 1.5,
+      "build": "0123456789abcdef",
+      "scope": "page-test",
+      "resources": [
+        "base"
+      ],
+      "models": [],
+      "transport": {
+        "headers": {},
+        "credentials": "same-origin"
+      },
+      "assetPrefix": "/_antgo/",
+      "themes": [],
+      "themeRuntime": {
+        "algorithms": [],
+        "stamp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "wrong resources",
+    "type": "PageConfig",
+    "value": {
+      "protocol": 1,
+      "build": "0123456789abcdef",
+      "scope": "page-test",
+      "resources": {},
+      "models": [],
+      "transport": {
+        "headers": {},
+        "credentials": "same-origin"
+      },
+      "assetPrefix": "/_antgo/",
+      "themes": [],
+      "themeRuntime": {
+        "algorithms": [],
+        "stamp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "unknown credentials",
+    "type": "PageConfig",
+    "value": {
+      "protocol": 1,
+      "build": "0123456789abcdef",
+      "scope": "page-test",
+      "resources": [
+        "base"
+      ],
+      "models": [],
+      "transport": {
+        "headers": {},
+        "credentials": "unsafe"
+      },
+      "assetPrefix": "/_antgo/",
+      "themes": [],
+      "themeRuntime": {
+        "algorithms": [],
+        "stamp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "null is not absent",
+    "type": "Codec",
+    "value": {
+      "kind": "array",
+      "items": null
+    },
+    "valid": false
+  },
+  {
+    "name": "nullable codec",
+    "type": "Codec",
+    "value": {
+      "kind": "string",
+      "nullable": true
+    },
+    "valid": true
+  },
+  {
+    "name": "unknown property",
+    "type": "Codec",
+    "value": {
+      "kind": "boolean",
+      "fallback": true
+    },
+    "valid": false
+  },
+  {
+    "name": "known command",
+    "type": "Command",
+    "value": {
+      "type": "model.set",
+      "target": "enabled",
+      "data": false
+    },
+    "valid": true
+  },
+  {
+    "name": "script command",
+    "type": "Command",
+    "value": {
+      "type": "javascript.run",
+      "target": "",
+      "data": "alert(1)"
+    },
+    "valid": false
+  },
+  {
+    "name": "missing command target",
+    "type": "Command",
+    "value": {
+      "type": "model.set",
+      "data": false
+    },
+    "valid": false
+  },
+  {
+    "name": "nullable json data",
+    "type": "Command",
+    "value": {
+      "type": "model.set",
+      "target": "nullable",
+      "data": null
+    },
+    "valid": true
+  },
+  {
+    "name": "unknown binding kind",
+    "type": "Binding",
+    "value": {
+      "kind": "automatic",
+      "commands": []
+    },
+    "valid": false
+  },
+  {
+    "name": "local binding",
+    "type": "Binding",
+    "value": {
+      "kind": "local",
+      "commands": [
+        {
+          "type": "model.toggle",
+          "target": "enabled",
+          "data": null
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "name": "optional path cannot be null",
+    "type": "Binding",
+    "value": {
+      "kind": "local",
+      "path": null,
+      "commands": []
+    },
+    "valid": false
+  }
+]

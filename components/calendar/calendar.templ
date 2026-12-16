@@ -1,0 +1,72 @@
+package calendar
+
+templ template(v view) {
+ <div id={v.ID} class={v.Classes,v.CSSVar} data-antgo-component="calendar" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Caller} data-antgo-calendar-style data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State.Key} data-antgo-reset="false" {v.Attrs...}>
+  @v.Header
+  <div class={v.Prefix+"-panel"} tabindex="0" data-antgo-calendar-panel>
+   <div class={v.Prefix+"-"+v.PanelType+"-panel",templ.KV(v.Prefix+"-date-panel-show-week",v.ShowWeek && v.PanelType=="date")} data-antgo-calendar-panel-type={v.PanelType}>
+    <div class={v.Prefix+"-body",v.State.ClassNames["body"]} data-antgo-semantic-part="body" data-antgo-semantic-part-owner={v.ID}>
+     <table class={v.Prefix+"-content",v.State.ClassNames["content"]} data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID}>
+      if len(v.Headers)>0 {
+       @tableHead(v.Headers,v.ShowWeek)
+      }
+      <tbody>
+       for _,r:=range v.Rows {
+        <tr data-antgo-calendar-row={r.Key}>
+         if r.Week!=nil {
+          <td class={v.Prefix+"-cell",v.Prefix+"-cell-week",templ.KV(v.Prefix+"-cell-disabled",r.Week.Disabled)} data-antgo-calendar-week data-antgo-calendar-value={r.WeekJSON}><div class={v.Prefix+"-cell-inner"}>{r.Week.Text}</div></td>
+         }
+         for _,cell:=range r.Cells {
+          @cellTemplate(cell)
+         }
+        </tr>
+       }
+      </tbody>
+     </table>
+    </div>
+   </div>
+  </div>
+ </div><template data-antgo-calendar-sources={v.ID}>
+  for _,s:=range v.Sources {
+   <template data-antgo-calendar-source={s.Name}>@s.Content</template>
+  }
+ </template>
+}
+
+templ tableHead(headers []string,showWeek bool) {
+ <thead><tr>
+  for i,h:=range headers {
+   if i==0 && showWeek {
+    <th><span data-antgo-calendar-week-label>{h}</span></th>
+   } else {
+    <th>{h}</th>
+   }
+  }
+ </tr></thead>
+}
+
+templ cellTemplate(v cellView) {
+ <td {v.attrs()...}>
+  if v.Full {
+   @v.Content
+  } else {
+   <div class={v.Prefix+"-cell-inner",v.Prefix+"-calendar-date",templ.KV(v.Prefix+"-calendar-date-today",v.ContentToday)}>
+    <div class={v.Prefix+"-calendar-date-value"}>{v.Text}</div>
+    <div class={v.Prefix+"-calendar-date-content",v.State.ClassNames["itemContent"]} data-antgo-semantic-part="itemContent" data-antgo-semantic-part-owner={v.Owner}>@v.Content</div>
+   </div>
+  }
+ </td>
+}
+
+templ originTemplate(prefix,text string) {
+ <div class={prefix+"-cell-inner"}>{text}</div>
+}
+
+templ headerTemplate(v headerView) {
+ <div id={v.ID} class={v.Prefix+"-calendar-header",v.State.ClassNames["header"]} data-antgo-calendar-header data-antgo-semantic-part="header" data-antgo-semantic-part-owner={v.Owner}>@v.Year
+  if v.ShowMonth {
+   @v.Month
+  }
+  @v.Mode
+ </div>
+}

@@ -1,0 +1,64 @@
+{
+  "format": "input-only-otp-native-mask-warm-v1",
+  "component": "Input.OTP",
+  "profileMerge": "top-level replacement, otp shallow merge",
+  "profiles": [],
+  "dynamics": [
+    {
+      "id": "otp-masked-controlled-attributes",
+      "initial": {
+        "otp": {
+          "mask": true,
+          "value": "ABCDEF"
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": "123456"
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": "X😀Y"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "mask": false
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "mask": true
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": "Z"
+        }
+      ]
+    }
+  ]
+}

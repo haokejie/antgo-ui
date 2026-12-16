@@ -1,0 +1,5170 @@
+{
+  "default-button-attrs": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-attrs",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "id": "native-input",
+        "name": "choice",
+        "value": 0,
+        "required": true,
+        "tabIndex": 3,
+        "title": "Radio title",
+        "aria-label": "radio label",
+        "data-test": "input"
+      }
+    }
+  },
+  "default-button-checked": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-checked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": true
+      }
+    }
+  },
+  "default-button-checked-disabled": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-checked-disabled",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "default-button-checked-null": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-checked-null",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": null,
+        "defaultChecked": true
+      }
+    }
+  },
+  "default-button-default": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-default",
+      "kind": "button",
+      "props": {
+        "children": "Radio"
+      }
+    }
+  },
+  "default-button-default-checked": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-default-checked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "defaultChecked": true
+      }
+    }
+  },
+  "default-button-disabled": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-disabled",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "disabled": true
+      }
+    }
+  },
+  "default-button-unchecked": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-unchecked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": false,
+        "defaultChecked": true
+      }
+    }
+  },
+  "default-button-wrapped-vertical": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-wrapped-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "vertical": true,
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "wrap",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "button",
+              "props": {
+                "value": "a",
+                "children": "a"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "wrap",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "button",
+              "props": {
+                "value": "b",
+                "children": "b"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "default-custom-prefix": {
+    "Theme": "default",
+    "Input": {
+      "id": "custom-prefix",
+      "kind": "radio",
+      "props": {
+        "prefixCls": "custom-radio",
+        "children": "Alias",
+        "checked": true
+      }
+    }
+  },
+  "default-custom-prefix-children": {
+    "Theme": "default",
+    "Input": {
+      "id": "custom-prefix-children",
+      "kind": "group",
+      "props": {
+        "prefixCls": "custom-radio",
+        "name": "native-group-name",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "default-custom-prefix-options": {
+    "Theme": "default",
+    "Input": {
+      "id": "custom-prefix-options",
+      "kind": "group",
+      "props": {
+        "prefixCls": "custom-radio",
+        "name": "native-group-name",
+        "optionType": "button",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "default-custom-radio-token": {
+    "Theme": "default",
+    "Input": {
+      "id": "custom-radio-token",
+      "kind": "radio",
+      "props": {
+        "children": "Token",
+        "checked": true
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "radioSize": 24,
+            "dotSize": 12,
+            "wrapperMarginInlineEnd": 19,
+            "radioColor": "#123456",
+            "radioBgColor": "#abcdef"
+          }
+        }
+      }
+    }
+  },
+  "default-global-disabled-child-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "global-disabled-child-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name"
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a",
+            "disabled": false
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ],
+      "provider": {
+        "componentDisabled": true
+      }
+    }
+  },
+  "default-global-disabled-options-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "global-disabled-options-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          {
+            "value": "a",
+            "label": "A",
+            "disabled": false
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ]
+      },
+      "provider": {
+        "componentDisabled": true
+      }
+    }
+  },
+  "default-group-block": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-block",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "block": true
+      }
+    }
+  },
+  "default-group-button-context-default": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-context-default",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "default-group-button-context-fallback": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-context-fallback",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "default-group-button-outline-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-outline-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-button-outline-middle": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-outline-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-button-outline-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-outline-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-button-solid-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-solid-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-button-solid-middle": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-solid-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-button-solid-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-solid-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-default-outline-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-outline-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-default-outline-middle": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-outline-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-default-outline-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-outline-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-default-solid-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-solid-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-default-solid-middle": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-solid-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-default-solid-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-solid-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "default-group-disabled-child-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-disabled-child-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "disabled": true,
+        "options": []
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a",
+            "disabled": false
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "default-group-disabled-options-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-disabled-options-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "disabled": true,
+        "options": [
+          {
+            "value": "a",
+            "label": "A",
+            "disabled": false
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ]
+      }
+    }
+  },
+  "default-group-duplicates": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-duplicates",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": "a",
+        "options": [
+          {
+            "value": "a",
+            "label": "First"
+          },
+          {
+            "value": "a",
+            "label": "Second"
+          }
+        ]
+      }
+    }
+  },
+  "default-group-empty-name": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-empty-name",
+      "kind": "group",
+      "props": {
+        "name": "",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "default-group-empty-options-children": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-empty-options-children",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": []
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "default-group-generated-name": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-generated-name",
+      "kind": "group",
+      "props": {
+        "options": [
+          "a",
+          "b"
+        ]
+      },
+      "generatedName": true
+    }
+  },
+  "default-group-mixed": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-mixed",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": 1,
+        "options": [
+          {
+            "value": 1,
+            "label": "Number1"
+          },
+          {
+            "value": "1",
+            "label": "String1"
+          }
+        ]
+      }
+    }
+  },
+  "default-group-null": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-null",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": null,
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "default-group-options-over-children": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-options-over-children",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "x",
+          "y"
+        ]
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "hidden",
+            "children": "hidden"
+          }
+        }
+      ]
+    }
+  },
+  "default-group-orientation-overrides": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-orientation-overrides",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "orientation": "horizontal",
+        "vertical": true
+      }
+    }
+  },
+  "default-group-orientation-vertical": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-orientation-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "orientation": "vertical",
+        "vertical": false
+      }
+    }
+  },
+  "default-group-own-semantics-ignored": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-own-semantics-ignored",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b"
+        ],
+        "classNames": {
+          "root": "ignored-root",
+          "item": "ignored-item"
+        },
+        "styles": {
+          "root": {
+            "color": "red",
+            "padding": 99
+          },
+          "item": {
+            "color": "blue"
+          }
+        },
+        "style": {
+          "color": "rgb(1,2,3)",
+          "padding": 3
+        }
+      },
+      "provider": {
+        "radio": {
+          "className": "provider-radio",
+          "style": {
+            "color": "rgb(7,8,9)"
+          },
+          "classNames": {
+            "root": "provider-radio-root"
+          },
+          "styles": {
+            "label": {
+              "fontWeight": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "default-group-radio-context-button": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-radio-context-button",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "default-group-rtl-button-vertical": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-rtl-button-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true,
+        "optionType": "button",
+        "defaultValue": "b"
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "default-group-unknown": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-unknown",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": "unknown",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "default-group-vertical": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true
+      }
+    }
+  },
+  "default-group-vertical-button": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-vertical-button",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true,
+        "optionType": "button"
+      }
+    }
+  },
+  "default-label-empty": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-empty",
+      "kind": "radio",
+      "props": {
+        "children": ""
+      }
+    }
+  },
+  "default-label-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-false",
+      "kind": "radio",
+      "props": {
+        "children": false
+      }
+    }
+  },
+  "default-label-fragment": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-fragment",
+      "kind": "radio",
+      "props": {
+        "children": {
+          "node": "empty-fragment"
+        }
+      }
+    }
+  },
+  "default-label-null": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-null",
+      "kind": "radio",
+      "props": {
+        "children": null
+      }
+    }
+  },
+  "default-label-true": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-true",
+      "kind": "radio",
+      "props": {
+        "children": true
+      }
+    }
+  },
+  "default-label-undefined": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-undefined",
+      "kind": "radio",
+      "props": {}
+    }
+  },
+  "default-label-zero": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-zero",
+      "kind": "radio",
+      "props": {
+        "children": 0
+      }
+    }
+  },
+  "default-provider-replaced": {
+    "Theme": "default",
+    "Input": {
+      "id": "provider-replaced",
+      "kind": "radio",
+      "props": {
+        "children": "Replace"
+      },
+      "provider": {
+        "radio": {
+          "className": "outer",
+          "style": {
+            "padding": 9
+          },
+          "styles": {
+            "label": {
+              "fontWeight": 600
+            }
+          }
+        }
+      },
+      "innerProvider": {
+        "radio": {
+          "className": "inner"
+        }
+      }
+    }
+  },
+  "default-public-unitless-style": {
+    "Theme": "default",
+    "Input": {
+      "id": "public-unitless-style",
+      "kind": "radio",
+      "props": {
+        "children": "Public var",
+        "checked": true,
+        "style": {
+          "--ant-radio-radio-size": "24",
+          "--ant-radio-dot-size": "10"
+        }
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "radioSize": 20,
+            "dotSize": 8
+          }
+        }
+      }
+    }
+  },
+  "default-radio-attrs": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-attrs",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "id": "native-input",
+        "name": "choice",
+        "value": 0,
+        "required": true,
+        "tabIndex": 3,
+        "title": "Radio title",
+        "aria-label": "radio label",
+        "data-test": "input"
+      }
+    }
+  },
+  "default-radio-checked": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-checked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": true
+      }
+    }
+  },
+  "default-radio-checked-disabled": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-checked-disabled",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "default-radio-checked-null": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-checked-null",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": null,
+        "defaultChecked": true
+      }
+    }
+  },
+  "default-radio-default": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-default",
+      "kind": "radio",
+      "props": {
+        "children": "Radio"
+      }
+    }
+  },
+  "default-radio-default-checked": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-default-checked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "defaultChecked": true
+      }
+    }
+  },
+  "default-radio-disabled": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-disabled",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "disabled": true
+      }
+    }
+  },
+  "default-radio-unchecked": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-unchecked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": false,
+        "defaultChecked": true
+      }
+    }
+  },
+  "default-rtl-button": {
+    "Theme": "default",
+    "Input": {
+      "id": "rtl-button",
+      "kind": "button",
+      "props": {
+        "children": "RTL",
+        "checked": true
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "default-rtl-single": {
+    "Theme": "default",
+    "Input": {
+      "id": "rtl-single",
+      "kind": "radio",
+      "props": {
+        "children": "RTL",
+        "checked": true
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "default-semantic-priority": {
+    "Theme": "default",
+    "Input": {
+      "id": "semantic-priority",
+      "kind": "radio",
+      "props": {
+        "children": "Style",
+        "checked": true,
+        "className": "caller",
+        "rootClassName": "caller-root",
+        "classNames": {
+          "root": "local-root",
+          "icon": "local-icon",
+          "label": "local-label"
+        },
+        "styles": {
+          "root": {
+            "padding": 5,
+            "color": "rgb(4,5,6)"
+          },
+          "icon": {
+            "borderColor": "rgb(8,9,10)"
+          },
+          "label": {
+            "paddingInlineStart": 13
+          }
+        },
+        "style": {
+          "padding": 3,
+          "color": "rgb(7,8,9)"
+        }
+      },
+      "provider": {
+        "radio": {
+          "className": "provider",
+          "styles": {
+            "root": {
+              "padding": 9,
+              "color": "rgb(1,2,3)"
+            },
+            "icon": {
+              "borderColor": "red"
+            }
+          },
+          "style": {
+            "padding": 7,
+            "color": "rgb(2,3,4)"
+          }
+        }
+      }
+    }
+  },
+  "default-standalone-size-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "standalone-size-large",
+      "kind": "button",
+      "props": {
+        "children": "Large context"
+      },
+      "provider": {
+        "componentSize": "large"
+      }
+    }
+  },
+  "default-standalone-size-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "standalone-size-small",
+      "kind": "button",
+      "props": {
+        "children": "Small context"
+      },
+      "provider": {
+        "componentSize": "small"
+      }
+    }
+  },
+  "default-wireframe": {
+    "Theme": "default",
+    "Input": {
+      "id": "wireframe",
+      "kind": "radio",
+      "props": {
+        "children": "Wireframe",
+        "checked": true
+      },
+      "theme": {
+        "token": {
+          "wireframe": true
+        }
+      }
+    }
+  },
+  "default-zero-dot-size": {
+    "Theme": "default",
+    "Input": {
+      "id": "zero-dot-size",
+      "kind": "radio",
+      "props": {
+        "children": "Zero",
+        "checked": true
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "dotSize": 0,
+            "radioSize": 0
+          }
+        }
+      }
+    }
+  },
+  "dark-button-attrs": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-attrs",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "id": "native-input",
+        "name": "choice",
+        "value": 0,
+        "required": true,
+        "tabIndex": 3,
+        "title": "Radio title",
+        "aria-label": "radio label",
+        "data-test": "input"
+      }
+    }
+  },
+  "dark-button-checked": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-checked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": true
+      }
+    }
+  },
+  "dark-button-checked-disabled": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-checked-disabled",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "dark-button-checked-null": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-checked-null",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": null,
+        "defaultChecked": true
+      }
+    }
+  },
+  "dark-button-default": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-default",
+      "kind": "button",
+      "props": {
+        "children": "Radio"
+      }
+    }
+  },
+  "dark-button-default-checked": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-default-checked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "defaultChecked": true
+      }
+    }
+  },
+  "dark-button-disabled": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-disabled",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "disabled": true
+      }
+    }
+  },
+  "dark-button-unchecked": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-unchecked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": false,
+        "defaultChecked": true
+      }
+    }
+  },
+  "dark-button-wrapped-vertical": {
+    "Theme": "dark",
+    "Input": {
+      "id": "button-wrapped-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "vertical": true,
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "wrap",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "button",
+              "props": {
+                "value": "a",
+                "children": "a"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "wrap",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "button",
+              "props": {
+                "value": "b",
+                "children": "b"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dark-custom-prefix": {
+    "Theme": "dark",
+    "Input": {
+      "id": "custom-prefix",
+      "kind": "radio",
+      "props": {
+        "prefixCls": "custom-radio",
+        "children": "Alias",
+        "checked": true
+      }
+    }
+  },
+  "dark-custom-prefix-children": {
+    "Theme": "dark",
+    "Input": {
+      "id": "custom-prefix-children",
+      "kind": "group",
+      "props": {
+        "prefixCls": "custom-radio",
+        "name": "native-group-name",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "dark-custom-prefix-options": {
+    "Theme": "dark",
+    "Input": {
+      "id": "custom-prefix-options",
+      "kind": "group",
+      "props": {
+        "prefixCls": "custom-radio",
+        "name": "native-group-name",
+        "optionType": "button",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "dark-custom-radio-token": {
+    "Theme": "dark",
+    "Input": {
+      "id": "custom-radio-token",
+      "kind": "radio",
+      "props": {
+        "children": "Token",
+        "checked": true
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "radioSize": 24,
+            "dotSize": 12,
+            "wrapperMarginInlineEnd": 19,
+            "radioColor": "#123456",
+            "radioBgColor": "#abcdef"
+          }
+        }
+      }
+    }
+  },
+  "dark-global-disabled-child-false": {
+    "Theme": "dark",
+    "Input": {
+      "id": "global-disabled-child-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name"
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a",
+            "disabled": false
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ],
+      "provider": {
+        "componentDisabled": true
+      }
+    }
+  },
+  "dark-global-disabled-options-false": {
+    "Theme": "dark",
+    "Input": {
+      "id": "global-disabled-options-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          {
+            "value": "a",
+            "label": "A",
+            "disabled": false
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ]
+      },
+      "provider": {
+        "componentDisabled": true
+      }
+    }
+  },
+  "dark-group-block": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-block",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "block": true
+      }
+    }
+  },
+  "dark-group-button-context-default": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-button-context-default",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "dark-group-button-context-fallback": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-button-context-fallback",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "dark-group-button-outline-large": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-button-outline-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-button-outline-middle": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-button-outline-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-button-outline-small": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-button-outline-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-button-solid-large": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-button-solid-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-button-solid-middle": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-button-solid-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-button-solid-small": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-button-solid-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-default-outline-large": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-default-outline-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-default-outline-middle": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-default-outline-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-default-outline-small": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-default-outline-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-default-solid-large": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-default-solid-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-default-solid-middle": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-default-solid-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-default-solid-small": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-default-solid-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "dark-group-disabled-child-false": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-disabled-child-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "disabled": true,
+        "options": []
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a",
+            "disabled": false
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "dark-group-disabled-options-false": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-disabled-options-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "disabled": true,
+        "options": [
+          {
+            "value": "a",
+            "label": "A",
+            "disabled": false
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ]
+      }
+    }
+  },
+  "dark-group-duplicates": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-duplicates",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": "a",
+        "options": [
+          {
+            "value": "a",
+            "label": "First"
+          },
+          {
+            "value": "a",
+            "label": "Second"
+          }
+        ]
+      }
+    }
+  },
+  "dark-group-empty-name": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-empty-name",
+      "kind": "group",
+      "props": {
+        "name": "",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "dark-group-empty-options-children": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-empty-options-children",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": []
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "dark-group-generated-name": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-generated-name",
+      "kind": "group",
+      "props": {
+        "options": [
+          "a",
+          "b"
+        ]
+      },
+      "generatedName": true
+    }
+  },
+  "dark-group-mixed": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-mixed",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": 1,
+        "options": [
+          {
+            "value": 1,
+            "label": "Number1"
+          },
+          {
+            "value": "1",
+            "label": "String1"
+          }
+        ]
+      }
+    }
+  },
+  "dark-group-null": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-null",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": null,
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "dark-group-options-over-children": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-options-over-children",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "x",
+          "y"
+        ]
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "hidden",
+            "children": "hidden"
+          }
+        }
+      ]
+    }
+  },
+  "dark-group-orientation-overrides": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-orientation-overrides",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "orientation": "horizontal",
+        "vertical": true
+      }
+    }
+  },
+  "dark-group-orientation-vertical": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-orientation-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "orientation": "vertical",
+        "vertical": false
+      }
+    }
+  },
+  "dark-group-own-semantics-ignored": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-own-semantics-ignored",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b"
+        ],
+        "classNames": {
+          "root": "ignored-root",
+          "item": "ignored-item"
+        },
+        "styles": {
+          "root": {
+            "color": "red",
+            "padding": 99
+          },
+          "item": {
+            "color": "blue"
+          }
+        },
+        "style": {
+          "color": "rgb(1,2,3)",
+          "padding": 3
+        }
+      },
+      "provider": {
+        "radio": {
+          "className": "provider-radio",
+          "style": {
+            "color": "rgb(7,8,9)"
+          },
+          "classNames": {
+            "root": "provider-radio-root"
+          },
+          "styles": {
+            "label": {
+              "fontWeight": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "dark-group-radio-context-button": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-radio-context-button",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "dark-group-rtl-button-vertical": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-rtl-button-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true,
+        "optionType": "button",
+        "defaultValue": "b"
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "dark-group-unknown": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-unknown",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": "unknown",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "dark-group-vertical": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true
+      }
+    }
+  },
+  "dark-group-vertical-button": {
+    "Theme": "dark",
+    "Input": {
+      "id": "group-vertical-button",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true,
+        "optionType": "button"
+      }
+    }
+  },
+  "dark-label-empty": {
+    "Theme": "dark",
+    "Input": {
+      "id": "label-empty",
+      "kind": "radio",
+      "props": {
+        "children": ""
+      }
+    }
+  },
+  "dark-label-false": {
+    "Theme": "dark",
+    "Input": {
+      "id": "label-false",
+      "kind": "radio",
+      "props": {
+        "children": false
+      }
+    }
+  },
+  "dark-label-fragment": {
+    "Theme": "dark",
+    "Input": {
+      "id": "label-fragment",
+      "kind": "radio",
+      "props": {
+        "children": {
+          "node": "empty-fragment"
+        }
+      }
+    }
+  },
+  "dark-label-null": {
+    "Theme": "dark",
+    "Input": {
+      "id": "label-null",
+      "kind": "radio",
+      "props": {
+        "children": null
+      }
+    }
+  },
+  "dark-label-true": {
+    "Theme": "dark",
+    "Input": {
+      "id": "label-true",
+      "kind": "radio",
+      "props": {
+        "children": true
+      }
+    }
+  },
+  "dark-label-undefined": {
+    "Theme": "dark",
+    "Input": {
+      "id": "label-undefined",
+      "kind": "radio",
+      "props": {}
+    }
+  },
+  "dark-label-zero": {
+    "Theme": "dark",
+    "Input": {
+      "id": "label-zero",
+      "kind": "radio",
+      "props": {
+        "children": 0
+      }
+    }
+  },
+  "dark-provider-replaced": {
+    "Theme": "dark",
+    "Input": {
+      "id": "provider-replaced",
+      "kind": "radio",
+      "props": {
+        "children": "Replace"
+      },
+      "provider": {
+        "radio": {
+          "className": "outer",
+          "style": {
+            "padding": 9
+          },
+          "styles": {
+            "label": {
+              "fontWeight": 600
+            }
+          }
+        }
+      },
+      "innerProvider": {
+        "radio": {
+          "className": "inner"
+        }
+      }
+    }
+  },
+  "dark-public-unitless-style": {
+    "Theme": "dark",
+    "Input": {
+      "id": "public-unitless-style",
+      "kind": "radio",
+      "props": {
+        "children": "Public var",
+        "checked": true,
+        "style": {
+          "--ant-radio-radio-size": "24",
+          "--ant-radio-dot-size": "10"
+        }
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "radioSize": 20,
+            "dotSize": 8
+          }
+        }
+      }
+    }
+  },
+  "dark-radio-attrs": {
+    "Theme": "dark",
+    "Input": {
+      "id": "radio-attrs",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "id": "native-input",
+        "name": "choice",
+        "value": 0,
+        "required": true,
+        "tabIndex": 3,
+        "title": "Radio title",
+        "aria-label": "radio label",
+        "data-test": "input"
+      }
+    }
+  },
+  "dark-radio-checked": {
+    "Theme": "dark",
+    "Input": {
+      "id": "radio-checked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": true
+      }
+    }
+  },
+  "dark-radio-checked-disabled": {
+    "Theme": "dark",
+    "Input": {
+      "id": "radio-checked-disabled",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "dark-radio-checked-null": {
+    "Theme": "dark",
+    "Input": {
+      "id": "radio-checked-null",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": null,
+        "defaultChecked": true
+      }
+    }
+  },
+  "dark-radio-default": {
+    "Theme": "dark",
+    "Input": {
+      "id": "radio-default",
+      "kind": "radio",
+      "props": {
+        "children": "Radio"
+      }
+    }
+  },
+  "dark-radio-default-checked": {
+    "Theme": "dark",
+    "Input": {
+      "id": "radio-default-checked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "defaultChecked": true
+      }
+    }
+  },
+  "dark-radio-disabled": {
+    "Theme": "dark",
+    "Input": {
+      "id": "radio-disabled",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "disabled": true
+      }
+    }
+  },
+  "dark-radio-unchecked": {
+    "Theme": "dark",
+    "Input": {
+      "id": "radio-unchecked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": false,
+        "defaultChecked": true
+      }
+    }
+  },
+  "dark-rtl-button": {
+    "Theme": "dark",
+    "Input": {
+      "id": "rtl-button",
+      "kind": "button",
+      "props": {
+        "children": "RTL",
+        "checked": true
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "dark-rtl-single": {
+    "Theme": "dark",
+    "Input": {
+      "id": "rtl-single",
+      "kind": "radio",
+      "props": {
+        "children": "RTL",
+        "checked": true
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "dark-semantic-priority": {
+    "Theme": "dark",
+    "Input": {
+      "id": "semantic-priority",
+      "kind": "radio",
+      "props": {
+        "children": "Style",
+        "checked": true,
+        "className": "caller",
+        "rootClassName": "caller-root",
+        "classNames": {
+          "root": "local-root",
+          "icon": "local-icon",
+          "label": "local-label"
+        },
+        "styles": {
+          "root": {
+            "padding": 5,
+            "color": "rgb(4,5,6)"
+          },
+          "icon": {
+            "borderColor": "rgb(8,9,10)"
+          },
+          "label": {
+            "paddingInlineStart": 13
+          }
+        },
+        "style": {
+          "padding": 3,
+          "color": "rgb(7,8,9)"
+        }
+      },
+      "provider": {
+        "radio": {
+          "className": "provider",
+          "styles": {
+            "root": {
+              "padding": 9,
+              "color": "rgb(1,2,3)"
+            },
+            "icon": {
+              "borderColor": "red"
+            }
+          },
+          "style": {
+            "padding": 7,
+            "color": "rgb(2,3,4)"
+          }
+        }
+      }
+    }
+  },
+  "dark-standalone-size-large": {
+    "Theme": "dark",
+    "Input": {
+      "id": "standalone-size-large",
+      "kind": "button",
+      "props": {
+        "children": "Large context"
+      },
+      "provider": {
+        "componentSize": "large"
+      }
+    }
+  },
+  "dark-standalone-size-small": {
+    "Theme": "dark",
+    "Input": {
+      "id": "standalone-size-small",
+      "kind": "button",
+      "props": {
+        "children": "Small context"
+      },
+      "provider": {
+        "componentSize": "small"
+      }
+    }
+  },
+  "dark-wireframe": {
+    "Theme": "dark",
+    "Input": {
+      "id": "wireframe",
+      "kind": "radio",
+      "props": {
+        "children": "Wireframe",
+        "checked": true
+      },
+      "theme": {
+        "token": {
+          "wireframe": true
+        }
+      }
+    }
+  },
+  "dark-zero-dot-size": {
+    "Theme": "dark",
+    "Input": {
+      "id": "zero-dot-size",
+      "kind": "radio",
+      "props": {
+        "children": "Zero",
+        "checked": true
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "dotSize": 0,
+            "radioSize": 0
+          }
+        }
+      }
+    }
+  },
+  "compact-button-attrs": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-attrs",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "id": "native-input",
+        "name": "choice",
+        "value": 0,
+        "required": true,
+        "tabIndex": 3,
+        "title": "Radio title",
+        "aria-label": "radio label",
+        "data-test": "input"
+      }
+    }
+  },
+  "compact-button-checked": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-checked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": true
+      }
+    }
+  },
+  "compact-button-checked-disabled": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-checked-disabled",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "compact-button-checked-null": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-checked-null",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": null,
+        "defaultChecked": true
+      }
+    }
+  },
+  "compact-button-default": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-default",
+      "kind": "button",
+      "props": {
+        "children": "Radio"
+      }
+    }
+  },
+  "compact-button-default-checked": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-default-checked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "defaultChecked": true
+      }
+    }
+  },
+  "compact-button-disabled": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-disabled",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "disabled": true
+      }
+    }
+  },
+  "compact-button-unchecked": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-unchecked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": false,
+        "defaultChecked": true
+      }
+    }
+  },
+  "compact-button-wrapped-vertical": {
+    "Theme": "compact",
+    "Input": {
+      "id": "button-wrapped-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "vertical": true,
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "wrap",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "button",
+              "props": {
+                "value": "a",
+                "children": "a"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "wrap",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "button",
+              "props": {
+                "value": "b",
+                "children": "b"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "compact-custom-prefix": {
+    "Theme": "compact",
+    "Input": {
+      "id": "custom-prefix",
+      "kind": "radio",
+      "props": {
+        "prefixCls": "custom-radio",
+        "children": "Alias",
+        "checked": true
+      }
+    }
+  },
+  "compact-custom-prefix-children": {
+    "Theme": "compact",
+    "Input": {
+      "id": "custom-prefix-children",
+      "kind": "group",
+      "props": {
+        "prefixCls": "custom-radio",
+        "name": "native-group-name",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "compact-custom-prefix-options": {
+    "Theme": "compact",
+    "Input": {
+      "id": "custom-prefix-options",
+      "kind": "group",
+      "props": {
+        "prefixCls": "custom-radio",
+        "name": "native-group-name",
+        "optionType": "button",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "compact-custom-radio-token": {
+    "Theme": "compact",
+    "Input": {
+      "id": "custom-radio-token",
+      "kind": "radio",
+      "props": {
+        "children": "Token",
+        "checked": true
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "radioSize": 24,
+            "dotSize": 12,
+            "wrapperMarginInlineEnd": 19,
+            "radioColor": "#123456",
+            "radioBgColor": "#abcdef"
+          }
+        }
+      }
+    }
+  },
+  "compact-global-disabled-child-false": {
+    "Theme": "compact",
+    "Input": {
+      "id": "global-disabled-child-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name"
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a",
+            "disabled": false
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ],
+      "provider": {
+        "componentDisabled": true
+      }
+    }
+  },
+  "compact-global-disabled-options-false": {
+    "Theme": "compact",
+    "Input": {
+      "id": "global-disabled-options-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          {
+            "value": "a",
+            "label": "A",
+            "disabled": false
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ]
+      },
+      "provider": {
+        "componentDisabled": true
+      }
+    }
+  },
+  "compact-group-block": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-block",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "block": true
+      }
+    }
+  },
+  "compact-group-button-context-default": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-button-context-default",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "compact-group-button-context-fallback": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-button-context-fallback",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "compact-group-button-outline-large": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-button-outline-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-button-outline-middle": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-button-outline-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-button-outline-small": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-button-outline-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-button-solid-large": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-button-solid-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-button-solid-middle": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-button-solid-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-button-solid-small": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-button-solid-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-default-outline-large": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-default-outline-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-default-outline-middle": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-default-outline-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-default-outline-small": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-default-outline-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-default-solid-large": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-default-solid-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-default-solid-middle": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-default-solid-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-default-solid-small": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-default-solid-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "compact-group-disabled-child-false": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-disabled-child-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "disabled": true,
+        "options": []
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a",
+            "disabled": false
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "compact-group-disabled-options-false": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-disabled-options-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "disabled": true,
+        "options": [
+          {
+            "value": "a",
+            "label": "A",
+            "disabled": false
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ]
+      }
+    }
+  },
+  "compact-group-duplicates": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-duplicates",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": "a",
+        "options": [
+          {
+            "value": "a",
+            "label": "First"
+          },
+          {
+            "value": "a",
+            "label": "Second"
+          }
+        ]
+      }
+    }
+  },
+  "compact-group-empty-name": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-empty-name",
+      "kind": "group",
+      "props": {
+        "name": "",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "compact-group-empty-options-children": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-empty-options-children",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": []
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "compact-group-generated-name": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-generated-name",
+      "kind": "group",
+      "props": {
+        "options": [
+          "a",
+          "b"
+        ]
+      },
+      "generatedName": true
+    }
+  },
+  "compact-group-mixed": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-mixed",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": 1,
+        "options": [
+          {
+            "value": 1,
+            "label": "Number1"
+          },
+          {
+            "value": "1",
+            "label": "String1"
+          }
+        ]
+      }
+    }
+  },
+  "compact-group-null": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-null",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": null,
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "compact-group-options-over-children": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-options-over-children",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "x",
+          "y"
+        ]
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "hidden",
+            "children": "hidden"
+          }
+        }
+      ]
+    }
+  },
+  "compact-group-orientation-overrides": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-orientation-overrides",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "orientation": "horizontal",
+        "vertical": true
+      }
+    }
+  },
+  "compact-group-orientation-vertical": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-orientation-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "orientation": "vertical",
+        "vertical": false
+      }
+    }
+  },
+  "compact-group-own-semantics-ignored": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-own-semantics-ignored",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b"
+        ],
+        "classNames": {
+          "root": "ignored-root",
+          "item": "ignored-item"
+        },
+        "styles": {
+          "root": {
+            "color": "red",
+            "padding": 99
+          },
+          "item": {
+            "color": "blue"
+          }
+        },
+        "style": {
+          "color": "rgb(1,2,3)",
+          "padding": 3
+        }
+      },
+      "provider": {
+        "radio": {
+          "className": "provider-radio",
+          "style": {
+            "color": "rgb(7,8,9)"
+          },
+          "classNames": {
+            "root": "provider-radio-root"
+          },
+          "styles": {
+            "label": {
+              "fontWeight": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "compact-group-radio-context-button": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-radio-context-button",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "compact-group-rtl-button-vertical": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-rtl-button-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true,
+        "optionType": "button",
+        "defaultValue": "b"
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "compact-group-unknown": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-unknown",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": "unknown",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "compact-group-vertical": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true
+      }
+    }
+  },
+  "compact-group-vertical-button": {
+    "Theme": "compact",
+    "Input": {
+      "id": "group-vertical-button",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true,
+        "optionType": "button"
+      }
+    }
+  },
+  "compact-label-empty": {
+    "Theme": "compact",
+    "Input": {
+      "id": "label-empty",
+      "kind": "radio",
+      "props": {
+        "children": ""
+      }
+    }
+  },
+  "compact-label-false": {
+    "Theme": "compact",
+    "Input": {
+      "id": "label-false",
+      "kind": "radio",
+      "props": {
+        "children": false
+      }
+    }
+  },
+  "compact-label-fragment": {
+    "Theme": "compact",
+    "Input": {
+      "id": "label-fragment",
+      "kind": "radio",
+      "props": {
+        "children": {
+          "node": "empty-fragment"
+        }
+      }
+    }
+  },
+  "compact-label-null": {
+    "Theme": "compact",
+    "Input": {
+      "id": "label-null",
+      "kind": "radio",
+      "props": {
+        "children": null
+      }
+    }
+  },
+  "compact-label-true": {
+    "Theme": "compact",
+    "Input": {
+      "id": "label-true",
+      "kind": "radio",
+      "props": {
+        "children": true
+      }
+    }
+  },
+  "compact-label-undefined": {
+    "Theme": "compact",
+    "Input": {
+      "id": "label-undefined",
+      "kind": "radio",
+      "props": {}
+    }
+  },
+  "compact-label-zero": {
+    "Theme": "compact",
+    "Input": {
+      "id": "label-zero",
+      "kind": "radio",
+      "props": {
+        "children": 0
+      }
+    }
+  },
+  "compact-provider-replaced": {
+    "Theme": "compact",
+    "Input": {
+      "id": "provider-replaced",
+      "kind": "radio",
+      "props": {
+        "children": "Replace"
+      },
+      "provider": {
+        "radio": {
+          "className": "outer",
+          "style": {
+            "padding": 9
+          },
+          "styles": {
+            "label": {
+              "fontWeight": 600
+            }
+          }
+        }
+      },
+      "innerProvider": {
+        "radio": {
+          "className": "inner"
+        }
+      }
+    }
+  },
+  "compact-public-unitless-style": {
+    "Theme": "compact",
+    "Input": {
+      "id": "public-unitless-style",
+      "kind": "radio",
+      "props": {
+        "children": "Public var",
+        "checked": true,
+        "style": {
+          "--ant-radio-radio-size": "24",
+          "--ant-radio-dot-size": "10"
+        }
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "radioSize": 20,
+            "dotSize": 8
+          }
+        }
+      }
+    }
+  },
+  "compact-radio-attrs": {
+    "Theme": "compact",
+    "Input": {
+      "id": "radio-attrs",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "id": "native-input",
+        "name": "choice",
+        "value": 0,
+        "required": true,
+        "tabIndex": 3,
+        "title": "Radio title",
+        "aria-label": "radio label",
+        "data-test": "input"
+      }
+    }
+  },
+  "compact-radio-checked": {
+    "Theme": "compact",
+    "Input": {
+      "id": "radio-checked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": true
+      }
+    }
+  },
+  "compact-radio-checked-disabled": {
+    "Theme": "compact",
+    "Input": {
+      "id": "radio-checked-disabled",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "compact-radio-checked-null": {
+    "Theme": "compact",
+    "Input": {
+      "id": "radio-checked-null",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": null,
+        "defaultChecked": true
+      }
+    }
+  },
+  "compact-radio-default": {
+    "Theme": "compact",
+    "Input": {
+      "id": "radio-default",
+      "kind": "radio",
+      "props": {
+        "children": "Radio"
+      }
+    }
+  },
+  "compact-radio-default-checked": {
+    "Theme": "compact",
+    "Input": {
+      "id": "radio-default-checked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "defaultChecked": true
+      }
+    }
+  },
+  "compact-radio-disabled": {
+    "Theme": "compact",
+    "Input": {
+      "id": "radio-disabled",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "disabled": true
+      }
+    }
+  },
+  "compact-radio-unchecked": {
+    "Theme": "compact",
+    "Input": {
+      "id": "radio-unchecked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": false,
+        "defaultChecked": true
+      }
+    }
+  },
+  "compact-rtl-button": {
+    "Theme": "compact",
+    "Input": {
+      "id": "rtl-button",
+      "kind": "button",
+      "props": {
+        "children": "RTL",
+        "checked": true
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "compact-rtl-single": {
+    "Theme": "compact",
+    "Input": {
+      "id": "rtl-single",
+      "kind": "radio",
+      "props": {
+        "children": "RTL",
+        "checked": true
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "compact-semantic-priority": {
+    "Theme": "compact",
+    "Input": {
+      "id": "semantic-priority",
+      "kind": "radio",
+      "props": {
+        "children": "Style",
+        "checked": true,
+        "className": "caller",
+        "rootClassName": "caller-root",
+        "classNames": {
+          "root": "local-root",
+          "icon": "local-icon",
+          "label": "local-label"
+        },
+        "styles": {
+          "root": {
+            "padding": 5,
+            "color": "rgb(4,5,6)"
+          },
+          "icon": {
+            "borderColor": "rgb(8,9,10)"
+          },
+          "label": {
+            "paddingInlineStart": 13
+          }
+        },
+        "style": {
+          "padding": 3,
+          "color": "rgb(7,8,9)"
+        }
+      },
+      "provider": {
+        "radio": {
+          "className": "provider",
+          "styles": {
+            "root": {
+              "padding": 9,
+              "color": "rgb(1,2,3)"
+            },
+            "icon": {
+              "borderColor": "red"
+            }
+          },
+          "style": {
+            "padding": 7,
+            "color": "rgb(2,3,4)"
+          }
+        }
+      }
+    }
+  },
+  "compact-standalone-size-large": {
+    "Theme": "compact",
+    "Input": {
+      "id": "standalone-size-large",
+      "kind": "button",
+      "props": {
+        "children": "Large context"
+      },
+      "provider": {
+        "componentSize": "large"
+      }
+    }
+  },
+  "compact-standalone-size-small": {
+    "Theme": "compact",
+    "Input": {
+      "id": "standalone-size-small",
+      "kind": "button",
+      "props": {
+        "children": "Small context"
+      },
+      "provider": {
+        "componentSize": "small"
+      }
+    }
+  },
+  "compact-wireframe": {
+    "Theme": "compact",
+    "Input": {
+      "id": "wireframe",
+      "kind": "radio",
+      "props": {
+        "children": "Wireframe",
+        "checked": true
+      },
+      "theme": {
+        "token": {
+          "wireframe": true
+        }
+      }
+    }
+  },
+  "compact-zero-dot-size": {
+    "Theme": "compact",
+    "Input": {
+      "id": "zero-dot-size",
+      "kind": "radio",
+      "props": {
+        "children": "Zero",
+        "checked": true
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "dotSize": 0,
+            "radioSize": 0
+          }
+        }
+      }
+    }
+  },
+  "ssr-radio-default": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-default",
+      "kind": "radio",
+      "props": {
+        "children": "Radio"
+      }
+    }
+  },
+  "ssr-radio-default-checked": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-default-checked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "defaultChecked": true
+      }
+    }
+  },
+  "ssr-radio-checked": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-checked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": true
+      }
+    }
+  },
+  "ssr-radio-unchecked": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-unchecked",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": false,
+        "defaultChecked": true
+      }
+    }
+  },
+  "ssr-radio-checked-null": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-checked-null",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": null,
+        "defaultChecked": true
+      }
+    }
+  },
+  "ssr-radio-disabled": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-disabled",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "disabled": true
+      }
+    }
+  },
+  "ssr-radio-checked-disabled": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-checked-disabled",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "ssr-radio-attrs": {
+    "Theme": "default",
+    "Input": {
+      "id": "radio-attrs",
+      "kind": "radio",
+      "props": {
+        "children": "Radio",
+        "id": "native-input",
+        "name": "choice",
+        "value": 0,
+        "required": true,
+        "tabIndex": 3,
+        "title": "Radio title",
+        "aria-label": "radio label",
+        "data-test": "input"
+      }
+    }
+  },
+  "ssr-button-default": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-default",
+      "kind": "button",
+      "props": {
+        "children": "Radio"
+      }
+    }
+  },
+  "ssr-button-default-checked": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-default-checked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "defaultChecked": true
+      }
+    }
+  },
+  "ssr-button-checked": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-checked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": true
+      }
+    }
+  },
+  "ssr-button-unchecked": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-unchecked",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": false,
+        "defaultChecked": true
+      }
+    }
+  },
+  "ssr-button-checked-null": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-checked-null",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": null,
+        "defaultChecked": true
+      }
+    }
+  },
+  "ssr-button-disabled": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-disabled",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "disabled": true
+      }
+    }
+  },
+  "ssr-button-checked-disabled": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-checked-disabled",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "checked": true,
+        "disabled": true
+      }
+    }
+  },
+  "ssr-button-attrs": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-attrs",
+      "kind": "button",
+      "props": {
+        "children": "Radio",
+        "id": "native-input",
+        "name": "choice",
+        "value": 0,
+        "required": true,
+        "tabIndex": 3,
+        "title": "Radio title",
+        "aria-label": "radio label",
+        "data-test": "input"
+      }
+    }
+  },
+  "ssr-label-undefined": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-undefined",
+      "kind": "radio",
+      "props": {}
+    }
+  },
+  "ssr-label-null": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-null",
+      "kind": "radio",
+      "props": {
+        "children": null
+      }
+    }
+  },
+  "ssr-label-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-false",
+      "kind": "radio",
+      "props": {
+        "children": false
+      }
+    }
+  },
+  "ssr-label-true": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-true",
+      "kind": "radio",
+      "props": {
+        "children": true
+      }
+    }
+  },
+  "ssr-label-zero": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-zero",
+      "kind": "radio",
+      "props": {
+        "children": 0
+      }
+    }
+  },
+  "ssr-label-empty": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-empty",
+      "kind": "radio",
+      "props": {
+        "children": ""
+      }
+    }
+  },
+  "ssr-label-fragment": {
+    "Theme": "default",
+    "Input": {
+      "id": "label-fragment",
+      "kind": "radio",
+      "props": {
+        "children": {
+          "node": "empty-fragment"
+        }
+      }
+    }
+  },
+  "ssr-group-default-outline-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-outline-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-default-outline-middle": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-outline-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-default-outline-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-outline-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "outline",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-default-solid-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-solid-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-default-solid-middle": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-solid-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-default-solid-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-default-solid-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "buttonStyle": "solid",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-button-outline-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-outline-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-button-outline-middle": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-outline-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-button-outline-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-outline-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "outline",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-button-solid-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-solid-small",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "small",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-button-solid-middle": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-solid-middle",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "middle",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-button-solid-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-solid-large",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "buttonStyle": "solid",
+        "size": "large",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    }
+  },
+  "ssr-group-block": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-block",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "block": true
+      }
+    }
+  },
+  "ssr-group-vertical": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true
+      }
+    }
+  },
+  "ssr-group-vertical-button": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-vertical-button",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true,
+        "optionType": "button"
+      }
+    }
+  },
+  "ssr-group-orientation-overrides": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-orientation-overrides",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "orientation": "horizontal",
+        "vertical": true
+      }
+    }
+  },
+  "ssr-group-orientation-vertical": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-orientation-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "orientation": "vertical",
+        "vertical": false
+      }
+    }
+  },
+  "ssr-group-rtl-button-vertical": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-rtl-button-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b",
+          "c"
+        ],
+        "vertical": true,
+        "optionType": "button",
+        "defaultValue": "b"
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "ssr-group-mixed": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-mixed",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": 1,
+        "options": [
+          {
+            "value": 1,
+            "label": "Number1"
+          },
+          {
+            "value": "1",
+            "label": "String1"
+          }
+        ]
+      }
+    }
+  },
+  "ssr-group-duplicates": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-duplicates",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": "a",
+        "options": [
+          {
+            "value": "a",
+            "label": "First"
+          },
+          {
+            "value": "a",
+            "label": "Second"
+          }
+        ]
+      }
+    }
+  },
+  "ssr-group-unknown": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-unknown",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": "unknown",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "ssr-group-null": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-null",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "value": null,
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "ssr-group-generated-name": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-generated-name",
+      "kind": "group",
+      "props": {
+        "options": [
+          "a",
+          "b"
+        ]
+      },
+      "generatedName": true
+    }
+  },
+  "ssr-group-empty-name": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-empty-name",
+      "kind": "group",
+      "props": {
+        "name": "",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "ssr-group-disabled-options-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-disabled-options-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "disabled": true,
+        "options": [
+          {
+            "value": "a",
+            "label": "A",
+            "disabled": false
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ]
+      }
+    }
+  },
+  "ssr-group-disabled-child-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-disabled-child-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "disabled": true,
+        "options": []
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a",
+            "disabled": false
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "ssr-global-disabled-options-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "global-disabled-options-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          {
+            "value": "a",
+            "label": "A",
+            "disabled": false
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ]
+      },
+      "provider": {
+        "componentDisabled": true
+      }
+    }
+  },
+  "ssr-global-disabled-child-false": {
+    "Theme": "default",
+    "Input": {
+      "id": "global-disabled-child-false",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name"
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a",
+            "disabled": false
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ],
+      "provider": {
+        "componentDisabled": true
+      }
+    }
+  },
+  "ssr-group-button-context-default": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-context-default",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "default",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "ssr-group-button-context-fallback": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-button-context-fallback",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "ssr-group-radio-context-button": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-radio-context-button",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "optionType": "button",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "ssr-group-options-over-children": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-options-over-children",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "x",
+          "y"
+        ]
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "hidden",
+            "children": "hidden"
+          }
+        }
+      ]
+    }
+  },
+  "ssr-group-empty-options-children": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-empty-options-children",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": []
+      },
+      "children": [
+        {
+          "kind": "radio",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "radio",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "ssr-rtl-single": {
+    "Theme": "default",
+    "Input": {
+      "id": "rtl-single",
+      "kind": "radio",
+      "props": {
+        "children": "RTL",
+        "checked": true
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "ssr-rtl-button": {
+    "Theme": "default",
+    "Input": {
+      "id": "rtl-button",
+      "kind": "button",
+      "props": {
+        "children": "RTL",
+        "checked": true
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  "ssr-semantic-priority": {
+    "Theme": "default",
+    "Input": {
+      "id": "semantic-priority",
+      "kind": "radio",
+      "props": {
+        "children": "Style",
+        "checked": true,
+        "className": "caller",
+        "rootClassName": "caller-root",
+        "classNames": {
+          "root": "local-root",
+          "icon": "local-icon",
+          "label": "local-label"
+        },
+        "styles": {
+          "root": {
+            "padding": 5,
+            "color": "rgb(4,5,6)"
+          },
+          "icon": {
+            "borderColor": "rgb(8,9,10)"
+          },
+          "label": {
+            "paddingInlineStart": 13
+          }
+        },
+        "style": {
+          "padding": 3,
+          "color": "rgb(7,8,9)"
+        }
+      },
+      "provider": {
+        "radio": {
+          "className": "provider",
+          "styles": {
+            "root": {
+              "padding": 9,
+              "color": "rgb(1,2,3)"
+            },
+            "icon": {
+              "borderColor": "red"
+            }
+          },
+          "style": {
+            "padding": 7,
+            "color": "rgb(2,3,4)"
+          }
+        }
+      }
+    }
+  },
+  "ssr-group-own-semantics-ignored": {
+    "Theme": "default",
+    "Input": {
+      "id": "group-own-semantics-ignored",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "options": [
+          "a",
+          "b"
+        ],
+        "classNames": {
+          "root": "ignored-root",
+          "item": "ignored-item"
+        },
+        "styles": {
+          "root": {
+            "color": "red",
+            "padding": 99
+          },
+          "item": {
+            "color": "blue"
+          }
+        },
+        "style": {
+          "color": "rgb(1,2,3)",
+          "padding": 3
+        }
+      },
+      "provider": {
+        "radio": {
+          "className": "provider-radio",
+          "style": {
+            "color": "rgb(7,8,9)"
+          },
+          "classNames": {
+            "root": "provider-radio-root"
+          },
+          "styles": {
+            "label": {
+              "fontWeight": 600
+            }
+          }
+        }
+      }
+    }
+  },
+  "ssr-provider-replaced": {
+    "Theme": "default",
+    "Input": {
+      "id": "provider-replaced",
+      "kind": "radio",
+      "props": {
+        "children": "Replace"
+      },
+      "provider": {
+        "radio": {
+          "className": "outer",
+          "style": {
+            "padding": 9
+          },
+          "styles": {
+            "label": {
+              "fontWeight": 600
+            }
+          }
+        }
+      },
+      "innerProvider": {
+        "radio": {
+          "className": "inner"
+        }
+      }
+    }
+  },
+  "ssr-custom-prefix": {
+    "Theme": "default",
+    "Input": {
+      "id": "custom-prefix",
+      "kind": "radio",
+      "props": {
+        "prefixCls": "custom-radio",
+        "children": "Alias",
+        "checked": true
+      }
+    }
+  },
+  "ssr-custom-prefix-options": {
+    "Theme": "default",
+    "Input": {
+      "id": "custom-prefix-options",
+      "kind": "group",
+      "props": {
+        "prefixCls": "custom-radio",
+        "name": "native-group-name",
+        "optionType": "button",
+        "defaultValue": "b",
+        "options": [
+          "a",
+          "b"
+        ]
+      }
+    }
+  },
+  "ssr-custom-prefix-children": {
+    "Theme": "default",
+    "Input": {
+      "id": "custom-prefix-children",
+      "kind": "group",
+      "props": {
+        "prefixCls": "custom-radio",
+        "name": "native-group-name",
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "button",
+          "props": {
+            "value": "a",
+            "children": "a"
+          }
+        },
+        {
+          "kind": "button",
+          "props": {
+            "value": "b",
+            "children": "b"
+          }
+        }
+      ]
+    }
+  },
+  "ssr-button-wrapped-vertical": {
+    "Theme": "default",
+    "Input": {
+      "id": "button-wrapped-vertical",
+      "kind": "group",
+      "props": {
+        "name": "native-group-name",
+        "vertical": true,
+        "defaultValue": "b"
+      },
+      "children": [
+        {
+          "kind": "wrap",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "button",
+              "props": {
+                "value": "a",
+                "children": "a"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "wrap",
+          "tag": "div",
+          "children": [
+            {
+              "kind": "button",
+              "props": {
+                "value": "b",
+                "children": "b"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ssr-wireframe": {
+    "Theme": "default",
+    "Input": {
+      "id": "wireframe",
+      "kind": "radio",
+      "props": {
+        "children": "Wireframe",
+        "checked": true
+      },
+      "theme": {
+        "token": {
+          "wireframe": true
+        }
+      }
+    }
+  },
+  "ssr-zero-dot-size": {
+    "Theme": "default",
+    "Input": {
+      "id": "zero-dot-size",
+      "kind": "radio",
+      "props": {
+        "children": "Zero",
+        "checked": true
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "dotSize": 0,
+            "radioSize": 0
+          }
+        }
+      }
+    }
+  },
+  "ssr-custom-radio-token": {
+    "Theme": "default",
+    "Input": {
+      "id": "custom-radio-token",
+      "kind": "radio",
+      "props": {
+        "children": "Token",
+        "checked": true
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "radioSize": 24,
+            "dotSize": 12,
+            "wrapperMarginInlineEnd": 19,
+            "radioColor": "#123456",
+            "radioBgColor": "#abcdef"
+          }
+        }
+      }
+    }
+  },
+  "ssr-public-unitless-style": {
+    "Theme": "default",
+    "Input": {
+      "id": "public-unitless-style",
+      "kind": "radio",
+      "props": {
+        "children": "Public var",
+        "checked": true,
+        "style": {
+          "--ant-radio-radio-size": "24",
+          "--ant-radio-dot-size": "10"
+        }
+      },
+      "theme": {
+        "components": {
+          "Radio": {
+            "radioSize": 20,
+            "dotSize": 8
+          }
+        }
+      }
+    }
+  },
+  "ssr-standalone-size-small": {
+    "Theme": "default",
+    "Input": {
+      "id": "standalone-size-small",
+      "kind": "button",
+      "props": {
+        "children": "Small context"
+      },
+      "provider": {
+        "componentSize": "small"
+      }
+    }
+  },
+  "ssr-standalone-size-large": {
+    "Theme": "default",
+    "Input": {
+      "id": "standalone-size-large",
+      "kind": "button",
+      "props": {
+        "children": "Large context"
+      },
+      "provider": {
+        "componentSize": "large"
+      }
+    }
+  }
+}

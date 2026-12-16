@@ -1,0 +1,8 @@
+{
+  "control": "(?:[\\x00-\\x20\\x7f]|\\\\)",
+  "scheme": "^([A-Za-z][A-Za-z0-9+.-]*):",
+  "escape": "^[A-Fa-f0-9]{2}$",
+  "authorityEnd": "[/?#]",
+  "rasterData": "^data:image/(?:png|jpeg|gif|webp|avif|bmp|x-icon)[;,]",
+  "vectorData": "^data:image/svg\\+xml[;,]"
+}

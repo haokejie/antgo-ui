@@ -1,0 +1,123 @@
+package colorpicker
+
+import "fmt"
+
+templ componentTemplate(v view) {
+ <template id={v.ID+"-root"} data-antgo-component="colorpicker" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-colorpicker-rendered={fmt.Sprint(v.Rendered)} if v.Consumer {data-antgo-token-consumer="ColorPicker"} {v.Field...}>
+  for _,source:=range v.Sources {
+   <template data-antgo-colorpicker-source={source.Name}>@source.Content</template>
+  }
+ </template>
+ @v.Popover
+}
+templ triggerTemplate(v view) {
+ <div data-antgo-colorpicker-trigger data-antgo-colorpicker-style data-antgo-colorpicker-vars data-antgo-colorpicker-owner={v.ID} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-semantic-owner={v.ID+"-root"} data-antgo-semantic-state={v.State.Key} {v.Attrs...}>
+  if v.UI.Trigger.Cleared {
+   <div role="button" aria-label="Clear color" tabindex={fmt.Sprint(clearTab(v))} class={v.Prefix+"-clear",v.State.ClassNames["body"]} data-antgo-semantic-part="body" data-antgo-semantic-part-owner={v.ID+"-root"}></div>
+  } else {
+   <div class={v.Prefix+"-color-block",v.State.ClassNames["body"]} data-antgo-semantic-part="body" data-antgo-semantic-part-owner={v.ID+"-root"}>
+    <div class={v.Prefix+"-color-block-inner",v.State.ClassNames["content"]} data-antgo-colorpicker-trigger-color data-antgo-colorpicker-owner={v.ID} data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID+"-root"}></div>
+   </div>
+  }
+  if v.ShowText {
+   <div class={v.Prefix+"-trigger-text",v.State.ClassNames["description"]} data-antgo-colorpicker-trigger-text data-antgo-semantic-part="description" data-antgo-semantic-part-owner={v.ID+"-root"}>
+    if v.CustomText {
+     @v.Text
+    } else {
+     for _,part:=range v.UI.Trigger.Text {
+      if v.TriggerGradient {
+       <span class={v.Prefix+"-trigger-text-cell",templ.KV(v.Prefix+"-trigger-text-cell-inactive",part.Inactive)}>{part.Text}</span>
+      } else {
+       {part.Text}
+      }
+     }
+    }
+   </div>
+  }
+ </div>
+}
+templ panelOuter(v view,child templ.Component) {
+ <div class={v.Prefix+"-inner"} data-antgo-colorpicker-panel={v.ID}>@child</div>
+}
+templ innerPanel(v view,picker,presets,divider templ.Component) {
+ @panelOuter(v,innerContent(v,picker,presets,divider))
+}
+templ innerContent(v view,picker,presets,divider templ.Component) {
+ <div class={v.Prefix+"-inner-content"}>
+  @picker
+  if presets!=nil {
+   @divider
+   @presets
+  }
+ </div>
+}
+templ pickerTemplate(v pickerView) {
+  if v.UI.Panel.Clear.Visible||v.ModeControl!=nil {
+   <div class={v.Prefix+"-operation"}>
+    if v.ModeControl!=nil {
+     @v.ModeControl
+    }
+    <div role="button" aria-label="Clear color" tabindex={clearIndex(v.UI.Panel.Clear.Disabled)} class={v.Prefix+"-clear",templ.KV(v.Prefix+"-clear-disabled",v.UI.Panel.Clear.Disabled)} if v.UI.Panel.Clear.Disabled {aria-disabled="true"} data-antgo-colorpicker-clear={v.Owner}></div>
+   </div>
+  }
+  if v.UI.Panel.Gradient.Visible {
+   @v.Gradient
+  }
+  <div class={v.Prefix+"-panel"} data-antgo-colorpicker-picker={v.Owner}>
+   <div class={v.Prefix+"-select"} data-antgo-colorpicker-palette>
+    <div class={v.Prefix+"-palette"} data-antgo-colorpicker-palette-body data-antgo-colorpicker-owner={v.Owner}>
+     <div data-antgo-colorpicker-transform data-antgo-colorpicker-owner={v.Owner}>
+      <div class={v.Prefix+"-handler"} data-antgo-colorpicker-handler data-antgo-colorpicker-owner={v.Owner}></div>
+     </div>
+     <div class={v.Prefix+"-saturation"} data-antgo-colorpicker-saturation data-antgo-colorpicker-owner={v.Owner}></div>
+    </div>
+   </div>
+   <div class={v.Prefix+"-slider-container"}>
+    <div class={v.Prefix+"-slider-group",templ.KV(v.Prefix+"-slider-group-disabled-alpha",v.Alpha==nil)}>
+     @v.Hue
+     if v.Alpha!=nil {
+      @v.Alpha
+     }
+    </div>
+    <div class={v.Prefix+"-color-block"}><div class={v.Prefix+"-color-block-inner"} data-antgo-colorpicker-panel-color data-antgo-colorpicker-owner={v.Owner}></div></div>
+   </div>
+  </div>
+  <div class={v.Prefix+"-input-container"}>
+   if v.UI.Panel.Input.ShowFormat {
+    @v.FormatControl
+   }
+   @v.Input
+  </div>
+}
+templ inputContainer(v view,fields,alpha templ.Component) {
+ <div class={v.Prefix+"-input"} data-antgo-colorpicker-input-format={v.UI.Panel.Input.Field}>@fields</div>
+ if alpha!=nil {
+  @alpha
+ }
+}
+templ inputGroup(prefix,format string,children []templ.Component) {
+ <div class={prefix+"-"+format+"-input"}>
+  for _,child:=range children {
+   @child
+  }
+ </div>
+}
+templ presetLabel(prefix string,child templ.Component) {
+ <div class={prefix+"-presets-label"}>@child</div>
+}
+templ presetsContainer(prefix string,child templ.Component) {
+ <div class={prefix+"-presets"}>@child</div>
+}
+templ presetItems(v presetView) {
+ <div class={v.Prefix+"-presets-items"}>
+  if len(v.Colors)==0 {
+   <span class={v.Prefix+"-presets-empty"}>{v.Empty}</span>
+  } else {
+   for _,block:=range v.Colors {
+    <div class={v.Prefix+"-color-block",block.Class} data-antgo-colorpicker-preset-group={fmt.Sprint(block.Group)} data-antgo-colorpicker-preset-index={fmt.Sprint(block.Index)}>
+     <div class={v.Prefix+"-color-block-inner"} data-antgo-colorpicker-preset-color={fmt.Sprintf("%d:%d",block.Group,block.Index)} data-antgo-colorpicker-owner={v.Owner}></div>
+    </div>
+   }
+  }
+ </div>
+}

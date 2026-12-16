@@ -1,0 +1,5 @@
+package demos
+import antgo "github.com/haokejie/antgo-ui"
+templ layoutSurface(children ...templ.Component) { <div class="layout-surface">@antgo.Group(children...)</div> }
+templ layoutLabel(label string) { <div class="layout-label">{label}</div> }
+templ LayoutAuditHost(body templ.Component) { <div class="layout-audit-host">@body</div> }

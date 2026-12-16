@@ -1,0 +1,13 @@
+export function isPlainObject(value:unknown):boolean;
+export function isNonNullable(value:unknown):boolean;
+export function isReactRenderable(value:unknown):boolean;
+export function isValidText(value:unknown):value is string|number;
+export function isEleEllipsis(element:HTMLElement):boolean;
+export function toList(value:unknown,options?:{skipEmpty?:boolean}):unknown[];
+export function toCopyConfigList(value:unknown):unknown[];
+export function getNode(value:unknown,defaultNode:unknown,needDom?:boolean):unknown;
+export function getNodesLen(nodes:unknown[]):number;
+export function sliceNodes(nodes:unknown[],length:number):unknown[];
+export function mergeConfig(value:unknown,template?:object):[boolean,Record<string,unknown>];
+export function wrapperDecorations<T>(flags:Record<string,boolean>,content:T,createElement:(tag:string,attrs:object,child:T)=>T):T;
+export function createNativeCopy(warning:(valid:boolean,message:string,component:string)=>void):(text:string,config?:{format?:string})=>Promise<boolean>;

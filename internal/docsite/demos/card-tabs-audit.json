@@ -1,0 +1,1955 @@
+[
+  {
+    "id": "default-legacy-tabs",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tablist-unset",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra"
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tablist-null",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": null
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tablist-empty",
+    "input": {
+      "props": {
+        "title": null,
+        "extra": null,
+        "tabList": []
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "label-overrides-old-tab",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Old A",
+            "label": "New A"
+          },
+          {
+            "key": "b",
+            "tab": "Old B",
+            "label": 0
+          },
+          {
+            "key": "c",
+            "tab": "Old C",
+            "label": null
+          },
+          {
+            "key": "d",
+            "tab": "Old D",
+            "label": {
+              "$undefined": true
+            }
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "disabled-active-card",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "activeTabKey": "c"
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "active-card-wins",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "activeTabKey": "a",
+        "tabProps": {
+          "activeKey": "b",
+          "defaultActiveKey": "b"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "default-card-wins",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "defaultActiveTabKey": "b",
+        "tabProps": {
+          "defaultActiveKey": "a"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tabprops-active-survives",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "defaultActiveTabKey": "a",
+        "tabProps": {
+          "activeKey": "b"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "explicit-undefined-active",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "activeTabKey": {
+          "$undefined": true
+        },
+        "tabProps": {
+          "activeKey": "b",
+          "defaultActiveKey": "a"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "null-card-active",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "activeTabKey": null,
+        "tabProps": {
+          "activeKey": "b"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    },
+    "referenceOnly": "Native JS activeTabKey=null is controlled and shows no selected tab; the existing public Go Tabs string key codec explicitly rejects null, so this remains reference-only, not native-equivalent admission."
+  },
+  {
+    "id": "null-card-default-fallsback",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "defaultActiveTabKey": null,
+        "tabProps": {
+          "defaultActiveKey": "b"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "empty-card-active",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "activeTabKey": ""
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "empty-card-default",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "defaultActiveTabKey": ""
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tabprops-items-loses",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabProps": {
+          "items": [
+            {
+              "key": "z",
+              "label": "Wrong override",
+              "children": "Wrong body"
+            }
+          ]
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tabprops-class-loses-rootclass-survives",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabProps": {
+          "className": "wrong-tabs-class",
+          "rootClassName": "right-tabs-root",
+          "classNames": {
+            "root": "semantic-tabs-root"
+          }
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tabprops-extra-loses-when-card-unset",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabProps": {
+          "tabBarExtraContent": "Wrong extra"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "card-tabextra-node",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabBarExtraContent": {
+          "node": "button",
+          "id": "native-tab-extra",
+          "text": "Tab extra"
+        },
+        "tabProps": {
+          "tabBarExtraContent": "Wrong extra"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "card-tabextra-pair",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabBarExtraContent": {
+          "left": {
+            "node": "span",
+            "text": "Left extra"
+          },
+          "right": {
+            "node": "button",
+            "id": "native-tab-extra",
+            "text": "Right extra"
+          }
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "card-tabextra-null",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabBarExtraContent": null,
+        "tabProps": {
+          "tabBarExtraContent": "Wrong extra"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "card-small",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "size": "small"
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "card-medium",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "size": "medium"
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "card-legacy-default",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "size": "default"
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "global-small",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "provider": {
+        "componentSize": "small"
+      }
+    }
+  },
+  {
+    "id": "card-small-tabprops-large",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "size": "small",
+        "tabProps": {
+          "size": "large"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "card-medium-tabprops-small",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "size": "medium",
+        "tabProps": {
+          "size": "small"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "provider-card-tab-semantics",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "provider": {
+        "card": {
+          "className": "provider-card",
+          "classNames": {
+            "header": "provider-head"
+          },
+          "styles": {
+            "header": {
+              "paddingLeft": 30
+            }
+          }
+        },
+        "tabs": {
+          "className": "provider-tabs",
+          "classNames": {
+            "item": "provider-item"
+          },
+          "styles": {
+            "item": {
+              "fontWeight": 700
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "local-nested-semantics",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "styles": {
+          "header": {
+            "backgroundColor": "rgb(21,31,41)"
+          },
+          "body": {
+            "padding": 9
+          }
+        },
+        "tabProps": {
+          "styles": {
+            "root": {
+              "backgroundColor": "rgb(221,231,241)"
+            },
+            "item": {
+              "color": "rgb(81,31,91)"
+            },
+            "header": {
+              "paddingLeft": 7
+            }
+          },
+          "classNames": {
+            "root": "local-tabs",
+            "header": "local-nav"
+          }
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "semantic-callback-small",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "size": "small",
+        "classNames": {
+          "$callback": "state"
+        },
+        "styles": {
+          "$callback": "state"
+        },
+        "tabProps": {
+          "classNames": {
+            "$callback": "state"
+          },
+          "styles": {
+            "$callback": "state"
+          }
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "card-prefix-only",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "prefixCls": "bridge-card"
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tabprops-prefix-only",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabProps": {
+          "prefixCls": "bridge-tabs"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "provider-prefix",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "provider": {
+        "prefixCls": "bridge"
+      }
+    }
+  },
+  {
+    "id": "rtl-top",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  {
+    "id": "rtl-start",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabProps": {
+          "tabPlacement": "start",
+          "style": {
+            "height": 180
+          }
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "provider": {
+        "direction": "rtl"
+      }
+    }
+  },
+  {
+    "id": "dark",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "compact",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "dark-compact",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "theme": [
+        "dark",
+        "compact"
+      ]
+    }
+  },
+  {
+    "id": "component-tokens",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "themeConfig": {
+        "components": {
+          "Card": {
+            "headerHeight": 70,
+            "headerFontSize": 21
+          },
+          "Tabs": {
+            "titleFontSizeLG": 19,
+            "horizontalItemGutter": 40,
+            "inkBarColor": "#722ed1"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "loading-keeps-tabs",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "loading": true
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "tabprops-force-destroy",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "label": "A",
+            "children": "A pane"
+          },
+          {
+            "key": "b",
+            "label": "B",
+            "children": {
+              "node": "input",
+              "id": "native-pane-b",
+              "value": "B draft"
+            },
+            "forceRender": true
+          }
+        ],
+        "tabProps": {
+          "destroyOnHidden": true
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "no-header-text-tabs-remain",
+    "input": {
+      "props": {
+        "title": null,
+        "extra": false,
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "zero-title",
+    "input": {
+      "props": {
+        "title": 0,
+        "extra": false,
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "inner-small",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "type": "inner",
+        "size": "small"
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "borderless",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "variant": "borderless"
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "editable",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabProps": {
+          "type": "editable-card",
+          "hideAdd": false
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "bottom",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ],
+        "tabProps": {
+          "tabPlacement": "bottom"
+        }
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "overflow",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "1",
+            "label": "Long tab 1",
+            "children": "Pane 1"
+          },
+          {
+            "key": "2",
+            "label": "Long tab 2",
+            "children": "Pane 2"
+          },
+          {
+            "key": "3",
+            "label": "Long tab 3",
+            "children": "Pane 3"
+          },
+          {
+            "key": "4",
+            "label": "Long tab 4",
+            "children": "Pane 4"
+          },
+          {
+            "key": "5",
+            "label": "Long tab 5",
+            "children": "Pane 5"
+          },
+          {
+            "key": "6",
+            "label": "Long tab 6",
+            "children": "Pane 6"
+          },
+          {
+            "key": "7",
+            "label": "Long tab 7",
+            "children": "Pane 7"
+          },
+          {
+            "key": "8",
+            "label": "Long tab 8",
+            "children": "Pane 8"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "host": {
+        "width": 340
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "mobile-width",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Overview",
+            "children": {
+              "node": "input",
+              "id": "native-pane-a",
+              "value": "Pane A draft"
+            }
+          },
+          {
+            "key": "b",
+            "tab": "Details",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "tab": "Disabled",
+            "disabled": true,
+            "children": "Pane C"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "host": {
+        "width": 340
+      }
+    }
+  },
+  {
+    "id": "label-overrides-old-tab-mapped",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Old A",
+            "label": "New A"
+          },
+          {
+            "key": "b",
+            "tab": "Old B",
+            "label": 0
+          },
+          {
+            "key": "c",
+            "tab": "Old C",
+            "label": null
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  },
+  {
+    "id": "label-empty-overrides-old-tab",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": "Card extra",
+        "tabList": [
+          {
+            "key": "a",
+            "tab": "Old A",
+            "label": ""
+          },
+          {
+            "key": "b",
+            "tab": "Old B",
+            "label": "New B"
+          }
+        ]
+      },
+      "body": {
+        "node": "input",
+        "id": "native-card-draft",
+        "value": "Card body draft"
+      }
+    }
+  }
+]

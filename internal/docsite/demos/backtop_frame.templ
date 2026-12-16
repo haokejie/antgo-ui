@@ -1,0 +1,7 @@
+package demos
+
+import "strings"
+
+templ backtopFrame() {
+	<iframe id="backtop-frame" title="独立滚动文档" height="150" srcdoc={ "<!doctype html><title>Scroll</title><pre>" + strings.Repeat("Content\n", 150) + "</pre>" }></iframe>
+}

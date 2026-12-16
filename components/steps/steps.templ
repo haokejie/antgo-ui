@@ -1,0 +1,104 @@
+package steps
+
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "github.com/haokejie/antgo-ui/internal/icons"
+import "github.com/haokejie/antgo-ui/internal/themeengine"
+
+templ bodyTemplate(v view) {
+ for _,slot:=range v.Display {
+  @v.renderItem(slot,false)
+ }
+ <template data-antgo-steps-hidden="true">
+  for _,slot:=range v.Hidden {
+   @v.renderItem(slot,true)
+  }
+ </template>@defaultIcons(v)
+}
+
+templ itemBody(v view,slot int) {
+ @itemWrapper(v,slot)@panelArrow(v)
+}
+
+templ itemWrapper(v view,slot int) {
+ <div class={v.Prefix+"-item-wrapper",v.partClass(v.Items[slot].Source,"wrapper")} {v.partAttrs(v.Items[slot].Source,"wrapper")...}>@contents.Render(v.Items[slot].Icon,nil)@itemSection(v,slot)</div>
+}
+
+templ itemSection(v view,slot int) {
+ <div class={v.Prefix+"-item-section",v.partClass(v.Items[slot].Source,"section")} {v.partAttrs(v.Items[slot].Source,"section")...}>@itemHeader(v,slot)@itemContentTemplate(v,slot)</div>
+}
+
+templ itemHeader(v view,slot int) {
+ <div class={v.Prefix+"-item-header",v.partClass(v.Items[slot].Source,"header")} {v.partAttrs(v.Items[slot].Source,"header")...}>@itemTitle(v,slot)@itemSubtitle(v,slot)@itemRail(v,slot)</div>
+}
+
+templ itemTitle(v view,slot int) {
+ if !v.Items[slot].Item.Title.IsNullish() {
+  <div class={v.Prefix+"-item-title",v.partClass(v.Items[slot].Source,"title")} {v.partAttrs(v.Items[slot].Source,"title")...}>@contents.Render(v.Items[slot].Item.Title,nil)</div>
+ }
+}
+
+templ itemSubtitle(v view,slot int) {
+ if !v.Items[slot].Item.SubTitle.IsNullish() {
+  <div class={v.Prefix+"-item-subtitle",v.partClass(v.Items[slot].Source,"subtitle")} if v.Items[slot].SubTitle!=nil { title={*v.Items[slot].SubTitle} } {v.partAttrs(v.Items[slot].Source,"subtitle")...}>@contents.Render(v.Items[slot].Item.SubTitle,nil)</div>
+ }
+}
+
+templ itemRail(v view,slot int) {
+ if !v.Items[slot].Last {
+  <div class={v.Prefix+"-item-rail",v.Prefix+"-item-rail-"+v.railStatus(slot),v.partClass(v.Items[slot].Source,"rail")} {v.partAttrs(v.Items[slot].Source,"rail")...}></div>
+ }
+}
+
+templ itemContentTemplate(v view,slot int) {
+ if !itemContent(v.Items[slot].Item).IsNullish() {
+  <div class={v.Prefix+"-item-content",v.partClass(v.Items[slot].Source,"content")} {v.partAttrs(v.Items[slot].Source,"content")...}>@contents.Render(itemContent(v.Items[slot].Item),nil)</div>
+ }
+}
+
+templ panelArrow(v view) {
+ if v.Type==string(Panel) {
+  <svg aria-hidden="true" class={v.Prefix+"-panel-arrow"} viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M 0 0 L 100 50 L 0 100"></path></svg>
+ }
+}
+
+templ numberIcon(v view,slot int) {
+ <span class={v.Prefix+"-item-icon-number"} data-antgo-steps-number="true">{v.number(slot)}</span>
+}
+
+templ progressIcon(v view,slot int) {
+ @progressCircle(v)@numberIcon(v,slot)
+}
+
+templ progressCircle(v view) {
+ if v.Percent!=nil {
+  <svg class={v.Prefix+"-item-progress-icon-svg"} viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="progressbar" aria-valuemax="100" aria-valuemin="0" aria-valuenow={themeengine.NumberString(*v.Percent)}><circle class={v.Prefix+"-item-progress-icon-circle",v.Prefix+"-item-progress-icon-circle-rail"}></circle><circle class={v.Prefix+"-item-progress-icon-circle",v.Prefix+"-item-progress-icon-circle-ptg"} stroke-dasharray={progressDash(v.RootPrefix,*v.Percent)} transform="rotate(-90 50 50)"></circle></svg>
+ }
+}
+
+templ defaultNumber(v view) {
+ <span class={v.Prefix+"-item-icon-number"} data-antgo-steps-number="true">1</span>
+}
+
+templ defaultIcons(v view) {
+ <template data-antgo-steps-default-icons="true"><template data-antgo-steps-icon-kind="number">@defaultNumber(v)</template><template data-antgo-steps-icon-kind="finish">@icons.Builtin("check",templ.Attributes{"class":v.Prefix+"-item-icon-finish"})</template><template data-antgo-steps-icon-kind="error">@icons.Builtin("close",templ.Attributes{"class":v.Prefix+"-item-icon-error"})</template>@defaultProgress(v)</template>
+}
+
+templ defaultProgress(v view) {
+ if v.Percent!=nil&&v.Type!=string(Dot)&&v.Type!=string(Inline) {
+  <template data-antgo-steps-icon-kind="progress">@progressCircle(v)@defaultNumber(v)</template>
+ }
+}
+
+templ defaultIconContent(v view,slot int) {
+ if v.Type==string(Dot)||v.Type==string(Inline)||v.Items[slot].Item.Icon.Truthy() {
+  @contents.Render(v.Items[slot].Item.Icon,nil)
+ } else if v.Items[slot].Status==string(Finish) {
+  @icons.Builtin("check",templ.Attributes{"class":v.Prefix+"-item-icon-finish"})
+ } else if v.Items[slot].Status==string(Error) {
+  @icons.Builtin("close",templ.Attributes{"class":v.Prefix+"-item-icon-error"})
+ } else if v.Items[slot].Status==string(Process)&&v.Percent!=nil {
+  @progressIcon(v,slot)
+ } else {
+  @numberIcon(v,slot)
+ }
+}

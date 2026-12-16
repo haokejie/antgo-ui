@@ -1,0 +1,75 @@
+{
+  "format": "native-input-textarea-negative-rows-inputs-v1",
+  "sourceReason": "Finite float row options accepted by pinnedJS; generated negative CSS is rejected by browser. Capture cold versus subsequent update retention directly, no product source consulted.",
+  "profiles": [
+    {
+      "id": "textarea-autosize-negative-cold",
+      "textarea": {
+        "autoSize": {
+          "minRows": -1,
+          "maxRows": -2
+        },
+        "defaultValue": "A\nB\nC"
+      }
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "textarea-autosize-negative-retention",
+      "initial": {
+        "textarea": {
+          "autoSize": {
+            "minRows": 2,
+            "maxRows": 4
+          },
+          "defaultValue": "A\nB\nC"
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": {
+                "minRows": -1,
+                "maxRows": -2
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": {
+                "minRows": -1,
+                "maxRows": {
+                  "$undefined": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": {
+                "minRows": -1,
+                "maxRows": -2
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

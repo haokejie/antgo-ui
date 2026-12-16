@@ -1,0 +1,49 @@
+package drawer
+
+templ template(v view,panel templ.Component) {
+ <span id={v.ID} hidden data-antgo-component="drawer" if v.Consumer {data-antgo-token-consumer="Drawer"} data-antgo-prefix={v.Prefix} data-antgo-css-var={v.CSSVar} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-drawer-source={v.ID}>
+  <template data-antgo-drawer-template={v.ID}>
+   <div class={v.Base,v.Hash,v.CSSVar,v.State.ClassNames["root"]} tabindex="-1" data-antgo-drawer-portal={v.ID} data-antgo-drawer-baseclass={v.Base} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Base+" "+v.State.ClassNames["root"]} data-antgo-css-var-caller={v.Class} data-antgo-prefix={v.Prefix} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="false" data-antgo-reset="false">
+    <div class={v.Prefix+"-content-wrapper",v.State.ClassNames["wrapper"]} data-antgo-drawer-wrapper={v.ID} data-antgo-semantic-part="wrapper" data-antgo-semantic-part-owner={v.ID} {v.DataAttrs...}>@panel</div>
+   </div>
+  </template>
+ </span>
+}
+
+templ sectionTemplate(v view) {
+ <div id={v.ID+"-panel"} class={v.SectionBase,v.State.ClassNames["section"]} role="dialog" aria-modal="true" if v.TitleID!="" {aria-labelledby={v.TitleID}} data-antgo-drawer-section={v.ID} data-antgo-drawer-baseclass={v.SectionBase} data-antgo-semantic-part="section" data-antgo-semantic-part-owner={v.ID} {v.Attrs...}>@headerTemplate(v)@bodyTemplate(v)@footerTemplate(v)</div>
+}
+
+templ headerTemplate(v view) {
+ if v.Header {
+  <div class={v.Prefix+"-header",v.State.ClassNames["header"],templ.KV(v.Prefix+"-header-close-only",v.Closable&&!v.HasTitle&&!v.HasExtra)} data-antgo-drawer-baseclass={v.Prefix+"-header"+headerSuffix(v)} data-antgo-semantic-part="header" data-antgo-semantic-part-owner={v.ID}><div class={v.Prefix+"-header-title"}>@closeAt(v,"start")@titleTemplate(v)</div>@extraTemplate(v)@closeAt(v,"end")</div>
+ }
+}
+
+templ titleTemplate(v view) {
+ if v.HasTitle {
+  <div id={v.TitleID} class={v.Prefix+"-title",v.State.ClassNames["title"]} data-antgo-drawer-baseclass={v.Prefix+"-title"} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID}>@v.Title</div>
+ }
+}
+
+templ extraTemplate(v view) {
+ if v.HasExtra {
+  <div class={v.Prefix+"-extra",v.State.ClassNames["extra"]} data-antgo-drawer-baseclass={v.Prefix+"-extra"} data-antgo-semantic-part="extra" data-antgo-semantic-part-owner={v.ID}>@v.Extra</div>
+ }
+}
+
+templ bodyTemplate(v view) {
+ <div class={v.Prefix+"-body",v.State.ClassNames["body"]} data-antgo-drawer-baseclass={v.Prefix+"-body"} data-antgo-semantic-part="body" data-antgo-semantic-part-owner={v.ID}>@v.Body</div>
+}
+
+templ footerTemplate(v view) {
+ if v.HasFooter {
+  <div class={v.Prefix+"-footer",v.State.ClassNames["footer"]} data-antgo-drawer-baseclass={v.Prefix+"-footer"} data-antgo-semantic-part="footer" data-antgo-semantic-part-owner={v.ID}>@v.Footer</div>
+ }
+}
+
+templ closeAt(v view,position string) {
+ if v.Closable&&v.ClosePlacement==position {
+  <button type="button" class={v.Prefix+"-close",templ.KV(v.Prefix+"-close-end",position=="end"),v.State.ClassNames["close"]} disabled?={v.CloseDisabled} aria-label={v.CloseLabel} data-antgo-drawer-close={v.ID} data-antgo-drawer-baseclass={v.Prefix+"-close"+closeSuffix(v.Prefix,position)} data-antgo-semantic-part="close" data-antgo-semantic-part-owner={v.ID} {v.CloseAttrs...}>@v.CloseIcon</button>
+ }
+}

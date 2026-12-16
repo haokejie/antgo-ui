@@ -1,0 +1,9 @@
+export type Point={x:number;y:number};
+export type Transform=Point&{rotate:number;scale:number;flipX:boolean;flipY:boolean};
+export type ImageGeometry={width:number;height:number;offsetWidth:number;offsetHeight:number;offsetLeft:number;offsetTop:number};
+export type Viewport={width:number;height:number;innerWidth:number;innerHeight:number};
+export function zoom(transform:Transform,minScale:number,maxScale:number,image:ImageGeometry,viewport:Viewport,ratio:number,centerX:number|undefined,centerY:number|undefined,isTouch:boolean|undefined):{x:number;y:number;scale:number};
+export function fixPosition(width:number,height:number,left:number,top:number,viewport:Viewport):Point|Partial<Point>|null;
+export function getDistance(a:Point,b:Point):number;
+export function getCenter(a:Point,b:Point,c:Point,d:Point):[number,number];
+export function wheelRatio(deltaY:number,scaleStep:number):number|undefined;

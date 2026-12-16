@@ -1,0 +1,38 @@
+package modal
+
+templ template(v view, panel templ.Component) {
+ <span id={v.ID} hidden data-antgo-component="modal" data-antgo-modal-source={v.ID} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey}>
+  <template data-antgo-modal-mask-template={v.ID}><div {v.MaskAttrs...}></div></template>
+  <template data-antgo-modal-template={v.ID}>
+   <div class={v.Base,v.Hash,v.CSSVar,v.Prefix+"-css-var",v.State.ClassNames["root"]} data-antgo-modal-portal={v.ID} data-antgo-modal-baseclass={v.Base} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-prefix={v.Prefix} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="false" data-antgo-reset="false" {v.Attrs...}>
+    <div class={v.WrapBase,v.State.ClassNames["wrapper"]} data-antgo-modal-wrapper={v.ID} data-antgo-modal-baseclass={v.WrapBase} data-antgo-semantic-part="wrapper" data-antgo-semantic-part-owner={v.ID} {v.WrapAttrs...}>
+     <div id={v.ID+"-panel"} class={v.PanelBase,v.Hash} role="dialog" aria-modal="true" tabindex="-1" if v.HasTitle {aria-labelledby={v.TitleID}} data-antgo-modal-panel={v.ID} data-antgo-modal-baseclass={v.PanelBase} data-antgo-semantic-part="panel" data-antgo-semantic-part-owner={v.ID}>@panelContent(v,panel)</div>
+    </div>
+   </div>
+  </template>
+ </span>
+}
+
+templ modalRenderTemplate(v view, panel templ.Component) {
+ <div class={v.Prefix+"-render"}>@panel</div>
+}
+
+templ containerTemplate(v view) {
+ <div class={v.Prefix+"-container",v.State.ClassNames["container"]} data-antgo-modal-container={v.ID} data-antgo-modal-baseclass={v.Prefix+"-container"} data-antgo-semantic-part="container" data-antgo-semantic-part-owner={v.ID}>@containerContent(v)</div>
+}
+
+templ closeTemplate(v view) {
+ <button type="button" class={v.Prefix+"-close",v.State.ClassNames["close"]} disabled?={v.CloseDisabled} data-antgo-modal-close={v.ID} data-antgo-modal-baseclass={v.Prefix+"-close"} data-antgo-semantic-part="close" data-antgo-semantic-part-owner={v.ID} {v.CloseAttrs...}><span class={v.Prefix+"-close-x"} {v.CloseAttrs...}>@v.CloseIcon</span></button>
+}
+
+templ headerTemplate(v view) {
+ <div class={v.Prefix+"-header",v.State.ClassNames["header"]} data-antgo-modal-baseclass={v.Prefix+"-header"} data-antgo-semantic-part="header" data-antgo-semantic-part-owner={v.ID}><div id={v.TitleID} class={v.Prefix+"-title",v.State.ClassNames["title"]} data-antgo-modal-baseclass={v.Prefix+"-title"} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID}>@v.Title</div></div>
+}
+
+templ bodyTemplate(v view) {
+ <div class={v.Prefix+"-body",templ.KV(v.State.ClassNames["body"],!v.Method)} data-antgo-modal-baseclass={v.Prefix+"-body"} if !v.Method {data-antgo-semantic-part="body" data-antgo-semantic-part-owner={v.ID}} {v.BodyAttrs...}>@v.Body</div>
+}
+
+templ footerTemplate(v view) {
+ <div class={v.Prefix+"-footer",v.State.ClassNames["footer"]} data-antgo-modal-baseclass={v.Prefix+"-footer"} data-antgo-semantic-part="footer" data-antgo-semantic-part-owner={v.ID}>@v.Footer</div>
+}

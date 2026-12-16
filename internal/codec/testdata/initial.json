@@ -1,0 +1,978 @@
+[
+  {
+    "name": "missing",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {},
+    "path": [
+      "name"
+    ],
+    "value": "x",
+    "expected": {
+      "name": "x"
+    },
+    "error": false
+  },
+  {
+    "name": "empty",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "name": ""
+    },
+    "path": [
+      "name"
+    ],
+    "value": "fallback",
+    "expected": {
+      "name": ""
+    },
+    "error": false
+  },
+  {
+    "name": "null",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "nullable": null
+    },
+    "path": [
+      "nullable"
+    ],
+    "value": "fallback",
+    "expected": {
+      "nullable": null
+    },
+    "error": false
+  },
+  {
+    "name": "false",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "flag": false
+    },
+    "path": [
+      "flag"
+    ],
+    "value": true,
+    "expected": {
+      "flag": false
+    },
+    "error": false
+  },
+  {
+    "name": "empty-array",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "rows": []
+    },
+    "path": [
+      "rows"
+    ],
+    "value": [
+      {
+        "label": "default"
+      }
+    ],
+    "expected": {
+      "rows": []
+    },
+    "error": false
+  },
+  {
+    "name": "null-array",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "rows": null
+    },
+    "path": [
+      "rows"
+    ],
+    "value": [
+      {
+        "label": "default"
+      }
+    ],
+    "expected": {
+      "rows": null
+    },
+    "error": false
+  },
+  {
+    "name": "nested",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "rows": [
+        {}
+      ]
+    },
+    "path": [
+      "rows",
+      0,
+      "tags"
+    ],
+    "value": [
+      "nested"
+    ],
+    "expected": {
+      "rows": [
+        {
+          "tags": [
+            "nested"
+          ]
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "append",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "rows": []
+    },
+    "path": [
+      "rows",
+      0,
+      "label"
+    ],
+    "value": "first",
+    "expected": {
+      "rows": [
+        {
+          "label": "first"
+        }
+      ]
+    },
+    "error": false
+  },
+  {
+    "name": "no-hole",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "rows": []
+    },
+    "path": [
+      "rows",
+      2,
+      "label"
+    ],
+    "value": "wrong",
+    "expected": null,
+    "error": true
+  },
+  {
+    "name": "sparse",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {},
+    "path": [
+      "sparse",
+      3
+    ],
+    "value": "x",
+    "expected": {
+      "sparse": {
+        "length": 4,
+        "entries": {
+          "3": "x"
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "name": "sparse-null",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "sparse": {
+        "length": 4,
+        "entries": {
+          "3": null
+        }
+      }
+    },
+    "path": [
+      "sparse",
+      3
+    ],
+    "value": "x",
+    "expected": {
+      "sparse": {
+        "length": 4,
+        "entries": {
+          "3": null
+        }
+      }
+    },
+    "error": false
+  },
+  {
+    "name": "prototype",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {},
+    "path": [
+      "__proto__",
+      "constructor"
+    ],
+    "value": "<safe>",
+    "expected": {
+      "__proto__": {
+        "constructor": "<safe>"
+      }
+    },
+    "error": false
+  },
+  {
+    "name": "invalid-overridden",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "name": "valid"
+    },
+    "path": [
+      "name"
+    ],
+    "value": false,
+    "expected": null,
+    "error": true
+  },
+  {
+    "name": "invalid-null",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {},
+    "path": [
+      "name"
+    ],
+    "value": null,
+    "expected": null,
+    "error": true
+  },
+  {
+    "name": "nested-empty",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "name": {
+          "kind": "string"
+        },
+        "nullable": {
+          "kind": "string",
+          "nullable": true
+        },
+        "flag": {
+          "kind": "boolean"
+        },
+        "rows": {
+          "kind": "array",
+          "nullable": true,
+          "items": {
+            "kind": "object",
+            "properties": {
+              "label": {
+                "kind": "string"
+              },
+              "tags": {
+                "kind": "array",
+                "nullable": true,
+                "items": {
+                  "kind": "string"
+                }
+              }
+            }
+          }
+        },
+        "sparse": {
+          "kind": "array",
+          "format": "sparse",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "__proto__": {
+          "kind": "object",
+          "additional": {
+            "kind": "string"
+          }
+        }
+      }
+    },
+    "source": {
+      "rows": [
+        {
+          "tags": []
+        }
+      ]
+    },
+    "path": [
+      "rows",
+      0,
+      "tags"
+    ],
+    "value": [
+      "new"
+    ],
+    "expected": {
+      "rows": [
+        {
+          "tags": []
+        }
+      ]
+    },
+    "error": false
+  }
+]

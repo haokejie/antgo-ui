@@ -1,0 +1,15 @@
+package demos
+
+templ cardAuditSVG(){
+ <svg width="16" height="16" viewBox="0 0 16 16" data-native-svg="card" data-antgo-reset="false"><path d="M2 8h12" stroke="currentColor" data-antgo-reset="false"></path></svg>
+}
+
+templ cardAuditVoid(tag string,attrs templ.Attributes){
+ if tag=="img" {
+  <img {attrs...}/>
+ } else {
+  <input {attrs...}/>
+ }
+}
+
+templ cardCover(){ <img src="/static/card-cover.svg" alt="抽象蓝色卡片封面"/> }

@@ -1,0 +1,5 @@
+{
+  "unitless": ["lineHeight", "lineHeightSM", "lineHeightLG", "lineHeightHeading1", "lineHeightHeading2", "lineHeightHeading3", "lineHeightHeading4", "lineHeightHeading5", "opacityLoading", "fontWeightStrong", "zIndexPopupBase", "zIndexBase", "opacityImage"],
+  "ignore": ["motionBase", "motionUnit"],
+  "preserve": ["screenXS", "screenXSMin", "screenXSMax", "screenSM", "screenSMMin", "screenSMMax", "screenMD", "screenMDMin", "screenMDMax", "screenLG", "screenLGMin", "screenLGMax", "screenXL", "screenXLMin", "screenXLMax", "screenXXL", "screenXXLMin", "screenXXLMax", "screenXXXL", "screenXXXLMin"]
+}

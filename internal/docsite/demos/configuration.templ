@@ -1,0 +1,16 @@
+package demos
+
+templ configurationPanelTemplate(id, title, scope, direction, detail string, content templ.Component) {
+	<div id={ id } class="theme-panel" data-antgo-theme={ scope } dir={ direction }>
+		<strong>{ title }</strong>
+		<p class="config-detail">{ detail }</p>
+		<div class="theme-controls">@content</div>
+	</div>
+}
+
+templ configurationRegionTemplate(version, prefix, direction, language string, content templ.Component) {
+	<div class="config-region-body">
+		<p id="config-region-label">{ version+" · "+prefix+" · "+direction+" · "+language }</p>
+		@content
+	</div>
+}

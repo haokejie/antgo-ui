@@ -1,0 +1,5029 @@
+{
+  "component": "Progress",
+  "fixtureVersion": 1,
+  "nativeOnly": true,
+  "upstream": {
+    "repository": "ant-design/ant-design",
+    "pinnedCommit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "antdVersion": "6.6.7",
+    "sourceMethod": "Read-only git show pin:path",
+    "pinnedFileSHA256": {
+      "components/progress/Circle.tsx": "45658221661327f08587f0b448d863b1bf6737fb3024420f7f08bc7354bcdbcc",
+      "components/progress/Line.tsx": "3defbc9d6aca2ea7a1b36c4dd54ab6a0f984950dffb9cd5149131a27fde7232c",
+      "components/progress/Steps.tsx": "11ebbb1de83f047162bb87f312362e6034224a2322dc9520b1efe592e6318c93",
+      "components/progress/__tests__/__snapshots__/demo-extend.test.ts.snap": "eda3b0536ffc39a77caf670b756d385c636fa215da4f7926c65c3176022b2a31",
+      "components/progress/__tests__/__snapshots__/demo-semantic.test.tsx.snap": "05c3197eaeba1b5bacdac365ed5bcb04a886bd89b547fef9d8400ada084720a3",
+      "components/progress/__tests__/__snapshots__/demo.test.ts.snap": "3f426e422b5ed337ed0578a03194ec365c1a814c8516ac6a75bcc2f0e80403c7",
+      "components/progress/__tests__/__snapshots__/index.test.tsx.snap": "5d84fa69f8513a9d3150165ea6f774c1c00d8124e5cee62934446d13c65cb6aa",
+      "components/progress/__tests__/a11y.test.ts": "06612830180b24f789339157011e5846d3c632817a9d778faacddc0eaab5a8c0",
+      "components/progress/__tests__/demo-extend.test.ts": "71b5559bd37896f27cc4b41870e822cc6d0181a11780d384af7ba841225eddc2",
+      "components/progress/__tests__/demo-semantic.test.tsx": "5b2b2bdc2f87e40dcfc99cab1791aec1b241bf4743af7edb41ad960b9f26e904",
+      "components/progress/__tests__/demo.test.ts": "dd61ca7ef5010a34c831eb4f5a19365d9536fc5a20e6f7a20c4ef2092a5ff906",
+      "components/progress/__tests__/image.test.ts": "016d6dc54ef7c5fe496c70968a084e617241204fbeb06d77242b8f6c91857f20",
+      "components/progress/__tests__/index.test.tsx": "367b7484d2d0529528a76684afe0204c644faf949d22373c1966ba6502282ee0",
+      "components/progress/__tests__/placement.test.tsx": "8b2d946b168f240755ea8382a56119d52d30b78192ec14fc33dbd74c1deb1a73",
+      "components/progress/__tests__/semantic.test.tsx": "002adae8f010fe15894864e98eadb074b0189e865e36322c932ce05482a18fde",
+      "components/progress/demo/_semantic.tsx": "230adbe1fd58a7f2f470d36ea021f2bd5e65b32c24c78af4ca905da00009370c",
+      "components/progress/demo/circle-micro.md": "a986a09af405d75d99b2274dfe3669343477edee3a2870c06c7fbc4b4c197264",
+      "components/progress/demo/circle-micro.tsx": "409caf37ec06dd2704fdbf8cfbf66b823f632a63cb5ce37cf17383abb8895071",
+      "components/progress/demo/circle-mini.md": "e26fbc9f038b432be29336b519aa2474e3b50ff45c4361188b752944976b0798",
+      "components/progress/demo/circle-mini.tsx": "8d8a777b5a7f5c9e48d35d10cb69e9008ed62b29353aea0d92e4e06c212ba263",
+      "components/progress/demo/circle-steps.md": "3a6611066acc3783630d139aa9eb4391fdb178d375637e48836a7cfb7f2614fa",
+      "components/progress/demo/circle-steps.tsx": "490aa627c7c7ed37b7096ab21e279030f43222535350bfbf2e5f821ccd4fd307",
+      "components/progress/demo/circle.md": "2ca86482c23e7f49960a29713243ab6dca1f461d7b972abace11acea8465e10d",
+      "components/progress/demo/circle.tsx": "45fc7e68f0574b274f9e1d579d7e41ecdc6d0ee41cf1f0e1e6685d428f70c410",
+      "components/progress/demo/component-token.md": "e260f4af7b8ae9549c2db827ee6bb1d37c86479413952ac0d5ed54d78eec43bd",
+      "components/progress/demo/component-token.tsx": "f750206b99e96c24d37de08ca69844a8de774998435b46a2d9500fbd34fd18c1",
+      "components/progress/demo/dashboard.md": "816c51bf6d96ae51cfc4b458e33a3d35422e5e570800ce53db1365edda8ced63",
+      "components/progress/demo/dashboard.tsx": "d9c2cb920ba8330d126c17be1b1b7793350d1782fd999c139a0f665b4046bdcb",
+      "components/progress/demo/dynamic.md": "480b9d8fabc6d77bb93dcf95f2108880d9c48af7be89a8db7f305576e1254d9b",
+      "components/progress/demo/dynamic.tsx": "422935d1c4417bbbc2ae95ffa297117d2730b6a23c705c554a993531e0734d22",
+      "components/progress/demo/format.md": "92072454994c825e35ad454cc8b19fbde0b50cb915b04f0086383d5930d86ec4",
+      "components/progress/demo/format.tsx": "6c316fd3719e74ce7894e3040115bbb99b955d043e38e5a48dde6a03d60f35f7",
+      "components/progress/demo/gradient-line.md": "0fb1284798d3f6a78b7b13ce57d2be390514ac14978b3736393ee663f68c0289",
+      "components/progress/demo/gradient-line.tsx": "ebba93f6387cdcc0460329c13afd5ace076f1fda92a9b97666bc5aba38538f6f",
+      "components/progress/demo/info-position.md": "27c9e606d895b02c48a29fbedfd6de42965457e1eb1cf9caae8a53b5c15cad4e",
+      "components/progress/demo/info-position.tsx": "f57834375912820c3d67bfc0110433759f788a55d4737cab12b3ae9916ff42b7",
+      "components/progress/demo/line-mini.md": "5027149227a21374ad96d59af5207d1385732daa4d8ad970ba66d1c09e193d81",
+      "components/progress/demo/line-mini.tsx": "990377b614066cb9a6c9abef676b9d3e570acc0c3d41844636d5c932c4090796",
+      "components/progress/demo/line.md": "c5a6feeb5f576d27fb08905b52135d393d37c7233a3557569caedcb6736a1fdd",
+      "components/progress/demo/line.tsx": "49f4e4eb780e8b1dbc612111c1094fa3c7bdb465b0312fc69d3e6b0c40caba7f",
+      "components/progress/demo/linecap.md": "c7e3e716f65f0684c08ae960bd8f8763d6b851f84b5e1b87a1c9e5f6d1bf7a09",
+      "components/progress/demo/linecap.tsx": "ae1b1c0cf3fde06360be2071e8ded7f03504ae3f9be6eeb10549ed50ece34c22",
+      "components/progress/demo/segment.md": "a1061cc85113d992ecb99892196c853fda0b57f4fb13c1521b916dfea4ac5895",
+      "components/progress/demo/segment.tsx": "dc564b4a4466bf7f6ff6e69d76a889bf22c2473988aff90c854b538700015b66",
+      "components/progress/demo/size.md": "87bd211f6abe866215fbad4497f678f6d5c816285cc19526fb23650724cc722a",
+      "components/progress/demo/size.tsx": "d7689a1318101b436746be85c55be6b57640a53d009752daded74bb5283b7351",
+      "components/progress/demo/steps.md": "94a41aca6400adac5756940c83ec3bec3163b69eabdc8d5947e474c257821621",
+      "components/progress/demo/steps.tsx": "600513cb6308c5f2ed2d0557cec848d35aeab6ee83d8c4bd96f18b2713e829e0",
+      "components/progress/demo/style-class.md": "89bff0438e70fc89bf8eeb3cb696065aadba722fc9b7ce5f1f4d52348d2cd1d0",
+      "components/progress/demo/style-class.tsx": "9387b5225d58ce81eff4376d53f769bd27bfcd3268a7a3a5692bcada7d23e3b8",
+      "components/progress/design/behavior-pattern.tsx": "5c00ebb5172a5281a2b457b3e90e0f5c2a356c49e3b099dacd3e179db33a550a",
+      "components/progress/design/demo/circle.tsx": "d2c532e8946d011a3d3fabcbd8fb3b63d2bafca45d8bb6a7fcd7551755d46e6a",
+      "components/progress/design/demo/content.tsx": "e2540039f418cf6b55a66086bfff10132223196ca708ca0a07e3be41e67c52e2",
+      "components/progress/design/demo/info.tsx": "de697930dbd7ae6a334fa8e466395eca13077c2ae15c16b632f55927cce012af",
+      "components/progress/design/demo/progress.tsx": "fe271c555910d0b0a139d5f77972f0540bb6e30be3c082089dc162f1cff18493",
+      "components/progress/design/demo/status.tsx": "f55a094171692f2396e88d2aebf0bc1646e40a1d9667b1a75bdbd1e7b48be800",
+      "components/progress/index.$tab-design.en-US.md": "85e25ce4215ae23170bb07fdcbf591c38644a6bce3d9abc479d5c211cdf840b8",
+      "components/progress/index.$tab-design.zh-CN.md": "fc5bd83882643fccd64b06352e882d1ba9716bbd0f9008e765a6b9cf31db482e",
+      "components/progress/index.en-US.md": "764a87febf2ec218c0298af15e78adaf4f3d9275312c2407373d132854301976",
+      "components/progress/index.tsx": "e301bc1513c7c02abf3b6862ca8a5b01dc7a807818a0878a964a95702eb6ae74",
+      "components/progress/index.zh-CN.md": "db9a9e9853a84f6f1173ed89abe71099c04c3eb4581ef751964d958bb0d25007",
+      "components/progress/progress.tsx": "867a83d442aeec53c3d98866dc61bc976b432cf528ec9aa690192b354ec85cac",
+      "components/progress/style/index.ts": "fef30dca7e6c22102b7337728f2c764df73a6f5f1ec41719d79e106c10929ce0",
+      "components/progress/utils.ts": "398263783573ddb418a31a7952844295d3413de8c64d34e1e02d3a89e2136a5b",
+      "components/_util/hooks/useMergeSemantic/index.ts": "f7104ca04ae094c721a418e65959a0e168ffd2d65cc55186e45f858a876e160b",
+      "components/_util/hooks/useMergeSemantic/semanticType.ts": "b65357dbe1f316ed27767b78261519bb46f763f6681903a036d8d537db7af0d5",
+      "components/_util/hooks/useMergeSemantic/utils.ts": "e15b25454b2cbd40695fe608fb5b4e046d480579082772d918af07dd60d27656",
+      "components/_util/warning.ts": "f11630633e1efdf22078fbba67765b5c61d4a3249e83ffacf4dfbcf871dabaf0",
+      "components/config-provider/SizeContext.tsx": "ea20c46edd5e4d3ee441fb028f20f1a3728e707f0cabc776024f17da4926bcc1",
+      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667",
+      "components/config-provider/index.tsx": "96e49116cc16174689f1b6c3ad78c4fbabf114f2fc047ad4af5deeac97893f8e",
+      "components/style/index.tsx": "01787d0b5ef07dc98e18f89fa25113c6c2eef7d99bc591e76808de91dc594180",
+      "components/theme/useToken.ts": "bcacd8bb6393be92bad473eaee618b78033a9e0ecc9c5dd44caa5c734c88ebec",
+      "components/theme/util/genStyleUtils.ts": "38192218b1acca0fbaa067877b61574cbca441aa16a1a63d5bf97c50544fd34f"
+    }
+  },
+  "runtimePackages": {
+    "antd": {
+      "version": "6.6.7",
+      "path": "tools/web/node_modules/antd",
+      "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870",
+      "licenseFileSHA256": {
+        "LICENSE": "3c82654bb472ebbcacc4c1ff00f94aa8c60c4b7ee011b16bafcbacecc3703458"
+      }
+    },
+    "react": {
+      "version": "19.2.5",
+      "path": "tools/web/node_modules/react",
+      "packageJSONSHA256": "ce01a280a6109d1a837e88ce99784f318785079dbffda086a870aad61adc94e1",
+      "licenseFileSHA256": {
+        "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      }
+    },
+    "react-dom": {
+      "version": "19.2.5",
+      "path": "tools/web/node_modules/react-dom",
+      "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d",
+      "licenseFileSHA256": {
+        "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      }
+    },
+    "@rc-component/progress": {
+      "version": "1.0.3",
+      "path": "tools/web/node_modules/@rc-component/progress",
+      "packageJSONSHA256": "36d6b294937b0327ea4808a3e18e947b6ddeac22d3af6d5dfb7ed40985076e05",
+      "licenseFileSHA256": {
+        "LICENSE.md": "5d0427088e37071c4b942de990f6365d5c2d195f3e957ce925322d184784e2eb",
+        "LICENSE": "53eb8e75d95517110e08f54e1c4007e2204f2de512cca6ca0ac2f9aeb4e6e0f8"
+      }
+    },
+    "@rc-component/tooltip": {
+      "version": "1.5.2",
+      "path": "tools/web/node_modules/@rc-component/tooltip",
+      "packageJSONSHA256": "234a3de8caafa6cb7e14a1d33fb1874baf8221a84bf84c81b4f3931c8702798a",
+      "licenseFileSHA256": {
+        "LICENSE": "59d606be3d687e4dfcaecb9aebcebeb048c940ee613a4a820b759e0345d31e8d"
+      }
+    },
+    "@rc-component/trigger": {
+      "version": "3.10.1",
+      "path": "tools/web/node_modules/@rc-component/trigger",
+      "packageJSONSHA256": "93809ebf8fe501d347023b4a6eaf72c5efba31c15fb5e08fa61f54572957dc96",
+      "licenseFileSHA256": {
+        "LICENSE": "4973f756e858531bdae451f98054278dabd2ef50fc4d3dbccc084ee35964ad3d"
+      }
+    },
+    "@rc-component/portal": {
+      "version": "2.2.1",
+      "path": "tools/web/node_modules/@rc-component/portal",
+      "packageJSONSHA256": "412adf13159fa171bc0922c5f29604db94dd9b5b4a397fd55f892d90bab3fde9",
+      "licenseFileSHA256": {
+        "LICENSE": "8781f0ca192057330d7fbab763f8bcd3c8e671032f98e9cf1f8c82d6748e5654"
+      }
+    },
+    "@rc-component/motion": {
+      "version": "1.3.3",
+      "path": "tools/web/node_modules/@rc-component/motion",
+      "packageJSONSHA256": "f62f24dce90f466fa1eb3ac9ecea62fd21df6856e33dd76da6f3c92cff02ac33",
+      "licenseFileSHA256": {
+        "LICENSE.md": "2481b61123d4f8be84e11847d4bc9684f2aa073d1d2a3275e36fdb7f1cff019a"
+      }
+    },
+    "@rc-component/resize-observer": {
+      "version": "1.1.2",
+      "path": "tools/web/node_modules/@rc-component/resize-observer",
+      "packageJSONSHA256": "71116defdb1dab244fcc22ce1f5725aab50b7f7406b5bb8dffe710cf0f0ba8a0",
+      "licenseFileSHA256": {
+        "LICENSE.md": "2481b61123d4f8be84e11847d4bc9684f2aa073d1d2a3275e36fdb7f1cff019a"
+      }
+    },
+    "@rc-component/util": {
+      "version": "1.14.0",
+      "path": "tools/web/node_modules/@rc-component/util",
+      "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084",
+      "licenseFileSHA256": {
+        "LICENSE": "f3ae1f96cf22ff7028a4a908b2bf099968391fe06785e4d830926b07e5125ea6"
+      }
+    },
+    "@ant-design/icons": {
+      "version": "6.3.4",
+      "path": "tools/web/node_modules/@ant-design/icons",
+      "packageJSONSHA256": "614546791bbcf99fbfa305637569c7abe49e54218e91ebc2f54b3b293a2aa1e4",
+      "licenseFileSHA256": {
+        "LICENSE": "5d367fb0a07340571542eb4ee8eb1add62d37b71bad6786a57c2e9a86bf76c70"
+      }
+    },
+    "@ant-design/icons-svg": {
+      "version": "4.6.0",
+      "path": "tools/web/node_modules/@ant-design/icons-svg",
+      "packageJSONSHA256": "ee6d61cc698f7649028257b112de70fa972c2df0e88b25611ec88be2f1f6d32d",
+      "licenseFileSHA256": {}
+    },
+    "@ant-design/cssinjs": {
+      "version": "2.1.2",
+      "path": "tools/web/node_modules/@ant-design/cssinjs",
+      "packageJSONSHA256": "2b047e5831445ea9944beac00703589c3c26f7f3c51626894394835671744095",
+      "licenseFileSHA256": {
+        "LICENSE.md": "2481b61123d4f8be84e11847d4bc9684f2aa073d1d2a3275e36fdb7f1cff019a"
+      }
+    },
+    "@ant-design/cssinjs-utils": {
+      "version": "2.1.2",
+      "path": "tools/web/node_modules/@ant-design/cssinjs-utils",
+      "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470",
+      "licenseFileSHA256": {
+        "LICENSE": "4973f756e858531bdae451f98054278dabd2ef50fc4d3dbccc084ee35964ad3d"
+      }
+    },
+    "@ant-design/fast-color": {
+      "version": "3.0.1",
+      "path": "tools/web/node_modules/@ant-design/fast-color",
+      "packageJSONSHA256": "c9b6e1654f2470bdba2064602c7f9ed3794b4a049631d426ded8bfaab125f9e7",
+      "licenseFileSHA256": {
+        "LICENSE": "4973f756e858531bdae451f98054278dabd2ef50fc4d3dbccc084ee35964ad3d"
+      }
+    },
+    "@ant-design/colors": {
+      "version": "8.0.1",
+      "path": "tools/web/node_modules/@ant-design/colors",
+      "packageJSONSHA256": "4c3af6bffa7f19b5c2eb4f94ab0c7df5aaec61b3c075b54150bdc2881cabe447",
+      "licenseFileSHA256": {
+        "LICENSE": "5d367fb0a07340571542eb4ee8eb1add62d37b71bad6786a57c2e9a86bf76c70"
+      }
+    },
+    "@playwright/test": {
+      "version": "1.64.1",
+      "path": "tools/web/node_modules/@playwright/test",
+      "packageJSONSHA256": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6",
+      "licenseFileSHA256": {
+        "LICENSE": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+      }
+    },
+    "playwright": {
+      "version": "1.64.1",
+      "path": "tools/web/node_modules/playwright",
+      "packageJSONSHA256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39",
+      "licenseFileSHA256": {
+        "LICENSE": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+      }
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "path": "tools/web/node_modules/esbuild",
+      "packageJSONSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490",
+      "licenseFileSHA256": {
+        "LICENSE.md": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+      }
+    }
+  },
+  "runtimeFileSHA256": {
+    "tools/web/node_modules/antd/lib/progress/Circle.d.ts": "c269e884a27517bbe4c518411ca6a9be56a62d91b96afe973824d35dcf8acc0d",
+    "tools/web/node_modules/antd/lib/progress/Circle.js": "64a65697ac77b3ca73ab259e503d473fd67a010529fc5396d831809453a28926",
+    "tools/web/node_modules/antd/lib/progress/Line.d.ts": "2c8ca6f05604f43a0a7953dfadaa94497145f252edd64718657c89864ffa5604",
+    "tools/web/node_modules/antd/lib/progress/Line.js": "414ed3f3f00866c3bd3affd72b4f78f3fd75419c6661ced9692e893f6aea49f1",
+    "tools/web/node_modules/antd/lib/progress/Steps.d.ts": "9c6ac2535a18db83ced6a93ecde84d9665cc60a332b4ec5434563ecb11811f82",
+    "tools/web/node_modules/antd/lib/progress/Steps.js": "673f8f6bc8d7be8d875bf2b9c338ecbd6f41d9235008ecb58412e3f73ef85c8a",
+    "tools/web/node_modules/antd/lib/progress/index.d.ts": "680db60ad1e95bbefbb302b1096b5ad3ce86600c9542179cc52adae8aee60f36",
+    "tools/web/node_modules/antd/lib/progress/index.js": "513dc93a289aa2a11e14395a69a10f35678a7b5cb0e99ba6b509713c410c9faf",
+    "tools/web/node_modules/antd/lib/progress/progress.d.ts": "9c7ced23492266076a443b8fba306df1870b0bec0105052d30c1bbff791a9ddb",
+    "tools/web/node_modules/antd/lib/progress/progress.js": "c48c4444bbe49938488eaba5e44b1b025048db7958bc363cdb3e2d709b74b5f5",
+    "tools/web/node_modules/antd/lib/progress/style/index.d.ts": "d73e2e923eefead53a1cb8a61514d1ca9216d83e62d60c46297aae7e399e7b7d",
+    "tools/web/node_modules/antd/lib/progress/style/index.js": "a9ff694afd0af44d0484c14aff58b420e9463069a998156994b46e48d0c53f52",
+    "tools/web/node_modules/antd/lib/progress/utils.d.ts": "d08fc5f3b51f3b94aac25883f49be2a23cb8b4523e3fbe62b1e0e08bedae2f6b",
+    "tools/web/node_modules/antd/lib/progress/utils.js": "6d66afea3d21d834a50a5df75a3e778e5a58b62a6f3c8bc607b13319899bff2a",
+    "tools/web/node_modules/@rc-component/progress/lib/Circle/PtgCircle.d.ts": "3ff858e43310c428747454093d44e31d533d394d0a2c97b094ca181653edea97",
+    "tools/web/node_modules/@rc-component/progress/lib/Circle/PtgCircle.js": "d63174f3744a955b218e150ed63463f34492d6b787b019263523ac57427440df",
+    "tools/web/node_modules/@rc-component/progress/lib/Circle/index.d.ts": "e2517880d56c0a54eb4102831221836d8cde3cb12567b1d1248cc32ec74e5fec",
+    "tools/web/node_modules/@rc-component/progress/lib/Circle/index.js": "a2446fcd5ae700c6e31c105a9780c3e40992021047cfe22eba4da3e83b87e6f6",
+    "tools/web/node_modules/@rc-component/progress/lib/Circle/util.d.ts": "f4864ca2ed2864798a7cafc25101e55fe2bbae66bcbdee47e7e82241c6dac4fd",
+    "tools/web/node_modules/@rc-component/progress/lib/Circle/util.js": "2435cb5a491eec049b4bdf3c6bbd0c866c7688a30746fa0d84d5d2a8edb9c229",
+    "tools/web/node_modules/@rc-component/progress/lib/Line.d.ts": "065be3b99afefa5abf9b5105a02edb6f4d2a08b8550ce458cd1acd628f1c4603",
+    "tools/web/node_modules/@rc-component/progress/lib/Line.js": "96e78e87d411c3ffe2834c1f5be6cbdd9a15cc3d327231ae79cf9e3f8fbf1dfc",
+    "tools/web/node_modules/@rc-component/progress/lib/common.d.ts": "61c656077ca0f85352320250f2fc824d1e8387652a00f22117c53db59e9245ac",
+    "tools/web/node_modules/@rc-component/progress/lib/common.js": "9d50ee2fd936637a6f0e382d3f90a1877c409c1f7001449acb28c3b1e0e63fc7",
+    "tools/web/node_modules/@rc-component/progress/lib/index.d.ts": "95048293220d16d76dac127abe87f9744b9d617c1ec525c5d4f2735055695f25",
+    "tools/web/node_modules/@rc-component/progress/lib/index.js": "9103dfbff07ed52ffe72e8340fa2497bbb006dcfd471f81d456ad03c0e67707b",
+    "tools/web/node_modules/@rc-component/progress/lib/interface.d.ts": "fb993d573f888fe0c43359152bee45c777ededdda07248d976bfe24179e2523a",
+    "tools/web/node_modules/@rc-component/progress/lib/interface.js": "edf54261c4de64f458b044a39a64af998353d4ab54e16a2ad58349e323abe3d3",
+    "tools/web/node_modules/@rc-component/progress/lib/utils/getIndeterminateCircle.d.ts": "ea79e605bb941b0b97d5a26e9bdb5ee57ffd1b07ba8322e66c103b78ff2b23d8",
+    "tools/web/node_modules/@rc-component/progress/lib/utils/getIndeterminateCircle.js": "d38c6a0a7599b80261f2b6ff0b19da98c78554bde68fdcf6ba7191ab8ccbb975",
+    "tools/web/node_modules/@rc-component/progress/lib/utils/getIndeterminateLine.d.ts": "8de457287126b29fce70e72dca4b4bfbe6c4d079ab59fec420a88e063a85b682",
+    "tools/web/node_modules/@rc-component/progress/lib/utils/getIndeterminateLine.js": "aa43edbd0875b1c11b708508807a8bd6f33acaffd7997cadf60b793fbb323dca",
+    "tools/web/node_modules/@rc-component/progress/es/Circle/PtgCircle.d.ts": "3ff858e43310c428747454093d44e31d533d394d0a2c97b094ca181653edea97",
+    "tools/web/node_modules/@rc-component/progress/es/Circle/PtgCircle.js": "ca3dcd90447d9b44e753cccc90165a569bb749bd100450be070a0336c4db945e",
+    "tools/web/node_modules/@rc-component/progress/es/Circle/index.d.ts": "e2517880d56c0a54eb4102831221836d8cde3cb12567b1d1248cc32ec74e5fec",
+    "tools/web/node_modules/@rc-component/progress/es/Circle/index.js": "23bbf91cc6d406d40871e329e7c3b2cd9569c662c8d970d5d120bb9176b99287",
+    "tools/web/node_modules/@rc-component/progress/es/Circle/util.d.ts": "f4864ca2ed2864798a7cafc25101e55fe2bbae66bcbdee47e7e82241c6dac4fd",
+    "tools/web/node_modules/@rc-component/progress/es/Circle/util.js": "fbbc1ccee986f1c54d9c8baa48b05a74b966ff8f9a76721d2ddc7d51d5b90218",
+    "tools/web/node_modules/@rc-component/progress/es/Line.d.ts": "065be3b99afefa5abf9b5105a02edb6f4d2a08b8550ce458cd1acd628f1c4603",
+    "tools/web/node_modules/@rc-component/progress/es/Line.js": "09a98229b1ee544eb0540b8e19bf2eb9eb50f305f7e72be4f709b2bfefdec676",
+    "tools/web/node_modules/@rc-component/progress/es/common.d.ts": "61c656077ca0f85352320250f2fc824d1e8387652a00f22117c53db59e9245ac",
+    "tools/web/node_modules/@rc-component/progress/es/common.js": "721b184c86ce8d6c17eb0ed360406ff9d61719c1393d743cb29eac790c865452",
+    "tools/web/node_modules/@rc-component/progress/es/index.d.ts": "95048293220d16d76dac127abe87f9744b9d617c1ec525c5d4f2735055695f25",
+    "tools/web/node_modules/@rc-component/progress/es/index.js": "a5739b25295a63264645a48d6f9d957acb486048e72e5c0d5f41ebb1706240e4",
+    "tools/web/node_modules/@rc-component/progress/es/interface.d.ts": "fb993d573f888fe0c43359152bee45c777ededdda07248d976bfe24179e2523a",
+    "tools/web/node_modules/@rc-component/progress/es/interface.js": "2e29cd9a98755c46896f7a2d56524db2d6d96b248e36db46de14c30bf47c8d05",
+    "tools/web/node_modules/@rc-component/progress/es/utils/getIndeterminateCircle.d.ts": "ea79e605bb941b0b97d5a26e9bdb5ee57ffd1b07ba8322e66c103b78ff2b23d8",
+    "tools/web/node_modules/@rc-component/progress/es/utils/getIndeterminateCircle.js": "dff8563cf19541c7a2025f00398e0302b95226a8bc7fdeb3547d5904d135464c",
+    "tools/web/node_modules/@rc-component/progress/es/utils/getIndeterminateLine.d.ts": "8de457287126b29fce70e72dca4b4bfbe6c4d079ab59fec420a88e063a85b682",
+    "tools/web/node_modules/@rc-component/progress/es/utils/getIndeterminateLine.js": "c82c6d1b34a053bdb1601bc7f6d46a9ab7565f85988c7411f6e51222e3d8ada8",
+    "tools/web/node_modules/antd/lib/_util/hooks/useMergeSemantic/index.js": "d52b7df8ad515a2d0e5d61a3aa7304c5fc9d3e9adc7926d27da5d2359c748223",
+    "tools/web/node_modules/antd/lib/_util/hooks/useMergeSemantic/utils.js": "eab675cfdb609261e2dbd01394363f03c63673ce69fff523daf789eca04c793a",
+    "tools/web/node_modules/antd/lib/_util/warning.js": "9899d9c6b6414f11d8aaa95d90485543dd65868854b8d481a30e5e76a2a800c0",
+    "tools/web/node_modules/antd/lib/config-provider/context.js": "2496c70fea6c8f2f779b4a289af8cb77e5a793c0eba2ad612c0b0521f674b51f",
+    "tools/web/node_modules/antd/lib/config-provider/index.js": "cd2b29d4c43dbfc49c2447fb5bbada8eab6df51c86b4d291ac2ceaaf3fe0a2e5",
+    "tools/web/node_modules/antd/lib/style/index.js": "62c844c273107d124a4edeabfcab46551dc22c5bc6e02115bd0e46d4dba9c54a",
+    "tools/web/node_modules/antd/lib/theme/useToken.js": "b4a92b7c654ea99f66b23f2a2b3d20f2ab858a47944641b3d1744f967932a20a",
+    "tools/web/node_modules/antd/lib/theme/util/genStyleUtils.js": "b6158f8da98da6f274210b0b6708c06d1a9d910b625f1b5aae70604af0204aae",
+    "tools/web/node_modules/antd/lib/tooltip/index.js": "c440e88625cad9b3dbd7534fa0b671e8b00479b370c299a89475e9c56211efbe",
+    "tools/web/node_modules/@ant-design/cssinjs-utils/lib/util/getDefaultComponentToken.js": "03878a2dddf0e7eacbd7c20147230a7e6b8ddb6b2debe37f170af4720625027f",
+    "tools/web/node_modules/@ant-design/cssinjs-utils/lib/util/getComponentToken.js": "948d8b41498343a3fb1d6d679e6729dd4fd508bd0acc3fa1d1467046c82028af"
+  },
+  "oldScopeCases": 42,
+  "oldScopeFixtureSHA256": "5a66d9c736f2b8732ebd998e6cdf148de23b8a753c91c26bb156bef1768581da",
+  "extraCases": 13,
+  "cases": [
+    {
+      "name": "default-true-off",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "default-true-inherit",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "default-true-custom",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "default-false-off",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "default-false-inherit",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "default-false-custom",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark-true-off",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "dark-true-inherit",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "dark-true-custom",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "dark-false-off",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark-false-inherit",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark-false-custom",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact-true-off",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact-true-inherit",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact-true-custom",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact-false-off",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact-false-inherit",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact-false-custom",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+compact-true-off",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "dark+compact-true-inherit",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "dark+compact-true-custom",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "dark+compact-false-off",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+compact-false-inherit",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+compact-false-custom",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact+dark-true-off",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "compact+dark-true-inherit",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "compact+dark-true-custom",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(255,255,255,0.85)",
+        "defaultColor": "#1668dc",
+        "remainingColor": "rgba(255,255,255,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1668dc",
+        "colorText": "rgba(255,255,255,0.85)",
+        "colorFillSecondary": "rgba(255,255,255,0.12)"
+      }
+    },
+    {
+      "name": "compact+dark-false-off",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact+dark-false-inherit",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "compact+dark-false-custom",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+default-true-off",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+default-true-inherit",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+default-true-custom",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.2142857142857142em"
+      },
+      "observedGlobal": {
+        "fontSize": 17,
+        "fontSizeSM": 14,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+default-false-off",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+default-false-inherit",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "dark+default-false-custom",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "brightness-#fff",
+      "local": {
+        "token": {
+          "colorBgSolid": "#fff"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "brightness-#000",
+      "local": {
+        "token": {
+          "colorBgSolid": "#000"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "brightness-rgba(12,99,11,0.25)",
+      "local": {
+        "token": {
+          "colorBgSolid": "rgba(12,99,11,0.25)"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "brightness-rgba(250,19,81,0.5)",
+      "local": {
+        "token": {
+          "colorBgSolid": "rgba(250,19,81,0.5)"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "brightness-rgba(250,19,81,0.51)",
+      "local": {
+        "token": {
+          "colorBgSolid": "rgba(250,19,81,0.51)"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "brightness-#12345680",
+      "local": {
+        "token": {
+          "colorBgSolid": "#12345680"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-all-six",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "defaultColor": "#123456",
+              "remainingColor": "#fedcba",
+              "circleTextColor": "#654321",
+              "lineBorderRadius": 3,
+              "circleTextFontSize": "19px",
+              "circleIconFontSize": "23px"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "#654321",
+        "defaultColor": "#123456",
+        "remainingColor": "#fedcba",
+        "lineBorderRadius": 3,
+        "circleTextFontSize": "19px",
+        "circleIconFontSize": "23px"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-zero-empty",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "defaultColor": "",
+              "remainingColor": "transparent",
+              "circleTextColor": "#000",
+              "lineBorderRadius": 0,
+              "circleTextFontSize": "0px",
+              "circleIconFontSize": "0px"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "#000",
+        "defaultColor": "",
+        "remainingColor": "transparent",
+        "lineBorderRadius": 0,
+        "circleTextFontSize": "0px",
+        "circleIconFontSize": "0px"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-numeric-fonts",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "circleTextFontSize": 20,
+              "circleIconFontSize": 24
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": 20,
+        "circleIconFontSize": 24
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-global-aliases",
+      "local": {
+        "token": {
+          "fontSize": 20,
+          "fontSizeSM": 10,
+          "colorText": "#654321",
+          "colorInfo": "#123456",
+          "colorFillSecondary": "#fedcba"
+        }
+      },
+      "expected": {
+        "circleTextColor": "#654321",
+        "defaultColor": "#123456",
+        "remainingColor": "#fedcba",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "2em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "#654321",
+        "defaultColor": "#123456",
+        "remainingColor": "#fedcba",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "2em"
+      },
+      "observedGlobal": {
+        "fontSize": 20,
+        "fontSizeSM": 10,
+        "colorInfo": "#123456",
+        "colorText": "#654321",
+        "colorFillSecondary": "#fedcba"
+      }
+    },
+    {
+      "name": "progress-component-aliases",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "fontSize": 22,
+              "fontSizeSM": 11,
+              "colorText": "#654321",
+              "colorInfo": "#123456",
+              "colorFillSecondary": "#fedcba"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "#654321",
+        "defaultColor": "#123456",
+        "remainingColor": "#fedcba",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "2em",
+        "fontSize": 22,
+        "fontSizeSM": 11,
+        "colorText": "#654321",
+        "colorInfo": "#123456",
+        "colorFillSecondary": "#fedcba"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "#654321",
+        "defaultColor": "#123456",
+        "remainingColor": "#fedcba",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "2em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-algorithm-off",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "colorInfo": "#aabbcc",
+              "fontSize": 20
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#aabbcc",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.6666666666666667em",
+        "colorInfo": "#aabbcc",
+        "fontSize": 20
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#aabbcc",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.6666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-algorithm-inherit",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "colorInfo": "#aabbcc",
+              "fontSize": 20
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#aabbcc",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.25em",
+        "colorInfo": "#aabbcc",
+        "fontSize": 20,
+        "colorInfoBg": "#f0faff",
+        "colorInfoBgHover": "#f0f9ff",
+        "colorInfoBorder": "#e4ecf2",
+        "colorInfoBorderHover": "#d8e0e6",
+        "colorInfoHover": "#d8e0e6",
+        "colorInfoActive": "#8192a6",
+        "colorInfoTextHover": "#ccd3d9",
+        "colorInfoText": "#aabbcc",
+        "colorInfoTextActive": "#8192a6",
+        "fontSizeSM": 16,
+        "fontSizeLG": 24,
+        "fontSizeXL": 28,
+        "fontSizeHeading1": 54,
+        "fontSizeHeading2": 44,
+        "fontSizeHeading3": 36,
+        "fontSizeHeading4": 28,
+        "fontSizeHeading5": 24,
+        "lineHeight": 1.4,
+        "lineHeightLG": 1.3333333333333333,
+        "lineHeightSM": 1.5,
+        "fontHeight": 28,
+        "fontHeightLG": 32,
+        "fontHeightSM": 24,
+        "lineHeightHeading1": 1.1481481481481481,
+        "lineHeightHeading2": 1.1818181818181819,
+        "lineHeightHeading3": 1.2222222222222223,
+        "lineHeightHeading4": 1.2857142857142858,
+        "lineHeightHeading5": 1.3333333333333333,
+        "fontSizeIcon": 16
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#aabbcc",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.25em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-algorithm-custom",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "colorInfo": "#aabbcc",
+              "fontSize": 20
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.85)",
+        "defaultColor": "#94a2b0",
+        "remainingColor": "rgba(0,0,0,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1428571428571428em",
+        "colorPrimary": "#1668dc",
+        "colorSuccess": "#49aa19",
+        "colorWarning": "#d89614",
+        "colorError": "#dc4446",
+        "colorInfo": "#94a2b0",
+        "colorLink": "#1668dc",
+        "fontSize": 16,
+        "controlHeight": 28,
+        "blue-1": "#111a2c",
+        "blue1": "#111a2c",
+        "blue-2": "#112545",
+        "blue2": "#112545",
+        "blue-3": "#15325b",
+        "blue3": "#15325b",
+        "blue-4": "#15417e",
+        "blue4": "#15417e",
+        "blue-5": "#1554ad",
+        "blue5": "#1554ad",
+        "blue-6": "#1668dc",
+        "blue6": "#1668dc",
+        "blue-7": "#3c89e8",
+        "blue7": "#3c89e8",
+        "blue-8": "#65a9f3",
+        "blue8": "#65a9f3",
+        "blue-9": "#8dc5f8",
+        "blue9": "#8dc5f8",
+        "blue-10": "#b7dcfa",
+        "blue10": "#b7dcfa",
+        "purple-1": "#1a1325",
+        "purple1": "#1a1325",
+        "purple-2": "#24163a",
+        "purple2": "#24163a",
+        "purple-3": "#301c4d",
+        "purple3": "#301c4d",
+        "purple-4": "#3e2069",
+        "purple4": "#3e2069",
+        "purple-5": "#51258f",
+        "purple5": "#51258f",
+        "purple-6": "#642ab5",
+        "purple6": "#642ab5",
+        "purple-7": "#854eca",
+        "purple7": "#854eca",
+        "purple-8": "#ab7ae0",
+        "purple8": "#ab7ae0",
+        "purple-9": "#cda8f0",
+        "purple9": "#cda8f0",
+        "purple-10": "#ebd7fa",
+        "purple10": "#ebd7fa",
+        "cyan-1": "#112123",
+        "cyan1": "#112123",
+        "cyan-2": "#113536",
+        "cyan2": "#113536",
+        "cyan-3": "#144848",
+        "cyan3": "#144848",
+        "cyan-4": "#146262",
+        "cyan4": "#146262",
+        "cyan-5": "#138585",
+        "cyan5": "#138585",
+        "cyan-6": "#13a8a8",
+        "cyan6": "#13a8a8",
+        "cyan-7": "#33bcb7",
+        "cyan7": "#33bcb7",
+        "cyan-8": "#58d1c9",
+        "cyan8": "#58d1c9",
+        "cyan-9": "#84e2d8",
+        "cyan9": "#84e2d8",
+        "cyan-10": "#b2f1e8",
+        "cyan10": "#b2f1e8",
+        "green-1": "#162312",
+        "green1": "#162312",
+        "green-2": "#1d3712",
+        "green2": "#1d3712",
+        "green-3": "#274916",
+        "green3": "#274916",
+        "green-4": "#306317",
+        "green4": "#306317",
+        "green-5": "#3c8618",
+        "green5": "#3c8618",
+        "green-6": "#49aa19",
+        "green6": "#49aa19",
+        "green-7": "#6abe39",
+        "green7": "#6abe39",
+        "green-8": "#8fd460",
+        "green8": "#8fd460",
+        "green-9": "#b2e58b",
+        "green9": "#b2e58b",
+        "green-10": "#d5f2bb",
+        "green10": "#d5f2bb",
+        "magenta-1": "#291321",
+        "magenta1": "#291321",
+        "magenta-2": "#40162f",
+        "magenta2": "#40162f",
+        "magenta-3": "#551c3b",
+        "magenta3": "#551c3b",
+        "magenta-4": "#75204f",
+        "magenta4": "#75204f",
+        "magenta-5": "#a02669",
+        "magenta5": "#a02669",
+        "magenta-6": "#cb2b83",
+        "magenta6": "#cb2b83",
+        "magenta-7": "#e0529c",
+        "magenta7": "#e0529c",
+        "magenta-8": "#f37fb7",
+        "magenta8": "#f37fb7",
+        "magenta-9": "#f8a8cc",
+        "magenta9": "#f8a8cc",
+        "magenta-10": "#fad2e3",
+        "magenta10": "#fad2e3",
+        "pink-1": "#291321",
+        "pink1": "#291321",
+        "pink-2": "#40162f",
+        "pink2": "#40162f",
+        "pink-3": "#551c3b",
+        "pink3": "#551c3b",
+        "pink-4": "#75204f",
+        "pink4": "#75204f",
+        "pink-5": "#a02669",
+        "pink5": "#a02669",
+        "pink-6": "#cb2b83",
+        "pink6": "#cb2b83",
+        "pink-7": "#e0529c",
+        "pink7": "#e0529c",
+        "pink-8": "#f37fb7",
+        "pink8": "#f37fb7",
+        "pink-9": "#f8a8cc",
+        "pink9": "#f8a8cc",
+        "pink-10": "#fad2e3",
+        "pink10": "#fad2e3",
+        "red-1": "#2a1215",
+        "red1": "#2a1215",
+        "red-2": "#431418",
+        "red2": "#431418",
+        "red-3": "#58181c",
+        "red3": "#58181c",
+        "red-4": "#791a1f",
+        "red4": "#791a1f",
+        "red-5": "#a61d24",
+        "red5": "#a61d24",
+        "red-6": "#d32029",
+        "red6": "#d32029",
+        "red-7": "#e84749",
+        "red7": "#e84749",
+        "red-8": "#f37370",
+        "red8": "#f37370",
+        "red-9": "#f89f9a",
+        "red9": "#f89f9a",
+        "red-10": "#fac8c3",
+        "red10": "#fac8c3",
+        "orange-1": "#2b1d11",
+        "orange1": "#2b1d11",
+        "orange-2": "#442a11",
+        "orange2": "#442a11",
+        "orange-3": "#593815",
+        "orange3": "#593815",
+        "orange-4": "#7c4a15",
+        "orange4": "#7c4a15",
+        "orange-5": "#aa6215",
+        "orange5": "#aa6215",
+        "orange-6": "#d87a16",
+        "orange6": "#d87a16",
+        "orange-7": "#e89a3c",
+        "orange7": "#e89a3c",
+        "orange-8": "#f3b765",
+        "orange8": "#f3b765",
+        "orange-9": "#f8cf8d",
+        "orange9": "#f8cf8d",
+        "orange-10": "#fae3b7",
+        "orange10": "#fae3b7",
+        "yellow-1": "#2b2611",
+        "yellow1": "#2b2611",
+        "yellow-2": "#443b11",
+        "yellow2": "#443b11",
+        "yellow-3": "#595014",
+        "yellow3": "#595014",
+        "yellow-4": "#7c6e14",
+        "yellow4": "#7c6e14",
+        "yellow-5": "#aa9514",
+        "yellow5": "#aa9514",
+        "yellow-6": "#d8bd14",
+        "yellow6": "#d8bd14",
+        "yellow-7": "#e8d639",
+        "yellow7": "#e8d639",
+        "yellow-8": "#f3ea62",
+        "yellow8": "#f3ea62",
+        "yellow-9": "#f8f48b",
+        "yellow9": "#f8f48b",
+        "yellow-10": "#fafab5",
+        "yellow10": "#fafab5",
+        "volcano-1": "#2b1611",
+        "volcano1": "#2b1611",
+        "volcano-2": "#441d12",
+        "volcano2": "#441d12",
+        "volcano-3": "#592716",
+        "volcano3": "#592716",
+        "volcano-4": "#7c3118",
+        "volcano4": "#7c3118",
+        "volcano-5": "#aa3e19",
+        "volcano5": "#aa3e19",
+        "volcano-6": "#d84a1b",
+        "volcano6": "#d84a1b",
+        "volcano-7": "#e87040",
+        "volcano7": "#e87040",
+        "volcano-8": "#f3956a",
+        "volcano8": "#f3956a",
+        "volcano-9": "#f8b692",
+        "volcano9": "#f8b692",
+        "volcano-10": "#fad4bc",
+        "volcano10": "#fad4bc",
+        "geekblue-1": "#131629",
+        "geekblue1": "#131629",
+        "geekblue-2": "#161d40",
+        "geekblue2": "#161d40",
+        "geekblue-3": "#1c2755",
+        "geekblue3": "#1c2755",
+        "geekblue-4": "#203175",
+        "geekblue4": "#203175",
+        "geekblue-5": "#263ea0",
+        "geekblue5": "#263ea0",
+        "geekblue-6": "#2b4acb",
+        "geekblue6": "#2b4acb",
+        "geekblue-7": "#5273e0",
+        "geekblue7": "#5273e0",
+        "geekblue-8": "#7f9ef3",
+        "geekblue8": "#7f9ef3",
+        "geekblue-9": "#a8c1f8",
+        "geekblue9": "#a8c1f8",
+        "geekblue-10": "#d2e0fa",
+        "geekblue10": "#d2e0fa",
+        "gold-1": "#2b2111",
+        "gold1": "#2b2111",
+        "gold-2": "#443111",
+        "gold2": "#443111",
+        "gold-3": "#594214",
+        "gold3": "#594214",
+        "gold-4": "#7c5914",
+        "gold4": "#7c5914",
+        "gold-5": "#aa7714",
+        "gold5": "#aa7714",
+        "gold-6": "#d89614",
+        "gold6": "#d89614",
+        "gold-7": "#e8b339",
+        "gold7": "#e8b339",
+        "gold-8": "#f3cc62",
+        "gold8": "#f3cc62",
+        "gold-9": "#f8df8b",
+        "gold9": "#f8df8b",
+        "gold-10": "#faedb5",
+        "gold10": "#faedb5",
+        "lime-1": "#1f2611",
+        "lime1": "#1f2611",
+        "lime-2": "#2e3c10",
+        "lime2": "#2e3c10",
+        "lime-3": "#3e4f13",
+        "lime3": "#3e4f13",
+        "lime-4": "#536d13",
+        "lime4": "#536d13",
+        "lime-5": "#6f9412",
+        "lime5": "#6f9412",
+        "lime-6": "#8bbb11",
+        "lime6": "#8bbb11",
+        "lime-7": "#a9d134",
+        "lime7": "#a9d134",
+        "lime-8": "#c9e75d",
+        "lime8": "#c9e75d",
+        "lime-9": "#e4f88b",
+        "lime9": "#e4f88b",
+        "lime-10": "#f0fab5",
+        "lime10": "#f0fab5",
+        "colorShadow": "rgba(255, 255, 255, 0.2)",
+        "colorText": "rgba(0,0,0,0.85)",
+        "colorFill": "rgba(0,0,0,0.18)",
+        "colorFillSecondary": "rgba(0,0,0,0.12)",
+        "colorFillTertiary": "rgba(0,0,0,0.08)",
+        "colorFillQuaternary": "rgba(0,0,0,0.04)",
+        "colorBgSolid": "rgba(0,0,0,0.95)",
+        "colorBgSolidHover": "rgb(0,0,0)",
+        "colorBgSolidActive": "rgba(0,0,0,0.9)",
+        "colorBgLayout": "#ffffff",
+        "colorBgSpotlight": "#ffffff",
+        "colorBgBlur": "rgba(0,0,0,0.04)",
+        "colorBorder": "#ffffff",
+        "colorBorderDisabled": "#ffffff",
+        "colorBorderSecondary": "#ffffff",
+        "colorPrimaryBg": "#15325b",
+        "colorPrimaryBgHover": "#15417e",
+        "colorPrimaryBorder": "#15325b",
+        "colorPrimaryBorderHover": "#15417e",
+        "colorPrimaryHover": "#3c89e8",
+        "colorPrimaryActive": "#1554ad",
+        "colorPrimaryTextHover": "#3c89e8",
+        "colorPrimaryText": "#1668dc",
+        "colorPrimaryTextActive": "#1554ad",
+        "colorSuccessBg": "#162312",
+        "colorSuccessBgHover": "#1d3712",
+        "colorSuccessBorder": "#274916",
+        "colorSuccessBorderHover": "#306317",
+        "colorSuccessHover": "#306317",
+        "colorSuccessActive": "#3c8618",
+        "colorSuccessTextHover": "#6abe39",
+        "colorSuccessText": "#49aa19",
+        "colorSuccessTextActive": "#3c8618",
+        "colorErrorBg": "#2c1618",
+        "colorErrorBgHover": "#451d1f",
+        "colorErrorBgFilledHover": "#441e1f",
+        "colorErrorBgActive": "#5b2526",
+        "colorErrorBorder": "#5b2526",
+        "colorErrorBorderHover": "#7e2e2f",
+        "colorErrorHover": "#e86e6b",
+        "colorErrorActive": "#ad393a",
+        "colorErrorTextHover": "#e86e6b",
+        "colorErrorText": "#dc4446",
+        "colorErrorTextActive": "#ad393a",
+        "colorWarningBg": "#2b2111",
+        "colorWarningBgHover": "#443111",
+        "colorWarningBorder": "#594214",
+        "colorWarningBorderHover": "#7c5914",
+        "colorWarningHover": "#7c5914",
+        "colorWarningActive": "#aa7714",
+        "colorWarningTextHover": "#e8b339",
+        "colorWarningText": "#d89614",
+        "colorWarningTextActive": "#aa7714",
+        "colorInfoBg": "#1f2124",
+        "colorInfoBgHover": "#2f3439",
+        "colorInfoBorder": "#41464b",
+        "colorInfoBorderHover": "#585f67",
+        "colorInfoHover": "#585f67",
+        "colorInfoActive": "#76818c",
+        "colorInfoTextHover": "#bac0c5",
+        "colorInfoText": "#94a2b0",
+        "colorInfoTextActive": "#76818c",
+        "colorLinkHover": "#15417e",
+        "colorLinkActive": "#1554ad",
+        "blueHover": "#1554ad",
+        "blueActive": "#3c89e8",
+        "purpleHover": "#51258f",
+        "purpleActive": "#854eca",
+        "cyanHover": "#138585",
+        "cyanActive": "#33bcb7",
+        "greenHover": "#3c8618",
+        "greenActive": "#6abe39",
+        "magentaHover": "#a02669",
+        "magentaActive": "#e0529c",
+        "pinkHover": "#a02669",
+        "pinkActive": "#e0529c",
+        "redHover": "#a61d24",
+        "redActive": "#e84749",
+        "orangeHover": "#aa6215",
+        "orangeActive": "#e89a3c",
+        "yellowHover": "#aa9514",
+        "yellowActive": "#e8d639",
+        "volcanoHover": "#aa3e19",
+        "volcanoActive": "#e87040",
+        "geekblueHover": "#263ea0",
+        "geekblueActive": "#5273e0",
+        "limeHover": "#6f9412",
+        "limeActive": "#a9d134",
+        "goldHover": "#aa7714",
+        "goldActive": "#e8b339",
+        "fontSizeSM": 14,
+        "fontSizeLG": 18,
+        "fontSizeXL": 22,
+        "fontSizeHeading1": 42,
+        "fontSizeHeading2": 34,
+        "fontSizeHeading3": 28,
+        "fontSizeHeading4": 22,
+        "fontSizeHeading5": 18,
+        "lineHeight": 1.5,
+        "lineHeightLG": 1.4444444444444444,
+        "lineHeightSM": 1.5714285714285714,
+        "fontHeight": 24,
+        "fontHeightLG": 26,
+        "fontHeightSM": 22,
+        "lineHeightHeading1": 1.1904761904761905,
+        "lineHeightHeading2": 1.2352941176470589,
+        "lineHeightHeading3": 1.2857142857142858,
+        "lineHeightHeading4": 1.3636363636363635,
+        "lineHeightHeading5": 1.4444444444444444,
+        "sizeLG": 16,
+        "sizeMD": 16,
+        "sizeMS": 12,
+        "size": 8,
+        "sizeSM": 8,
+        "sizeXS": 4,
+        "controlHeightSM": 21,
+        "controlHeightXS": 14,
+        "controlHeightLG": 35,
+        "colorFillContent": "rgba(0,0,0,0.12)",
+        "colorFillContentHover": "rgba(0,0,0,0.18)",
+        "colorFillAlter": "rgba(0,0,0,0.04)",
+        "colorBgContainerDisabled": "rgba(0,0,0,0.08)",
+        "colorSplit": "rgba(255,255,255,0.01)",
+        "colorTextHeading": "rgba(0,0,0,0.85)",
+        "colorHighlight": "#dc4446",
+        "colorBgTextHover": "rgba(0,0,0,0.12)",
+        "colorBgTextActive": "rgba(0,0,0,0.18)",
+        "colorIconHover": "rgba(0,0,0,0.85)",
+        "colorErrorOutline": "rgba(26,2,4,0.92)",
+        "colorWarningOutline": "rgba(29,19,2,0.94)",
+        "colorErrorAffix": "#dc4446",
+        "colorWarningAffix": "#d89614",
+        "fontSizeIcon": 14,
+        "controlInteractiveSize": 14,
+        "controlItemBgHover": "rgba(0,0,0,0.08)",
+        "controlItemBgActive": "#15325b",
+        "controlItemBgActiveHover": "#15417e",
+        "controlItemBgActiveDisabled": "rgba(0,0,0,0.18)",
+        "controlTmpOutline": "rgba(0,0,0,0.04)",
+        "controlOutline": "rgba(1,32,77,0.92)",
+        "paddingXS": 4,
+        "paddingSM": 8,
+        "padding": 8,
+        "paddingMD": 16,
+        "paddingLG": 16,
+        "paddingContentHorizontalLG": 16,
+        "paddingContentVerticalLG": 12,
+        "paddingContentHorizontal": 12,
+        "paddingContentVertical": 8,
+        "paddingContentHorizontalSM": 8,
+        "paddingContentVerticalSM": 4,
+        "marginXS": 4,
+        "marginSM": 8,
+        "margin": 8,
+        "marginMD": 16,
+        "marginLG": 16,
+        "boxShadow": "\n      0 6px 16px 0 rgba(255,255,255,0.016),\n      0 3px 6px -4px rgba(255,255,255,0.024),\n      0 9px 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowSecondary": "\n      0 6px 16px 0 rgba(255,255,255,0.016),\n      0 3px 6px -4px rgba(255,255,255,0.024),\n      0 9px 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowTertiary": "\n      0 1px 2px 0 rgba(255,255,255,0.010000000000000002),\n      0 1px 6px -1px rgba(255,255,255,0.006),\n      0 2px 4px 0 rgba(255,255,255,0.006)\n    ",
+        "boxShadowPopoverArrow": "2px 2px 5px rgba(255,255,255,0.010000000000000002)",
+        "dropShadowPopover": "drop-shadow(0 6px 16px rgba(255,255,255,0.016)) drop-shadow(0 3px 6px rgba(255,255,255,0.024)) drop-shadow(0 9px 28px rgba(255,255,255,0.010000000000000002))",
+        "boxShadowCard": "\n      0 1px 2px -2px rgba(255,255,255,0.032),\n      0 3px 6px 0 rgba(255,255,255,0.024),\n      0 5px 12px 4px rgba(255,255,255,0.018)\n    ",
+        "boxShadowDrawerRight": "\n      -6px 0 16px 0 rgba(255,255,255,0.016),\n      -3px 0 6px -4px rgba(255,255,255,0.024),\n      -9px 0 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowDrawerLeft": "\n      6px 0 16px 0 rgba(255,255,255,0.016),\n      3px 0 6px -4px rgba(255,255,255,0.024),\n      9px 0 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowDrawerUp": "\n      0 6px 16px 0 rgba(255,255,255,0.016),\n      0 3px 6px -4px rgba(255,255,255,0.024),\n      0 9px 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowDrawerDown": "\n      0 -6px 16px 0 rgba(255,255,255,0.016),\n      0 -3px 6px -4px rgba(255,255,255,0.024),\n      0 -9px 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowTabsOverflowLeft": "inset 10px 0 8px -8px rgba(255,255,255,0.016)",
+        "boxShadowTabsOverflowRight": "inset -10px 0 8px -8px rgba(255,255,255,0.016)",
+        "boxShadowTabsOverflowTop": "inset 0 10px 8px -8px rgba(255,255,255,0.016)",
+        "boxShadowTabsOverflowBottom": "inset 0 -10px 8px -8px rgba(255,255,255,0.016)"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.85)",
+        "defaultColor": "#94a2b0",
+        "remainingColor": "rgba(0,0,0,0.12)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1428571428571428em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-no-inherit",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorText": "#654321"
+        },
+        "components": {
+          "Progress": {
+            "token": {
+              "defaultColor": "red"
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "components": {
+          "Progress": {
+            "token": {
+              "remainingColor": "#123456"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "#123456",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-parent-local",
+      "parent": {
+        "components": {
+          "Progress": {
+            "token": {
+              "defaultColor": "red",
+              "circleTextFontSize": "19px",
+              "fontSize": 20
+            }
+          }
+        }
+      },
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "remainingColor": "#fedcba",
+              "circleIconFontSize": "21px"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "red",
+        "remainingColor": "#fedcba",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "19px",
+        "circleIconFontSize": "21px",
+        "fontSize": 20
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.6666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-named-order",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorText": "#654321"
+        }
+      },
+      "local": {
+        "algorithm": [
+          "default"
+        ],
+        "components": {
+          "Progress": {
+            "token": {
+              "fontSize": 20
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.25em",
+        "fontSize": 20,
+        "colorText": "rgba(0,0,0,0.88)",
+        "fontSizeSM": 16,
+        "fontSizeLG": 24,
+        "fontSizeXL": 28,
+        "fontSizeHeading1": 54,
+        "fontSizeHeading2": 44,
+        "fontSizeHeading3": 36,
+        "fontSizeHeading4": 28,
+        "fontSizeHeading5": 24,
+        "lineHeight": 1.4,
+        "lineHeightLG": 1.3333333333333333,
+        "lineHeightSM": 1.5,
+        "fontHeight": 28,
+        "fontHeightLG": 32,
+        "fontHeightSM": 24,
+        "lineHeightHeading1": 1.1481481481481481,
+        "lineHeightHeading2": 1.1818181818181819,
+        "lineHeightHeading3": 1.2222222222222223,
+        "lineHeightHeading4": 1.2857142857142858,
+        "lineHeightHeading5": 1.3333333333333333,
+        "colorTextHeading": "rgba(0,0,0,0.88)",
+        "colorIconHover": "rgba(0,0,0,0.88)",
+        "fontSizeIcon": 16
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.25em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "#654321",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-cssvar",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "defaultColor": "var(--native-color)",
+              "circleTextFontSize": "calc(1em + 2px)"
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "var(--native-color)",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "calc(1em + 2px)",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    },
+    {
+      "name": "progress-null-fields",
+      "local": {
+        "components": {
+          "Progress": {
+            "token": {
+              "circleTextColor": null,
+              "remainingColor": null,
+              "circleTextFontSize": null
+            }
+          }
+        }
+      },
+      "expected": {
+        "circleTextColor": null,
+        "defaultColor": "#1677ff",
+        "remainingColor": null,
+        "lineBorderRadius": 100,
+        "circleTextFontSize": null,
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "preparedDefaults": {
+        "circleTextColor": "rgba(0,0,0,0.88)",
+        "defaultColor": "#1677ff",
+        "remainingColor": "rgba(0,0,0,0.06)",
+        "lineBorderRadius": 100,
+        "circleTextFontSize": "1em",
+        "circleIconFontSize": "1.1666666666666667em"
+      },
+      "observedGlobal": {
+        "fontSize": 14,
+        "fontSizeSM": 12,
+        "colorInfo": "#1677ff",
+        "colorText": "rgba(0,0,0,0.88)",
+        "colorFillSecondary": "rgba(0,0,0,0.06)"
+      }
+    }
+  ],
+  "preparer": "antd/lib/progress/style.prepareComponentToken through native getDefaultComponentToken/getComponentToken and ConfigProvider useToken; no Go resolver imported"
+}

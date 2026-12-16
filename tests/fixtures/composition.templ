@@ -1,0 +1,14 @@
+package fixtures
+
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/button"
+
+templ Composed(app *antgo.App) {
+	@app.Document(antgo.PageProps{Title: "composition"}) {
+		<section>
+			@button.New(button.Props{ID: "composed"}, antgo.Text("explicit ")) {
+				<span>templ child</span>
+			}
+		</section>
+	}
+}

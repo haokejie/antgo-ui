@@ -1,0 +1,62 @@
+{
+  "format": "input-otp-mask-repeat-inputs-v1",
+  "nativeSource": "AntDesign6.6.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647; existing immutable factory/bundles",
+  "profiles": [],
+  "dynamics": [
+    {
+      "id": "otp-masked-repeated-input-attributes",
+      "initial": {
+        "otp": {
+          "mask": true,
+          "value": "ABCDEF"
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "otp": {
+              "value": "123456"
+            }
+          }
+        },
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": "Z"
+        },
+        {
+          "op": "direct-input",
+          "index": 1,
+          "value": "Z"
+        },
+        {
+          "op": "focus",
+          "index": 0
+        },
+        {
+          "op": "ref",
+          "method": "blur"
+        },
+        {
+          "op": "direct-input",
+          "index": 5,
+          "value": "6"
+        },
+        {
+          "op": "direct-input",
+          "index": 5,
+          "value": "6"
+        }
+      ]
+    }
+  ]
+}

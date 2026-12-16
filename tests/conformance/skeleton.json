@@ -1,0 +1,3787 @@
+{
+  "upstreamVersion": "6.6.7",
+  "upstreamCommit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+  "method": "Curated computed values captured independently in Chromium from pinned native Skeleton; ordinary generation must not rewrite expectations. Animation name is implementation specific. Host width400/line-height normal/colorblack.",
+  "cases": [
+    {
+      "id": "matrix-default-Avatar-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "24px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "24px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Avatar-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Avatar-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Avatar-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "40px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "40px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Avatar-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Button-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Button-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Button-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Button-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Button-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Input-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "120px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "120px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Input-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Input-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Input-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "200px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "200px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-default-Input-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Avatar-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "24px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "24px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Avatar-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Avatar-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Avatar-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "40px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "40px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Avatar-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Button-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Button-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Button-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Button-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Button-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Input-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "120px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "120px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Input-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Input-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Input-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "200px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "200px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-dark-Input-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "160px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Avatar-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "21px",
+            "height": "21px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "21px",
+            "height": "21px",
+            "lineHeight": "21px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Avatar-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "28px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "28px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Avatar-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "28px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "28px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Avatar-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "35px",
+            "height": "35px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "35px",
+            "height": "35px",
+            "lineHeight": "35px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Avatar-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "28px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "28px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Button-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "42px",
+            "height": "21px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "42px",
+            "height": "21px",
+            "lineHeight": "21px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Button-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "56px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "56px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Button-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "56px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "56px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Button-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "70px",
+            "height": "35px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "70px",
+            "height": "35px",
+            "lineHeight": "35px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Button-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "56px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "56px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Input-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "105px",
+            "height": "21px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "105px",
+            "height": "21px",
+            "lineHeight": "21px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Input-middle",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "140px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "140px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Input-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "140px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "140px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Input-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "175px",
+            "height": "35px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "175px",
+            "height": "35px",
+            "lineHeight": "35px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matrix-compact-Input-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "140px",
+            "height": "28px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "140px",
+            "height": "28px",
+            "lineHeight": "28px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "avatar-circle-0",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "0px",
+            "height": "17px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "0px",
+            "height": "0px",
+            "lineHeight": "0px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "avatar-circle-20",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "20px",
+            "height": "20px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "20px",
+            "height": "20px",
+            "lineHeight": "20px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "avatar-circle-49",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "49px",
+            "height": "49px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "49px",
+            "height": "49px",
+            "lineHeight": "49px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "avatar-square-0",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "0px",
+            "height": "17px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "0px",
+            "height": "0px",
+            "lineHeight": "0px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "avatar-square-20",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "20px",
+            "height": "20px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "20px",
+            "height": "20px",
+            "lineHeight": "20px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "avatar-square-49",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "49px",
+            "height": "49px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "49px",
+            "height": "49px",
+            "lineHeight": "49px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-circle-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "24px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "24px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-circle-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "32px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-circle-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "40px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "40px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-square-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-square-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-square-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-round-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "24px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-round-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "32px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-round-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "40px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-default-small",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "48px",
+            "height": "24px",
+            "lineHeight": "24px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-default-medium",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "64px",
+            "height": "32px",
+            "lineHeight": "32px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "button-default-large",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "80px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "4px",
+            "backgroundColor": "rgba(0, 0, 0, 0.06)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "theme-default",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table",
+            "boxSizing": "border-box",
+            "width": "400px",
+            "height": "118px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table-cell",
+            "boxSizing": "border-box",
+            "width": "56px",
+            "height": "118px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "16px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "40px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table-cell",
+            "boxSizing": "border-box",
+            "width": "344px",
+            "height": "118px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "H3",
+          "computed": {
+            "display": "block",
+            "boxSizing": "border-box",
+            "width": "172px",
+            "height": "16px",
+            "lineHeight": "normal",
+            "fontSize": "16.38px",
+            "fontWeight": "700",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "12px",
+            "marginBlockEnd": "16.38px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "UL",
+          "computed": {
+            "display": "block",
+            "boxSizing": "border-box",
+            "width": "344px",
+            "height": "48px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "28px",
+            "marginBlockEnd": "14px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "LI",
+          "computed": {
+            "display": "list-item",
+            "boxSizing": "content-box",
+            "width": "344px",
+            "height": "16px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "LI",
+          "computed": {
+            "display": "list-item",
+            "boxSizing": "content-box",
+            "width": "344px",
+            "height": "16px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "16px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "theme-dark",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table",
+            "boxSizing": "border-box",
+            "width": "400px",
+            "height": "118px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table-cell",
+            "boxSizing": "border-box",
+            "width": "56px",
+            "height": "118px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "16px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "40px",
+            "height": "40px",
+            "lineHeight": "40px",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table-cell",
+            "boxSizing": "border-box",
+            "width": "344px",
+            "height": "118px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "H3",
+          "computed": {
+            "display": "block",
+            "boxSizing": "border-box",
+            "width": "172px",
+            "height": "16px",
+            "lineHeight": "normal",
+            "fontSize": "16.38px",
+            "fontWeight": "700",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "12px",
+            "marginBlockEnd": "16.38px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "UL",
+          "computed": {
+            "display": "block",
+            "boxSizing": "border-box",
+            "width": "344px",
+            "height": "48px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "28px",
+            "marginBlockEnd": "14px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "LI",
+          "computed": {
+            "display": "list-item",
+            "boxSizing": "content-box",
+            "width": "344px",
+            "height": "16px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "LI",
+          "computed": {
+            "display": "list-item",
+            "boxSizing": "content-box",
+            "width": "344px",
+            "height": "16px",
+            "lineHeight": "normal",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "16px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(255, 255, 255, 0.12) 25%, rgba(255, 255, 255, 0.18) 37%, rgba(255, 255, 255, 0.12) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "theme-compact",
+      "parts": [
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table",
+            "boxSizing": "border-box",
+            "width": "400px",
+            "height": "96px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table-cell",
+            "boxSizing": "border-box",
+            "width": "43px",
+            "height": "96px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "8px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "SPAN",
+          "computed": {
+            "display": "inline-block",
+            "boxSizing": "border-box",
+            "width": "35px",
+            "height": "35px",
+            "lineHeight": "35px",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "50%",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "DIV",
+          "computed": {
+            "display": "table-cell",
+            "boxSizing": "border-box",
+            "width": "357px",
+            "height": "96px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "top",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "H3",
+          "computed": {
+            "display": "block",
+            "boxSizing": "border-box",
+            "width": "178.5px",
+            "height": "14px",
+            "lineHeight": "normal",
+            "fontSize": "14.04px",
+            "fontWeight": "700",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "8px",
+            "marginBlockEnd": "14.04px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "UL",
+          "computed": {
+            "display": "block",
+            "boxSizing": "border-box",
+            "width": "357px",
+            "height": "42px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "20px",
+            "marginBlockEnd": "12px",
+            "borderRadius": "0px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "none",
+            "backgroundSize": "auto",
+            "animationDuration": "0s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "1"
+          }
+        },
+        {
+          "tag": "LI",
+          "computed": {
+            "display": "list-item",
+            "boxSizing": "content-box",
+            "width": "357px",
+            "height": "14px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        },
+        {
+          "tag": "LI",
+          "computed": {
+            "display": "list-item",
+            "boxSizing": "content-box",
+            "width": "357px",
+            "height": "14px",
+            "lineHeight": "normal",
+            "fontSize": "12px",
+            "fontWeight": "400",
+            "verticalAlign": "baseline",
+            "paddingInlineEnd": "0px",
+            "marginBlockStart": "14px",
+            "marginBlockEnd": "0px",
+            "borderRadius": "100px",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0.06) 25%, rgba(0, 0, 0, 0.15) 37%, rgba(0, 0, 0, 0.06) 63%)",
+            "backgroundSize": "400% 100%",
+            "animationDuration": "1.4s",
+            "animationTimingFunction": "ease",
+            "animationIterationCount": "infinite"
+          }
+        }
+      ]
+    }
+  ]
+}

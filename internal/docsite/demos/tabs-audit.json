@@ -1,0 +1,5050 @@
+[
+  {
+    "id": "default-line",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-card",
+    "input": {
+      "props": {
+        "type": "card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-editable",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-small",
+    "input": {
+      "props": {
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-large",
+    "input": {
+      "props": {
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-bottom",
+    "input": {
+      "props": {
+        "tabPlacement": "bottom"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-start",
+    "input": {
+      "props": {
+        "tabPlacement": "start"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-end",
+    "input": {
+      "props": {
+        "tabPlacement": "end"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-centered",
+    "input": {
+      "props": {
+        "centered": true
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "dark-line",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-card",
+    "input": {
+      "props": {
+        "type": "card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-editable",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-small",
+    "input": {
+      "props": {
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-large",
+    "input": {
+      "props": {
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-bottom",
+    "input": {
+      "props": {
+        "tabPlacement": "bottom"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-start",
+    "input": {
+      "props": {
+        "tabPlacement": "start"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-end",
+    "input": {
+      "props": {
+        "tabPlacement": "end"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-centered",
+    "input": {
+      "props": {
+        "centered": true
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "compact-line",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-card",
+    "input": {
+      "props": {
+        "type": "card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-editable",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-small",
+    "input": {
+      "props": {
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-large",
+    "input": {
+      "props": {
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-bottom",
+    "input": {
+      "props": {
+        "tabPlacement": "bottom"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-start",
+    "input": {
+      "props": {
+        "tabPlacement": "start"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-end",
+    "input": {
+      "props": {
+        "tabPlacement": "end"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-centered",
+    "input": {
+      "props": {
+        "centered": true
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "layout-ltr-line-top",
+    "input": {
+      "props": {
+        "type": "line",
+        "tabPlacement": "top",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-line-bottom",
+    "input": {
+      "props": {
+        "type": "line",
+        "tabPlacement": "bottom",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-line-start",
+    "input": {
+      "props": {
+        "type": "line",
+        "tabPlacement": "start",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-line-end",
+    "input": {
+      "props": {
+        "type": "line",
+        "tabPlacement": "end",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-card-top",
+    "input": {
+      "props": {
+        "type": "card",
+        "tabPlacement": "top",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-card-bottom",
+    "input": {
+      "props": {
+        "type": "card",
+        "tabPlacement": "bottom",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-card-start",
+    "input": {
+      "props": {
+        "type": "card",
+        "tabPlacement": "start",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-card-end",
+    "input": {
+      "props": {
+        "type": "card",
+        "tabPlacement": "end",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-editable-card-top",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "tabPlacement": "top",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-editable-card-bottom",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "tabPlacement": "bottom",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-editable-card-start",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "tabPlacement": "start",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-ltr-editable-card-end",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "tabPlacement": "end",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "ltr"
+    }
+  },
+  {
+    "id": "layout-rtl-line-top",
+    "input": {
+      "props": {
+        "type": "line",
+        "tabPlacement": "top",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-line-bottom",
+    "input": {
+      "props": {
+        "type": "line",
+        "tabPlacement": "bottom",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-line-start",
+    "input": {
+      "props": {
+        "type": "line",
+        "tabPlacement": "start",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-line-end",
+    "input": {
+      "props": {
+        "type": "line",
+        "tabPlacement": "end",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-card-top",
+    "input": {
+      "props": {
+        "type": "card",
+        "tabPlacement": "top",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-card-bottom",
+    "input": {
+      "props": {
+        "type": "card",
+        "tabPlacement": "bottom",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-card-start",
+    "input": {
+      "props": {
+        "type": "card",
+        "tabPlacement": "start",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-card-end",
+    "input": {
+      "props": {
+        "type": "card",
+        "tabPlacement": "end",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-editable-card-top",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "tabPlacement": "top",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-editable-card-bottom",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "tabPlacement": "bottom",
+        "size": "large"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-editable-card-start",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "tabPlacement": "start",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "layout-rtl-editable-card-end",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "tabPlacement": "end",
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "slot-label-null",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": null,
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-label-false",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": false,
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-label-true",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": true,
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-label-zero",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": 0,
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-label-empty",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-label-fragment",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": {
+            "node": "fragment",
+            "children": []
+          },
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-label-viewempty",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": {
+            "node": "empty-component"
+          },
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-label-text",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Text",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-icon-null",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "icon": null
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-icon-false",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "icon": false
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-icon-true",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "icon": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-icon-zero",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "icon": 0
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-icon-empty",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "icon": ""
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-icon-fragment",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "icon": {
+            "node": "fragment",
+            "children": []
+          }
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-icon-viewempty",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "icon": {
+            "node": "empty-component"
+          }
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-icon-text",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "icon": "Text"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-children-null",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": null
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-children-false",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": false
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-children-true",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-children-zero",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": 0
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-children-empty",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": ""
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-children-fragment",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": {
+            "node": "fragment",
+            "children": []
+          }
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-children-viewempty",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": {
+            "node": "empty-component"
+          }
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-children-text",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Text"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-closeIcon-null",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": null
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-closeIcon-false",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": false
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-closeIcon-true",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-closeIcon-zero",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": 0
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-closeIcon-empty",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": ""
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-closeIcon-fragment",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": {
+            "node": "fragment",
+            "children": []
+          }
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-closeIcon-viewempty",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": {
+            "node": "empty-component"
+          }
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "slot-closeIcon-text",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": "Text"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        }
+      ]
+    }
+  },
+  {
+    "id": "no-items",
+    "input": {
+      "props": {},
+      "items": []
+    }
+  },
+  {
+    "id": "active-b",
+    "input": {
+      "props": {
+        "activeKey": "b"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "default-b",
+    "input": {
+      "props": {
+        "defaultActiveKey": "b"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "active-missing",
+    "input": {
+      "props": {
+        "activeKey": "missing"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "active-empty-key",
+    "input": {
+      "props": {
+        "activeKey": ""
+      },
+      "items": [
+        {
+          "key": "",
+          "label": "Empty key",
+          "children": "Empty body"
+        },
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "first-disabled",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Disabled first",
+          "disabled": true,
+          "children": "First disabled body"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "all-disabled",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "disabled": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "disabled": true
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "force-render",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "forceRender": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "forceRender": true
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "forceRender": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "force-destroy",
+    "input": {
+      "props": {
+        "destroyOnHidden": true
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "forceRender": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "forceRender": true
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "forceRender": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "global-false-item-destroy",
+    "input": {
+      "props": {
+        "destroyOnHidden": false
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "destroyOnHidden": true,
+          "forceRender": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "destroyOnHidden": true,
+          "forceRender": true
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "destroyOnHidden": true,
+          "forceRender": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "item-style",
+    "input": {
+      "props": {
+        "styles": {
+          "content": {
+            "padding": 7,
+            "background": "rgb(11,22,33)"
+          }
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "className": "item-pane",
+          "style": {
+            "padding": 13,
+            "background": "rgb(44,55,66)"
+          }
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animated-false",
+    "input": {
+      "props": {
+        "animated": false
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animated-true",
+    "input": {
+      "props": {
+        "animated": true
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animated-ink-only",
+    "input": {
+      "props": {
+        "animated": {
+          "inkBar": true,
+          "tabPane": false
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animated-pane-only",
+    "input": {
+      "props": {
+        "animated": {
+          "inkBar": false,
+          "tabPane": true
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "animated-both",
+    "input": {
+      "props": {
+        "animated": {
+          "inkBar": true,
+          "tabPane": true
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "editable-hide-add",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "hideAdd": true
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": null,
+          "closable": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "closeIcon": false
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "closable": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "editable-add-null",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "addIcon": null
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": null,
+          "closable": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "closeIcon": false
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "closable": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "editable-add-false",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "addIcon": false
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": null,
+          "closable": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "closeIcon": false
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "closable": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "editable-add-custom",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "addIcon": {
+          "node": "span",
+          "text": "ADD"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": null,
+          "closable": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "closeIcon": false
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "closable": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "editable-remove-false",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "removeIcon": false
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": null,
+          "closable": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "closeIcon": false
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "closable": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "editable-remove-custom",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "removeIcon": {
+          "node": "span",
+          "text": "DEL"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": null,
+          "closable": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "closeIcon": false
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "closable": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "editable-root-closeicon-true",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha",
+          "closeIcon": null,
+          "closable": true
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta",
+          "closeIcon": false
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma",
+          "closable": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extra-text",
+    "input": {
+      "props": {
+        "tabBarExtraContent": "Extra"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "extra-zero",
+    "input": {
+      "props": {
+        "tabBarExtraContent": 0
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "extra-false",
+    "input": {
+      "props": {
+        "tabBarExtraContent": false
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "extra-empty-fragment",
+    "input": {
+      "props": {
+        "tabBarExtraContent": {
+          "node": "fragment",
+          "children": []
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "extra-left-right",
+    "input": {
+      "props": {
+        "tabBarExtraContent": {
+          "left": {
+            "node": "button",
+            "text": "Left"
+          },
+          "right": {
+            "node": "button",
+            "text": "Right"
+          }
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gutter0",
+    "input": {
+      "props": {
+        "tabBarGutter": 0
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gutter19",
+    "input": {
+      "props": {
+        "tabBarGutter": 19
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gutter-negative",
+    "input": {
+      "props": {
+        "tabBarGutter": -3
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "indicator0",
+    "input": {
+      "props": {
+        "indicator": {
+          "size": 0
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "indicator19-center",
+    "input": {
+      "props": {
+        "indicator": {
+          "size": 19,
+          "align": "center"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "indicator19-start",
+    "input": {
+      "props": {
+        "indicator": {
+          "size": 19,
+          "align": "start"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "indicator19-end",
+    "input": {
+      "props": {
+        "indicator": {
+          "size": 19,
+          "align": "end"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "indicator-scale",
+    "input": {
+      "props": {
+        "indicator": {
+          "size": {
+            "$scale": true,
+            "factor": 0.5,
+            "offset": 3
+          },
+          "align": "end"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tabbar-style",
+    "input": {
+      "props": {
+        "tabBarStyle": {
+          "marginBottom": 7,
+          "padding": 4,
+          "background": "rgb(4,5,6)"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ordinary-root",
+    "input": {
+      "props": {
+        "className": "caller-tabs",
+        "rootClassName": "caller-root",
+        "style": {
+          "width": 420,
+          "padding": 7,
+          "color": "rgb(31,42,53)"
+        },
+        "role": "group",
+        "aria-label": "Native tabs",
+        "data-purpose": "native"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "wrapper-bar",
+    "input": {
+      "props": {
+        "renderTabBar": {
+          "$wrap": true
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "prefix-custom",
+    "input": {
+      "props": {
+        "prefixCls": "demo-tabs"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "prefix-placeholder",
+    "input": {
+      "props": {
+        "prefixCls": "__ICON__"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "prefix-dollar",
+    "input": {
+      "props": {
+        "prefixCls": "r$&"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    },
+    "referenceOnly": "Native selector with literal dollar is invalid; preserve raw native reference, project literal escaping is a separate explicit contract."
+  },
+  {
+    "id": "provider-all",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "provider": {
+        "componentSize": "small",
+        "tabs": {
+          "className": "provider-tabs",
+          "style": {
+            "background": "rgb(3,4,5)"
+          },
+          "classNames": {
+            "item": "provider-item"
+          },
+          "styles": {
+            "content": {
+              "padding": 9
+            }
+          },
+          "indicator": {
+            "size": 13,
+            "align": "end"
+          },
+          "addIcon": {
+            "node": "span",
+            "text": "PADD"
+          },
+          "removeIcon": {
+            "node": "span",
+            "text": "PDEL"
+          },
+          "more": {
+            "icon": {
+              "node": "span",
+              "text": "PMORE"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "provider-empty-clear",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "provider": {
+        "componentSize": "small",
+        "tabs": {
+          "className": "provider-tabs",
+          "style": {
+            "background": "red"
+          },
+          "indicator": {
+            "size": 19
+          }
+        }
+      },
+      "localProvider": {
+        "tabs": {}
+      }
+    }
+  },
+  {
+    "id": "provider-local-size",
+    "input": {
+      "props": {
+        "size": "small"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "provider": {
+        "componentSize": "large"
+      }
+    }
+  },
+  {
+    "id": "provider-four-style-layers",
+    "input": {
+      "props": {
+        "styles": {
+          "root": {
+            "color": "blue",
+            "padding": 3
+          }
+        },
+        "style": {
+          "color": "purple",
+          "padding": 4
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "provider": {
+        "tabs": {
+          "styles": {
+            "root": {
+              "color": "red",
+              "padding": 1
+            }
+          },
+          "style": {
+            "color": "green",
+            "padding": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "provider-semantic-callback",
+    "input": {
+      "props": {
+        "size": "small",
+        "tabPlacement": "end",
+        "classNames": {
+          "$callback": "state"
+        },
+        "styles": {
+          "$callback": "state"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "provider": {
+        "tabs": {
+          "classNames": {
+            "$callback": "state"
+          },
+          "styles": {
+            "$callback": "state"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "provider-icons-precedence",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "addIcon": false,
+        "removeIcon": false,
+        "indicator": {
+          "size": 0,
+          "align": "end"
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "provider": {
+        "tabs": {
+          "addIcon": {
+            "node": "span",
+            "text": "PADD"
+          },
+          "removeIcon": {
+            "node": "span",
+            "text": "PDEL"
+          },
+          "indicator": {
+            "size": 18,
+            "align": "start"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "semantic-all",
+    "input": {
+      "props": {
+        "type": "editable-card",
+        "classNames": {
+          "root": "sem-root",
+          "header": "sem-header",
+          "item": "sem-item",
+          "remove": "sem-remove",
+          "indicator": "sem-ink",
+          "body": "sem-body",
+          "content": "sem-content",
+          "popup": {
+            "root": "sem-popup"
+          }
+        },
+        "styles": {
+          "root": {
+            "padding": 2
+          },
+          "header": {
+            "background": "rgb(41,42,43)",
+            "marginBottom": 9
+          },
+          "item": {
+            "padding": "5px 7px",
+            "margin": "3px 5px",
+            "color": "rgb(51,52,53)"
+          },
+          "remove": {
+            "padding": 4
+          },
+          "indicator": {
+            "height": 4,
+            "width": 23,
+            "background": "rgb(61,62,63)"
+          },
+          "body": {
+            "background": "rgb(71,72,73)"
+          },
+          "content": {
+            "padding": 11
+          },
+          "popup": {
+            "root": {
+              "background": "rgb(81,82,83)",
+              "border": "2px solid rgb(91,92,93)"
+            }
+          }
+        }
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "token-all-line",
+    "input": {
+      "props": {
+        "type": "line"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "themeConfig": {
+        "components": {
+          "Tabs": {
+            "zIndexPopup": 1234,
+            "cardBg": "#123456",
+            "cardHeight": 66,
+            "cardHeightSM": 44,
+            "cardHeightLG": 80,
+            "cardPadding": "15px 21px",
+            "cardPaddingSM": "7px 13px",
+            "cardPaddingLG": "19px 25px",
+            "titleFontSize": 21,
+            "titleFontSizeLG": 25,
+            "titleFontSizeSM": 17,
+            "inkBarColor": "#e32176",
+            "horizontalMargin": "3px 5px 11px 7px",
+            "horizontalItemGutter": 23,
+            "horizontalItemMargin": "9px 7px 5px 3px",
+            "horizontalItemMarginRTL": "2px 4px 6px 8px",
+            "horizontalItemPadding": "9px 3px",
+            "horizontalItemPaddingSM": "5px 2px",
+            "horizontalItemPaddingLG": "17px 4px",
+            "verticalItemPadding": "11px 19px",
+            "verticalItemMargin": "7px 3px 5px 2px",
+            "itemColor": "#273849",
+            "itemSelectedColor": "#28394a",
+            "itemHoverColor": "#394a5b",
+            "itemActiveColor": "#4a5b6c",
+            "cardGutter": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-all-card",
+    "input": {
+      "props": {
+        "type": "card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "themeConfig": {
+        "components": {
+          "Tabs": {
+            "zIndexPopup": 1234,
+            "cardBg": "#123456",
+            "cardHeight": 66,
+            "cardHeightSM": 44,
+            "cardHeightLG": 80,
+            "cardPadding": "15px 21px",
+            "cardPaddingSM": "7px 13px",
+            "cardPaddingLG": "19px 25px",
+            "titleFontSize": 21,
+            "titleFontSizeLG": 25,
+            "titleFontSizeSM": 17,
+            "inkBarColor": "#e32176",
+            "horizontalMargin": "3px 5px 11px 7px",
+            "horizontalItemGutter": 23,
+            "horizontalItemMargin": "9px 7px 5px 3px",
+            "horizontalItemMarginRTL": "2px 4px 6px 8px",
+            "horizontalItemPadding": "9px 3px",
+            "horizontalItemPaddingSM": "5px 2px",
+            "horizontalItemPaddingLG": "17px 4px",
+            "verticalItemPadding": "11px 19px",
+            "verticalItemMargin": "7px 3px 5px 2px",
+            "itemColor": "#273849",
+            "itemSelectedColor": "#28394a",
+            "itemHoverColor": "#394a5b",
+            "itemActiveColor": "#4a5b6c",
+            "cardGutter": 7
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-zero-line",
+    "input": {
+      "props": {
+        "type": "line"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "themeConfig": {
+        "components": {
+          "Tabs": {
+            "cardHeight": 0,
+            "cardHeightSM": 0,
+            "cardHeightLG": 0,
+            "titleFontSize": 0,
+            "titleFontSizeLG": 0,
+            "titleFontSizeSM": 0,
+            "horizontalItemGutter": 0,
+            "cardGutter": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-zero-card",
+    "input": {
+      "props": {
+        "type": "card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "themeConfig": {
+        "components": {
+          "Tabs": {
+            "cardHeight": 0,
+            "cardHeightSM": 0,
+            "cardHeightLG": 0,
+            "titleFontSize": 0,
+            "titleFontSizeLG": 0,
+            "titleFontSizeSM": 0,
+            "horizontalItemGutter": 0,
+            "cardGutter": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-empty-padding-line",
+    "input": {
+      "props": {
+        "type": "line"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "themeConfig": {
+        "components": {
+          "Tabs": {
+            "cardPadding": "",
+            "horizontalItemMargin": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-empty-padding-card",
+    "input": {
+      "props": {
+        "type": "card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "themeConfig": {
+        "components": {
+          "Tabs": {
+            "cardPadding": "",
+            "horizontalItemMargin": ""
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-global-line",
+    "input": {
+      "props": {
+        "type": "line"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "themeConfig": {
+        "components": {
+          "Tabs": {
+            "fontSize": 20,
+            "colorText": "#654321",
+            "colorPrimary": "#8a2be2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-global-card",
+    "input": {
+      "props": {
+        "type": "card"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ],
+      "themeConfig": {
+        "components": {
+          "Tabs": {
+            "fontSize": 20,
+            "colorText": "#654321",
+            "colorPrimary": "#8a2be2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "legacy-tabPosition",
+    "input": {
+      "props": {
+        "tabPosition": "left"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy-indicatorSize",
+    "input": {
+      "props": {
+        "indicatorSize": 17
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy-destroyInactive",
+    "input": {
+      "props": {
+        "destroyInactiveTabPane": true
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy-popupClassName",
+    "input": {
+      "props": {
+        "popupClassName": "legacy-popup"
+      },
+      "items": [
+        {
+          "key": "a",
+          "label": "Alpha",
+          "children": "Pane Alpha"
+        },
+        {
+          "key": "b",
+          "label": "Beta",
+          "children": "Pane Beta"
+        },
+        {
+          "key": "c",
+          "label": "Gamma",
+          "disabled": true,
+          "children": "Pane Gamma"
+        }
+      ]
+    }
+  },
+  {
+    "id": "legacy-items-empty",
+    "input": {
+      "props": {},
+      "legacyChildren": [
+        {
+          "key": "x",
+          "tab": "Legacy X",
+          "children": "Legacy Body"
+        }
+      ],
+      "legacyFragment": false,
+      "items": []
+    },
+    "referenceOnly": "Legacy Tabs.TabPane React child introspection is source compatibility reference; Go typed Items is current public item authority."
+  },
+  {
+    "id": "legacy-children",
+    "input": {
+      "props": {},
+      "legacyChildren": [
+        {
+          "key": "x",
+          "tab": "Legacy X",
+          "children": "Legacy Body"
+        },
+        {
+          "key": "y",
+          "tab": "Legacy Y",
+          "children": "Legacy Y Body"
+        }
+      ],
+      "legacyFragment": false
+    },
+    "referenceOnly": "Legacy Tabs.TabPane React child introspection is source compatibility reference; Go typed Items is current public item authority."
+  },
+  {
+    "id": "legacy-fragment",
+    "input": {
+      "props": {},
+      "legacyChildren": [
+        {
+          "key": "x",
+          "tab": "Legacy X",
+          "children": "Legacy Body"
+        },
+        {
+          "key": "y",
+          "tab": "Legacy Y",
+          "children": "Legacy Y Body"
+        }
+      ],
+      "legacyFragment": true
+    },
+    "referenceOnly": "Legacy Tabs.TabPane React child introspection is source compatibility reference; Go typed Items is current public item authority."
+  },
+  {
+    "id": "overflow-ltr-top",
+    "input": {
+      "props": {
+        "tabPlacement": "top"
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "direction": "ltr",
+      "host": {
+        "width": 260,
+        "style": {}
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "overflow-ltr-bottom",
+    "input": {
+      "props": {
+        "tabPlacement": "bottom"
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "direction": "ltr",
+      "host": {
+        "width": 260,
+        "style": {}
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "overflow-ltr-start",
+    "input": {
+      "props": {
+        "tabPlacement": "start",
+        "style": {
+          "height": 220
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "direction": "ltr",
+      "host": {
+        "width": 260,
+        "style": {
+          "height": 220
+        }
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "overflow-ltr-end",
+    "input": {
+      "props": {
+        "tabPlacement": "end",
+        "style": {
+          "height": 220
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "direction": "ltr",
+      "host": {
+        "width": 260,
+        "style": {
+          "height": 220
+        }
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "overflow-rtl-top",
+    "input": {
+      "props": {
+        "tabPlacement": "top"
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "direction": "rtl",
+      "host": {
+        "width": 260,
+        "style": {}
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "overflow-rtl-bottom",
+    "input": {
+      "props": {
+        "tabPlacement": "bottom"
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "direction": "rtl",
+      "host": {
+        "width": 260,
+        "style": {}
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "overflow-rtl-start",
+    "input": {
+      "props": {
+        "tabPlacement": "start",
+        "style": {
+          "height": 220
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "direction": "rtl",
+      "host": {
+        "width": 260,
+        "style": {
+          "height": 220
+        }
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "overflow-rtl-end",
+    "input": {
+      "props": {
+        "tabPlacement": "end",
+        "style": {
+          "height": 220
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "direction": "rtl",
+      "host": {
+        "width": 260,
+        "style": {
+          "height": 220
+        }
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "more-editable",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "host": {
+        "width": 260
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "more-icon-null",
+    "input": {
+      "props": {
+        "more": {
+          "icon": null
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "host": {
+        "width": 260
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "more-icon-false",
+    "input": {
+      "props": {
+        "more": {
+          "icon": false
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "host": {
+        "width": 260
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "more-popup-wrap",
+    "input": {
+      "props": {
+        "more": {
+          "popupRender": {
+            "$wrap": true
+          }
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "host": {
+        "width": 260
+      },
+      "openMore": true
+    },
+    "referenceOnly": "Continuous React popupRender(menu,{restTabs,onClose}) reference; Go static content is not silently equivalent."
+  },
+  {
+    "id": "more-controlled-more",
+    "input": {
+      "props": {
+        "more": {
+          "visible": true
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "host": {
+        "width": 260
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "more-semantic-popup",
+    "input": {
+      "props": {
+        "classNames": {
+          "popup": {
+            "root": "custom-popup"
+          }
+        },
+        "styles": {
+          "popup": {
+            "root": {
+              "background": "rgb(41,52,63)",
+              "fontWeight": 700,
+              "border": "3px solid rgb(81,92,103)"
+            }
+          }
+        }
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "host": {
+        "width": 260
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "mobile-line",
+    "input": {
+      "props": {},
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "host": {
+        "width": 340
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "mobile-card",
+    "input": {
+      "props": {
+        "type": "card"
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "host": {
+        "width": 340
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "mobile-vertical",
+    "input": {
+      "props": {
+        "tabPlacement": "start"
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "host": {
+        "width": 340
+      },
+      "openMore": true
+    }
+  },
+  {
+    "id": "mobile-editable",
+    "input": {
+      "props": {
+        "type": "editable-card"
+      },
+      "items": [
+        {
+          "key": "0",
+          "label": "Long item 0",
+          "children": "Long pane 0"
+        },
+        {
+          "key": "1",
+          "label": "Long item 1",
+          "children": "Long pane 1"
+        },
+        {
+          "key": "2",
+          "label": "Long item 2",
+          "children": "Long pane 2"
+        },
+        {
+          "key": "3",
+          "label": "Long item 3",
+          "children": "Long pane 3",
+          "disabled": true
+        },
+        {
+          "key": "4",
+          "label": "Long item 4",
+          "children": "Long pane 4"
+        },
+        {
+          "key": "5",
+          "label": "Long item 5",
+          "children": "Long pane 5"
+        },
+        {
+          "key": "6",
+          "label": "Long item 6",
+          "children": "Long pane 6"
+        }
+      ],
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "host": {
+        "width": 340
+      },
+      "openMore": true
+    }
+  }
+]

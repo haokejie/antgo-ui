@@ -1,0 +1,473 @@
+{
+  "nativeOnly": true,
+  "fixtureVersion": 1,
+  "component": "Tabs controlled-state lifetime",
+  "upstream": {
+    "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "version": "6.6.7"
+  },
+  "source": {
+    "rawReportSHA256": "361e77f0b49ff7a0bf25943930e45c926605c4425cfced779b75be5e82ae3eaf",
+    "browserBundleSHA256": "f48536ac97ce864adc26fb9a3e17704140bf2b7958a01563d4d0a7e2438e829b",
+    "bundleOrigin": "phase63/oracle/browser-production.js",
+    "lockedSourceFileSHA256": {
+      "tools/web/node_modules/@rc-component/tabs/es/Tabs.js": "520a64ac87b69e208e47c39339573504bb7822b099c38d5eeaacaf9db4897b6b",
+      "tools/web/node_modules/@rc-component/tabs/lib/Tabs.js": "2ad0ee6e4ae79d0ffe92a0e0798a113ad1e41351962732170b189f19de626926",
+      "tools/web/node_modules/@rc-component/util/es/hooks/useControlledState.js": "e3207759170e83a2abe0776cee441d039233c3fc9aa1f9605b768b5c165208fa",
+      "tools/web/node_modules/@rc-component/util/lib/hooks/useControlledState.js": "583d7caa7fa38201a20c5778fc8b0199acdb17c9d0070077c837a8def21d4153",
+      "tools/web/node_modules/@rc-component/util/es/hooks/useLayoutEffect.js": "e1d9ac7bef4a0fce0c0c3b02d64aa8982fa1ec6a318e729f8f2d7f552408fda8",
+      "tools/web/node_modules/@rc-component/util/lib/hooks/useLayoutEffect.js": "899531d55cf528739d95b84be63e865260eb5e8c32adfd28413bdbd8d47374cd"
+    }
+  },
+  "count": 5,
+  "cases": [
+    {
+      "id": "initial-b-default-a-release",
+      "input": {
+        "props": {
+          "activeKey": "b",
+          "defaultActiveKey": "a"
+        },
+        "items": [
+          {
+            "key": "a",
+            "label": "A",
+            "children": "Pane A"
+          },
+          {
+            "key": "b",
+            "label": "B",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "label": "C",
+            "children": "Pane C"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "update",
+          "patch": {
+            "unsetProps": [
+              "activeKey"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "selectedKeys": [
+            "b"
+          ],
+          "events": []
+        },
+        {
+          "label": "update",
+          "selectedKeys": [
+            "a"
+          ],
+          "events": [],
+          "action": {
+            "type": "update",
+            "patch": {
+              "unsetProps": [
+                "activeKey"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "initial-a-default-b-release",
+      "input": {
+        "props": {
+          "activeKey": "a",
+          "defaultActiveKey": "b"
+        },
+        "items": [
+          {
+            "key": "a",
+            "label": "A",
+            "children": "Pane A"
+          },
+          {
+            "key": "b",
+            "label": "B",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "label": "C",
+            "children": "Pane C"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "update",
+          "patch": {
+            "unsetProps": [
+              "activeKey"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "selectedKeys": [
+            "a"
+          ],
+          "events": []
+        },
+        {
+          "label": "update",
+          "selectedKeys": [
+            "b"
+          ],
+          "events": [],
+          "action": {
+            "type": "update",
+            "patch": {
+              "unsetProps": [
+                "activeKey"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "initial-b-no-default-release",
+      "input": {
+        "props": {
+          "activeKey": "b"
+        },
+        "items": [
+          {
+            "key": "a",
+            "label": "A",
+            "children": "Pane A"
+          },
+          {
+            "key": "b",
+            "label": "B",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "label": "C",
+            "children": "Pane C"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "update",
+          "patch": {
+            "unsetProps": [
+              "activeKey"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "selectedKeys": [
+            "b"
+          ],
+          "events": []
+        },
+        {
+          "label": "update",
+          "selectedKeys": [
+            "a"
+          ],
+          "events": [],
+          "action": {
+            "type": "update",
+            "patch": {
+              "unsetProps": [
+                "activeKey"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "controlled-b-propose-a-same-b-rerender-release",
+      "input": {
+        "props": {
+          "activeKey": "b",
+          "defaultActiveKey": "a"
+        },
+        "items": [
+          {
+            "key": "a",
+            "label": "A",
+            "children": "Pane A"
+          },
+          {
+            "key": "b",
+            "label": "B",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "label": "C",
+            "children": "Pane C"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "click",
+          "key": "a"
+        },
+        {
+          "type": "update",
+          "patch": {
+            "props": {
+              "activeKey": "b"
+            }
+          }
+        },
+        {
+          "type": "update",
+          "patch": {
+            "unsetProps": [
+              "activeKey"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "selectedKeys": [
+            "b"
+          ],
+          "events": []
+        },
+        {
+          "label": "propose-a",
+          "selectedKeys": [
+            "b"
+          ],
+          "events": [
+            {
+              "type": "click",
+              "key": "a",
+              "event": "click"
+            },
+            {
+              "type": "change",
+              "key": "a"
+            }
+          ],
+          "action": {
+            "type": "click",
+            "key": "a"
+          }
+        },
+        {
+          "label": "update",
+          "selectedKeys": [
+            "b"
+          ],
+          "events": [
+            {
+              "type": "click",
+              "key": "a",
+              "event": "click"
+            },
+            {
+              "type": "change",
+              "key": "a"
+            }
+          ],
+          "action": {
+            "type": "update",
+            "patch": {
+              "props": {
+                "activeKey": "b"
+              }
+            }
+          }
+        },
+        {
+          "label": "update",
+          "selectedKeys": [
+            "a"
+          ],
+          "events": [
+            {
+              "type": "click",
+              "key": "a",
+              "event": "click"
+            },
+            {
+              "type": "change",
+              "key": "a"
+            }
+          ],
+          "action": {
+            "type": "update",
+            "patch": {
+              "unsetProps": [
+                "activeKey"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "controlled-a-propose-b-controlled-c-release",
+      "input": {
+        "props": {
+          "activeKey": "a",
+          "defaultActiveKey": "a"
+        },
+        "items": [
+          {
+            "key": "a",
+            "label": "A",
+            "children": "Pane A"
+          },
+          {
+            "key": "b",
+            "label": "B",
+            "children": "Pane B"
+          },
+          {
+            "key": "c",
+            "label": "C",
+            "children": "Pane C"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "type": "click",
+          "key": "b"
+        },
+        {
+          "type": "update",
+          "patch": {
+            "props": {
+              "activeKey": "c"
+            }
+          }
+        },
+        {
+          "type": "update",
+          "patch": {
+            "unsetProps": [
+              "activeKey"
+            ]
+          }
+        }
+      ],
+      "steps": [
+        {
+          "label": "initial",
+          "selectedKeys": [
+            "a"
+          ],
+          "events": []
+        },
+        {
+          "label": "propose-b",
+          "selectedKeys": [
+            "a"
+          ],
+          "events": [
+            {
+              "type": "click",
+              "key": "b",
+              "event": "click"
+            },
+            {
+              "type": "change",
+              "key": "b"
+            }
+          ],
+          "action": {
+            "type": "click",
+            "key": "b"
+          }
+        },
+        {
+          "label": "update",
+          "selectedKeys": [
+            "c"
+          ],
+          "events": [
+            {
+              "type": "click",
+              "key": "b",
+              "event": "click"
+            },
+            {
+              "type": "change",
+              "key": "b"
+            }
+          ],
+          "action": {
+            "type": "update",
+            "patch": {
+              "props": {
+                "activeKey": "c"
+              }
+            }
+          }
+        },
+        {
+          "label": "update",
+          "selectedKeys": [
+            "c"
+          ],
+          "events": [
+            {
+              "type": "click",
+              "key": "b",
+              "event": "click"
+            },
+            {
+              "type": "change",
+              "key": "b"
+            }
+          ],
+          "action": {
+            "type": "update",
+            "patch": {
+              "unsetProps": [
+                "activeKey"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "headless": true,
+    "noHTTPServer": true,
+    "browserFinallyClosed": true,
+    "sample": "Direct public nativeTabs; each action followed by3RAF and finiteanimations.finished.",
+    "eventLog": "Cumulative actual native callback events, including repeatedclick/change under controlled state.",
+    "noNewSampling": true
+  },
+  "boundaries": [
+    "Exact5 finite native sequences, not proof of all useControlledState or motion cases.",
+    "Card activeTabKey branch does not pass Card defaultActiveTabKey. To reproduce explicit effective child default throughCard, use tabProps.defaultActiveKey. This fixture stores native directTabs props unchanged.",
+    "Go Region reset/restore/transactions are consumer adaptations to be validated separately. No Go output, expectedsource or productassumption is included here."
+  ]
+}

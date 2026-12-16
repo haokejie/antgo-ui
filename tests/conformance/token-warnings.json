@@ -1,0 +1,1890 @@
+{
+  "pin": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+  "version": "antd6.6.7",
+  "nativeOnly": true,
+  "deprecatedTokens": {
+    "Layout": [
+      [
+        "colorBgBody",
+        "bodyBg"
+      ],
+      [
+        "colorBgHeader",
+        "headerBg"
+      ],
+      [
+        "colorBgTrigger",
+        "triggerBg"
+      ]
+    ],
+    "Skeleton": [
+      [
+        "color",
+        "gradientFromColor"
+      ],
+      [
+        "colorGradientEnd",
+        "gradientToColor"
+      ]
+    ]
+  },
+  "ssr": [
+    {
+      "id": "provider-only",
+      "input": {
+        "kind": "none"
+      },
+      "expectedWarnings": []
+    },
+    {
+      "id": "layout",
+      "input": {
+        "kind": "layout"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "header",
+      "input": {
+        "kind": "header"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "footer",
+      "input": {
+        "kind": "footer"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "input": {
+        "kind": "content"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sider",
+      "input": {
+        "kind": "sider"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton",
+      "input": {
+        "kind": "skeleton"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-false",
+      "input": {
+        "kind": "skeleton-false"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-null",
+      "input": {
+        "kind": "skeleton-null"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-false-layout",
+      "input": {
+        "kind": "skeleton-false-layout"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-button",
+      "input": {
+        "kind": "skeleton-button"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-avatar",
+      "input": {
+        "kind": "skeleton-avatar"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-input",
+      "input": {
+        "kind": "skeleton-input"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-image",
+      "input": {
+        "kind": "skeleton-image"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-node",
+      "input": {
+        "kind": "skeleton-node"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layout-skeleton",
+      "input": {
+        "kind": "layout-skeleton"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton-layout",
+      "input": {
+        "kind": "skeleton-layout"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strict-false-combined",
+      "input": {
+        "kind": "combined",
+        "provider": {
+          "warning": {
+            "strict": false
+          }
+        }
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        },
+        {
+          "level": "warn",
+          "args": [
+            "[antd] There exists deprecated usage in your code:",
+            {
+              "Switch": [
+                "`size=\"default\"` is deprecated. Please use `size=\"medium\"` instead."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strict-true-combined",
+      "input": {
+        "kind": "combined",
+        "provider": {
+          "warning": {
+            "strict": true
+          }
+        }
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: [antd: Switch] `size=\"default\"` is deprecated. Please use `size=\"medium\"` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-warning-empty",
+      "input": {
+        "kind": "combined",
+        "provider": {
+          "warning": {
+            "strict": false
+          }
+        },
+        "inner": {
+          "warning": {}
+        }
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: [antd: Switch] `size=\"default\"` is deprecated. Please use `size=\"medium\"` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherit-component-empty",
+      "input": {
+        "kind": "layout",
+        "inner": {
+          "theme": {
+            "components": {
+              "Layout": {}
+            }
+          }
+        }
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherit-local-modern",
+      "input": {
+        "kind": "layout",
+        "inner": {
+          "theme": {
+            "components": {
+              "Layout": {
+                "bodyBg": "#abcdef"
+              }
+            }
+          }
+        }
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherit-false",
+      "input": {
+        "kind": "layout",
+        "inner": {
+          "theme": {
+            "inherit": false
+          }
+        }
+      },
+      "expectedWarnings": []
+    },
+    {
+      "id": "algorithm-false",
+      "input": {
+        "kind": "layout-skeleton",
+        "algorithm": "false"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithm-true",
+      "input": {
+        "kind": "layout-skeleton",
+        "algorithm": "true"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithm-inject",
+      "input": {
+        "kind": "layout",
+        "algorithm": "inject"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithm-dark-compact",
+      "input": {
+        "kind": "layout-skeleton",
+        "algorithm": "dark-compact"
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modern-and-old",
+      "input": {
+        "kind": "layout",
+        "theme": {
+          "components": {
+            "Layout": {
+              "colorBgBody": "#123456",
+              "colorBgHeader": "#234567",
+              "colorBgTrigger": "#345678",
+              "bodyBg": "#aabbcc",
+              "headerBg": "#bbccdd",
+              "triggerBg": "#ccddee"
+            }
+          }
+        }
+      },
+      "expectedWarnings": [
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+          ]
+        },
+        {
+          "level": "error",
+          "args": [
+            "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "falsy-old",
+      "input": {
+        "kind": "layout-skeleton",
+        "theme": {
+          "components": {
+            "Layout": {
+              "colorBgBody": 0,
+              "colorBgHeader": false,
+              "colorBgTrigger": ""
+            },
+            "Skeleton": {
+              "color": null,
+              "colorGradientEnd": ""
+            }
+          }
+        }
+      },
+      "expectedWarnings": []
+    }
+  ],
+  "helper": [
+    {
+      "input": {},
+      "expectedOutput": {
+        "modern": "default"
+      },
+      "expectedDiagnosticCount": 0
+    },
+    {
+      "input": {
+        "old": 0
+      },
+      "expectedOutput": {
+        "modern": "default",
+        "old": 0
+      },
+      "expectedDiagnosticCount": 0
+    },
+    {
+      "input": {
+        "old": false
+      },
+      "expectedOutput": {
+        "modern": "default",
+        "old": false
+      },
+      "expectedDiagnosticCount": 0
+    },
+    {
+      "input": {
+        "old": ""
+      },
+      "expectedOutput": {
+        "modern": "default",
+        "old": ""
+      },
+      "expectedDiagnosticCount": 0
+    },
+    {
+      "input": {
+        "old": null
+      },
+      "expectedOutput": {
+        "modern": "default",
+        "old": null
+      },
+      "expectedDiagnosticCount": 0
+    },
+    {
+      "input": {
+        "old": "legacy"
+      },
+      "expectedOutput": {
+        "modern": "legacy",
+        "old": "legacy"
+      },
+      "expectedDiagnosticCount": 1
+    },
+    {
+      "input": {
+        "old": "legacy",
+        "modern": "new"
+      },
+      "expectedOutput": {
+        "modern": "new",
+        "old": "legacy"
+      },
+      "expectedDiagnosticCount": 1
+    },
+    {
+      "input": {
+        "old": "legacy",
+        "modern": 0
+      },
+      "expectedOutput": {
+        "modern": 0,
+        "old": "legacy"
+      },
+      "expectedDiagnosticCount": 1
+    },
+    {
+      "input": {
+        "old": "legacy",
+        "modern": false
+      },
+      "expectedOutput": {
+        "modern": false,
+        "old": "legacy"
+      },
+      "expectedDiagnosticCount": 1
+    },
+    {
+      "input": {
+        "old": "legacy",
+        "modern": ""
+      },
+      "expectedOutput": {
+        "modern": "",
+        "old": "legacy"
+      },
+      "expectedDiagnosticCount": 1
+    },
+    {
+      "input": {
+        "old": "legacy",
+        "modern": null
+      },
+      "expectedOutput": {
+        "modern": "legacy",
+        "old": "legacy"
+      },
+      "expectedDiagnosticCount": 1
+    },
+    {
+      "input": {
+        "old": 0,
+        "modern": "new"
+      },
+      "expectedOutput": {
+        "modern": "new",
+        "old": 0
+      },
+      "expectedDiagnosticCount": 0
+    },
+    {
+      "input": {
+        "old": false,
+        "modern": 0
+      },
+      "expectedOutput": {
+        "modern": 0,
+        "old": false
+      },
+      "expectedDiagnosticCount": 0
+    },
+    {
+      "input": {
+        "old": "legacy"
+      },
+      "expectedOutput": {
+        "modern": "legacy",
+        "old": "legacy"
+      },
+      "expectedDiagnosticCount": 1
+    }
+  ],
+  "csr": [
+    {
+      "id": "dynamic-once",
+      "steps": [
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {}
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(245, 245, 245)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#ff0000"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(255, 0, 0)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#00ff00",
+                  "bodyBg": "#0000ff"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(0, 0, 255)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {}
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(245, 245, 245)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "provider": {
+              "prefixCls": "brand"
+            },
+            "theme": {
+              "cssVar": {
+                "key": "new-key"
+              },
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 10
+          }
+        },
+        {
+          "input": {
+            "kind": "none",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "no component consumer",
+            "tag": "SPAN",
+            "background": "rgba(0, 0, 0, 0)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 9
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "provider-unconsumed-then-consumed",
+      "steps": [
+        {
+          "input": {
+            "kind": "none",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                },
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "no component consumer",
+            "tag": "SPAN",
+            "background": "rgba(0, 0, 0, 0)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 3
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                },
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "strict-false-channels",
+      "steps": [
+        {
+          "input": {
+            "kind": "combined",
+            "provider": {
+              "warning": {
+                "strict": false
+              }
+            },
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                },
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+              ]
+            },
+            {
+              "level": "warn",
+              "args": [
+                "[antd] There exists deprecated usage in your code:",
+                {
+                  "Switch": [
+                    "`size=\"default\"` is deprecated. Please use `size=\"medium\"` instead."
+                  ]
+                }
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": "none",
+            "titleColor": "rgb(69, 103, 137)",
+            "styles": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "strict-true-channels",
+      "steps": [
+        {
+          "input": {
+            "kind": "combined",
+            "provider": {
+              "warning": {
+                "strict": true
+              }
+            },
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                },
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: [antd: Switch] `size=\"default\"` is deprecated. Please use `size=\"medium\"` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": "none",
+            "titleColor": "rgb(69, 103, 137)",
+            "styles": 13
+          }
+        }
+      ]
+    },
+    {
+      "id": "skeleton-transparent",
+      "steps": [
+        {
+          "input": {
+            "kind": "skeleton",
+            "loading": false,
+            "theme": {
+              "components": {
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "transparent child",
+            "tag": "SPAN",
+            "background": "rgba(0, 0, 0, 0)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 8
+          }
+        },
+        {
+          "input": {
+            "kind": "skeleton",
+            "loading": null,
+            "theme": {
+              "components": {
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "transparent child",
+            "tag": "SPAN",
+            "background": "rgba(0, 0, 0, 0)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 8
+          }
+        },
+        {
+          "input": {
+            "kind": "skeleton-omitted",
+            "theme": {
+              "components": {
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": null,
+            "tag": null,
+            "background": null,
+            "titleBackground": "none",
+            "titleColor": "rgb(69, 103, 137)",
+            "styles": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "inheritance",
+      "steps": [
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                }
+              }
+            },
+            "inner": {
+              "theme": {
+                "inherit": false
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(245, 245, 245)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 8
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                }
+              }
+            },
+            "inner": {
+              "theme": {
+                "components": {
+                  "Layout": {}
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "component-algorithm",
+      "steps": [
+        {
+          "input": {
+            "kind": "none",
+            "algorithm": "inject"
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "no component consumer",
+            "tag": "SPAN",
+            "background": "rgba(0, 0, 0, 0)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 3
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "algorithm": "inject"
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "algorithm": "false"
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        },
+        {
+          "input": {
+            "kind": "layout",
+            "algorithm": "true"
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "skeleton-mapping",
+      "steps": [
+        {
+          "input": {
+            "kind": "skeleton-omitted",
+            "active": true,
+            "theme": {
+              "components": {
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `color` of Skeleton is deprecated. Please use `gradientFromColor` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorGradientEnd` of Skeleton is deprecated. Please use `gradientToColor` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": null,
+            "tag": null,
+            "background": null,
+            "titleBackground": "linear-gradient(90deg, rgb(69, 103, 137) 25%, rgb(86, 120, 154) 37%, rgb(69, 103, 137) 63%)",
+            "titleColor": "rgba(0, 0, 0, 0)",
+            "styles": 8
+          }
+        },
+        {
+          "input": {
+            "kind": "skeleton-omitted",
+            "active": true,
+            "theme": {
+              "components": {
+                "Skeleton": {
+                  "color": "#456789",
+                  "colorGradientEnd": "#56789a",
+                  "gradientFromColor": "#ff0000",
+                  "gradientToColor": "#0000ff"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [],
+          "expectedComputed": {
+            "text": null,
+            "tag": null,
+            "background": null,
+            "titleBackground": "linear-gradient(90deg, rgb(255, 0, 0) 25%, rgb(0, 0, 255) 37%, rgb(255, 0, 0) 63%)",
+            "titleColor": "rgba(0, 0, 0, 0)",
+            "styles": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "fresh-page-cache",
+      "steps": [
+        {
+          "input": {
+            "kind": "layout",
+            "theme": {
+              "components": {
+                "Layout": {
+                  "colorBgBody": "#123456",
+                  "colorBgHeader": "#234567",
+                  "colorBgTrigger": "#345678"
+                }
+              }
+            }
+          },
+          "expectedWarnings": [
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgBody` of Layout is deprecated. Please use `bodyBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgHeader` of Layout is deprecated. Please use `headerBg` instead."
+              ]
+            },
+            {
+              "level": "error",
+              "args": [
+                "Warning: Component Token `colorBgTrigger` of Layout is deprecated. Please use `triggerBg` instead."
+              ]
+            }
+          ],
+          "expectedComputed": {
+            "text": "body",
+            "tag": "DIV",
+            "background": "rgb(18, 52, 86)",
+            "titleBackground": null,
+            "titleColor": null,
+            "styles": 7
+          }
+        }
+      ]
+    }
+  ],
+  "production": {
+    "diagnostics": [],
+    "mapping": "identical to development"
+  },
+  "once": "module-global by exact message across fresh SSR style caches and CSR prefix/key/unmount/theme changes",
+  "failedSSR": "native warnings are immediate and not rolled back if later child render fails",
+  "upstream": {
+    "package": "antd",
+    "version": "6.6.7",
+    "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "pinnedFileSHA256": {
+      "components/_util/warning.ts": "f11630633e1efdf22078fbba67765b5c61d4a3249e83ffacf4dfbcf871dabaf0",
+      "components/config-provider/index.tsx": "96e49116cc16174689f1b6c3ad78c4fbabf114f2fc047ad4af5deeac97893f8e",
+      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667",
+      "components/theme/util/genStyleUtils.ts": "38192218b1acca0fbaa067877b61574cbca441aa16a1a63d5bf97c50544fd34f",
+      "components/theme/useToken.ts": "bcacd8bb6393be92bad473eaee618b78033a9e0ecc9c5dd44caa5c734c88ebec",
+      "components/skeleton/style/index.ts": "173b07e928ec434d3bf566d8c8b38798293a484fea2b699ae9a17445f6351867",
+      "components/skeleton/Skeleton.tsx": "357f23b74815f37446e12897cb429f7e30eecfa82f8f97f4b3f65f4841e36a7d",
+      "components/skeleton/index.tsx": "a126f4cfef208ca41d39d6437c28e688ecd1c49feb70419cd09c31cf74e1f1c3",
+      "components/layout/style/index.ts": "7e865426ae48f137e83cc1932e122846e95ca43094feb24a98d914bc470ce70e",
+      "components/layout/style/sider.ts": "677dad22b3f50aa896e496238e59a957318c914fbb741448b40922c011774471",
+      "components/layout/layout.tsx": "41da6d0f5f1fe3bd6b88d74de3abbce021bd2610f3c7d01bc1e388fea192a351",
+      "components/layout/Sider.tsx": "03dff971345ea87b61c564d705587fdfc887ffae25d80782dc466ec694d44593",
+      "components/switch/index.tsx": "d00e76a41e307010deb44ee7539af9061fadf555d3af82cc16940d15dd6b9498",
+      "components/config-provider/hooks/useTheme.ts": "0c3abe24165197fb8079c080472a648700594cce7c2156c3eb5a1a039dc7daf1",
+      "components/skeleton/Avatar.tsx": "e41264300d0c760f9128928e644cd87cf1796e21b3538fdc410404b09de510b0",
+      "components/skeleton/Button.tsx": "0100ede925730868a0c86c8161c03c1fc33f0a2957ac450e3b0ef0ba43f3f428",
+      "components/skeleton/Element.tsx": "9fca3fe9bc4b60e2f2dfd7880d2e2cbf917f1f0ab50a3d9eed41232fd26c40b5",
+      "components/skeleton/Image.tsx": "a74f4d122527c474e09b22b42036a44f267d102c94eeef759dd6769900c9a3a3",
+      "components/skeleton/Input.tsx": "9dca8446682110c9e037999288294c69da61d08cd5c48c74e8d4d6662abea685",
+      "components/skeleton/Node.tsx": "1227e4b94605b29c5e23a882479e4caa778d5c4bf0e416586dee974b8b309cbc"
+    }
+  },
+  "runtimePackages": {
+    "antd": {
+      "version": "6.6.7",
+      "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+    },
+    "react": {
+      "version": "19.2.5",
+      "packageJSONSHA256": "ce01a280a6109d1a837e88ce99784f318785079dbffda086a870aad61adc94e1"
+    },
+    "react-dom": {
+      "version": "19.2.5",
+      "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
+    },
+    "@ant-design/cssinjs-utils": {
+      "version": "2.1.2",
+      "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470"
+    },
+    "@ant-design/cssinjs": {
+      "version": "2.1.2",
+      "packageJSONSHA256": "2b047e5831445ea9944beac00703589c3c26f7f3c51626894394835671744095"
+    },
+    "@rc-component/util": {
+      "version": "1.14.0",
+      "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "packageJSONSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+    },
+    "@playwright/test": {
+      "version": "1.64.1",
+      "packageJSONSHA256": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6"
+    },
+    "playwright-core": {
+      "version": "1.64.1",
+      "packageJSONSHA256": "8aa1c9863fa8dea324e674254158cdc79440f4124ef2d84d38053013541cb7d6"
+    }
+  }
+}

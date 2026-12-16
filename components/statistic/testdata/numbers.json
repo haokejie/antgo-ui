@@ -1,0 +1,76 @@
+[
+  {
+    "raw": "-112893.12345",
+    "precision": 2,
+    "decimalSeparator": ".",
+    "groupSeparator": ",",
+    "expected": { "integer": "-112,893", "decimal": ".12" }
+  },
+  {
+    "raw": "1128",
+    "precision": 3,
+    "decimalSeparator": ".",
+    "groupSeparator": "__TEST__",
+    "expected": { "integer": "1__TEST__128", "decimal": ".000" }
+  },
+  {
+    "raw": ".5",
+    "decimalSeparator": ".",
+    "groupSeparator": ",",
+    "expected": { "integer": "0", "decimal": ".5" }
+  },
+  {
+    "raw": "",
+    "decimalSeparator": ".",
+    "groupSeparator": ",",
+    "expected": { "integer": "0", "decimal": "" }
+  },
+  { "raw": "-", "decimalSeparator": ".", "groupSeparator": ",", "expected": { "raw": "-" } },
+  { "raw": ".", "decimalSeparator": ".", "groupSeparator": ",", "expected": { "raw": "." } },
+  { "raw": "1e6", "decimalSeparator": ".", "groupSeparator": ",", "expected": { "raw": "1e6" } },
+  { "raw": "+2", "decimalSeparator": ".", "groupSeparator": ",", "expected": { "raw": "+2" } },
+  {
+    "raw": "-1112893.1212",
+    "precision": -1,
+    "decimalSeparator": ".",
+    "groupSeparator": ",",
+    "expected": { "integer": "-1,112,893", "decimal": "" }
+  },
+  {
+    "raw": "123.987",
+    "precision": 2.9,
+    "decimalSeparator": "__",
+    "groupSeparator": ",",
+    "expected": { "integer": "123", "decimal": "__98" }
+  },
+  {
+    "raw": "0001234.500",
+    "decimalSeparator": ".",
+    "groupSeparator": "",
+    "expected": { "integer": "0001234", "decimal": ".500" }
+  },
+  {
+    "raw": "1234567",
+    "decimalSeparator": ".",
+    "groupSeparator": "$$",
+    "expected": { "integer": "1$234$567", "decimal": "" }
+  },
+  {
+    "raw": "1234567",
+    "decimalSeparator": ".",
+    "groupSeparator": "$&",
+    "expected": { "integer": "1234567", "decimal": "" }
+  },
+  {
+    "raw": "1234567",
+    "decimalSeparator": ".",
+    "groupSeparator": "$`",
+    "expected": { "integer": "112341234567", "decimal": "" }
+  },
+  {
+    "raw": "1234567",
+    "decimalSeparator": ".",
+    "groupSeparator": "$'",
+    "expected": { "integer": "1234567234567567", "decimal": "" }
+  }
+]

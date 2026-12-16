@@ -1,0 +1,41 @@
+package mentions
+
+templ template(v view) {
+ if v.AllowClear || v.Feedback {
+  <span {v.rootAttrs()...}>@native(v)@suffix(v)</span>
+ } else {
+  <div {v.rootAttrs()...}>@native(v)</div>
+ }
+ @v.Sources
+}
+
+templ native(v view) {
+ if v.ShowCount {
+  <span {v.countAttrs()...}>@textarea(v)<span class="rc-textarea-suffix"><span class="rc-textarea-data-count">@templ.Raw(v.CountView.HTML)</span></span></span>
+ } else {
+  @textarea(v)
+ }
+}
+
+templ textarea(v view) {
+ <textarea {v.nativeAttrs()...}>{v.Value}</textarea>
+}
+
+templ suffix(v view) {
+ <span data-antgo-part="mentions-suffix" data-antgo-semantic-part="suffix" data-antgo-semantic-part-owner={v.Root} class={v.Prefix+"-suffix",v.State.ClassNames["suffix"]}>@clear(v)@v.FeedbackNode</span>
+}
+
+templ clear(v view) {
+ if v.AllowClear {
+  <button type="button" data-antgo-part="mentions-clear" class={v.Prefix+"-clear-icon",templ.KV(v.Prefix+"-clear-icon-has-suffix",v.Feedback),templ.KV(v.Prefix+"-clear-icon-hidden",v.Disabled || v.ClearDisabled || v.Value=="")} >@v.ClearIcon</button>
+ }
+}
+
+templ sourcesTemplate(owner,kind string, menu templ.Component) {
+ <template data-antgo-mentions-sources={owner} if kind!="" {data-antgo-mentions-template={kind}}>@menu</template>
+}
+
+
+templ feedbackTemplate(owner, initial string, child templ.Component) {
+ <span data-antgo-part="form-feedback" data-antgo-feedback-owner={owner} aria-hidden="true" inert hidden?={initial==""}>@child</span>
+}

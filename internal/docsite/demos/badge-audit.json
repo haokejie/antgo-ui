@@ -1,0 +1,8679 @@
+{
+  "default-count-undefined-None": {
+    "id": "default-count-undefined-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "undefined"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-null-None": {
+    "id": "default-count-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-bool-False": {
+    "id": "default-count-bool-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-bool-True": {
+    "id": "default-count-bool-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-text-": {
+    "id": "default-count-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-number-0": {
+    "id": "default-count-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-text-0": {
+    "id": "default-count-text-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-number-5": {
+    "id": "default-count-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-number-99": {
+    "id": "default-count-number-99",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 99
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-number-100": {
+    "id": "default-count-number-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-text-100": {
+    "id": "default-count-text-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "100"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-number--1": {
+    "id": "default-count-number--1",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": -1
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-number-1.5": {
+    "id": "default-count-number-1.5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 1.5
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-text-001": {
+    "id": "default-count-text-001",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "001"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-text-text": {
+    "id": "default-count-text-text",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "text"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-text-space": {
+    "id": "default-count-text-space",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": " "
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-fragment-None": {
+    "id": "default-count-fragment-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "fragment"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-count-custom-None": {
+    "id": "default-count-custom-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "custom"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-zero-number-False": {
+    "id": "default-zero-number-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-zero-number-True": {
+    "id": "default-zero-number-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-zero-text-False": {
+    "id": "default-zero-text-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-zero-text-True": {
+    "id": "default-zero-text-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-zero-null-False": {
+    "id": "default-zero-null-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-zero-null-True": {
+    "id": "default-zero-null-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-dot-number-0": {
+    "id": "default-dot-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-dot-number-5": {
+    "id": "default-dot-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-dot-null-None": {
+    "id": "default-dot-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-dot-text-": {
+    "id": "default-dot-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": ""
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-title-None": {
+    "id": "default-title-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": null
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-title-False": {
+    "id": "default-title-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-title-": {
+    "id": "default-title-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": ""
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-title-explicit": {
+    "id": "default-title-explicit",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": "explicit"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-children-null-None": {
+    "id": "default-children-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "null"
+    }
+  },
+  "default-children-bool-False": {
+    "id": "default-children-bool-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": false
+    }
+  },
+  "default-children-bool-True": {
+    "id": "default-children-bool-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": true
+    }
+  },
+  "default-children-number-0": {
+    "id": "default-children-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "default-children-text-": {
+    "id": "default-children-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "text",
+      "value": ""
+    }
+  },
+  "default-children-fragment-None": {
+    "id": "default-children-fragment-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "fragment"
+    }
+  },
+  "default-children-box-None": {
+    "id": "default-children-box-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-success": {
+    "id": "default-status-success",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "success"
+      }
+    }
+  },
+  "default-status-processing": {
+    "id": "default-status-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    }
+  },
+  "default-status-default": {
+    "id": "default-status-default",
+    "kind": "badge",
+    "props": {
+      "status": "default",
+      "text": {
+        "kind": "text",
+        "value": "default"
+      }
+    }
+  },
+  "default-status-error": {
+    "id": "default-status-error",
+    "kind": "badge",
+    "props": {
+      "status": "error",
+      "text": {
+        "kind": "text",
+        "value": "error"
+      }
+    }
+  },
+  "default-status-warning": {
+    "id": "default-status-warning",
+    "kind": "badge",
+    "props": {
+      "status": "warning",
+      "text": {
+        "kind": "text",
+        "value": "warning"
+      }
+    }
+  },
+  "default-text-number-0-False": {
+    "id": "default-text-number-0-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "default-text-number-0-True": {
+    "id": "default-text-number-0-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "default-text-text-0-False": {
+    "id": "default-text-text-0-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "default-text-text-0-True": {
+    "id": "default-text-text-0-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "default-text-bool-False-False": {
+    "id": "default-text-bool-False-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "default-text-bool-False-True": {
+    "id": "default-text-bool-False-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "default-text-bool-True-False": {
+    "id": "default-text-bool-True-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "default-text-bool-True-True": {
+    "id": "default-text-bool-True-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "default-text-text--False": {
+    "id": "default-text-text--False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "default-text-text--True": {
+    "id": "default-text-text--True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "default-text-fragment-None-False": {
+    "id": "default-text-fragment-None-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "default-text-fragment-None-True": {
+    "id": "default-text-fragment-None-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "default-color-blue": {
+    "id": "default-color-blue",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-blue": {
+    "id": "default-status-color-blue",
+    "kind": "badge",
+    "props": {
+      "color": "blue",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-purple": {
+    "id": "default-color-purple",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "purple"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-purple": {
+    "id": "default-status-color-purple",
+    "kind": "badge",
+    "props": {
+      "color": "purple",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-cyan": {
+    "id": "default-color-cyan",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "cyan"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-cyan": {
+    "id": "default-status-color-cyan",
+    "kind": "badge",
+    "props": {
+      "color": "cyan",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-green": {
+    "id": "default-color-green",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "green"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-green": {
+    "id": "default-status-color-green",
+    "kind": "badge",
+    "props": {
+      "color": "green",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-magenta": {
+    "id": "default-color-magenta",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "magenta"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-magenta": {
+    "id": "default-status-color-magenta",
+    "kind": "badge",
+    "props": {
+      "color": "magenta",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-pink": {
+    "id": "default-color-pink",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-pink": {
+    "id": "default-status-color-pink",
+    "kind": "badge",
+    "props": {
+      "color": "pink",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-red": {
+    "id": "default-color-red",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "red"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-red": {
+    "id": "default-status-color-red",
+    "kind": "badge",
+    "props": {
+      "color": "red",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-orange": {
+    "id": "default-color-orange",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "orange"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-orange": {
+    "id": "default-status-color-orange",
+    "kind": "badge",
+    "props": {
+      "color": "orange",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-yellow": {
+    "id": "default-color-yellow",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "yellow"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-yellow": {
+    "id": "default-status-color-yellow",
+    "kind": "badge",
+    "props": {
+      "color": "yellow",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-volcano": {
+    "id": "default-color-volcano",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "volcano"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-volcano": {
+    "id": "default-status-color-volcano",
+    "kind": "badge",
+    "props": {
+      "color": "volcano",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-geekblue": {
+    "id": "default-color-geekblue",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "geekblue"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-geekblue": {
+    "id": "default-status-color-geekblue",
+    "kind": "badge",
+    "props": {
+      "color": "geekblue",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-lime": {
+    "id": "default-color-lime",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "lime"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-lime": {
+    "id": "default-status-color-lime",
+    "kind": "badge",
+    "props": {
+      "color": "lime",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-gold": {
+    "id": "default-color-gold",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "gold"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-gold": {
+    "id": "default-status-color-gold",
+    "kind": "badge",
+    "props": {
+      "color": "gold",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-blue-inverse": {
+    "id": "default-color-blue-inverse",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-blue-inverse": {
+    "id": "default-status-color-blue-inverse",
+    "kind": "badge",
+    "props": {
+      "color": "blue-inverse",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-#123456": {
+    "id": "default-color-#123456",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-#123456": {
+    "id": "default-status-color-#123456",
+    "kind": "badge",
+    "props": {
+      "color": "#123456",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-rgba(255, 0, 0, 0.4)": {
+    "id": "default-color-rgba(255, 0, 0, 0.4)",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "rgba(255, 0, 0, 0.4)"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-rgba(255, 0, 0, 0.4)": {
+    "id": "default-status-color-rgba(255, 0, 0, 0.4)",
+    "kind": "badge",
+    "props": {
+      "color": "rgba(255, 0, 0, 0.4)",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-color-": {
+    "id": "default-color-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": ""
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-status-color-": {
+    "id": "default-status-color-",
+    "kind": "badge",
+    "props": {
+      "color": "",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "default-size-small": {
+    "id": "default-size-small",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "size": "small"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-offset-fraction": {
+    "id": "default-offset-fraction",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "offset": [
+        "10.5em",
+        "20.5%"
+      ]
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-offset-status": {
+    "id": "default-offset-status",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "text"
+      },
+      "offset": [
+        10.5,
+        20.5
+      ]
+    }
+  },
+  "default-custom-style": {
+    "id": "default-custom-style",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "custom"
+      },
+      "style": {
+        "color": "rgb(0, 0, 255)",
+        "marginTop": 9
+      },
+      "offset": [
+        10,
+        20
+      ]
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-border-color": {
+    "id": "default-border-color",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 4
+      },
+      "style": {
+        "backgroundColor": "#fff",
+        "color": "#999",
+        "borderColor": "#d9d9d9",
+        "boxShadow": "1px 1px red"
+      }
+    }
+  },
+  "default-prefix-alias-badge": {
+    "id": "default-prefix-alias-badge",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "prefixCls": "alias-badge",
+      "scrollNumberPrefixCls": "alias-scroll"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-prefix-ant-badge": {
+    "id": "default-prefix-ant-badge",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "prefixCls": "ant-badge",
+      "scrollNumberPrefixCls": "alias-scroll"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-context-semantic": {
+    "id": "default-context-semantic",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "semanticFn": true,
+      "styles": {
+        "indicator": {
+          "fontSize": 17
+        }
+      },
+      "style": {
+        "fontSize": 19
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 15
+          },
+          "styles": {
+            "indicator": {
+              "fontSize": 13
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-context-clear": {
+    "id": "default-context-clear",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 19
+          }
+        }
+      },
+      {
+        "badge": {}
+      }
+    ]
+  },
+  "default-status-style": {
+    "id": "default-status-style",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "text"
+      },
+      "style": {
+        "color": "rgb(255, 0, 0)"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0, 0, 255)"
+        }
+      }
+    }
+  },
+  "default-color-style-priority": {
+    "id": "default-color-style-priority",
+    "kind": "badge",
+    "props": {
+      "color": "#123456",
+      "styles": {
+        "indicator": {
+          "backgroundColor": "rgb(255, 0, 0)"
+        }
+      },
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    }
+  },
+  "default-ribbon-start-None": {
+    "id": "default-ribbon-start-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-start-blue": {
+    "id": "default-ribbon-start-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-start-pink": {
+    "id": "default-ribbon-start-pink",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-start-blue-inverse": {
+    "id": "default-ribbon-start-blue-inverse",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-start-#123456": {
+    "id": "default-ribbon-start-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-end-None": {
+    "id": "default-ribbon-end-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-end-blue": {
+    "id": "default-ribbon-end-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-end-pink": {
+    "id": "default-ribbon-end-pink",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-end-blue-inverse": {
+    "id": "default-ribbon-end-blue-inverse",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-end-#123456": {
+    "id": "default-ribbon-end-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-text-null-None": {
+    "id": "default-ribbon-text-null-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "null"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-text-bool-False": {
+    "id": "default-ribbon-text-bool-False",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-text-bool-True": {
+    "id": "default-ribbon-text-bool-True",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-text-text-": {
+    "id": "default-ribbon-text-text-",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-text-number-0": {
+    "id": "default-ribbon-text-number-0",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-text-fragment-None": {
+    "id": "default-ribbon-text-fragment-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-text-custom-None": {
+    "id": "default-ribbon-text-custom-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "custom"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-style-priority": {
+    "id": "default-ribbon-style-priority",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Styled"
+      },
+      "color": "#123456",
+      "style": {
+        "backgroundColor": "rgb(255, 0, 0)",
+        "fontSize": 19
+      },
+      "styles": {
+        "root": {
+          "padding": 3
+        },
+        "content": {
+          "color": "rgb(0, 128, 0)"
+        },
+        "indicator": {
+          "backgroundColor": "rgb(0, 0, 255)"
+        }
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-custom-prefix": {
+    "id": "default-ribbon-custom-prefix",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Alias"
+      },
+      "prefixCls": "alias-ribbon"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-ribbon-context": {
+    "id": "default-ribbon-context",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Context"
+      },
+      "semanticFn": true,
+      "style": {
+        "fontSize": 19
+      },
+      "className": "local-indicator",
+      "rootClassName": "local-root"
+    },
+    "providers": [
+      {
+        "ribbon": {
+          "style": {
+            "fontSize": 17
+          },
+          "className": "provider-indicator",
+          "styles": {
+            "content": {
+              "color": "red"
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    }
+  },
+  "dark-count-undefined-None": {
+    "id": "dark-count-undefined-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "undefined"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-null-None": {
+    "id": "dark-count-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-bool-False": {
+    "id": "dark-count-bool-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-bool-True": {
+    "id": "dark-count-bool-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-text-": {
+    "id": "dark-count-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-number-0": {
+    "id": "dark-count-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-text-0": {
+    "id": "dark-count-text-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-number-5": {
+    "id": "dark-count-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-number-99": {
+    "id": "dark-count-number-99",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 99
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-number-100": {
+    "id": "dark-count-number-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-text-100": {
+    "id": "dark-count-text-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "100"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-number--1": {
+    "id": "dark-count-number--1",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": -1
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-number-1.5": {
+    "id": "dark-count-number-1.5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 1.5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-text-001": {
+    "id": "dark-count-text-001",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "001"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-text-text": {
+    "id": "dark-count-text-text",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "text"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-text-space": {
+    "id": "dark-count-text-space",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": " "
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-fragment-None": {
+    "id": "dark-count-fragment-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "fragment"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-count-custom-None": {
+    "id": "dark-count-custom-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "custom"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-zero-number-False": {
+    "id": "dark-zero-number-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-zero-number-True": {
+    "id": "dark-zero-number-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-zero-text-False": {
+    "id": "dark-zero-text-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-zero-text-True": {
+    "id": "dark-zero-text-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-zero-null-False": {
+    "id": "dark-zero-null-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-zero-null-True": {
+    "id": "dark-zero-null-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-dot-number-0": {
+    "id": "dark-dot-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-dot-number-5": {
+    "id": "dark-dot-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-dot-null-None": {
+    "id": "dark-dot-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-dot-text-": {
+    "id": "dark-dot-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": ""
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-title-None": {
+    "id": "dark-title-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": null
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-title-False": {
+    "id": "dark-title-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": false
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-title-": {
+    "id": "dark-title-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": ""
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-title-explicit": {
+    "id": "dark-title-explicit",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": "explicit"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-children-null-None": {
+    "id": "dark-children-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "null"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-children-bool-False": {
+    "id": "dark-children-bool-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": false
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-children-bool-True": {
+    "id": "dark-children-bool-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": true
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-children-number-0": {
+    "id": "dark-children-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "number",
+      "value": 0
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-children-text-": {
+    "id": "dark-children-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "text",
+      "value": ""
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-children-fragment-None": {
+    "id": "dark-children-fragment-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "fragment"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-children-box-None": {
+    "id": "dark-children-box-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-success": {
+    "id": "dark-status-success",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "success"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-processing": {
+    "id": "dark-status-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-default": {
+    "id": "dark-status-default",
+    "kind": "badge",
+    "props": {
+      "status": "default",
+      "text": {
+        "kind": "text",
+        "value": "default"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-error": {
+    "id": "dark-status-error",
+    "kind": "badge",
+    "props": {
+      "status": "error",
+      "text": {
+        "kind": "text",
+        "value": "error"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-warning": {
+    "id": "dark-status-warning",
+    "kind": "badge",
+    "props": {
+      "status": "warning",
+      "text": {
+        "kind": "text",
+        "value": "warning"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-number-0-False": {
+    "id": "dark-text-number-0-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-number-0-True": {
+    "id": "dark-text-number-0-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-text-0-False": {
+    "id": "dark-text-text-0-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-text-0-True": {
+    "id": "dark-text-text-0-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-bool-False-False": {
+    "id": "dark-text-bool-False-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-bool-False-True": {
+    "id": "dark-text-bool-False-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-bool-True-False": {
+    "id": "dark-text-bool-True-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-bool-True-True": {
+    "id": "dark-text-bool-True-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-text--False": {
+    "id": "dark-text-text--False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-text--True": {
+    "id": "dark-text-text--True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-fragment-None-False": {
+    "id": "dark-text-fragment-None-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-fragment-None-True": {
+    "id": "dark-text-fragment-None-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-blue": {
+    "id": "dark-color-blue",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-blue": {
+    "id": "dark-status-color-blue",
+    "kind": "badge",
+    "props": {
+      "color": "blue",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-purple": {
+    "id": "dark-color-purple",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "purple"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-purple": {
+    "id": "dark-status-color-purple",
+    "kind": "badge",
+    "props": {
+      "color": "purple",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-cyan": {
+    "id": "dark-color-cyan",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "cyan"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-cyan": {
+    "id": "dark-status-color-cyan",
+    "kind": "badge",
+    "props": {
+      "color": "cyan",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-green": {
+    "id": "dark-color-green",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "green"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-green": {
+    "id": "dark-status-color-green",
+    "kind": "badge",
+    "props": {
+      "color": "green",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-magenta": {
+    "id": "dark-color-magenta",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "magenta"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-magenta": {
+    "id": "dark-status-color-magenta",
+    "kind": "badge",
+    "props": {
+      "color": "magenta",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-pink": {
+    "id": "dark-color-pink",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-pink": {
+    "id": "dark-status-color-pink",
+    "kind": "badge",
+    "props": {
+      "color": "pink",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-red": {
+    "id": "dark-color-red",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "red"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-red": {
+    "id": "dark-status-color-red",
+    "kind": "badge",
+    "props": {
+      "color": "red",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-orange": {
+    "id": "dark-color-orange",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "orange"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-orange": {
+    "id": "dark-status-color-orange",
+    "kind": "badge",
+    "props": {
+      "color": "orange",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-yellow": {
+    "id": "dark-color-yellow",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "yellow"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-yellow": {
+    "id": "dark-status-color-yellow",
+    "kind": "badge",
+    "props": {
+      "color": "yellow",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-volcano": {
+    "id": "dark-color-volcano",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "volcano"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-volcano": {
+    "id": "dark-status-color-volcano",
+    "kind": "badge",
+    "props": {
+      "color": "volcano",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-geekblue": {
+    "id": "dark-color-geekblue",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "geekblue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-geekblue": {
+    "id": "dark-status-color-geekblue",
+    "kind": "badge",
+    "props": {
+      "color": "geekblue",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-lime": {
+    "id": "dark-color-lime",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "lime"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-lime": {
+    "id": "dark-status-color-lime",
+    "kind": "badge",
+    "props": {
+      "color": "lime",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-gold": {
+    "id": "dark-color-gold",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "gold"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-gold": {
+    "id": "dark-status-color-gold",
+    "kind": "badge",
+    "props": {
+      "color": "gold",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-blue-inverse": {
+    "id": "dark-color-blue-inverse",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-blue-inverse": {
+    "id": "dark-status-color-blue-inverse",
+    "kind": "badge",
+    "props": {
+      "color": "blue-inverse",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-#123456": {
+    "id": "dark-color-#123456",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-#123456": {
+    "id": "dark-status-color-#123456",
+    "kind": "badge",
+    "props": {
+      "color": "#123456",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-rgba(255, 0, 0, 0.4)": {
+    "id": "dark-color-rgba(255, 0, 0, 0.4)",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "rgba(255, 0, 0, 0.4)"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-rgba(255, 0, 0, 0.4)": {
+    "id": "dark-status-color-rgba(255, 0, 0, 0.4)",
+    "kind": "badge",
+    "props": {
+      "color": "rgba(255, 0, 0, 0.4)",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-": {
+    "id": "dark-color-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": ""
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-color-": {
+    "id": "dark-status-color-",
+    "kind": "badge",
+    "props": {
+      "color": "",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-size-small": {
+    "id": "dark-size-small",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "size": "small"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-offset-fraction": {
+    "id": "dark-offset-fraction",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "offset": [
+        "10.5em",
+        "20.5%"
+      ]
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-offset-status": {
+    "id": "dark-offset-status",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "text"
+      },
+      "offset": [
+        10.5,
+        20.5
+      ]
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-custom-style": {
+    "id": "dark-custom-style",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "custom"
+      },
+      "style": {
+        "color": "rgb(0, 0, 255)",
+        "marginTop": 9
+      },
+      "offset": [
+        10,
+        20
+      ]
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-border-color": {
+    "id": "dark-border-color",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 4
+      },
+      "style": {
+        "backgroundColor": "#fff",
+        "color": "#999",
+        "borderColor": "#d9d9d9",
+        "boxShadow": "1px 1px red"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-prefix-alias-badge": {
+    "id": "dark-prefix-alias-badge",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "prefixCls": "alias-badge",
+      "scrollNumberPrefixCls": "alias-scroll"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-prefix-ant-badge": {
+    "id": "dark-prefix-ant-badge",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "prefixCls": "ant-badge",
+      "scrollNumberPrefixCls": "alias-scroll"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-context-semantic": {
+    "id": "dark-context-semantic",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "semanticFn": true,
+      "styles": {
+        "indicator": {
+          "fontSize": 17
+        }
+      },
+      "style": {
+        "fontSize": 19
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 15
+          },
+          "styles": {
+            "indicator": {
+              "fontSize": 13
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-context-clear": {
+    "id": "dark-context-clear",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 19
+          }
+        }
+      },
+      {
+        "badge": {}
+      }
+    ],
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-style": {
+    "id": "dark-status-style",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "text"
+      },
+      "style": {
+        "color": "rgb(255, 0, 0)"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0, 0, 255)"
+        }
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-style-priority": {
+    "id": "dark-color-style-priority",
+    "kind": "badge",
+    "props": {
+      "color": "#123456",
+      "styles": {
+        "indicator": {
+          "backgroundColor": "rgb(255, 0, 0)"
+        }
+      },
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-start-None": {
+    "id": "dark-ribbon-start-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-start-blue": {
+    "id": "dark-ribbon-start-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-start-pink": {
+    "id": "dark-ribbon-start-pink",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-start-blue-inverse": {
+    "id": "dark-ribbon-start-blue-inverse",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-start-#123456": {
+    "id": "dark-ribbon-start-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-end-None": {
+    "id": "dark-ribbon-end-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-end-blue": {
+    "id": "dark-ribbon-end-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-end-pink": {
+    "id": "dark-ribbon-end-pink",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-end-blue-inverse": {
+    "id": "dark-ribbon-end-blue-inverse",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-end-#123456": {
+    "id": "dark-ribbon-end-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-text-null-None": {
+    "id": "dark-ribbon-text-null-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "null"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-text-bool-False": {
+    "id": "dark-ribbon-text-bool-False",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-text-bool-True": {
+    "id": "dark-ribbon-text-bool-True",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-text-text-": {
+    "id": "dark-ribbon-text-text-",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-text-number-0": {
+    "id": "dark-ribbon-text-number-0",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-text-fragment-None": {
+    "id": "dark-ribbon-text-fragment-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-text-custom-None": {
+    "id": "dark-ribbon-text-custom-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "custom"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-style-priority": {
+    "id": "dark-ribbon-style-priority",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Styled"
+      },
+      "color": "#123456",
+      "style": {
+        "backgroundColor": "rgb(255, 0, 0)",
+        "fontSize": 19
+      },
+      "styles": {
+        "root": {
+          "padding": 3
+        },
+        "content": {
+          "color": "rgb(0, 128, 0)"
+        },
+        "indicator": {
+          "backgroundColor": "rgb(0, 0, 255)"
+        }
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-custom-prefix": {
+    "id": "dark-ribbon-custom-prefix",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Alias"
+      },
+      "prefixCls": "alias-ribbon"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-context": {
+    "id": "dark-ribbon-context",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Context"
+      },
+      "semanticFn": true,
+      "style": {
+        "fontSize": 19
+      },
+      "className": "local-indicator",
+      "rootClassName": "local-root"
+    },
+    "providers": [
+      {
+        "ribbon": {
+          "style": {
+            "fontSize": 17
+          },
+          "className": "provider-indicator",
+          "styles": {
+            "content": {
+              "color": "red"
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "compact-count-undefined-None": {
+    "id": "compact-count-undefined-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "undefined"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-null-None": {
+    "id": "compact-count-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-bool-False": {
+    "id": "compact-count-bool-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-bool-True": {
+    "id": "compact-count-bool-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-text-": {
+    "id": "compact-count-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-number-0": {
+    "id": "compact-count-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-text-0": {
+    "id": "compact-count-text-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-number-5": {
+    "id": "compact-count-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-number-99": {
+    "id": "compact-count-number-99",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 99
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-number-100": {
+    "id": "compact-count-number-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-text-100": {
+    "id": "compact-count-text-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "100"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-number--1": {
+    "id": "compact-count-number--1",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": -1
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-number-1.5": {
+    "id": "compact-count-number-1.5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 1.5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-text-001": {
+    "id": "compact-count-text-001",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "001"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-text-text": {
+    "id": "compact-count-text-text",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "text"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-text-space": {
+    "id": "compact-count-text-space",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": " "
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-fragment-None": {
+    "id": "compact-count-fragment-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "fragment"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-count-custom-None": {
+    "id": "compact-count-custom-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "custom"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-zero-number-False": {
+    "id": "compact-zero-number-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-zero-number-True": {
+    "id": "compact-zero-number-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-zero-text-False": {
+    "id": "compact-zero-text-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-zero-text-True": {
+    "id": "compact-zero-text-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-zero-null-False": {
+    "id": "compact-zero-null-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-zero-null-True": {
+    "id": "compact-zero-null-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-dot-number-0": {
+    "id": "compact-dot-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-dot-number-5": {
+    "id": "compact-dot-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-dot-null-None": {
+    "id": "compact-dot-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-dot-text-": {
+    "id": "compact-dot-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": ""
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-title-None": {
+    "id": "compact-title-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": null
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-title-False": {
+    "id": "compact-title-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": false
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-title-": {
+    "id": "compact-title-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": ""
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-title-explicit": {
+    "id": "compact-title-explicit",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": "explicit"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-children-null-None": {
+    "id": "compact-children-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "null"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-children-bool-False": {
+    "id": "compact-children-bool-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": false
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-children-bool-True": {
+    "id": "compact-children-bool-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": true
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-children-number-0": {
+    "id": "compact-children-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "number",
+      "value": 0
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-children-text-": {
+    "id": "compact-children-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "text",
+      "value": ""
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-children-fragment-None": {
+    "id": "compact-children-fragment-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "fragment"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-children-box-None": {
+    "id": "compact-children-box-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-success": {
+    "id": "compact-status-success",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "success"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-processing": {
+    "id": "compact-status-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-default": {
+    "id": "compact-status-default",
+    "kind": "badge",
+    "props": {
+      "status": "default",
+      "text": {
+        "kind": "text",
+        "value": "default"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-error": {
+    "id": "compact-status-error",
+    "kind": "badge",
+    "props": {
+      "status": "error",
+      "text": {
+        "kind": "text",
+        "value": "error"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-warning": {
+    "id": "compact-status-warning",
+    "kind": "badge",
+    "props": {
+      "status": "warning",
+      "text": {
+        "kind": "text",
+        "value": "warning"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-number-0-False": {
+    "id": "compact-text-number-0-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-number-0-True": {
+    "id": "compact-text-number-0-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-text-0-False": {
+    "id": "compact-text-text-0-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-text-0-True": {
+    "id": "compact-text-text-0-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-bool-False-False": {
+    "id": "compact-text-bool-False-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-bool-False-True": {
+    "id": "compact-text-bool-False-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-bool-True-False": {
+    "id": "compact-text-bool-True-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-bool-True-True": {
+    "id": "compact-text-bool-True-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-text--False": {
+    "id": "compact-text-text--False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-text--True": {
+    "id": "compact-text-text--True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-fragment-None-False": {
+    "id": "compact-text-fragment-None-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      },
+      "showZero": false,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-fragment-None-True": {
+    "id": "compact-text-fragment-None-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      },
+      "showZero": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-blue": {
+    "id": "compact-color-blue",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-blue": {
+    "id": "compact-status-color-blue",
+    "kind": "badge",
+    "props": {
+      "color": "blue",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-purple": {
+    "id": "compact-color-purple",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "purple"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-purple": {
+    "id": "compact-status-color-purple",
+    "kind": "badge",
+    "props": {
+      "color": "purple",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-cyan": {
+    "id": "compact-color-cyan",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "cyan"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-cyan": {
+    "id": "compact-status-color-cyan",
+    "kind": "badge",
+    "props": {
+      "color": "cyan",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-green": {
+    "id": "compact-color-green",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "green"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-green": {
+    "id": "compact-status-color-green",
+    "kind": "badge",
+    "props": {
+      "color": "green",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-magenta": {
+    "id": "compact-color-magenta",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "magenta"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-magenta": {
+    "id": "compact-status-color-magenta",
+    "kind": "badge",
+    "props": {
+      "color": "magenta",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-pink": {
+    "id": "compact-color-pink",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-pink": {
+    "id": "compact-status-color-pink",
+    "kind": "badge",
+    "props": {
+      "color": "pink",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-red": {
+    "id": "compact-color-red",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "red"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-red": {
+    "id": "compact-status-color-red",
+    "kind": "badge",
+    "props": {
+      "color": "red",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-orange": {
+    "id": "compact-color-orange",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "orange"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-orange": {
+    "id": "compact-status-color-orange",
+    "kind": "badge",
+    "props": {
+      "color": "orange",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-yellow": {
+    "id": "compact-color-yellow",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "yellow"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-yellow": {
+    "id": "compact-status-color-yellow",
+    "kind": "badge",
+    "props": {
+      "color": "yellow",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-volcano": {
+    "id": "compact-color-volcano",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "volcano"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-volcano": {
+    "id": "compact-status-color-volcano",
+    "kind": "badge",
+    "props": {
+      "color": "volcano",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-geekblue": {
+    "id": "compact-color-geekblue",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "geekblue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-geekblue": {
+    "id": "compact-status-color-geekblue",
+    "kind": "badge",
+    "props": {
+      "color": "geekblue",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-lime": {
+    "id": "compact-color-lime",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "lime"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-lime": {
+    "id": "compact-status-color-lime",
+    "kind": "badge",
+    "props": {
+      "color": "lime",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-gold": {
+    "id": "compact-color-gold",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "gold"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-gold": {
+    "id": "compact-status-color-gold",
+    "kind": "badge",
+    "props": {
+      "color": "gold",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-blue-inverse": {
+    "id": "compact-color-blue-inverse",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-blue-inverse": {
+    "id": "compact-status-color-blue-inverse",
+    "kind": "badge",
+    "props": {
+      "color": "blue-inverse",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-#123456": {
+    "id": "compact-color-#123456",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-#123456": {
+    "id": "compact-status-color-#123456",
+    "kind": "badge",
+    "props": {
+      "color": "#123456",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-rgba(255, 0, 0, 0.4)": {
+    "id": "compact-color-rgba(255, 0, 0, 0.4)",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "rgba(255, 0, 0, 0.4)"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-rgba(255, 0, 0, 0.4)": {
+    "id": "compact-status-color-rgba(255, 0, 0, 0.4)",
+    "kind": "badge",
+    "props": {
+      "color": "rgba(255, 0, 0, 0.4)",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-": {
+    "id": "compact-color-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": ""
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-color-": {
+    "id": "compact-status-color-",
+    "kind": "badge",
+    "props": {
+      "color": "",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-size-small": {
+    "id": "compact-size-small",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "size": "small"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-offset-fraction": {
+    "id": "compact-offset-fraction",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "offset": [
+        "10.5em",
+        "20.5%"
+      ]
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-offset-status": {
+    "id": "compact-offset-status",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "text"
+      },
+      "offset": [
+        10.5,
+        20.5
+      ]
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-custom-style": {
+    "id": "compact-custom-style",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "custom"
+      },
+      "style": {
+        "color": "rgb(0, 0, 255)",
+        "marginTop": 9
+      },
+      "offset": [
+        10,
+        20
+      ]
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-border-color": {
+    "id": "compact-border-color",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 4
+      },
+      "style": {
+        "backgroundColor": "#fff",
+        "color": "#999",
+        "borderColor": "#d9d9d9",
+        "boxShadow": "1px 1px red"
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-prefix-alias-badge": {
+    "id": "compact-prefix-alias-badge",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "prefixCls": "alias-badge",
+      "scrollNumberPrefixCls": "alias-scroll"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-prefix-ant-badge": {
+    "id": "compact-prefix-ant-badge",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "prefixCls": "ant-badge",
+      "scrollNumberPrefixCls": "alias-scroll"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-context-semantic": {
+    "id": "compact-context-semantic",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "semanticFn": true,
+      "styles": {
+        "indicator": {
+          "fontSize": 17
+        }
+      },
+      "style": {
+        "fontSize": 19
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 15
+          },
+          "styles": {
+            "indicator": {
+              "fontSize": 13
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-context-clear": {
+    "id": "compact-context-clear",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 19
+          }
+        }
+      },
+      {
+        "badge": {}
+      }
+    ],
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-style": {
+    "id": "compact-status-style",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "text"
+      },
+      "style": {
+        "color": "rgb(255, 0, 0)"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0, 0, 255)"
+        }
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-style-priority": {
+    "id": "compact-color-style-priority",
+    "kind": "badge",
+    "props": {
+      "color": "#123456",
+      "styles": {
+        "indicator": {
+          "backgroundColor": "rgb(255, 0, 0)"
+        }
+      },
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-start-None": {
+    "id": "compact-ribbon-start-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-start-blue": {
+    "id": "compact-ribbon-start-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-start-pink": {
+    "id": "compact-ribbon-start-pink",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-start-blue-inverse": {
+    "id": "compact-ribbon-start-blue-inverse",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-start-#123456": {
+    "id": "compact-ribbon-start-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-end-None": {
+    "id": "compact-ribbon-end-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-end-blue": {
+    "id": "compact-ribbon-end-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-end-pink": {
+    "id": "compact-ribbon-end-pink",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-end-blue-inverse": {
+    "id": "compact-ribbon-end-blue-inverse",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-end-#123456": {
+    "id": "compact-ribbon-end-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-text-null-None": {
+    "id": "compact-ribbon-text-null-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "null"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-text-bool-False": {
+    "id": "compact-ribbon-text-bool-False",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-text-bool-True": {
+    "id": "compact-ribbon-text-bool-True",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-text-text-": {
+    "id": "compact-ribbon-text-text-",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-text-number-0": {
+    "id": "compact-ribbon-text-number-0",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-text-fragment-None": {
+    "id": "compact-ribbon-text-fragment-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-text-custom-None": {
+    "id": "compact-ribbon-text-custom-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "custom"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-style-priority": {
+    "id": "compact-ribbon-style-priority",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Styled"
+      },
+      "color": "#123456",
+      "style": {
+        "backgroundColor": "rgb(255, 0, 0)",
+        "fontSize": 19
+      },
+      "styles": {
+        "root": {
+          "padding": 3
+        },
+        "content": {
+          "color": "rgb(0, 128, 0)"
+        },
+        "indicator": {
+          "backgroundColor": "rgb(0, 0, 255)"
+        }
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-custom-prefix": {
+    "id": "compact-ribbon-custom-prefix",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Alias"
+      },
+      "prefixCls": "alias-ribbon"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-context": {
+    "id": "compact-ribbon-context",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Context"
+      },
+      "semanticFn": true,
+      "style": {
+        "fontSize": 19
+      },
+      "className": "local-indicator",
+      "rootClassName": "local-root"
+    },
+    "providers": [
+      {
+        "ribbon": {
+          "style": {
+            "fontSize": 17
+          },
+          "className": "provider-indicator",
+          "styles": {
+            "content": {
+              "color": "red"
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "rtl-count-number-5": {
+    "id": "rtl-count-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "direction": "rtl"
+  },
+  "rtl-count-number-100": {
+    "id": "rtl-count-number-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "direction": "rtl"
+  },
+  "rtl-status-processing": {
+    "id": "rtl-status-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    },
+    "direction": "rtl"
+  },
+  "rtl-ribbon-start-blue": {
+    "id": "rtl-ribbon-start-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "direction": "rtl"
+  },
+  "rtl-ribbon-end-#123456": {
+    "id": "rtl-ribbon-end-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "direction": "rtl"
+  },
+  "rtl-context-semantic": {
+    "id": "rtl-context-semantic",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "semanticFn": true,
+      "styles": {
+        "indicator": {
+          "fontSize": 17
+        }
+      },
+      "style": {
+        "fontSize": 19
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 15
+          },
+          "styles": {
+            "indicator": {
+              "fontSize": 13
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    },
+    "direction": "rtl"
+  },
+  "antprefix-count-number-5": {
+    "id": "antprefix-count-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "antPrefix": "custom"
+  },
+  "antprefix-ribbon-start-blue": {
+    "id": "antprefix-ribbon-start-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "antPrefix": "custom"
+  },
+  "token-count-number-5": {
+    "id": "token-count-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "token": {
+        "fontSize": 19,
+        "lineHeight": 2,
+        "colorError": "#123456",
+        "colorPrimary": "#8030a0"
+      },
+      "components": {
+        "Badge": {
+          "token": {
+            "indicatorHeight": 31,
+            "dotSize": 9,
+            "statusSize": 10,
+            "textFontSize": 17,
+            "paddingInline": 11
+          }
+        }
+      }
+    }
+  },
+  "token-status-processing": {
+    "id": "token-status-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    },
+    "theme": {
+      "token": {
+        "fontSize": 19,
+        "lineHeight": 2,
+        "colorError": "#123456",
+        "colorPrimary": "#8030a0"
+      },
+      "components": {
+        "Badge": {
+          "token": {
+            "indicatorHeight": 31,
+            "dotSize": 9,
+            "statusSize": 10,
+            "textFontSize": 17,
+            "paddingInline": 11
+          }
+        }
+      }
+    }
+  },
+  "token-ribbon-end-None": {
+    "id": "token-ribbon-end-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "token": {
+        "fontSize": 19,
+        "lineHeight": 2,
+        "colorError": "#123456",
+        "colorPrimary": "#8030a0"
+      },
+      "components": {
+        "Badge": {
+          "token": {
+            "indicatorHeight": 31,
+            "dotSize": 9,
+            "statusSize": 10,
+            "textFontSize": 17,
+            "paddingInline": 11
+          }
+        }
+      }
+    }
+  },
+  "default-base-empty": {
+    "id": "default-base-empty",
+    "kind": "badge",
+    "props": {},
+    "theme": {}
+  },
+  "default-text-true-plain": {
+    "id": "default-text-true-plain",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "theme": {}
+  },
+  "default-text-zero-plain": {
+    "id": "default-text-zero-plain",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true
+    },
+    "theme": {}
+  },
+  "default-status-count-success": {
+    "id": "default-status-count-success",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "status": "success"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {}
+  },
+  "default-status-children-processing": {
+    "id": "default-status-children-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {}
+  },
+  "default-status-zero-processing": {
+    "id": "default-status-zero-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "count": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "theme": {}
+  },
+  "default-ribbon-context-clear": {
+    "id": "default-ribbon-context-clear",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "clear"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "providers": [
+      {
+        "ribbon": {
+          "className": "provider-indicator",
+          "style": {
+            "fontSize": 19
+          }
+        }
+      },
+      {
+        "ribbon": {}
+      }
+    ],
+    "theme": {}
+  },
+  "default-ribbon-children-false": {
+    "id": "default-ribbon-children-false",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "ribbon"
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": false
+    },
+    "theme": {}
+  },
+  "default-root-aria": {
+    "id": "default-root-aria",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "role": "status",
+      "aria-label": "notifications",
+      "aria-live": "polite"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {}
+  },
+  "dark-base-empty": {
+    "id": "dark-base-empty",
+    "kind": "badge",
+    "props": {},
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-true-plain": {
+    "id": "dark-text-true-plain",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-text-zero-plain": {
+    "id": "dark-text-zero-plain",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-count-success": {
+    "id": "dark-status-count-success",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "status": "success"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-children-processing": {
+    "id": "dark-status-children-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-status-zero-processing": {
+    "id": "dark-status-zero-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "count": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-context-clear": {
+    "id": "dark-ribbon-context-clear",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "clear"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "providers": [
+      {
+        "ribbon": {
+          "className": "provider-indicator",
+          "style": {
+            "fontSize": 19
+          }
+        }
+      },
+      {
+        "ribbon": {}
+      }
+    ],
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-ribbon-children-false": {
+    "id": "dark-ribbon-children-false",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "ribbon"
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": false
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-root-aria": {
+    "id": "dark-root-aria",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "role": "status",
+      "aria-label": "notifications",
+      "aria-live": "polite"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "compact-base-empty": {
+    "id": "compact-base-empty",
+    "kind": "badge",
+    "props": {},
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-true-plain": {
+    "id": "compact-text-true-plain",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-text-zero-plain": {
+    "id": "compact-text-zero-plain",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-count-success": {
+    "id": "compact-status-count-success",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "status": "success"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-children-processing": {
+    "id": "compact-status-children-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-status-zero-processing": {
+    "id": "compact-status-zero-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "count": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-context-clear": {
+    "id": "compact-ribbon-context-clear",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "clear"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "providers": [
+      {
+        "ribbon": {
+          "className": "provider-indicator",
+          "style": {
+            "fontSize": 19
+          }
+        }
+      },
+      {
+        "ribbon": {}
+      }
+    ],
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-ribbon-children-false": {
+    "id": "compact-ribbon-children-false",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "ribbon"
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": false
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-root-aria": {
+    "id": "compact-root-aria",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "role": "status",
+      "aria-label": "notifications",
+      "aria-live": "polite"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "ssr-count-undefined-None": {
+    "id": "count-undefined-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "undefined"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-null-None": {
+    "id": "count-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-bool-False": {
+    "id": "count-bool-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-bool-True": {
+    "id": "count-bool-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-text-": {
+    "id": "count-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-number-0": {
+    "id": "count-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-text-0": {
+    "id": "count-text-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-number-5": {
+    "id": "count-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-number-99": {
+    "id": "count-number-99",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 99
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-number-100": {
+    "id": "count-number-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-text-100": {
+    "id": "count-text-100",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "100"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-number--1": {
+    "id": "count-number--1",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": -1
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-number-1.5": {
+    "id": "count-number-1.5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 1.5
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-text-001": {
+    "id": "count-text-001",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "001"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-text-text": {
+    "id": "count-text-text",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "text"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-text-space": {
+    "id": "count-text-space",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": " "
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-fragment-None": {
+    "id": "count-fragment-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "fragment"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-count-custom-None": {
+    "id": "count-custom-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "custom"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-zero-number-False": {
+    "id": "zero-number-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-zero-number-True": {
+    "id": "zero-number-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-zero-text-False": {
+    "id": "zero-text-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-zero-text-True": {
+    "id": "zero-text-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-zero-null-False": {
+    "id": "zero-null-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "showZero": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-zero-null-True": {
+    "id": "zero-null-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "showZero": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-dot-number-0": {
+    "id": "dot-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 0
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-dot-number-5": {
+    "id": "dot-number-5",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-dot-null-None": {
+    "id": "dot-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "null"
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-dot-text-": {
+    "id": "dot-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "text",
+        "value": ""
+      },
+      "dot": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-title-None": {
+    "id": "title-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": null
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-title-False": {
+    "id": "title-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-title-": {
+    "id": "title-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": ""
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-title-explicit": {
+    "id": "title-explicit",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 100
+      },
+      "title": "explicit"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-children-null-None": {
+    "id": "children-null-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "null"
+    }
+  },
+  "ssr-children-bool-False": {
+    "id": "children-bool-False",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": false
+    }
+  },
+  "ssr-children-bool-True": {
+    "id": "children-bool-True",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": true
+    }
+  },
+  "ssr-children-number-0": {
+    "id": "children-number-0",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "ssr-children-text-": {
+    "id": "children-text-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "text",
+      "value": ""
+    }
+  },
+  "ssr-children-fragment-None": {
+    "id": "children-fragment-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "fragment"
+    }
+  },
+  "ssr-children-box-None": {
+    "id": "children-box-None",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-success": {
+    "id": "status-success",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "success"
+      }
+    }
+  },
+  "ssr-status-processing": {
+    "id": "status-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    }
+  },
+  "ssr-status-default": {
+    "id": "status-default",
+    "kind": "badge",
+    "props": {
+      "status": "default",
+      "text": {
+        "kind": "text",
+        "value": "default"
+      }
+    }
+  },
+  "ssr-status-error": {
+    "id": "status-error",
+    "kind": "badge",
+    "props": {
+      "status": "error",
+      "text": {
+        "kind": "text",
+        "value": "error"
+      }
+    }
+  },
+  "ssr-status-warning": {
+    "id": "status-warning",
+    "kind": "badge",
+    "props": {
+      "status": "warning",
+      "text": {
+        "kind": "text",
+        "value": "warning"
+      }
+    }
+  },
+  "ssr-text-number-0-False": {
+    "id": "text-number-0-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-number-0-True": {
+    "id": "text-number-0-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-text-0-False": {
+    "id": "text-text-0-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-text-0-True": {
+    "id": "text-text-0-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "0"
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-bool-False-False": {
+    "id": "text-bool-False-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-bool-False-True": {
+    "id": "text-bool-False-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-bool-True-False": {
+    "id": "text-bool-True-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-bool-True-True": {
+    "id": "text-bool-True-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-text--False": {
+    "id": "text-text--False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-text--True": {
+    "id": "text-text--True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-fragment-None-False": {
+    "id": "text-fragment-None-False",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      },
+      "showZero": false,
+      "color": "#123456"
+    }
+  },
+  "ssr-text-fragment-None-True": {
+    "id": "text-fragment-None-True",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      },
+      "showZero": true,
+      "color": "#123456"
+    }
+  },
+  "ssr-color-blue": {
+    "id": "color-blue",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-blue": {
+    "id": "status-color-blue",
+    "kind": "badge",
+    "props": {
+      "color": "blue",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-purple": {
+    "id": "color-purple",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "purple"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-purple": {
+    "id": "status-color-purple",
+    "kind": "badge",
+    "props": {
+      "color": "purple",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-cyan": {
+    "id": "color-cyan",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "cyan"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-cyan": {
+    "id": "status-color-cyan",
+    "kind": "badge",
+    "props": {
+      "color": "cyan",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-green": {
+    "id": "color-green",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "green"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-green": {
+    "id": "status-color-green",
+    "kind": "badge",
+    "props": {
+      "color": "green",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-magenta": {
+    "id": "color-magenta",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "magenta"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-magenta": {
+    "id": "status-color-magenta",
+    "kind": "badge",
+    "props": {
+      "color": "magenta",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-pink": {
+    "id": "color-pink",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-pink": {
+    "id": "status-color-pink",
+    "kind": "badge",
+    "props": {
+      "color": "pink",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-red": {
+    "id": "color-red",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "red"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-red": {
+    "id": "status-color-red",
+    "kind": "badge",
+    "props": {
+      "color": "red",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-orange": {
+    "id": "color-orange",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "orange"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-orange": {
+    "id": "status-color-orange",
+    "kind": "badge",
+    "props": {
+      "color": "orange",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-yellow": {
+    "id": "color-yellow",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "yellow"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-yellow": {
+    "id": "status-color-yellow",
+    "kind": "badge",
+    "props": {
+      "color": "yellow",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-volcano": {
+    "id": "color-volcano",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "volcano"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-volcano": {
+    "id": "status-color-volcano",
+    "kind": "badge",
+    "props": {
+      "color": "volcano",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-geekblue": {
+    "id": "color-geekblue",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "geekblue"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-geekblue": {
+    "id": "status-color-geekblue",
+    "kind": "badge",
+    "props": {
+      "color": "geekblue",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-lime": {
+    "id": "color-lime",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "lime"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-lime": {
+    "id": "status-color-lime",
+    "kind": "badge",
+    "props": {
+      "color": "lime",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-gold": {
+    "id": "color-gold",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "gold"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-gold": {
+    "id": "status-color-gold",
+    "kind": "badge",
+    "props": {
+      "color": "gold",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-blue-inverse": {
+    "id": "color-blue-inverse",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-blue-inverse": {
+    "id": "status-color-blue-inverse",
+    "kind": "badge",
+    "props": {
+      "color": "blue-inverse",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-#123456": {
+    "id": "color-#123456",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-#123456": {
+    "id": "status-color-#123456",
+    "kind": "badge",
+    "props": {
+      "color": "#123456",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-rgba(255, 0, 0, 0.4)": {
+    "id": "color-rgba(255, 0, 0, 0.4)",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": "rgba(255, 0, 0, 0.4)"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-rgba(255, 0, 0, 0.4)": {
+    "id": "status-color-rgba(255, 0, 0, 0.4)",
+    "kind": "badge",
+    "props": {
+      "color": "rgba(255, 0, 0, 0.4)",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-color-": {
+    "id": "color-",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "color": ""
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-color-": {
+    "id": "status-color-",
+    "kind": "badge",
+    "props": {
+      "color": "",
+      "text": {
+        "kind": "text",
+        "value": "status"
+      }
+    }
+  },
+  "ssr-size-small": {
+    "id": "size-small",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "size": "small"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-offset-fraction": {
+    "id": "offset-fraction",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "offset": [
+        "10.5em",
+        "20.5%"
+      ]
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-offset-status": {
+    "id": "offset-status",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "text"
+      },
+      "offset": [
+        10.5,
+        20.5
+      ]
+    }
+  },
+  "ssr-custom-style": {
+    "id": "custom-style",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "custom"
+      },
+      "style": {
+        "color": "rgb(0, 0, 255)",
+        "marginTop": 9
+      },
+      "offset": [
+        10,
+        20
+      ]
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-border-color": {
+    "id": "border-color",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 4
+      },
+      "style": {
+        "backgroundColor": "#fff",
+        "color": "#999",
+        "borderColor": "#d9d9d9",
+        "boxShadow": "1px 1px red"
+      }
+    }
+  },
+  "ssr-prefix-alias-badge": {
+    "id": "prefix-alias-badge",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "prefixCls": "alias-badge",
+      "scrollNumberPrefixCls": "alias-scroll"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-prefix-ant-badge": {
+    "id": "prefix-ant-badge",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 12
+      },
+      "prefixCls": "ant-badge",
+      "scrollNumberPrefixCls": "alias-scroll"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-context-semantic": {
+    "id": "context-semantic",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "semanticFn": true,
+      "styles": {
+        "indicator": {
+          "fontSize": 17
+        }
+      },
+      "style": {
+        "fontSize": 19
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 15
+          },
+          "styles": {
+            "indicator": {
+              "fontSize": 13
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-context-clear": {
+    "id": "context-clear",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    },
+    "providers": [
+      {
+        "badge": {
+          "className": "provider-root",
+          "style": {
+            "fontSize": 19
+          }
+        }
+      },
+      {
+        "badge": {}
+      }
+    ]
+  },
+  "ssr-status-style": {
+    "id": "status-style",
+    "kind": "badge",
+    "props": {
+      "status": "success",
+      "text": {
+        "kind": "text",
+        "value": "text"
+      },
+      "style": {
+        "color": "rgb(255, 0, 0)"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0, 0, 255)"
+        }
+      }
+    }
+  },
+  "ssr-color-style-priority": {
+    "id": "color-style-priority",
+    "kind": "badge",
+    "props": {
+      "color": "#123456",
+      "styles": {
+        "indicator": {
+          "backgroundColor": "rgb(255, 0, 0)"
+        }
+      },
+      "count": {
+        "kind": "number",
+        "value": 5
+      }
+    }
+  },
+  "ssr-ribbon-start-None": {
+    "id": "ribbon-start-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-start-blue": {
+    "id": "ribbon-start-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-start-pink": {
+    "id": "ribbon-start-pink",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-start-blue-inverse": {
+    "id": "ribbon-start-blue-inverse",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-start-#123456": {
+    "id": "ribbon-start-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "start",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-end-None": {
+    "id": "ribbon-end-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-end-blue": {
+    "id": "ribbon-end-blue",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "blue"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-end-pink": {
+    "id": "ribbon-end-pink",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "pink"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-end-blue-inverse": {
+    "id": "ribbon-end-blue-inverse",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "blue-inverse"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-end-#123456": {
+    "id": "ribbon-end-#123456",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Ribbon"
+      },
+      "placement": "end",
+      "color": "#123456"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-text-null-None": {
+    "id": "ribbon-text-null-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "null"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-text-bool-False": {
+    "id": "ribbon-text-bool-False",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": false
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-text-bool-True": {
+    "id": "ribbon-text-bool-True",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-text-text-": {
+    "id": "ribbon-text-text-",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": ""
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-text-number-0": {
+    "id": "ribbon-text-number-0",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-text-fragment-None": {
+    "id": "ribbon-text-fragment-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "fragment"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-text-custom-None": {
+    "id": "ribbon-text-custom-None",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "custom"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-style-priority": {
+    "id": "ribbon-style-priority",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Styled"
+      },
+      "color": "#123456",
+      "style": {
+        "backgroundColor": "rgb(255, 0, 0)",
+        "fontSize": 19
+      },
+      "styles": {
+        "root": {
+          "padding": 3
+        },
+        "content": {
+          "color": "rgb(0, 128, 0)"
+        },
+        "indicator": {
+          "backgroundColor": "rgb(0, 0, 255)"
+        }
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-custom-prefix": {
+    "id": "ribbon-custom-prefix",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Alias"
+      },
+      "prefixCls": "alias-ribbon"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-ribbon-context": {
+    "id": "ribbon-context",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "Context"
+      },
+      "semanticFn": true,
+      "style": {
+        "fontSize": 19
+      },
+      "className": "local-indicator",
+      "rootClassName": "local-root"
+    },
+    "providers": [
+      {
+        "ribbon": {
+          "style": {
+            "fontSize": 17
+          },
+          "className": "provider-indicator",
+          "styles": {
+            "content": {
+              "color": "red"
+            }
+          },
+          "semanticFn": true
+        }
+      }
+    ],
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-base-empty": {
+    "id": "base-empty",
+    "kind": "badge",
+    "props": {}
+  },
+  "ssr-text-true-plain": {
+    "id": "text-true-plain",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "bool",
+        "value": true
+      }
+    }
+  },
+  "ssr-text-zero-plain": {
+    "id": "text-zero-plain",
+    "kind": "badge",
+    "props": {
+      "text": {
+        "kind": "number",
+        "value": 0
+      },
+      "showZero": true
+    }
+  },
+  "ssr-status-count-success": {
+    "id": "status-count-success",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "status": "success"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-children-processing": {
+    "id": "status-children-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "text": {
+        "kind": "text",
+        "value": "processing"
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "ssr-status-zero-processing": {
+    "id": "status-zero-processing",
+    "kind": "badge",
+    "props": {
+      "status": "processing",
+      "count": {
+        "kind": "number",
+        "value": 0
+      }
+    }
+  },
+  "ssr-ribbon-context-clear": {
+    "id": "ribbon-context-clear",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "clear"
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "providers": [
+      {
+        "ribbon": {
+          "className": "provider-indicator",
+          "style": {
+            "fontSize": 19
+          }
+        }
+      },
+      {
+        "ribbon": {}
+      }
+    ]
+  },
+  "ssr-ribbon-children-false": {
+    "id": "ribbon-children-false",
+    "kind": "ribbon",
+    "props": {
+      "text": {
+        "kind": "text",
+        "value": "ribbon"
+      }
+    },
+    "children": {
+      "kind": "bool",
+      "value": false
+    }
+  },
+  "ssr-root-aria": {
+    "id": "root-aria",
+    "kind": "badge",
+    "props": {
+      "count": {
+        "kind": "number",
+        "value": 5
+      },
+      "role": "status",
+      "aria-label": "notifications",
+      "aria-live": "polite"
+    },
+    "children": {
+      "kind": "box"
+    }
+  }
+}

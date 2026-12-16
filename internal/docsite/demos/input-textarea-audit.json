@@ -1,0 +1,2132 @@
+{
+  "format": "native-input-textarea-inputs-v2",
+  "component": "Input.TextArea",
+  "defaultValue": "TextArea73",
+  "profileMerge": "textarea shallow per patch; other fields including providers/Form/host/theme replace whole object; $undefined materializes actual JS undefined. No Go product read.",
+  "profiles": [
+    {
+      "id": "textarea-default",
+      "textarea": {}
+    },
+    {
+      "id": "textarea-empty",
+      "textarea": {
+        "defaultValue": ""
+      }
+    },
+    {
+      "id": "textarea-leading-lf",
+      "textarea": {
+        "defaultValue": "\nLeading\n"
+      }
+    },
+    {
+      "id": "textarea-crlf",
+      "textarea": {
+        "defaultValue": "A\r\nB\rC"
+      }
+    },
+    {
+      "id": "textarea-rows-one",
+      "textarea": {
+        "rows": 1
+      }
+    },
+    {
+      "id": "textarea-rows-three",
+      "textarea": {
+        "rows": 3,
+        "cols": 12
+      }
+    },
+    {
+      "id": "textarea-disabled",
+      "textarea": {
+        "disabled": true,
+        "allowClear": true
+      }
+    },
+    {
+      "id": "textarea-readonly",
+      "textarea": {
+        "readOnly": true,
+        "allowClear": true
+      }
+    },
+    {
+      "id": "textarea-disabled-explicit-false",
+      "textarea": {
+        "disabled": false
+      },
+      "providers": [
+        {
+          "componentDisabled": true
+        }
+      ]
+    },
+    {
+      "id": "textarea-clear",
+      "textarea": {
+        "allowClear": true
+      }
+    },
+    {
+      "id": "textarea-clear-disabled",
+      "textarea": {
+        "allowClear": {
+          "disabled": true
+        }
+      }
+    },
+    {
+      "id": "textarea-clear-custom",
+      "textarea": {
+        "allowClear": {
+          "clearIcon": {
+            "element": "b",
+            "children": [
+              "X"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "textarea-clear-null",
+      "textarea": {
+        "allowClear": {
+          "clearIcon": null
+        }
+      }
+    },
+    {
+      "id": "textarea-show-count",
+      "textarea": {
+        "showCount": true,
+        "maxLength": 20
+      }
+    },
+    {
+      "id": "textarea-count-show",
+      "textarea": {
+        "count": {
+          "show": true,
+          "max": 8
+        }
+      }
+    },
+    {
+      "id": "textarea-count-show-overrides",
+      "textarea": {
+        "showCount": true,
+        "count": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": "textarea-count-formatter",
+      "textarea": {
+        "count": {
+          "show": {
+            "$formatter": "fragment"
+          },
+          "strategy": {
+            "$strategy": "codepoints"
+          },
+          "max": 5
+        },
+        "defaultValue": "A😀B\nC"
+      }
+    },
+    {
+      "id": "textarea-count-zero",
+      "textarea": {
+        "count": {
+          "show": true,
+          "max": 0
+        }
+      }
+    },
+    {
+      "id": "textarea-size-small",
+      "textarea": {
+        "size": "small",
+        "allowClear": true,
+        "showCount": true
+      }
+    },
+    {
+      "id": "textarea-size-middle",
+      "textarea": {
+        "size": "middle",
+        "allowClear": true,
+        "showCount": true
+      }
+    },
+    {
+      "id": "textarea-size-large",
+      "textarea": {
+        "size": "large",
+        "allowClear": true,
+        "showCount": true
+      }
+    },
+    {
+      "id": "textarea-global-size-large",
+      "textarea": {},
+      "providers": [
+        {
+          "componentSize": "large"
+        }
+      ]
+    },
+    {
+      "id": "textarea-size-explicit-middle",
+      "textarea": {
+        "size": "middle"
+      },
+      "providers": [
+        {
+          "componentSize": "large"
+        }
+      ]
+    },
+    {
+      "id": "textarea-variant-outlined",
+      "textarea": {
+        "variant": "outlined",
+        "allowClear": true
+      }
+    },
+    {
+      "id": "textarea-variant-filled",
+      "textarea": {
+        "variant": "filled",
+        "allowClear": true
+      }
+    },
+    {
+      "id": "textarea-variant-borderless",
+      "textarea": {
+        "variant": "borderless",
+        "allowClear": true
+      }
+    },
+    {
+      "id": "textarea-variant-underlined",
+      "textarea": {
+        "variant": "underlined",
+        "allowClear": true
+      }
+    },
+    {
+      "id": "textarea-rtl-bare",
+      "textarea": {},
+      "providers": [
+        {
+          "direction": "rtl"
+        }
+      ]
+    },
+    {
+      "id": "textarea-rtl-count-clear",
+      "textarea": {
+        "showCount": true,
+        "allowClear": true
+      },
+      "providers": [
+        {
+          "direction": "rtl"
+        }
+      ]
+    },
+    {
+      "id": "textarea-custom-prefix",
+      "textarea": {
+        "prefixCls": "custom-area",
+        "allowClear": true,
+        "showCount": true
+      }
+    },
+    {
+      "id": "textarea-semantic-static",
+      "textarea": {
+        "classNames": {
+          "root": "local-root",
+          "textarea": "local-textarea",
+          "clear": "local-clear",
+          "count": "local-count"
+        },
+        "styles": {
+          "root": {
+            "backgroundColor": "rgb(245, 246, 247)",
+            "padding": "3px",
+            "borderColor": "rgb(12, 34, 56)"
+          },
+          "textarea": {
+            "color": "rgb(23, 45, 67)",
+            "padding": "7px 9px"
+          },
+          "clear": {
+            "color": "rgb(34, 56, 78)"
+          },
+          "count": {
+            "color": "rgb(45, 67, 89)"
+          }
+        },
+        "style": {
+          "borderRadius": 12
+        },
+        "allowClear": true,
+        "showCount": true
+      }
+    },
+    {
+      "id": "textarea-semantic-function",
+      "textarea": {
+        "classNames": {
+          "$semantic": "textarea-classes"
+        },
+        "styles": {
+          "$semantic": "textarea-styles"
+        },
+        "allowClear": true,
+        "showCount": true
+      }
+    },
+    {
+      "id": "textarea-provider-function",
+      "textarea": {
+        "allowClear": true,
+        "showCount": true
+      },
+      "providers": [
+        {
+          "textArea": {
+            "classNames": {
+              "$semantic": "textarea-classes"
+            },
+            "styles": {
+              "$semantic": "textarea-styles"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-semantic-layered",
+      "textarea": {
+        "allowClear": true,
+        "showCount": true,
+        "classNames": {
+          "root": "local-root",
+          "textarea": "local-textarea",
+          "clear": "local-clear",
+          "count": "local-count"
+        },
+        "styles": {
+          "root": {
+            "borderColor": "purple"
+          },
+          "textarea": {
+            "fontWeight": 600
+          }
+        },
+        "style": {
+          "backgroundColor": "rgb(235, 236, 237)"
+        }
+      },
+      "providers": [
+        {
+          "textArea": {
+            "className": "provider-area",
+            "style": {
+              "borderRadius": 6
+            },
+            "classNames": {
+              "root": "provider-root",
+              "textarea": "provider-textarea",
+              "clear": "provider-clear",
+              "count": "provider-count"
+            },
+            "styles": {
+              "root": {
+                "backgroundColor": "rgb(245, 246, 247)",
+                "padding": "3px",
+                "borderColor": "rgb(12, 34, 56)"
+              },
+              "textarea": {
+                "color": "rgb(23, 45, 67)",
+                "padding": "7px 9px"
+              },
+              "clear": {
+                "color": "rgb(34, 56, 78)"
+              },
+              "count": {
+                "color": "rgb(45, 67, 89)"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-provider-replace-empty",
+      "textarea": {},
+      "providers": [
+        {
+          "variant": "filled",
+          "textArea": {
+            "allowClear": true,
+            "autoComplete": "off",
+            "className": "outer-area"
+          }
+        },
+        {
+          "textArea": {}
+        }
+      ]
+    },
+    {
+      "id": "textarea-input-defaults-isolation",
+      "textarea": {},
+      "providers": [
+        {
+          "input": {
+            "allowClear": true,
+            "autoComplete": "off",
+            "variant": "filled",
+            "className": "must-not-input",
+            "classNames": {
+              "root": "must-not-input-root"
+            },
+            "styles": {
+              "root": {
+                "color": "red"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-provider-defaults",
+      "textarea": {},
+      "providers": [
+        {
+          "textArea": {
+            "allowClear": true,
+            "autoComplete": "off",
+            "variant": "filled",
+            "className": "area-default"
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-variant-form-precedence",
+      "textarea": {},
+      "providers": [
+        {
+          "variant": "borderless",
+          "textArea": {
+            "variant": "filled"
+          }
+        }
+      ],
+      "form": {
+        "variant": "underlined"
+      }
+    },
+    {
+      "id": "textarea-variant-local-precedence",
+      "textarea": {
+        "variant": "outlined"
+      },
+      "providers": [
+        {
+          "variant": "borderless",
+          "textArea": {
+            "variant": "filled"
+          }
+        }
+      ],
+      "form": {
+        "variant": "underlined"
+      }
+    },
+    {
+      "id": "textarea-bordered-false",
+      "textarea": {
+        "bordered": false
+      },
+      "providers": [
+        {
+          "variant": "filled"
+        }
+      ]
+    },
+    {
+      "id": "textarea-status-error",
+      "textarea": {
+        "status": "error",
+        "allowClear": true
+      }
+    },
+    {
+      "id": "textarea-status-warning",
+      "textarea": {
+        "status": "warning",
+        "showCount": true
+      }
+    },
+    {
+      "id": "textarea-form-feedback",
+      "textarea": {
+        "allowClear": true,
+        "showCount": true
+      },
+      "form": {},
+      "formItem": {
+        "hasFeedback": true,
+        "validateStatus": "error"
+      }
+    },
+    {
+      "id": "textarea-theme-dark",
+      "textarea": {
+        "allowClear": true,
+        "showCount": true,
+        "autoSize": {
+          "minRows": 2,
+          "maxRows": 4
+        }
+      },
+      "theme": [
+        "dark"
+      ]
+    },
+    {
+      "id": "textarea-theme-compact",
+      "textarea": {
+        "allowClear": true,
+        "showCount": true,
+        "autoSize": {
+          "minRows": 2,
+          "maxRows": 4
+        }
+      },
+      "theme": [
+        "compact"
+      ]
+    },
+    {
+      "id": "textarea-autosize",
+      "textarea": {
+        "autoSize": true
+      }
+    },
+    {
+      "id": "textarea-autosize-placeholder",
+      "textarea": {
+        "autoSize": true,
+        "defaultValue": "",
+        "placeholder": "Placeholder\nsecond\nthird"
+      }
+    },
+    {
+      "id": "textarea-autosize-min-max",
+      "textarea": {
+        "autoSize": {
+          "minRows": 2,
+          "maxRows": 4
+        },
+        "defaultValue": "A\nB\nC\nD\nE\nF",
+        "allowClear": true,
+        "showCount": true
+      }
+    },
+    {
+      "id": "textarea-autosize-min",
+      "textarea": {
+        "autoSize": {
+          "minRows": 3
+        }
+      }
+    },
+    {
+      "id": "textarea-autosize-max",
+      "textarea": {
+        "autoSize": {
+          "maxRows": 2
+        },
+        "defaultValue": "Long paragraph AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 "
+      }
+    },
+    {
+      "id": "textarea-autosize-fractional",
+      "textarea": {
+        "autoSize": {
+          "minRows": 1.5,
+          "maxRows": 2.5
+        },
+        "defaultValue": "A\nB\nC"
+      }
+    },
+    {
+      "id": "textarea-autosize-zero",
+      "textarea": {
+        "autoSize": {
+          "minRows": 0,
+          "maxRows": 0
+        }
+      }
+    },
+    {
+      "id": "textarea-autosize-inverted",
+      "textarea": {
+        "autoSize": {
+          "minRows": 4,
+          "maxRows": 2
+        },
+        "defaultValue": "A\nB\nC"
+      }
+    },
+    {
+      "id": "textarea-autosize-content-box",
+      "textarea": {
+        "autoSize": {
+          "minRows": 2,
+          "maxRows": 4
+        },
+        "style": {
+          "boxSizing": "content-box",
+          "padding": "5px 11px",
+          "borderWidth": 3
+        },
+        "defaultValue": "A\nB\nC"
+      }
+    },
+    {
+      "id": "textarea-autosize-border-box",
+      "textarea": {
+        "autoSize": {
+          "minRows": 2,
+          "maxRows": 4
+        },
+        "style": {
+          "boxSizing": "border-box",
+          "padding": "5px 11px",
+          "borderWidth": 3
+        },
+        "defaultValue": "A\nB\nC"
+      }
+    },
+    {
+      "id": "textarea-autosize-disabled",
+      "textarea": {
+        "autoSize": true,
+        "disabled": true
+      }
+    },
+    {
+      "id": "textarea-autosize-readonly",
+      "textarea": {
+        "autoSize": true,
+        "readOnly": true
+      }
+    },
+    {
+      "id": "textarea-wrap-off",
+      "textarea": {
+        "autoSize": true,
+        "wrap": "off",
+        "defaultValue": "Long paragraph AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 "
+      },
+      "hostWidth": 260
+    },
+    {
+      "id": "textarea-wrap-soft",
+      "textarea": {
+        "autoSize": true,
+        "wrap": "soft",
+        "defaultValue": "Long paragraph AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 "
+      },
+      "hostWidth": 260
+    },
+    {
+      "id": "textarea-resize-both-wrapped",
+      "textarea": {
+        "allowClear": true,
+        "showCount": true,
+        "style": {
+          "resize": "both",
+          "height": 100
+        }
+      }
+    },
+    {
+      "id": "textarea-hidden-autosize",
+      "textarea": {
+        "autoSize": true,
+        "hidden": true
+      }
+    },
+    {
+      "id": "textarea-form-named",
+      "textarea": {
+        "autoSize": true,
+        "allowClear": true
+      },
+      "form": {
+        "initialValues": {
+          "query": "Form73"
+        }
+      },
+      "formField": true
+    },
+    {
+      "id": "textarea-controlled-empty",
+      "textarea": {},
+      "control": "hold",
+      "initialValue": ""
+    },
+    {
+      "id": "textarea-value-number-reference",
+      "textarea": {
+        "value": 42
+      },
+      "referenceOnly": "Go string-only value API does not expose raw JS number props to resolver"
+    },
+    {
+      "id": "textarea-value-array-reference",
+      "textarea": {
+        "value": [
+          "A",
+          "B"
+        ]
+      },
+      "referenceOnly": "raw React textarea value arrays outside Go string owner"
+    },
+    {
+      "id": "textarea-value-null-reference",
+      "textarea": {
+        "value": null
+      },
+      "referenceOnly": "raw JS null value outside explicit Go null rejection"
+    },
+    {
+      "id": "textarea-dual-source-reference",
+      "textarea": {
+        "value": "Controlled73",
+        "defaultValue": "Default73"
+      },
+      "referenceOnly": "native value wins; Go current single-owner declarations reject simultaneous explicit value/default"
+    },
+    {
+      "id": "textarea-autofocus",
+      "textarea": {
+        "autoFocus": true
+      }
+    },
+    {
+      "id": "textarea-native-attributes",
+      "textarea": {
+        "name": "message",
+        "placeholder": "type73",
+        "required": true,
+        "readOnly": true,
+        "minLength": 2,
+        "maxLength": 20,
+        "rows": 3,
+        "cols": 15,
+        "wrap": "hard",
+        "autoComplete": "on",
+        "aria-label": "message-area",
+        "data-probe": "73"
+      }
+    },
+    {
+      "id": "textarea-count-graphemes",
+      "textarea": {
+        "showCount": true,
+        "count": {
+          "max": 3,
+          "strategy": {
+            "$strategy": "graphemes"
+          }
+        },
+        "defaultValue": "A👨‍👩‍👧‍👦é\n"
+      }
+    },
+    {
+      "id": "textarea-coarse-pointer",
+      "textarea": {
+        "allowClear": true,
+        "showCount": true
+      },
+      "mobile": true,
+      "hostWidth": 300
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "textarea-events",
+      "initial": {
+        "textarea": {
+          "allowClear": true,
+          "showCount": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "A😀B\nC"
+        },
+        {
+          "op": "key",
+          "key": "Enter"
+        },
+        {
+          "op": "key",
+          "key": "Enter"
+        },
+        {
+          "op": "clear"
+        },
+        {
+          "op": "blur"
+        }
+      ]
+    },
+    {
+      "id": "textarea-enter-repeat-ime",
+      "initial": {},
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "dispatch-key",
+          "key": "Enter",
+          "repeat": true
+        },
+        {
+          "op": "dispatch-key",
+          "key": "Enter",
+          "repeat": false
+        },
+        {
+          "op": "composition",
+          "type": "compositionstart",
+          "data": "中"
+        },
+        {
+          "op": "dispatch-key",
+          "key": "Enter",
+          "isComposing": false
+        },
+        {
+          "op": "dispatch-key",
+          "key": "Enter",
+          "isComposing": true
+        },
+        {
+          "op": "composition-input",
+          "value": "中😀",
+          "data": "😀"
+        },
+        {
+          "op": "composition",
+          "type": "compositionend",
+          "data": "中😀"
+        },
+        {
+          "op": "key",
+          "key": "Enter"
+        }
+      ]
+    },
+    {
+      "id": "textarea-controlled-hold",
+      "initial": {
+        "control": "hold",
+        "initialValue": "Held73",
+        "textarea": {
+          "allowClear": true,
+          "autoSize": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "A\nB\nC"
+        },
+        {
+          "op": "clear"
+        },
+        {
+          "op": "set-controlled-value",
+          "value": "Next73\nLine"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "textarea-controlled-echo",
+      "initial": {
+        "control": "echo",
+        "initialValue": "Held73",
+        "textarea": {
+          "allowClear": true,
+          "autoSize": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "A\nB\nC"
+        },
+        {
+          "op": "clear"
+        },
+        {
+          "op": "set-controlled-value",
+          "value": "Next73\nLine"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "textarea-controlled-switch",
+      "initial": {
+        "textarea": {
+          "value": "Initial73"
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "value": {
+                "$undefined": true
+              }
+            }
+          }
+        },
+        {
+          "op": "fill",
+          "value": "draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "value": "Controlled73"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "value": {
+                "$undefined": true
+              }
+            }
+          }
+        },
+        {
+          "op": "fill",
+          "value": "next draft73"
+        }
+      ]
+    },
+    {
+      "id": "textarea-clear-disabled-readonly",
+      "initial": {
+        "textarea": {
+          "allowClear": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "clear73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "readOnly": true
+            }
+          }
+        },
+        {
+          "op": "programmatic-clear"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "readOnly": false,
+              "disabled": true
+            }
+          }
+        },
+        {
+          "op": "programmatic-clear"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "disabled": false,
+              "allowClear": {
+                "disabled": true
+              }
+            }
+          }
+        },
+        {
+          "op": "programmatic-clear"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "allowClear": true
+            }
+          }
+        },
+        {
+          "op": "fill",
+          "value": "last"
+        },
+        {
+          "op": "clear"
+        }
+      ]
+    },
+    {
+      "id": "textarea-count-exceed-composition",
+      "initial": {
+        "textarea": {
+          "showCount": true,
+          "count": {
+            "max": 3,
+            "strategy": {
+              "$strategy": "codepoints"
+            },
+            "exceedFormatter": {
+              "$exceed": "codepoints"
+            }
+          },
+          "allowClear": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "A😀BC"
+        },
+        {
+          "op": "composition",
+          "type": "compositionstart",
+          "data": "中"
+        },
+        {
+          "op": "composition-input",
+          "value": "A😀中文",
+          "data": "文"
+        },
+        {
+          "op": "composition",
+          "type": "compositionend",
+          "data": "A😀中文"
+        },
+        {
+          "op": "clear"
+        }
+      ]
+    },
+    {
+      "id": "textarea-count-patch",
+      "initial": {
+        "textarea": {
+          "showCount": true,
+          "maxLength": 20
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "A😀B\nC"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "count": {
+                "show": {
+                  "$formatter": "fragment"
+                },
+                "strategy": {
+                  "$strategy": "codepoints"
+                },
+                "max": 3
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "showCount": false,
+              "count": {
+                "show": true,
+                "max": 0
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "count": {
+                "show": false
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "showCount": true,
+              "count": {
+                "$undefined": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-autosize-grow-shrink",
+      "initial": {
+        "textarea": {
+          "autoSize": true,
+          "allowClear": true,
+          "showCount": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "A\nB\nC\nD\nE"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "start"
+            }
+          ]
+        },
+        {
+          "op": "fill",
+          "value": "Long paragraph AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 "
+        },
+        {
+          "op": "clear"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "placeholder": "P\nQ\nR"
+            }
+          }
+        },
+        {
+          "op": "fill",
+          "value": "One"
+        }
+      ]
+    },
+    {
+      "id": "textarea-autosize-bounds-patch",
+      "initial": {
+        "textarea": {
+          "autoSize": {
+            "minRows": 2,
+            "maxRows": 4
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "value": "A\nB\nC\nD\nE\nF"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": {
+                "minRows": 1.5,
+                "maxRows": 2.5
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": {
+                "minRows": 0,
+                "maxRows": 0
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": false
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": {
+                "minRows": 4,
+                "maxRows": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-autosize-width",
+      "initial": {
+        "textarea": {
+          "autoSize": {
+            "minRows": 1,
+            "maxRows": 8
+          },
+          "defaultValue": "Long paragraph AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 "
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "hostWidth": 260
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "hostWidth": 480
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "hostWidth": 180
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "hostWidth": 600
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-autosize-font-theme",
+      "initial": {
+        "textarea": {
+          "autoSize": {
+            "minRows": 2,
+            "maxRows": 5
+          },
+          "defaultValue": "A\nB\nC"
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "style": {
+                "fontSize": 20,
+                "lineHeight": "30px",
+                "letterSpacing": "2px"
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "theme": [
+              "compact"
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "size": "large"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "theme": [
+              "dark"
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "style": {
+                "boxSizing": "content-box",
+                "padding": "7px 11px"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-resize-both-dirty",
+      "initial": {
+        "textarea": {
+          "allowClear": true,
+          "showCount": true,
+          "style": {
+            "resize": "both",
+            "height": 100
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "drag-resize",
+          "dx": 50,
+          "dy": 30
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "style": {
+                "resize": "both",
+                "height": 120
+              }
+            }
+          }
+        },
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "Changed73"
+        },
+        {
+          "op": "drag-resize",
+          "dx": -30,
+          "dy": 25
+        }
+      ]
+    },
+    {
+      "id": "textarea-resize-bare",
+      "initial": {
+        "textarea": {
+          "style": {
+            "resize": "both",
+            "height": 100
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "drag-resize",
+          "dx": -80,
+          "dy": 40
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "allowClear": true
+            }
+          }
+        },
+        {
+          "op": "drag-resize",
+          "dx": 30,
+          "dy": 20
+        }
+      ]
+    },
+    {
+      "id": "textarea-resize-count-show-only",
+      "initial": {
+        "textarea": {
+          "count": {
+            "show": true
+          },
+          "style": {
+            "resize": "both",
+            "height": 100
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "drag-resize",
+          "dx": -60,
+          "dy": 25
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "showCount": true
+            }
+          }
+        },
+        {
+          "op": "drag-resize",
+          "dx": 20,
+          "dy": 20
+        }
+      ]
+    },
+    {
+      "id": "textarea-hidden-show-autosize",
+      "initial": {
+        "textarea": {
+          "autoSize": true,
+          "hidden": true,
+          "defaultValue": "A\nB\nC"
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "hidden": false
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "hostHidden": true
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "hostHidden": false
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "hidden": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "hidden": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-provider-replacement",
+      "initial": {
+        "providers": [
+          {
+            "textArea": {
+              "allowClear": true,
+              "autoComplete": "off",
+              "className": "outer-area",
+              "variant": "filled"
+            }
+          },
+          {}
+        ]
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "provider draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "textArea": {
+                  "allowClear": true,
+                  "autoComplete": "off",
+                  "className": "outer-area",
+                  "variant": "filled"
+                }
+              },
+              {
+                "textArea": {}
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "variant": "borderless",
+                "textArea": {
+                  "className": "new-area",
+                  "allowClear": true
+                }
+              },
+              {
+                "textArea": {
+                  "classNames": {
+                    "root": "inner-area"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "input": {
+                  "allowClear": true,
+                  "variant": "filled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-semantic-raw-switch",
+      "initial": {
+        "textarea": {
+          "classNames": {
+            "$semantic": "textarea-classes"
+          },
+          "styles": {
+            "$semantic": "textarea-styles"
+          },
+          "showCount": true,
+          "allowClear": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "componentDisabled": true,
+                "componentSize": "large",
+                "variant": "filled"
+              }
+            ]
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "disabled": false,
+              "size": "middle",
+              "variant": "underlined"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "disabled": {
+                "$undefined": true
+              },
+              "size": {
+                "$undefined": true
+              },
+              "variant": {
+                "$undefined": true
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-variant-patch",
+      "initial": {
+        "providers": [
+          {
+            "variant": "filled"
+          }
+        ],
+        "textarea": {
+          "allowClear": true
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "value": "variant draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "form": {
+              "variant": "underlined"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "variant": "borderless"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "variant": {
+                "$undefined": true
+              },
+              "bordered": false
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "bordered": true
+            },
+            "form": {
+              "variant": {
+                "$undefined": true
+              }
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "providers": [
+              {
+                "textArea": {
+                  "variant": "filled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-topology-count-clear",
+      "initial": {},
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "topology draft73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "showCount": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "allowClear": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "showCount": false,
+              "allowClear": false
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "form": {},
+            "formItem": {
+              "hasFeedback": true,
+              "validateStatus": "warning"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "formItem": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-ref-focus-selection-scroll",
+      "initial": {
+        "textarea": {
+          "rows": 2,
+          "defaultValue": "A😀B\nC\nD\nE\nF\nG\nH"
+        }
+      },
+      "actions": [
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": true
+            }
+          ]
+        },
+        {
+          "op": "selection",
+          "start": 1,
+          "end": 4,
+          "direction": "backward"
+        },
+        {
+          "op": "scroll",
+          "top": 80,
+          "left": 0
+        },
+        {
+          "op": "ref",
+          "method": "blur",
+          "args": []
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "start"
+            }
+          ]
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "end"
+            }
+          ]
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "allowClear": true
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all",
+              "preventScroll": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "textarea-form-field",
+      "initial": {
+        "form": {
+          "initialValues": {
+            "query": "Form73"
+          }
+        },
+        "formField": true,
+        "textarea": {
+          "allowClear": true,
+          "autoSize": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "Changed73\nLine"
+        },
+        {
+          "op": "clear"
+        },
+        {
+          "op": "form-set",
+          "value": {
+            "query": "Server73\nLine"
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        },
+        {
+          "op": "form-submit"
+        }
+      ]
+    },
+    {
+      "id": "textarea-form-reset",
+      "initial": {
+        "form": {
+          "initialValues": {
+            "query": "Reset73"
+          }
+        },
+        "formField": true,
+        "textarea": {
+          "allowClear": true,
+          "autoSize": true
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "value": "Changed73\nLine"
+        },
+        {
+          "op": "focus"
+        },
+        {
+          "op": "form-reset"
+        },
+        {
+          "op": "fill",
+          "value": "Again73"
+        },
+        {
+          "op": "form-set",
+          "value": {
+            "query": "Set73"
+          }
+        },
+        {
+          "op": "form-reset"
+        }
+      ]
+    },
+    {
+      "id": "textarea-default-value-and-rows",
+      "initial": {},
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "retained73"
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "defaultValue": "NewDefault73",
+              "rows": 4
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "wrap": "off",
+              "cols": 10
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "autoSize": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "rows": 1,
+              "autoSize": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-scroll-and-patch",
+      "initial": {
+        "textarea": {
+          "rows": 2,
+          "wrap": "off",
+          "defaultValue": "Long paragraph AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 \nLong paragraph AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 \nLong paragraph AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 AntGo TextArea 中文 😀 "
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "scroll",
+          "top": 60,
+          "left": 90
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "readOnly": true
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "variant": "filled"
+            }
+          }
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "preventScroll": true
+            }
+          ]
+        },
+        {
+          "op": "scroll",
+          "top": 0,
+          "left": 0
+        }
+      ]
+    },
+    {
+      "id": "textarea-unmount-lifetime",
+      "initial": {
+        "textarea": {
+          "autoSize": true,
+          "allowClear": true
+        }
+      },
+      "actions": [
+        {
+          "op": "fill",
+          "value": "A\nB\nC"
+        },
+        {
+          "op": "unmount"
+        },
+        {
+          "op": "viewport",
+          "width": 700,
+          "height": 900
+        },
+        {
+          "op": "wait",
+          "ms": 30
+        },
+        {
+          "op": "mount-again"
+        },
+        {
+          "op": "clear"
+        }
+      ],
+      "referenceOnly": "Raw React unmount/remount lifecycle; Go destroy/mount analogue requires own API projection, helper-body lifetime retained raw"
+    },
+    {
+      "id": "textarea-hydrate-default",
+      "initial": {},
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "Hydrated73\nLine"
+        },
+        {
+          "op": "ref",
+          "method": "focus",
+          "args": [
+            {
+              "cursor": "all"
+            }
+          ]
+        }
+      ],
+      "hydrate": true
+    },
+    {
+      "id": "textarea-hydrate-leading-lf",
+      "initial": {
+        "textarea": {
+          "defaultValue": "\nA\nB",
+          "autoSize": true,
+          "allowClear": true
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "fill",
+          "value": "Hydrated73\nLong\nLines"
+        },
+        {
+          "op": "clear"
+        }
+      ],
+      "hydrate": true
+    }
+  ]
+}

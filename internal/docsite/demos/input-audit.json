@@ -1,0 +1,1074 @@
+{
+  "nativeOnly": true,
+  "host": {
+    "width": 600,
+    "fontFamily": "Courier",
+    "fontSize": 27,
+    "lineHeight": 2,
+    "color": "rgb(1,2,3)"
+  },
+  "profiles": [
+    {
+      "id": "bare-root-input-collision",
+      "input": {
+        "styles": {
+          "input": {
+            "color": "rgb(11,22,33)",
+            "backgroundColor": "rgb(200,201,202)"
+          },
+          "root": {
+            "color": "rgb(44,55,66)"
+          }
+        },
+        "style": {
+          "color": "rgb(77,88,99)"
+        }
+      }
+    },
+    {
+      "id": "affix-root-input-collision",
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "styles": {
+          "input": {
+            "color": "rgb(11,22,33)",
+            "backgroundColor": "rgb(200,201,202)"
+          },
+          "root": {
+            "color": "rgb(44,55,66)"
+          }
+        },
+        "style": {
+          "color": "rgb(77,88,99)"
+        }
+      }
+    },
+    {
+      "id": "bare-provider-root-local-input",
+      "provider": {
+        "input": {
+          "style": {
+            "color": "rgb(1,30,90)",
+            "backgroundColor": "rgb(211,212,213)"
+          }
+        }
+      },
+      "input": {
+        "styles": {
+          "input": {
+            "color": "rgb(100,40,20)",
+            "backgroundColor": "rgb(177,178,179)"
+          }
+        }
+      }
+    },
+    {
+      "id": "affix-provider-root-local-input",
+      "provider": {
+        "input": {
+          "style": {
+            "color": "rgb(1,30,90)",
+            "backgroundColor": "rgb(211,212,213)"
+          }
+        }
+      },
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "styles": {
+          "input": {
+            "color": "rgb(100,40,20)",
+            "backgroundColor": "rgb(177,178,179)"
+          }
+        }
+      }
+    },
+    {
+      "id": "six-slots-layer-order",
+      "provider": {
+        "input": {
+          "className": "provider-ordinary",
+          "classNames": {
+            "root": "provider-root",
+            "input": "provider-input",
+            "prefix": "provider-prefix",
+            "suffix": "provider-suffix",
+            "clear": "provider-clear",
+            "count": "provider-count"
+          },
+          "style": {
+            "color": "rgb(20,30,40)"
+          },
+          "styles": {
+            "root": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "1px"
+            },
+            "input": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "2px"
+            },
+            "prefix": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "3px"
+            },
+            "suffix": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "4px"
+            },
+            "clear": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "5px"
+            },
+            "count": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "6px"
+            }
+          }
+        }
+      },
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "suffix": {
+          "$node": "span",
+          "text": "S"
+        },
+        "allowClear": true,
+        "showCount": true,
+        "className": "local-ordinary",
+        "rootClassName": "local-rootclass",
+        "classNames": {
+          "root": "local-root",
+          "input": "local-input",
+          "prefix": "local-prefix",
+          "suffix": "local-suffix",
+          "clear": "local-clear",
+          "count": "local-count"
+        },
+        "styles": {
+          "root": {
+            "color": "rgb(121,122,123)",
+            "marginInlineStart": "11px"
+          },
+          "input": {
+            "color": "rgb(121,122,123)",
+            "marginInlineStart": "12px"
+          },
+          "prefix": {
+            "color": "rgb(121,122,123)",
+            "marginInlineStart": "13px"
+          },
+          "suffix": {
+            "color": "rgb(121,122,123)",
+            "marginInlineStart": "14px"
+          },
+          "clear": {
+            "color": "rgb(121,122,123)",
+            "marginInlineStart": "15px"
+          },
+          "count": {
+            "color": "rgb(121,122,123)",
+            "marginInlineStart": "16px"
+          }
+        },
+        "style": {
+          "color": "rgb(151,152,153)",
+          "borderRadius": "19px"
+        }
+      }
+    },
+    {
+      "id": "bare-root-input-class-merge",
+      "provider": {
+        "input": {
+          "className": "provider-ordinary",
+          "classNames": {
+            "root": "provider-root",
+            "input": "provider-input",
+            "prefix": "provider-prefix",
+            "suffix": "provider-suffix",
+            "clear": "provider-clear",
+            "count": "provider-count"
+          }
+        }
+      },
+      "input": {
+        "className": "local-ordinary",
+        "rootClassName": "local-rootclass",
+        "classNames": {
+          "root": "local-root",
+          "input": "local-input",
+          "prefix": "local-prefix",
+          "suffix": "local-suffix",
+          "clear": "local-clear",
+          "count": "local-count"
+        }
+      }
+    },
+    {
+      "id": "callbacks-global-filled",
+      "provider": {
+        "variant": "filled",
+        "componentSize": "large",
+        "componentDisabled": true,
+        "input": {
+          "classNames": {
+            "$callback": "provider-classes",
+            "value": {
+              "root": "provider-cb-root",
+              "input": "provider-cb-input",
+              "prefix": "provider-cb-prefix",
+              "suffix": "provider-cb-suffix",
+              "clear": "provider-cb-clear",
+              "count": "provider-cb-count"
+            }
+          },
+          "styles": {
+            "$callback": "provider-styles",
+            "value": {
+              "root": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "2px"
+              },
+              "input": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "3px"
+              },
+              "prefix": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "4px"
+              },
+              "suffix": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "5px"
+              },
+              "clear": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "6px"
+              },
+              "count": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "7px"
+              }
+            }
+          },
+          "style": {
+            "color": "rgb(10,11,12)"
+          }
+        }
+      },
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "suffix": {
+          "$node": "span",
+          "text": "S"
+        },
+        "allowClear": true,
+        "showCount": true,
+        "disabled": false,
+        "classNames": {
+          "$callback": "local-classes",
+          "value": {
+            "root": "local-cb-root",
+            "input": "local-cb-input",
+            "prefix": "local-cb-prefix",
+            "suffix": "local-cb-suffix",
+            "clear": "local-cb-clear",
+            "count": "local-cb-count"
+          }
+        },
+        "styles": {
+          "$callback": "local-styles",
+          "value": {
+            "root": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "3px"
+            },
+            "input": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "4px"
+            },
+            "prefix": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "5px"
+            },
+            "suffix": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "6px"
+            },
+            "clear": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "7px"
+            },
+            "count": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "8px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "callbacks-form-underlined",
+      "provider": {
+        "variant": "filled",
+        "componentSize": "large",
+        "componentDisabled": true,
+        "input": {
+          "classNames": {
+            "$callback": "provider-classes",
+            "value": {
+              "root": "provider-cb-root",
+              "input": "provider-cb-input",
+              "prefix": "provider-cb-prefix",
+              "suffix": "provider-cb-suffix",
+              "clear": "provider-cb-clear",
+              "count": "provider-cb-count"
+            }
+          },
+          "styles": {
+            "$callback": "provider-styles",
+            "value": {
+              "root": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "2px"
+              },
+              "input": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "3px"
+              },
+              "prefix": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "4px"
+              },
+              "suffix": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "5px"
+              },
+              "clear": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "6px"
+              },
+              "count": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "7px"
+              }
+            }
+          },
+          "style": {
+            "color": "rgb(10,11,12)"
+          }
+        }
+      },
+      "form": {
+        "variant": "underlined",
+        "size": "small"
+      },
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "suffix": {
+          "$node": "span",
+          "text": "S"
+        },
+        "allowClear": true,
+        "showCount": true,
+        "disabled": false,
+        "classNames": {
+          "$callback": "local-classes",
+          "value": {
+            "root": "local-cb-root",
+            "input": "local-cb-input",
+            "prefix": "local-cb-prefix",
+            "suffix": "local-cb-suffix",
+            "clear": "local-cb-clear",
+            "count": "local-cb-count"
+          }
+        },
+        "styles": {
+          "$callback": "local-styles",
+          "value": {
+            "root": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "3px"
+            },
+            "input": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "4px"
+            },
+            "prefix": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "5px"
+            },
+            "suffix": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "6px"
+            },
+            "clear": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "7px"
+            },
+            "count": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "8px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "callbacks-explicit-outlined",
+      "provider": {
+        "variant": "filled",
+        "componentSize": "large",
+        "componentDisabled": true,
+        "input": {
+          "classNames": {
+            "$callback": "provider-classes",
+            "value": {
+              "root": "provider-cb-root",
+              "input": "provider-cb-input",
+              "prefix": "provider-cb-prefix",
+              "suffix": "provider-cb-suffix",
+              "clear": "provider-cb-clear",
+              "count": "provider-cb-count"
+            }
+          },
+          "styles": {
+            "$callback": "provider-styles",
+            "value": {
+              "root": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "2px"
+              },
+              "input": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "3px"
+              },
+              "prefix": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "4px"
+              },
+              "suffix": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "5px"
+              },
+              "clear": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "6px"
+              },
+              "count": {
+                "color": "rgb(20,40,60)",
+                "marginInlineStart": "7px"
+              }
+            }
+          },
+          "style": {
+            "color": "rgb(10,11,12)"
+          }
+        }
+      },
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "suffix": {
+          "$node": "span",
+          "text": "S"
+        },
+        "allowClear": true,
+        "showCount": true,
+        "disabled": false,
+        "variant": "outlined",
+        "size": "small",
+        "status": "warning",
+        "classNames": {
+          "$callback": "local-classes",
+          "value": {
+            "root": "local-cb-root",
+            "input": "local-cb-input",
+            "prefix": "local-cb-prefix",
+            "suffix": "local-cb-suffix",
+            "clear": "local-cb-clear",
+            "count": "local-cb-count"
+          }
+        },
+        "styles": {
+          "$callback": "local-styles",
+          "value": {
+            "root": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "3px"
+            },
+            "input": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "4px"
+            },
+            "prefix": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "5px"
+            },
+            "suffix": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "6px"
+            },
+            "clear": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "7px"
+            },
+            "count": {
+              "color": "rgb(70,80,90)",
+              "marginInlineStart": "8px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "provider-empty-whole-object",
+      "outerProvider": {
+        "input": {
+          "className": "outer-ordinary",
+          "classNames": {
+            "root": "outer-root",
+            "input": "outer-input",
+            "prefix": "outer-prefix",
+            "suffix": "outer-suffix",
+            "clear": "outer-clear",
+            "count": "outer-count"
+          },
+          "style": {
+            "color": "rgb(12,34,56)"
+          },
+          "styles": {
+            "root": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "1px"
+            },
+            "input": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "2px"
+            },
+            "prefix": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "3px"
+            },
+            "suffix": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "4px"
+            },
+            "clear": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "5px"
+            },
+            "count": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "6px"
+            }
+          },
+          "allowClear": true
+        }
+      },
+      "provider": {
+        "input": {}
+      },
+      "input": {}
+    },
+    {
+      "id": "local-empty-semantic-keeps-provider",
+      "provider": {
+        "input": {
+          "classNames": {
+            "root": "provider-root",
+            "input": "provider-input",
+            "prefix": "provider-prefix",
+            "suffix": "provider-suffix",
+            "clear": "provider-clear",
+            "count": "provider-count"
+          },
+          "styles": {
+            "root": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "1px"
+            },
+            "input": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "2px"
+            },
+            "prefix": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "3px"
+            },
+            "suffix": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "4px"
+            },
+            "clear": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "5px"
+            },
+            "count": {
+              "color": "rgb(91,92,93)",
+              "marginInlineStart": "6px"
+            }
+          }
+        }
+      },
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "styles": {},
+        "classNames": {}
+      }
+    },
+    {
+      "id": "local-empty-string-css-clears-property",
+      "provider": {
+        "input": {
+          "styles": {
+            "root": {
+              "color": "rgb(91,92,93)",
+              "padding": "9px"
+            }
+          }
+        }
+      },
+      "input": {
+        "styles": {
+          "root": {
+            "color": "",
+            "padding": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "prefix-null",
+      "input": {
+        "prefix": null
+      }
+    },
+    {
+      "id": "prefix-false",
+      "input": {
+        "prefix": false
+      }
+    },
+    {
+      "id": "prefix-zero",
+      "input": {
+        "prefix": 0
+      }
+    },
+    {
+      "id": "prefix-empty",
+      "input": {
+        "prefix": ""
+      }
+    },
+    {
+      "id": "prefix-true",
+      "input": {
+        "prefix": true
+      }
+    },
+    {
+      "id": "prefix-fragment",
+      "input": {
+        "prefix": {
+          "$fragment": []
+        }
+      }
+    },
+    {
+      "id": "prefix-text",
+      "input": {
+        "prefix": "P"
+      }
+    },
+    {
+      "id": "suffix-zero",
+      "input": {
+        "suffix": 0
+      }
+    },
+    {
+      "id": "suffix-true",
+      "input": {
+        "suffix": true
+      }
+    },
+    {
+      "id": "suffix-fragment",
+      "input": {
+        "suffix": {
+          "$fragment": []
+        }
+      }
+    },
+    {
+      "id": "clear-empty-object-empty-value",
+      "input": {
+        "defaultValue": "",
+        "allowClear": {}
+      }
+    },
+    {
+      "id": "clear-disabled-option",
+      "input": {
+        "allowClear": {
+          "disabled": true
+        }
+      }
+    },
+    {
+      "id": "clear-readonly",
+      "input": {
+        "allowClear": true,
+        "readOnly": true
+      }
+    },
+    {
+      "id": "clear-provider-object-local-true",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            },
+            "disabled": true
+          }
+        }
+      },
+      "input": {
+        "allowClear": true
+      }
+    },
+    {
+      "id": "clear-provider-object-local-false",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            }
+          }
+        }
+      },
+      "input": {
+        "allowClear": false
+      }
+    },
+    {
+      "id": "clear-provider-disabled-local-false",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            },
+            "disabled": true
+          }
+        }
+      },
+      "input": {
+        "allowClear": {
+          "disabled": false
+        }
+      }
+    },
+    {
+      "id": "clear-icon-undefined",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            }
+          }
+        }
+      },
+      "input": {
+        "allowClear": {
+          "clearIcon": {
+            "$undefined": true
+          }
+        }
+      }
+    },
+    {
+      "id": "clear-icon-null",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            }
+          }
+        }
+      },
+      "input": {
+        "allowClear": {
+          "clearIcon": null
+        }
+      }
+    },
+    {
+      "id": "clear-icon-false",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            }
+          }
+        }
+      },
+      "input": {
+        "allowClear": {
+          "clearIcon": false
+        }
+      }
+    },
+    {
+      "id": "clear-icon-zero",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            }
+          }
+        }
+      },
+      "input": {
+        "allowClear": {
+          "clearIcon": 0
+        }
+      }
+    },
+    {
+      "id": "clear-icon-empty",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            }
+          }
+        }
+      },
+      "input": {
+        "allowClear": {
+          "clearIcon": ""
+        }
+      }
+    },
+    {
+      "id": "clear-icon-fragment",
+      "provider": {
+        "input": {
+          "allowClear": {
+            "clearIcon": {
+              "$node": "span",
+              "text": "PROVIDER"
+            }
+          }
+        }
+      },
+      "input": {
+        "allowClear": {
+          "clearIcon": {
+            "$fragment": []
+          }
+        }
+      }
+    },
+    {
+      "id": "count-emoji-unset",
+      "input": {
+        "defaultValue": "A😀B",
+        "showCount": true,
+        "maxLength": {
+          "$undefined": true
+        }
+      }
+    },
+    {
+      "id": "count-emoji-zero",
+      "input": {
+        "defaultValue": "A😀B",
+        "showCount": true,
+        "maxLength": 0
+      }
+    },
+    {
+      "id": "count-emoji-negative",
+      "input": {
+        "defaultValue": "A😀B",
+        "showCount": true,
+        "maxLength": -1
+      }
+    },
+    {
+      "id": "count-emoji-positive",
+      "input": {
+        "defaultValue": "A😀B",
+        "showCount": true,
+        "maxLength": 10
+      }
+    },
+    {
+      "id": "count-emoji-over",
+      "input": {
+        "defaultValue": "A😀B",
+        "showCount": true,
+        "maxLength": 3
+      }
+    },
+    {
+      "id": "feedback-suffix-clear",
+      "form": {
+        "variant": "underlined"
+      },
+      "feedback": {
+        "validateStatus": "error",
+        "hasFeedback": true
+      },
+      "input": {
+        "suffix": {
+          "$node": "span",
+          "text": "S"
+        },
+        "allowClear": true,
+        "showCount": true,
+        "status": "warning"
+      }
+    },
+    {
+      "id": "rtl-prefix-small-disabled",
+      "provider": {
+        "direction": "rtl",
+        "prefixCls": "native-x",
+        "componentSize": "large"
+      },
+      "input": {
+        "size": "small",
+        "disabled": true,
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "suffix": {
+          "$node": "span",
+          "text": "S"
+        },
+        "allowClear": true,
+        "showCount": true
+      }
+    },
+    {
+      "id": "dark-compact-semantic-affix",
+      "theme": [
+        "dark",
+        "compact"
+      ],
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "suffix": {
+          "$node": "span",
+          "text": "S"
+        },
+        "allowClear": true,
+        "showCount": true,
+        "styles": {
+          "root": {
+            "borderRadius": "13px"
+          },
+          "input": {
+            "fontWeight": 700
+          },
+          "clear": {
+            "color": "rgb(244,200,22)"
+          },
+          "count": {
+            "color": "rgb(100,170,210)"
+          }
+        }
+      }
+    },
+    {
+      "id": "compact-size-root-and-inner",
+      "compact": {
+        "size": "small"
+      },
+      "input": {
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "suffix": {
+          "$node": "span",
+          "text": "S"
+        },
+        "showCount": true
+      }
+    },
+    {
+      "id": "addon-root-ownership-reference",
+      "referenceOnly": "deprecated addon structure outside this phase initial mapping",
+      "input": {
+        "addonBefore": {
+          "$node": "span",
+          "text": "B"
+        },
+        "addonAfter": {
+          "$node": "span",
+          "text": "A"
+        },
+        "prefix": {
+          "$node": "span",
+          "text": "P"
+        },
+        "styles": {
+          "input": {
+            "color": "rgb(12,23,34)"
+          },
+          "root": {
+            "color": "rgb(45,56,67)"
+          }
+        },
+        "style": {
+          "backgroundColor": "rgb(220,230,240)"
+        }
+      }
+    }
+  ]
+}

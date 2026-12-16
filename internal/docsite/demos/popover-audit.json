@@ -1,0 +1,2065 @@
+{
+  "default-both": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "default"
+  },
+  "default-title-only": {
+    "title": "标题",
+    "content": null,
+    "props": {
+      "open": true
+    },
+    "theme": "default"
+  },
+  "default-content-only": {
+    "title": null,
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "default"
+  },
+  "default-empty": {
+    "title": null,
+    "content": null,
+    "props": {
+      "open": true
+    },
+    "theme": "default"
+  },
+  "default-input": {
+    "title": "标题",
+    "content": {
+      "node": "input"
+    },
+    "props": {
+      "open": true
+    },
+    "theme": "default"
+  },
+  "dark-both": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "dark"
+  },
+  "dark-title-only": {
+    "title": "标题",
+    "content": null,
+    "props": {
+      "open": true
+    },
+    "theme": "dark"
+  },
+  "dark-content-only": {
+    "title": null,
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "dark"
+  },
+  "dark-empty": {
+    "title": null,
+    "content": null,
+    "props": {
+      "open": true
+    },
+    "theme": "dark"
+  },
+  "dark-input": {
+    "title": "标题",
+    "content": {
+      "node": "input"
+    },
+    "props": {
+      "open": true
+    },
+    "theme": "dark"
+  },
+  "compact-both": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "compact"
+  },
+  "compact-title-only": {
+    "title": "标题",
+    "content": null,
+    "props": {
+      "open": true
+    },
+    "theme": "compact"
+  },
+  "compact-content-only": {
+    "title": null,
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "compact"
+  },
+  "compact-empty": {
+    "title": null,
+    "content": null,
+    "props": {
+      "open": true
+    },
+    "theme": "compact"
+  },
+  "compact-input": {
+    "title": "标题",
+    "content": {
+      "node": "input"
+    },
+    "props": {
+      "open": true
+    },
+    "theme": "compact"
+  },
+  "title-null": {
+    "title": null,
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-undefined": {
+    "title": {
+      "$undefined": true
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-false": {
+    "title": false,
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-true": {
+    "title": true,
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-empty": {
+    "title": "",
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-zero": {
+    "title": 0,
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-number": {
+    "title": 12,
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fragment": {
+    "title": {
+      "node": "fragment"
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fragment-text": {
+    "title": {
+      "node": "fragment",
+      "children": [
+        "前",
+        {
+          "node": "span",
+          "text": "后"
+        }
+      ]
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-empty-array": {
+    "title": [],
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-array-zero": {
+    "title": [
+      0
+    ],
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-opaque-empty": {
+    "title": {
+      "node": "empty-component"
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fn-null": {
+    "title": {
+      "render": null
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fn-false": {
+    "title": {
+      "render": false
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fn-true": {
+    "title": {
+      "render": true
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fn-zero": {
+    "title": {
+      "render": 0
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fn-empty": {
+    "title": {
+      "render": ""
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fn-fragment": {
+    "title": {
+      "render": {
+        "node": "fragment"
+      }
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "title-fn-text": {
+    "title": {
+      "render": "函数文本"
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "content-null": {
+    "title": "标题",
+    "content": null,
+    "props": {
+      "open": true
+    }
+  },
+  "content-undefined": {
+    "title": "标题",
+    "content": {
+      "$undefined": true
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-false": {
+    "title": "标题",
+    "content": false,
+    "props": {
+      "open": true
+    }
+  },
+  "content-true": {
+    "title": "标题",
+    "content": true,
+    "props": {
+      "open": true
+    }
+  },
+  "content-empty": {
+    "title": "标题",
+    "content": "",
+    "props": {
+      "open": true
+    }
+  },
+  "content-zero": {
+    "title": "标题",
+    "content": 0,
+    "props": {
+      "open": true
+    }
+  },
+  "content-number": {
+    "title": "标题",
+    "content": 12,
+    "props": {
+      "open": true
+    }
+  },
+  "content-fragment": {
+    "title": "标题",
+    "content": {
+      "node": "fragment"
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-fragment-text": {
+    "title": "标题",
+    "content": {
+      "node": "fragment",
+      "children": [
+        "前",
+        {
+          "node": "span",
+          "text": "后"
+        }
+      ]
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-empty-array": {
+    "title": "标题",
+    "content": [],
+    "props": {
+      "open": true
+    }
+  },
+  "content-array-zero": {
+    "title": "标题",
+    "content": [
+      0
+    ],
+    "props": {
+      "open": true
+    }
+  },
+  "content-opaque-empty": {
+    "title": "标题",
+    "content": {
+      "node": "empty-component"
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-fn-null": {
+    "title": "标题",
+    "content": {
+      "render": null
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-fn-false": {
+    "title": "标题",
+    "content": {
+      "render": false
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-fn-true": {
+    "title": "标题",
+    "content": {
+      "render": true
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-fn-zero": {
+    "title": "标题",
+    "content": {
+      "render": 0
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-fn-empty": {
+    "title": "标题",
+    "content": {
+      "render": ""
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-fn-fragment": {
+    "title": "标题",
+    "content": {
+      "render": {
+        "node": "fragment"
+      }
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "content-fn-text": {
+    "title": "标题",
+    "content": {
+      "render": "函数文本"
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "both-null": {
+    "title": null,
+    "content": null,
+    "props": {
+      "open": true
+    }
+  },
+  "both-undefined": {
+    "title": {
+      "$undefined": true
+    },
+    "content": {
+      "$undefined": true
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "both-false": {
+    "title": false,
+    "content": false,
+    "props": {
+      "open": true
+    }
+  },
+  "both-true": {
+    "title": true,
+    "content": true,
+    "props": {
+      "open": true
+    }
+  },
+  "both-empty": {
+    "title": "",
+    "content": "",
+    "props": {
+      "open": true
+    }
+  },
+  "both-zero": {
+    "title": 0,
+    "content": 0,
+    "props": {
+      "open": true
+    }
+  },
+  "both-number": {
+    "title": 12,
+    "content": 12,
+    "props": {
+      "open": true
+    }
+  },
+  "both-fragment": {
+    "title": {
+      "node": "fragment"
+    },
+    "content": {
+      "node": "fragment"
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "both-fragment-text": {
+    "title": {
+      "node": "fragment",
+      "children": [
+        "前",
+        {
+          "node": "span",
+          "text": "后"
+        }
+      ]
+    },
+    "content": {
+      "node": "fragment",
+      "children": [
+        "前",
+        {
+          "node": "span",
+          "text": "后"
+        }
+      ]
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "both-empty-array": {
+    "title": [],
+    "content": [],
+    "props": {
+      "open": true
+    }
+  },
+  "both-array-zero": {
+    "title": [
+      0
+    ],
+    "content": [
+      0
+    ],
+    "props": {
+      "open": true
+    }
+  },
+  "both-opaque-empty": {
+    "title": {
+      "node": "empty-component"
+    },
+    "content": {
+      "node": "empty-component"
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "placement-top": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "top"
+    }
+  },
+  "placement-bottom": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "bottom"
+    }
+  },
+  "placement-left": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "left"
+    }
+  },
+  "placement-right": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "right"
+    }
+  },
+  "placement-topLeft": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "topLeft"
+    }
+  },
+  "placement-topRight": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "topRight"
+    }
+  },
+  "placement-bottomLeft": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "bottomLeft"
+    }
+  },
+  "placement-bottomRight": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "bottomRight"
+    }
+  },
+  "placement-leftTop": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "leftTop"
+    }
+  },
+  "placement-leftBottom": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "leftBottom"
+    }
+  },
+  "placement-rightTop": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "rightTop"
+    }
+  },
+  "placement-rightBottom": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "rightBottom"
+    }
+  },
+  "rtl-topLeft": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "topLeft"
+    },
+    "direction": "rtl"
+  },
+  "rtl-bottomRight": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "bottomRight"
+    },
+    "direction": "rtl"
+  },
+  "rtl-leftTop": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "leftTop"
+    },
+    "direction": "rtl"
+  },
+  "rtl-rightBottom": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "rightBottom"
+    },
+    "direction": "rtl"
+  },
+  "color-pink": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "pink"
+    }
+  },
+  "color-red": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "red"
+    }
+  },
+  "color-yellow": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "yellow"
+    }
+  },
+  "color-orange": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "orange"
+    }
+  },
+  "color-cyan": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "cyan"
+    }
+  },
+  "color-green": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "green"
+    }
+  },
+  "color-blue": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "blue"
+    }
+  },
+  "color-purple": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "purple"
+    }
+  },
+  "color-geekblue": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "geekblue"
+    }
+  },
+  "color-magenta": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "magenta"
+    }
+  },
+  "color-volcano": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "volcano"
+    }
+  },
+  "color-gold": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "gold"
+    }
+  },
+  "color-lime": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "lime"
+    }
+  },
+  "color-#123456": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "#123456"
+    }
+  },
+  "color-rgba(12,34,56,0.7)": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "rgba(12,34,56,0.7)"
+    }
+  },
+  "color-var(--native-color)": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "var(--native-color)"
+    }
+  },
+  "color-transparent": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "transparent"
+    }
+  },
+  "arrow-false-top": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": false,
+      "placement": "top"
+    }
+  },
+  "arrow-false-topLeft": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": false,
+      "placement": "topLeft"
+    }
+  },
+  "arrow-true-top": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": true,
+      "placement": "top"
+    }
+  },
+  "arrow-true-topLeft": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": true,
+      "placement": "topLeft"
+    }
+  },
+  "arrow-center-top": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": {
+        "pointAtCenter": true
+      },
+      "placement": "top"
+    }
+  },
+  "arrow-center-topLeft": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": {
+        "pointAtCenter": true
+      },
+      "placement": "topLeft"
+    }
+  },
+  "arrow-not-center-top": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": {
+        "pointAtCenter": false
+      },
+      "placement": "top"
+    }
+  },
+  "arrow-not-center-topLeft": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": {
+        "pointAtCenter": false
+      },
+      "placement": "topLeft"
+    }
+  },
+  "ordinary-class-style-ignored": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "className": "ignored-local",
+      "style": {
+        "backgroundColor": "red",
+        "marginTop": 29
+      },
+      "rootClassName": "actual-root"
+    },
+    "child": {
+      "node": "button",
+      "className": "own-child",
+      "style": {
+        "color": "#123456"
+      }
+    }
+  },
+  "semantic-static": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "classNames": {
+        "root": "local-root",
+        "container": "local-container",
+        "arrow": "local-arrow",
+        "title": "local-title",
+        "content": "local-content"
+      },
+      "styles": {
+        "root": {
+          "backgroundColor": "#abcdef"
+        },
+        "container": {
+          "padding": 19,
+          "border": "2px solid red"
+        },
+        "title": {
+          "color": "#123456",
+          "fontSize": 19
+        },
+        "content": {
+          "color": "#654321",
+          "padding": 7
+        },
+        "arrow": {
+          "backgroundColor": "purple"
+        }
+      }
+    }
+  },
+  "semantic-callback-raw-open": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "semanticCallback": true
+  },
+  "semantic-callback-default-open": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": {
+        "$undefined": true
+      },
+      "defaultOpen": true
+    },
+    "semanticCallback": true
+  },
+  "semantic-priority": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "styles": {
+        "root": {
+          "backgroundColor": "blue",
+          "padding": 4
+        }
+      },
+      "overlayStyle": {
+        "background": "green",
+        "padding": 5
+      }
+    },
+    "provider": {
+      "popover": {
+        "className": "provider-class",
+        "style": {
+          "backgroundColor": "red",
+          "padding": 2
+        },
+        "styles": {
+          "root": {
+            "background": "yellow",
+            "padding": 1
+          },
+          "container": {
+            "padding": 3
+          },
+          "title": {
+            "fontWeight": 400
+          }
+        }
+      }
+    }
+  },
+  "provider-popover": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "provider": {
+      "popover": {
+        "className": "provider-class",
+        "style": {
+          "padding": 9
+        },
+        "styles": {
+          "title": {
+            "color": "#123456"
+          },
+          "content": {
+            "fontWeight": 600
+          }
+        },
+        "arrow": false,
+        "trigger": "click",
+        "mouseEnterDelay": 0.7,
+        "mouseLeaveDelay": 0.6
+      }
+    }
+  },
+  "provider-empty-reset": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "provider": {
+      "popover": {
+        "className": "provider-class",
+        "style": {
+          "padding": 29
+        },
+        "arrow": false
+      }
+    },
+    "localProvider": {
+      "popover": {}
+    }
+  },
+  "provider-tooltip-no-leak": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "provider": {
+      "tooltip": {
+        "className": "must-not-leak",
+        "style": {
+          "backgroundColor": "red"
+        },
+        "styles": {
+          "container": {
+            "padding": 99
+          }
+        },
+        "arrow": false,
+        "trigger": "click",
+        "mouseEnterDelay": 7
+      }
+    }
+  },
+  "provider-popover-arrow-local-override": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "arrow": true
+    },
+    "provider": {
+      "popover": {
+        "arrow": false
+      }
+    }
+  },
+  "overlay-inner-priority": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "styles": {
+        "container": {
+          "backgroundColor": "red",
+          "padding": 12
+        }
+      },
+      "overlayInnerStyle": {
+        "backgroundColor": "blue",
+        "padding": 17
+      },
+      "color": "#123456"
+    }
+  },
+  "root-style-order": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "styles": {
+        "root": {
+          "margin": "6px",
+          "marginTop": 8
+        }
+      },
+      "overlayStyle": {
+        "margin": "10px",
+        "marginTop": 12
+      }
+    },
+    "provider": {
+      "popover": {
+        "style": {
+          "margin": "2px",
+          "marginTop": 4
+        }
+      }
+    }
+  },
+  "wireframe-default": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "default",
+    "themeConfig": {
+      "token": {
+        "wireframe": true
+      }
+    }
+  },
+  "wireframe-dark": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "dark",
+    "themeConfig": {
+      "token": {
+        "wireframe": true
+      }
+    }
+  },
+  "wireframe-compact": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "theme": "compact",
+    "themeConfig": {
+      "token": {
+        "wireframe": true
+      }
+    }
+  },
+  "token-title-union": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "themeConfig": {
+      "components": {
+        "Popover": {
+          "titleMinWidth": "12em"
+        }
+      }
+    }
+  },
+  "token-zero-title": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "themeConfig": {
+      "components": {
+        "Popover": {
+          "titleMinWidth": 0
+        }
+      }
+    }
+  },
+  "token-padding": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "themeConfig": {
+      "components": {
+        "Popover": {
+          "innerPadding": 20,
+          "titleMarginBottom": 14,
+          "titlePadding": "2px 7px",
+          "innerContentPadding": "3px 9px"
+        }
+      }
+    }
+  },
+  "token-global-overrides": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "themeConfig": {
+      "components": {
+        "Popover": {
+          "fontSize": 19,
+          "colorText": "#654321",
+          "colorTextHeading": "#123456",
+          "borderRadiusLG": 18
+        }
+      }
+    }
+  },
+  "token-old-width": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "themeConfig": {
+      "components": {
+        "Popover": {
+          "width": 230
+        }
+      }
+    }
+  },
+  "token-old-min-width": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "themeConfig": {
+      "components": {
+        "Popover": {
+          "minWidth": 210
+        }
+      }
+    }
+  },
+  "token-zindex-zero": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "themeConfig": {
+      "components": {
+        "Popover": {
+          "zIndexPopup": 0
+        }
+      }
+    }
+  },
+  "prefix-custom-popover": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "prefixCls": "custom-popover"
+    }
+  },
+  "prefix-__ICON__": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "prefixCls": "__ICON__"
+    }
+  },
+  "prefix-r$&": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "prefixCls": "r$&"
+    }
+  },
+  "ant-prefix": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "bottomRight"
+    },
+    "provider": {
+      "prefixCls": "custom"
+    },
+    "direction": "rtl"
+  },
+  "motion-none": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "motion": {
+        "motionName": ""
+      }
+    }
+  },
+  "motion-name": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "motion": {
+        "motionName": "native-custom-motion",
+        "motionDeadline": 0,
+        "motionAppear": false
+      }
+    }
+  },
+  "zindex-explicit": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "zIndex": 1234
+    }
+  },
+  "empty-trigger-fragment": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "child": {
+      "node": "fragment",
+      "text": "Fragment"
+    }
+  },
+  "disabled-native-button": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "child": {
+      "node": "button",
+      "disabled": true
+    }
+  },
+  "content-button": {
+    "title": "标题",
+    "content": {
+      "node": "button"
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "title-svg": {
+    "title": {
+      "node": "svg"
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    }
+  },
+  "content-svg": {
+    "title": "标题",
+    "content": {
+      "node": "svg"
+    },
+    "props": {
+      "open": true
+    }
+  },
+  "custom-container": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "popupContainer": "host"
+  },
+  "provider-global-container": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "providerPopupContainer": "host"
+  },
+  "legacy-container": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "legacyContainer": "host"
+  },
+  "mobile": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "host": {
+      "width": 350,
+      "height": 500
+    },
+    "anchor": {
+      "x": 110,
+      "y": 240
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "unique-default-false": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "uniqueProvider": true
+  },
+  "unique-true-rest-override": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "unique": true
+    },
+    "uniqueProvider": true
+  },
+  "panel-both": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true
+  },
+  "panel-title-zero": {
+    "title": 0,
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true
+  },
+  "panel-title-true": {
+    "title": true,
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true
+  },
+  "panel-title-empty-array": {
+    "title": [],
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true
+  },
+  "panel-title-fragment": {
+    "title": {
+      "node": "fragment"
+    },
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true
+  },
+  "panel-title-false": {
+    "title": false,
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true
+  },
+  "panel-title-empty-string": {
+    "title": "",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true
+  },
+  "panel-ordinary": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "className": "local-ordinary",
+      "style": {
+        "backgroundColor": "red",
+        "marginTop": 29
+      },
+      "arrow": false
+    },
+    "panel": true
+  },
+  "panel-semantic-root": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "classNames": {
+        "root": "semantic-root",
+        "title": "semantic-title"
+      },
+      "styles": {
+        "root": {
+          "backgroundColor": "blue"
+        },
+        "container": {
+          "padding": 17
+        },
+        "title": {
+          "color": "#123456"
+        }
+      }
+    },
+    "panel": true
+  },
+  "panel-children-zero": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true,
+    "panelChildren": 0
+  },
+  "panel-children-false": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true,
+    "panelChildren": false
+  },
+  "panel-children-true": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true,
+    "panelChildren": true
+  },
+  "panel-children-empty-string": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true,
+    "panelChildren": ""
+  },
+  "panel-children-fragment": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true,
+    "panelChildren": {
+      "node": "fragment"
+    }
+  },
+  "panel-children-button": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "panel": true,
+    "panelChildren": {
+      "node": "button",
+      "text": "直接children"
+    }
+  },
+  "coupled-nested-title-content": {
+    "title": {
+      "node": "button",
+      "text": "标题操作"
+    },
+    "content": {
+      "node": "input"
+    },
+    "props": {
+      "open": true,
+      "placement": "bottomRight",
+      "arrow": {
+        "pointAtCenter": true
+      },
+      "color": "gold"
+    },
+    "direction": "rtl"
+  },
+  "coupled-color-semantic-wireframe": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "color": "#123456",
+      "styles": {
+        "title": {
+          "color": "white"
+        },
+        "content": {
+          "color": "yellow"
+        }
+      }
+    },
+    "theme": "dark",
+    "themeConfig": {
+      "token": {
+        "wireframe": true
+      }
+    }
+  },
+  "coupled-prefix-provider-container": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "prefixCls": "native-x",
+      "color": "cyan",
+      "placement": "rightBottom"
+    },
+    "provider": {
+      "popover": {
+        "style": {
+          "border": "3px solid red"
+        }
+      }
+    },
+    "popupContainer": "host"
+  },
+  "coupled-mobile-wireframe": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "themeConfig": {
+      "token": {
+        "wireframe": true
+      }
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "host": {
+      "width": 350
+    },
+    "anchor": {
+      "x": 110,
+      "y": 240
+    }
+  },
+  "child-null": {
+    "props": {
+      "open": true
+    },
+    "title": "标题",
+    "content": "Content",
+    "child": null
+  },
+  "child-false": {
+    "props": {
+      "open": true
+    },
+    "title": "标题",
+    "content": "Content",
+    "child": false
+  },
+  "child-true": {
+    "props": {
+      "open": true
+    },
+    "title": "标题",
+    "content": "Content",
+    "child": true
+  },
+  "child-zero": {
+    "props": {
+      "open": true
+    },
+    "title": "标题",
+    "content": "Content",
+    "child": 0
+  },
+  "child-empty": {
+    "props": {
+      "open": true
+    },
+    "title": "标题",
+    "content": "Content",
+    "child": ""
+  },
+  "panel-rtl-wireframe": {
+    "panel": true,
+    "direction": "rtl",
+    "themeConfig": {
+      "token": {
+        "wireframe": true
+      }
+    },
+    "title": "标题",
+    "content": "Content"
+  },
+  "g:edge-top": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "top"
+    },
+    "anchor": {
+      "x": 400,
+      "y": 0,
+      "fixed": true
+    }
+  },
+  "g:edge-bottom": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "bottom"
+    },
+    "anchor": {
+      "x": 400,
+      "y": 688,
+      "fixed": true
+    }
+  },
+  "g:edge-left": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "left"
+    },
+    "anchor": {
+      "x": 0,
+      "y": 300,
+      "fixed": true
+    }
+  },
+  "g:edge-right": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "right"
+    },
+    "anchor": {
+      "x": 1160,
+      "y": 300,
+      "fixed": true
+    }
+  },
+  "g:overflow-false": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": false
+    },
+    "anchor": {
+      "x": 400,
+      "y": 0,
+      "fixed": true
+    }
+  },
+  "g:overflow-number0": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": {
+        "adjustY": 0
+      }
+    },
+    "anchor": {
+      "x": 400,
+      "y": 0,
+      "fixed": true
+    }
+  },
+  "g:overflow-boolean-false": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": {
+        "adjustY": false
+      }
+    },
+    "anchor": {
+      "x": 400,
+      "y": 0,
+      "fixed": true
+    }
+  },
+  "g:overflow-shift0": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": {
+        "adjustY": false,
+        "shiftY": 0
+      }
+    },
+    "anchor": {
+      "x": 400,
+      "y": 0,
+      "fixed": true
+    }
+  },
+  "g:align-offset": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "align": {
+        "offset": [
+          10,
+          20
+        ]
+      }
+    },
+    "anchor": {
+      "x": 400,
+      "y": 300,
+      "fixed": true
+    }
+  },
+  "g:align-percent": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "align": {
+        "points": [
+          "bc",
+          "tc"
+        ],
+        "offset": [
+          "50%",
+          "25%"
+        ]
+      }
+    },
+    "anchor": {
+      "x": 400,
+      "y": 300,
+      "fixed": true
+    }
+  },
+  "g:align-center-no-class": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "align": {
+        "points": [
+          "cc",
+          "cc"
+        ],
+        "offset": [
+          "10%",
+          0
+        ]
+      }
+    },
+    "anchor": {
+      "x": 400,
+      "y": 300,
+      "fixed": true
+    }
+  },
+  "g:align-target-offset": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "align": {
+        "targetOffset": [
+          20,
+          -10
+        ]
+      }
+    },
+    "anchor": {
+      "x": 400,
+      "y": 300,
+      "fixed": true
+    }
+  },
+  "g:center-arrow": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "topLeft",
+      "arrow": {
+        "pointAtCenter": true
+      }
+    },
+    "anchor": {
+      "x": 400,
+      "y": 300,
+      "fixed": true
+    }
+  },
+  "g:rtl-corner": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true,
+      "placement": "bottomRight"
+    },
+    "direction": "rtl",
+    "anchor": {
+      "x": 1100,
+      "y": 500,
+      "fixed": true
+    }
+  },
+  "g:scaled-target-host": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "host": {
+      "style": {
+        "transform": "scale(.8)",
+        "transformOrigin": "top left"
+      }
+    }
+  },
+  "g:scaled-target-custom-container": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "popupContainer": "host",
+    "host": {
+      "style": {
+        "transform": "scale(.8)",
+        "transformOrigin": "top left"
+      }
+    }
+  },
+  "g:clipped-target-custom-container": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "popupContainer": "host",
+    "host": {
+      "width": 350,
+      "height": 300,
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "anchor": {
+      "x": 250,
+      "y": 240
+    }
+  },
+  "g:fixed-target-null-offset-parent": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "child": {
+      "node": "button",
+      "style": {
+        "position": "fixed",
+        "left": 400,
+        "top": 300
+      }
+    }
+  },
+  "g:zero-transform-target": {
+    "title": "标题",
+    "content": "Content",
+    "props": {
+      "open": true
+    },
+    "child": {
+      "node": "button",
+      "style": {
+        "transform": "scale(0)"
+      }
+    }
+  }
+}

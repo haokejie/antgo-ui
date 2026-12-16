@@ -1,0 +1,17 @@
+package breadcrumb
+
+import "github.com/haokejie/antgo-ui/internal/icons"
+
+templ template(v view) {
+ <nav {v.Attrs...}>
+  <ol>
+   for _, item := range v.Items {
+    @item
+   }
+  </ol>
+ </nav>
+}
+
+templ defaultIcon() {
+ @icons.Builtin("down",nil)
+}

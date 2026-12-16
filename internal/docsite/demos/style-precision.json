@@ -1,0 +1,173 @@
+{
+  "profiles": [
+    {
+      "component": "affix",
+      "id": "affix-original",
+      "pair": "affix-collision",
+      "style": {
+        "top": "200.03125px"
+      }
+    },
+    {
+      "component": "affix",
+      "id": "affix-collision",
+      "pair": "affix-original",
+      "style": {
+        "top": "200.03124px"
+      }
+    },
+    {
+      "component": "button",
+      "id": "button-original",
+      "pair": "button-collision",
+      "style": {
+        "top": "200.03125px"
+      }
+    },
+    {
+      "component": "button",
+      "id": "button-collision",
+      "pair": "button-original",
+      "style": {
+        "top": "200.03124px"
+      }
+    },
+    {
+      "component": "anchor",
+      "id": "anchor-original",
+      "pair": "anchor-collision",
+      "style": {
+        "top": "200.03125px"
+      }
+    },
+    {
+      "component": "anchor",
+      "id": "anchor-collision",
+      "pair": "anchor-original",
+      "style": {
+        "top": "200.03124px"
+      }
+    },
+    {
+      "component": "divider",
+      "id": "divider-original",
+      "pair": "divider-collision",
+      "style": {
+        "top": "200.03125px"
+      }
+    },
+    {
+      "component": "divider",
+      "id": "divider-collision",
+      "pair": "divider-original",
+      "style": {
+        "top": "200.03124px"
+      }
+    },
+    {
+      "component": "affix",
+      "id": "affix-clear",
+      "providerStyle": {
+        "background": "red"
+      },
+      "style": {
+        "background-color": "",
+        "top": "200.03125px"
+      }
+    },
+    {
+      "component": "button",
+      "id": "button-clear",
+      "providerStyle": {
+        "background": "red",
+        "border": "2.03125px solid red",
+        "font": "italic 700 20.03125px serif"
+      },
+      "style": {
+        "background-color": "",
+        "border-left-color": "",
+        "font-weight": "",
+        "top": "200.03125px"
+      }
+    },
+    {
+      "component": "button",
+      "id": "button-parts",
+      "providerStyles": {
+        "content": {
+          "font": "italic 700 20.03125px serif"
+        },
+        "icon": {
+          "padding": "2.03125px"
+        }
+      },
+      "style": {
+        "top": "200.03125px"
+      },
+      "styles": {
+        "content": {
+          "font-weight": "",
+          "position": "relative",
+          "top": "0.03125px"
+        },
+        "icon": {
+          "padding-left": "",
+          "position": "relative",
+          "top": "0.03125px"
+        }
+      }
+    },
+    {
+      "component": "divider",
+      "id": "divider-clear",
+      "providerStyle": {
+        "border": "2.03125px solid red"
+      },
+      "providerStyles": {
+        "content": {
+          "font": "italic 700 20.03125px serif"
+        }
+      },
+      "style": {
+        "border-left-color": "",
+        "top": "200.03125px"
+      },
+      "styles": {
+        "content": {
+          "font-weight": "",
+          "position": "relative",
+          "top": "0.03125px"
+        }
+      }
+    },
+    {
+      "component": "textarea",
+      "id": "textarea-original",
+      "pair": "textarea-collision",
+      "style": {
+        "top": "200.03125px"
+      }
+    },
+    {
+      "component": "textarea",
+      "id": "textarea-collision",
+      "pair": "textarea-original",
+      "style": {
+        "top": "200.03124px"
+      }
+    },
+    {
+      "component": "textarea",
+      "id": "textarea-clear",
+      "providerStyle": {
+        "border": "2.03125px solid red",
+        "font": "italic 700 20.03125px serif"
+      },
+      "style": {
+        "border-left-color": "",
+        "font-weight": "",
+        "top": "200.03125px"
+      }
+    }
+  ]
+}

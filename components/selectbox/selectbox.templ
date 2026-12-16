@@ -1,0 +1,168 @@
+package selectbox
+
+import "fmt"
+import "github.com/haokejie/antgo-ui/internal/icons"
+
+templ template(v view) {
+ if v.Components.Root != nil {
+  @v.nativeRoot()
+ } else {
+  <div {v.rootAttrs()...}>@templateBody(v)</div>
+ }
+}
+
+templ templateBody(v view) {
+  if v.RendererBanks != nil {
+   @v.RendererBanks
+  }
+  for _, source := range v.Prepared {
+   <template data-antgo-select-source={source.ID} data-antgo-select-source-role={source.Role}>@source.Body</template>
+  }
+  if v.BasePopup != nil {
+   <template data-antgo-part="select-base-popup">@v.BasePopup</template>
+  }
+  for _, source := range v.Presentation.Sources {
+   <template data-antgo-select-slot-source={source.Key} data-antgo-select-slot-id={source.ID}>@source.Body</template>
+  }
+  <template data-antgo-part="select-down-icon">@icons.Builtin("down", templ.Attributes{})</template>
+  if v.HasFeedback&&v.FeedbackInitial=="" {
+   @selectFeedback(v)
+  }
+
+  if v.PrefixVisible {
+   <div class={v.Prefix+"-prefix",v.Semantics.ClassNames["prefix"]} data-antgo-part="select-prefix" data-antgo-semantic-part="prefix" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes("prefix")...}>@v.Presentation.Bodies["prefix"]</div>
+  }
+  <div class={v.Prefix+"-content",templ.KV(v.Prefix+"-content-has-value",!v.Multiple&&len(v.Selection)>0&&v.Selection[0].HasValue),templ.KV(v.Prefix+"-content-has-search-value",!v.Multiple&&v.InputValue!=""),templ.KV(v.Prefix+"-content-has-option-style",!v.Multiple&&len(v.Selection)>0&&v.Selection[0].Styled),v.Semantics.ClassNames["content"]} data-antgo-part="select-content" data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID} {v.contentAttributes()...} if !v.Multiple&&len(v.Selection)>0&&!v.Selection[0].Styled&&v.Selection[0].RenderKey!="" { data-antgo-select-render-key={v.Selection[0].RenderKey} }>
+   if v.Multiple {
+    @selectMultiplePlaceholder(v)
+    @selectTags(v)
+    @selectRest(v)
+    @selectInputHolder(v)
+   } else {
+    @selectSingleValue(v)
+    @selectInput(v)
+   }
+  </div>
+  if v.SuffixVisible {
+   <div class={v.Prefix+"-suffix",templ.KV(v.Prefix+"-suffix-loading",v.Loading),v.Semantics.ClassNames["suffix"]} data-antgo-part="select-suffix" data-antgo-semantic-part="suffix" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes(v.SuffixKey)...}>
+    if v.SuffixContent {
+     if v.SuffixKey=="down" && v.Presentation.Slots["down"].Kind=="undefined" {
+      @icons.Builtin("down", templ.Attributes{})
+     } else {
+      @v.Presentation.Bodies[v.SuffixKey]
+     }
+    }
+    if v.HasFeedback&&v.FeedbackInitial!="" {
+     @selectFeedback(v)
+    }
+   </div>
+  }
+  if v.AllowClear {
+   <button type="button" aria-label={v.ClearLabel} class={v.Prefix+"-clear",v.Semantics.ClassNames["clear"]} data-antgo-part="select-clear" data-antgo-semantic-part="clear" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes("clear")...}>@v.Presentation.Bodies["clear"]</button>
+  }
+}
+
+templ selectInput(v view) {
+ if v.CustomInput != nil {
+  @v.CustomInput
+ } else if v.Components.Input != nil {
+  @v.nativeInput()
+ } else {
+  <input {v.inputAttrs()...}/>
+ }
+}
+templ selectPlaceholder(v view) {
+ <div class={v.Prefix+"-placeholder",v.Semantics.ClassNames["placeholder"]} data-antgo-part="select-placeholder" data-antgo-select-placeholder-hidden={fmt.Sprint(v.InputValue!="")} data-antgo-semantic-part="placeholder" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes("placeholder")...}>@v.Presentation.Bodies["placeholder"]</div>
+}
+
+// Component boundaries preserve native text without trimming caller content.
+templ selectMultiplePlaceholder(v view) {
+    if len(v.Selection)==0&&v.RestEmpty&&v.InputValue=="" {
+     <div class={v.Prefix+"-content-item",v.Prefix+"-content-item-prefix"} data-antgo-part="select-placeholder-holder" {v.initialOverflow("prefix")...}>@selectPlaceholder(v)</div>
+    }
+}
+templ selectTags(v view) {
+ for _,item:=range v.Selection {
+ @selectTag(v,item)
+ }
+}
+templ selectTag(v view,item selectedLabel) {
+     <div class={v.Prefix+"-content-item"} data-antgo-select-tag={string(item.Value)}>
+      if v.RendererTag {
+       <span data-antgo-select-custom-tag="" data-antgo-select-render-key={item.RenderKey} {selectionAttributes(item.ContentID)...}>@item.TagContent</span>
+      } else {
+      <span class={v.Prefix+"-selection-item",templ.KV(v.Prefix+"-selection-item-disabled",item.Disabled),v.Semantics.ClassNames["item"]} {titleAttributes(item.Title,item.TitleSet)...} data-antgo-semantic-part="item" data-antgo-semantic-part-owner={v.ID}>
+       @selectTagLabel(v,item)
+       @selectTagRemove(v,item)
+      </span>
+      }
+     </div>
+}
+templ selectTagLabel(v view,item selectedLabel) {
+       <span class={v.Prefix+"-selection-item-content",v.Semantics.ClassNames["itemContent"]} data-antgo-semantic-part="itemContent" data-antgo-semantic-part-owner={v.ID} {selectionAttributes(item.ContentID)...} if item.RenderKey!="" { data-antgo-select-render-key={item.RenderKey} }>
+        if item.Content != nil {
+         @item.Content
+        } else {
+         {item.Text}
+        }
+       </span>
+}
+templ selectTagRemove(v view,item selectedLabel) {
+       if !v.Disabled&&!item.Disabled {
+        <span class={v.Prefix+"-selection-item-remove",v.Semantics.ClassNames["itemRemove"]} unselectable="on" aria-hidden="true" data-antgo-select-remove={string(item.Value)} data-antgo-semantic-part="itemRemove" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes("remove")...}>@v.Presentation.Bodies["remove"]</span>
+       }
+}
+templ selectRest(v view) {
+    if v.ShowRest {
+     <div class={v.Prefix+"-content-item",v.Prefix+"-content-item-rest"} data-antgo-part="select-rest" {v.initialOverflow("rest")...} if v.ResponsiveRest { aria-hidden="true" }>
+      if !v.RestEmpty {
+       if v.RendererTag {
+        <span data-antgo-select-custom-tag="" data-antgo-select-render-key="rest">@v.RendererRest</span>
+       } else {
+       <span class={v.Prefix+"-selection-item",v.Semantics.ClassNames["item"]} {titleAttributes(v.RestTitle,v.RestTitleSet)...} data-antgo-semantic-part="item" data-antgo-semantic-part-owner={v.ID}>
+        <span class={v.Prefix+"-selection-item-content",v.Semantics.ClassNames["itemContent"]} data-antgo-part="select-rest-content" data-antgo-semantic-part="itemContent" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes("rest")...} if v.RendererRest!=nil { data-antgo-select-render-key="rest" }>
+         if v.RendererRest!=nil {
+          @v.RendererRest
+         } else if v.RestText!="" {
+          {v.RestText}
+         } else {
+          @v.Presentation.Bodies["rest"]
+         }
+        </span>
+       </span>
+       }
+      }
+     </div>
+    }
+}
+templ selectInputHolder(v view) {
+    <div class={v.Prefix+"-content-item",v.Prefix+"-content-item-suffix"} data-antgo-part="select-input-holder" {v.initialOverflow("suffix")...}>@selectInput(v)</div>}
+templ selectSingleValue(v view) {
+ if v.CustomInput == nil {
+    if len(v.Selection)>0 {
+     if v.Selection[0].Styled {
+      <div class={v.Prefix+"-content-value",v.Selection[0].Class} {titleAttributes(v.Selection[0].Title,v.Selection[0].TitleSet)...} data-antgo-part="select-value" data-antgo-select-owner={v.ID} data-antgo-select-value-style={v.Selection[0].StyleKey} data-antgo-select-value-hidden={fmt.Sprint(v.InputValue!=""&&!v.Selection[0].OwnVisibility)} {selectionAttributes(v.Selection[0].ContentID)...} if v.Selection[0].RenderKey!="" { data-antgo-select-render-key={v.Selection[0].RenderKey} }>
+       if v.Selection[0].Content != nil {
+        @v.Selection[0].Content
+       } else {
+        {v.Selection[0].Text}
+       }
+      </div>
+     } else if v.Selection[0].RenderKey!="" {
+      @v.Selection[0].Content
+     } else if v.Selection[0].Content != nil {
+      <span data-antgo-select-custom-selection={v.Selection[0].ContentID}>@v.Selection[0].Content</span>
+     } else {
+      {v.Selection[0].Text}
+     }
+    } else {
+     @selectPlaceholder(v)
+    }
+ }
+}
+
+// An inactive transport carrier is parked with the other prepared root nodes,
+// so it cannot change native suffix/root :last-child selectors.
+templ selectFeedback(v view) {
+ <span data-antgo-part="form-feedback" data-antgo-feedback-owner={v.FeedbackOwner} aria-hidden="true" inert?={v.FeedbackInitial==""} hidden?={v.FeedbackInitial==""}>@v.Feedback</span>
+}

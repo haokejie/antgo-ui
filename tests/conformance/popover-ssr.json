@@ -1,0 +1,4053 @@
+{
+  "nativeOnly": true,
+  "productExecuted": false,
+  "count": 170,
+  "cases": [
+    {
+      "id": "default-both",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "default"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "default-title-only",
+      "input": {
+        "title": "标题",
+        "content": null,
+        "props": {
+          "open": true
+        },
+        "theme": "default"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "default-content-only",
+      "input": {
+        "title": null,
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "default"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "default-empty",
+      "input": {
+        "title": null,
+        "content": null,
+        "props": {
+          "open": true
+        },
+        "theme": "default"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "default-input",
+      "input": {
+        "title": "标题",
+        "content": {
+          "node": "input"
+        },
+        "props": {
+          "open": true
+        },
+        "theme": "default"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "dark-both",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "dark"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "dark-title-only",
+      "input": {
+        "title": "标题",
+        "content": null,
+        "props": {
+          "open": true
+        },
+        "theme": "dark"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "dark-content-only",
+      "input": {
+        "title": null,
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "dark"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "dark-empty",
+      "input": {
+        "title": null,
+        "content": null,
+        "props": {
+          "open": true
+        },
+        "theme": "dark"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "dark-input",
+      "input": {
+        "title": "标题",
+        "content": {
+          "node": "input"
+        },
+        "props": {
+          "open": true
+        },
+        "theme": "dark"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "compact-both",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "compact"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "compact-title-only",
+      "input": {
+        "title": "标题",
+        "content": null,
+        "props": {
+          "open": true
+        },
+        "theme": "compact"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "compact-content-only",
+      "input": {
+        "title": null,
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "compact"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "compact-empty",
+      "input": {
+        "title": null,
+        "content": null,
+        "props": {
+          "open": true
+        },
+        "theme": "compact"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "compact-input",
+      "input": {
+        "title": "标题",
+        "content": {
+          "node": "input"
+        },
+        "props": {
+          "open": true
+        },
+        "theme": "compact"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-null",
+      "input": {
+        "title": null,
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-undefined",
+      "input": {
+        "title": {
+          "$undefined": true
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-false",
+      "input": {
+        "title": false,
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-true",
+      "input": {
+        "title": true,
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-empty",
+      "input": {
+        "title": "",
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-zero",
+      "input": {
+        "title": 0,
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-number",
+      "input": {
+        "title": 12,
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fragment",
+      "input": {
+        "title": {
+          "node": "fragment"
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fragment-text",
+      "input": {
+        "title": {
+          "node": "fragment",
+          "children": [
+            "前",
+            {
+              "node": "span",
+              "text": "后"
+            }
+          ]
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-empty-array",
+      "input": {
+        "title": [],
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-array-zero",
+      "input": {
+        "title": [
+          0
+        ],
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-opaque-empty",
+      "input": {
+        "title": {
+          "node": "empty-component"
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fn-null",
+      "input": {
+        "title": {
+          "render": null
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "title",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fn-false",
+      "input": {
+        "title": {
+          "render": false
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "title",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fn-true",
+      "input": {
+        "title": {
+          "render": true
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "title",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fn-zero",
+      "input": {
+        "title": {
+          "render": 0
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "title",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fn-empty",
+      "input": {
+        "title": {
+          "render": ""
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "title",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fn-fragment",
+      "input": {
+        "title": {
+          "render": {
+            "node": "fragment"
+          }
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "title",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-fn-text",
+      "input": {
+        "title": {
+          "render": "函数文本"
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "title",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-null",
+      "input": {
+        "title": "标题",
+        "content": null,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-undefined",
+      "input": {
+        "title": "标题",
+        "content": {
+          "$undefined": true
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-false",
+      "input": {
+        "title": "标题",
+        "content": false,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-true",
+      "input": {
+        "title": "标题",
+        "content": true,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-empty",
+      "input": {
+        "title": "标题",
+        "content": "",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-zero",
+      "input": {
+        "title": "标题",
+        "content": 0,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-number",
+      "input": {
+        "title": "标题",
+        "content": 12,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fragment",
+      "input": {
+        "title": "标题",
+        "content": {
+          "node": "fragment"
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fragment-text",
+      "input": {
+        "title": "标题",
+        "content": {
+          "node": "fragment",
+          "children": [
+            "前",
+            {
+              "node": "span",
+              "text": "后"
+            }
+          ]
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-empty-array",
+      "input": {
+        "title": "标题",
+        "content": [],
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-array-zero",
+      "input": {
+        "title": "标题",
+        "content": [
+          0
+        ],
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-opaque-empty",
+      "input": {
+        "title": "标题",
+        "content": {
+          "node": "empty-component"
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fn-null",
+      "input": {
+        "title": "标题",
+        "content": {
+          "render": null
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "content",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fn-false",
+      "input": {
+        "title": "标题",
+        "content": {
+          "render": false
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "content",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fn-true",
+      "input": {
+        "title": "标题",
+        "content": {
+          "render": true
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "content",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fn-zero",
+      "input": {
+        "title": "标题",
+        "content": {
+          "render": 0
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "content",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fn-empty",
+      "input": {
+        "title": "标题",
+        "content": {
+          "render": ""
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "content",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fn-fragment",
+      "input": {
+        "title": "标题",
+        "content": {
+          "render": {
+            "node": "fragment"
+          }
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "content",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-fn-text",
+      "input": {
+        "title": "标题",
+        "content": {
+          "render": "函数文本"
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [
+          {
+            "slot": "content",
+            "at": "renderFunction"
+          }
+        ],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-null",
+      "input": {
+        "title": null,
+        "content": null,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-undefined",
+      "input": {
+        "title": {
+          "$undefined": true
+        },
+        "content": {
+          "$undefined": true
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-false",
+      "input": {
+        "title": false,
+        "content": false,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-true",
+      "input": {
+        "title": true,
+        "content": true,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-empty",
+      "input": {
+        "title": "",
+        "content": "",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-zero",
+      "input": {
+        "title": 0,
+        "content": 0,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-number",
+      "input": {
+        "title": 12,
+        "content": 12,
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-fragment",
+      "input": {
+        "title": {
+          "node": "fragment"
+        },
+        "content": {
+          "node": "fragment"
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-fragment-text",
+      "input": {
+        "title": {
+          "node": "fragment",
+          "children": [
+            "前",
+            {
+              "node": "span",
+              "text": "后"
+            }
+          ]
+        },
+        "content": {
+          "node": "fragment",
+          "children": [
+            "前",
+            {
+              "node": "span",
+              "text": "后"
+            }
+          ]
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-empty-array",
+      "input": {
+        "title": [],
+        "content": [],
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-array-zero",
+      "input": {
+        "title": [
+          0
+        ],
+        "content": [
+          0
+        ],
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "both-opaque-empty",
+      "input": {
+        "title": {
+          "node": "empty-component"
+        },
+        "content": {
+          "node": "empty-component"
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-top",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "top"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-bottom",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "bottom"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-left",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "left"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-right",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "right"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-topLeft",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "topLeft"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-topRight",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "topRight"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-bottomLeft",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "bottomLeft"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-bottomRight",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "bottomRight"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-leftTop",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "leftTop"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-leftBottom",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "leftBottom"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-rightTop",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "rightTop"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "placement-rightBottom",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "rightBottom"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "rtl-topLeft",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "topLeft"
+        },
+        "direction": "rtl"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "rtl-bottomRight",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "bottomRight"
+        },
+        "direction": "rtl"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "rtl-leftTop",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "leftTop"
+        },
+        "direction": "rtl"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "rtl-rightBottom",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "rightBottom"
+        },
+        "direction": "rtl"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-pink",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "pink"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-red",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "red"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-yellow",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "yellow"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-orange",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "orange"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-cyan",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "cyan"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-green",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "green"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-blue",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "blue"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-purple",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "purple"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-geekblue",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "geekblue"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-magenta",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "magenta"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-volcano",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "volcano"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-gold",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "gold"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-lime",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "lime"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-#123456",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "#123456"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-rgba(12,34,56,0.7)",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "rgba(12,34,56,0.7)"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-var(--native-color)",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "var(--native-color)"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "color-transparent",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "transparent"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "arrow-false-top",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": false,
+          "placement": "top"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "arrow-false-topLeft",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": false,
+          "placement": "topLeft"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "arrow-true-top",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": true,
+          "placement": "top"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "arrow-true-topLeft",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": true,
+          "placement": "topLeft"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "arrow-center-top",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": {
+            "pointAtCenter": true
+          },
+          "placement": "top"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "arrow-center-topLeft",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": {
+            "pointAtCenter": true
+          },
+          "placement": "topLeft"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "arrow-not-center-top",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": {
+            "pointAtCenter": false
+          },
+          "placement": "top"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "arrow-not-center-topLeft",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": {
+            "pointAtCenter": false
+          },
+          "placement": "topLeft"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "ordinary-class-style-ignored",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "className": "ignored-local",
+          "style": {
+            "backgroundColor": "red",
+            "marginTop": 29
+          },
+          "rootClassName": "actual-root"
+        },
+        "child": {
+          "node": "button",
+          "className": "own-child",
+          "style": {
+            "color": "#123456"
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier;color:#123456\" class=\"own-child ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "semantic-static",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "classNames": {
+            "root": "local-root",
+            "container": "local-container",
+            "arrow": "local-arrow",
+            "title": "local-title",
+            "content": "local-content"
+          },
+          "styles": {
+            "root": {
+              "backgroundColor": "#abcdef"
+            },
+            "container": {
+              "padding": 19,
+              "border": "2px solid red"
+            },
+            "title": {
+              "color": "#123456",
+              "fontSize": 19
+            },
+            "content": {
+              "color": "#654321",
+              "padding": 7
+            },
+            "arrow": {
+              "backgroundColor": "purple"
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "semantic-callback-raw-open",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "semanticCallback": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [
+          {
+            "kind": "classNames",
+            "props": {
+              "open": {
+                "present": true,
+                "value": true
+              },
+              "defaultOpen": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "title": {
+                "present": true,
+                "value": "标题"
+              },
+              "content": {
+                "present": true,
+                "value": "Content"
+              },
+              "placement": {
+                "present": true,
+                "value": "top"
+              },
+              "trigger": {
+                "present": true,
+                "value": "hover"
+              },
+              "mouseEnterDelay": {
+                "present": true,
+                "value": 0.1
+              },
+              "mouseLeaveDelay": {
+                "present": true,
+                "value": 0.1
+              },
+              "overlayStyle": {
+                "present": true,
+                "value": {}
+              },
+              "classNames": {
+                "present": true,
+                "value": {
+                  "$function": true
+                }
+              },
+              "styles": {
+                "present": true,
+                "value": {
+                  "$function": true
+                }
+              },
+              "arrow": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "fresh": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "color": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "unique": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "motion": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              }
+            }
+          },
+          {
+            "kind": "styles",
+            "props": {
+              "open": {
+                "present": true,
+                "value": true
+              },
+              "defaultOpen": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "title": {
+                "present": true,
+                "value": "标题"
+              },
+              "content": {
+                "present": true,
+                "value": "Content"
+              },
+              "placement": {
+                "present": true,
+                "value": "top"
+              },
+              "trigger": {
+                "present": true,
+                "value": "hover"
+              },
+              "mouseEnterDelay": {
+                "present": true,
+                "value": 0.1
+              },
+              "mouseLeaveDelay": {
+                "present": true,
+                "value": 0.1
+              },
+              "overlayStyle": {
+                "present": true,
+                "value": {}
+              },
+              "classNames": {
+                "present": true,
+                "value": {
+                  "$function": true
+                }
+              },
+              "styles": {
+                "present": true,
+                "value": {
+                  "$function": true
+                }
+              },
+              "arrow": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "fresh": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "color": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "unique": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "motion": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              }
+            }
+          }
+        ],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "semantic-callback-default-open",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": {
+            "$undefined": true
+          },
+          "defaultOpen": true
+        },
+        "semanticCallback": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [
+          {
+            "kind": "classNames",
+            "props": {
+              "open": {
+                "present": true,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "defaultOpen": {
+                "present": true,
+                "value": true
+              },
+              "title": {
+                "present": true,
+                "value": "标题"
+              },
+              "content": {
+                "present": true,
+                "value": "Content"
+              },
+              "placement": {
+                "present": true,
+                "value": "top"
+              },
+              "trigger": {
+                "present": true,
+                "value": "hover"
+              },
+              "mouseEnterDelay": {
+                "present": true,
+                "value": 0.1
+              },
+              "mouseLeaveDelay": {
+                "present": true,
+                "value": 0.1
+              },
+              "overlayStyle": {
+                "present": true,
+                "value": {}
+              },
+              "classNames": {
+                "present": true,
+                "value": {
+                  "$function": true
+                }
+              },
+              "styles": {
+                "present": true,
+                "value": {
+                  "$function": true
+                }
+              },
+              "arrow": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "fresh": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "color": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "unique": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "motion": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              }
+            }
+          },
+          {
+            "kind": "styles",
+            "props": {
+              "open": {
+                "present": true,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "defaultOpen": {
+                "present": true,
+                "value": true
+              },
+              "title": {
+                "present": true,
+                "value": "标题"
+              },
+              "content": {
+                "present": true,
+                "value": "Content"
+              },
+              "placement": {
+                "present": true,
+                "value": "top"
+              },
+              "trigger": {
+                "present": true,
+                "value": "hover"
+              },
+              "mouseEnterDelay": {
+                "present": true,
+                "value": 0.1
+              },
+              "mouseLeaveDelay": {
+                "present": true,
+                "value": 0.1
+              },
+              "overlayStyle": {
+                "present": true,
+                "value": {}
+              },
+              "classNames": {
+                "present": true,
+                "value": {
+                  "$function": true
+                }
+              },
+              "styles": {
+                "present": true,
+                "value": {
+                  "$function": true
+                }
+              },
+              "arrow": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "fresh": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "color": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "unique": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              },
+              "motion": {
+                "present": false,
+                "value": {
+                  "$undefined": true
+                }
+              }
+            }
+          }
+        ],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "semantic-priority",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "styles": {
+            "root": {
+              "backgroundColor": "blue",
+              "padding": 4
+            }
+          },
+          "overlayStyle": {
+            "background": "green",
+            "padding": 5
+          }
+        },
+        "provider": {
+          "popover": {
+            "className": "provider-class",
+            "style": {
+              "backgroundColor": "red",
+              "padding": 2
+            },
+            "styles": {
+              "root": {
+                "background": "yellow",
+                "padding": 1
+              },
+              "container": {
+                "padding": 3
+              },
+              "title": {
+                "fontWeight": 400
+              }
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "provider-popover",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "provider": {
+          "popover": {
+            "className": "provider-class",
+            "style": {
+              "padding": 9
+            },
+            "styles": {
+              "title": {
+                "color": "#123456"
+              },
+              "content": {
+                "fontWeight": 600
+              }
+            },
+            "arrow": false,
+            "trigger": "click",
+            "mouseEnterDelay": 0.7,
+            "mouseLeaveDelay": 0.6
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "provider-empty-reset",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "provider": {
+          "popover": {
+            "className": "provider-class",
+            "style": {
+              "padding": 29
+            },
+            "arrow": false
+          }
+        },
+        "localProvider": {
+          "popover": {}
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "provider-tooltip-no-leak",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "provider": {
+          "tooltip": {
+            "className": "must-not-leak",
+            "style": {
+              "backgroundColor": "red"
+            },
+            "styles": {
+              "container": {
+                "padding": 99
+              }
+            },
+            "arrow": false,
+            "trigger": "click",
+            "mouseEnterDelay": 7
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "provider-popover-arrow-local-override",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "arrow": true
+        },
+        "provider": {
+          "popover": {
+            "arrow": false
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "overlay-inner-priority",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "styles": {
+            "container": {
+              "backgroundColor": "red",
+              "padding": 12
+            }
+          },
+          "overlayInnerStyle": {
+            "backgroundColor": "blue",
+            "padding": 17
+          },
+          "color": "#123456"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "root-style-order",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "styles": {
+            "root": {
+              "margin": "6px",
+              "marginTop": 8
+            }
+          },
+          "overlayStyle": {
+            "margin": "10px",
+            "marginTop": 12
+          }
+        },
+        "provider": {
+          "popover": {
+            "style": {
+              "margin": "2px",
+              "marginTop": 4
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "wireframe-default",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "default",
+        "themeConfig": {
+          "token": {
+            "wireframe": true
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "wireframe-dark",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "dark",
+        "themeConfig": {
+          "token": {
+            "wireframe": true
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "wireframe-compact",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "theme": "compact",
+        "themeConfig": {
+          "token": {
+            "wireframe": true
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "token-title-union",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "themeConfig": {
+          "components": {
+            "Popover": {
+              "titleMinWidth": "12em"
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "token-zero-title",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "themeConfig": {
+          "components": {
+            "Popover": {
+              "titleMinWidth": 0
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "token-padding",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "themeConfig": {
+          "components": {
+            "Popover": {
+              "innerPadding": 20,
+              "titleMarginBottom": 14,
+              "titlePadding": "2px 7px",
+              "innerContentPadding": "3px 9px"
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "token-global-overrides",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "themeConfig": {
+          "components": {
+            "Popover": {
+              "fontSize": 19,
+              "colorText": "#654321",
+              "colorTextHeading": "#123456",
+              "borderRadiusLG": 18
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "token-old-width",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "themeConfig": {
+          "components": {
+            "Popover": {
+              "width": 230
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "token-old-min-width",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "themeConfig": {
+          "components": {
+            "Popover": {
+              "minWidth": 210
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "token-zindex-zero",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "themeConfig": {
+          "components": {
+            "Popover": {
+              "zIndexPopup": 0
+            }
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "prefix-custom-popover",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "prefixCls": "custom-popover"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original custom-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "prefix-__ICON__",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "prefixCls": "__ICON__"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original __ICON__-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "prefix-r$&",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "prefixCls": "r$&"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original r$&amp;-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "ant-prefix",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "placement": "bottomRight"
+        },
+        "provider": {
+          "prefixCls": "custom"
+        },
+        "direction": "rtl"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original custom-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "motion-none",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "motion": {
+            "motionName": ""
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "motion-name",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "motion": {
+            "motionName": "native-custom-motion",
+            "motionDeadline": 0,
+            "motionAppear": false
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "zindex-explicit",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "zIndex": 1234
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "empty-trigger-fragment",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "child": {
+          "node": "fragment",
+          "text": "Fragment"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><span class=\"ant-popover-open\" aria-describedby=\"native-popover\"><span id=\"native-trigger\">Fragment</span></span></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "disabled-native-button",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "child": {
+          "node": "button",
+          "disabled": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" disabled=\"\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-button",
+      "input": {
+        "title": "标题",
+        "content": {
+          "node": "button"
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "title-svg",
+      "input": {
+        "title": {
+          "node": "svg"
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "content-svg",
+      "input": {
+        "title": "标题",
+        "content": {
+          "node": "svg"
+        },
+        "props": {
+          "open": true
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "custom-container",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "popupContainer": "host"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "provider-global-container",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "providerPopupContainer": "host"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "legacy-container",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "legacyContainer": "host"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "mobile",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "host": {
+          "width": 350,
+          "height": 500
+        },
+        "anchor": {
+          "x": 110,
+          "y": 240
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:350px;height:500px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:110px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "unique-default-false",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "uniqueProvider": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "unique-true-rest-override",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "unique": true
+        },
+        "uniqueProvider": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-both",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\">标题</div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-title-zero",
+      "input": {
+        "title": 0,
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\">0</div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-title-true",
+      "input": {
+        "title": true,
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\"></div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-title-empty-array",
+      "input": {
+        "title": [],
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\"></div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-title-fragment",
+      "input": {
+        "title": {
+          "node": "fragment"
+        },
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\"></div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-title-false",
+      "input": {
+        "title": false,
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-title-empty-string",
+      "input": {
+        "title": "",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-ordinary",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "className": "local-ordinary",
+          "style": {
+            "backgroundColor": "red",
+            "marginTop": 29
+          },
+          "arrow": false
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top local-ordinary native-popover-scope\" style=\"background-color:red;margin-top:29px\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" style=\"background-color:red;margin-top:29px\" role=\"tooltip\"><div class=\"ant-popover-title\">标题</div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-semantic-root",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "classNames": {
+            "root": "semantic-root",
+            "title": "semantic-title"
+          },
+          "styles": {
+            "root": {
+              "backgroundColor": "blue"
+            },
+            "container": {
+              "padding": 17
+            },
+            "title": {
+              "color": "#123456"
+            }
+          }
+        },
+        "panel": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" style=\"padding:17px\" role=\"tooltip\"><div class=\"ant-popover-title semantic-title\" style=\"color:#123456\">标题</div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-children-zero",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true,
+        "panelChildren": 0
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\">标题</div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-children-false",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true,
+        "panelChildren": false
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\">标题</div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-children-true",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true,
+        "panelChildren": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-children-empty-string",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true,
+        "panelChildren": ""
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\">标题</div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-children-fragment",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true,
+        "panelChildren": {
+          "node": "fragment"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-children-button",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "panel": true,
+        "panelChildren": {
+          "node": "button",
+          "text": "直接children"
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><button id=\"native-content-button\" type=\"button\">直接children</button></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "coupled-nested-title-content",
+      "input": {
+        "title": {
+          "node": "button",
+          "text": "标题操作"
+        },
+        "content": {
+          "node": "input"
+        },
+        "props": {
+          "open": true,
+          "placement": "bottomRight",
+          "arrow": {
+            "pointAtCenter": true
+          },
+          "color": "gold"
+        },
+        "direction": "rtl"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "coupled-color-semantic-wireframe",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "color": "#123456",
+          "styles": {
+            "title": {
+              "color": "white"
+            },
+            "content": {
+              "color": "yellow"
+            }
+          }
+        },
+        "theme": "dark",
+        "themeConfig": {
+          "token": {
+            "wireframe": true
+          }
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "coupled-prefix-provider-container",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true,
+          "prefixCls": "native-x",
+          "color": "cyan",
+          "placement": "rightBottom"
+        },
+        "provider": {
+          "popover": {
+            "style": {
+              "border": "3px solid red"
+            }
+          }
+        },
+        "popupContainer": "host"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original native-x-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "coupled-mobile-wireframe",
+      "input": {
+        "title": "标题",
+        "content": "Content",
+        "props": {
+          "open": true
+        },
+        "themeConfig": {
+          "token": {
+            "wireframe": true
+          }
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "host": {
+          "width": 350
+        },
+        "anchor": {
+          "x": 110,
+          "y": 240
+        }
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:350px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:110px;top:240px\"><button id=\"native-trigger\" type=\"button\" style=\"width:120px;height:32px;font-size:14px;font-family:Courier\" class=\"child-original ant-popover-open\" aria-describedby=\"native-popover\">Trigger</button></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "child-null",
+      "input": {
+        "props": {
+          "open": true
+        },
+        "title": "标题",
+        "content": "Content",
+        "child": null
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><span class=\"ant-popover-open\" aria-describedby=\"native-popover\"></span></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "child-false",
+      "input": {
+        "props": {
+          "open": true
+        },
+        "title": "标题",
+        "content": "Content",
+        "child": false
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><span class=\"ant-popover-open\" aria-describedby=\"native-popover\"></span></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "child-true",
+      "input": {
+        "props": {
+          "open": true
+        },
+        "title": "标题",
+        "content": "Content",
+        "child": true
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><span class=\"ant-popover-open\" aria-describedby=\"native-popover\"></span></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "child-zero",
+      "input": {
+        "props": {
+          "open": true
+        },
+        "title": "标题",
+        "content": "Content",
+        "child": 0
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><span class=\"ant-popover-open\" aria-describedby=\"native-popover\">0</span></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "child-empty",
+      "input": {
+        "props": {
+          "open": true
+        },
+        "title": "标题",
+        "content": "Content",
+        "child": ""
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\" style=\"position:absolute;left:280px;top:240px\"><span class=\"ant-popover-open\" aria-describedby=\"native-popover\"></span></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    },
+    {
+      "id": "panel-rtl-wireframe",
+      "input": {
+        "panel": true,
+        "direction": "rtl",
+        "themeConfig": {
+          "token": {
+            "wireframe": true
+          }
+        },
+        "title": "标题",
+        "content": "Content"
+      },
+      "html": "<div id=\"native-host\" style=\"position:relative;width:600px;height:480px;font-family:Courier;font-size:27px;line-height:2;color:rgb(1,2,3)\"><div id=\"native-anchor\"><div class=\"ant-popover ant-popover-pure ant-popover-placement-top native-popover-scope\"><div class=\"ant-popover-arrow\"></div><div id=\"native-popover\" class=\"ant-popover-container\" role=\"tooltip\"><div class=\"ant-popover-title\">标题</div><div class=\"ant-popover-content\">Content</div></div></div></div></div>",
+      "observations": {
+        "renderCalls": [],
+        "componentCalls": [],
+        "semanticCalls": [],
+        "events": [],
+        "contentClicks": 0
+      }
+    }
+  ]
+}

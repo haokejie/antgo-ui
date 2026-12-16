@@ -1,0 +1,290 @@
+[
+  {
+    "id": "default"
+  },
+  {
+    "id": "enter-true",
+    "search": {
+      "enterButton": true
+    }
+  },
+  {
+    "id": "enter-text",
+    "search": {
+      "enterButton": "Search"
+    }
+  },
+  {
+    "id": "enter-null",
+    "search": {
+      "enterButton": null
+    }
+  },
+  {
+    "id": "enter-zero",
+    "search": {
+      "enterButton": 0
+    }
+  },
+  {
+    "id": "disabled",
+    "search": {
+      "disabled": true,
+      "enterButton": true
+    }
+  },
+  {
+    "id": "loading",
+    "search": {
+      "loading": true
+    }
+  },
+  {
+    "id": "loading-text",
+    "search": {
+      "loading": true,
+      "enterButton": "Search"
+    }
+  },
+  {
+    "id": "small",
+    "search": {
+      "size": "small"
+    }
+  },
+  {
+    "id": "large",
+    "search": {
+      "size": "large"
+    }
+  },
+  {
+    "id": "filled",
+    "search": {
+      "variant": "filled"
+    }
+  },
+  {
+    "id": "borderless",
+    "search": {
+      "variant": "borderless"
+    }
+  },
+  {
+    "id": "underlined",
+    "search": {
+      "variant": "underlined"
+    }
+  },
+  {
+    "id": "decorated",
+    "search": {
+      "allowClear": true,
+      "showCount": true,
+      "prefix": {
+        "element": "span",
+        "children": [
+          "P"
+        ]
+      },
+      "suffix": {
+        "element": "span",
+        "children": [
+          "S"
+        ]
+      }
+    }
+  },
+  {
+    "id": "custom-antd",
+    "customButton": {
+      "kind": "antd",
+      "props": {
+        "className": "custom-button",
+        "disabled": true
+      },
+      "text": "Custom"
+    }
+  },
+  {
+    "id": "custom-native",
+    "customButton": {
+      "kind": "native",
+      "props": {
+        "className": "custom-native"
+      },
+      "text": "Custom"
+    }
+  },
+  {
+    "id": "custom-native-loading",
+    "search": {
+      "loading": true
+    },
+    "customButton": {
+      "kind": "native",
+      "text": "Custom"
+    }
+  },
+  {
+    "id": "provider-disabled",
+    "provider": {
+      "componentDisabled": true
+    }
+  },
+  {
+    "id": "provider-search",
+    "provider": {
+      "inputSearch": {
+        "className": "provider-root",
+        "style": {
+          "color": "rgb(0,0,255)"
+        },
+        "searchIcon": {
+          "element": "i",
+          "children": [
+            "S"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "input-only-variant",
+    "provider": {
+      "input": {
+        "variant": "filled"
+      }
+    }
+  },
+  {
+    "id": "dark",
+    "theme": [
+      "dark"
+    ]
+  },
+  {
+    "id": "compact",
+    "theme": [
+      "compact"
+    ]
+  },
+  {
+    "id": "rtl",
+    "provider": {
+      "direction": "rtl"
+    }
+  },
+  {
+    "id": "readonly",
+    "search": {
+      "readOnly": true,
+      "allowClear": true
+    }
+  },
+  {
+    "id": "custom-icon",
+    "search": {
+      "searchIcon": {
+        "element": "i",
+        "children": [
+          "ICON"
+        ]
+      }
+    }
+  },
+  {
+    "id": "custom-icon-enter",
+    "search": {
+      "enterButton": true,
+      "searchIcon": {
+        "element": "i",
+        "children": [
+          "ICON"
+        ]
+      }
+    }
+  },
+  {
+    "id": "custom-icon-text",
+    "search": {
+      "enterButton": "Go",
+      "searchIcon": {
+        "element": "i",
+        "children": [
+          "ICON"
+        ]
+      }
+    }
+  },
+  {
+    "id": "filled-text",
+    "search": {
+      "variant": "filled",
+      "enterButton": "Go"
+    }
+  },
+  {
+    "id": "dark-compact",
+    "theme": [
+      "dark",
+      "compact"
+    ],
+    "search": {
+      "enterButton": "Go"
+    }
+  },
+  {
+    "id": "readonly-events-reference",
+    "search": {
+      "readOnly": true,
+      "allowClear": true
+    }
+  },
+  {
+    "id": "custom-prefix",
+    "provider": {
+      "prefixCls": "custom"
+    },
+    "search": {
+      "prefixCls": "lookup",
+      "inputPrefixCls": "field"
+    }
+  },
+  {
+    "id": "events",
+    "search": {
+      "allowClear": true
+    }
+  },
+  {
+    "id": "loading-events",
+    "search": {
+      "allowClear": true,
+      "loading": true
+    }
+  },
+  {
+    "id": "composition"
+  },
+  {
+    "id": "controlled",
+    "search": {
+      "allowClear": true
+    },
+    "control": "fixed"
+  },
+  {
+    "id": "provider-disabled-events",
+    "provider": {
+      "componentDisabled": true
+    }
+  },
+  {
+    "id": "readonly-events",
+    "search": {
+      "readOnly": true,
+      "allowClear": true
+    }
+  }
+]

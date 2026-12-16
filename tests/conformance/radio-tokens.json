@@ -1,0 +1,5022 @@
+{
+  "upstream": {
+    "package": "antd",
+    "version": "6.6.7",
+    "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "pinnedFileSHA256": {
+      "components/radio/index.tsx": "e99bd8145617e5d068c7727a770186949004732336c47ef9e2aad66910cdf1d0",
+      "components/radio/radio.tsx": "86bda1c33f4f9876690285e2603ce28998ec9f77dd9169a644444feb66f98caa",
+      "components/radio/radioButton.tsx": "791e3aecf440dbab1c3597306ac1a0b99f5dc8db77893c6becd709ca66e83fe8",
+      "components/radio/group.tsx": "695a2e0714c740dfbdb880ebdb79cfadbfd98b8f30bbb7543d266a19fbf0f860",
+      "components/radio/context.ts": "50bf7cfab7b127b8eaee6e1937366f9e72f8c18173ac1dc821eef88a476126c8",
+      "components/radio/interface.ts": "0443f3654a3c6a788ad83301141bbc4a5ad84a2e704c8b16ab10b1b67711ee08",
+      "components/radio/style/index.ts": "dd32e2f318e0a9c8dc55faf04386619b6eccaec9691d813f2d175d7872e93cb6",
+      "components/radio/__tests__/radio.test.tsx": "39d233e0e3a86cbe3c5531d7699f96750c1dc37d04d7d0dcf5b44c10444344f7",
+      "components/radio/__tests__/group.test.tsx": "403b77d45ac3178bbddd140378c0b55d5eb900e67ca0bd3fac21316ace84e6f0",
+      "components/radio/__tests__/semantic.test.tsx": "1e49b33803cd5f0344de9983d9240163e2ec8510e25fe7ade0db739c133f2808",
+      "components/radio/__tests__/radio-button.test.tsx": "2d9c9b8bd479dbf5ae83885b0a80698d2ffee15b84d1f874997a8b6cb8221a61",
+      "components/radio/index.en-US.md": "b9590fe678196cb72e19d25f47d6768772420516b96c48f10404a61db474cdd7",
+      "components/checkbox/useBubbleLock.ts": "1802ba1e1e42d90fed52681eb143ac5bb3512d82b9d78cab77b1c4c14f72d71f",
+      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667",
+      "components/config-provider/hooks/useSize.ts": "ca1f918801126cc9e285829caa6f90d0fcdc544eb8a3e71dad123a07f83a4718",
+      "components/config-provider/DisabledContext.tsx": "390fe559a110dccec8055a29ba6320f5876d53a855c3b1d17ef8e90a3b1d60dc",
+      "components/_util/hooks/useOrientation.ts": "319eaf242ed54353bb4775ad263c94024c36dfae98f32b6b6db3f1cf23fd3d1f",
+      "components/_util/hooks/useMergeSemantic/index.ts": "f7104ca04ae094c721a418e65959a0e168ffd2d65cc55186e45f858a876e160b",
+      "components/_util/hooks/useMergeSemantic/utils.ts": "e15b25454b2cbd40695fe608fb5b4e046d480579082772d918af07dd60d27656",
+      "components/style/index.tsx": "01787d0b5ef07dc98e18f89fa25113c6c2eef7d99bc591e76808de91dc594180",
+      "components/_util/wave/index.ts": "61aa672e33161ab18bdcbdf18cb41549fe6687212630393088b68f62c04df8b3",
+      "components/_util/wave/useWave.ts": "b516b1976fd6d88042e5bce368301e39e0c0fa947ac675273b409538401c7258",
+      "components/_util/wave/interface.ts": "4ca17091890ffe9d76ea3529df7b348dd9490163666e5c3ddc4454873720bd89"
+    }
+  },
+  "runtimePackages": {
+    "antd": {
+      "version": "6.6.7",
+      "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+    },
+    "react": {
+      "version": "19.2.5",
+      "packageJSONSHA256": "ce01a280a6109d1a837e88ce99784f318785079dbffda086a870aad61adc94e1"
+    },
+    "react-dom": {
+      "version": "19.2.5",
+      "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
+    },
+    "@rc-component/util": {
+      "version": "1.14.0",
+      "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+    },
+    "@rc-component/checkbox": {
+      "version": "2.0.0",
+      "packageJSONSHA256": "c12cc51c748bf1cc77cb2c7517739dea090013867a1bdb7f114521aff5e1eed9"
+    },
+    "@ant-design/cssinjs-utils": {
+      "version": "2.1.2",
+      "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470"
+    },
+    "@ant-design/cssinjs": {
+      "version": "2.1.2",
+      "packageJSONSHA256": "2b047e5831445ea9944beac00703589c3c26f7f3c51626894394835671744095"
+    },
+    "@playwright/test": {
+      "version": "1.64.1",
+      "packageJSONSHA256": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6"
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "packageJSONSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+    }
+  },
+  "sourceFixture": {
+    "path": "internal/themeengine/testdata/scopes.json",
+    "sha256": "5a66d9c736f2b8732ebd998e6cdf148de23b8a753c91c26bb156bef1768581da",
+    "cases": 42,
+    "priorNative17ReceiptSHA256": "ca6be599aa01328a9e26385a4160faf9c0d111f7a17fbc38640f8fe8926b3387",
+    "identity": "name/parent/local and full native globals independently matched all42 earlier native results; old6/17 fixture files unmodified",
+    "baseCaseCount": 42,
+    "supplementalCaseCount": 14
+  },
+  "component": "Radio",
+  "cases": [
+    {
+      "name": "default-true-off",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "default-true-inherit",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "default-true-custom",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "default-false-off",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "default-false-inherit",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "default-false-custom",
+      "parent": {
+        "algorithm": [
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 0,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark-true-off",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "dark-true-inherit",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "dark-true-custom",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "dark-false-off",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark-false-inherit",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark-false-custom",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 2,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "compact-true-off",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "compact-true-inherit",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "compact-true-custom",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "compact-false-off",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "compact-false-inherit",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "compact-false-custom",
+      "parent": {
+        "algorithm": [
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 4,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark+compact-true-off",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "dark+compact-true-inherit",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "dark+compact-true-custom",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "dark+compact-false-off",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark+compact-false-inherit",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark+compact-false-custom",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "compact"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 6,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "compact+dark-true-off",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "compact+dark-true-inherit",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "compact+dark-true-custom",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "compact+dark-false-off",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "compact+dark-false-inherit",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "compact+dark-false-custom",
+      "parent": {
+        "algorithm": [
+          "compact",
+          "dark"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": true
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 8,
+              "labelHeight": 40,
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark+default-true-off",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "dark+default-true-inherit",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "dark+default-true-custom",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": true,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 10,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#7b2cbf",
+        "buttonSolidCheckedHoverBg": "#9650cc",
+        "buttonSolidCheckedActiveBg": "#5a1c99",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#7b2cbf"
+      }
+    },
+    {
+      "name": "dark+default-false-off",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark+default-false-inherit",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "dark+default-false-custom",
+      "parent": {
+        "algorithm": [
+          "dark",
+          "default"
+        ],
+        "token": {
+          "colorPrimary": "#7b2cbf",
+          "fontSize": 17,
+          "controlHeight": 38
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "iconGap": 11,
+              "paddingInline": 19
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "token": {
+          "borderRadius": 0,
+          "focusOutline": false
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "colorPrimary": "#138752",
+              "paddingInline": 0,
+              "fontWeight": "bold"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          },
+          "Input": {
+            "token": {
+              "controlHeight": 42,
+              "inputFontSize": 16
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Form": {
+            "token": {
+              "itemMarginBottom": 10,
+              "labelHeight": "auto",
+              "verticalLabelPadding": "2px 4px",
+              "labelFontSize": 18
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          },
+          "Message": {
+            "token": {
+              "contentBg": "#102030",
+              "contentPadding": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "brightness-#fff",
+      "local": {
+        "token": {
+          "colorBgSolid": "#fff"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "brightness-#000",
+      "local": {
+        "token": {
+          "colorBgSolid": "#000"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "brightness-rgba(12,99,11,0.25)",
+      "local": {
+        "token": {
+          "colorBgSolid": "rgba(12,99,11,0.25)"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "brightness-rgba(250,19,81,0.5)",
+      "local": {
+        "token": {
+          "colorBgSolid": "rgba(250,19,81,0.5)"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "brightness-rgba(250,19,81,0.51)",
+      "local": {
+        "token": {
+          "colorBgSolid": "rgba(250,19,81,0.51)"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "brightness-#12345680",
+      "local": {
+        "token": {
+          "colorBgSolid": "#12345680"
+        },
+        "components": {
+          "Button": {
+            "token": {
+              "contentFontSize": 19,
+              "contentLineHeight": 1.7
+            }
+          },
+          "Checkbox": {
+            "token": {
+              "controlInteractiveSize": 24,
+              "colorPrimary": "#ba1200"
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "radio-zero-sizes",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "radioSize": 0,
+              "dotSize": 0,
+              "buttonPaddingInline": 0,
+              "wrapperMarginInlineEnd": 0
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 0,
+        "dotSize": 0,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 0,
+        "wrapperMarginInlineEnd": 0,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "radio-fractional-sizes",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "radioSize": 19.5,
+              "dotSize": 8.5,
+              "buttonPaddingInline": 10.5,
+              "wrapperMarginInlineEnd": 3.5
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 19.5,
+        "dotSize": 8.5,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 10.5,
+        "wrapperMarginInlineEnd": 3.5,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "radio-wireframe",
+      "local": {
+        "token": {
+          "wireframe": true
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 8,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#1677ff",
+        "radioBgColor": "#ffffff"
+      }
+    },
+    {
+      "name": "radio-wireframe-component",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "wireframe": true,
+              "fontSizeLG": 24,
+              "lineWidth": 2
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 24,
+        "dotSize": 16,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 14,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#1677ff",
+        "radioBgColor": "#ffffff",
+        "wireframe": true,
+        "fontSizeLG": 24,
+        "lineWidth": 2
+      }
+    },
+    {
+      "name": "radio-large-line-width",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "fontSizeLG": 24,
+              "lineWidth": 2,
+              "padding": 21,
+              "marginXS": 3
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 24,
+        "dotSize": 12,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 19,
+        "wrapperMarginInlineEnd": 3,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff",
+        "fontSizeLG": 24,
+        "lineWidth": 2,
+        "padding": 21,
+        "marginXS": 3
+      }
+    },
+    {
+      "name": "radio-button-colors",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "buttonSolidCheckedColor": "#111111",
+              "buttonSolidCheckedBg": "#222222",
+              "buttonSolidCheckedHoverBg": "#333333",
+              "buttonSolidCheckedActiveBg": "#444444",
+              "buttonBg": "#555555",
+              "buttonCheckedBg": "#666666",
+              "buttonColor": "#777777",
+              "buttonCheckedBgDisabled": "#888888",
+              "buttonCheckedColorDisabled": "#999999",
+              "radioColor": "#abcdef",
+              "radioBgColor": "#123456",
+              "dotColorDisabled": "#fedcba"
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "#fedcba",
+        "buttonSolidCheckedColor": "#111111",
+        "buttonSolidCheckedBg": "#222222",
+        "buttonSolidCheckedHoverBg": "#333333",
+        "buttonSolidCheckedActiveBg": "#444444",
+        "buttonBg": "#555555",
+        "buttonCheckedBg": "#666666",
+        "buttonColor": "#777777",
+        "buttonCheckedBgDisabled": "#888888",
+        "buttonCheckedColorDisabled": "#999999",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#abcdef",
+        "radioBgColor": "#123456"
+      }
+    },
+    {
+      "name": "radio-control-heights",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "controlHeight": 50,
+              "controlHeightSM": 28,
+              "controlHeightLG": 60,
+              "fontSize": 19,
+              "fontSizeLG": 23
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 23,
+        "dotSize": 13,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff",
+        "controlHeight": 50,
+        "controlHeightSM": 28,
+        "controlHeightLG": 60,
+        "fontSize": 19,
+        "fontSizeLG": 23
+      }
+    },
+    {
+      "name": "radio-algorithm-off",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "fontSize": 19,
+              "colorPrimary": "#123456"
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 16,
+        "dotSize": 6,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#123456",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#123456",
+        "fontSize": 19,
+        "colorPrimary": "#123456"
+      }
+    },
+    {
+      "name": "radio-algorithm-inherit",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "fontSize": 19,
+              "colorPrimary": "#123456"
+            },
+            "algorithm": {
+              "mode": "inherit",
+              "names": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 22,
+        "dotSize": 12,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#123456",
+        "buttonSolidCheckedHoverBg": "#254663",
+        "buttonSolidCheckedActiveBg": "#081b30",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#123456",
+        "colorPrimary": "#123456",
+        "fontSize": 19,
+        "colorPrimaryBg": "#8d9396",
+        "colorPrimaryBgHover": "#75828a",
+        "colorPrimaryBorder": "#566d7d",
+        "colorPrimaryBorderHover": "#3b5970",
+        "colorPrimaryHover": "#254663",
+        "colorPrimaryActive": "#081b30",
+        "colorPrimaryTextHover": "#254663",
+        "colorPrimaryText": "#123456",
+        "colorPrimaryTextActive": "#081b30",
+        "fontSizeSM": 16,
+        "fontSizeLG": 22,
+        "fontSizeXL": 28,
+        "fontSizeHeading1": 50,
+        "fontSizeHeading2": 42,
+        "fontSizeHeading3": 34,
+        "fontSizeHeading4": 28,
+        "fontSizeHeading5": 22,
+        "lineHeight": 1.4210526315789473,
+        "lineHeightLG": 1.3636363636363635,
+        "lineHeightSM": 1.5,
+        "fontHeight": 27,
+        "fontHeightLG": 30,
+        "fontHeightSM": 24,
+        "lineHeightHeading1": 1.16,
+        "lineHeightHeading2": 1.1904761904761905,
+        "lineHeightHeading3": 1.2352941176470589,
+        "lineHeightHeading4": 1.2857142857142858,
+        "lineHeightHeading5": 1.3636363636363635,
+        "fontSizeIcon": 16,
+        "controlItemBgActive": "#8d9396",
+        "controlItemBgActiveHover": "#75828a",
+        "controlOutline": "rgba(2,15,22,0.45)"
+      }
+    },
+    {
+      "name": "radio-algorithm-named",
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "fontSize": 19,
+              "colorPrimary": "#123456"
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark",
+                "compact"
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 18,
+        "dotSize": 8,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#122f4c",
+        "buttonSolidCheckedHoverBg": "#23415b",
+        "buttonSolidCheckedActiveBg": "#13293f",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.85)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.18)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 4,
+        "radioColor": "#fff",
+        "radioBgColor": "#122f4c",
+        "colorPrimary": "#122f4c",
+        "colorSuccess": "#49aa19",
+        "colorWarning": "#d89614",
+        "colorError": "#dc4446",
+        "colorInfo": "#1668dc",
+        "colorLink": "#1668dc",
+        "fontSize": 16,
+        "controlHeight": 28,
+        "blue-1": "#111a2c",
+        "blue1": "#111a2c",
+        "blue-2": "#112545",
+        "blue2": "#112545",
+        "blue-3": "#15325b",
+        "blue3": "#15325b",
+        "blue-4": "#15417e",
+        "blue4": "#15417e",
+        "blue-5": "#1554ad",
+        "blue5": "#1554ad",
+        "blue-6": "#1668dc",
+        "blue6": "#1668dc",
+        "blue-7": "#3c89e8",
+        "blue7": "#3c89e8",
+        "blue-8": "#65a9f3",
+        "blue8": "#65a9f3",
+        "blue-9": "#8dc5f8",
+        "blue9": "#8dc5f8",
+        "blue-10": "#b7dcfa",
+        "blue10": "#b7dcfa",
+        "purple-1": "#1a1325",
+        "purple1": "#1a1325",
+        "purple-2": "#24163a",
+        "purple2": "#24163a",
+        "purple-3": "#301c4d",
+        "purple3": "#301c4d",
+        "purple-4": "#3e2069",
+        "purple4": "#3e2069",
+        "purple-5": "#51258f",
+        "purple5": "#51258f",
+        "purple-6": "#642ab5",
+        "purple6": "#642ab5",
+        "purple-7": "#854eca",
+        "purple7": "#854eca",
+        "purple-8": "#ab7ae0",
+        "purple8": "#ab7ae0",
+        "purple-9": "#cda8f0",
+        "purple9": "#cda8f0",
+        "purple-10": "#ebd7fa",
+        "purple10": "#ebd7fa",
+        "cyan-1": "#112123",
+        "cyan1": "#112123",
+        "cyan-2": "#113536",
+        "cyan2": "#113536",
+        "cyan-3": "#144848",
+        "cyan3": "#144848",
+        "cyan-4": "#146262",
+        "cyan4": "#146262",
+        "cyan-5": "#138585",
+        "cyan5": "#138585",
+        "cyan-6": "#13a8a8",
+        "cyan6": "#13a8a8",
+        "cyan-7": "#33bcb7",
+        "cyan7": "#33bcb7",
+        "cyan-8": "#58d1c9",
+        "cyan8": "#58d1c9",
+        "cyan-9": "#84e2d8",
+        "cyan9": "#84e2d8",
+        "cyan-10": "#b2f1e8",
+        "cyan10": "#b2f1e8",
+        "green-1": "#162312",
+        "green1": "#162312",
+        "green-2": "#1d3712",
+        "green2": "#1d3712",
+        "green-3": "#274916",
+        "green3": "#274916",
+        "green-4": "#306317",
+        "green4": "#306317",
+        "green-5": "#3c8618",
+        "green5": "#3c8618",
+        "green-6": "#49aa19",
+        "green6": "#49aa19",
+        "green-7": "#6abe39",
+        "green7": "#6abe39",
+        "green-8": "#8fd460",
+        "green8": "#8fd460",
+        "green-9": "#b2e58b",
+        "green9": "#b2e58b",
+        "green-10": "#d5f2bb",
+        "green10": "#d5f2bb",
+        "magenta-1": "#291321",
+        "magenta1": "#291321",
+        "magenta-2": "#40162f",
+        "magenta2": "#40162f",
+        "magenta-3": "#551c3b",
+        "magenta3": "#551c3b",
+        "magenta-4": "#75204f",
+        "magenta4": "#75204f",
+        "magenta-5": "#a02669",
+        "magenta5": "#a02669",
+        "magenta-6": "#cb2b83",
+        "magenta6": "#cb2b83",
+        "magenta-7": "#e0529c",
+        "magenta7": "#e0529c",
+        "magenta-8": "#f37fb7",
+        "magenta8": "#f37fb7",
+        "magenta-9": "#f8a8cc",
+        "magenta9": "#f8a8cc",
+        "magenta-10": "#fad2e3",
+        "magenta10": "#fad2e3",
+        "pink-1": "#291321",
+        "pink1": "#291321",
+        "pink-2": "#40162f",
+        "pink2": "#40162f",
+        "pink-3": "#551c3b",
+        "pink3": "#551c3b",
+        "pink-4": "#75204f",
+        "pink4": "#75204f",
+        "pink-5": "#a02669",
+        "pink5": "#a02669",
+        "pink-6": "#cb2b83",
+        "pink6": "#cb2b83",
+        "pink-7": "#e0529c",
+        "pink7": "#e0529c",
+        "pink-8": "#f37fb7",
+        "pink8": "#f37fb7",
+        "pink-9": "#f8a8cc",
+        "pink9": "#f8a8cc",
+        "pink-10": "#fad2e3",
+        "pink10": "#fad2e3",
+        "red-1": "#2a1215",
+        "red1": "#2a1215",
+        "red-2": "#431418",
+        "red2": "#431418",
+        "red-3": "#58181c",
+        "red3": "#58181c",
+        "red-4": "#791a1f",
+        "red4": "#791a1f",
+        "red-5": "#a61d24",
+        "red5": "#a61d24",
+        "red-6": "#d32029",
+        "red6": "#d32029",
+        "red-7": "#e84749",
+        "red7": "#e84749",
+        "red-8": "#f37370",
+        "red8": "#f37370",
+        "red-9": "#f89f9a",
+        "red9": "#f89f9a",
+        "red-10": "#fac8c3",
+        "red10": "#fac8c3",
+        "orange-1": "#2b1d11",
+        "orange1": "#2b1d11",
+        "orange-2": "#442a11",
+        "orange2": "#442a11",
+        "orange-3": "#593815",
+        "orange3": "#593815",
+        "orange-4": "#7c4a15",
+        "orange4": "#7c4a15",
+        "orange-5": "#aa6215",
+        "orange5": "#aa6215",
+        "orange-6": "#d87a16",
+        "orange6": "#d87a16",
+        "orange-7": "#e89a3c",
+        "orange7": "#e89a3c",
+        "orange-8": "#f3b765",
+        "orange8": "#f3b765",
+        "orange-9": "#f8cf8d",
+        "orange9": "#f8cf8d",
+        "orange-10": "#fae3b7",
+        "orange10": "#fae3b7",
+        "yellow-1": "#2b2611",
+        "yellow1": "#2b2611",
+        "yellow-2": "#443b11",
+        "yellow2": "#443b11",
+        "yellow-3": "#595014",
+        "yellow3": "#595014",
+        "yellow-4": "#7c6e14",
+        "yellow4": "#7c6e14",
+        "yellow-5": "#aa9514",
+        "yellow5": "#aa9514",
+        "yellow-6": "#d8bd14",
+        "yellow6": "#d8bd14",
+        "yellow-7": "#e8d639",
+        "yellow7": "#e8d639",
+        "yellow-8": "#f3ea62",
+        "yellow8": "#f3ea62",
+        "yellow-9": "#f8f48b",
+        "yellow9": "#f8f48b",
+        "yellow-10": "#fafab5",
+        "yellow10": "#fafab5",
+        "volcano-1": "#2b1611",
+        "volcano1": "#2b1611",
+        "volcano-2": "#441d12",
+        "volcano2": "#441d12",
+        "volcano-3": "#592716",
+        "volcano3": "#592716",
+        "volcano-4": "#7c3118",
+        "volcano4": "#7c3118",
+        "volcano-5": "#aa3e19",
+        "volcano5": "#aa3e19",
+        "volcano-6": "#d84a1b",
+        "volcano6": "#d84a1b",
+        "volcano-7": "#e87040",
+        "volcano7": "#e87040",
+        "volcano-8": "#f3956a",
+        "volcano8": "#f3956a",
+        "volcano-9": "#f8b692",
+        "volcano9": "#f8b692",
+        "volcano-10": "#fad4bc",
+        "volcano10": "#fad4bc",
+        "geekblue-1": "#131629",
+        "geekblue1": "#131629",
+        "geekblue-2": "#161d40",
+        "geekblue2": "#161d40",
+        "geekblue-3": "#1c2755",
+        "geekblue3": "#1c2755",
+        "geekblue-4": "#203175",
+        "geekblue4": "#203175",
+        "geekblue-5": "#263ea0",
+        "geekblue5": "#263ea0",
+        "geekblue-6": "#2b4acb",
+        "geekblue6": "#2b4acb",
+        "geekblue-7": "#5273e0",
+        "geekblue7": "#5273e0",
+        "geekblue-8": "#7f9ef3",
+        "geekblue8": "#7f9ef3",
+        "geekblue-9": "#a8c1f8",
+        "geekblue9": "#a8c1f8",
+        "geekblue-10": "#d2e0fa",
+        "geekblue10": "#d2e0fa",
+        "gold-1": "#2b2111",
+        "gold1": "#2b2111",
+        "gold-2": "#443111",
+        "gold2": "#443111",
+        "gold-3": "#594214",
+        "gold3": "#594214",
+        "gold-4": "#7c5914",
+        "gold4": "#7c5914",
+        "gold-5": "#aa7714",
+        "gold5": "#aa7714",
+        "gold-6": "#d89614",
+        "gold6": "#d89614",
+        "gold-7": "#e8b339",
+        "gold7": "#e8b339",
+        "gold-8": "#f3cc62",
+        "gold8": "#f3cc62",
+        "gold-9": "#f8df8b",
+        "gold9": "#f8df8b",
+        "gold-10": "#faedb5",
+        "gold10": "#faedb5",
+        "lime-1": "#1f2611",
+        "lime1": "#1f2611",
+        "lime-2": "#2e3c10",
+        "lime2": "#2e3c10",
+        "lime-3": "#3e4f13",
+        "lime3": "#3e4f13",
+        "lime-4": "#536d13",
+        "lime4": "#536d13",
+        "lime-5": "#6f9412",
+        "lime5": "#6f9412",
+        "lime-6": "#8bbb11",
+        "lime6": "#8bbb11",
+        "lime-7": "#a9d134",
+        "lime7": "#a9d134",
+        "lime-8": "#c9e75d",
+        "lime8": "#c9e75d",
+        "lime-9": "#e4f88b",
+        "lime9": "#e4f88b",
+        "lime-10": "#f0fab5",
+        "lime10": "#f0fab5",
+        "colorShadow": "rgba(255, 255, 255, 0.2)",
+        "colorText": "rgba(0,0,0,0.85)",
+        "colorFill": "rgba(0,0,0,0.18)",
+        "colorFillSecondary": "rgba(0,0,0,0.12)",
+        "colorFillTertiary": "rgba(0,0,0,0.08)",
+        "colorFillQuaternary": "rgba(0,0,0,0.04)",
+        "colorBgSolid": "rgba(0,0,0,0.95)",
+        "colorBgSolidHover": "rgb(0,0,0)",
+        "colorBgSolidActive": "rgba(0,0,0,0.9)",
+        "colorBgLayout": "#ffffff",
+        "colorBgSpotlight": "#ffffff",
+        "colorBgBlur": "rgba(0,0,0,0.04)",
+        "colorBorder": "#ffffff",
+        "colorBorderDisabled": "#ffffff",
+        "colorBorderSecondary": "#ffffff",
+        "colorPrimaryBg": "#131e28",
+        "colorPrimaryBgHover": "#132232",
+        "colorPrimaryBorder": "#131e28",
+        "colorPrimaryBorderHover": "#132232",
+        "colorPrimaryHover": "#23415b",
+        "colorPrimaryActive": "#13293f",
+        "colorPrimaryTextHover": "#23415b",
+        "colorPrimaryText": "#122f4c",
+        "colorPrimaryTextActive": "#13293f",
+        "colorSuccessBg": "#162312",
+        "colorSuccessBgHover": "#1d3712",
+        "colorSuccessBorder": "#274916",
+        "colorSuccessBorderHover": "#306317",
+        "colorSuccessHover": "#306317",
+        "colorSuccessActive": "#3c8618",
+        "colorSuccessTextHover": "#6abe39",
+        "colorSuccessText": "#49aa19",
+        "colorSuccessTextActive": "#3c8618",
+        "colorErrorBg": "#2c1618",
+        "colorErrorBgHover": "#451d1f",
+        "colorErrorBgFilledHover": "#441e1f",
+        "colorErrorBgActive": "#5b2526",
+        "colorErrorBorder": "#5b2526",
+        "colorErrorBorderHover": "#7e2e2f",
+        "colorErrorHover": "#e86e6b",
+        "colorErrorActive": "#ad393a",
+        "colorErrorTextHover": "#e86e6b",
+        "colorErrorText": "#dc4446",
+        "colorErrorTextActive": "#ad393a",
+        "colorWarningBg": "#2b2111",
+        "colorWarningBgHover": "#443111",
+        "colorWarningBorder": "#594214",
+        "colorWarningBorderHover": "#7c5914",
+        "colorWarningHover": "#7c5914",
+        "colorWarningActive": "#aa7714",
+        "colorWarningTextHover": "#e8b339",
+        "colorWarningText": "#d89614",
+        "colorWarningTextActive": "#aa7714",
+        "colorInfoBg": "#111a2c",
+        "colorInfoBgHover": "#112545",
+        "colorInfoBorder": "#15325b",
+        "colorInfoBorderHover": "#15417e",
+        "colorInfoHover": "#15417e",
+        "colorInfoActive": "#1554ad",
+        "colorInfoTextHover": "#3c89e8",
+        "colorInfoText": "#1668dc",
+        "colorInfoTextActive": "#1554ad",
+        "colorLinkHover": "#15417e",
+        "colorLinkActive": "#1554ad",
+        "blueHover": "#1554ad",
+        "blueActive": "#3c89e8",
+        "purpleHover": "#51258f",
+        "purpleActive": "#854eca",
+        "cyanHover": "#138585",
+        "cyanActive": "#33bcb7",
+        "greenHover": "#3c8618",
+        "greenActive": "#6abe39",
+        "magentaHover": "#a02669",
+        "magentaActive": "#e0529c",
+        "pinkHover": "#a02669",
+        "pinkActive": "#e0529c",
+        "redHover": "#a61d24",
+        "redActive": "#e84749",
+        "orangeHover": "#aa6215",
+        "orangeActive": "#e89a3c",
+        "yellowHover": "#aa9514",
+        "yellowActive": "#e8d639",
+        "volcanoHover": "#aa3e19",
+        "volcanoActive": "#e87040",
+        "geekblueHover": "#263ea0",
+        "geekblueActive": "#5273e0",
+        "limeHover": "#6f9412",
+        "limeActive": "#a9d134",
+        "goldHover": "#aa7714",
+        "goldActive": "#e8b339",
+        "fontSizeSM": 14,
+        "fontSizeLG": 18,
+        "fontSizeXL": 22,
+        "fontSizeHeading1": 42,
+        "fontSizeHeading2": 34,
+        "fontSizeHeading3": 28,
+        "fontSizeHeading4": 22,
+        "fontSizeHeading5": 18,
+        "lineHeight": 1.5,
+        "lineHeightLG": 1.4444444444444444,
+        "lineHeightSM": 1.5714285714285714,
+        "fontHeight": 24,
+        "fontHeightLG": 26,
+        "fontHeightSM": 22,
+        "lineHeightHeading1": 1.1904761904761905,
+        "lineHeightHeading2": 1.2352941176470589,
+        "lineHeightHeading3": 1.2857142857142858,
+        "lineHeightHeading4": 1.3636363636363635,
+        "lineHeightHeading5": 1.4444444444444444,
+        "sizeLG": 16,
+        "sizeMD": 16,
+        "sizeMS": 12,
+        "size": 8,
+        "sizeSM": 8,
+        "sizeXS": 4,
+        "controlHeightSM": 21,
+        "controlHeightXS": 14,
+        "controlHeightLG": 35,
+        "colorFillContent": "rgba(0,0,0,0.12)",
+        "colorFillContentHover": "rgba(0,0,0,0.18)",
+        "colorFillAlter": "rgba(0,0,0,0.04)",
+        "colorBgContainerDisabled": "rgba(0,0,0,0.08)",
+        "colorSplit": "rgba(255,255,255,0.01)",
+        "colorTextHeading": "rgba(0,0,0,0.85)",
+        "colorHighlight": "#dc4446",
+        "colorBgTextHover": "rgba(0,0,0,0.12)",
+        "colorBgTextActive": "rgba(0,0,0,0.18)",
+        "colorIconHover": "rgba(0,0,0,0.85)",
+        "colorErrorOutline": "rgba(26,2,4,0.92)",
+        "colorWarningOutline": "rgba(29,19,2,0.94)",
+        "colorErrorAffix": "#dc4446",
+        "colorWarningAffix": "#d89614",
+        "fontSizeIcon": 14,
+        "controlInteractiveSize": 14,
+        "controlItemBgHover": "rgba(0,0,0,0.08)",
+        "controlItemBgActive": "#131e28",
+        "controlItemBgActiveHover": "#132232",
+        "controlItemBgActiveDisabled": "rgba(0,0,0,0.18)",
+        "controlTmpOutline": "rgba(0,0,0,0.04)",
+        "controlOutline": "rgba(1,13,24,0.93)",
+        "paddingXS": 4,
+        "paddingSM": 8,
+        "padding": 8,
+        "paddingMD": 16,
+        "paddingLG": 16,
+        "paddingContentHorizontalLG": 16,
+        "paddingContentVerticalLG": 12,
+        "paddingContentHorizontal": 12,
+        "paddingContentVertical": 8,
+        "paddingContentHorizontalSM": 8,
+        "paddingContentVerticalSM": 4,
+        "marginXS": 4,
+        "marginSM": 8,
+        "margin": 8,
+        "marginMD": 16,
+        "marginLG": 16,
+        "boxShadow": "\n      0 6px 16px 0 rgba(255,255,255,0.016),\n      0 3px 6px -4px rgba(255,255,255,0.024),\n      0 9px 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowSecondary": "\n      0 6px 16px 0 rgba(255,255,255,0.016),\n      0 3px 6px -4px rgba(255,255,255,0.024),\n      0 9px 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowTertiary": "\n      0 1px 2px 0 rgba(255,255,255,0.010000000000000002),\n      0 1px 6px -1px rgba(255,255,255,0.006),\n      0 2px 4px 0 rgba(255,255,255,0.006)\n    ",
+        "boxShadowPopoverArrow": "2px 2px 5px rgba(255,255,255,0.010000000000000002)",
+        "dropShadowPopover": "drop-shadow(0 6px 16px rgba(255,255,255,0.016)) drop-shadow(0 3px 6px rgba(255,255,255,0.024)) drop-shadow(0 9px 28px rgba(255,255,255,0.010000000000000002))",
+        "boxShadowCard": "\n      0 1px 2px -2px rgba(255,255,255,0.032),\n      0 3px 6px 0 rgba(255,255,255,0.024),\n      0 5px 12px 4px rgba(255,255,255,0.018)\n    ",
+        "boxShadowDrawerRight": "\n      -6px 0 16px 0 rgba(255,255,255,0.016),\n      -3px 0 6px -4px rgba(255,255,255,0.024),\n      -9px 0 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowDrawerLeft": "\n      6px 0 16px 0 rgba(255,255,255,0.016),\n      3px 0 6px -4px rgba(255,255,255,0.024),\n      9px 0 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowDrawerUp": "\n      0 6px 16px 0 rgba(255,255,255,0.016),\n      0 3px 6px -4px rgba(255,255,255,0.024),\n      0 9px 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowDrawerDown": "\n      0 -6px 16px 0 rgba(255,255,255,0.016),\n      0 -3px 6px -4px rgba(255,255,255,0.024),\n      0 -9px 28px 8px rgba(255,255,255,0.010000000000000002)\n    ",
+        "boxShadowTabsOverflowLeft": "inset 10px 0 8px -8px rgba(255,255,255,0.016)",
+        "boxShadowTabsOverflowRight": "inset -10px 0 8px -8px rgba(255,255,255,0.016)",
+        "boxShadowTabsOverflowTop": "inset 0 10px 8px -8px rgba(255,255,255,0.016)",
+        "boxShadowTabsOverflowBottom": "inset 0 -10px 8px -8px rgba(255,255,255,0.016)"
+      }
+    },
+    {
+      "name": "radio-parent-local",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "fontSize": 17,
+          "colorPrimary": "#7b2cbf"
+        },
+        "components": {
+          "Radio": {
+            "token": {
+              "dotSize": 9,
+              "buttonPaddingInline": 13
+            }
+          }
+        }
+      },
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "dotSize": 0,
+              "radioSize": 20
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 0,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 13,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5"
+      }
+    },
+    {
+      "name": "radio-parent-local-inheritfalse",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "fontSize": 17,
+          "colorPrimary": "#7b2cbf"
+        },
+        "components": {
+          "Radio": {
+            "token": {
+              "dotSize": 9,
+              "buttonPaddingInline": 13
+            }
+          }
+        }
+      },
+      "local": {
+        "inherit": false,
+        "components": {
+          "Radio": {
+            "token": {
+              "dotSize": 0,
+              "radioSize": 20
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 0,
+        "dotColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#1677ff",
+        "buttonSolidCheckedHoverBg": "#4096ff",
+        "buttonSolidCheckedActiveBg": "#0958d9",
+        "buttonBg": "#ffffff",
+        "buttonCheckedBg": "#ffffff",
+        "buttonColor": "rgba(0,0,0,0.88)",
+        "buttonCheckedBgDisabled": "rgba(0,0,0,0.15)",
+        "buttonCheckedColorDisabled": "rgba(0,0,0,0.25)",
+        "buttonPaddingInline": 15,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#1677ff"
+      }
+    },
+    {
+      "name": "radio-parent-named-local-off",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "fontSize": 17,
+          "colorPrimary": "#7b2cbf"
+        },
+        "components": {
+          "Radio": {
+            "token": {
+              "fontSize": 19,
+              "dotSize": 9
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "dark"
+              ]
+            }
+          }
+        }
+      },
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "fontSize": 21,
+              "buttonPaddingInline": 0
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 9,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#894aba",
+        "buttonSolidCheckedActiveBg": "#572483",
+        "buttonBg": "#141414",
+        "buttonCheckedBg": "#141414",
+        "buttonColor": "rgba(255,255,255,0.85)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.18)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 0,
+        "wrapperMarginInlineEnd": 8,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5",
+        "fontSize": 21
+      }
+    },
+    {
+      "name": "radio-parent-off-local-named",
+      "parent": {
+        "algorithm": [
+          "dark"
+        ],
+        "token": {
+          "fontSize": 17,
+          "colorPrimary": "#7b2cbf"
+        },
+        "components": {
+          "Radio": {
+            "token": {
+              "fontSize": 19,
+              "dotSize": 9
+            },
+            "algorithm": {
+              "mode": "off",
+              "names": []
+            }
+          }
+        }
+      },
+      "local": {
+        "components": {
+          "Radio": {
+            "token": {
+              "fontSize": 21,
+              "wrapperMarginInlineEnd": 0
+            },
+            "algorithm": {
+              "mode": "custom",
+              "names": [
+                "compact"
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "radioSize": 20,
+        "dotSize": 9,
+        "dotColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonSolidCheckedColor": "#fff",
+        "buttonSolidCheckedBg": "#6c28a5",
+        "buttonSolidCheckedHoverBg": "#8647b3",
+        "buttonSolidCheckedActiveBg": "#4e1880",
+        "buttonBg": "#000000",
+        "buttonCheckedBg": "#000000",
+        "buttonColor": "rgba(255,255,255,0.88)",
+        "buttonCheckedBgDisabled": "rgba(255,255,255,0.15)",
+        "buttonCheckedColorDisabled": "rgba(255,255,255,0.25)",
+        "buttonPaddingInline": 7,
+        "wrapperMarginInlineEnd": 0,
+        "radioColor": "#fff",
+        "radioBgColor": "#6c28a5",
+        "fontSize": 18,
+        "controlHeight": 28,
+        "blue-1": "#e6f4ff",
+        "blue1": "#e6f4ff",
+        "blue-2": "#bae0ff",
+        "blue2": "#bae0ff",
+        "blue-3": "#91caff",
+        "blue3": "#91caff",
+        "blue-4": "#69b1ff",
+        "blue4": "#69b1ff",
+        "blue-5": "#4096ff",
+        "blue5": "#4096ff",
+        "blue-6": "#1677ff",
+        "blue6": "#1677ff",
+        "blue-7": "#0958d9",
+        "blue7": "#0958d9",
+        "blue-8": "#003eb3",
+        "blue8": "#003eb3",
+        "blue-9": "#002c8c",
+        "blue9": "#002c8c",
+        "blue-10": "#001d66",
+        "blue10": "#001d66",
+        "purple-1": "#f9f0ff",
+        "purple1": "#f9f0ff",
+        "purple-2": "#efdbff",
+        "purple2": "#efdbff",
+        "purple-3": "#d3adf7",
+        "purple3": "#d3adf7",
+        "purple-4": "#b37feb",
+        "purple4": "#b37feb",
+        "purple-5": "#9254de",
+        "purple5": "#9254de",
+        "purple-6": "#722ed1",
+        "purple6": "#722ed1",
+        "purple-7": "#531dab",
+        "purple7": "#531dab",
+        "purple-8": "#391085",
+        "purple8": "#391085",
+        "purple-9": "#22075e",
+        "purple9": "#22075e",
+        "purple-10": "#120338",
+        "purple10": "#120338",
+        "cyan-1": "#e6fffb",
+        "cyan1": "#e6fffb",
+        "cyan-2": "#b5f5ec",
+        "cyan2": "#b5f5ec",
+        "cyan-3": "#87e8de",
+        "cyan3": "#87e8de",
+        "cyan-4": "#5cdbd3",
+        "cyan4": "#5cdbd3",
+        "cyan-5": "#36cfc9",
+        "cyan5": "#36cfc9",
+        "cyan-6": "#13c2c2",
+        "cyan6": "#13c2c2",
+        "cyan-7": "#08979c",
+        "cyan7": "#08979c",
+        "cyan-8": "#006d75",
+        "cyan8": "#006d75",
+        "cyan-9": "#00474f",
+        "cyan9": "#00474f",
+        "cyan-10": "#002329",
+        "cyan10": "#002329",
+        "green-1": "#f6ffed",
+        "green1": "#f6ffed",
+        "green-2": "#d9f7be",
+        "green2": "#d9f7be",
+        "green-3": "#b7eb8f",
+        "green3": "#b7eb8f",
+        "green-4": "#95de64",
+        "green4": "#95de64",
+        "green-5": "#73d13d",
+        "green5": "#73d13d",
+        "green-6": "#52c41a",
+        "green6": "#52c41a",
+        "green-7": "#389e0d",
+        "green7": "#389e0d",
+        "green-8": "#237804",
+        "green8": "#237804",
+        "green-9": "#135200",
+        "green9": "#135200",
+        "green-10": "#092b00",
+        "green10": "#092b00",
+        "magenta-1": "#fff0f6",
+        "magenta1": "#fff0f6",
+        "magenta-2": "#ffd6e7",
+        "magenta2": "#ffd6e7",
+        "magenta-3": "#ffadd2",
+        "magenta3": "#ffadd2",
+        "magenta-4": "#ff85c0",
+        "magenta4": "#ff85c0",
+        "magenta-5": "#f759ab",
+        "magenta5": "#f759ab",
+        "magenta-6": "#eb2f96",
+        "magenta6": "#eb2f96",
+        "magenta-7": "#c41d7f",
+        "magenta7": "#c41d7f",
+        "magenta-8": "#9e1068",
+        "magenta8": "#9e1068",
+        "magenta-9": "#780650",
+        "magenta9": "#780650",
+        "magenta-10": "#520339",
+        "magenta10": "#520339",
+        "pink-1": "#fff0f6",
+        "pink1": "#fff0f6",
+        "pink-2": "#ffd6e7",
+        "pink2": "#ffd6e7",
+        "pink-3": "#ffadd2",
+        "pink3": "#ffadd2",
+        "pink-4": "#ff85c0",
+        "pink4": "#ff85c0",
+        "pink-5": "#f759ab",
+        "pink5": "#f759ab",
+        "pink-6": "#eb2f96",
+        "pink6": "#eb2f96",
+        "pink-7": "#c41d7f",
+        "pink7": "#c41d7f",
+        "pink-8": "#9e1068",
+        "pink8": "#9e1068",
+        "pink-9": "#780650",
+        "pink9": "#780650",
+        "pink-10": "#520339",
+        "pink10": "#520339",
+        "red-1": "#fff1f0",
+        "red1": "#fff1f0",
+        "red-2": "#ffccc7",
+        "red2": "#ffccc7",
+        "red-3": "#ffa39e",
+        "red3": "#ffa39e",
+        "red-4": "#ff7875",
+        "red4": "#ff7875",
+        "red-5": "#ff4d4f",
+        "red5": "#ff4d4f",
+        "red-6": "#f5222d",
+        "red6": "#f5222d",
+        "red-7": "#cf1322",
+        "red7": "#cf1322",
+        "red-8": "#a8071a",
+        "red8": "#a8071a",
+        "red-9": "#820014",
+        "red9": "#820014",
+        "red-10": "#5c0011",
+        "red10": "#5c0011",
+        "orange-1": "#fff7e6",
+        "orange1": "#fff7e6",
+        "orange-2": "#ffe7ba",
+        "orange2": "#ffe7ba",
+        "orange-3": "#ffd591",
+        "orange3": "#ffd591",
+        "orange-4": "#ffc069",
+        "orange4": "#ffc069",
+        "orange-5": "#ffa940",
+        "orange5": "#ffa940",
+        "orange-6": "#fa8c16",
+        "orange6": "#fa8c16",
+        "orange-7": "#d46b08",
+        "orange7": "#d46b08",
+        "orange-8": "#ad4e00",
+        "orange8": "#ad4e00",
+        "orange-9": "#873800",
+        "orange9": "#873800",
+        "orange-10": "#612500",
+        "orange10": "#612500",
+        "yellow-1": "#feffe6",
+        "yellow1": "#feffe6",
+        "yellow-2": "#ffffb8",
+        "yellow2": "#ffffb8",
+        "yellow-3": "#fffb8f",
+        "yellow3": "#fffb8f",
+        "yellow-4": "#fff566",
+        "yellow4": "#fff566",
+        "yellow-5": "#ffec3d",
+        "yellow5": "#ffec3d",
+        "yellow-6": "#fadb14",
+        "yellow6": "#fadb14",
+        "yellow-7": "#d4b106",
+        "yellow7": "#d4b106",
+        "yellow-8": "#ad8b00",
+        "yellow8": "#ad8b00",
+        "yellow-9": "#876800",
+        "yellow9": "#876800",
+        "yellow-10": "#614700",
+        "yellow10": "#614700",
+        "volcano-1": "#fff2e8",
+        "volcano1": "#fff2e8",
+        "volcano-2": "#ffd8bf",
+        "volcano2": "#ffd8bf",
+        "volcano-3": "#ffbb96",
+        "volcano3": "#ffbb96",
+        "volcano-4": "#ff9c6e",
+        "volcano4": "#ff9c6e",
+        "volcano-5": "#ff7a45",
+        "volcano5": "#ff7a45",
+        "volcano-6": "#fa541c",
+        "volcano6": "#fa541c",
+        "volcano-7": "#d4380d",
+        "volcano7": "#d4380d",
+        "volcano-8": "#ad2102",
+        "volcano8": "#ad2102",
+        "volcano-9": "#871400",
+        "volcano9": "#871400",
+        "volcano-10": "#610b00",
+        "volcano10": "#610b00",
+        "geekblue-1": "#f0f5ff",
+        "geekblue1": "#f0f5ff",
+        "geekblue-2": "#d6e4ff",
+        "geekblue2": "#d6e4ff",
+        "geekblue-3": "#adc6ff",
+        "geekblue3": "#adc6ff",
+        "geekblue-4": "#85a5ff",
+        "geekblue4": "#85a5ff",
+        "geekblue-5": "#597ef7",
+        "geekblue5": "#597ef7",
+        "geekblue-6": "#2f54eb",
+        "geekblue6": "#2f54eb",
+        "geekblue-7": "#1d39c4",
+        "geekblue7": "#1d39c4",
+        "geekblue-8": "#10239e",
+        "geekblue8": "#10239e",
+        "geekblue-9": "#061178",
+        "geekblue9": "#061178",
+        "geekblue-10": "#030852",
+        "geekblue10": "#030852",
+        "gold-1": "#fffbe6",
+        "gold1": "#fffbe6",
+        "gold-2": "#fff1b8",
+        "gold2": "#fff1b8",
+        "gold-3": "#ffe58f",
+        "gold3": "#ffe58f",
+        "gold-4": "#ffd666",
+        "gold4": "#ffd666",
+        "gold-5": "#ffc53d",
+        "gold5": "#ffc53d",
+        "gold-6": "#faad14",
+        "gold6": "#faad14",
+        "gold-7": "#d48806",
+        "gold7": "#d48806",
+        "gold-8": "#ad6800",
+        "gold8": "#ad6800",
+        "gold-9": "#874d00",
+        "gold9": "#874d00",
+        "gold-10": "#613400",
+        "gold10": "#613400",
+        "lime-1": "#fcffe6",
+        "lime1": "#fcffe6",
+        "lime-2": "#f4ffb8",
+        "lime2": "#f4ffb8",
+        "lime-3": "#eaff8f",
+        "lime3": "#eaff8f",
+        "lime-4": "#d3f261",
+        "lime4": "#d3f261",
+        "lime-5": "#bae637",
+        "lime5": "#bae637",
+        "lime-6": "#a0d911",
+        "lime6": "#a0d911",
+        "lime-7": "#7cb305",
+        "lime7": "#7cb305",
+        "lime-8": "#5b8c00",
+        "lime8": "#5b8c00",
+        "lime-9": "#3f6600",
+        "lime9": "#3f6600",
+        "lime-10": "#254000",
+        "lime10": "#254000",
+        "colorShadow": "#000",
+        "colorText": "rgba(255,255,255,0.88)",
+        "colorFill": "rgba(255,255,255,0.15)",
+        "colorFillSecondary": "rgba(255,255,255,0.06)",
+        "colorFillTertiary": "rgba(255,255,255,0.04)",
+        "colorFillQuaternary": "rgba(255,255,255,0.02)",
+        "colorBgSolid": "rgb(255,255,255)",
+        "colorBgSolidHover": "rgba(255,255,255,0.75)",
+        "colorBgSolidActive": "rgba(255,255,255,0.95)",
+        "colorBgContainer": "#000000",
+        "colorBgElevated": "#000000",
+        "colorBgSpotlight": "rgba(255,255,255,0.85)",
+        "colorBgBlur": "transparent",
+        "colorBorder": "#000000",
+        "colorBorderDisabled": "#000000",
+        "colorBorderSecondary": "#000000",
+        "colorPrimaryBg": "#e2d8e6",
+        "colorPrimaryBgHover": "#d1bfd9",
+        "colorPrimaryBorder": "#b893cc",
+        "colorPrimaryBorderHover": "#9f6bbf",
+        "colorPrimaryHover": "#8647b3",
+        "colorPrimaryActive": "#4e1880",
+        "colorPrimaryTextHover": "#8647b3",
+        "colorPrimaryTextActive": "#4e1880",
+        "colorSuccessBg": "#e4ebdd",
+        "colorSuccessBgHover": "#c5deaf",
+        "colorSuccessBorder": "#a5d184",
+        "colorSuccessBorderHover": "#86c45c",
+        "colorSuccessHover": "#86c45c",
+        "colorSuccessActive": "#31850d",
+        "colorSuccessTextHover": "#67b839",
+        "colorSuccessTextActive": "#31850d",
+        "colorErrorBg": "#fff2f0",
+        "colorErrorBgHover": "#fff1f0",
+        "colorErrorBgFilledHover": "#ffe0dd",
+        "colorErrorBgActive": "#ffcec9",
+        "colorErrorBorder": "#ffcec9",
+        "colorErrorBorderHover": "#f59f9a",
+        "colorErrorHover": "#e86f6d",
+        "colorErrorActive": "#b52f36",
+        "colorErrorTextHover": "#e86f6d",
+        "colorErrorTextActive": "#b52f36",
+        "colorWarningBg": "#fffbe6",
+        "colorWarningBgHover": "#fff1ba",
+        "colorWarningBorder": "#ffe591",
+        "colorWarningBorderHover": "#f2cc63",
+        "colorWarningHover": "#f2cc63",
+        "colorWarningActive": "#b37407",
+        "colorWarningTextHover": "#e6b239",
+        "colorWarningTextActive": "#b37407",
+        "colorInfoBg": "#e6f4ff",
+        "colorInfoBgHover": "#bde1ff",
+        "colorInfoBorder": "#94cbff",
+        "colorInfoBorderHover": "#67abf5",
+        "colorInfoHover": "#67abf5",
+        "colorInfoActive": "#094bb5",
+        "colorInfoTextHover": "#3c8ae8",
+        "colorInfoTextActive": "#094bb5",
+        "colorLinkHover": "#67abf5",
+        "colorLinkActive": "#094bb5",
+        "blueHover": "#4096ff",
+        "blueActive": "#0958d9",
+        "purpleHover": "#9254de",
+        "purpleActive": "#531dab",
+        "cyanHover": "#36cfc9",
+        "cyanActive": "#08979c",
+        "greenHover": "#73d13d",
+        "greenActive": "#389e0d",
+        "magentaHover": "#f759ab",
+        "magentaActive": "#c41d7f",
+        "pinkHover": "#f759ab",
+        "pinkActive": "#c41d7f",
+        "redHover": "#ff4d4f",
+        "redActive": "#cf1322",
+        "orangeHover": "#ffa940",
+        "orangeActive": "#d46b08",
+        "yellowHover": "#ffec3d",
+        "yellowActive": "#d4b106",
+        "volcanoHover": "#ff7a45",
+        "volcanoActive": "#d4380d",
+        "geekblueHover": "#597ef7",
+        "geekblueActive": "#1d39c4",
+        "limeHover": "#bae637",
+        "limeActive": "#7cb305",
+        "goldHover": "#ffc53d",
+        "goldActive": "#d48806",
+        "fontSizeXL": 26,
+        "fontSizeHeading1": 48,
+        "fontSizeHeading2": 40,
+        "fontSizeHeading3": 32,
+        "fontSizeHeading4": 26,
+        "lineHeight": 1.4444444444444444,
+        "fontHeight": 26,
+        "lineHeightHeading1": 1.1666666666666667,
+        "lineHeightHeading2": 1.2,
+        "lineHeightHeading3": 1.25,
+        "lineHeightHeading4": 1.3076923076923077,
+        "sizeLG": 16,
+        "sizeMD": 16,
+        "sizeMS": 12,
+        "size": 8,
+        "sizeSM": 8,
+        "sizeXS": 4,
+        "controlHeightSM": 21,
+        "controlHeightXS": 14,
+        "controlHeightLG": 35,
+        "colorFillContent": "rgba(255,255,255,0.06)",
+        "colorFillContentHover": "rgba(255,255,255,0.15)",
+        "colorFillAlter": "rgba(255,255,255,0.02)",
+        "colorBgContainerDisabled": "rgba(255,255,255,0.04)",
+        "colorBorderBg": "#000000",
+        "colorSplit": "rgba(0,0,0,0.01)",
+        "colorTextHeading": "rgba(255,255,255,0.88)",
+        "colorBgTextHover": "rgba(255,255,255,0.06)",
+        "colorBgTextActive": "rgba(255,255,255,0.15)",
+        "colorIconHover": "rgba(255,255,255,0.88)",
+        "colorErrorOutline": "rgb(255,242,240)",
+        "colorWarningOutline": "rgb(255,251,230)",
+        "controlInteractiveSize": 14,
+        "controlItemBgHover": "rgba(255,255,255,0.04)",
+        "controlItemBgActive": "#e2d8e6",
+        "controlItemBgActiveHover": "#d1bfd9",
+        "controlItemBgActiveDisabled": "rgba(255,255,255,0.15)",
+        "controlTmpOutline": "rgba(255,255,255,0.02)",
+        "controlOutline": "rgba(248,237,253,0.91)",
+        "paddingXS": 4,
+        "paddingSM": 8,
+        "padding": 8,
+        "paddingMD": 16,
+        "paddingLG": 16,
+        "paddingContentHorizontalLG": 16,
+        "paddingContentVerticalLG": 12,
+        "paddingContentHorizontal": 12,
+        "paddingContentVertical": 8,
+        "paddingContentHorizontalSM": 8,
+        "paddingContentVerticalSM": 4,
+        "marginXS": 4,
+        "marginSM": 8,
+        "margin": 8,
+        "marginMD": 16,
+        "marginLG": 16,
+        "boxShadow": "\n      0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05)\n    ",
+        "boxShadowSecondary": "\n      0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05)\n    ",
+        "boxShadowTertiary": "\n      0 1px 2px 0 rgba(0,0,0,0.05),\n      0 1px 6px -1px rgba(0,0,0,0.03),\n      0 2px 4px 0 rgba(0,0,0,0.03)\n    ",
+        "boxShadowPopoverArrow": "2px 2px 5px rgba(0,0,0,0.05)",
+        "dropShadowPopover": "drop-shadow(0 6px 16px rgba(0,0,0,0.08)) drop-shadow(0 3px 6px rgba(0,0,0,0.12)) drop-shadow(0 9px 28px rgba(0,0,0,0.05))",
+        "boxShadowCard": "\n      0 1px 2px -2px rgba(0,0,0,0.16),\n      0 3px 6px 0 rgba(0,0,0,0.12),\n      0 5px 12px 4px rgba(0,0,0,0.09)\n    ",
+        "boxShadowDrawerRight": "\n      -6px 0 16px 0 rgba(0,0,0,0.08),\n      -3px 0 6px -4px rgba(0,0,0,0.12),\n      -9px 0 28px 8px rgba(0,0,0,0.05)\n    ",
+        "boxShadowDrawerLeft": "\n      6px 0 16px 0 rgba(0,0,0,0.08),\n      3px 0 6px -4px rgba(0,0,0,0.12),\n      9px 0 28px 8px rgba(0,0,0,0.05)\n    ",
+        "boxShadowDrawerUp": "\n      0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05)\n    ",
+        "boxShadowDrawerDown": "\n      0 -6px 16px 0 rgba(0,0,0,0.08),\n      0 -3px 6px -4px rgba(0,0,0,0.12),\n      0 -9px 28px 8px rgba(0,0,0,0.05)\n    ",
+        "boxShadowTabsOverflowLeft": "inset 10px 0 8px -8px rgba(0,0,0,0.08)",
+        "boxShadowTabsOverflowRight": "inset -10px 0 8px -8px rgba(0,0,0,0.08)",
+        "boxShadowTabsOverflowTop": "inset 0 10px 8px -8px rgba(0,0,0,0.08)",
+        "boxShadowTabsOverflowBottom": "inset 0 -10px 8px -8px rgba(0,0,0,0.08)"
+      }
+    }
+  ],
+  "contractNotes": {
+    "unitless": [
+      "radioSize",
+      "dotSize"
+    ],
+    "fields": 16,
+    "wireframe": "dotSize=fontSizeLG-8 when wireframe; otherwise fontSizeLG-(4+lineWidth)*2. Fixed dotPadding4.",
+    "typedBoundary": "Core token cases use finite numeric dimensions and declared string colors, no unsupported JavaScript object/reference values."
+  }
+}

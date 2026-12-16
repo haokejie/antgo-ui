@@ -1,0 +1,2535 @@
+{
+  "upstream": {
+    "version": "6.6.7",
+    "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "pinnedFileSHA256": {
+      "components/spin/index.tsx": "9b7994d7ed1a9c5ea87accd2c2d66214d79cd3e603b1f262648156880a7f060c",
+      "components/spin/Indicator/index.tsx": "f48c11869300130225228cb4ad12f674fd2ab19ee8b6397a553081daf1932086",
+      "components/spin/Indicator/Looper.tsx": "5df1e354104f77ccae06ad06530453bc9448a0bd980ea2cd9a924a71d23cc49b",
+      "components/spin/Indicator/Progress.tsx": "26134b43cfbbf7d852eeb29d35cb2f66dcf1f9efa45ef3de27f16dff6872ddd8",
+      "components/spin/usePercent.ts": "ea8267aed98a0b960d4a00931f15b26ad70dda805f7eecc92c48a43f39b78a51",
+      "components/config-provider/index.tsx": "96e49116cc16174689f1b6c3ad78c4fbabf114f2fc047ad4af5deeac97893f8e",
+      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667",
+      "components/_util/reactNode.ts": "bea1211a2af1bd1ee4d6a8252ae7554be08b7f7be47fe7aae4ffbf59c738cdfb"
+    }
+  },
+  "runtimePackages": {
+    "antd": {
+      "version": "6.6.7",
+      "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+    },
+    "react": {
+      "version": "19.2.5",
+      "packageJSONSHA256": "ce01a280a6109d1a837e88ce99784f318785079dbffda086a870aad61adc94e1"
+    },
+    "react-dom": {
+      "version": "19.2.5",
+      "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
+    },
+    "@ant-design/cssinjs": {
+      "version": "2.1.2",
+      "packageJSONSHA256": "2b047e5831445ea9944beac00703589c3c26f7f3c51626894394835671744095"
+    },
+    "@ant-design/cssinjs-utils": {
+      "version": "2.1.2",
+      "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470"
+    },
+    "@rc-component/util": {
+      "version": "1.14.0",
+      "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+    },
+    "@playwright/test": {
+      "version": "1.64.1",
+      "packageJSONSHA256": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6"
+    },
+    "esbuild": {
+      "version": "0.28.2",
+      "packageJSONSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+    }
+  },
+  "environment": {
+    "nativeOnly": true,
+    "production": true,
+    "BrowserPlugin": "not available",
+    "browser": "existing headless Playwright Chromium; no visible page",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "componentSize": "middle explicitly",
+    "rootID": "native-spin-defaults-root",
+    "cssVarKey": "native-spin-defaults",
+    "host": {
+      "width": 600,
+      "fontFamily": "Courier New",
+      "fontSize": 27,
+      "lineHeight": 2,
+      "color": "rgb(1, 2, 3)"
+    },
+    "portsStarted": false
+  },
+  "inputEncoding": {
+    "nodeKinds": "omitted/undefined/null/boolean/number/text/emptyFragment/component",
+    "component": "React custom function renders em with data-indicator-origin=layer, text=layer, original-layer class, originalred24px; consumes cloned percent into data-percent String(value).",
+    "providers": "ordered outer to inner; each non-nil object assigned wholesale by ConfigProvider, {} clears inherited spin context.",
+    "props": "literal Spin props; children:false remains own presence and produces empty container.",
+    "styles": "native local styles map; classNames local map."
+  },
+  "cases": [
+    {
+      "id": "no-default",
+      "input": {
+        "id": "no-default"
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "app-only",
+      "input": {
+        "id": "app-only",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"undefined\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "local-null-inherits-app",
+      "input": {
+        "id": "local-null-inherits-app",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "local": {
+          "kind": "null"
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"undefined\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "local-undefined-inherits-app",
+      "input": {
+        "id": "local-undefined-inherits-app",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "local": {
+          "kind": "undefined"
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"undefined\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "provider-over-app",
+      "input": {
+        "id": "provider-over-app",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "provider",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-provider"
+        ],
+        "text": "provider"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-provider ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"provider\" data-percent=\"undefined\">provider</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "provider",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "local-null-inherits-provider",
+      "input": {
+        "id": "local-null-inherits-provider",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "null"
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "provider",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-provider"
+        ],
+        "text": "provider"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-provider ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"provider\" data-percent=\"undefined\">provider</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "provider",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "local-over-provider-app",
+      "input": {
+        "id": "local-over-provider-app",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "component",
+          "layer": "local"
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "local",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-local"
+        ],
+        "text": "local"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-local ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"local\" data-percent=\"undefined\">local</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "local",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "empty-provider-retains-app",
+      "input": {
+        "id": "empty-provider-retains-app",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {}
+        ]
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"undefined\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "nested-empty-provider-clears-context",
+      "input": {
+        "id": "nested-empty-provider-clears-context",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"undefined\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "nested-null-indicator-uses-app",
+      "input": {
+        "id": "nested-null-indicator-uses-app",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          },
+          {
+            "indicator": {
+              "kind": "null"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"undefined\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "local-false-blocks-lower",
+      "input": {
+        "id": "local-false-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "boolean",
+          "value": false
+        }
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "local-0-blocks-lower",
+      "input": {
+        "id": "local-0-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "number",
+          "value": 0
+        }
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "local-empty-blocks-lower",
+      "input": {
+        "id": "local-empty-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "text",
+          "value": ""
+        }
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "local-true-blocks-lower",
+      "input": {
+        "id": "local-true-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "boolean",
+          "value": true
+        }
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "local-invalid-node-blocks-lower",
+      "input": {
+        "id": "local-invalid-node-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "text",
+          "value": "invalid node"
+        }
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "provider-false-blocks-lower",
+      "input": {
+        "id": "provider-false-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "boolean",
+              "value": false
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "provider-0-blocks-lower",
+      "input": {
+        "id": "provider-0-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "number",
+              "value": 0
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "provider-empty-blocks-lower",
+      "input": {
+        "id": "provider-empty-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "text",
+              "value": ""
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "provider-true-blocks-lower",
+      "input": {
+        "id": "provider-true-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "provider-invalid-node-blocks-lower",
+      "input": {
+        "id": "provider-invalid-node-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "text",
+              "value": "invalid node"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "local-empty-fragment",
+      "input": {
+        "id": "local-empty-fragment",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "emptyFragment"
+        }
+      },
+      "expected": {
+        "indicatorKind": "empty",
+        "origin": null,
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "provider-empty-fragment",
+      "input": {
+        "id": "provider-empty-fragment",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "emptyFragment"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "empty",
+        "origin": null,
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "app-empty-fragment",
+      "input": {
+        "id": "app-empty-fragment",
+        "app": {
+          "kind": "emptyFragment"
+        }
+      },
+      "expected": {
+        "indicatorKind": "empty",
+        "origin": null,
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "app-false",
+      "input": {
+        "id": "app-false",
+        "app": {
+          "kind": "boolean",
+          "value": false
+        }
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "app-null",
+      "input": {
+        "id": "app-null",
+        "app": {
+          "kind": "null"
+        }
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "app-percent--7",
+      "input": {
+        "id": "app-percent--7",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "props": {
+          "percent": -7
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "-7",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"-7\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "number",
+          "percent": -7,
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "app-percent-0",
+      "input": {
+        "id": "app-percent-0",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "props": {
+          "percent": 0
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "0",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"0\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "number",
+          "percent": 0,
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "app-percent-150",
+      "input": {
+        "id": "app-percent-150",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "props": {
+          "percent": 150
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "150",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"150\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "number",
+          "percent": 150,
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "app-percent-auto",
+      "input": {
+        "id": "app-percent-auto",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "props": {
+          "percent": "auto"
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "0",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"0\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "number",
+          "percent": 0,
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "app-not-spinning",
+      "input": {
+        "id": "app-not-spinning",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "props": {
+          "spinning": false
+        }
+      },
+      "expected": {
+        "indicatorKind": "hidden",
+        "origin": null,
+        "dotCount": 0,
+        "rootBusy": false,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"false\" id=\"native-spin-defaults-root\"></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "app-positive-delay",
+      "input": {
+        "id": "app-positive-delay",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "props": {
+          "delay": 80
+        }
+      },
+      "expected": {
+        "indicatorKind": "hidden",
+        "origin": null,
+        "dotCount": 0,
+        "rootBusy": false,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"false\" id=\"native-spin-defaults-root\"></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "app-clone-semantic-priority",
+      "input": {
+        "id": "app-clone-semantic-priority",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "props": {
+          "percent": 37
+        },
+        "styles": {
+          "indicator": {
+            "color": "rgb(0, 128, 0)",
+            "fontSize": 30
+          }
+        },
+        "classNames": {
+          "indicator": "semantic-indicator"
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": "37",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app",
+          "semantic-indicator"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot semantic-indicator\" style=\"color:rgb(0, 128, 0);font-size:30px\" data-indicator-origin=\"app\" data-percent=\"37\">app</em></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "number",
+          "percent": 37,
+          "percentOwn": true
+        }
+      ]
+    },
+    {
+      "id": "local-number1-blocks-lower",
+      "input": {
+        "id": "local-number1-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "component",
+              "layer": "provider"
+            }
+          }
+        ],
+        "local": {
+          "kind": "number",
+          "value": 1
+        }
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "provider-number1-blocks-lower",
+      "input": {
+        "id": "provider-number1-blocks-lower",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "providers": [
+          {
+            "indicator": {
+              "kind": "number",
+              "value": 1
+            }
+          }
+        ]
+      },
+      "expected": {
+        "indicatorKind": "dots",
+        "origin": null,
+        "dotCount": 4,
+        "rootBusy": true,
+        "hasContainer": false,
+        "customPercent": null,
+        "customClassTokens": [],
+        "text": ""
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div></div>",
+      "nativeSSRCallsReference": []
+    },
+    {
+      "id": "app-with-false-body",
+      "input": {
+        "id": "app-with-false-body",
+        "app": {
+          "kind": "component",
+          "layer": "app"
+        },
+        "props": {
+          "children": false
+        }
+      },
+      "expected": {
+        "indicatorKind": "custom",
+        "origin": "app",
+        "dotCount": 0,
+        "rootBusy": true,
+        "hasContainer": true,
+        "customPercent": "undefined",
+        "customClassTokens": [
+          "ant-spin-dot",
+          "original-app"
+        ],
+        "text": "app"
+      },
+      "rawNativeHTML": "<div id=\"native-host\" style=\"width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1, 2, 3)\"><div class=\"ant-spin ant-spin-spinning css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><div class=\"ant-spin-section\"><em class=\"original-app ant-spin-dot\" style=\"color:rgb(255, 0, 0);font-size:24px\" data-indicator-origin=\"app\" data-percent=\"undefined\">app</em></div><div class=\"ant-spin-container\"></div></div></div>",
+      "nativeSSRCallsReference": [
+        {
+          "layer": "app",
+          "percentKind": "undefined",
+          "percent": "undefined",
+          "percentOwn": true
+        }
+      ]
+    }
+  ],
+  "references": {
+    "CSR": {
+      "classification": "native reference initial snapshots and auto/delay/setter followups; not separate product browser test counts.",
+      "cases": [
+        {
+          "id": "no-default",
+          "input": {
+            "id": "no-default"
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "app-only",
+          "input": {
+            "id": "app-only",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "undefined",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "local-null-inherits-app",
+          "input": {
+            "id": "local-null-inherits-app",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "local": {
+              "kind": "null"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "undefined",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "local-undefined-inherits-app",
+          "input": {
+            "id": "local-undefined-inherits-app",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "local": {
+              "kind": "undefined"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "undefined",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "provider-over-app",
+          "input": {
+            "id": "provider-over-app",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-provider ant-spin-dot\" data-indicator-origin=\"provider\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">provider</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "provider",
+            "percent": "undefined",
+            "customClass": "original-provider ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "provider",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "provider"
+          },
+          "later": null
+        },
+        {
+          "id": "local-null-inherits-provider",
+          "input": {
+            "id": "local-null-inherits-provider",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "null"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-provider ant-spin-dot\" data-indicator-origin=\"provider\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">provider</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "provider",
+            "percent": "undefined",
+            "customClass": "original-provider ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "provider",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "provider"
+          },
+          "later": null
+        },
+        {
+          "id": "local-over-provider-app",
+          "input": {
+            "id": "local-over-provider-app",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "component",
+              "layer": "local"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-local ant-spin-dot\" data-indicator-origin=\"local\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">local</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "local",
+            "percent": "undefined",
+            "customClass": "original-local ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "local",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "local"
+          },
+          "later": null
+        },
+        {
+          "id": "empty-provider-retains-app",
+          "input": {
+            "id": "empty-provider-retains-app",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {}
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "undefined",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "nested-empty-provider-clears-context",
+          "input": {
+            "id": "nested-empty-provider-clears-context",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              },
+              {}
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "undefined",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "nested-null-indicator-uses-app",
+          "input": {
+            "id": "nested-null-indicator-uses-app",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              },
+              {
+                "indicator": {
+                  "kind": "null"
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "undefined",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "local-false-blocks-lower",
+          "input": {
+            "id": "local-false-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "boolean",
+              "value": false
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "local-0-blocks-lower",
+          "input": {
+            "id": "local-0-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "number",
+              "value": 0
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "local-empty-blocks-lower",
+          "input": {
+            "id": "local-empty-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "text",
+              "value": ""
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "local-true-blocks-lower",
+          "input": {
+            "id": "local-true-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "boolean",
+              "value": true
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "local-invalid-node-blocks-lower",
+          "input": {
+            "id": "local-invalid-node-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "text",
+              "value": "invalid node"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "provider-false-blocks-lower",
+          "input": {
+            "id": "provider-false-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "boolean",
+                  "value": false
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "provider-0-blocks-lower",
+          "input": {
+            "id": "provider-0-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "number",
+                  "value": 0
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "provider-empty-blocks-lower",
+          "input": {
+            "id": "provider-empty-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "text",
+                  "value": ""
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "provider-true-blocks-lower",
+          "input": {
+            "id": "provider-true-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "boolean",
+                  "value": true
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "provider-invalid-node-blocks-lower",
+          "input": {
+            "id": "provider-invalid-node-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "text",
+                  "value": "invalid node"
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "local-empty-fragment",
+          "input": {
+            "id": "local-empty-fragment",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "emptyFragment"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "provider-empty-fragment",
+          "input": {
+            "id": "provider-empty-fragment",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "emptyFragment"
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "app-empty-fragment",
+          "input": {
+            "id": "app-empty-fragment",
+            "app": {
+              "kind": "emptyFragment"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "app-false",
+          "input": {
+            "id": "app-false",
+            "app": {
+              "kind": "boolean",
+              "value": false
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "app-null",
+          "input": {
+            "id": "app-null",
+            "app": {
+              "kind": "null"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "app-percent--7",
+          "input": {
+            "id": "app-percent--7",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "props": {
+              "percent": -7
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"-7\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "-7",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "number",
+                "percent": -7,
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "app-percent-0",
+          "input": {
+            "id": "app-percent-0",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "props": {
+              "percent": 0
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"0\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "0",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "number",
+                "percent": 0,
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "app-percent-150",
+          "input": {
+            "id": "app-percent-150",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "props": {
+              "percent": 150
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"150\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "150",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "number",
+                "percent": 150,
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "app-percent-auto",
+          "input": {
+            "id": "app-percent-auto",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "props": {
+              "percent": "auto"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"0\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "0",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "number",
+                "percent": 0,
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"5\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "5",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "number",
+                "percent": 0,
+                "percentOwn": true
+              },
+              {
+                "layer": "app",
+                "percentKind": "number",
+                "percent": 5,
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          }
+        },
+        {
+          "id": "app-not-spinning",
+          "input": {
+            "id": "app-not-spinning",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "props": {
+              "spinning": false
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"false\" id=\"native-spin-defaults-root\"></div>",
+            "busy": "false",
+            "dots": 0,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "app-positive-delay",
+          "input": {
+            "id": "app-positive-delay",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "props": {
+              "delay": 80
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"false\" id=\"native-spin-defaults-root\"></div>",
+            "busy": "false",
+            "dots": 0,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "undefined",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          }
+        },
+        {
+          "id": "app-clone-semantic-priority",
+          "input": {
+            "id": "app-clone-semantic-priority",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "props": {
+              "percent": 37
+            },
+            "styles": {
+              "indicator": {
+                "color": "rgb(0, 128, 0)",
+                "fontSize": 30
+              }
+            },
+            "classNames": {
+              "indicator": "semantic-indicator"
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app ant-spin-dot semantic-indicator\" data-indicator-origin=\"app\" data-percent=\"37\" style=\"color: rgb(0, 128, 0); font-size: 30px;\">app</em></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": false,
+            "selected": "app",
+            "percent": "37",
+            "customClass": "original-app ant-spin-dot semantic-indicator",
+            "customColor": "rgb(0, 128, 0)",
+            "customFont": "30px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "number",
+                "percent": 37,
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        },
+        {
+          "id": "local-number1-blocks-lower",
+          "input": {
+            "id": "local-number1-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "component",
+                  "layer": "provider"
+                }
+              }
+            ],
+            "local": {
+              "kind": "number",
+              "value": 1
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "provider-number1-blocks-lower",
+          "input": {
+            "id": "provider-number1-blocks-lower",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "providers": [
+              {
+                "indicator": {
+                  "kind": "number",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><span class=\"ant-spin-dot-holder\"><span class=\"ant-spin-dot ant-spin-dot-spin\"><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i><i class=\"ant-spin-dot-item\"></i></span></span></div>",
+            "busy": "true",
+            "dots": 4,
+            "container": false,
+            "selected": null,
+            "percent": null,
+            "customClass": null,
+            "customColor": null,
+            "customFont": null,
+            "calls": [],
+            "text": ""
+          },
+          "later": null
+        },
+        {
+          "id": "app-with-false-body",
+          "input": {
+            "id": "app-with-false-body",
+            "app": {
+              "kind": "component",
+              "layer": "app"
+            },
+            "props": {
+              "children": false
+            }
+          },
+          "initial": {
+            "html": "<div class=\"ant-spin ant-spin-spinning css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><div class=\"ant-spin-section\"><em class=\"original-app ant-spin-dot\" data-indicator-origin=\"app\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app</em></div><div class=\"ant-spin-container\"></div></div>",
+            "busy": "true",
+            "dots": 0,
+            "container": true,
+            "selected": "app",
+            "percent": "undefined",
+            "customClass": "original-app ant-spin-dot",
+            "customColor": "rgb(255, 0, 0)",
+            "customFont": "24px",
+            "calls": [
+              {
+                "layer": "app",
+                "percentKind": "undefined",
+                "percent": "undefined",
+                "percentOwn": true
+              }
+            ],
+            "text": "app"
+          },
+          "later": null
+        }
+      ],
+      "setterTiming": {
+        "before": {
+          "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app-A ant-spin-dot\" data-indicator-origin=\"app-A\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app-A</em></div>",
+          "busy": "true",
+          "dots": 0,
+          "container": false,
+          "selected": "app-A",
+          "percent": "undefined",
+          "customClass": "original-app-A ant-spin-dot",
+          "customColor": "rgb(255, 0, 0)",
+          "customFont": "24px",
+          "calls": [
+            {
+              "layer": "app-A",
+              "percentKind": "undefined",
+              "percent": "undefined",
+              "percentOwn": true
+            }
+          ],
+          "text": "app-A"
+        },
+        "afterSetterNoRerender": {
+          "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app-A ant-spin-dot\" data-indicator-origin=\"app-A\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app-A</em></div>",
+          "busy": "true",
+          "dots": 0,
+          "container": false,
+          "selected": "app-A",
+          "percent": "undefined",
+          "customClass": "original-app-A ant-spin-dot",
+          "customColor": "rgb(255, 0, 0)",
+          "customFont": "24px",
+          "calls": [
+            {
+              "layer": "app-A",
+              "percentKind": "undefined",
+              "percent": "undefined",
+              "percentOwn": true
+            }
+          ],
+          "text": "app-A"
+        },
+        "afterUnrelatedRender": {
+          "html": "<div class=\"ant-spin ant-spin-spinning ant-spin-section css-eofgey native-spin-defaults\" aria-live=\"polite\" aria-busy=\"true\" id=\"native-spin-defaults-root\"><em class=\"original-app-B ant-spin-dot\" data-indicator-origin=\"app-B\" data-percent=\"undefined\" style=\"color: rgb(255, 0, 0); font-size: 24px;\">app-B</em><div class=\"ant-spin-description\">rerender</div></div>",
+          "busy": "true",
+          "dots": 0,
+          "container": false,
+          "selected": "app-B",
+          "percent": "undefined",
+          "customClass": "original-app-B ant-spin-dot",
+          "customColor": "rgb(255, 0, 0)",
+          "customFont": "24px",
+          "calls": [
+            {
+              "layer": "app-A",
+              "percentKind": "undefined",
+              "percent": "undefined",
+              "percentOwn": true
+            },
+            {
+              "layer": "app-B",
+              "percentKind": "undefined",
+              "percent": "undefined",
+              "percentOwn": true
+            }
+          ],
+          "text": "app-Brerender"
+        }
+      },
+      "errors": []
+    },
+    "nativeSSRCalls": "Native hidden false/delay excludes custom factory call; Go finite prepare may execute selected factory once even while hidden. This is explicit adapter scope, not asserted Go call equality.",
+    "nativeGlobalScope": "setDefaultIndicator mutates module global across roots/requests without triggering render. App-scoped immutable Go default is deliberate supported mapping, not a mutable global setter clone."
+  },
+  "captureSHA256": {
+    "inputs-v2.json": "a539665e9a05637d3633d226711a6686f54cdd6eed901a9cab5a4bd4c60b1ed8",
+    "spin-defaults-native.cjs": "768e9373ffcad7a0b112cd7430feaa0be5d03f657be93b318eeaf0743ab1b7e7",
+    "ssr-v2.cjs": "9042a889ab840dcc154aa9bbdedfd70605738fddc28b54348a77b36d64e70614",
+    "native-entry-v2.jsx": "1f7beedfd451d4b7eddc2d6c34d4b60d602842aa80805420bda28a0a544c039c",
+    "probe-v2.mjs": "cad82ba267ea1e9b3de4c9f1bc8b7cd21376b049f976ca3ceb90d50deaa6da36"
+  },
+  "rawEvidenceSHA256": {
+    "native-defaults-source.json": "bce7dc4a10a792b0ca1006c8a6619fa8542fff4c5212130ea3a7a0ec4fe9557a",
+    "native-defaults-ssr-v2.json": "b0ff64ee93a62a70d3ccb17399d410d7784891ebf8dc454f44ea38058f885e87",
+    "native-defaults-csr-v2.json": "78e992c9a27dc9a37fd6463e6112d6e09c32145b72335e6b08192484d55ce4a3"
+  },
+  "comparisonBoundary": "Expected facts count live native output only; ignore Go finite inert preparation templates. No Go implementation output used to derive expectations. Percent is observed from custom component cloned prop, not clamped progress ring. Existing Spin fixture unchanged."
+}

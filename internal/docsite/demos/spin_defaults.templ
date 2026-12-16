@@ -1,0 +1,9 @@
+package demos
+
+templ spinDefaultsVersion(mode string) {
+ <p id="spin-default-version">{mode}</p>
+}
+
+templ spinDefaultCase(label string, child templ.Component) {
+ <div class="spin-default-case"><span class="spin-default-case-label">{label}</span><div class="spin-default-case-preview">@child</div></div>
+}

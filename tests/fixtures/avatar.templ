@@ -1,0 +1,16 @@
+package fixtures
+import "github.com/haokejie/antgo-ui/components/avatar"
+import "github.com/haokejie/antgo-ui/content"
+import "github.com/haokejie/antgo-ui/option"
+
+templ AvatarSlots(opaque templ.Component) {
+ @avatar.Group(avatar.GroupProps{ID:"templ-avatar-group",Max:&avatar.Max{Count:option.Some(3.0)}}) {
+  @avatar.Fragment(avatar.New(avatar.Props{ID:"templ-avatar-a",Body:content.Text("A")})) {
+   @avatar.New(avatar.Props{ID:"templ-avatar-b",Body:content.Text("B")})
+  }
+  @avatar.Child() {
+   @opaque
+  }
+  @avatar.Value(content.Number(0))
+ }
+}

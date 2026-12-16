@@ -1,0 +1,45 @@
+package statistic
+
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "strconv"
+
+templ template(v view, body templ.Component) {
+ <div id={v.ID} class={v.Classes,v.Hash,v.CSSVar} data-antgo-component="statistic" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-reset="false" data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Classes} data-antgo-statistic-loading={strconv.FormatBool(v.Props.Loading)} {v.Props.Attrs...}>
+  if v.Props.Title.Renderable() {
+   <div class={v.Prefix+"-header",v.Semantics.ClassNames["header"]} data-antgo-semantic-part="header" data-antgo-semantic-part-owner={v.ID}>
+    <div class={v.Prefix+"-title",v.Semantics.ClassNames["title"]} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Props.Title,nil)</div>
+   </div>
+  }
+  @body
+ </div>
+}
+
+templ contentTemplate(v view) {
+ <div class={v.Prefix+"-content",v.Semantics.ClassNames["content"]} data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID}>
+  if v.Props.Prefix.Renderable() {
+   <span class={v.Prefix+"-content-prefix",v.Semantics.ClassNames["prefix"]} data-antgo-semantic-part="prefix" data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Props.Prefix,nil)</span>
+  }
+  @v.Value
+  if v.Props.Suffix.Renderable() {
+   <span class={v.Prefix+"-content-suffix",v.Semantics.ClassNames["suffix"]} data-antgo-semantic-part="suffix" data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Props.Suffix,nil)</span>
+  }
+ </div>
+}
+
+templ valueTemplate(v view, fn Formatter, timer bool) {
+ <span class={v.Prefix+"-content-value",v.Semantics.ClassNames["value"]} data-antgo-semantic-part="value" data-antgo-semantic-part-owner={v.ID}>@valueBody(v,fn,timer)</span>
+}
+
+templ numberTemplate(prefix string, value numberParts) {
+ if value.Numeric {
+  <span class={prefix+"-content-value-int"}>{value.Integer}</span>@decimalTemplate(prefix,value)
+ } else {
+  {value.Raw}
+ }
+}
+
+templ decimalTemplate(prefix string, value numberParts) {
+ if value.Decimal!="" {
+  <span class={prefix+"-content-value-decimal"}>{value.Decimal}</span>
+ }
+}

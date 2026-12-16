@@ -1,0 +1,54 @@
+package demos
+
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/grid"
+import "github.com/haokejie/antgo-ui/config"
+import "github.com/haokejie/antgo-ui/theme"
+
+templ gridSurface(children ...templ.Component) {
+ <div class="grid-surface">@antgo.Group(children...)</div>
+}
+templ gridTile(label string) { <div class="grid-tile">{label}</div> }
+templ gridResetContent(id, prefix string) {
+ <div id={id+"-plain"} class="plain grid-reset-probe">普通内容</div>
+ <div id={id+"-prefixed"} class={prefix+"-child grid-reset-probe"}>前缀内容</div>
+ <div id={id+"-prefixed-space"} class={"other "+prefix+"-child grid-reset-probe"}>第二个 class</div>
+}
+templ gridResetShowcase(body templ.Component) {
+ <div class="grid-reset-showcase">@body</div>
+}
+templ gridResetExample(title string, body templ.Component) {
+ <section class="grid-reset-example"><h3>{title}</h3>@body</section>
+}
+templ gridResetControls(body templ.Component) {
+ <div class="grid-reset-controls">@body</div>
+}
+templ gridResetAuditHost(body templ.Component) {
+ <div class="grid-reset-audit">@body</div>
+}
+templ gridStack(children ...templ.Component) { <div class="grid-stack">@antgo.Group(children...)</div> }
+templ gridTypography() {
+ <div class="grid-typography" dir="rtl">
+  @config.Provider(config.Props{ID:"grid-font-scope",Direction:config.RTL,Theme:&theme.Config{Components:map[string]theme.Component{"Grid":{Token:theme.Token{"fontSize":19,"lineHeight":3,"controlHeight":50}}}}}) {
+   @grid.Row(grid.RowProps{ID:"grid-host-row",Gutter:16}) {
+    @grid.Col(grid.ColProps{ID:"grid-host-col",Span:12}) { 宿主字体与方向 }
+   }
+  }
+ </div>
+}
+templ gridDirection() {
+ <div class="grid-surface" dir="ltr">
+  @config.Provider(config.Props{ID:"grid-rtl-scope",Direction:config.RTL}) {
+   @grid.Row(grid.RowProps{ID:"grid-rtl-class"}) { @grid.Col(grid.ColProps{ID:"grid-rtl-class-col",Span:12,Offset:2}) { @gridTile("RTL 类 / LTR 宿主") } }
+   @grid.Row(grid.RowProps{ID:"grid-dir-row",Attrs:templ.Attributes{"dir":"rtl"}}) { @grid.Col(grid.ColProps{ID:"grid-dir-col",Span:12,Offset:2}) { @gridTile("dir=rtl") } }
+  }
+ </div>
+}
+templ gridAudit(body templ.Component) {
+ <details id="grid-audit-details"><summary>展开固定上游样式矩阵</summary><div class="grid-audit-scroll">@body</div></details>
+}
+templ gridAuditCell(id string, body templ.Component) {
+ <div class="grid-audit-cell" data-grid-audit={id}>@body</div>
+}
+
+templ gridAuditWrapper(body templ.Component) { <div>@body</div> }

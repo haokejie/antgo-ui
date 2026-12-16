@@ -1,0 +1,26 @@
+package alert
+import "fmt"
+
+templ template(v view) {
+ <div id={v.Controller} data-antgo-alert-root={v.ID} data-antgo-alert-closed="false" data-antgo-component="alert" data-antgo-reset="false" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config}>
+  <div id={v.ID} class={v.CSSVar,v.Classes,v.Hash} data-antgo-alert-native={v.Controller} data-antgo-prefix={v.Prefix} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-css-var-caller={v.CallerClass} data-antgo-theme={v.Theme} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-alert-type={string(v.Type)} data-antgo-alert-variant={string(v.Variant)} data-show="true" data-antgo-alert-banner={fmt.Sprint(v.Banner)} data-antgo-alert-description={fmt.Sprint(v.HasDescription)} data-antgo-alert-rtl={fmt.Sprint(v.RTL)} data-antgo-reset="false" if !v.Role.IsNull() {role={v.Role.Or("alert")}} lang={v.Lang} {v.Attrs...}>
+   if v.ShowIcon {
+ <span class={v.Prefix+"-icon",v.Semantics.ClassNames["icon"]} data-antgo-semantic-part="icon" data-antgo-semantic-part-owner={v.ID}>@v.Icon</span>
+ }
+   <div class={v.Prefix+"-section",v.Semantics.ClassNames["section"]} data-antgo-semantic-part="section" data-antgo-semantic-part-owner={v.ID}>
+    if v.HasTitle {
+ <div class={v.Prefix+"-title",v.Semantics.ClassNames["title"]} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID}>@v.Title</div>
+ }
+    if v.HasDescription {
+ <div class={v.Prefix+"-description",v.Semantics.ClassNames["description"]} data-antgo-semantic-part="description" data-antgo-semantic-part-owner={v.ID}>@v.Description</div>
+ }
+   </div>
+   if v.HasAction {
+ <div class={v.Prefix+"-actions",v.Semantics.ClassNames["actions"]} data-antgo-semantic-part="actions" data-antgo-semantic-part-owner={v.ID}>@v.Action</div>
+ }
+   if v.Closable {
+ <button type="button" disabled?={v.CloseDisabled} class={v.Prefix+"-close-icon",v.Semantics.ClassNames["close"]} data-antgo-semantic-part="close" data-antgo-semantic-part-owner={v.ID} {v.CloseAttrs...}>@v.CloseIcon</button>
+ }
+  </div>
+ </div>
+}

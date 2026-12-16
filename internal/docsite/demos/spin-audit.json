@@ -1,0 +1,1715 @@
+{
+  "default-case-0": {
+    "id": "default-case-0",
+    "theme": "default"
+  },
+  "default-case-1": {
+    "id": "default-case-1",
+    "theme": "default",
+    "props": {
+      "size": "small"
+    }
+  },
+  "default-case-2": {
+    "id": "default-case-2",
+    "theme": "default",
+    "props": {
+      "size": "medium"
+    }
+  },
+  "default-case-3": {
+    "id": "default-case-3",
+    "theme": "default",
+    "props": {
+      "size": "middle"
+    }
+  },
+  "default-case-4": {
+    "id": "default-case-4",
+    "theme": "default",
+    "props": {
+      "size": "large"
+    }
+  },
+  "default-case-5": {
+    "id": "default-case-5",
+    "theme": "default",
+    "props": {
+      "size": "default"
+    }
+  },
+  "default-case-6": {
+    "id": "default-case-6",
+    "theme": "default",
+    "description": {
+      "kind": "text",
+      "value": "加载中"
+    }
+  },
+  "default-case-7": {
+    "id": "default-case-7",
+    "theme": "default",
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载中"
+    }
+  },
+  "default-case-8": {
+    "id": "default-case-8",
+    "theme": "default",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-case-9": {
+    "id": "default-case-9",
+    "theme": "default",
+    "props": {
+      "fullscreen": true
+    },
+    "description": {
+      "kind": "text",
+      "value": "全屏"
+    }
+  },
+  "default-case-10": {
+    "id": "default-case-10",
+    "theme": "default",
+    "props": {
+      "percent": 50
+    }
+  },
+  "default-case-11": {
+    "id": "default-case-11",
+    "theme": "default",
+    "props": {
+      "percent": -1
+    }
+  },
+  "default-case-12": {
+    "id": "default-case-12",
+    "theme": "default",
+    "indicator": {
+      "kind": "indicatorSpan"
+    }
+  },
+  "default-case-13": {
+    "id": "default-case-13",
+    "theme": "default",
+    "provider": {
+      "direction": "rtl"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-case-14": {
+    "id": "default-case-14",
+    "theme": "default",
+    "themeConfig": {
+      "token": {
+        "colorPrimary": "#7b2cbf",
+        "fontSize": 19,
+        "controlHeight": 38,
+        "controlHeightLG": 48
+      }
+    }
+  },
+  "default-case-15": {
+    "id": "default-case-15",
+    "theme": "default",
+    "themeConfig": {
+      "components": {
+        "Spin": {
+          "dotSize": 28,
+          "dotSizeSM": 9,
+          "dotSizeLG": 44,
+          "contentHeight": 33
+        }
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "dark-case-0": {
+    "id": "dark-case-0",
+    "theme": "dark"
+  },
+  "dark-case-1": {
+    "id": "dark-case-1",
+    "theme": "dark",
+    "props": {
+      "size": "small"
+    }
+  },
+  "dark-case-2": {
+    "id": "dark-case-2",
+    "theme": "dark",
+    "props": {
+      "size": "medium"
+    }
+  },
+  "dark-case-3": {
+    "id": "dark-case-3",
+    "theme": "dark",
+    "props": {
+      "size": "middle"
+    }
+  },
+  "dark-case-4": {
+    "id": "dark-case-4",
+    "theme": "dark",
+    "props": {
+      "size": "large"
+    }
+  },
+  "dark-case-5": {
+    "id": "dark-case-5",
+    "theme": "dark",
+    "props": {
+      "size": "default"
+    }
+  },
+  "dark-case-6": {
+    "id": "dark-case-6",
+    "theme": "dark",
+    "description": {
+      "kind": "text",
+      "value": "加载中"
+    }
+  },
+  "dark-case-7": {
+    "id": "dark-case-7",
+    "theme": "dark",
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载中"
+    }
+  },
+  "dark-case-8": {
+    "id": "dark-case-8",
+    "theme": "dark",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "dark-case-9": {
+    "id": "dark-case-9",
+    "theme": "dark",
+    "props": {
+      "fullscreen": true
+    },
+    "description": {
+      "kind": "text",
+      "value": "全屏"
+    }
+  },
+  "dark-case-10": {
+    "id": "dark-case-10",
+    "theme": "dark",
+    "props": {
+      "percent": 50
+    }
+  },
+  "dark-case-11": {
+    "id": "dark-case-11",
+    "theme": "dark",
+    "props": {
+      "percent": -1
+    }
+  },
+  "dark-case-12": {
+    "id": "dark-case-12",
+    "theme": "dark",
+    "indicator": {
+      "kind": "indicatorSpan"
+    }
+  },
+  "dark-case-13": {
+    "id": "dark-case-13",
+    "theme": "dark",
+    "provider": {
+      "direction": "rtl"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "dark-case-14": {
+    "id": "dark-case-14",
+    "theme": "dark",
+    "themeConfig": {
+      "token": {
+        "colorPrimary": "#7b2cbf",
+        "fontSize": 19,
+        "controlHeight": 38,
+        "controlHeightLG": 48
+      }
+    }
+  },
+  "dark-case-15": {
+    "id": "dark-case-15",
+    "theme": "dark",
+    "themeConfig": {
+      "components": {
+        "Spin": {
+          "dotSize": 28,
+          "dotSizeSM": 9,
+          "dotSizeLG": 44,
+          "contentHeight": 33
+        }
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "compact-case-0": {
+    "id": "compact-case-0",
+    "theme": "compact"
+  },
+  "compact-case-1": {
+    "id": "compact-case-1",
+    "theme": "compact",
+    "props": {
+      "size": "small"
+    }
+  },
+  "compact-case-2": {
+    "id": "compact-case-2",
+    "theme": "compact",
+    "props": {
+      "size": "medium"
+    }
+  },
+  "compact-case-3": {
+    "id": "compact-case-3",
+    "theme": "compact",
+    "props": {
+      "size": "middle"
+    }
+  },
+  "compact-case-4": {
+    "id": "compact-case-4",
+    "theme": "compact",
+    "props": {
+      "size": "large"
+    }
+  },
+  "compact-case-5": {
+    "id": "compact-case-5",
+    "theme": "compact",
+    "props": {
+      "size": "default"
+    }
+  },
+  "compact-case-6": {
+    "id": "compact-case-6",
+    "theme": "compact",
+    "description": {
+      "kind": "text",
+      "value": "加载中"
+    }
+  },
+  "compact-case-7": {
+    "id": "compact-case-7",
+    "theme": "compact",
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载中"
+    }
+  },
+  "compact-case-8": {
+    "id": "compact-case-8",
+    "theme": "compact",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "compact-case-9": {
+    "id": "compact-case-9",
+    "theme": "compact",
+    "props": {
+      "fullscreen": true
+    },
+    "description": {
+      "kind": "text",
+      "value": "全屏"
+    }
+  },
+  "compact-case-10": {
+    "id": "compact-case-10",
+    "theme": "compact",
+    "props": {
+      "percent": 50
+    }
+  },
+  "compact-case-11": {
+    "id": "compact-case-11",
+    "theme": "compact",
+    "props": {
+      "percent": -1
+    }
+  },
+  "compact-case-12": {
+    "id": "compact-case-12",
+    "theme": "compact",
+    "indicator": {
+      "kind": "indicatorSpan"
+    }
+  },
+  "compact-case-13": {
+    "id": "compact-case-13",
+    "theme": "compact",
+    "provider": {
+      "direction": "rtl"
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "compact-case-14": {
+    "id": "compact-case-14",
+    "theme": "compact",
+    "themeConfig": {
+      "token": {
+        "colorPrimary": "#7b2cbf",
+        "fontSize": 19,
+        "controlHeight": 38,
+        "controlHeightLG": 48
+      }
+    }
+  },
+  "compact-case-15": {
+    "id": "compact-case-15",
+    "theme": "compact",
+    "themeConfig": {
+      "components": {
+        "Spin": {
+          "dotSize": 28,
+          "dotSizeSM": 9,
+          "dotSizeLG": 44,
+          "contentHeight": 33
+        }
+      }
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "default-prefix-custom": {
+    "id": "default-prefix-custom",
+    "props": {
+      "prefixCls": "custom-spin"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "theme": "default"
+  },
+  "default-prefix-literal-placeholder": {
+    "id": "default-prefix-literal-placeholder",
+    "props": {
+      "prefixCls": "__ICON__"
+    },
+    "theme": "default"
+  },
+  "default-priority-standalone": {
+    "id": "default-priority-standalone",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator",
+        "description": "local-description",
+        "container": "local-container"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        },
+        "indicator": {
+          "color": "rgb(128,0,128)",
+          "fontSize": 30
+        },
+        "description": {
+          "fontSize": 19
+        },
+        "container": {
+          "backgroundColor": "rgb(255,255,0)"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    },
+    "theme": "default"
+  },
+  "default-priority-nested": {
+    "id": "default-priority-nested",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator",
+        "description": "local-description",
+        "container": "local-container"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        },
+        "indicator": {
+          "color": "rgb(128,0,128)",
+          "fontSize": 30
+        },
+        "description": {
+          "fontSize": 19
+        },
+        "container": {
+          "backgroundColor": "rgb(255,255,0)"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "theme": "default"
+  },
+  "default-priority-fullscreen-mask": {
+    "id": "default-priority-fullscreen-mask",
+    "props": {
+      "fullscreen": true,
+      "style": {
+        "backgroundColor": "rgb(0,0,255)"
+      }
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "mask": "legacy-mask"
+      },
+      "styles": {
+        "root": {
+          "backgroundColor": "rgb(255,0,0)"
+        },
+        "mask": {
+          "backgroundColor": "rgb(0,128,0)"
+        }
+      }
+    },
+    "theme": "default"
+  },
+  "default-indicator-clone": {
+    "id": "default-indicator-clone",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "indicatorSpan"
+    },
+    "semantic": {
+      "classes": {
+        "indicator": "local-indicator"
+      },
+      "styles": {
+        "indicator": {
+          "color": "rgb(0,128,0)",
+          "fontSize": 30
+        }
+      }
+    },
+    "theme": "default"
+  },
+  "default-native-attrs": {
+    "id": "default-native-attrs",
+    "props": {
+      "aria-live": "assertive",
+      "aria-busy": false,
+      "role": "status",
+      "data-kind": "attrs"
+    },
+    "theme": "default"
+  },
+  "default-indicator-empty-element": {
+    "id": "default-indicator-empty-element",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "emptyFragment"
+    },
+    "theme": "default"
+  },
+  "dark-prefix-custom": {
+    "id": "dark-prefix-custom",
+    "props": {
+      "prefixCls": "custom-spin"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "theme": "dark"
+  },
+  "dark-prefix-literal-placeholder": {
+    "id": "dark-prefix-literal-placeholder",
+    "props": {
+      "prefixCls": "__ICON__"
+    },
+    "theme": "dark"
+  },
+  "dark-priority-standalone": {
+    "id": "dark-priority-standalone",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator",
+        "description": "local-description",
+        "container": "local-container"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        },
+        "indicator": {
+          "color": "rgb(128,0,128)",
+          "fontSize": 30
+        },
+        "description": {
+          "fontSize": 19
+        },
+        "container": {
+          "backgroundColor": "rgb(255,255,0)"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    },
+    "theme": "dark"
+  },
+  "dark-priority-nested": {
+    "id": "dark-priority-nested",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator",
+        "description": "local-description",
+        "container": "local-container"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        },
+        "indicator": {
+          "color": "rgb(128,0,128)",
+          "fontSize": 30
+        },
+        "description": {
+          "fontSize": 19
+        },
+        "container": {
+          "backgroundColor": "rgb(255,255,0)"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "theme": "dark"
+  },
+  "dark-priority-fullscreen-mask": {
+    "id": "dark-priority-fullscreen-mask",
+    "props": {
+      "fullscreen": true,
+      "style": {
+        "backgroundColor": "rgb(0,0,255)"
+      }
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "mask": "legacy-mask"
+      },
+      "styles": {
+        "root": {
+          "backgroundColor": "rgb(255,0,0)"
+        },
+        "mask": {
+          "backgroundColor": "rgb(0,128,0)"
+        }
+      }
+    },
+    "theme": "dark"
+  },
+  "dark-indicator-clone": {
+    "id": "dark-indicator-clone",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "indicatorSpan"
+    },
+    "semantic": {
+      "classes": {
+        "indicator": "local-indicator"
+      },
+      "styles": {
+        "indicator": {
+          "color": "rgb(0,128,0)",
+          "fontSize": 30
+        }
+      }
+    },
+    "theme": "dark"
+  },
+  "dark-native-attrs": {
+    "id": "dark-native-attrs",
+    "props": {
+      "aria-live": "assertive",
+      "aria-busy": false,
+      "role": "status",
+      "data-kind": "attrs"
+    },
+    "theme": "dark"
+  },
+  "dark-indicator-empty-element": {
+    "id": "dark-indicator-empty-element",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "emptyFragment"
+    },
+    "theme": "dark"
+  },
+  "compact-prefix-custom": {
+    "id": "compact-prefix-custom",
+    "props": {
+      "prefixCls": "custom-spin"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "theme": "compact"
+  },
+  "compact-prefix-literal-placeholder": {
+    "id": "compact-prefix-literal-placeholder",
+    "props": {
+      "prefixCls": "__ICON__"
+    },
+    "theme": "compact"
+  },
+  "compact-priority-standalone": {
+    "id": "compact-priority-standalone",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator",
+        "description": "local-description",
+        "container": "local-container"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        },
+        "indicator": {
+          "color": "rgb(128,0,128)",
+          "fontSize": 30
+        },
+        "description": {
+          "fontSize": 19
+        },
+        "container": {
+          "backgroundColor": "rgb(255,255,0)"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    },
+    "theme": "compact"
+  },
+  "compact-priority-nested": {
+    "id": "compact-priority-nested",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator",
+        "description": "local-description",
+        "container": "local-container"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        },
+        "indicator": {
+          "color": "rgb(128,0,128)",
+          "fontSize": 30
+        },
+        "description": {
+          "fontSize": 19
+        },
+        "container": {
+          "backgroundColor": "rgb(255,255,0)"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "theme": "compact"
+  },
+  "compact-priority-fullscreen-mask": {
+    "id": "compact-priority-fullscreen-mask",
+    "props": {
+      "fullscreen": true,
+      "style": {
+        "backgroundColor": "rgb(0,0,255)"
+      }
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "mask": "legacy-mask"
+      },
+      "styles": {
+        "root": {
+          "backgroundColor": "rgb(255,0,0)"
+        },
+        "mask": {
+          "backgroundColor": "rgb(0,128,0)"
+        }
+      }
+    },
+    "theme": "compact"
+  },
+  "compact-indicator-clone": {
+    "id": "compact-indicator-clone",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "indicatorSpan"
+    },
+    "semantic": {
+      "classes": {
+        "indicator": "local-indicator"
+      },
+      "styles": {
+        "indicator": {
+          "color": "rgb(0,128,0)",
+          "fontSize": 30
+        }
+      }
+    },
+    "theme": "compact"
+  },
+  "compact-native-attrs": {
+    "id": "compact-native-attrs",
+    "props": {
+      "aria-live": "assertive",
+      "aria-busy": false,
+      "role": "status",
+      "data-kind": "attrs"
+    },
+    "theme": "compact"
+  },
+  "compact-indicator-empty-element": {
+    "id": "compact-indicator-empty-element",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "emptyFragment"
+    },
+    "theme": "compact"
+  },
+  "children-omitted-spinning-undefined": {
+    "id": "children-omitted-spinning-undefined",
+    "props": {}
+  },
+  "children-undefined-spinning-undefined": {
+    "id": "children-undefined-spinning-undefined",
+    "props": {},
+    "children": {
+      "kind": "undefined",
+      "value": ""
+    }
+  },
+  "children-null-spinning-undefined": {
+    "id": "children-null-spinning-undefined",
+    "props": {},
+    "children": {
+      "kind": "null",
+      "value": ""
+    }
+  },
+  "children-boolean-spinning-undefined": {
+    "id": "children-boolean-spinning-undefined",
+    "props": {},
+    "children": {
+      "kind": "boolean",
+      "value": false
+    }
+  },
+  "children-number-spinning-undefined": {
+    "id": "children-number-spinning-undefined",
+    "props": {},
+    "children": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "children-text-spinning-undefined": {
+    "id": "children-text-spinning-undefined",
+    "props": {},
+    "children": {
+      "kind": "text",
+      "value": ""
+    }
+  },
+  "children-emptyFragment-spinning-undefined": {
+    "id": "children-emptyFragment-spinning-undefined",
+    "props": {},
+    "children": {
+      "kind": "emptyFragment",
+      "value": ""
+    }
+  },
+  "children-box-spinning-undefined": {
+    "id": "children-box-spinning-undefined",
+    "props": {},
+    "children": {
+      "kind": "box",
+      "value": ""
+    }
+  },
+  "children-omitted-spinning-false": {
+    "id": "children-omitted-spinning-false",
+    "props": {
+      "spinning": false
+    }
+  },
+  "children-undefined-spinning-false": {
+    "id": "children-undefined-spinning-false",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "undefined",
+      "value": ""
+    }
+  },
+  "children-null-spinning-false": {
+    "id": "children-null-spinning-false",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "null",
+      "value": ""
+    }
+  },
+  "children-boolean-spinning-false": {
+    "id": "children-boolean-spinning-false",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "boolean",
+      "value": false
+    }
+  },
+  "children-number-spinning-false": {
+    "id": "children-number-spinning-false",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "children-text-spinning-false": {
+    "id": "children-text-spinning-false",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "text",
+      "value": ""
+    }
+  },
+  "children-emptyFragment-spinning-false": {
+    "id": "children-emptyFragment-spinning-false",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "emptyFragment",
+      "value": ""
+    }
+  },
+  "children-box-spinning-false": {
+    "id": "children-box-spinning-false",
+    "props": {
+      "spinning": false
+    },
+    "children": {
+      "kind": "box",
+      "value": ""
+    }
+  },
+  "children-omitted-spinning-true": {
+    "id": "children-omitted-spinning-true",
+    "props": {
+      "spinning": true
+    }
+  },
+  "children-undefined-spinning-true": {
+    "id": "children-undefined-spinning-true",
+    "props": {
+      "spinning": true
+    },
+    "children": {
+      "kind": "undefined",
+      "value": ""
+    }
+  },
+  "children-null-spinning-true": {
+    "id": "children-null-spinning-true",
+    "props": {
+      "spinning": true
+    },
+    "children": {
+      "kind": "null",
+      "value": ""
+    }
+  },
+  "children-boolean-spinning-true": {
+    "id": "children-boolean-spinning-true",
+    "props": {
+      "spinning": true
+    },
+    "children": {
+      "kind": "boolean",
+      "value": false
+    }
+  },
+  "children-number-spinning-true": {
+    "id": "children-number-spinning-true",
+    "props": {
+      "spinning": true
+    },
+    "children": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "children-text-spinning-true": {
+    "id": "children-text-spinning-true",
+    "props": {
+      "spinning": true
+    },
+    "children": {
+      "kind": "text",
+      "value": ""
+    }
+  },
+  "children-emptyFragment-spinning-true": {
+    "id": "children-emptyFragment-spinning-true",
+    "props": {
+      "spinning": true
+    },
+    "children": {
+      "kind": "emptyFragment",
+      "value": ""
+    }
+  },
+  "children-box-spinning-true": {
+    "id": "children-box-spinning-true",
+    "props": {
+      "spinning": true
+    },
+    "children": {
+      "kind": "box",
+      "value": ""
+    }
+  },
+  "indicator-omitted": {
+    "id": "indicator-omitted",
+    "props": {
+      "percent": 37
+    }
+  },
+  "indicator-null": {
+    "id": "indicator-null",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "null",
+      "value": ""
+    }
+  },
+  "indicator-boolean": {
+    "id": "indicator-boolean",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "boolean",
+      "value": false
+    }
+  },
+  "indicator-number": {
+    "id": "indicator-number",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "indicator-text": {
+    "id": "indicator-text",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "text",
+      "value": ""
+    }
+  },
+  "indicator-emptyFragment": {
+    "id": "indicator-emptyFragment",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "emptyFragment",
+      "value": ""
+    }
+  },
+  "indicator-indicatorSpan": {
+    "id": "indicator-indicatorSpan",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "indicatorSpan",
+      "value": ""
+    }
+  },
+  "indicator-indicatorFn": {
+    "id": "indicator-indicatorFn",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "indicatorFn",
+      "value": ""
+    }
+  },
+  "percent--1": {
+    "id": "percent--1",
+    "props": {
+      "percent": -1
+    }
+  },
+  "percent-0": {
+    "id": "percent-0",
+    "props": {
+      "percent": 0
+    }
+  },
+  "percent-1": {
+    "id": "percent-1",
+    "props": {
+      "percent": 1
+    }
+  },
+  "percent-50": {
+    "id": "percent-50",
+    "props": {
+      "percent": 50
+    }
+  },
+  "percent-100": {
+    "id": "percent-100",
+    "props": {
+      "percent": 100
+    }
+  },
+  "percent-125": {
+    "id": "percent-125",
+    "props": {
+      "percent": 125
+    }
+  },
+  "percent-auto": {
+    "id": "percent-auto",
+    "props": {
+      "percent": "auto"
+    }
+  },
+  "description-undefined-undefined": {
+    "id": "description-undefined-undefined",
+    "description": {
+      "kind": "undefined"
+    },
+    "tip": {
+      "kind": "text",
+      "value": "旧提示"
+    }
+  },
+  "description-null-undefined": {
+    "id": "description-null-undefined",
+    "description": {
+      "kind": "null"
+    },
+    "tip": {
+      "kind": "text",
+      "value": "旧提示"
+    }
+  },
+  "description-boolean-false": {
+    "id": "description-boolean-false",
+    "description": {
+      "kind": "boolean",
+      "value": false
+    },
+    "tip": {
+      "kind": "text",
+      "value": "旧提示"
+    }
+  },
+  "description-number-0": {
+    "id": "description-number-0",
+    "description": {
+      "kind": "number",
+      "value": 0
+    },
+    "tip": {
+      "kind": "text",
+      "value": "旧提示"
+    }
+  },
+  "description-text-": {
+    "id": "description-text-",
+    "description": {
+      "kind": "text",
+      "value": ""
+    },
+    "tip": {
+      "kind": "text",
+      "value": "旧提示"
+    }
+  },
+  "description-text-描述": {
+    "id": "description-text-描述",
+    "description": {
+      "kind": "text",
+      "value": "描述"
+    },
+    "tip": {
+      "kind": "text",
+      "value": "旧提示"
+    }
+  },
+  "description-emptyFragment-undefined": {
+    "id": "description-emptyFragment-undefined",
+    "description": {
+      "kind": "emptyFragment"
+    },
+    "tip": {
+      "kind": "text",
+      "value": "旧提示"
+    }
+  },
+  "fullscreen-true-false": {
+    "id": "fullscreen-true-false",
+    "props": {
+      "fullscreen": true,
+      "spinning": true
+    }
+  },
+  "fullscreen-true-true": {
+    "id": "fullscreen-true-true",
+    "props": {
+      "fullscreen": true,
+      "spinning": true
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "fullscreen-false-false": {
+    "id": "fullscreen-false-false",
+    "props": {
+      "fullscreen": true,
+      "spinning": false
+    }
+  },
+  "fullscreen-false-true": {
+    "id": "fullscreen-false-true",
+    "props": {
+      "fullscreen": true,
+      "spinning": false
+    },
+    "children": {
+      "kind": "box"
+    }
+  },
+  "delay-0": {
+    "id": "delay-0",
+    "props": {
+      "delay": 0
+    }
+  },
+  "delay-80": {
+    "id": "delay-80",
+    "props": {
+      "delay": 80
+    }
+  },
+  "delay--10": {
+    "id": "delay--10",
+    "props": {
+      "delay": -10
+    }
+  },
+  "provider-indicator-null": {
+    "id": "provider-indicator-null",
+    "indicator": {
+      "kind": "null"
+    },
+    "providerIndicator": {
+      "kind": "indicatorSpan"
+    }
+  },
+  "provider-indicator-false": {
+    "id": "provider-indicator-false",
+    "indicator": {
+      "kind": "boolean",
+      "value": false
+    },
+    "providerIndicator": {
+      "kind": "indicatorSpan"
+    }
+  },
+  "semantics-standalone": {
+    "id": "semantics-standalone",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    }
+  },
+  "prefix-custom": {
+    "id": "prefix-custom",
+    "props": {
+      "prefixCls": "custom-spin"
+    },
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    }
+  },
+  "prefix-literal-placeholder": {
+    "id": "prefix-literal-placeholder",
+    "props": {
+      "prefixCls": "__ICON__"
+    }
+  },
+  "priority-standalone": {
+    "id": "priority-standalone",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator",
+        "description": "local-description",
+        "container": "local-container"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        },
+        "indicator": {
+          "color": "rgb(128,0,128)",
+          "fontSize": 30
+        },
+        "description": {
+          "fontSize": 19
+        },
+        "container": {
+          "backgroundColor": "rgb(255,255,0)"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    }
+  },
+  "priority-nested": {
+    "id": "priority-nested",
+    "provider": {
+      "spin": {
+        "style": {
+          "color": "rgb(255,0,0)",
+          "padding": 9
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "section": "local-section",
+        "indicator": "local-indicator",
+        "description": "local-description",
+        "container": "local-container"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,0,255)",
+          "padding": 4
+        },
+        "section": {
+          "color": "rgb(0,128,0)",
+          "padding": 7
+        },
+        "indicator": {
+          "color": "rgb(128,0,128)",
+          "fontSize": 30
+        },
+        "description": {
+          "fontSize": 19
+        },
+        "container": {
+          "backgroundColor": "rgb(255,255,0)"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "padding": 3
+      }
+    },
+    "children": {
+      "kind": "box"
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    }
+  },
+  "priority-fullscreen-mask": {
+    "id": "priority-fullscreen-mask",
+    "props": {
+      "fullscreen": true,
+      "style": {
+        "backgroundColor": "rgb(0,0,255)"
+      }
+    },
+    "description": {
+      "kind": "text",
+      "value": "加载"
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root",
+        "mask": "legacy-mask"
+      },
+      "styles": {
+        "root": {
+          "backgroundColor": "rgb(255,0,0)"
+        },
+        "mask": {
+          "backgroundColor": "rgb(0,128,0)"
+        }
+      }
+    }
+  },
+  "indicator-clone": {
+    "id": "indicator-clone",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "indicatorSpan"
+    },
+    "semantic": {
+      "classes": {
+        "indicator": "local-indicator"
+      },
+      "styles": {
+        "indicator": {
+          "color": "rgb(0,128,0)",
+          "fontSize": 30
+        }
+      }
+    }
+  },
+  "native-attrs": {
+    "id": "native-attrs",
+    "props": {
+      "aria-live": "assertive",
+      "aria-busy": false,
+      "role": "status",
+      "data-kind": "attrs"
+    }
+  },
+  "indicator-empty-element": {
+    "id": "indicator-empty-element",
+    "props": {
+      "percent": 37
+    },
+    "indicator": {
+      "kind": "emptyFragment"
+    }
+  },
+  "provider-local-merged-props": {
+    "id": "provider-local-merged-props",
+    "props": {
+      "size": "small",
+      "spinning": true,
+      "delay": 80,
+      "percent": 37
+    },
+    "children": {
+      "kind": "boolean",
+      "value": false
+    },
+    "description": {
+      "kind": "null"
+    },
+    "tip": {
+      "kind": "text",
+      "value": "旧提示"
+    },
+    "providerSemantic": {
+      "classes": {
+        "root": "provider-root"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(255,0,0)"
+        }
+      }
+    },
+    "semantic": {
+      "classes": {
+        "root": "local-root"
+      },
+      "styles": {
+        "root": {
+          "color": "rgb(0,128,0)"
+        }
+      }
+    }
+  }
+}

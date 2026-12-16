@@ -1,0 +1,16 @@
+/* DatePicker uses its pinned public style hook, including the shared PickerPanel,
+   variants, multiple/range rules, compact rules and eight motion effects.
+   The input belongs to Picker and does not use the Ant Design Input skin. */
+
+/* The pinned hook resets the Picker root, while its bare input keeps the browser
+   box model. Undo the library's part reset for this native control only. */
+[data-antgo-part="datepicker-input"],
+[data-antgo-part="datepicker-input"]::before,
+[data-antgo-part="datepicker-input"]::after {
+  box-sizing: revert;
+}
+
+/* The popup anchors its panel to the leading side, including retained panels. */
+:where([data-antgo-part="datepicker-container"]) {
+  margin-inline-end: auto;
+}

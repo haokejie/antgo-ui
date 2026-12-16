@@ -1,0 +1,18 @@
+package demos
+
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/checkbox"
+import "github.com/haokejie/antgo-ui/event"
+import "github.com/haokejie/antgo-ui/option"
+
+templ groupChildren(change event.Binding[checkbox.GroupChange[string]]) {
+ @checkbox.Group(checkbox.GroupProps[string]{ID: "group-children", OnChange: change}) {
+  @checkbox.New(checkbox.Props{Value: option.Some("custom-a")}) {
+   自定义子项 A
+  }
+  @checkbox.Choice(checkbox.GroupOption[string]{Value:"custom-b",Label:antgo.Text("自定义子项 B")})
+  @checkbox.New(checkbox.Props{ID:"group-skip",SkipGroup:true,DefaultChecked:option.Some(true)}) {
+   独立复选框
+  }
+ }
+}

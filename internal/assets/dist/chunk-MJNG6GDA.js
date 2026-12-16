@@ -1,0 +1,1 @@
+var t=new WeakMap;function o(e,r){if(t.has(e))throw Error("trigger: duplicate child control");return t.set(e,r),()=>{t.get(e)===r&&t.delete(e)}}function i(e,r){let n=t.get(e);if(n)return n.click(r);if(e.dataset.antgoComponent==="button")throw Error("trigger: missing Button control");return!0}export{o as a,i as b};

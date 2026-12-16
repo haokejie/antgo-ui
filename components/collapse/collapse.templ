@@ -1,0 +1,57 @@
+package collapse
+import "github.com/haokejie/antgo-ui/content"
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "strconv"
+
+templ template(v view){
+ <div id={v.ID} class={v.Class,v.CSSVar,v.Hash} if v.Props.Accordion {role="tablist"} data-antgo-component="collapse" data-antgo-prefix={v.Prefix} data-antgo-state-key={v.StateKey} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class} data-antgo-css-var-caller={v.CallerClass} data-antgo-reset="false" {v.Attrs...}>
+  for _,entry:=range v.Entries {
+   if entry.Panel!=nil {
+@item(v,*entry.Panel)
+   } else {
+@entry.Raw
+   }
+  }
+ </div>
+}
+templ item(v view,p panelView){
+ <div class={v.Prefix+"-item",templ.KV(v.Prefix+"-item-active",p.Active),templ.KV(v.Prefix+"-item-disabled",p.Item.Collapsible==Disabled),templ.KV(v.Prefix+"-no-arrow",p.Legacy&&!p.Wire.ShowArrow),p.Item.Class} data-antgo-collapse-item={strconv.Itoa(p.Index)} data-antgo-collapse-icon-state={strconv.FormatBool(p.Active)} data-antgo-semantic-part={itemPart(p.Index,"root")} data-antgo-semantic-part-owner={v.ID} {p.Attrs...}><div class={p.Item.HeaderClass,v.Prefix+"-header",templ.KV(v.Prefix+"-collapsible-"+string(p.Item.Collapsible),p.Item.Collapsible!=""),v.partClass(p.Index,"header")} data-antgo-collapse-header={strconv.Itoa(p.Index)} data-antgo-semantic-part={itemPart(p.Index,"header")} data-antgo-semantic-part-owner={v.ID} {headerAttrs(v,p)...}>@currentIcon(v,p)@templ.Raw("<!--antgo-collapse-icon-->")<span class={v.Prefix+"-title",v.partClass(p.Index,"title")} data-antgo-semantic-part={itemPart(p.Index,"title")} data-antgo-semantic-part-owner={v.ID} {titleAttrs(v,p)...}>@p.Header</span>@extra(v,p)</div>@currentPanel(v,p)<template data-antgo-collapse-source={strconv.Itoa(p.Index)}>@panel(v,p)</template>@iconSources(p)</div>
+}
+templ extra(v view,p panelView){
+ if p.Extra {
+<div class={v.Prefix+"-extra"}>@p.ExtraBody</div>
+ }
+}
+templ currentPanel(v view,p panelView){
+ if p.Active||p.Wire.ForceRender {
+@panel(v,p)
+ }
+}
+templ panel(v view,p panelView){
+ <div class={v.Prefix+"-panel",templ.KV(v.Prefix+"-panel-active",p.Active),templ.KV(v.Prefix+"-panel-inactive",!p.Active)} if v.Props.Accordion {role="tabpanel"} data-antgo-collapse-panel={strconv.Itoa(p.Index)} data-antgo-collapse-owner={v.ID}><div class={v.Prefix+"-body",v.partClass(p.Index,"body")} data-antgo-semantic-part={itemPart(p.Index,"body")} data-antgo-semantic-part-owner={v.ID}>@p.Body</div></div>
+}
+templ currentIcon(v view,p panelView){
+ if p.Wire.ShowArrow {
+  if p.Wire.CustomIcon {
+   if p.Active {
+@p.Icons[1]
+   } else {
+@p.Icons[0]
+   }
+  } else {
+<div class={v.Prefix+"-expand-icon",v.partClass(p.Index,"icon")} data-antgo-semantic-part={itemPart(p.Index,"icon")} data-antgo-semantic-part-owner={v.ID} {iconAttrs(v,p)...}>@defaultIcon(v,p)</div>
+  }
+ }
+}
+templ iconFragment(v view,p panelView,node content.Node){
+ if node.Truthy() {
+<div class={v.Prefix+"-expand-icon",v.partClass(p.Index,"icon")} data-antgo-semantic-part={itemPart(p.Index,"icon")} data-antgo-semantic-part-owner={v.ID} {iconAttrs(v,p)...}>@contents.Render(node,nil)</div>
+ } else if node.Kind()=="number"&&node.NumberValue()==0 {
+@contents.Render(node,nil)
+ }
+}
+templ iconSources(p panelView){
+ if p.Wire.CustomIcon&&p.Wire.ShowArrow {
+<template data-antgo-collapse-icon-source="0">@p.Icons[0]</template><template data-antgo-collapse-icon-source="1">@p.Icons[1]</template>
+ }
+}

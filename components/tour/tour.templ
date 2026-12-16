@@ -1,0 +1,40 @@
+package tour
+import "github.com/haokejie/antgo-ui/internal/protocol"
+
+templ declaration(v view) {
+ <span id={v.ID} hidden data-antgo-component="tour" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-reset="false" {v.consumerAttrs()...}>
+  for _,s:=range v.Sources {
+   <template data-antgo-tour-source={s.Source}>@s.Panel</template>
+  }
+ </span>
+}
+
+templ panelTemplate(v panelView) {
+ <div class={v.Prefix+"-panel"}>
+  <div {v.partAttrs("section")...}>
+   if v.Closable {
+    <button {v.closeAttrs()...}>@v.CloseIcon</button>}
+   if v.S.Cover.Renderable() {
+    <div {v.partAttrs("cover")...}>@v.Cover</div>
+   }
+   if v.S.Title.Renderable() {
+    <div {v.partAttrs("header")...}><div {v.partAttrs("title")...}>@v.Title</div></div>
+   }
+   if v.S.Description.Renderable() {
+    <div {v.partAttrs("description")...}>@v.Description</div>
+   }
+   <div {v.partAttrs("footer")...}>
+    if v.Total>1 {
+     <div {v.partAttrs("indicators")...}>@v.Indicators</div>
+    }
+    <div {v.partAttrs("actions")...}>@v.Actions</div>
+   </div>
+  </div>
+ </div>
+}
+
+templ defaultIndicators(owner,prefix string,current,total int,state protocol.SemanticState) {
+ for i:=0;i<total;i++ {
+  <span class={templ.KV(prefix+"-indicator-active",i==current),prefix+"-indicator",state.ClassNames["indicator"]} data-antgo-tour-part="indicator" data-antgo-tour-part-owner={owner}></span>
+ }
+}

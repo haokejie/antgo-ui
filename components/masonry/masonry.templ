@@ -1,0 +1,10 @@
+package masonry
+import "strconv"
+
+templ template(v view) {
+ <div id={v.ID} class={v.Base,v.Hash,v.CSSVar} data-antgo-component="masonry" data-antgo-token-consumer="Masonry" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Base} data-antgo-css-var-caller={v.Caller} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-masonry-baseclass={v.Base} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="ssr" data-antgo-reset="false" {v.Attrs...}></div><template data-antgo-masonry-sources={v.ID}>@v.Sources</template>
+}
+
+templ sourceTemplate(owner string,index int,body templ.Component) {
+ <template data-antgo-masonry-source={strconv.Itoa(index)} data-antgo-masonry-owner={owner}>@body</template>
+}

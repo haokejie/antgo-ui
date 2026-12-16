@@ -1,0 +1,8 @@
+package demos
+
+templ inputCountAuditTemplate(control,drivers templ.Component){
+ <div id="native-host"><div id="native-input-holder">@control</div></div><button id="native-after" type="button">after</button><div hidden>@drivers</div>
+}
+templ InputCountAuditHead(nonce string){
+ <style nonce={nonce}>html{font:16px "Times New Roman";color:#000}body{margin:8px}#native-host{width:600px;font:27px/2 Courier;color:rgb(1,2,3)}#input-count-audit-region{font:inherit;color:inherit}</style>
+}

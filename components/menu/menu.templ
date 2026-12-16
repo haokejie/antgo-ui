@@ -1,0 +1,133 @@
+package menu
+import "strconv"
+import "slices"
+import "github.com/haokejie/antgo-ui/content"
+import "github.com/haokejie/antgo-ui/internal/icons"
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "context"
+import "io"
+
+templ template(v *view){
+ <ul id={v.ID} class={v.Class,v.Hash,v.CSSVar} role="menu" tabindex={strconv.Itoa(v.Props.TabIndex.Or(0))} data-menu-list="true" data-antgo-component="menu" data-antgo-menu-owner={v.ID} data-antgo-menu-state={v.State.Key} data-antgo-menu-popup-root-class={v.Props.RootClass} data-antgo-menu-hash={v.Hash} data-antgo-prefix={v.Prefix} data-antgo-state-key={v.StateKey} data-antgo-theme={v.Theme} if !v.Primitive { data-antgo-token-consumer="Menu" } if v.Primitive { data-antgo-theme-context-only="true" } data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State.Key} if !v.Primitive { data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class} data-antgo-css-var-caller={v.CallerClass} } data-antgo-reset="false" {v.Attrs...}>@initialItems(v)@more(v)</ul><div id={v.ID+"-sources"} data-antgo-theme-context-only="true" aria-hidden="true" data-antgo-menu-bank={v.ID} data-antgo-theme={v.Theme}>
+ if v.Primitive {
+  for _,index:=range v.Roots {
+   <template data-antgo-menu-candidate-source={strconv.Itoa(index)}>@v.leaf(index)</template>
+  }
+ }
+ for offset:=0;offset<len(v.Sources);offset++ {
+@v.Sources[offset]
+ }
+ </div>
+}
+templ initialItems(v *view){
+ if !v.Primitive {
+@items(v,v.Roots)
+ }
+}
+templ items(v *view,indices []int){
+ for _,index:=range indices {
+  if v.Items[index].Prepared.Kind==MenuItem {
+@v.leaf(index)
+  } else if v.Items[index].Prepared.Kind==SubMenu {
+@sub(v,index)
+  } else if v.Items[index].Prepared.Kind==Group {
+@group(v,index)
+  } else {
+<li role="separator" class={v.Prefix+"-item-divider",templ.KV(v.Prefix+"-item-divider-dashed",v.Items[index].Prepared.Item.Dashed),v.Items[index].Prepared.Item.Class} data-antgo-menu-index={strconv.Itoa(index)} {v.part(index,"root")...}></li>
+  }
+ }
+}
+templ leaf(v *view,index int){
+ <li {v.leafAttrs(index)...}>@v.iconBody(index,v.Items[index].Icon,false)@label(v,index)@selectionIcon(v,index)</li>
+}
+
+templ selectionIcon(v *view,index int) {
+ if state := v.Items[index].ItemIconVariant; state != nil {
+  @variantIcon(v,index,false,v.Items[index].ItemIcon,state)
+ } else {
+  @v.iconBody(index,v.Items[index].ItemIcon,false)
+ }
+}
+
+templ variantIcon(v *view,index int,expand bool,node content.Node,state *iconVariant){
+ <span data-antgo-menu-icon-frame={strconv.FormatBool(state.active)}>
+  <span data-antgo-menu-icon-current>@v.iconBody(index,node,expand)</span><template data-antgo-menu-icon-other>@v.deferredIcon(index,state.other,expand)</template>
+ </span>
+}
+templ label(v *view,index int){
+ if v.Primitive {
+@labelBody(v,index)
+ } else if v.Collapsed&&v.Items[index].Prepared.Level==1&&!v.Items[index].Icon.Truthy()&&!hasExtra(v.Items[index].Prepared.Item.Extra)&&v.Items[index].Prepared.Item.Label.Kind()=="text"&&v.Items[index].Prepared.Item.Label.TextValue()!="" {
+<div class={v.Prefix+"-inline-collapsed-noicon"} data-antgo-menu-label={strconv.Itoa(index)}>{firstCharacter(v.Items[index].Prepared.Item.Label.TextValue())}</div>
+ } else {
+<span class={v.Prefix+"-title-content",v.partClass(index,"content"),templ.KV(v.Prefix+"-title-content-with-extra",hasExtra(v.Items[index].Prepared.Item.Extra))} data-antgo-menu-label={strconv.Itoa(index)} {v.part(index,"content")...}>@labelBody(v,index)</span>
+ }
+}
+templ labelBody(v *view,index int){
+ if hasExtra(v.Items[index].Prepared.Item.Extra) {
+<span class={v.Prefix+"-item-label"}>@v.body(index,"label",v.Items[index].Prepared.Item.Label)</span><span class={v.Prefix+"-item-extra"}>@v.body(index,"extra",v.Items[index].Prepared.Item.Extra)</span>
+ } else {
+@v.body(index,"label",v.Items[index].Prepared.Item.Label)
+ }
+}
+templ group(v *view,index int){
+ <li role="presentation" class={v.Prefix+"-item-group",v.Items[index].Prepared.Item.Class} data-antgo-menu-index={strconv.Itoa(index)} {v.part(index,"root")...} {v.Items[index].Attrs...}><div role="presentation" class={v.Prefix+"-item-group-title",v.partClass(index,"group-title")} if v.Items[index].Prepared.Item.Label.Kind()=="text" {title={v.Items[index].Prepared.Item.Label.TextValue()}} {v.part(index,"group-title")...}>@v.body(index,"label",v.Items[index].Prepared.Item.Label)</div><ul role="group" class={v.Prefix+"-item-group-list",v.partClass(index,"group-list")} {v.part(index,"group-list")...}>@items(v,v.Items[index].Prepared.Children)</ul></li>
+}
+templ sub(v *view,index int){
+ @queue(v,index)
+ <li role="none" class={v.subClass(index)} data-antgo-menu-index={strconv.Itoa(index)} data-antgo-menu-key={v.Items[index].Prepared.Key} data-antgo-menu-popup-class={v.Items[index].Prepared.Item.PopupClass} {v.part(index,"root")...} {v.Items[index].Attrs...}><div role="menuitem" class={v.Prefix+"-submenu-title"} if !v.Disabled&&!v.Items[index].Prepared.Item.Disabled {tabindex="-1"} if v.Disabled||v.Items[index].Prepared.Item.Disabled {aria-disabled="true"} if title,ok:=v.Items[index].Prepared.Item.Title.Get();ok {title={title}} data-menu-id={v.ID+"-"+v.Items[index].Prepared.Key} aria-expanded={strconv.FormatBool(slices.Contains(v.Open,v.Items[index].Prepared.Key))} aria-haspopup="true" aria-controls={v.popupID(index)} data-antgo-menu-title={strconv.Itoa(index)} data-antgo-menu-key={v.Items[index].Prepared.Key} {v.part(index,"title")...}>@v.iconBody(index,v.Items[index].Icon,false)@subLabel(v,index)@expand(v,index)</div>
+ if v.listVisible(index) {
+@list(v,index)
+ }
+ </li>
+}
+templ subLabel(v *view,index int){
+ if v.Collapsed&&v.Items[index].Prepared.Level==1&&!v.Items[index].Icon.Truthy()&&v.Items[index].Prepared.Item.Label.Kind()=="text"&&v.Items[index].Prepared.Item.Label.TextValue()!="" {
+<div class={v.Prefix+"-inline-collapsed-noicon"} data-antgo-menu-label={strconv.Itoa(index)}>{firstCharacter(v.Items[index].Prepared.Item.Label.TextValue())}</div>
+ } else {
+<span class={v.Prefix+"-title-content"} data-antgo-menu-label={strconv.Itoa(index)}>@v.body(index,"label",v.Items[index].Prepared.Item.Label)</span>
+ }
+}
+templ expand(v *view,index int){
+ if v.listMode()==Horizontal&&v.Items[index].Prepared.Level==1 {
+<i class={v.Prefix+"-submenu-arrow"}></i>
+ } else if state := v.Items[index].ExpandVariant; state != nil {
+  @variantIcon(v,index,true,v.Items[index].Expand,state)
+ } else if !v.Items[index].Expand.IsSet()||((v.Items[index].Expand.Kind()=="text"||v.Items[index].Expand.Kind()=="number"||v.Items[index].Expand.Kind()=="bool")&&!v.Items[index].Expand.Truthy()) {
+  if v.Items[index].Expand.Kind()!="bool" {
+<i class={v.Prefix+"-submenu-arrow"}></i>
+  }
+ } else {
+@v.iconBody(index,v.Items[index].Expand,true)
+ }
+}
+templ list(v *view,index int){
+ <ul id={v.popupID(index)} class={v.Prefix,templ.KV(v.Prefix+"-rtl",v.Props.rtl),v.Prefix+"-sub",v.Prefix+"-"+string(v.listModeFor(index))} role="menu" data-menu-list="true" data-antgo-menu-list={strconv.Itoa(index)} data-antgo-menu-list-owner={v.ID}>@items(v,v.Items[index].Prepared.Children)</ul>
+}
+templ queue(v *view,index int){
+ @templ.ComponentFunc(func(_ context.Context,_ io.Writer)error{return v.queue(index)})
+}
+templ source(v *view,index int){
+ <template data-antgo-menu-shell={strconv.Itoa(index)}>@v.popupShell(index)</template><template data-antgo-menu-source={strconv.Itoa(index)}>
+ if !v.listVisible(index)&&(v.Items[index].Adopts||v.Props.Mode==Inline) {
+@list(v,index)
+ }
+ </template>
+}
+templ tooltipSource(index int,node templ.Component){
+ <template data-antgo-menu-tooltip={strconv.Itoa(index)}>@node</template>
+}
+templ originMarker(index int){
+ <template data-antgo-menu-origin={strconv.Itoa(index)}></template>
+}
+templ more(v *view){
+ if v.Props.Mode==Horizontal {
+<li role="none" class={v.Prefix+"-overflow-item",v.Prefix+"-overflow-item-rest",v.Prefix+"-submenu",v.Prefix+"-submenu-horizontal",v.Prefix+"-submenu-disabled"} data-antgo-menu-overflow="true"><div role="menuitem" class={v.Prefix+"-submenu-title"} aria-expanded="false" aria-haspopup="true" aria-disabled="true" aria-controls={v.ID+"-rc-menu-more-popup"} data-antgo-menu-title="-1" data-antgo-menu-key="rc-menu-more" data-menu-id={v.ID+"-rc-menu-more"}>
+ if v.Props.OverflowedIndicator.IsSet() {
+@contents.Render(v.Props.OverflowedIndicator,nil)
+ } else {
+@icons.Builtin("ellipsis",nil)
+ }
+<i class={v.Prefix+"-submenu-arrow"}></i></div></li>
+ }
+}

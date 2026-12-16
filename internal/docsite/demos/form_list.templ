@@ -1,0 +1,10 @@
+package demos
+
+import "github.com/haokejie/antgo-ui/components/form"
+import "fmt"
+
+templ listRow(field form.ListField, content templ.Component) {
+ <section data-list-key={field.Key} data-list-index={fmt.Sprint(field.Index)} class="docs-list-row">
+  @content
+ </section>
+}

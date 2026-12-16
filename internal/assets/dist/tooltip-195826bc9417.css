@@ -1,0 +1,2 @@
+/* Tooltip structural rules and per-owner geometry use managed nonce stylesheets. */
+[data-antgo-tooltip-popup][data-antgo-tooltip-open="false"]{pointer-events:none}

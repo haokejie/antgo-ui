@@ -1,0 +1,9 @@
+package radio
+
+templ groupTemplate(v groupView){
+ <div id={v.ID} class={v.Classes,v.Hash,v.CSSVar,v.Prefix+"-css-var"} data-antgo-component="radio" data-antgo-radio-kind="group" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false"
+  if role,ok:=v.Role.Get();ok {role={role}}
+  {v.Attrs...} {v.FieldRoot...}>
+  @v.Content
+ </div>
+}

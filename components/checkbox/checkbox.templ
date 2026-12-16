@@ -1,0 +1,22 @@
+package checkbox
+
+import "fmt"
+
+templ template(v view) {
+	<label {v.rootAttrs()...} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.rootClasses(),v.Hash,v.Prefix+"-css-var").String()} data-antgo-css-var-caller={v.caller()} class={v.rootClasses(),v.Hash,v.CSSVar,v.Prefix+"-css-var"} data-antgo-component="checkbox" data-antgo-prefix={ v.Prefix } data-antgo-checkbox-wrapper-disabled={ fmt.Sprint(v.Disabled) } data-antgo-checkbox-wrapper-checked={ fmt.Sprint(v.Checked) } data-antgo-checkbox-direction={ v.Direction } data-antgo-theme={ v.Theme } data-antgo-props={ v.Config } data-antgo-state-key={ v.StateKey } {v.FieldRoot...}>
+		@checkboxBox(v)
+		if v.HasLabel {
+			@checkboxLabel(v)
+		}
+	</label>
+}
+
+// Native checkbox siblings have no anonymous text node between them.
+templ checkboxBox(v view) {
+		<span data-antgo-part="checkbox-box" data-antgo-checkbox-checked={ fmt.Sprint(v.Checked) } data-antgo-checkbox-disabled={ fmt.Sprint(v.Disabled) } data-antgo-checkbox-indeterminate={ fmt.Sprint(v.Props.Indeterminate) } class={v.iconClass(v.Prefix,v.Checked,v.Disabled,v.Props.Indeterminate)} {v.part("icon")...}>
+			<input id={ v.Props.ID } class={ v.Prefix + "-input" } data-antgo-part="checkbox-input" type="checkbox" checked?={ v.Checked } disabled?={ v.Disabled } autofocus?={ v.Props.AutoFocus } if v.Props.Name!="" {name={ v.Props.Name }} if v.Props.Value.IsSet() {value={ v.Value }} { v.Attrs... }/>
+		</span>
+}
+templ checkboxLabel(v view) {
+ <span {v.part("label")...} class={v.labelClass(v.Prefix)} data-antgo-part="checkbox-label">@v.Content</span>
+}

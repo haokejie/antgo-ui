@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "types": ["node"],
+    "skipLibCheck": true,
+    "paths": {
+      "unicode-segmenter/grapheme": ["./node_modules/unicode-segmenter/grapheme.d.ts"],
+      "@rc-component/mini-decimal": ["./node_modules/@rc-component/mini-decimal/es/index.d.ts"]
+    }
+  },
+  "include": ["*.ts", "../../tests/browser/**/*.ts"]
+}

@@ -1,0 +1,41 @@
+package docsite
+
+import "github.com/haokejie/antgo-ui/components/progress"
+import "github.com/haokejie/antgo-ui/option"
+import "fmt"
+
+templ coverageStatistics(summary coverageSummary, quickBuild string) {
+	<section class="coverage-summary" aria-label="覆盖统计">
+		<div class="coverage-heading">
+			<h2>覆盖统计</h2>
+            if quickBuild != "" {
+              <span>最近快速验证 · Chromium · 构建 { quickBuild }</span>
+            }
+        </div>
+		<dl class="coverage-counts">
+			<div><dt>范围总数</dt><dd>{ fmt.Sprint(summary.Total) }<span>项</span></dd><dd class="coverage-description">公开组件及基础能力</dd></div>
+			for _, status := range summary.statuses() {
+				<div data-coverage-status={ status.Status }>
+					<dt><span class={ "status", "status-" + status.Status }>{ status.Status }</span> { status.Label }</dt>
+					<dd>{ fmt.Sprint(status.Count) }<span>项</span></dd>
+					<dd class="coverage-description">占总数 { fmt.Sprintf("%.1f%%", summary.percent(status.Count)) }</dd>
+				</div>
+			}
+		</dl>
+		<div class="coverage-progress">
+			<div>
+				<div class="coverage-progress-label"><span>已开始实现</span><strong>{ fmt.Sprintf("%.1f%%", summary.percent(summary.started())) }<small>{ fmt.Sprintf("%d / %d 项", summary.started(), summary.Total) }</small></strong></div>
+				@progress.New(progress.Props{ID: "coverage-started-progress", Percent: option.Some(summary.percent(summary.started())), ShowInfo: option.Some(false), Size: "small", Attrs: templ.Attributes{"aria-label": "已开始实现进度", "aria-valuetext": summary.progressText(summary.started())}})
+			</div>
+			<div>
+				<div class="coverage-progress-label"><span>快速验证</span><strong>{ fmt.Sprintf("%.1f%%", summary.percent(summary.Quick)) }<small>{ fmt.Sprintf("%d / %d 项", summary.Quick, summary.Total) }</small></strong></div>
+                @progress.New(progress.Props{ID: "coverage-quick-progress", Percent: option.Some(summary.percent(summary.Quick)), ShowInfo: option.Some(false), Size: "small", StrokeColor: "var(--ant-color-primary)", Attrs: templ.Attributes{"aria-label": "快速验证进度", "aria-valuetext": summary.progressText(summary.Quick)}})
+            </div>
+            <div>
+                <div class="coverage-progress-label"><span>完整验证</span><strong>{ fmt.Sprintf("%.1f%%", summary.percent(summary.Verified)) }<small>{ fmt.Sprintf("%d / %d 项", summary.Verified, summary.Total) }</small></strong></div>
+				@progress.New(progress.Props{ID: "coverage-verified-progress", Percent: option.Some(summary.percent(summary.Verified)), ShowInfo: option.Some(false), Size: "small", StrokeColor: "var(--ant-color-success)", Attrs: templ.Attributes{"aria-label": "完整验证进度", "aria-valuetext": summary.progressText(summary.Verified)}})
+			</div>
+		</div>
+		<p class="coverage-explanation">快速验证检查每项的代表性行为，展开详情可查看用例。完整验证还要求 API、状态、交互、视觉、主题和响应式均通过验收。两项进度分别统计。</p>
+	</section>
+}

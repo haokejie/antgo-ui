@@ -1,0 +1,19 @@
+package rate
+import "github.com/haokejie/antgo-ui/content"
+import "strconv"
+import "context"
+import "io"
+
+templ template(v view){
+ <ul id={v.ID} class={v.Class,v.Hash,v.CSSVar} tabindex={tabIndex(v.Disabled,v.TabIndex)} data-antgo-component="rate" data-antgo-prefix={v.Prefix} data-antgo-state-key={v.StateKey} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class} data-antgo-css-var-caller={v.CallerClass} data-antgo-rate-disabled={strconv.FormatBool(v.Disabled)} data-antgo-rate-default-stars={strconv.FormatBool(v.Props.CharacterRender==nil)} data-antgo-reset="false" {v.FieldRoot...} {v.Attrs...}>
+  for index:=0;index<v.Count;index++ {
+@v.star(index)
+  }
+ </ul>
+}
+templ starTemplate(v view,index int,forward templ.Attributes,body templ.Component){
+ <li {v.starAttrs(index,forward)...}>@body</li>
+}
+templ starBody(v view,index int,node content.Node){
+ <div role="radio" aria-checked={checked(v.Display,index)} aria-posinset={strconv.Itoa(index+1)} aria-setsize={strconv.Itoa(v.Count)} tabindex={tabIndex(v.Disabled,0)} data-antgo-rate-radio={strconv.Itoa(index)}><div class={v.Prefix+"-star-first"}>@templ.ComponentFunc(func(ctx context.Context,w io.Writer)error{return characterHalf(ctx,w,index,"first",node)})</div><div class={v.Prefix+"-star-second"}>@templ.ComponentFunc(func(ctx context.Context,w io.Writer)error{return characterHalf(ctx,w,index,"second",node)})</div></div>
+}

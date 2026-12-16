@@ -1,0 +1,9 @@
+/* Finite Go feedback carriers add no layout box; Form structural rules live in formstyles. */
+[data-antgo-part="form-feedback"]{display:contents}
+[data-antgo-part="form-feedback"]:not([inert]){pointer-events:none}
+[data-antgo-part="form-feedback"][hidden],[data-antgo-feedback-slot][hidden]{display:none!important}
+[data-antgo-part="datepicker-suffix"]>[data-antgo-part="form-feedback"]>[data-antgo-feedback-slot]{vertical-align:top}
+@media(prefers-reduced-motion:reduce){
+  [data-antgo-part="form-feedback"]>[data-antgo-feedback-slot],
+  [data-antgo-part="form-feedback"] [data-antgo-icon-spin]{animation-name:none!important}
+}

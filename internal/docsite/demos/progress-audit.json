@@ -1,0 +1,2419 @@
+{
+  "default-line": {
+    "props": {
+      "type": "line",
+      "percent": 37
+    },
+    "theme": "default"
+  },
+  "default-circle": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "theme": "default"
+  },
+  "default-dashboard": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37
+    },
+    "theme": "default"
+  },
+  "dark-line": {
+    "props": {
+      "type": "line",
+      "percent": 37
+    },
+    "theme": "dark"
+  },
+  "dark-circle": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "theme": "dark"
+  },
+  "dark-dashboard": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37
+    },
+    "theme": "dark"
+  },
+  "compact-line": {
+    "props": {
+      "type": "line",
+      "percent": 37
+    },
+    "theme": "compact"
+  },
+  "compact-circle": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "theme": "compact"
+  },
+  "compact-dashboard": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37
+    },
+    "theme": "compact"
+  },
+  "line-status-normal": {
+    "props": {
+      "type": "line",
+      "percent": 100,
+      "status": "normal"
+    }
+  },
+  "line-status-active": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "status": "active"
+    }
+  },
+  "line-status-exception": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "status": "exception"
+    }
+  },
+  "line-status-success": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "status": "success"
+    }
+  },
+  "line-percent--20": {
+    "props": {
+      "type": "line",
+      "percent": -20
+    }
+  },
+  "line-percent-0": {
+    "props": {
+      "type": "line",
+      "percent": 0
+    }
+  },
+  "line-percent-0p5": {
+    "props": {
+      "type": "line",
+      "percent": 0.5
+    }
+  },
+  "line-percent-33p9": {
+    "props": {
+      "type": "line",
+      "percent": 33.9
+    }
+  },
+  "line-percent-99p9": {
+    "props": {
+      "type": "line",
+      "percent": 99.9
+    }
+  },
+  "line-percent-100": {
+    "props": {
+      "type": "line",
+      "percent": 100
+    }
+  },
+  "line-percent-120": {
+    "props": {
+      "type": "line",
+      "percent": 120
+    }
+  },
+  "line-success-empty": {
+    "props": {
+      "type": "line",
+      "percent": 60,
+      "success": {}
+    }
+  },
+  "line-success-zero": {
+    "props": {
+      "type": "line",
+      "percent": 60,
+      "success": {
+        "percent": 0
+      }
+    }
+  },
+  "line-success-fraction": {
+    "props": {
+      "type": "line",
+      "percent": 60,
+      "success": {
+        "percent": 10.9
+      }
+    }
+  },
+  "line-success-over-total": {
+    "props": {
+      "type": "line",
+      "percent": 60,
+      "success": {
+        "percent": 80
+      }
+    }
+  },
+  "line-success-over100": {
+    "props": {
+      "type": "line",
+      "percent": 60,
+      "success": {
+        "percent": 150
+      }
+    }
+  },
+  "line-success-null": {
+    "props": {
+      "type": "line",
+      "percent": 60,
+      "success": {
+        "percent": null
+      }
+    }
+  },
+  "line-format-string": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "string",
+      "value": "已完成"
+    }
+  },
+  "line-format-number": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "line-format-null": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "null",
+      "value": 0
+    }
+  },
+  "line-format-false": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "false",
+      "value": 0
+    }
+  },
+  "line-format-empty-string": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "empty-string",
+      "value": 0
+    }
+  },
+  "line-format-empty-fragment": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "empty-fragment",
+      "value": 0
+    }
+  },
+  "line-format-fragment": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "fragment",
+      "value": 0
+    }
+  },
+  "line-format-svg": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "svg",
+      "value": 0
+    }
+  },
+  "line-format-params": {
+    "props": {
+      "type": "line",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "params",
+      "value": 0
+    }
+  },
+  "line-cap-round": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "round"
+    }
+  },
+  "line-cap-butt": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "butt"
+    }
+  },
+  "line-cap-square": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "square"
+    }
+  },
+  "line-no-info": {
+    "props": {
+      "type": "line",
+      "percent": 100,
+      "showInfo": false
+    }
+  },
+  "circle-status-normal": {
+    "props": {
+      "type": "circle",
+      "percent": 100,
+      "status": "normal"
+    }
+  },
+  "circle-status-active": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "status": "active"
+    }
+  },
+  "circle-status-exception": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "status": "exception"
+    }
+  },
+  "circle-status-success": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "status": "success"
+    }
+  },
+  "circle-percent--20": {
+    "props": {
+      "type": "circle",
+      "percent": -20
+    }
+  },
+  "circle-percent-0": {
+    "props": {
+      "type": "circle",
+      "percent": 0
+    }
+  },
+  "circle-percent-0p5": {
+    "props": {
+      "type": "circle",
+      "percent": 0.5
+    }
+  },
+  "circle-percent-33p9": {
+    "props": {
+      "type": "circle",
+      "percent": 33.9
+    }
+  },
+  "circle-percent-99p9": {
+    "props": {
+      "type": "circle",
+      "percent": 99.9
+    }
+  },
+  "circle-percent-100": {
+    "props": {
+      "type": "circle",
+      "percent": 100
+    }
+  },
+  "circle-percent-120": {
+    "props": {
+      "type": "circle",
+      "percent": 120
+    }
+  },
+  "circle-success-empty": {
+    "props": {
+      "type": "circle",
+      "percent": 60,
+      "success": {}
+    }
+  },
+  "circle-success-zero": {
+    "props": {
+      "type": "circle",
+      "percent": 60,
+      "success": {
+        "percent": 0
+      }
+    }
+  },
+  "circle-success-fraction": {
+    "props": {
+      "type": "circle",
+      "percent": 60,
+      "success": {
+        "percent": 10.9
+      }
+    }
+  },
+  "circle-success-over-total": {
+    "props": {
+      "type": "circle",
+      "percent": 60,
+      "success": {
+        "percent": 80
+      }
+    }
+  },
+  "circle-success-over100": {
+    "props": {
+      "type": "circle",
+      "percent": 60,
+      "success": {
+        "percent": 150
+      }
+    }
+  },
+  "circle-success-null": {
+    "props": {
+      "type": "circle",
+      "percent": 60,
+      "success": {
+        "percent": null
+      }
+    }
+  },
+  "circle-format-string": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "string",
+      "value": "已完成"
+    }
+  },
+  "circle-format-number": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "circle-format-null": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "null",
+      "value": 0
+    }
+  },
+  "circle-format-false": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "false",
+      "value": 0
+    }
+  },
+  "circle-format-empty-string": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "empty-string",
+      "value": 0
+    }
+  },
+  "circle-format-empty-fragment": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "empty-fragment",
+      "value": 0
+    }
+  },
+  "circle-format-fragment": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "fragment",
+      "value": 0
+    }
+  },
+  "circle-format-svg": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "svg",
+      "value": 0
+    }
+  },
+  "circle-format-params": {
+    "props": {
+      "type": "circle",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "params",
+      "value": 0
+    }
+  },
+  "circle-cap-round": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "round"
+    }
+  },
+  "circle-cap-butt": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "butt"
+    }
+  },
+  "circle-cap-square": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "square"
+    }
+  },
+  "circle-no-info": {
+    "props": {
+      "type": "circle",
+      "percent": 100,
+      "showInfo": false
+    }
+  },
+  "dashboard-status-normal": {
+    "props": {
+      "type": "dashboard",
+      "percent": 100,
+      "status": "normal"
+    }
+  },
+  "dashboard-status-active": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "status": "active"
+    }
+  },
+  "dashboard-status-exception": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "status": "exception"
+    }
+  },
+  "dashboard-status-success": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "status": "success"
+    }
+  },
+  "dashboard-percent--20": {
+    "props": {
+      "type": "dashboard",
+      "percent": -20
+    }
+  },
+  "dashboard-percent-0": {
+    "props": {
+      "type": "dashboard",
+      "percent": 0
+    }
+  },
+  "dashboard-percent-0p5": {
+    "props": {
+      "type": "dashboard",
+      "percent": 0.5
+    }
+  },
+  "dashboard-percent-33p9": {
+    "props": {
+      "type": "dashboard",
+      "percent": 33.9
+    }
+  },
+  "dashboard-percent-99p9": {
+    "props": {
+      "type": "dashboard",
+      "percent": 99.9
+    }
+  },
+  "dashboard-percent-100": {
+    "props": {
+      "type": "dashboard",
+      "percent": 100
+    }
+  },
+  "dashboard-percent-120": {
+    "props": {
+      "type": "dashboard",
+      "percent": 120
+    }
+  },
+  "dashboard-success-empty": {
+    "props": {
+      "type": "dashboard",
+      "percent": 60,
+      "success": {}
+    }
+  },
+  "dashboard-success-zero": {
+    "props": {
+      "type": "dashboard",
+      "percent": 60,
+      "success": {
+        "percent": 0
+      }
+    }
+  },
+  "dashboard-success-fraction": {
+    "props": {
+      "type": "dashboard",
+      "percent": 60,
+      "success": {
+        "percent": 10.9
+      }
+    }
+  },
+  "dashboard-success-over-total": {
+    "props": {
+      "type": "dashboard",
+      "percent": 60,
+      "success": {
+        "percent": 80
+      }
+    }
+  },
+  "dashboard-success-over100": {
+    "props": {
+      "type": "dashboard",
+      "percent": 60,
+      "success": {
+        "percent": 150
+      }
+    }
+  },
+  "dashboard-success-null": {
+    "props": {
+      "type": "dashboard",
+      "percent": 60,
+      "success": {
+        "percent": null
+      }
+    }
+  },
+  "dashboard-format-string": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "string",
+      "value": "已完成"
+    }
+  },
+  "dashboard-format-number": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "dashboard-format-null": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "null",
+      "value": 0
+    }
+  },
+  "dashboard-format-false": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "false",
+      "value": 0
+    }
+  },
+  "dashboard-format-empty-string": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "empty-string",
+      "value": 0
+    }
+  },
+  "dashboard-format-empty-fragment": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "empty-fragment",
+      "value": 0
+    }
+  },
+  "dashboard-format-fragment": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "fragment",
+      "value": 0
+    }
+  },
+  "dashboard-format-svg": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "svg",
+      "value": 0
+    }
+  },
+  "dashboard-format-params": {
+    "props": {
+      "type": "dashboard",
+      "percent": 65,
+      "success": {
+        "percent": 12
+      }
+    },
+    "format": {
+      "kind": "params",
+      "value": 0
+    }
+  },
+  "dashboard-cap-round": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "round"
+    }
+  },
+  "dashboard-cap-butt": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "butt"
+    }
+  },
+  "dashboard-cap-square": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "strokeWidth": 9,
+      "strokeLinecap": "square"
+    }
+  },
+  "dashboard-no-info": {
+    "props": {
+      "type": "dashboard",
+      "percent": 100,
+      "showInfo": false
+    }
+  },
+  "line-stroke-width-0": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "strokeWidth": 0
+    }
+  },
+  "line-stroke-width-6": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "strokeWidth": 6
+    }
+  },
+  "circle-stroke-width-0": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "strokeWidth": 0
+    }
+  },
+  "circle-stroke-width-2": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "strokeWidth": 2
+    }
+  },
+  "circle-stroke-width-12": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "strokeWidth": 12
+    }
+  },
+  "dashboard-stroke-width-2": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "strokeWidth": 2
+    }
+  },
+  "dashboard-stroke-width-12": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "strokeWidth": 12
+    }
+  },
+  "line-size-0": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "size": "small"
+    },
+    "referenceOnly": false
+  },
+  "line-size-1": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "size": "medium"
+    },
+    "referenceOnly": false
+  },
+  "line-size-2": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "size": "default"
+    },
+    "referenceOnly": false
+  },
+  "line-size-3": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "size": 18
+    },
+    "referenceOnly": false
+  },
+  "line-size-4": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "size": [
+        240,
+        12
+      ]
+    },
+    "referenceOnly": false
+  },
+  "line-size-5": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "size": [
+        "70%",
+        10
+      ]
+    },
+    "referenceOnly": false
+  },
+  "line-size-6": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "size": {
+        "width": 260,
+        "height": 14
+      }
+    },
+    "referenceOnly": false
+  },
+  "line-size-7": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "size": [
+        0,
+        0
+      ]
+    },
+    "referenceOnly": false
+  },
+  "circle-size-0": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": "small"
+    },
+    "referenceOnly": false
+  },
+  "circle-size-1": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": "medium"
+    },
+    "referenceOnly": false
+  },
+  "circle-size-2": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": "default"
+    },
+    "referenceOnly": false
+  },
+  "circle-size-3": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": 16
+    },
+    "referenceOnly": false
+  },
+  "circle-size-4": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": 20
+    },
+    "referenceOnly": false
+  },
+  "circle-size-5": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": 21
+    },
+    "referenceOnly": false
+  },
+  "circle-size-6": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": 30
+    },
+    "referenceOnly": false
+  },
+  "circle-size-7": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": 180
+    },
+    "referenceOnly": false
+  },
+  "circle-size-8": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": [
+        80,
+        100
+      ]
+    },
+    "referenceOnly": true
+  },
+  "circle-size-9": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": {
+        "width": 80,
+        "height": 100
+      }
+    },
+    "referenceOnly": true
+  },
+  "dashboard-size-0": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "size": "small"
+    },
+    "referenceOnly": false
+  },
+  "dashboard-size-1": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "size": 20
+    },
+    "referenceOnly": false
+  },
+  "dashboard-size-2": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "size": 80
+    },
+    "referenceOnly": false
+  },
+  "dashboard-size-3": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "size": 180
+    },
+    "referenceOnly": false
+  },
+  "legacy-width-16-size-None": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "width": 16
+    }
+  },
+  "legacy-width-80-size-None": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "width": 80
+    }
+  },
+  "legacy-width-80-size-medium": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "width": 80,
+      "size": "medium"
+    }
+  },
+  "legacy-width-80-size-60": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "width": 80,
+      "size": 60
+    }
+  },
+  "line-steps-132": {
+    "props": {
+      "percent": 47,
+      "steps": 0
+    }
+  },
+  "line-steps-133": {
+    "props": {
+      "percent": 47,
+      "steps": 1
+    }
+  },
+  "line-steps-134": {
+    "props": {
+      "percent": 47,
+      "steps": 5
+    }
+  },
+  "line-steps-135": {
+    "props": {
+      "percent": 47,
+      "steps": {
+        "count": 5,
+        "gap": 0
+      }
+    }
+  },
+  "line-steps-136": {
+    "props": {
+      "percent": 47,
+      "steps": {
+        "count": 5,
+        "gap": 12
+      }
+    }
+  },
+  "line-steps-137": {
+    "props": {
+      "percent": 47,
+      "steps": {
+        "count": 0,
+        "gap": 2
+      }
+    }
+  },
+  "line-steps-round-floor": {
+    "props": {
+      "percent": 49,
+      "steps": 5
+    },
+    "rounding": "floor"
+  },
+  "line-steps-round-ceil": {
+    "props": {
+      "percent": 49,
+      "steps": 5
+    },
+    "rounding": "ceil"
+  },
+  "line-steps-round-identity": {
+    "props": {
+      "percent": 49,
+      "steps": 5
+    },
+    "rounding": "identity"
+  },
+  "line-steps-array-colors": {
+    "props": {
+      "percent": 60,
+      "steps": 5,
+      "strokeColor": [
+        "red",
+        "#123456",
+        "green",
+        "yellow",
+        "#000"
+      ],
+      "railColor": "#ddd"
+    }
+  },
+  "line-steps-gradient-ignored": {
+    "props": {
+      "percent": 60,
+      "steps": 5,
+      "strokeColor": {
+        "from": "red",
+        "to": "blue"
+      }
+    }
+  },
+  "circle-steps-0": {
+    "props": {
+      "type": "circle",
+      "percent": 75,
+      "steps": 4,
+      "success": {
+        "percent": 25
+      }
+    },
+    "rounding": "floor"
+  },
+  "circle-steps-1": {
+    "props": {
+      "type": "circle",
+      "percent": 75,
+      "steps": {
+        "count": 4,
+        "gap": 0
+      },
+      "success": {
+        "percent": 25
+      }
+    },
+    "rounding": "floor"
+  },
+  "circle-steps-2": {
+    "props": {
+      "type": "circle",
+      "percent": 75,
+      "steps": {
+        "count": 4,
+        "gap": 5
+      },
+      "success": {
+        "percent": 25
+      }
+    },
+    "rounding": "floor"
+  },
+  "circle-steps-3": {
+    "props": {
+      "type": "circle",
+      "percent": 75,
+      "steps": {
+        "count": 0,
+        "gap": 2
+      },
+      "success": {
+        "percent": 25
+      }
+    },
+    "rounding": "floor"
+  },
+  "dashboard-steps-0": {
+    "props": {
+      "type": "dashboard",
+      "percent": 75,
+      "steps": 4,
+      "success": {
+        "percent": 25
+      }
+    },
+    "rounding": "floor"
+  },
+  "dashboard-steps-1": {
+    "props": {
+      "type": "dashboard",
+      "percent": 75,
+      "steps": {
+        "count": 4,
+        "gap": 0
+      },
+      "success": {
+        "percent": 25
+      }
+    },
+    "rounding": "floor"
+  },
+  "dashboard-steps-2": {
+    "props": {
+      "type": "dashboard",
+      "percent": 75,
+      "steps": {
+        "count": 4,
+        "gap": 5
+      },
+      "success": {
+        "percent": 25
+      }
+    },
+    "rounding": "floor"
+  },
+  "dashboard-steps-3": {
+    "props": {
+      "type": "dashboard",
+      "percent": 75,
+      "steps": {
+        "count": 0,
+        "gap": 2
+      },
+      "success": {
+        "percent": 25
+      }
+    },
+    "rounding": "floor"
+  },
+  "line-gradient-from-to": {
+    "props": {
+      "percent": 40,
+      "strokeColor": {
+        "from": "#f00",
+        "to": "#00f"
+      }
+    }
+  },
+  "line-gradient-rtl": {
+    "props": {
+      "percent": 40,
+      "strokeColor": {
+        "from": "#f00",
+        "to": "#00f"
+      }
+    },
+    "direction": "rtl"
+  },
+  "line-gradient-stops": {
+    "props": {
+      "percent": 40
+    },
+    "strokeColorEntries": [
+      [
+        "100%",
+        "blue"
+      ],
+      [
+        "0%",
+        "red"
+      ],
+      [
+        "50%",
+        "green"
+      ]
+    ]
+  },
+  "line-gradient-direction": {
+    "props": {
+      "percent": 40,
+      "strokeColor": {
+        "from": "red",
+        "to": "blue",
+        "direction": "to top"
+      }
+    }
+  },
+  "line-color-array-first": {
+    "props": {
+      "percent": 40,
+      "strokeColor": [
+        "#123456",
+        "#fedcba"
+      ]
+    }
+  },
+  "circle-gradient-ordered": {
+    "props": {
+      "type": "circle",
+      "percent": 67,
+      "strokeLinecap": "round"
+    },
+    "strokeColorEntries": [
+      [
+        "0%",
+        "red"
+      ],
+      [
+        "50%",
+        "green"
+      ],
+      [
+        "100%",
+        "blue"
+      ]
+    ]
+  },
+  "circle-gradient-unsorted": {
+    "props": {
+      "type": "circle",
+      "percent": 67,
+      "strokeLinecap": "round"
+    },
+    "strokeColorEntries": [
+      [
+        "100%",
+        "blue"
+      ],
+      [
+        "0%",
+        "red"
+      ],
+      [
+        "50%",
+        "green"
+      ]
+    ]
+  },
+  "circle-gradient-success": {
+    "props": {
+      "type": "circle",
+      "percent": 70,
+      "success": {
+        "percent": 20,
+        "strokeColor": "#654321"
+      }
+    },
+    "strokeColorEntries": [
+      [
+        "0%",
+        "red"
+      ],
+      [
+        "100%",
+        "blue"
+      ]
+    ]
+  },
+  "dashboard-gradient-ordered": {
+    "props": {
+      "type": "dashboard",
+      "percent": 67,
+      "strokeLinecap": "round"
+    },
+    "strokeColorEntries": [
+      [
+        "0%",
+        "red"
+      ],
+      [
+        "50%",
+        "green"
+      ],
+      [
+        "100%",
+        "blue"
+      ]
+    ]
+  },
+  "dashboard-gradient-unsorted": {
+    "props": {
+      "type": "dashboard",
+      "percent": 67,
+      "strokeLinecap": "round"
+    },
+    "strokeColorEntries": [
+      [
+        "100%",
+        "blue"
+      ],
+      [
+        "0%",
+        "red"
+      ],
+      [
+        "50%",
+        "green"
+      ]
+    ]
+  },
+  "dashboard-gradient-success": {
+    "props": {
+      "type": "dashboard",
+      "percent": 70,
+      "success": {
+        "percent": 20,
+        "strokeColor": "#654321"
+      }
+    },
+    "strokeColorEntries": [
+      [
+        "0%",
+        "red"
+      ],
+      [
+        "100%",
+        "blue"
+      ]
+    ]
+  },
+  "line-position-start-inner": {
+    "props": {
+      "percent": 67,
+      "percentPosition": {
+        "align": "start",
+        "type": "inner"
+      }
+    }
+  },
+  "line-position-start-outer": {
+    "props": {
+      "percent": 67,
+      "percentPosition": {
+        "align": "start",
+        "type": "outer"
+      }
+    }
+  },
+  "line-position-center-inner": {
+    "props": {
+      "percent": 67,
+      "percentPosition": {
+        "align": "center",
+        "type": "inner"
+      }
+    }
+  },
+  "line-position-center-outer": {
+    "props": {
+      "percent": 67,
+      "percentPosition": {
+        "align": "center",
+        "type": "outer"
+      }
+    }
+  },
+  "line-position-end-inner": {
+    "props": {
+      "percent": 67,
+      "percentPosition": {
+        "align": "end",
+        "type": "inner"
+      }
+    }
+  },
+  "line-position-end-outer": {
+    "props": {
+      "percent": 67,
+      "percentPosition": {
+        "align": "end",
+        "type": "outer"
+      }
+    }
+  },
+  "line-bright-fff": {
+    "props": {
+      "percent": 67,
+      "strokeColor": "#fff",
+      "percentPosition": {
+        "align": "center",
+        "type": "inner"
+      }
+    }
+  },
+  "line-bright-000": {
+    "props": {
+      "percent": 67,
+      "strokeColor": "#000",
+      "percentPosition": {
+        "align": "center",
+        "type": "inner"
+      }
+    }
+  },
+  "line-bright-ff0": {
+    "props": {
+      "percent": 67,
+      "strokeColor": "#ff0",
+      "percentPosition": {
+        "align": "center",
+        "type": "inner"
+      }
+    }
+  },
+  "circle-position-inner-exception": {
+    "props": {
+      "type": "circle",
+      "percent": 67,
+      "status": "exception",
+      "percentPosition": {
+        "type": "inner"
+      }
+    }
+  },
+  "dashboard-degree-0": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapDegree": 0
+    }
+  },
+  "dashboard-degree-45": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapDegree": 45
+    }
+  },
+  "dashboard-degree-75": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapDegree": 75
+    }
+  },
+  "dashboard-degree-180": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapDegree": 180
+    }
+  },
+  "dashboard-degree-295": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapDegree": 295
+    }
+  },
+  "dashboard-gap-top-ltr": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPlacement": "top"
+    },
+    "direction": "ltr"
+  },
+  "dashboard-gap-bottom-ltr": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPlacement": "bottom"
+    },
+    "direction": "ltr"
+  },
+  "dashboard-gap-start-ltr": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPlacement": "start"
+    },
+    "direction": "ltr"
+  },
+  "dashboard-gap-end-ltr": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPlacement": "end"
+    },
+    "direction": "ltr"
+  },
+  "dashboard-gap-top-rtl": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPlacement": "top"
+    },
+    "direction": "rtl"
+  },
+  "dashboard-gap-bottom-rtl": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPlacement": "bottom"
+    },
+    "direction": "rtl"
+  },
+  "dashboard-gap-start-rtl": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPlacement": "start"
+    },
+    "direction": "rtl"
+  },
+  "dashboard-gap-end-rtl": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPlacement": "end"
+    },
+    "direction": "rtl"
+  },
+  "dashboard-legacy-gap-left": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPosition": "left"
+    }
+  },
+  "dashboard-legacy-gap-right": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPosition": "right"
+    }
+  },
+  "dashboard-modern-gap-wins": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37,
+      "gapPosition": "bottom",
+      "gapPlacement": "start"
+    },
+    "direction": "rtl"
+  },
+  "circle-gap": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "gapDegree": 90,
+      "gapPlacement": "top"
+    }
+  },
+  "semantic-line": {
+    "props": {
+      "percent": 50,
+      "styles": {
+        "root": {
+          "border": "2px solid #123456"
+        },
+        "body": {
+          "padding": "3px"
+        },
+        "rail": {
+          "background": "#fedcba"
+        },
+        "track": {
+          "background": "#654321",
+          "stroke": "#654321"
+        },
+        "indicator": {
+          "color": "#123456",
+          "fontSize": "17px"
+        }
+      },
+      "classNames": {
+        "root": "custom-root",
+        "body": "custom-body",
+        "rail": "custom-rail",
+        "track": "custom-track",
+        "indicator": "custom-indicator"
+      }
+    }
+  },
+  "semantic-circle": {
+    "props": {
+      "percent": 50,
+      "type": "circle",
+      "styles": {
+        "root": {
+          "border": "2px solid #123456"
+        },
+        "body": {
+          "padding": "3px"
+        },
+        "rail": {
+          "background": "#fedcba"
+        },
+        "track": {
+          "background": "#654321",
+          "stroke": "#654321"
+        },
+        "indicator": {
+          "color": "#123456",
+          "fontSize": "17px"
+        }
+      },
+      "classNames": {
+        "root": "custom-root",
+        "body": "custom-body",
+        "rail": "custom-rail",
+        "track": "custom-track",
+        "indicator": "custom-indicator"
+      }
+    }
+  },
+  "semantic-line-steps": {
+    "props": {
+      "percent": 50,
+      "steps": 4,
+      "styles": {
+        "root": {
+          "border": "2px solid #123456"
+        },
+        "body": {
+          "padding": "3px"
+        },
+        "rail": {
+          "background": "#fedcba"
+        },
+        "track": {
+          "background": "#654321",
+          "stroke": "#654321"
+        },
+        "indicator": {
+          "color": "#123456",
+          "fontSize": "17px"
+        }
+      },
+      "classNames": {
+        "root": "custom-root",
+        "body": "custom-body",
+        "rail": "custom-rail",
+        "track": "custom-track",
+        "indicator": "custom-indicator"
+      }
+    }
+  },
+  "semantic-circle-steps": {
+    "props": {
+      "percent": 50,
+      "type": "circle",
+      "steps": 4,
+      "styles": {
+        "root": {
+          "border": "2px solid #123456"
+        },
+        "body": {
+          "padding": "3px"
+        },
+        "rail": {
+          "background": "#fedcba"
+        },
+        "track": {
+          "background": "#654321",
+          "stroke": "#654321"
+        },
+        "indicator": {
+          "color": "#123456",
+          "fontSize": "17px"
+        }
+      },
+      "classNames": {
+        "root": "custom-root",
+        "body": "custom-body",
+        "rail": "custom-rail",
+        "track": "custom-track",
+        "indicator": "custom-indicator"
+      }
+    }
+  },
+  "semantic-priority": {
+    "props": {
+      "percent": 50,
+      "styles": {
+        "root": {
+          "color": "red",
+          "padding": "5px"
+        },
+        "body": {
+          "width": "220px"
+        }
+      },
+      "style": {
+        "color": "#123456",
+        "padding": "7px"
+      }
+    },
+    "provider": {
+      "progress": {
+        "className": "provider-root",
+        "style": {
+          "color": "green",
+          "padding": "2px"
+        },
+        "styles": {
+          "root": {
+            "color": "blue",
+            "padding": "1px"
+          }
+        }
+      }
+    }
+  },
+  "semantic-callback-defaults": {
+    "props": {},
+    "semanticCallback": true
+  },
+  "provider-clear": {
+    "props": {
+      "percent": 37
+    },
+    "provider": {
+      "progress": {
+        "className": "provider-root",
+        "styles": {
+          "track": {
+            "backgroundColor": "red"
+          }
+        }
+      }
+    },
+    "localProvider": {
+      "progress": {}
+    }
+  },
+  "provider-inherit": {
+    "props": {
+      "percent": 37
+    },
+    "provider": {
+      "progress": {
+        "className": "provider-root",
+        "style": {
+          "padding": "9px"
+        },
+        "styles": {
+          "track": {
+            "backgroundColor": "red"
+          }
+        }
+      }
+    },
+    "localProvider": {
+      "theme": {
+        "token": {
+          "colorPrimary": "#722ed1"
+        }
+      }
+    }
+  },
+  "provider-size-ignored": {
+    "props": {
+      "percent": 37
+    },
+    "provider": {
+      "componentSize": "small"
+    }
+  },
+  "ignored-children": {
+    "props": {
+      "percent": 37
+    },
+    "childrenProbe": true
+  },
+  "rtl-line": {
+    "props": {
+      "type": "line",
+      "percent": 37
+    },
+    "direction": "rtl"
+  },
+  "rtl-circle": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "direction": "rtl"
+  },
+  "rtl-dashboard": {
+    "props": {
+      "type": "dashboard",
+      "percent": 37
+    },
+    "direction": "rtl"
+  },
+  "prefix-local": {
+    "props": {
+      "prefixCls": "p-progress",
+      "percent": 37,
+      "status": "success"
+    }
+  },
+  "prefix-global-icon": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "status": "exception"
+    },
+    "provider": {
+      "prefixCls": "brand",
+      "iconPrefixCls": "brandicon"
+    }
+  },
+  "cssvar-prefix": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "themeConfig": {
+      "cssVar": {
+        "prefix": "BrandP",
+        "key": "native-progress-scope"
+      },
+      "token": {
+        "colorInfo": "#654321"
+      }
+    }
+  },
+  "root-aria-override": {
+    "props": {
+      "percent": 170,
+      "role": "meter",
+      "aria-valuenow": 42,
+      "aria-label": "custom progress"
+    }
+  },
+  "nested-line": {
+    "props": {
+      "percent": 37,
+      "status": "success"
+    },
+    "format": {
+      "kind": "nested",
+      "props": {
+        "type": "line",
+        "percent": 25,
+        "status": "normal",
+        "showInfo": true
+      }
+    }
+  },
+  "nested-circle": {
+    "props": {
+      "percent": 37,
+      "type": "circle",
+      "status": "exception"
+    },
+    "format": {
+      "kind": "nested",
+      "props": {
+        "type": "line",
+        "percent": 25,
+        "status": "normal",
+        "showInfo": true
+      }
+    }
+  },
+  "tokens-line": {
+    "props": {
+      "type": "line",
+      "percent": 37
+    },
+    "themeConfig": {
+      "components": {
+        "Progress": {
+          "defaultColor": "#123456",
+          "remainingColor": "#fedcba",
+          "circleTextColor": "#654321",
+          "lineBorderRadius": 3,
+          "circleTextFontSize": "19px",
+          "circleIconFontSize": "23px"
+        }
+      }
+    }
+  },
+  "tokens-circle": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "themeConfig": {
+      "components": {
+        "Progress": {
+          "defaultColor": "#123456",
+          "remainingColor": "#fedcba",
+          "circleTextColor": "#654321",
+          "lineBorderRadius": 3,
+          "circleTextFontSize": "19px",
+          "circleIconFontSize": "23px"
+        }
+      }
+    }
+  },
+  "tokens-global-font": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "themeConfig": {
+      "token": {
+        "fontSize": 20,
+        "fontSizeSM": 10,
+        "colorText": "#654321"
+      }
+    }
+  },
+  "tokens-component-global": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "themeConfig": {
+      "components": {
+        "Progress": {
+          "fontSize": 22,
+          "colorText": "#654321"
+        }
+      }
+    }
+  },
+  "line-motion-false": {
+    "props": {
+      "percent": 37,
+      "status": "active"
+    },
+    "themeConfig": {
+      "token": {
+        "motion": false
+      }
+    }
+  },
+  "circle-motion-false": {
+    "props": {
+      "type": "circle",
+      "percent": 37
+    },
+    "themeConfig": {
+      "token": {
+        "motion": false
+      }
+    }
+  },
+  "line-reduced-motion": {
+    "props": {
+      "percent": 37,
+      "status": "active"
+    },
+    "reducedMotion": "reduce"
+  },
+  "mobile-line": {
+    "props": {
+      "percent": 67,
+      "percentPosition": {
+        "align": "center",
+        "type": "inner"
+      }
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "host": {
+      "width": 320
+    }
+  },
+  "mobile-circle-mini": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "size": 20
+    },
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "host": {
+      "width": 320
+    }
+  },
+  "raw-percent-null": {
+    "props": {
+      "type": "circle",
+      "percent": null
+    },
+    "referenceOnly": true
+  },
+  "raw-percent-NaN": {
+    "props": {
+      "type": "circle",
+      "percent": {
+        "$number": "NaN"
+      }
+    },
+    "referenceOnly": true
+  },
+  "raw-percent-Infinity": {
+    "props": {
+      "type": "circle",
+      "percent": {
+        "$number": "Infinity"
+      }
+    },
+    "referenceOnly": true
+  },
+  "raw-percent-array-one": {
+    "props": {
+      "type": "circle",
+      "percent": [
+        37
+      ]
+    },
+    "referenceOnly": true
+  },
+  "raw-percent-array-many": {
+    "props": {
+      "type": "circle",
+      "percent": [
+        20,
+        30
+      ]
+    },
+    "referenceOnly": true
+  },
+  "line-success-custom-colors": {
+    "props": {
+      "percent": 70,
+      "strokeColor": "#123456",
+      "success": {
+        "percent": 20,
+        "strokeColor": "#654321"
+      }
+    }
+  },
+  "line-success-semantic-track": {
+    "props": {
+      "percent": 70,
+      "success": {
+        "percent": 20,
+        "strokeColor": "red"
+      },
+      "styles": {
+        "track": {
+          "background": "#654321",
+          "width": "45%"
+        }
+      }
+    }
+  },
+  "line-rail-legacy": {
+    "props": {
+      "percent": 37,
+      "trailColor": "#123456"
+    }
+  },
+  "line-rail-modern-wins": {
+    "props": {
+      "percent": 37,
+      "railColor": "#654321",
+      "trailColor": "#123456"
+    }
+  },
+  "line-rail-null-fallback": {
+    "props": {
+      "percent": 37,
+      "railColor": null,
+      "trailColor": "#123456"
+    }
+  },
+  "line-rail-empty-suppresses": {
+    "props": {
+      "percent": 37,
+      "railColor": "",
+      "trailColor": "#123456"
+    }
+  },
+  "line-steps-short-colors": {
+    "props": {
+      "percent": 80,
+      "steps": 5,
+      "strokeColor": [
+        "red",
+        "green"
+      ]
+    }
+  },
+  "circle-color-array-first": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "strokeColor": [
+        "red",
+        "green"
+      ]
+    },
+    "referenceOnly": true
+  },
+  "circle20-no-info": {
+    "props": {
+      "type": "circle",
+      "size": 20,
+      "percent": 37,
+      "showInfo": false
+    }
+  },
+  "circle20-format-false": {
+    "props": {
+      "type": "circle",
+      "size": 20,
+      "percent": 37
+    },
+    "format": {
+      "kind": "false"
+    }
+  },
+  "circle20-format-zero": {
+    "props": {
+      "type": "circle",
+      "size": 20,
+      "percent": 37
+    },
+    "format": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "line-percent-exponent-small": {
+    "props": {
+      "percent": 1e-07
+    }
+  },
+  "line-percent-exponent-large": {
+    "props": {
+      "percent": 1e+21
+    }
+  },
+  "line-gradient-empty": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "strokeColor": {}
+    }
+  },
+  "circle-gradient-empty": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "strokeColor": {}
+    }
+  },
+  "line-exception-custom-color": {
+    "props": {
+      "type": "line",
+      "percent": 37,
+      "status": "exception",
+      "strokeColor": "#123456"
+    }
+  },
+  "circle-exception-custom-color": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "status": "exception",
+      "strokeColor": "#123456"
+    }
+  },
+  "line-success-gradient": {
+    "props": {
+      "percent": 37,
+      "status": "success",
+      "strokeColor": {
+        "from": "red",
+        "to": "blue"
+      }
+    }
+  },
+  "circle-exception-gradient": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "status": "exception"
+    },
+    "strokeColorEntries": [
+      [
+        "0%",
+        "red"
+      ],
+      [
+        "100%",
+        "blue"
+      ]
+    ]
+  },
+  "line-hidden-format": {
+    "props": {
+      "percent": 37,
+      "showInfo": false
+    },
+    "format": {
+      "kind": "params"
+    }
+  },
+  "circle-track-duration-override": {
+    "props": {
+      "type": "circle",
+      "percent": 37,
+      "styles": {
+        "track": {
+          "transitionDuration": "2s"
+        }
+      }
+    }
+  }
+}

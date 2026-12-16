@@ -1,0 +1,4 @@
+/* Typography structural rules use the pinned hook in internal/schema/typographystyles. */
+[data-antgo-typography-content] {
+  display: contents;
+}

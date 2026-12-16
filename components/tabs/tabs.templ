@@ -1,0 +1,88 @@
+package tabs
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "strconv"
+import "github.com/haokejie/antgo-ui/content"
+
+templ template(v view,overlay content.Node){
+ <div id={v.ID} class={v.CSSVar,v.Class} data-antgo-component="tabs" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Wire} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class} data-antgo-reset="false" {v.Attrs...}>
+  @v.Bar
+  <div class={v.Prefix+"-body-holder"} data-antgo-tabs-holder={v.ID} data-antgo-reset="false">
+   <div class={v.Prefix+"-body",v.Prefix+"-body-"+v.Config.Placement,templ.KV(v.Prefix+"-body-animated",v.Config.PaneAnimated),v.Sem.ClassNames["body"]} data-antgo-tabs-body={v.ID} data-antgo-semantic-part="body" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">
+    for _,p:=range v.Panes {
+     if p.Active || p.Item.ForceRender {
+      @panel(v,p)
+     }
+    }
+   </div>
+  </div>
+  for _,p:=range v.Panes {
+   <template data-antgo-tabs-source={strconv.Itoa(p.Index)}>@panel(v,p)</template>
+   <template data-antgo-tabs-menu-source={strconv.Itoa(p.Index)}>@p.Menu</template>
+  }
+  if overlay.IsSet() {
+ <template data-antgo-tabs-overlay={v.ID}>@contents.Render(overlay,nil)</template>
+ }
+ </div>
+}
+templ panel(v view,p pane){
+ <div id={v.ID+"-panel-"+p.Item.Key} role="tabpanel" tabindex={strconv.Itoa(panelIndex(p))} aria-labelledby={v.ID+"-tab-"+p.Item.Key} aria-hidden={strconv.FormatBool(!p.Active)} class={v.Prefix+"-content",templ.KV(v.Prefix+"-content-active",p.Active),templ.KV(v.Prefix+"-content-hidden",!p.Active&&!p.Item.ForceRender),p.Item.Class,v.Sem.ClassNames["content"]} if !p.Active && p.Item.ForceRender {data-antgo-tabs-initial-hidden="true"} data-antgo-tabs-pane={strconv.Itoa(p.Index)} data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">@p.Body</div>
+}
+templ bar(v view){
+ <div role="tablist" aria-orientation={orientation(v.Config.Placement)} class={v.Prefix+"-nav",v.Sem.ClassNames["header"]} data-antgo-tabs-nav={v.ID} data-antgo-semantic-part="header" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">
+  @v.Left
+  <div class={v.Prefix+"-nav-wrap"} data-antgo-tabs-wrap={v.ID} data-antgo-reset="false">
+   <div class={v.Prefix+"-nav-list"} data-antgo-tabs-list={v.ID} data-antgo-reset="false">
+    for _,p:=range v.Panes {
+     <div data-node-key={nodeKey(p.Item.Key)} data-antgo-tabs-tab={strconv.Itoa(p.Index)} class={tabClass(v,p)} data-antgo-semantic-part="item" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">
+      <div role="tab" aria-selected={strconv.FormatBool(p.Active)} id={v.ID+"-tab-"+p.Item.Key} aria-controls={v.ID+"-panel-"+p.Item.Key} if p.Item.Disabled {aria-disabled="true"} else {tabindex={strconv.Itoa(tabIndex(p))}} class={v.Prefix+"-tab-btn"} data-antgo-tabs-button={strconv.Itoa(p.Index)} data-antgo-reset="false">
+       @label(p,v.Prefix)
+      </div>
+      if p.Wire.Removable {
+ <button type="button" tabindex={strconv.Itoa(tabIndex(p))} aria-label="remove" class={v.Prefix+"-tab-remove",v.Sem.ClassNames["remove"]} data-antgo-tabs-remove={strconv.Itoa(p.Index)} data-antgo-semantic-part="remove" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">@p.Close</button>
+ }
+     </div>
+    }
+    if v.Config.ShowAdd {
+ @add(v,"inline")
+ }
+    <div class={v.Prefix+"-ink-bar",templ.KV(v.Prefix+"-ink-bar-animated",v.Config.InkAnimated),v.Sem.ClassNames["indicator"]} data-antgo-tabs-ink={v.ID} data-antgo-semantic-part="indicator" data-antgo-semantic-part-owner={v.ID}></div>
+   </div>
+  </div>
+  <div class={v.Prefix+"-nav-operations",v.Prefix+"-nav-operations-hidden"} data-antgo-tabs-operations={v.ID} data-antgo-semantic-part="operations" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">
+   @moreButton(v)
+   if v.Config.ShowAdd {
+ @add(v,"operations")
+ }
+  </div>
+  @v.Right
+ </div>
+}
+templ add(v view,kind string){
+ <button type="button" class={v.Prefix+"-nav-add"} aria-label="Add tab" data-antgo-tabs-add={kind} data-antgo-reset="false">@v.Add</button>
+}
+templ extra(prefix string,body templ.Component){
+ <div class={prefix+"-extra-content"} data-antgo-reset="false">@body</div>
+}
+
+templ moreButton(v view){
+ <button type="button" class={moreClass(v)} id={v.ID+"-more"} aria-haspopup="listbox" aria-controls={v.ID+"-more-popup"} aria-expanded="false" data-antgo-tabs-more={v.ID} data-antgo-reset="false">@v.More</button>
+}
+
+templ label(p pane,prefix string){
+ if p.Wire.HasIcon {
+  @labelIcon(p,prefix)
+ } else if p.Item.Icon.Kind()=="number" && p.Item.Icon.NumberValue()==0 {
+  @contents.Render(p.Item.Icon,nil)
+ }
+ if p.Wire.HasIcon && p.Wire.TextLabel {
+  @textLabel(p)
+ } else {
+  @p.Label
+ }
+}
+templ labelIcon(p pane,prefix string){
+ <span class={prefix+"-tab-icon"}>@contents.Render(p.Item.Icon,nil)</span>
+}
+templ textLabel(p pane){
+ <span>@p.Label</span>
+}

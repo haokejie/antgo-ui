@@ -1,0 +1,102 @@
+[
+  {
+    "color": null,
+    "expected": null
+  },
+  {
+    "color": "#36cfc9",
+    "expected": "linear-gradient(to left, #36cfc9 0%, #36cfc9 70%, transparent)"
+  },
+  {
+    "color": "",
+    "expected": "linear-gradient(to left,  0%,  70%, transparent)"
+  },
+  {
+    "color": [],
+    "expected": null
+  },
+  {
+    "color": [
+      {
+        "color": "red",
+        "percent": 100
+      }
+    ],
+    "expected": "linear-gradient(to left, red 70%, transparent)"
+  },
+  {
+    "color": [
+      {
+        "color": "red",
+        "percent": -25
+      }
+    ],
+    "expected": "linear-gradient(to left, red 0%, red 70%, transparent)"
+  },
+  {
+    "color": [
+      {
+        "color": "red",
+        "percent": 125
+      }
+    ],
+    "expected": "linear-gradient(to left, red 70%, red 70%, transparent)"
+  },
+  {
+    "color": [
+      {
+        "color": "red",
+        "percent": 25.17857142857143
+      }
+    ],
+    "expected": "linear-gradient(to left, red 17.63%, red 70%, transparent)"
+  },
+  {
+    "color": [
+      {
+        "color": "red",
+        "percent": 35.714285714285715
+      }
+    ],
+    "expected": "linear-gradient(to left, red 25%, red 70%, transparent)"
+  },
+  {
+    "color": [
+      {
+        "color": "red",
+        "percent": 55
+      }
+    ],
+    "expected": "linear-gradient(to left, red 38.5%, red 70%, transparent)"
+  },
+  {
+    "color": [
+      {
+        "color": "#1677ff",
+        "percent": 0
+      },
+      {
+        "color": "#36cfc9",
+        "percent": 55
+      },
+      {
+        "color": "#95de64",
+        "percent": 100
+      }
+    ],
+    "expected": "linear-gradient(to left, #1677ff 0%, #36cfc9 38.5%, #95de64 70%, transparent)"
+  },
+  {
+    "color": [
+      {
+        "color": "red",
+        "percent": 90
+      },
+      {
+        "color": "blue",
+        "percent": 20
+      }
+    ],
+    "expected": "linear-gradient(to left, red 63%, blue 14%, blue 70%, transparent)"
+  }
+]

@@ -1,0 +1,92 @@
+package descriptions
+
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "github.com/haokejie/antgo-ui/internal/themeengine"
+import "strconv"
+
+templ template(v view) {
+ <div id={v.ID} class={v.partClass(v.BaseClass,"root"),v.Hash,v.CSSVar} data-antgo-component="descriptions" data-antgo-prefix={v.Prefix} data-antgo-state-key={v.StateKey} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="ssr" data-antgo-descriptions-layout={v.layout()} data-antgo-descriptions-bordered={strconv.FormatBool(v.Props.Bordered)} data-antgo-descriptions-baseclass={v.BaseClass} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.partClass(v.BaseClass,"root")} data-antgo-css-var-caller={v.CallerClass} data-antgo-reset="false" {v.Props.Attrs...}>
+  if v.Props.Title.Renderable() || v.Props.Extra.Renderable() {
+   <div class={v.partClass(v.Prefix+"-header","header")} data-antgo-semantic-part="header" data-antgo-semantic-part-owner={v.ID} data-antgo-descriptions-baseclass={v.Prefix+"-header"}>
+    if v.Props.Title.Renderable() {
+     <div class={v.partClass(v.Prefix+"-title","title")} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID} data-antgo-descriptions-baseclass={v.Prefix+"-title"}>@contents.Render(v.Props.Title,nil)</div>
+    }
+    if v.Props.Extra.Renderable() {
+     <div class={v.partClass(v.Prefix+"-extra","extra")} data-antgo-semantic-part="extra" data-antgo-semantic-part-owner={v.ID} data-antgo-descriptions-baseclass={v.Prefix+"-extra"}>@contents.Render(v.Props.Extra,nil)</div>
+    }
+   </div>
+  }
+  <div class={v.Prefix+"-view"}>
+   <table>
+    <tbody>
+     for _,row:=range v.Rows {
+      if v.Props.Layout==Vertical {
+       <tr class={v.Prefix+"-row"}>
+        for _,cell:=range row.Items {
+         @cellTemplate(v,int(cell.Index),"label",cell.Span,true)
+        }
+       </tr>
+       <tr class={v.Prefix+"-row"}>
+        for _,cell:=range row.Items {
+         @cellTemplate(v,int(cell.Index),"content",cell.Span,false)
+        }
+       </tr>
+      } else {
+       <tr class={v.Prefix+"-row"}>
+        for _,cell:=range row.Items {
+         if v.Props.Bordered {
+          @cellTemplate(v,int(cell.Index),"label",1,true)
+          @cellTemplate(v,int(cell.Index),"content",cell.Span*2-1,false)
+         } else {
+          @cellTemplate(v,int(cell.Index),"item",cell.Span,false)
+         }
+        }
+       </tr>
+      }
+     }
+    </tbody>
+   </table>
+  </div>
+ </div>
+}
+
+templ cellTemplate(v view,index int,kind string,span float64,header bool) {
+ if header {
+  <th class={v.partClass(v.cellBase(index,kind),v.cellPart(index,kind))} colspan={themeengine.NumberString(span)} data-antgo-descriptions-index={strconv.Itoa(index)} data-antgo-descriptions-cell={kind} data-antgo-descriptions-baseclass={v.cellBase(index,kind)} data-antgo-semantic-part={v.cellPart(index,kind)} data-antgo-semantic-part-owner={v.ID}>@cellBody(v,index,kind)</th>
+ } else {
+  <td class={v.partClass(v.cellBase(index,kind),v.cellPart(index,kind))} colspan={themeengine.NumberString(span)} data-antgo-descriptions-index={strconv.Itoa(index)} data-antgo-descriptions-cell={kind} data-antgo-descriptions-baseclass={v.cellBase(index,kind)} data-antgo-semantic-part={v.cellPart(index,kind)} data-antgo-semantic-part-owner={v.ID}>@cellBody(v,index,kind)</td>
+ }
+}
+
+templ cellBody(v view,index int,kind string) {
+ if v.Props.Bordered {
+  @borderedLabelSpan(v,index,kind)@borderedContentSpan(v,index,kind)
+ } else {
+  <div class={v.Prefix+"-item-container"}>@labelSpan(v,index,kind)@contentSpan(v,index,kind)</div>
+ }
+}
+
+templ borderedLabelSpan(v view,index int,kind string) {
+ if kind!="content" && v.Props.Items[index].Label.Renderable() {
+  <span>@contents.Render(v.Props.Items[index].Label,nil)</span>
+ }
+}
+
+templ borderedContentSpan(v view,index int,kind string) {
+ if kind!="label" && v.Props.Items[index].Content.Renderable() {
+  <span>@contents.Render(v.Props.Items[index].Content,nil)</span>
+ }
+}
+
+// Component boundaries avoid adding literal whitespace to the native flex row.
+templ labelSpan(v view,index int,kind string) {
+ if kind!="content" && v.Props.Items[index].Label.Renderable() {
+  <span class={v.partClass(v.labelBase(),itemPart(index,"label"))} data-antgo-descriptions-baseclass={v.labelBase()} data-antgo-semantic-part={itemPart(index,"label")} data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Props.Items[index].Label,nil)</span>
+ }
+}
+
+templ contentSpan(v view,index int,kind string) {
+ if kind!="label" && v.Props.Items[index].Content.Renderable() {
+  <span class={v.partClass(v.Prefix+"-item-content",itemPart(index,"content"))} data-antgo-descriptions-baseclass={v.Prefix+"-item-content"} data-antgo-semantic-part={itemPart(index,"content")} data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Props.Items[index].Content,nil)</span>
+ }
+}

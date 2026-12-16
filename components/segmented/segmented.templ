@@ -1,0 +1,48 @@
+package segmented
+
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "strconv"
+
+templ template(v view) {
+ <div id={v.ID} class={v.rootClass(),v.Hash,v.CSSVar} data-antgo-component="segmented" data-antgo-prefix={v.Prefix} data-antgo-state-key={v.StateKey} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-segmented-baseclass={v.BaseClass} data-antgo-segmented-default-tabindex={strconv.FormatBool(v.DefaultTabIndex)} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.rootClass()} data-antgo-css-var-caller={v.CallerClass} data-antgo-reset="false" {v.FieldRoot...} {v.Attrs...}>
+  <div class={v.Prefix+"-group"}>
+   for index:=range v.Options {
+    @v.option(index)
+   }
+  </div>
+ </div>
+}
+
+templ optionTemplate(v view,index int,attrs templ.Attributes,body templ.Component) {
+ <label {v.labelAttrs(index,attrs)...}>@body</label>
+}
+
+templ optionBody(v view,index int) {
+ @optionInput(v,index)@optionLabel(v,index)
+}
+
+templ optionInput(v view,index int) {
+ <input id={v.ID+"-item-"+strconv.Itoa(index)} class={v.Prefix+"-item-input"} type="radio" disabled?={v.Options[index].Disabled} checked?={v.Options[index].Checked} if v.Name!=nil { name={*v.Name} } data-antgo-segmented-index={strconv.Itoa(index)}/>
+}
+
+templ optionLabel(v view,index int) {
+ <div class={v.Prefix+"-item-label",v.Semantics.ClassNames["label"]} if v.Options[index].Title!=nil { title={*v.Options[index].Title} } data-antgo-semantic-part="label" data-antgo-semantic-part-owner={v.ID}>@labelBody(v,index)</div>
+}
+
+templ labelBody(v view,index int) {
+ if v.Options[index].Icon.Truthy() {
+  @iconSpan(v,index)@labelSpan(v,index)
+ } else {
+  @contents.Render(v.Options[index].Label,nil)
+ }
+}
+
+templ iconSpan(v view,index int) {
+ <span class={v.Prefix+"-item-icon",v.Semantics.ClassNames["icon"]} data-antgo-semantic-part="icon" data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Options[index].Icon,nil)</span>
+}
+
+templ labelSpan(v view,index int) {
+ if v.Options[index].Label.Renderable() {
+  <span>@contents.Render(v.Options[index].Label,nil)</span>
+ }
+}

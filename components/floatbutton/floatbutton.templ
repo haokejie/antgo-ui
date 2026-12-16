@@ -1,0 +1,40 @@
+package floatbutton
+
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "strconv"
+
+templ groupTemplate(v groupView) {
+ <div id={v.ID} class={v.Classes,v.Hash,v.CSSVar} data-antgo-component="floatbutton" data-antgo-float-kind="group" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Classes} data-antgo-float-caller-class={v.CallerClass} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false">
+  if !v.Menu||v.Open {
+   @v.List
+  }
+  <template data-antgo-float-list-source="true">
+   if v.Menu&&!v.Open {
+    @v.List
+   }
+  </template>
+  if v.Menu {
+   @v.Trigger
+   @v.otherIcon()
+  }
+ </div>
+}
+
+templ alternateIconTemplate(v groupView) {
+ <template data-antgo-float-icon-source={v.Alternate} data-antgo-float-icon-present={strconv.FormatBool(v.AlternateIcon)}>
+  if v.AlternateIcon {
+   <span class={v.ButtonPrefix+"-icon",v.TriggerPrefix+"-icon",v.Semantics.ClassNames["triggerIcon"]} data-antgo-button-fixed-class={v.ButtonPrefix+"-icon"} data-antgo-button-part="icon" data-antgo-button-part-owner={v.TriggerID} data-antgo-btn-icon-kind="regular" data-antgo-part="button-icon">@contents.Render(v.OtherIcon,nil)</span>
+  }
+ </template>
+}
+
+templ backTopTemplate(v backTopView) {
+ if v.Visible {
+  @v.Button
+ }
+ <template id={v.ID} data-antgo-component="floatbutton" data-antgo-float-kind="backtop" data-antgo-theme={v.Theme} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config}>
+  if !v.Visible {
+   @v.Button
+  }
+ </template>
+}

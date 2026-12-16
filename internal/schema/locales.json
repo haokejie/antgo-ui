@@ -1,0 +1,8 @@
+{
+  "languageName": "^[A-Za-z]{2,8}(?:[_-][A-Za-z0-9]{1,8})*$",
+  "maxNameLength": 80,
+  "sources": {
+    "@rc-component/pagination": "1.4.0",
+    "@rc-component/picker": "1.12.2"
+  }
+}

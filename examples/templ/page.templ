@@ -1,0 +1,12 @@
+package main
+
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/button"
+
+templ Page(app *antgo.App) {
+	@app.Document(antgo.PageProps{Title: "AntGo UI"}) {
+		@button.New(button.Props{Type: button.Primary}) {
+			保存
+		}
+	}
+}

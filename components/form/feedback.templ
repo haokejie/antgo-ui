@@ -1,0 +1,22 @@
+package form
+
+import "github.com/haokejie/antgo-ui/internal/icons"
+
+templ feedbackTextTemplate(source, separator, initial string) {
+ <span data-antgo-feedback-text={source} data-antgo-feedback-separator={separator}>{initial}</span>
+}
+templ feedbackSlotTemplate(prefix, status string, active bool, content templ.Component) {
+ <span class={prefix+"-item-feedback-icon",prefix+"-item-feedback-icon-"+status} data-antgo-feedback-slot={status} hidden?={!active}>@content</span>
+}
+templ defaultFeedbackTemplate(status string) {
+ switch status {
+ case "success":
+  @icons.Glyph("check-circle",templ.Attributes{"data-icon":"check-circle","data-antgo-feedback-glyph":"success"})
+ case "warning":
+  @icons.Glyph("exclamation-circle",templ.Attributes{"data-icon":"exclamation-circle","data-antgo-feedback-glyph":"warning"})
+ case "error":
+  @icons.Glyph("close-circle",templ.Attributes{"data-icon":"close-circle","data-antgo-feedback-glyph":"error"})
+ case "validating":
+  @icons.Loading(templ.Attributes{"data-antgo-feedback-glyph":"validating"})
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "dynamics": [
+    {
+      "id": "custom-events",
+      "initial": {
+        "customButton": {
+          "kind": "native",
+          "text": "Custom"
+        }
+      },
+      "actions": [
+        {
+          "op": "focus"
+        },
+        {
+          "op": "click-button"
+        }
+      ]
+    }
+  ]
+}

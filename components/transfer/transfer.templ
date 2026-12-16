@@ -1,0 +1,64 @@
+package transfer
+
+templ template(v view) {
+ <div id={v.ID} class={v.Classes} data-antgo-component="transfer" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Caller} data-antgo-transfer-style data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State.Key} data-antgo-reset="false" {v.Attrs...}>
+  if v.Single != Target {
+   @sectionTemplate(v.Source)
+  }
+  if v.Single == "" {
+   <div class={v.Prefix+"-actions",v.State.ClassNames["actions"]} data-antgo-semantic-part="actions" data-antgo-semantic-part-owner={v.ID}>@v.Actions</div>
+  }
+  if v.Single != Source {
+   @sectionTemplate(v.Target)
+  }
+ </div><template data-antgo-transfer-sources={v.ID}>@v.Sources</template>
+}
+
+templ sourceTemplate(name string, child templ.Component) {
+ <template data-antgo-transfer-source={name}>@child</template>
+}
+
+templ iconTemplate(attrs templ.Attributes,child templ.Component) {
+ <span {attrs...}>@child</span>
+}
+
+templ sectionTemplate(v sectionView) {
+ <div class={v.Classes} data-antgo-transfer-section={v.Side} data-antgo-semantic-part={v.Side+".section"} data-antgo-semantic-part-owner={v.Owner}>
+  <div class={v.Prefix+"-list-header",v.State.ClassNames[v.Side+".header"]} data-antgo-semantic-part={v.Side+".header"} data-antgo-semantic-part-owner={v.Owner}>
+   @v.Checkbox
+   @v.Dropdown
+   <span class={v.Prefix+"-list-header-selected"} data-antgo-transfer-count={v.Side}>@v.Count</span><span class={v.Prefix+"-list-header-title",v.State.ClassNames[v.Side+".title"]} data-antgo-semantic-part={v.Side+".title"} data-antgo-semantic-part-owner={v.Owner}>@v.Title</span>
+  </div>
+  <div class={v.Prefix+"-list-body",templ.KV(v.Prefix+"-list-body-with-search",v.HasSearch),v.State.ClassNames[v.Side+".body"]} data-antgo-semantic-part={v.Side+".body"} data-antgo-semantic-part-owner={v.Owner}>
+   if v.HasSearch {
+    <div class={v.Prefix+"-list-body-search-wrapper"}>@v.Search</div>
+   }
+   if v.Custom {
+    <div class={v.Prefix+"-list-body-customize-wrapper"}>@v.Body</div>
+   } else if v.NotFound {
+    <div class={v.Prefix+"-list-body-not-found"}>@v.Empty</div>
+   } else {
+    <ul class={v.Prefix+"-list-content",templ.KV(v.Prefix+"-list-content-show-remove",v.Remove),v.State.ClassNames[v.Side+".list"]} data-antgo-transfer-list={v.Side} data-antgo-semantic-part={v.Side+".list"} data-antgo-semantic-part-owner={v.Owner}>
+     for _,row:=range v.Rows {
+      @rowTemplate(row)
+     }
+    </ul>
+    @v.Pagination
+   }
+  </div>
+  if v.HasFooter {
+   <div class={v.Prefix+"-list-footer",v.State.ClassNames[v.Side+".footer"]} data-antgo-semantic-part={v.Side+".footer"} data-antgo-semantic-part-owner={v.Owner}>@v.Footer</div>
+  }
+ </div>
+}
+
+templ rowTemplate(v rowView) {
+ <li class={v.Classes} title={v.Text} data-antgo-transfer-item={v.Index} data-antgo-transfer-side={v.Side} data-antgo-semantic-part={v.Side+".item"} data-antgo-semantic-part-owner={v.Owner}>
+  if !v.Remove {
+   @v.Checkbox
+  }
+  <span class={v.Prefix+"-list-content-item-text",v.State.ClassNames[v.Side+".itemContent"]} data-antgo-semantic-part={v.Side+".itemContent"} data-antgo-semantic-part-owner={v.Owner}>@v.Label</span>if v.Remove {
+   <button type="button" disabled?={v.Disabled} class={v.Prefix+"-list-content-item-remove"} aria-label={v.RemoveLabel} data-antgo-transfer-remove={v.Index}>@v.DeleteIcon</button>
+  }
+ </li>
+}

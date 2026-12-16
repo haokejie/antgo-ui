@@ -1,0 +1,12 @@
+package demos
+
+import "github.com/haokejie/antgo-ui/components/spin"
+import "github.com/haokejie/antgo-ui/components/input"
+import "github.com/haokejie/antgo-ui/option"
+
+templ spinMountSource() {
+ <template id="spin-mount-source">
+  @spin.New(spin.Props{ID:"spin-mount-spin",Percent:option.Some(float64(50))})
+  @input.New(input.Props{ID:"spin-mount-late",DefaultValue:option.Some("caller draft")})
+ </template>
+}

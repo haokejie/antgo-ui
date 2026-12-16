@@ -1,0 +1,144 @@
+{
+  "format": "input-only-textarea-native-input-hook-v1",
+  "component": "Input.TextArea",
+  "defaultValue": "TextArea73",
+  "profileMerge": "patch shallow top-level; textarea object shallow-merges; externalInput object replaces; real hidden Input shares providers/theme, stable hidden holder before same TextArea position",
+  "profiles": [
+    {
+      "id": "textarea-input-hook-none",
+      "textarea": {
+        "count": {
+          "show": true,
+          "max": 8
+        }
+      }
+    },
+    {
+      "id": "textarea-input-hook-same",
+      "textarea": {
+        "count": {
+          "show": true,
+          "max": 8
+        }
+      },
+      "withInput": true
+    },
+    {
+      "id": "textarea-input-hook-other",
+      "textarea": {
+        "count": {
+          "show": true,
+          "max": 8
+        }
+      },
+      "withInput": true,
+      "externalInput": {
+        "prefixCls": "other-input"
+      }
+    },
+    {
+      "id": "textarea-input-hook-customsame",
+      "textarea": {
+        "prefixCls": "custom-area",
+        "count": {
+          "show": true,
+          "max": 8
+        }
+      },
+      "withInput": true,
+      "externalInput": {
+        "prefixCls": "custom-area"
+      }
+    }
+  ],
+  "dynamics": [
+    {
+      "id": "textarea-input-hook-toggle",
+      "initial": {
+        "textarea": {
+          "count": {
+            "show": true,
+            "max": 8
+          }
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "withInput": true
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "withInput": false
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "withInput": true,
+            "externalInput": {
+              "prefixCls": "other-input"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "withInput": false
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "readOnly": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "textarea-input-hook-prefix",
+      "initial": {
+        "textarea": {
+          "prefixCls": "custom-area",
+          "count": {
+            "show": true,
+            "max": 8
+          }
+        },
+        "withInput": true,
+        "externalInput": {
+          "prefixCls": "other-input"
+        }
+      },
+      "actions": [
+        {
+          "op": "patch",
+          "value": {
+            "externalInput": {
+              "prefixCls": "custom-area"
+            }
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "withInput": false
+          }
+        },
+        {
+          "op": "patch",
+          "value": {
+            "textarea": {
+              "readOnly": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

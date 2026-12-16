@@ -1,0 +1,8 @@
+package tooltip
+
+type view struct{Consumer bool;Kind,ID,Prefix,Theme,CSSVar,StateKey,Config string;Open bool;Trigger,Title templ.Component}
+
+templ template(v view) {
+ @v.Trigger
+ <template id={v.ID} data-antgo-component={v.Kind} if v.Consumer {data-antgo-token-consumer="Popover"} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-tooltip-source={v.ID}>@v.Title</template>
+}

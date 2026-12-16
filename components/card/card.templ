@@ -1,0 +1,58 @@
+package card
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "strconv"
+
+templ cardTemplate(b base,p Props,headTabs templ.Component,body templ.Component,hasBody bool) {
+ <div id={b.id} class={b.cssvar,b.classes,b.hash} data-antgo-component="card" data-antgo-card-kind={b.kind} data-antgo-state-key={b.stateKey} data-antgo-prefix={b.prefix} data-antgo-theme={b.theme} data-antgo-props={b.wire} data-antgo-semantic-owner={b.id} data-antgo-semantic-state={b.semantics.Key} data-antgo-css-var={b.cssvar} data-antgo-structural-hash={b.hash} data-antgo-css-var-user={templ.Classes(b.classes,b.hash).String()} data-antgo-css-var-caller={b.callerClasses} data-antgo-reset="false" {b.attrs...}>
+  if p.Title.Renderable() || p.Extra.Renderable() || headTabs!=nil {
+   <div class={b.prefix+"-head",b.semantics.ClassNames["header"]} data-antgo-semantic-part="header" data-antgo-semantic-part-owner={b.id}>
+    <div class={b.prefix+"-head-wrapper"} >
+     if p.Title.Renderable() {
+      <div class={b.prefix+"-head-title",b.semantics.ClassNames["title"]} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={b.id}>@contents.Render(p.Title,nil)</div>
+     }
+     if p.Extra.Renderable() {
+      <div class={b.prefix+"-extra",b.semantics.ClassNames["extra"]} data-antgo-semantic-part="extra" data-antgo-semantic-part-owner={b.id}>@contents.Render(p.Extra,nil)</div>
+     }
+    </div>
+    if headTabs!=nil {
+     @headTabs
+    }
+   </div>
+  }
+  if p.Cover.Renderable() {
+   <div class={b.prefix+"-cover",b.semantics.ClassNames["cover"]} data-antgo-semantic-part="cover" data-antgo-semantic-part-owner={b.id}>@contents.Render(p.Cover,nil)</div>
+  }
+  if hasBody {
+   <div class={b.prefix+"-body",b.semantics.ClassNames["body"]} data-antgo-semantic-part="body" data-antgo-semantic-part-owner={b.id}>@body</div>
+  }
+  if len(p.Actions)>0 {
+   <ul class={b.prefix+"-actions",b.semantics.ClassNames["actions"]} data-antgo-semantic-part="actions" data-antgo-semantic-part-owner={b.id}>
+    for i,action := range p.Actions {
+     <li data-antgo-semantic-part={"action-"+strconv.Itoa(i)} data-antgo-semantic-part-owner={b.id} data-antgo-reset="false"><span data-antgo-reset="false">@contents.Render(action,nil)</span></li>
+    }
+   </ul>
+  }
+ </div>
+}
+
+templ gridTemplate(b base,body templ.Component){
+ <div id={b.id} class={b.cssvar,b.classes} data-antgo-component="card" data-antgo-card-kind={b.kind} data-antgo-state-key={b.stateKey} data-antgo-prefix={b.prefix} data-antgo-theme={b.theme} data-antgo-props={b.wire} data-antgo-semantic-owner={b.id} data-antgo-semantic-state={b.semantics.Key} data-antgo-css-var={b.cssvar} data-antgo-css-var-user={b.classes} data-antgo-css-var-caller={b.callerClasses} data-antgo-reset="false" {b.attrs...}>@body</div>
+}
+
+templ metaTemplate(b base,p MetaProps){
+ <div id={b.id} class={b.cssvar,b.classes} data-antgo-component="card" data-antgo-card-kind={b.kind} data-antgo-state-key={b.stateKey} data-antgo-prefix={b.prefix} data-antgo-theme={b.theme} data-antgo-props={b.wire} data-antgo-semantic-owner={b.id} data-antgo-semantic-state={b.semantics.Key} data-antgo-css-var={b.cssvar} data-antgo-css-var-user={b.classes} data-antgo-css-var-caller={b.callerClasses} data-antgo-reset="false" {b.attrs...}>
+  if p.Avatar.Renderable() {
+   <div class={b.prefix+"-meta-avatar",b.semantics.ClassNames["avatar"]} data-antgo-semantic-part="avatar" data-antgo-semantic-part-owner={b.id} data-antgo-reset="false">@contents.Render(p.Avatar,nil)</div>
+  }
+  if p.Title.Renderable() || p.Description.Renderable() {
+   <div class={b.prefix+"-meta-section",b.semantics.ClassNames["section"]} data-antgo-semantic-part="section" data-antgo-semantic-part-owner={b.id} data-antgo-reset="false">
+    if p.Title.Renderable() {
+     <div class={b.prefix+"-meta-title",b.semantics.ClassNames["title"]} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={b.id} data-antgo-reset="false">@contents.Render(p.Title,nil)</div>
+    }
+    if p.Description.Renderable() {
+     <div class={b.prefix+"-meta-description",b.semantics.ClassNames["description"]} data-antgo-semantic-part="description" data-antgo-semantic-part-owner={b.id} data-antgo-reset="false">@contents.Render(p.Description,nil)</div>
+    }
+   </div>
+  }
+ </div>
+}

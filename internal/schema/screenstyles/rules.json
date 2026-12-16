@@ -1,0 +1,21 @@
+{
+  "backtop": { "768": "screenMD", "480": "screenXS" },
+  "calendar": { "480": "screenXS" },
+  "form": {
+    "575": "screenXSMax",
+    "767": "screenSMMax",
+    "991": "screenMDMax",
+    "1199": "screenLGMax"
+  },
+  "list": { "768": "screenMD", "576": "screenSM" },
+  "modal": {
+    "767": "screenSMMax",
+    "576": "screenSMMin",
+    "768": "screenMDMin",
+    "992": "screenLGMin",
+    "1200": "screenXLMin",
+    "1600": "screenXXLMin",
+    "1920": "screenXXXLMin"
+  },
+  "pagination": { "992": "screenLG", "576": "screenSM" }
+}

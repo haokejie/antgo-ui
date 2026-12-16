@@ -1,0 +1,22 @@
+{
+  "fontSizeHeading1": [
+    "number",
+    "string"
+  ],
+  "fontSizeHeading2": [
+    "number",
+    "string"
+  ],
+  "fontSizeHeading3": [
+    "number",
+    "string"
+  ],
+  "fontSizeHeading4": [
+    "number",
+    "string"
+  ],
+  "fontSizeHeading5": [
+    "number",
+    "string"
+  ]
+}

@@ -1,0 +1,3 @@
+[data-antgo-dropdown-popup][hidden] { display: none !important; }
+[data-antgo-dropdown-popup][data-antgo-floating-measure="start"] { left: 0 !important; top: 0 !important; right: auto !important; bottom: auto !important; }
+[data-antgo-dropdown-popup][data-antgo-floating-measure="mirror"] { left: auto !important; top: auto !important; right: 0 !important; bottom: 0 !important; }

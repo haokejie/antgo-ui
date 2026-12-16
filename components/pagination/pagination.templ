@@ -1,0 +1,69 @@
+package pagination
+
+templ template(v view) {
+ @rootChildren(v)
+}
+
+templ sourceTemplate(v view) {
+ <template id={v.ID} data-antgo-component="pagination" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-pagination-source={v.ID}>@sourceChildren(v)</template>
+}
+
+templ contentSourceTemplate(v view,key string,body templ.Component) {
+ <template data-antgo-pagination-content={key} data-antgo-pagination-owner={v.ID}>@body</template>
+}
+
+templ listSourceTemplate(v view) {
+ <template data-antgo-pagination-list-source={v.ID}>@listTemplate(v)</template>
+}
+
+templ listTemplate(v view) {
+ <ul id={v.ID+"-root"} class={v.Class,v.CSSVar,v.Hash,v.State.ClassNames["root"]} data-antgo-pagination-root={v.ID} data-antgo-pagination-baseclass={v.Class} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class+" "+v.State.ClassNames["root"]} data-antgo-css-var-caller={v.Caller} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false" {v.Attrs...}>@listChildren(v)</ul>
+}
+
+templ pageSizeText(owner,value string) {
+ <span data-antgo-pagination-size-value={owner}>{value}</span>
+}
+
+templ totalTemplate(v view) {
+ <li class={v.Prefix+"-total-text"} data-antgo-pagination-total={v.ID}>@v.Total</li>
+}
+
+templ itemTemplate(item itemView) {
+ <li class={item.Class} {item.Attrs...}>@item.Body</li>
+}
+
+templ simpleTemplate(v view) {
+ <li class={v.Prefix+"-simple-pager",v.State.ClassNames["item"]} if v.ShowTitle {title={v.CurrentText+"/"+v.Plan.AllPages}} data-antgo-pagination-simple={v.ID} data-antgo-semantic-part="item" data-antgo-semantic-part-owner={v.ID}>@simpleChildren(v)</li>
+}
+
+templ simpleInputTemplate(v view) {
+ <input type="text" aria-label={v.Locale["jump_to"]} value={v.CurrentText} disabled?={v.Disabled} size="3" data-antgo-pagination-input="simple" data-antgo-pagination-owner={v.ID}/>
+}
+
+templ slashTemplate(v view) {
+ <span class={v.Prefix+"-slash"}>/</span>
+}
+
+templ optionsTemplate(v view) {
+ <li id={v.ID+"-options"} class={v.Prefix+"-options"} data-antgo-pagination-options={v.ID}>@optionsChildren(v)</li>
+}
+
+templ quickTemplate(v view) {
+ <div class={v.Prefix+"-options-quick-jumper"} data-antgo-pagination-quick={v.ID}>@quickChildren(v)</div>
+}
+
+templ quickInputTemplate(v view) {
+ <input disabled?={v.Disabled} type="text" value="" aria-label={v.Locale["page"]} data-antgo-pagination-input="quick" data-antgo-pagination-owner={v.ID}/>
+}
+
+templ simpleGoTemplate(v view) {
+ <span data-antgo-pagination-go="quick" data-antgo-pagination-owner={v.ID}><li class={v.Prefix+"-simple-pager"} if v.ShowTitle {title={v.Locale["jump_to"]+v.CurrentText+"/"+v.Plan.AllPages}}>@goContent(v)</li></span>
+}
+
+templ goButtonTemplate(v view) {
+ <button type="button" if !v.Simple {class={v.Prefix+"-options-quick-jumper-button"} disabled?={v.Disabled}} data-antgo-pagination-go={map[bool]string{true:"simple",false:"quick"}[v.Simple]} data-antgo-pagination-owner={v.ID}>{v.Locale["jump_to_confirm"]}</button>
+}
+
+templ goNodeTemplate(v view) {
+ <span data-antgo-pagination-go={map[bool]string{true:"simple",false:"quick"}[v.Simple]} data-antgo-pagination-owner={v.ID}>@v.Go</span>
+}

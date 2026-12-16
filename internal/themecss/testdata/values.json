@@ -1,0 +1,64 @@
+[
+  {
+    "input": "var(--x, rgb(1,2,3))",
+    "expected": "var(--x, rgb(1,2,3))",
+    "valid": true
+  },
+  {
+    "input": "'font;{name}'",
+    "expected": "'font;{name}'",
+    "valid": true
+  },
+  {
+    "input": "'x</style><script>x</script>'",
+    "expected": "'x\\3c /style>\\3c script>x\\3c /script>'",
+    "valid": true
+  },
+  {
+    "input": "'\\<font>'",
+    "expected": "'\\3c font>'",
+    "valid": true
+  },
+  {
+    "input": "a/*comment*/ b",
+    "expected": "a/*comment*/ b",
+    "valid": true
+  },
+  {
+    "input": "",
+    "expected": "",
+    "valid": true
+  },
+  {
+    "input": "red; --x: blue",
+    "valid": false
+  },
+  {
+    "input": "x}body{color:red}",
+    "valid": false
+  },
+  {
+    "input": "var(--x",
+    "valid": false
+  },
+  {
+    "input": "a/*",
+    "valid": false
+  },
+  {
+    "input": "a)",
+    "valid": false
+  },
+  {
+    "input": "a\\",
+    "valid": false
+  },
+  {
+    "input": "'a\nb'",
+    "valid": false
+  },
+  {
+    "input": "\u0000",
+    "valid": false
+  }
+]

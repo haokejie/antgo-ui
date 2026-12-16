@@ -1,0 +1,45 @@
+package skeleton
+
+import "fmt"
+
+templ template(v view) {
+ <div id={v.ID} class={v.CSSVar,v.rootClasses(),v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={templ.Classes(v.rootClasses(), v.Hash).String()} data-antgo-structural-hash={v.Hash} data-antgo-component="skeleton" if v.Consumer {data-antgo-token-consumer="Skeleton"} data-antgo-skeleton-kind={v.Kind} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-reset="false" data-antgo-skeleton-active={fmt.Sprint(v.Active)} data-antgo-skeleton-round={fmt.Sprint(v.Round)} data-antgo-skeleton-block={fmt.Sprint(v.Block)} data-antgo-skeleton-with-avatar={fmt.Sprint(v.HasAvatar)} {v.Attrs...}>
+  if v.Kind=="main" {
+   @mainContent(v)
+  } else if v.Kind=="avatar"||v.Kind=="button"||v.Kind=="input" {
+   <span class={v.elementClass(v.Prefix+"-"+v.Kind)} data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part={v.Kind} data-antgo-skeleton-size={v.Size} data-antgo-skeleton-shape={v.Shape} data-antgo-skeleton-styled="true" data-antgo-reset="false"></span>
+  } else {
+   <div class={v.Prefix+"-"+v.Kind,v.Semantics.ClassNames["content"]} data-antgo-semantic-part="content" data-antgo-semantic-part-owner={v.ID} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part={v.Kind} data-antgo-skeleton-styled="true" data-antgo-reset="false">
+    if v.Kind=="image" {
+     <svg viewBox="0 0 1098 1024" xmlns="http://www.w3.org/2000/svg" class={v.Prefix+"-image-svg"} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part="image-svg" data-antgo-reset="false" aria-hidden="true" focusable="false">
+      <title>Image placeholder</title>
+      <path d="M365.7 329.1q0 45.8-32 77.7t-77.7 32-77.7-32-32-77.7 32-77.6 77.7-32 77.7 32 32 77.6M951 548.6v256H146.3V694.9L329 512l91.5 91.4L713 311zm54.8-402.3H91.4q-7.4 0-12.8 5.4T73 164.6v694.8q0 7.5 5.5 12.9t12.8 5.4h914.3q7.5 0 12.9-5.4t5.4-12.9V164.6q0-7.5-5.4-12.9t-12.9-5.4m91.4 18.3v694.8q0 37.8-26.8 64.6t-64.6 26.9H91.4q-37.7 0-64.6-26.9T0 859.4V164.6q0-37.8 26.8-64.6T91.4 73h914.3q37.8 0 64.6 26.9t26.8 64.6" class={v.Prefix+"-image-path"} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part="image-path" data-antgo-reset="false"></path>
+     </svg>
+    } else if v.Children!=nil {
+     @v.Children
+    }
+   </div>
+  }
+ </div>
+}
+
+templ mainHeader(v view){
+    <div class={v.Prefix+"-header",v.Semantics.ClassNames["header"]} data-antgo-semantic-part="header" data-antgo-semantic-part-owner={v.ID} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part="header" data-antgo-reset="false">
+     <span class={v.avatarClasses()} data-antgo-semantic-part="avatar" data-antgo-semantic-part-owner={v.ID} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part="avatar" data-antgo-skeleton-styled={fmt.Sprint(v.AvatarStyled)} data-antgo-skeleton-size={v.AvatarStyleSize} data-antgo-skeleton-shape={v.AvatarStyleShape} data-antgo-skeleton-box={fmt.Sprint(v.AvatarBox)} data-antgo-reset="false"></span>
+    </div>
+}
+
+templ mainSection(v view){
+    <div class={v.Prefix+"-section",v.Semantics.ClassNames["section"]} data-antgo-semantic-part="section" data-antgo-semantic-part-owner={v.ID} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part="section" data-antgo-reset="false">
+     if v.HasTitle {
+      <h3 class={v.TitleClass} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part="title" data-antgo-skeleton-styled={fmt.Sprint(v.TitleStyled)} data-antgo-skeleton-box={fmt.Sprint(v.TitleBox)} data-antgo-reset="false"></h3>
+     }
+     if v.HasParagraph {
+      <ul class={v.ParagraphClass} data-antgo-semantic-part="paragraph" data-antgo-semantic-part-owner={v.ID} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part="paragraph" data-antgo-skeleton-styled={fmt.Sprint(v.ParagraphStyled)} data-antgo-skeleton-box={fmt.Sprint(v.ParagraphBox)} data-antgo-reset="false">
+       for i:=0;i<v.Rows;i++ {
+        <li data-antgo-semantic-part={fmt.Sprintf("row-%d",i)} data-antgo-semantic-part-owner={v.ID} data-antgo-skeleton-prefix={v.Prefix} data-antgo-skeleton-part="row" data-antgo-reset="false"></li>
+       }
+      </ul>
+     }
+    </div>
+}

@@ -1,0 +1,28 @@
+package fixtures
+import "github.com/haokejie/antgo-ui/components/card"
+import "github.com/haokejie/antgo-ui/content"
+import "github.com/haokejie/antgo-ui/components/tabs"
+import "github.com/haokejie/antgo-ui/option"
+import "github.com/haokejie/antgo-ui/config"
+
+templ CardSlots(opaque templ.Component){
+ @card.New(card.Props{ID:"templ-card",Title:content.Text("Templ 卡片")}) {
+  @card.Fragment(card.Grid(card.GridProps{ID:"templ-card-grid-a"},opaque)) {
+   @card.Grid(card.GridProps{ID:"templ-card-grid-b"}) {
+    @opaque
+   }
+  }
+  @card.Child() {
+   <div>@opaque</div>
+  }
+ }
+}
+
+templ CardTabs(opaque templ.Component){
+ @card.New(card.Props{ID:"templ-card-tabs",Title:content.Text("带标签卡片"),DefaultActiveTabKey:option.Some("details"),TabList:[]card.TabItem{
+  {Key:"overview",Tab:content.Text("旧概览"),Label:content.Text("概览"),Body:content.View(opaque)},
+  {Key:"details",Label:content.Text("详情"),Body:content.Text("详情内容")},
+ },TabBarExtraContent:tabs.Extra{Right:content.Text("额外操作")},TabProps:&tabs.Props{Size:config.Small}}) {
+  @card.Child(opaque)
+ }
+}

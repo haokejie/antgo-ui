@@ -1,0 +1,13 @@
+package demos
+
+import "github.com/haokejie/antgo-ui/components/progress"
+import "github.com/haokejie/antgo-ui/option"
+
+templ progressDeclDemo() {
+ @progress.New(progress.Props{
+  Type:progress.Circle,
+  Percent:option.Some(float64(60)),
+  Success:&progress.SuccessOptions{Percent:option.Some(float64(20))},
+  Size:80,
+ })
+}

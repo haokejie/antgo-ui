@@ -1,0 +1,4 @@
+{
+  "hex": "^#?(?:[a-fA-F\\d]{3}|[a-fA-F\\d]{4}|[a-fA-F\\d]{6}|[a-fA-F\\d]{8})$",
+  "functional": "^(?:rgb|rgba|hsl|hsla|hsv|hsva|hsb|hsba)\\(\\s*[-+]?\\d*\\.?\\d+(?:deg|%)?(?:[\\s,/]+[-+]?\\d*\\.?\\d+(?:deg|%)?){2,3}\\s*\\)$"
+}

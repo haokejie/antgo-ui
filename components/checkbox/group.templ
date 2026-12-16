@@ -1,0 +1,18 @@
+package checkbox
+
+import "fmt"
+
+templ groupTemplate(v groupView) {
+ <div id={v.ID} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.rootClasses(),v.Hash).String()} data-antgo-css-var-caller={v.Class} class={v.CSSVar,v.rootClasses(),v.Hash} role="group" tabindex="-1" data-antgo-checkbox-direction={v.Direction} lang={v.Lang} data-antgo-component="checkbox" data-antgo-checkbox-group="true" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} {v.Attrs...} {v.FieldRoot...}>
+  @v.Content
+ </div>
+}
+
+templ choiceTemplate(v choiceView) {
+ <label {v.rootAttrs()...} class={v.group.prefix+"-wrapper",v.group.prefix+"-group-item",v.caller(),templ.KV(v.group.prefix+"-wrapper-checked",v.Checked),templ.KV(v.group.prefix+"-wrapper-disabled",v.Disabled)} data-antgo-group-option={v.Config} data-antgo-checkbox-wrapper-checked={fmt.Sprint(v.Checked)} data-antgo-checkbox-wrapper-disabled={fmt.Sprint(v.Disabled)} title={v.Title}>
+  <span {v.part("icon")...} class={v.iconClass(v.group.prefix,v.Checked,v.Disabled,v.Indeterminate)} data-antgo-part="checkbox-box" data-antgo-checkbox-checked={fmt.Sprint(v.Checked)} data-antgo-checkbox-disabled={fmt.Sprint(v.Disabled)} data-antgo-checkbox-indeterminate={fmt.Sprint(v.Indeterminate)}>
+   <input id={v.ID} class={v.group.prefix+"-input"} type="checkbox" data-antgo-part="checkbox-input" name={v.group.name} value={v.Value} checked?={v.Checked} disabled?={v.Disabled} required?={v.Required} autofocus?={v.AutoFocus} {v.Attrs...}/>
+  </span>
+  <span {v.part("label")...} class={v.labelClass(v.group.prefix)} data-antgo-part="checkbox-label">@v.Label</span>
+ </label>
+}

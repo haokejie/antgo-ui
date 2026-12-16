@@ -1,0 +1,18 @@
+:where([class~="ant-result"]){box-sizing:border-box;font-family:var(--ant-font-family);font-size:var(--ant-font-size);padding:calc(var(--ant-padding-lg)*2) var(--ant-padding-xl)}
+:where([class~="ant-result"]):where([class~="ant-result-rtl"]){direction:rtl}
+:where([class~="ant-result"]) [class~="ant-result-image"]{width:250px;height:295px;margin:auto}
+:where([class~="ant-result"]) [class~="ant-result-icon"]{margin-bottom:var(--ant-padding-lg);text-align:center}
+:where([class~="ant-result"]) [class~="ant-result-icon"] > [class~="anticon"]{font-size:var(--ant-result-icon-font-size)}
+:where([class~="ant-result"]) [class~="ant-result-title"]{color:var(--ant-color-text-heading);font-size:var(--ant-result-title-font-size);line-height:var(--ant-line-height-heading-3);margin-block:var(--ant-margin-xs);text-align:center}
+:where([class~="ant-result"]) [class~="ant-result-subtitle"]{color:var(--ant-color-text-description);font-size:var(--ant-result-subtitle-font-size);line-height:var(--ant-line-height);text-align:center}
+:where([class~="ant-result"]) [class~="ant-result-body"]{margin-top:var(--ant-padding-lg);padding:var(--ant-padding-lg) calc(var(--ant-padding)*2.5);background-color:var(--ant-color-fill-alter)}
+:where([class~="ant-result"]) [class~="ant-result-extra"]{margin:var(--ant-result-extra-margin);text-align:center}
+:where([class~="ant-result"]) [class~="ant-result-extra"] > *{margin-inline-end:var(--ant-padding-xs)}
+:where([class~="ant-result"]) [class~="ant-result-extra"] > :last-child{margin-inline-end:0}
+:where([class~="ant-result"])[class~="ant-result-success"] [class~="ant-result-icon"]{color:var(--ant-color-success)}
+:where([class~="ant-result"])[class~="ant-result-error"] [class~="ant-result-icon"]{color:var(--ant-color-error)}
+:where([class~="ant-result"])[class~="ant-result-info"] [class~="ant-result-icon"]{color:var(--ant-color-info)}
+:where([class~="ant-result"])[class~="ant-result-warning"] [class~="ant-result-icon"]{color:var(--ant-color-warning)}
+
+:where([class~="ant-result"]) :where([class~="ant-result-icon"]) > :where(:not([data-antgo-component])){box-sizing:revert}
+:where([class~="ant-result"]) :where([class~="ant-result-icon"]) > :where([data-antgo-icon]) > :where(svg){box-sizing:revert}

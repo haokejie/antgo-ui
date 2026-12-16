@@ -1,0 +1,9 @@
+export type Key=string|number;
+export type ItemHeight=[key:Key,height:number,column?:number|null|undefined];
+export type Position={column:number;top:number|undefined};
+export function nativeColumns(columns:unknown,screens:Record<string,boolean>):number;
+export function nativeGutter(gutter:unknown,screens:Record<string,boolean>):[unknown,unknown];
+export function nativePositions(items:ItemHeight[],columns:number,verticalGutter:unknown):[Map<Key,Position>,number];
+export function nativeItemStyle(rootPrefix:string,horizontalGutter:unknown,columnCount:number,columnIndex:number,position:Partial<Position>):Record<string,string|number|undefined>;
+export function diffKeys(previous:{key:Key;status?:string}[],current:{key:Key}[]):{key:string;status:string}[];
+export function parseKeys(keys:{key:Key}[]):{key:string}[];

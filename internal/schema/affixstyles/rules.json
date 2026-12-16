@@ -1,0 +1,3 @@
+{
+  "component": "__HASH__[class~=\"__PREFIX__\"]{font-family:var(--ant-antgo-affix-native-font-family);font-size:var(--ant-antgo-affix-native-font-size);box-sizing:border-box}\n__HASH__[class~=\"__PREFIX__\"]::before,__HASH__[class~=\"__PREFIX__\"]::after{box-sizing:border-box}\n__HASH__[class~=\"__PREFIX__\"] [class^=\"__PREFIX__\"],__HASH__[class~=\"__PREFIX__\"] [class^=\"__PREFIX__\"]::before,__HASH__[class~=\"__PREFIX__\"] [class^=\"__PREFIX__\"]::after,__HASH__[class~=\"__PREFIX__\"] [class*=\" __PREFIX__\"],__HASH__[class~=\"__PREFIX__\"] [class*=\" __PREFIX__\"]::before,__HASH__[class~=\"__PREFIX__\"] [class*=\" __PREFIX__\"]::after{box-sizing:border-box}\n__HASH__[class~=\"__PREFIX__\"]{position:fixed;z-index:var(--ant-antgo-affix-native-z-index-popup)}\n"
+}

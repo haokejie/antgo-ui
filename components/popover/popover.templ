@@ -1,0 +1,8 @@
+package popover
+
+import "github.com/haokejie/antgo-ui/content"
+
+templ overlaySources(id string,title,body content.Node) {
+ <template data-antgo-popover-source="title" data-antgo-popover-owner={id}>@slotContent(title)</template>
+ <template data-antgo-popover-source="content" data-antgo-popover-owner={id}>@slotContent(body)</template>
+}

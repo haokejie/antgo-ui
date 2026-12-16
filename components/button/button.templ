@@ -1,0 +1,44 @@
+package button
+
+import "fmt"
+import "github.com/haokejie/antgo-ui/internal/compact"
+
+templ template(v view) {
+	if v.Props.Href != "" {
+		<a class={ v.Classes } if !v.Disabled { href={ templ.SafeURL(v.Props.Href) } } target={ v.Props.Target } { v.Attrs... }>
+			@contents(v)
+		</a>
+	} else {
+		<button class={ v.Classes } disabled?={ v.Disabled } { v.Attrs... }>
+			@contents(v)
+		</button>
+	}
+}
+
+templ contents(v view) {
+	@icon(v)
+	if v.ScalarLabel {
+  <template data-antgo-part="button-content" data-antgo-button-scalar="true"></template>@v.Content
+ } else if v.DirectLabel {
+  @v.Content
+ } else if v.Props.HasContent.Or(true) {
+	<span {compact.SearchPart(v.SearchOwner,"button.content",v.FixedContent)...} data-antgo-button-fixed-class={v.FixedContent} data-antgo-button-part="content" data-antgo-button-part-owner={v.Props.ID} data-antgo-part="button-content" data-antgo-btn-spaced={ fmt.Sprint(v.Spaced) } if v.Props.ClassNames.Content != "" { class={ v.Props.ClassNames.Content } }>
+		@v.Content
+	</span>
+	} else {
+		<template data-antgo-part="button-content"></template>
+	}
+}
+
+templ icon(v view) {
+	for _, icon := range v.Icons {
+		<template data-antgo-button-icon-source={icon.Kind}>@icon.Content</template>
+		if icon.Visible {
+			@icon.Content
+		}
+	}
+}
+
+templ iconWrapper(v view, kind string, child templ.Component) {
+	<span {compact.SearchPart(v.SearchOwner,"button.icon",iconClasses(v,kind))...} data-antgo-button-fixed-class={iconClasses(v,kind)} data-antgo-button-part="icon" data-antgo-button-part-owner={v.Props.ID} data-antgo-btn-icon-kind={kind} data-antgo-part={iconPart(kind)} class={v.Prefix+"-icon",templ.KV(v.Prefix+"-loading-icon",kind=="default"),v.Props.ClassNames.Icon}>@child</span>
+}

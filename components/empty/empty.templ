@@ -1,0 +1,21 @@
+package empty
+
+import "fmt"
+
+templ template(v view) {
+ <div id={v.ID} class={v.CSSVar,v.rootClasses(),v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={templ.Classes(v.rootClasses(), v.Hash).String()} data-antgo-structural-hash={v.Hash} data-antgo-component="empty" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-empty-normal={fmt.Sprint(v.Normal)} data-antgo-empty-small={fmt.Sprint(v.Small)} {v.Props.Attrs...}>
+  <div class={v.Prefix+"-image",v.Semantics.ClassNames["image"]} data-antgo-semantic-part="image">
+   if v.URL {
+    <img draggable="false" alt={v.Alt} if v.Src!="" { src={v.Src} }/>
+   } else {
+    @v.Image
+   }
+  </div>
+  if v.HasDescription {
+   <div class={v.Prefix+"-description",v.Semantics.ClassNames["description"]} data-antgo-semantic-part="description">@v.Description</div>
+  }
+  if v.HasFooter {
+   <div class={v.Prefix+"-footer",v.Semantics.ClassNames["footer"]} data-antgo-semantic-part="footer">@v.Footer</div>
+  }
+ </div>
+}

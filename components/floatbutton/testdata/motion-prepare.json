@@ -1,0 +1,82 @@
+[
+  {
+    "visible": false,
+    "state": {
+      "version": 1,
+      "name": "ant-popup",
+      "lastVisible": false,
+      "rendered": false,
+      "phase": "none",
+      "step": "none",
+      "frames": 0,
+      "prepared": false,
+      "effects": []
+    },
+    "classes": [],
+    "displayed": false
+  },
+  {
+    "visible": true,
+    "state": {
+      "version": 1,
+      "name": "ant-popup",
+      "lastVisible": true,
+      "rendered": true,
+      "phase": "appear",
+      "step": "prepare",
+      "frames": 2,
+      "prepared": false,
+      "effects": []
+    },
+    "classes": ["ant-popup-appear", "ant-popup-appear-prepare", "ant-popup"],
+    "displayed": true
+  },
+  {
+    "visible": true,
+    "state": {
+      "version": 1,
+      "name": "ant-popup",
+      "lastVisible": true,
+      "rendered": true,
+      "phase": "appear",
+      "step": "prepare",
+      "frames": 2,
+      "prepared": false,
+      "effects": []
+    },
+    "classes": ["ant-popup-appear", "ant-popup-appear-prepare", "ant-popup"],
+    "displayed": true
+  },
+  {
+    "visible": false,
+    "state": {
+      "version": 1,
+      "name": "ant-popup",
+      "lastVisible": false,
+      "rendered": true,
+      "phase": "leave",
+      "step": "start",
+      "frames": 2,
+      "prepared": false,
+      "effects": []
+    },
+    "classes": ["ant-popup-leave", "ant-popup-leave-start", "ant-popup"],
+    "displayed": true
+  },
+  {
+    "visible": true,
+    "state": {
+      "version": 1,
+      "name": "ant-popup",
+      "lastVisible": true,
+      "rendered": true,
+      "phase": "enter",
+      "step": "prepare",
+      "frames": 2,
+      "prepared": false,
+      "effects": []
+    },
+    "classes": ["ant-popup-enter", "ant-popup-enter-prepare", "ant-popup"],
+    "displayed": true
+  }
+]

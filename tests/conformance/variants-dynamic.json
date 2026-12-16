@@ -1,0 +1,5361 @@
+{
+  "nativeOnly": true,
+  "productExecuted": false,
+  "source": {
+    "pin": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "antdVersion": "6.6.7",
+    "sourceProofSHA256": "6203772066532d874b57392969cb24a533573f64a9074d5b6b53c7fccf6d5a55",
+    "packageLockSHA256": "ebcb5f917b9656be2319455132f3cf24d63c741120c8d48135a1611e757f8ef7",
+    "browserVersion": "156.0.8078.4",
+    "reactVersion": "19.2.5"
+  },
+  "finiteFactory": "factory.cjs",
+  "normalizationPolicy": "Expected data is actual native output; no product DOM/styles consulted. Raw attrs, CSS, pseudo CSS, geometry and source HTML preserved. Consumers must explicitly document managed attributes/IDs/root scopes.",
+  "host": {
+    "width": 600,
+    "fontFamily": "Courier",
+    "fontSize": 27,
+    "lineHeight": 2,
+    "color": "rgb(1,2,3)",
+    "bodyDefaultMargin": 8,
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    }
+  },
+  "formHarness": "Form component=false removes only Form host markup for nested native context probes. All native useVariant/Form contexts execute. Form container/field layout is not covered here.",
+  "caseCount": 8,
+  "stateCount": 26,
+  "cases": [
+    {
+      "id": "global-four-preserves-input",
+      "states": [
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "outlined"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "filled"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "borderless"
+              }
+            }
+          ]
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "snapshots": [
+        {
+          "hooks": {
+            "card": {
+              "variant": "outlined",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "outlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-outlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(174, 195, 225)",
+            "borderBottomColor": "rgb(174, 195, 225)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(22, 119, 255)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-underlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgba(0, 0, 0, 0)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-borderless native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(0, 0, 0, 0.88)",
+            "borderBottomColor": "rgba(0, 0, 0, 0.88)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "form-four-preserves-input",
+      "states": [
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "outlined"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "filled"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "underlined"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "borderless"
+              }
+            }
+          ]
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "snapshots": [
+        {
+          "hooks": {
+            "card": {
+              "variant": "outlined",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "outlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-outlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(217, 217, 217)",
+            "borderBottomColor": "rgb(217, 217, 217)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(22, 119, 255)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-underlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgba(0, 0, 0, 0)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-borderless native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(0, 0, 0, 0.88)",
+            "borderBottomColor": "rgba(0, 0, 0, 0.88)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "component-object-clear-keeps-global",
+      "states": [
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined",
+                "input": {
+                  "variant": "filled"
+                },
+                "card": {
+                  "variant": "borderless"
+                }
+              }
+            },
+            {
+              "kind": "provider",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined",
+                "input": {
+                  "variant": "filled"
+                },
+                "card": {
+                  "variant": "borderless"
+                }
+              }
+            },
+            {
+              "kind": "provider",
+              "props": {
+                "input": {},
+                "card": {}
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined",
+                "input": {
+                  "variant": "filled"
+                },
+                "card": {
+                  "variant": "borderless"
+                }
+              }
+            },
+            {
+              "kind": "provider",
+              "props": {
+                "input": {
+                  "variant": "outlined"
+                },
+                "card": {
+                  "variant": "outlined"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "snapshots": [
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0.04)",
+            "borderTopColor": "rgba(0, 0, 0, 0)",
+            "borderBottomColor": "rgba(0, 0, 0, 0)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-underlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgba(0, 0, 0, 0)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "outlined",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "outlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-outlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(22, 119, 255)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested-form-undefined-releases-outer",
+      "referenceOnly": "Nested Form structure unsupported in current Go Form public API; native context evidence retained",
+      "states": [
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "filled"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "borderless"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "filled"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {}
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "filled"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "outlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {}
+            }
+          ]
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "snapshots": [
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-borderless native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(0, 0, 0, 0.88)",
+            "borderBottomColor": "rgba(0, 0, 0, 0.88)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-underlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgba(0, 0, 0, 0)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(22, 119, 255)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explicit-precedence-update",
+      "states": [
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "filled"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "underlined"
+              }
+            }
+          ],
+          "card": {
+            "variant": "borderless"
+          },
+          "input": {
+            "variant": "outlined"
+          }
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "borderless"
+              }
+            }
+          ],
+          "card": {
+            "variant": "borderless"
+          },
+          "input": {
+            "variant": "outlined"
+          }
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            },
+            {
+              "kind": "form",
+              "props": {
+                "variant": "borderless"
+              }
+            }
+          ],
+          "card": {},
+          "input": {}
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "snapshots": [
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "outlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-outlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(217, 217, 217)",
+            "borderBottomColor": "rgb(217, 217, 217)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "outlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-outlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(22, 119, 255)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-borderless native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(0, 0, 0, 0.88)",
+            "borderBottomColor": "rgba(0, 0, 0, 0.88)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": "outlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bordered-false-then-true",
+      "states": [
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            }
+          ],
+          "card": {
+            "bordered": false
+          },
+          "input": {
+            "bordered": false
+          }
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "filled"
+              }
+            }
+          ],
+          "card": {
+            "bordered": false
+          },
+          "input": {
+            "bordered": false
+          }
+        },
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "filled"
+              }
+            }
+          ],
+          "card": {
+            "bordered": true
+          },
+          "input": {
+            "bordered": true
+          }
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "snapshots": [
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-borderless native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(0, 0, 0, 0.88)",
+            "borderBottomColor": "rgba(0, 0, 0, 0.88)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-borderless native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(0, 0, 0, 0.88)",
+            "borderBottomColor": "rgba(0, 0, 0, 0.88)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(22, 119, 255)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": false
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": true
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": true
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": true
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": true
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "provider-global-under-form-stays-form",
+      "states": [
+        {
+          "layers": [
+            {
+              "kind": "form",
+              "props": {
+                "variant": "filled"
+              }
+            },
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "outlined"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "form",
+              "props": {
+                "variant": "filled"
+              }
+            },
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "borderless"
+              }
+            }
+          ]
+        },
+        {
+          "layers": [
+            {
+              "kind": "form",
+              "props": {}
+            },
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "borderless"
+              }
+            }
+          ]
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "snapshots": [
+        {
+          "hooks": {
+            "card": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0.04)",
+            "borderTopColor": "rgba(0, 0, 0, 0)",
+            "borderBottomColor": "rgba(0, 0, 0, 0)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgb(22, 119, 255)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "borderless",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-borderless native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(0, 0, 0, 0.88)",
+            "borderBottomColor": "rgba(0, 0, 0, 0.88)"
+          },
+          "card": {
+            "className": "ant-card native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "borderless",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theme-update-keeps-current-variant",
+      "states": [
+        {
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "filled"
+              }
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "filled"
+              }
+            }
+          ]
+        },
+        {
+          "theme": "compact",
+          "layers": [
+            {
+              "kind": "provider",
+              "props": {
+                "variant": "underlined"
+              }
+            }
+          ]
+        }
+      ],
+      "console": [],
+      "pageErrors": [],
+      "snapshots": [
+        {
+          "hooks": {
+            "card": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgba(0, 0, 0, 0.04)",
+            "borderTopColor": "rgba(0, 0, 0, 0)",
+            "borderBottomColor": "rgba(0, 0, 0, 0)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "filled",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-filled native-variants ant-input-css-var",
+            "background": "rgb(20, 20, 20)",
+            "borderTopColor": "rgb(22, 104, 220)",
+            "borderBottomColor": "rgb(22, 104, 220)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(20, 20, 20)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        },
+        {
+          "hooks": {
+            "card": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            },
+            "input": {
+              "variant": "underlined",
+              "enabled": true,
+              "configured": true
+            }
+          },
+          "input": {
+            "sameNode": true,
+            "value": "user draft survives variant",
+            "focused": true,
+            "selectionStart": 2,
+            "selectionEnd": 9,
+            "selectionDirection": "backward",
+            "className": "ant-input",
+            "rootClassName": "ant-input-affix-wrapper ant-input-affix-wrapper-focused ant-input-underlined native-variants ant-input-css-var",
+            "background": "rgb(255, 255, 255)",
+            "borderTopColor": "rgba(0, 0, 0, 0)",
+            "borderBottomColor": "rgb(22, 119, 255)"
+          },
+          "card": {
+            "className": "ant-card ant-card-bordered native-variants",
+            "background": "rgb(255, 255, 255)"
+          },
+          "semantic": [
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "filled",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "classNames",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "card",
+              "field": "styles",
+              "props": {
+                "variant": "underlined",
+                "variantPresent": true,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": {
+                  "$undefined": true
+                },
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "classNames",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            },
+            {
+              "owner": "input",
+              "field": "styles",
+              "props": {
+                "variant": {
+                  "$undefined": true
+                },
+                "variantPresent": false,
+                "size": {
+                  "$undefined": true
+                },
+                "disabled": false,
+                "bordered": {
+                  "$undefined": true
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "kind": "focus"
+            },
+            {
+              "kind": "input",
+              "value": "user draft survives variant"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "browserFinallyClosed": true
+}

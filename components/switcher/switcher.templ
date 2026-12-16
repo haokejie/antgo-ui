@@ -1,0 +1,18 @@
+package switcher
+
+import "fmt"
+import "github.com/haokejie/antgo-ui/internal/icons"
+
+templ template(v view) {
+ <button id={v.RootID} type="button" role="switch" aria-checked={fmt.Sprint(v.Checked)} disabled?={v.Disabled} autofocus?={v.Props.AutoFocus} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.rootClasses(),v.Hash).String()} class={v.CSSVar,v.rootClasses(),v.Hash} data-antgo-component="switcher" data-antgo-prefix={v.Prefix} data-antgo-small={fmt.Sprint(v.Props.Size==Small)} data-antgo-theme={v.Theme} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-semantic-owner={v.RootID} data-antgo-semantic-state={v.Semantics.Key} data-antgo-base-class={v.Props.Class+" "+v.Props.RootClass} dir={v.Direction} lang={v.Lang} {v.FieldRoot...} {v.Attrs...}>
+  <div class={v.Prefix+"-handle",v.Semantics.ClassNames["indicator"]} data-antgo-semantic-part="indicator">
+   if v.Props.Loading {
+    @icons.Icon("loading", templ.Attributes{"class":v.Prefix+"-loading-icon","data-antgo-part":"switch-loading"}, icons.Loading(templ.Attributes{}))
+   }
+  </div>
+  <span class={v.Prefix+"-inner"} data-antgo-part="switch-inner">
+   <span class={v.Prefix+"-inner-checked",v.Semantics.ClassNames["content"]} data-antgo-semantic-part="content" data-antgo-part="switch-checked">@v.CheckedContent</span>
+   <span class={v.Prefix+"-inner-unchecked",v.Semantics.ClassNames["content"]} data-antgo-semantic-part="content" data-antgo-part="switch-unchecked">@v.UncheckedContent</span>
+  </span>
+ </button>
+}

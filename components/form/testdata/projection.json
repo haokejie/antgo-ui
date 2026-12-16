@@ -1,0 +1,362 @@
+[
+  {
+    "name": "reverse-contiguous",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "names": {
+          "kind": "array",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        }
+      }
+    },
+    "source": {
+      "names": ["first", null, "tail"]
+    },
+    "paths": [["names", 2], ["names", 0], ["names", 1]],
+    "expected": {
+      "names": [
+        {
+          "value": "first"
+        },
+        {
+          "value": null
+        },
+        {
+          "value": "tail"
+        }
+      ]
+    }
+  },
+  {
+    "name": "partial-contiguous",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "names": {
+          "kind": "array",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        },
+        "flags": {
+          "kind": "array",
+          "items": {
+            "kind": "boolean"
+          }
+        }
+      }
+    },
+    "source": {
+      "names": ["private", null, ""],
+      "flags": [true, false]
+    },
+    "paths": [["names", 2], ["names", 1], ["flags", 1]],
+    "expected": {
+      "names": [
+        {},
+        {
+          "value": null
+        },
+        {
+          "value": ""
+        }
+      ],
+      "flags": [
+        {},
+        {
+          "value": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "nested-objects",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "rows": {
+          "kind": "array",
+          "items": {
+            "kind": "object",
+            "properties": {
+              "name": {
+                "kind": "string"
+              },
+              "other": {
+                "kind": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "rows": [
+        {
+          "name": "hidden",
+          "other": "private"
+        },
+        {
+          "name": "second",
+          "other": "private"
+        }
+      ]
+    },
+    "paths": [["rows", 1, "name"]],
+    "expected": {
+      "rows": [
+        {},
+        {
+          "value": {
+            "name": "second"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "nested-arrays",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "grid": {
+          "kind": "array",
+          "items": {
+            "kind": "array",
+            "items": {
+              "kind": "string"
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "grid": [["hidden"], ["hidden", "nested"]]
+    },
+    "paths": [["grid", 1, 1]],
+    "expected": {
+      "grid": [
+        {},
+        {
+          "value": [
+            {},
+            {
+              "value": "nested"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "parent-child-overlap",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "names": {
+          "kind": "array",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        }
+      }
+    },
+    "source": {
+      "names": ["first", null, "tail"]
+    },
+    "paths": [["names", 2], ["names"]],
+    "expected": {
+      "names": [
+        {
+          "value": "first"
+        },
+        {
+          "value": null
+        },
+        {
+          "value": "tail"
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing-parent",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "rows": {
+          "kind": "array",
+          "items": {
+            "kind": "object",
+            "properties": {
+              "name": {
+                "kind": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source": {},
+    "paths": [["rows", 2, "name"]],
+    "expected": {
+      "rows": [
+        {},
+        {},
+        {
+          "value": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "absent-selected-slot",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "names": {
+          "kind": "array",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        }
+      }
+    },
+    "source": {
+      "names": ["first"]
+    },
+    "paths": [["names", 3]],
+    "expected": {
+      "names": [{}, {}, {}, {}]
+    }
+  },
+  {
+    "name": "sparse-with-contiguous-items",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "rows": {
+          "kind": "array",
+          "items": {
+            "kind": "array",
+            "items": {
+              "kind": "string"
+            }
+          },
+          "format": "sparse"
+        }
+      }
+    },
+    "source": {
+      "rows": {
+        "length": 4,
+        "entries": {
+          "1": ["first", "tail"]
+        }
+      }
+    },
+    "paths": [["rows", 1, 1], ["rows", 3]],
+    "expected": {
+      "rows": {
+        "length": 4,
+        "entries": {
+          "1": [
+            {},
+            {
+              "value": "tail"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "empty-selection",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "names": {
+          "kind": "array",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        }
+      }
+    },
+    "source": {
+      "names": []
+    },
+    "paths": [],
+    "expected": {}
+  },
+  {
+    "name": "empty-array",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "names": {
+          "kind": "array",
+          "items": {
+            "kind": "string",
+            "nullable": true
+          }
+        }
+      }
+    },
+    "source": {
+      "names": []
+    },
+    "paths": [["names"]],
+    "expected": {
+      "names": []
+    }
+  },
+  {
+    "name": "literal-prototype-keys",
+    "codec": {
+      "kind": "object",
+      "properties": {
+        "__proto__": {
+          "kind": "array",
+          "items": {
+            "kind": "object",
+            "properties": {
+              "value": {
+                "kind": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "__proto__": [
+        {
+          "value": "hidden"
+        },
+        {
+          "value": "safe"
+        }
+      ]
+    },
+    "paths": [["__proto__", 1, "value"]],
+    "expected": {
+      "__proto__": [
+        {},
+        {
+          "value": {
+            "value": "safe"
+          }
+        }
+      ]
+    }
+  }
+]

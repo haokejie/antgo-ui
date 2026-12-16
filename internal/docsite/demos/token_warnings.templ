@@ -1,0 +1,7 @@
+package demos
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/skeleton"
+import "github.com/haokejie/antgo-ui/components/input"
+import "github.com/haokejie/antgo-ui/option"
+templ tokenTransparent() { <div id="token-transparent-host"><span id="token-transparent-before">加载完成：</span>@skeleton.New(skeleton.Props{ID:"token-unused-root",Loading:option.Some(false)},input.New(input.Props{ID:"token-transparent-input",DefaultValue:option.Some("保留草稿"),Attrs:templ.Attributes{"aria-label":"透明主题草稿"}}))<span id="token-transparent-after">内容不增加包装</span></div> }
+templ tokenStack(children ...templ.Component) { <div class="token-warning-stack">@antgo.Group(children...)</div> }

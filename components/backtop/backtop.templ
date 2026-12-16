@@ -1,0 +1,19 @@
+package backtop
+
+templ template(v view){
+ <div id={v.ID} class={v.Hash,v.CSSVar,v.Class} if v.DurationSet {duration={v.Duration}} data-antgo-component="backtop" if v.Vars {data-antgo-backtop-vars="true"} data-antgo-prefix={v.Prefix} data-antgo-state-key={v.StateKey} data-antgo-theme={v.Theme} if v.Consumer {data-antgo-token-consumer="BackTop"} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Class} data-antgo-css-var-caller={v.Caller} data-antgo-backtop-source={v.SourceID} data-antgo-reset="false" {v.Attrs...}>@currentChild(v)</div><template id={v.SourceID} data-antgo-backtop-source-owner={v.ID}>@cachedChild(v)</template>
+}
+templ cachedChild(v view){
+ if !v.Visible {
+@v.Child
+ }
+}
+
+templ currentChild(v view){
+ if v.Visible {
+@v.Child
+ }
+}
+templ iconTemplate(prefix string,icon templ.Component){
+ <div class={prefix+"-icon"}>@icon</div>
+}

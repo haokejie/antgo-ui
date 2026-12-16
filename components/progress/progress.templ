@@ -1,0 +1,76 @@
+package progress
+
+import "fmt"
+import "github.com/haokejie/antgo-ui/internal/themeengine"
+
+templ template(v view) {
+ <div id={v.ID} class={v.CSSVar,v.Classes,v.Hash} data-antgo-component="progress" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-progress-base={v.Base} data-antgo-reset="false" {v.rootAttrs()...}>
+  if v.Layout.Tooltip {
+   @v.SmallBody
+  } else {
+   @bodyTemplate(v,nil)
+  }
+ </div>
+}
+
+templ bodyTemplate(v view,attrs templ.Attributes) {
+ if v.Props.Type==Line || v.Props.Type=="" {
+  if v.hasSteps() {
+   <div class={v.Prefix+"-steps-body",v.Selected.ClassNames["body"]} {v.semanticPart("body")...} {v.piece("body")...}>
+    for i,path:=range v.Layout.Paths {
+     <div class={v.Prefix+"-steps-item",templ.KV(v.Prefix+"-steps-item-active",path.Active),v.Selected.ClassNames["track"]} {v.semanticPart("track")...} {v.piece(fmt.Sprintf("path%d",i))...}></div>
+    }
+    @v.Indicator
+   </div>
+  } else {
+   <div class={v.bodyClasses()} {v.semanticPart("body")...} {v.piece("body")...}>
+    <div class={v.Prefix+"-rail",v.Selected.ClassNames["rail"]} {v.semanticPart("rail")...} {v.piece("rail")...}>
+     <div class={v.Prefix+"-track",v.Selected.ClassNames["track"]} {v.semanticPart("track")...} {v.piece("track0")...}>
+      if v.Props.PercentPosition.Type=="inner" {
+ @v.Indicator
+ }
+     </div>
+     if _,ok:=v.Layout.Styles["track1"];ok {
+      <div class={v.Prefix+"-track",v.Prefix+"-track-success",v.Selected.ClassNames["track"]} {v.semanticPart("track")...} {v.piece("track1")...}></div>
+     }
+    </div>
+    if v.Props.PercentPosition.Type!="inner" {
+ @v.Indicator
+ }
+   </div>
+  }
+ } else {
+  <div class={v.bodyClasses()} {v.semanticPart("body")...} {v.piece("body")...} {attrs...}>
+   @svgTemplate(v)
+   if !v.Layout.Tooltip {
+ @v.Indicator
+ }
+  </div>
+ }
+}
+
+templ svgTemplate(v view) {
+ <svg class={v.Prefix+"-circle"} viewBox="0 0 100 100" role="presentation" data-antgo-progress-svg={v.ID}>
+  if _,ok:=v.Layout.Styles["rail"];ok {
+   <circle class={v.Prefix+"-circle-rail",v.Selected.ClassNames["rail"]} r={v.Layout.Radius} cx="50" cy="50" stroke-linecap={v.Layout.Cap} stroke-width={v.Layout.StrokeWidth} {v.semanticPart("rail")...} {v.piece("rail")...}></circle>}
+  for i,path:=range v.Layout.Paths {
+   if path.Kind=="circle-main" && path.Gradient {
+    <mask id={v.GradientID+"-conic"}>@pathTemplate(v,path,i)</mask><foreignObject x="0" y="0" width="100" height="100" mask={"url(#"+v.GradientID+"-conic)"}>
+     <div {v.piece("linear")...}><div {v.piece("conic")...}></div></div>
+    </foreignObject>
+   } else {
+    @pathTemplate(v,path,i)
+   }
+  }
+ </svg>
+}
+
+templ pathTemplate(v view,path pathView,index int) {
+ <circle class={v.Prefix+"-circle-path",v.Selected.ClassNames["track"]} r={v.Layout.Radius} cx="50" cy="50" stroke-width={v.Layout.StrokeWidth} opacity={themeengine.NumberString(path.Opacity)} {v.iconAttrs(path)...} {v.semanticPart("track")...} {v.piece(fmt.Sprintf("path%d",index))...}></circle>
+}
+
+templ indicatorTemplate(v view,body templ.Component,title *string) {
+ <span id={v.ID+"-indicator"} class={v.indicatorClasses()} data-antgo-component="progress" data-antgo-progress-kind="indicator" data-antgo-theme={v.Theme} data-antgo-props={v.IndicatorConfig} data-antgo-progress-indicator={v.ID} data-antgo-semantic-owner={v.ID+"-indicator"} data-antgo-semantic-state="static" {v.semanticPart("indicator")...} {titleAttrs(title)...}>
+  @body
+ </span>
+}

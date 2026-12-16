@@ -1,0 +1,2532 @@
+[
+  {
+    "id": "default-default",
+    "input": {
+      "props": {},
+      "children": "Body",
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-empty",
+    "input": {
+      "props": {},
+      "children": null,
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-full",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-small",
+    "input": {
+      "props": {
+        "size": "small",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-borderless",
+    "input": {
+      "props": {
+        "variant": "borderless",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-inner",
+    "input": {
+      "props": {
+        "type": "inner",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": "Body",
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-loading",
+    "input": {
+      "props": {
+        "loading": true,
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "empty-component"
+      },
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-grid",
+    "input": {
+      "props": {
+        "title": "Grid"
+      },
+      "children": [
+        {
+          "node": "grid",
+          "props": {
+            "id": "native-grid-a"
+          },
+          "children": "A"
+        },
+        {
+          "node": "grid",
+          "props": {
+            "hoverable": false
+          },
+          "children": "B"
+        }
+      ],
+      "theme": "default"
+    }
+  },
+  {
+    "id": "default-nested",
+    "input": {
+      "props": {
+        "title": "Outer",
+        "size": "small"
+      },
+      "children": {
+        "node": "card",
+        "props": {
+          "title": "Inner",
+          "type": "inner"
+        },
+        "children": {
+          "node": "meta",
+          "props": {
+            "avatar": {
+              "node": "svg"
+            },
+            "title": "Meta title",
+            "description": "Meta description"
+          }
+        }
+      },
+      "theme": "default"
+    }
+  },
+  {
+    "id": "dark-default",
+    "input": {
+      "props": {},
+      "children": "Body",
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-empty",
+    "input": {
+      "props": {},
+      "children": null,
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-full",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-small",
+    "input": {
+      "props": {
+        "size": "small",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-borderless",
+    "input": {
+      "props": {
+        "variant": "borderless",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-inner",
+    "input": {
+      "props": {
+        "type": "inner",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": "Body",
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-loading",
+    "input": {
+      "props": {
+        "loading": true,
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "empty-component"
+      },
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-grid",
+    "input": {
+      "props": {
+        "title": "Grid"
+      },
+      "children": [
+        {
+          "node": "grid",
+          "props": {
+            "id": "native-grid-a"
+          },
+          "children": "A"
+        },
+        {
+          "node": "grid",
+          "props": {
+            "hoverable": false
+          },
+          "children": "B"
+        }
+      ],
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "dark-nested",
+    "input": {
+      "props": {
+        "title": "Outer",
+        "size": "small"
+      },
+      "children": {
+        "node": "card",
+        "props": {
+          "title": "Inner",
+          "type": "inner"
+        },
+        "children": {
+          "node": "meta",
+          "props": {
+            "avatar": {
+              "node": "svg"
+            },
+            "title": "Meta title",
+            "description": "Meta description"
+          }
+        }
+      },
+      "theme": "dark"
+    }
+  },
+  {
+    "id": "compact-default",
+    "input": {
+      "props": {},
+      "children": "Body",
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-empty",
+    "input": {
+      "props": {},
+      "children": null,
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-full",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-small",
+    "input": {
+      "props": {
+        "size": "small",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-borderless",
+    "input": {
+      "props": {
+        "variant": "borderless",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-inner",
+    "input": {
+      "props": {
+        "type": "inner",
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": "Body",
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-loading",
+    "input": {
+      "props": {
+        "loading": true,
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "empty-component"
+      },
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-grid",
+    "input": {
+      "props": {
+        "title": "Grid"
+      },
+      "children": [
+        {
+          "node": "grid",
+          "props": {
+            "id": "native-grid-a"
+          },
+          "children": "A"
+        },
+        {
+          "node": "grid",
+          "props": {
+            "hoverable": false
+          },
+          "children": "B"
+        }
+      ],
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "compact-nested",
+    "input": {
+      "props": {
+        "title": "Outer",
+        "size": "small"
+      },
+      "children": {
+        "node": "card",
+        "props": {
+          "title": "Inner",
+          "type": "inner"
+        },
+        "children": {
+          "node": "meta",
+          "props": {
+            "avatar": {
+              "node": "svg"
+            },
+            "title": "Meta title",
+            "description": "Meta description"
+          }
+        }
+      },
+      "theme": "compact"
+    }
+  },
+  {
+    "id": "slot-title-null",
+    "input": {
+      "props": {
+        "title": null
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-extra-null",
+    "input": {
+      "props": {
+        "extra": null
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-cover-null",
+    "input": {
+      "props": {
+        "cover": null
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "body-null",
+    "input": {
+      "children": null
+    }
+  },
+  {
+    "id": "meta-avatar-null",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": null
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-title-null",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": null
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-description-null",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "description": null
+        }
+      }
+    }
+  },
+  {
+    "id": "slot-title-false",
+    "input": {
+      "props": {
+        "title": false
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-extra-false",
+    "input": {
+      "props": {
+        "extra": false
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-cover-false",
+    "input": {
+      "props": {
+        "cover": false
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "body-false",
+    "input": {
+      "children": false
+    }
+  },
+  {
+    "id": "meta-avatar-false",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": false
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-title-false",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": false
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-description-false",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "description": false
+        }
+      }
+    }
+  },
+  {
+    "id": "slot-title-true",
+    "input": {
+      "props": {
+        "title": true
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-extra-true",
+    "input": {
+      "props": {
+        "extra": true
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-cover-true",
+    "input": {
+      "props": {
+        "cover": true
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "body-true",
+    "input": {
+      "children": true
+    }
+  },
+  {
+    "id": "meta-avatar-true",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": true
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-title-true",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": true
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-description-true",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "description": true
+        }
+      }
+    }
+  },
+  {
+    "id": "slot-title-zero",
+    "input": {
+      "props": {
+        "title": 0
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-extra-zero",
+    "input": {
+      "props": {
+        "extra": 0
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-cover-zero",
+    "input": {
+      "props": {
+        "cover": 0
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "body-zero",
+    "input": {
+      "children": 0
+    }
+  },
+  {
+    "id": "meta-avatar-zero",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-title-zero",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-description-zero",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "description": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "slot-title-empty",
+    "input": {
+      "props": {
+        "title": ""
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-extra-empty",
+    "input": {
+      "props": {
+        "extra": ""
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-cover-empty",
+    "input": {
+      "props": {
+        "cover": ""
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "body-empty",
+    "input": {
+      "children": ""
+    }
+  },
+  {
+    "id": "meta-avatar-empty",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": ""
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-title-empty",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": ""
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-description-empty",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "description": ""
+        }
+      }
+    }
+  },
+  {
+    "id": "slot-title-fragment",
+    "input": {
+      "props": {
+        "title": {
+          "node": "fragment",
+          "children": []
+        }
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-extra-fragment",
+    "input": {
+      "props": {
+        "extra": {
+          "node": "fragment",
+          "children": []
+        }
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-cover-fragment",
+    "input": {
+      "props": {
+        "cover": {
+          "node": "fragment",
+          "children": []
+        }
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "body-fragment",
+    "input": {
+      "children": {
+        "node": "fragment",
+        "children": []
+      }
+    }
+  },
+  {
+    "id": "meta-avatar-fragment",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "fragment",
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-title-fragment",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": {
+            "node": "fragment",
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-description-fragment",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "description": {
+            "node": "fragment",
+            "children": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "slot-title-viewempty",
+    "input": {
+      "props": {
+        "title": {
+          "node": "empty-component"
+        }
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-extra-viewempty",
+    "input": {
+      "props": {
+        "extra": {
+          "node": "empty-component"
+        }
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-cover-viewempty",
+    "input": {
+      "props": {
+        "cover": {
+          "node": "empty-component"
+        }
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "body-viewempty",
+    "input": {
+      "children": {
+        "node": "empty-component"
+      }
+    }
+  },
+  {
+    "id": "meta-avatar-viewempty",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "empty-component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-title-viewempty",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": {
+            "node": "empty-component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-description-viewempty",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "description": {
+            "node": "empty-component"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "slot-title-text",
+    "input": {
+      "props": {
+        "title": "Text"
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-extra-text",
+    "input": {
+      "props": {
+        "extra": "Text"
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "slot-cover-text",
+    "input": {
+      "props": {
+        "cover": "Text"
+      },
+      "children": "Body"
+    }
+  },
+  {
+    "id": "body-text",
+    "input": {
+      "children": "Text"
+    }
+  },
+  {
+    "id": "meta-avatar-text",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": "Text"
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-title-text",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": "Text"
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-description-text",
+    "input": {
+      "children": {
+        "node": "meta",
+        "props": {
+          "description": "Text"
+        }
+      }
+    }
+  },
+  {
+    "id": "size-default",
+    "input": {
+      "props": {
+        "title": "Title",
+        "size": "default"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "size-medium",
+    "input": {
+      "props": {
+        "title": "Title",
+        "size": "medium"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "hoverable",
+    "input": {
+      "props": {
+        "title": "Title",
+        "hoverable": true
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "bordered-false",
+    "input": {
+      "props": {
+        "title": "Title",
+        "bordered": false
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "bordered-true",
+    "input": {
+      "props": {
+        "title": "Title",
+        "bordered": true
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "head-body-old",
+    "input": {
+      "props": {
+        "title": "Title",
+        "headStyle": {
+          "padding": 3,
+          "background": "rgb(2,3,4)"
+        },
+        "bodyStyle": {
+          "padding": 5
+        }
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "old-vs-semantic",
+    "input": {
+      "props": {
+        "title": "Title",
+        "headStyle": {
+          "padding": 3,
+          "background": "red"
+        },
+        "bodyStyle": {
+          "padding": 5
+        },
+        "styles": {
+          "header": {
+            "padding": 9,
+            "background": "blue"
+          },
+          "body": {
+            "padding": 11
+          }
+        }
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "actions-empty",
+    "input": {
+      "props": {
+        "title": "Title",
+        "actions": []
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "actions-finite",
+    "input": {
+      "props": {
+        "title": "Title",
+        "actions": [
+          null,
+          false,
+          true,
+          0,
+          ""
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "root-attrs",
+    "input": {
+      "props": {
+        "title": "Title",
+        "id": "native-card-root",
+        "role": "article",
+        "aria-label": "Native card",
+        "data-purpose": "raw",
+        "className": "caller-card",
+        "rootClassName": "caller-root",
+        "style": {
+          "width": 380,
+          "padding": 7
+        }
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "raw-large",
+    "input": {
+      "props": {
+        "size": "large"
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "rawJS runtime input outside documented typed contract; preserve native fact"
+  },
+  {
+    "id": "raw-size-null",
+    "input": {
+      "props": {
+        "size": null
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "rawJS runtime input outside documented typed contract; preserve native fact"
+  },
+  {
+    "id": "raw-variant-null",
+    "input": {
+      "props": {
+        "variant": null
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "rawJS runtime input outside documented typed contract; preserve native fact"
+  },
+  {
+    "id": "raw-invalid-type",
+    "input": {
+      "props": {
+        "type": "custom"
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "rawJS runtime input outside documented typed contract; preserve native fact"
+  },
+  {
+    "id": "children-direct",
+    "input": {
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "grid",
+        "children": "Grid"
+      }
+    }
+  },
+  {
+    "id": "children-fragment",
+    "input": {
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "fragment",
+        "children": [
+          {
+            "node": "grid",
+            "children": "Grid"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "children-wrapper",
+    "input": {
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "div",
+        "children": {
+          "node": "grid",
+          "children": "Grid"
+        }
+      }
+    }
+  },
+  {
+    "id": "children-component",
+    "input": {
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "wrapper",
+        "child": {
+          "node": "grid",
+          "children": "Grid"
+        }
+      }
+    }
+  },
+  {
+    "id": "children-empty-fragment",
+    "input": {
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "fragment",
+        "children": []
+      }
+    }
+  },
+  {
+    "id": "children-opaque-empty",
+    "input": {
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "empty-component"
+      }
+    }
+  },
+  {
+    "id": "children-whitespace",
+    "input": {
+      "props": {
+        "title": "Title"
+      },
+      "children": " "
+    }
+  },
+  {
+    "id": "children-meta-children-ignored",
+    "input": {
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "title": "Meta"
+        },
+        "children": "ignored"
+      }
+    }
+  },
+  {
+    "id": "grid-standalone",
+    "input": {
+      "kind": "grid",
+      "props": {},
+      "children": "Child"
+    }
+  },
+  {
+    "id": "grid-caller",
+    "input": {
+      "kind": "grid",
+      "props": {
+        "className": "caller",
+        "style": {
+          "padding": 7,
+          "background": "rgb(13,24,35)"
+        },
+        "data-purpose": "raw",
+        "role": "group",
+        "aria-label": "Raw"
+      },
+      "children": "Child"
+    }
+  },
+  {
+    "id": "grid-prefix",
+    "input": {
+      "kind": "grid",
+      "props": {
+        "prefixCls": "demo-card"
+      },
+      "children": "Child"
+    }
+  },
+  {
+    "id": "meta-standalone",
+    "input": {
+      "kind": "meta",
+      "props": {},
+      "children": "Child"
+    }
+  },
+  {
+    "id": "meta-caller",
+    "input": {
+      "kind": "meta",
+      "props": {
+        "className": "caller",
+        "style": {
+          "padding": 7,
+          "background": "rgb(13,24,35)"
+        },
+        "data-purpose": "raw",
+        "role": "group",
+        "aria-label": "Raw"
+      },
+      "children": "Child"
+    }
+  },
+  {
+    "id": "meta-prefix",
+    "input": {
+      "kind": "meta",
+      "props": {
+        "prefixCls": "demo-card"
+      },
+      "children": "Child"
+    }
+  },
+  {
+    "id": "provider-all",
+    "input": {
+      "provider": {
+        "componentSize": "small",
+        "variant": "borderless",
+        "card": {
+          "className": "provider-card",
+          "style": {
+            "background": "rgb(1,2,3)"
+          },
+          "styles": {
+            "body": {
+              "padding": 9
+            }
+          }
+        },
+        "cardMeta": {
+          "className": "provider-meta",
+          "styles": {
+            "title": {
+              "color": "rgb(4,5,6)"
+            }
+          }
+        }
+      },
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    },
+    "referenceOnly": "Global variant API not implemented in current Go surface; native reference only. CardProvider.variant covered by separate supplement."
+  },
+  {
+    "id": "empty-clear",
+    "input": {
+      "provider": {
+        "componentSize": "small",
+        "card": {
+          "className": "provider-card",
+          "style": {
+            "background": "red"
+          }
+        }
+      },
+      "localProvider": {
+        "card": {}
+      },
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "meta-independent",
+    "input": {
+      "provider": {
+        "card": {
+          "className": "card-only",
+          "style": {
+            "color": "rgb(11,22,33)"
+          }
+        },
+        "cardMeta": {
+          "className": "meta-only",
+          "style": {
+            "background": "rgb(21,32,43)"
+          }
+        }
+      },
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "legacy-true-global-borderless",
+    "input": {
+      "provider": {
+        "variant": "borderless"
+      },
+      "props": {
+        "title": "Title",
+        "bordered": true
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    },
+    "referenceOnly": "Global variant API not implemented in current Go surface; native reference only. CardProvider.variant covered by separate supplement."
+  },
+  {
+    "id": "legacy-false-explicit-outlined",
+    "input": {
+      "provider": {
+        "variant": "borderless"
+      },
+      "props": {
+        "title": "Title",
+        "bordered": false,
+        "variant": "outlined"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    },
+    "referenceOnly": "Global variant API not implemented in current Go surface; native reference only. CardProvider.variant covered by separate supplement."
+  },
+  {
+    "id": "semantic-callback",
+    "input": {
+      "provider": {
+        "card": {
+          "classNames": {
+            "$callback": "state"
+          },
+          "styles": {
+            "$callback": "state"
+          }
+        }
+      },
+      "props": {
+        "title": "Title",
+        "size": "small",
+        "variant": "borderless",
+        "classNames": {
+          "$callback": "state"
+        },
+        "styles": {
+          "$callback": "state"
+        }
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "four-style-layers",
+    "input": {
+      "provider": {
+        "card": {
+          "styles": {
+            "root": {
+              "color": "red",
+              "padding": 1
+            }
+          },
+          "style": {
+            "color": "green",
+            "padding": 2
+          }
+        }
+      },
+      "props": {
+        "title": "Title",
+        "styles": {
+          "root": {
+            "color": "blue",
+            "padding": 3
+          }
+        },
+        "style": {
+          "color": "purple",
+          "padding": 4
+        }
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "card-ltr",
+    "input": {
+      "kind": "card",
+      "direction": "ltr",
+      "props": {
+        "title": "Direction"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "card-rtl",
+    "input": {
+      "kind": "card",
+      "direction": "rtl",
+      "props": {
+        "title": "Direction"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "grid-ltr",
+    "input": {
+      "kind": "grid",
+      "direction": "ltr",
+      "props": {},
+      "children": "Direction"
+    }
+  },
+  {
+    "id": "grid-rtl",
+    "input": {
+      "kind": "grid",
+      "direction": "rtl",
+      "props": {},
+      "children": "Direction"
+    }
+  },
+  {
+    "id": "meta-ltr",
+    "input": {
+      "kind": "meta",
+      "direction": "ltr",
+      "props": {
+        "title": "Direction"
+      },
+      "children": "Direction"
+    }
+  },
+  {
+    "id": "meta-rtl",
+    "input": {
+      "kind": "meta",
+      "direction": "rtl",
+      "props": {
+        "title": "Direction"
+      },
+      "children": "Direction"
+    }
+  },
+  {
+    "id": "prefix-custom",
+    "input": {
+      "props": {
+        "title": "Prefix",
+        "prefixCls": "demo-card"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "prefixCls": "demo-card",
+          "title": "Meta"
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-placeholder",
+    "input": {
+      "props": {
+        "title": "Prefix",
+        "prefixCls": "__ICON__"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "prefixCls": "__ICON__",
+          "title": "Meta"
+        }
+      }
+    }
+  },
+  {
+    "id": "prefix-literal-dollar",
+    "input": {
+      "props": {
+        "title": "Prefix",
+        "prefixCls": "r$&"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "prefixCls": "r$&",
+          "title": "Meta"
+        }
+      }
+    },
+    "referenceOnly": "native invalid dollar selector retained raw; project literal escaping contract is separate"
+  },
+  {
+    "id": "token-all",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "themeConfig": {
+        "components": {
+          "Card": {
+            "headerBg": "#123456",
+            "headerFontSize": 22,
+            "headerFontSizeSM": 19,
+            "headerHeight": 80,
+            "headerHeightSM": 60,
+            "bodyPaddingSM": 7,
+            "headerPaddingSM": 8,
+            "bodyPadding": 31,
+            "headerPadding": 29,
+            "actionsBg": "#234567",
+            "actionsLiMargin": "9px 0",
+            "tabsMarginBottom": -11,
+            "extraColor": "#345678"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-zero",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "themeConfig": {
+        "components": {
+          "Card": {
+            "bodyPadding": 0,
+            "headerPadding": 0,
+            "headerHeight": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-css-unions",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "themeConfig": {
+        "components": {
+          "Card": {
+            "headerFontSize": "1.7em",
+            "headerFontSizeSM": "1.2rem",
+            "headerHeight": "5em",
+            "headerHeightSM": "4rem"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "token-global",
+    "input": {
+      "props": {
+        "title": "Card title",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      },
+      "themeConfig": {
+        "components": {
+          "Card": {
+            "fontSize": 20,
+            "colorText": "#654321"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mobile-full",
+    "input": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "host": {
+        "width": 340
+      },
+      "props": {
+        "title": "A long title that should ellipsize while extra stays visible",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "mobile-grid",
+    "input": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "host": {
+        "width": 340
+      },
+      "props": {
+        "title": "A long title that should ellipsize while extra stays visible",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": [
+        {
+          "node": "grid",
+          "children": "A"
+        },
+        {
+          "node": "grid",
+          "children": "B"
+        },
+        {
+          "node": "grid",
+          "children": "C"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mobile-long",
+    "input": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "host": {
+        "width": 340
+      },
+      "props": {
+        "title": "A long title that should ellipsize while extra stays visible",
+        "extra": {
+          "node": "button",
+          "text": "More"
+        },
+        "cover": {
+          "node": "img"
+        },
+        "actions": [
+          {
+            "node": "svg"
+          },
+          "Action",
+          {
+            "node": "button"
+          }
+        ]
+      },
+      "children": {
+        "node": "span",
+        "text": "Long content"
+      }
+    }
+  },
+  {
+    "id": "tabs-reference-basic",
+    "input": {
+      "props": {
+        "tabList": [
+          {
+            "key": "a",
+            "label": "A"
+          },
+          {
+            "key": "b",
+            "tab": "B"
+          }
+        ]
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "six Tabs-dependent Card API rows remain deferred; native-only reference, not foundation product equality"
+  },
+  {
+    "id": "tabs-reference-empty",
+    "input": {
+      "props": {
+        "tabList": [],
+        "tabProps": {
+          "type": "editable-card"
+        }
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "six Tabs-dependent Card API rows remain deferred; native-only reference, not foundation product equality"
+  },
+  {
+    "id": "tabs-reference-priority",
+    "input": {
+      "props": {
+        "activeTabKey": "b",
+        "defaultActiveTabKey": "a",
+        "tabProps": {
+          "activeKey": "a",
+          "size": "small"
+        },
+        "tabList": [
+          {
+            "key": "a",
+            "label": "A"
+          },
+          {
+            "key": "b",
+            "label": "B"
+          }
+        ]
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "six Tabs-dependent Card API rows remain deferred; native-only reference, not foundation product equality"
+  },
+  {
+    "id": "tabs-reference-extra-only",
+    "input": {
+      "props": {
+        "tabBarExtraContent": {
+          "left": "Left",
+          "right": "Right"
+        }
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "six Tabs-dependent Card API rows remain deferred; native-only reference, not foundation product equality"
+  },
+  {
+    "id": "provider-card-variant",
+    "input": {
+      "provider": {
+        "componentSize": "small",
+        "card": {
+          "variant": "borderless",
+          "className": "provider-card",
+          "style": {
+            "background": "rgb(1,2,3)"
+          },
+          "styles": {
+            "body": {
+              "padding": 9
+            }
+          }
+        },
+        "cardMeta": {
+          "className": "provider-meta",
+          "styles": {
+            "title": {
+              "color": "rgb(4,5,6)"
+            }
+          }
+        }
+      },
+      "props": {
+        "title": "Title"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "legacy-true-component-borderless",
+    "input": {
+      "provider": {
+        "card": {
+          "variant": "borderless"
+        }
+      },
+      "props": {
+        "title": "Title",
+        "bordered": true
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "explicit-outlined-component-borderless",
+    "input": {
+      "provider": {
+        "card": {
+          "variant": "borderless"
+        }
+      },
+      "props": {
+        "title": "Title",
+        "bordered": false,
+        "variant": "outlined"
+      },
+      "children": {
+        "node": "meta",
+        "props": {
+          "avatar": {
+            "node": "svg"
+          },
+          "title": "Meta title",
+          "description": "Meta description"
+        }
+      }
+    }
+  },
+  {
+    "id": "form-variant-reference",
+    "input": {
+      "formVariant": "borderless",
+      "props": {
+        "title": "Title"
+      },
+      "children": "Body"
+    },
+    "referenceOnly": "Form variant context not in current project API, native reference only"
+  }
+]

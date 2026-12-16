@@ -1,0 +1,930 @@
+{
+  "schema": 1,
+  "nativeOnly": true,
+  "scope": "One finite component-global-override lifetime profile; last Tooltip exits while ConfigProvider global CSS variable namespace is retained by a sibling Input.",
+  "upstream": {
+    "pin": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "version": "6.6.7",
+    "pinnedFileSHA256": {
+      "components/_util/PurePanel.tsx": "8677aac323037e4e032c333acebf84b91be2a2da0880f86104da9061f52fe1fe",
+      "components/_util/getRenderPropValue.ts": "13879a43e43e06ca8f1dc5ae98ca973b5bac01b5966cb99f9b0e44726cb37397",
+      "components/_util/placements.ts": "0d89a2d2b6cf1c25250adb2a27a947819bc0a0647bcc49a59c25cd49641d70af",
+      "components/tooltip/PurePanel.tsx": "1cfb56f39687d4a3a6fac9d0dd2c207ee0420dc2b4430f1f0b27143db8bfae07",
+      "components/tooltip/UniqueProvider/MotionContent.tsx": "3bae057793592cb289823ffdbe222a282b0abbba12c6117103c07c6e4654136c",
+      "components/tooltip/UniqueProvider/index.tsx": "5bee4b525aeac8994d3a99fa6438d348648b6151a611a0e9ef253e265a7a0647",
+      "components/tooltip/__tests__/a11y.test.ts": "ae6546e0d1e9b2bf9b083a4c64be25d0137746991d71c6ed952b0fb5e39f546f",
+      "components/tooltip/__tests__/demo-extend.test.ts": "926132162bd46404632975fdad22ada3231a4de8377d3bf999a3e09a5588e632",
+      "components/tooltip/__tests__/demo-semantic.test.tsx": "8798abef2bc32bd03949a8ffb1169884e07bf1d8d7d98820848abe2c919d7036",
+      "components/tooltip/__tests__/demo.test.tsx": "54c1ef0ccceee23c12192658c600655a5bc93ccbc3921e0b6acaf7c9bae35caf",
+      "components/tooltip/__tests__/image.test.ts": "f665d1cc81c7995578753cda3e277f08e35c15bb0efc805d27a96ec3c2c90705",
+      "components/tooltip/__tests__/semantic.test.tsx": "684494c425626458d4a70906cf180e0707e35847b829c563cbf61de1f1f2bce4",
+      "components/tooltip/__tests__/tooltip.test.tsx": "eb2488304250628f4d3008b85b3aff187886d8caba7c15cf5e22dd007e300276",
+      "components/tooltip/__tests__/type.test.tsx": "7f6fdf6f69b7590d0dda9c8f5282d820bdd823c21a8ed6a245d505612d9a4ef6",
+      "components/tooltip/__tests__/unique.test.tsx": "28f5d071a235f3e7cf951a3ab6bc2daae58c4f881b216e08efe133c4157d846c",
+      "components/tooltip/__tests__/util.ts": "e6fa2dafdffd64199c86d3ded8cf82d10fd9ffed6c0e98eb86be153c0431df12",
+      "components/tooltip/hook/useMergedArrow.ts": "bb58bb42af857588d890aa74c0cb76a44641558f12d2426f7b99a9fc62c11b4a",
+      "components/tooltip/index.en-US.md": "38e3481e07799b64eb8d49a52c6a1d9888caec00c921d372726ab5a88ceb6553",
+      "components/tooltip/index.tsx": "2356a8c1ef81665fb69bb70b0496b481f5bf24454e2bf5f2b4f32dab32b6fb0d",
+      "components/tooltip/index.zh-CN.md": "ef442d786cb5e2b9cc9ca32c43b11e6ccef8dc448f2062c73aa09879ee63d919",
+      "components/tooltip/shared/sharedFAQ.en-US.md": "d28d4e4ccfc73f5b581d284a054b21276027ec28b51e488088cc43aca8d5306b",
+      "components/tooltip/shared/sharedFAQ.zh-CN.md": "9d413635685310ef8775d1c5f8b680ca97d2597a0067bfedc865772a565bfefb",
+      "components/tooltip/shared/sharedProps.en-US.md": "e0f754aebf931fb2fb74363f3e1765f13159c01d692c9d51487c32e0f4b3c873",
+      "components/tooltip/shared/sharedProps.zh-CN.md": "6330ffff903df229db163c95cf3b2bceb99757384ff188c2ed2be3ae491f1110",
+      "components/tooltip/style/index.ts": "1aa36381cf7a0ebe26a5941a222076c085a2ee625d5c60f8c10336a524fdb1c3",
+      "components/tooltip/util.ts": "3d206b75bce5fcc3033cf39abbb7be19805d3c1cdc3fefe6d1b1f3dd21082c5e",
+      "components/style/placementArrow.ts": "0fde3f8bee8f34e6bae7c2abc61edbca50394929398a77c544a5eabf1e47e1a3",
+      "components/style/roundedArrow.ts": "dcac30de25bc4789449fbf3ca7a7ddbdef5d150cc7607d76435e0cfb782e4361",
+      "components/_util/hooks/useZIndex.ts": "6c9524c5b50b4bccdc3a3f3ebea23fad73a8ae744a9b2f640114ec842b1130d7",
+      "components/_util/ContextIsolator.tsx": "259ae0a45e3b612d600ad347d05407fc3be98426ab346db7a36ef3e18d640508",
+      "components/config-provider/hooks/useCSSVarCls.ts": "1af4c3ae5166d1e8f3e1a8af0826afad7c4be85ffdf1b24fad35522c410850bb",
+      "components/_util/hooks/useMergeSemantic/index.ts": "f7104ca04ae094c721a418e65959a0e168ffd2d65cc55186e45f858a876e160b",
+      "components/_util/hooks/useMergeSemantic/utils.ts": "e15b25454b2cbd40695fe608fb5b4e046d480579082772d918af07dd60d27656",
+      "components/_util/hooks/useMergeSemantic/semanticType.ts": "b65357dbe1f316ed27767b78261519bb46f763f6681903a036d8d537db7af0d5",
+      "components/theme/util/genStyleUtils.ts": "38192218b1acca0fbaa067877b61574cbca441aa16a1a63d5bf97c50544fd34f",
+      "components/config-provider/index.tsx": "96e49116cc16174689f1b6c3ad78c4fbabf114f2fc047ad4af5deeac97893f8e",
+      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667"
+    },
+    "lockedRuntimePackages": {
+      "antd": {
+        "version": "6.6.7",
+        "path": "tools/web/node_modules/antd",
+        "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+      },
+      "react": {
+        "version": "19.2.5",
+        "path": "tools/web/node_modules/react",
+        "packageJSONSHA256": "ce01a280a6109d1a837e88ce99784f318785079dbffda086a870aad61adc94e1"
+      },
+      "react-dom": {
+        "version": "19.2.5",
+        "path": "tools/web/node_modules/react-dom",
+        "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
+      },
+      "@rc-component/tooltip": {
+        "version": "1.5.2",
+        "path": "tools/web/node_modules/@rc-component/tooltip",
+        "packageJSONSHA256": "234a3de8caafa6cb7e14a1d33fb1874baf8221a84bf84c81b4f3931c8702798a"
+      },
+      "@rc-component/trigger": {
+        "version": "3.10.1",
+        "path": "tools/web/node_modules/@rc-component/trigger",
+        "packageJSONSHA256": "93809ebf8fe501d347023b4a6eaf72c5efba31c15fb5e08fa61f54572957dc96"
+      },
+      "@rc-component/portal": {
+        "version": "2.2.1",
+        "path": "tools/web/node_modules/@rc-component/portal",
+        "packageJSONSHA256": "412adf13159fa171bc0922c5f29604db94dd9b5b4a397fd55f892d90bab3fde9"
+      },
+      "@rc-component/motion": {
+        "version": "1.3.3",
+        "path": "tools/web/node_modules/@rc-component/motion",
+        "packageJSONSHA256": "f62f24dce90f466fa1eb3ac9ecea62fd21df6856e33dd76da6f3c92cff02ac33"
+      },
+      "@rc-component/resize-observer": {
+        "version": "1.1.2",
+        "path": "tools/web/node_modules/@rc-component/resize-observer",
+        "packageJSONSHA256": "71116defdb1dab244fcc22ce1f5725aab50b7f7406b5bb8dffe710cf0f0ba8a0"
+      },
+      "@rc-component/util": {
+        "version": "1.14.0",
+        "path": "tools/web/node_modules/@rc-component/util",
+        "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+      },
+      "@ant-design/cssinjs": {
+        "version": "2.1.2",
+        "path": "tools/web/node_modules/@ant-design/cssinjs",
+        "packageJSONSHA256": "2b047e5831445ea9944beac00703589c3c26f7f3c51626894394835671744095"
+      },
+      "@ant-design/cssinjs-utils": {
+        "version": "2.1.2",
+        "path": "tools/web/node_modules/@ant-design/cssinjs-utils",
+        "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470"
+      },
+      "@ant-design/fast-color": {
+        "version": "3.0.1",
+        "path": "tools/web/node_modules/@ant-design/fast-color",
+        "packageJSONSHA256": "c9b6e1654f2470bdba2064602c7f9ed3794b4a049631d426ded8bfaab125f9e7"
+      },
+      "@ant-design/colors": {
+        "version": "8.0.1",
+        "path": "tools/web/node_modules/@ant-design/colors",
+        "packageJSONSHA256": "4c3af6bffa7f19b5c2eb4f94ab0c7df5aaec61b3c075b54150bdc2881cabe447"
+      },
+      "@playwright/test": {
+        "version": "1.64.1",
+        "path": "tools/web/node_modules/@playwright/test",
+        "packageJSONSHA256": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6"
+      },
+      "playwright": {
+        "version": "1.64.1",
+        "path": "tools/web/node_modules/playwright",
+        "packageJSONSHA256": "313d23ce667d93962d3a1ab4be80908cefe840e4d9e48f1cd5863b91f65e8e39"
+      },
+      "esbuild": {
+        "version": "0.28.2",
+        "path": "tools/web/node_modules/esbuild",
+        "packageJSONSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+      }
+    },
+    "runtimeFileSHA256": {
+      "tools/web/node_modules/antd/lib/tooltip/index.js": "c440e88625cad9b3dbd7534fa0b671e8b00479b370c299a89475e9c56211efbe",
+      "tools/web/node_modules/antd/lib/tooltip/style/index.js": "a6f8234cd6b09f10365fc60500b4e186633cfac8c3b5c71347b3b4d70a87fcba",
+      "tools/web/node_modules/antd/lib/tooltip/util.js": "e1d0bfa5c32ca8e93c3fec9ccddd61e11b0b76676f5cde5f39bf0e2198f5c6cb",
+      "tools/web/node_modules/antd/lib/tooltip/hook/useMergedArrow.js": "7cd7e3fe11d0bcf90c0a00b6154d54b3677fe0f060f0b06822bb1513607ea5db",
+      "tools/web/node_modules/antd/lib/_util/placements.js": "6caf8d7b67aa6ad111b8d4d2036e2651f95088c05e0209900b42a395239854c7",
+      "tools/web/node_modules/antd/lib/tooltip/UniqueProvider/index.js": "1536f31b350d279a9cdf03f42125f1452f529e828118e99cd9fcb52559443c5f",
+      "tools/web/node_modules/antd/lib/tooltip/UniqueProvider/MotionContent.js": "b30ea5ec214c80d373d50e2f3283d753304a06f44fa45296e5529b1a6c60cb75",
+      "tools/web/node_modules/@rc-component/tooltip/lib/Tooltip.js": "a2f5d3a68394bc5c89d3244435693c36ea91cdeb5e1625d1a37f2548593af399",
+      "tools/web/node_modules/@rc-component/tooltip/lib/Popup.js": "da55151a78456f6b823f0f94dd4123b53f7b57e8476064e5b84f9ab59403ce1f",
+      "tools/web/node_modules/@rc-component/trigger/lib/index.js": "f9c4b18b8e16d996f048ece69cfbc51c1ce8fdaf111898ef6ffd5c94d10ffb19",
+      "tools/web/node_modules/@rc-component/trigger/lib/hooks/useAlign.js": "c1145f66dfac02491fdb56b39c32eabfd4488f388cbe5ddc27de06aa257e6d97",
+      "tools/web/node_modules/@rc-component/trigger/lib/hooks/useAction.js": "42727c9fd8f22c401e309929dd211faed19a852e2d0f633013388329f06f05ac",
+      "tools/web/node_modules/@rc-component/trigger/lib/hooks/useWinClick.js": "5155ce37b5ee0d3485785eb39491b55736865fc04807e9a0c7d41ede2cf41147",
+      "tools/web/node_modules/@rc-component/trigger/lib/hooks/useWatch.js": "8c4a20e009ad92fedc3d182ac2e96a74e3aa640b331cd94cd2d1687262891db1",
+      "tools/web/node_modules/@rc-component/trigger/lib/hooks/useDelay.js": "2652bc7abba8e59bb4b926d39b6a6c0bad5a3f209e8f2d321471f7bc9a1d5c59",
+      "tools/web/node_modules/@rc-component/trigger/lib/Popup/index.js": "66533cf30963df03182702a76d436bf6cd5c73a0dfe64a676488dcbd2747df00",
+      "tools/web/node_modules/@rc-component/trigger/lib/Popup/PopupContent.js": "8f9c2687047c99ba896cf596f716a26f09cbccf9718efacabf04b26a17dc8712",
+      "tools/web/node_modules/@rc-component/trigger/lib/UniqueProvider/index.js": "00c3e2025e41ae176a65bf376aee3c2acf33db324ed6cc9d36c60665c4d43b73",
+      "tools/web/node_modules/@rc-component/portal/lib/Portal.js": "a9b925705cebd9e68a7565d2ca97146d76614a3697c627f10edabfdd98e03782",
+      "tools/web/node_modules/@rc-component/portal/lib/useEscKeyDown.js": "e82c56c8934e1a0daa5a6038cac3a0e14f8dc67f35f6da0fef07218bcfbb19a4",
+      "tools/web/node_modules/@rc-component/portal/lib/useDom.js": "de0c55d6d95e934a75bdbbc1213c588702093e99664958dd89478abdacf31dc1",
+      "tools/web/node_modules/react-dom/cjs/react-dom-client.production.js": "4931d9b3a01afb23f7e2b8472e1290c67a8a009697926b5a7a7b3d4949ff015f",
+      "tools/web/node_modules/@rc-component/trigger/lib/UniqueProvider/useTargetState.js": "4566868c51f93200bbd74954f91862e17f42ac4697f17a1e8154d849a4eb7220",
+      "tools/web/node_modules/@rc-component/trigger/lib/UniqueProvider/UniqueContainer.js": "18dcd7ec4eba6bb385b81701b63c903d17f59b7d6afc1ba4c3ae8e6f4add3fd0",
+      "tools/web/node_modules/@rc-component/util/lib/hooks/useControlledState.js": "583d7caa7fa38201a20c5778fc8b0199acdb17c9d0070077c837a8def21d4153",
+      "tools/web/node_modules/antd/lib/config-provider/index.js": "cd2b29d4c43dbfc49c2447fb5bbada8eab6df51c86b4d291ac2ceaaf3fe0a2e5",
+      "tools/web/node_modules/antd/lib/_util/hooks/useZIndex.js": "9bfe5bda85c8fa9bcc31bc83437207a008ad17da72fe6c58b71191e655ae8592",
+      "tools/web/node_modules/antd/es/_util/hooks/useZIndex.js": "1d734498b16532ad0f0314a5069001948b63766356ca0eabbaf05136b8ca56c0",
+      "tools/web/node_modules/@rc-component/portal/es/useEscKeyDown.js": "4cf3734968c612365f98f73b0eac6b2669447aa99b80037931de3ddbf88ef01c",
+      "tools/web/node_modules/@ant-design/cssinjs-utils/lib/util/genStyleUtils.js": "eff65c94e936226c9ee0ab8b5ba8a58e8b6bd557b6c29b8efe0401318c0a64a1"
+    }
+  },
+  "input": {
+    "providerTheme": {
+      "hashed": false,
+      "cssVar": {
+        "key": "native58-surface"
+      },
+      "token": {
+        "fontSize": 14
+      },
+      "components": {
+        "Tooltip": {
+          "fontSize": 22,
+          "colorText": "#654321"
+        }
+      }
+    },
+    "uniqueProvider": "explicit",
+    "tooltip": {
+      "open": true,
+      "trigger": [],
+      "placement": "bottom"
+    },
+    "persistentNamespaceAnchor": "AntD Input sibling outside UniqueProvider",
+    "title": "Plain div + AntD Input",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    }
+  },
+  "factoryJSX": "const React=require('react'),{createRoot}=require('react-dom/client'),{flushSync}=require('react-dom'),{Tooltip,ConfigProvider,Input}=require('antd'),h=React.createElement;\nlet root,remove;\nfunction App(){const[present,setPresent]=React.useState(true);remove=()=>setPresent(false);return h(ConfigProvider,{theme:{hashed:false,cssVar:{key:'native58-surface'},token:{fontSize:14},components:{Tooltip:{fontSize:22,colorText:'#654321'}}}},h('div',{id:'provider-retained-host'},h(Input,{id:'provider-retained-input',defaultValue:'global namespace anchor'}),h(Tooltip.UniqueProvider,null,present?h(Tooltip,{id:'surface-role',placement:'bottom',trigger:[],open:true,title:h('div',{id:'surface-title'},'Retained title',h(Input,{id:'surface-input',defaultValue:'retained draft'}))},h('button',{id:'surface-trigger',style:{position:'absolute',left:300,top:220,width:140,height:36}},'last tooltip')):null)))}\nwindow.nativeSurface={mount(){root=createRoot(document.getElementById('root'));flushSync(()=>root.render(h(App)))},removeTooltip(){flushSync(remove)},unmount(){flushSync(()=>root.unmount())}};\n",
+  "expected": [
+    {
+      "label": "last-Tooltip-alive-override-active",
+      "triggerPresent": true,
+      "globalAnchorPresent": true,
+      "popup": {
+        "node": 1,
+        "id": "",
+        "connected": true,
+        "classes": "ant-tooltip ant-tooltip-css-var native58-surface ant-tooltip-placement-bottom ant-tooltip-unique-controlled",
+        "style": "--arrow-x: 125px; --arrow-y: -6px; inset: 268px auto auto 245px; box-sizing: border-box;",
+        "fontSize": "22px",
+        "color": "rgb(101, 67, 33)",
+        "zIndex": "1070",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "22px",
+          "--ant-color-text": "#654321",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": "1070"
+        }
+      },
+      "back": {
+        "node": 2,
+        "id": "",
+        "connected": true,
+        "classes": "ant-tooltip-unique-container ant-tooltip-css-var native58-surface ant-tooltip-placement-bottom ant-tooltip-unique-container-visible",
+        "style": "--arrow-x: 125px; --arrow-y: -6px; inset: 268px auto auto 245px; width: 250px; height: 82.5625px;",
+        "fontSize": "16px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "1069",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "22px",
+          "--ant-color-text": "#654321",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": "1070"
+        }
+      },
+      "role": {
+        "node": 3,
+        "id": "surface-role",
+        "connected": true,
+        "classes": "ant-tooltip-container ant-fade-appear ant-fade-appear-active ant-fade",
+        "style": null,
+        "fontSize": "22px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "22px",
+          "--ant-color-text": "#654321",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": "1070"
+        }
+      },
+      "title": {
+        "node": 4,
+        "id": "surface-title",
+        "connected": true,
+        "classes": "",
+        "style": null,
+        "fontSize": "22px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "22px",
+          "--ant-color-text": "#654321",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": "1070"
+        }
+      },
+      "insideInput": {
+        "node": 5,
+        "id": "surface-input",
+        "connected": true,
+        "classes": "ant-input ant-input-outlined native58-surface ant-input-css-var",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgba(0, 0, 0, 0.88)",
+        "zIndex": "auto",
+        "display": "inline-block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": "1070"
+        }
+      },
+      "globalAnchor": {
+        "node": 6,
+        "id": "provider-retained-input",
+        "connected": true,
+        "classes": "ant-input ant-input-outlined native58-surface ant-input-css-var",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgba(0, 0, 0, 0.88)",
+        "zIndex": "auto",
+        "display": "inline-block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "body": {
+        "node": 7,
+        "id": "",
+        "connected": true,
+        "classes": "",
+        "style": null,
+        "fontSize": "16px",
+        "color": "rgb(0, 0, 0)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "",
+          "--ant-color-text": "",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "relatedCSSVarRules": [
+        {
+          "selector": ".native58-surface",
+          "cssText": ".native58-surface { --ant-blue: #1677FF; --ant-purple: #722ED1; --ant-cyan: #13C2C2; --ant-green: #52C41A; --ant-magenta: #EB2F96; --ant-pink: #EB2F96; --ant-red: #F5222D; --ant-orange: #FA8C16; --ant-yellow: #FADB14; --ant-volcano: #FA541C; --ant-geekblue: #2F54EB; --ant-gold: #FAAD14; --ant-lime: #A0D911; --ant-color-primary: #1677ff; --ant-color-success: #52c41a; --ant-color-warning: #faad14; --ant-color-error: #ff4d4f; --ant-color-info: #1677ff; --ant-color-link: #1677ff; --ant-color-text-base: #000; --ant-color-bg-base: #fff; --ant-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'; --ant-font-family-code: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; --ant-font-size: 14px; --ant-line-width: 1px; --ant-line-type: solid; --ant-motion-ease-out-circ: cubic-bezier(0.08, 0.82, 0.17, 1); --ant-motion-ease-in-out-circ: cubic-bezier(0.78, 0.14, 0.15, 0.86); --ant-motion-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); --ant-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1); --ant-motion-ease-out-back: cubic-bezier(0.12, 0.4, 0.29, 1.46); --ant-motion-ease-in-back: cubic-bezier(0.71, -0.46, 0.88, 0.6); --ant-motion-ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06); --ant-motion-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1); --ant-border-radius: 6px; --ant-size-unit: 4px; --ant-size-step: 4px; --ant-size-popup-arrow: 16px; --ant-control-height: 32px; --ant-z-index-base: 0; --ant-z-index-popup-base: 1000; --ant-opacity-image: 1; --ant-blue-1: #e6f4ff; --ant-blue-2: #bae0ff; --ant-blue-3: #91caff; --ant-blue-4: #69b1ff; --ant-blue-5: #4096ff; --ant-blue-6: #1677ff; --ant-blue-7: #0958d9; --ant-blue-8: #003eb3; --ant-blue-9: #002c8c; --ant-blue-10: #001d66; --ant-purple-1: #f9f0ff; --ant-purple-2: #efdbff; --ant-purple-3: #d3adf7; --ant-purple-4: #b37feb; --ant-purple-5: #9254de; --ant-purple-6: #722ed1; --ant-purple-7: #531dab; --ant-purple-8: #391085; --ant-purple-9: #22075e; --ant-purple-10: #120338; --ant-cyan-1: #e6fffb; --ant-cyan-2: #b5f5ec; --ant-cyan-3: #87e8de; --ant-cyan-4: #5cdbd3; --ant-cyan-5: #36cfc9; --ant-cyan-6: #13c2c2; --ant-cyan-7: #08979c; --ant-cyan-8: #006d75; --ant-cyan-9: #00474f; --ant-cyan-10: #002329; --ant-green-1: #f6ffed; --ant-green-2: #d9f7be; --ant-green-3: #b7eb8f; --ant-green-4: #95de64; --ant-green-5: #73d13d; --ant-green-6: #52c41a; --ant-green-7: #389e0d; --ant-green-8: #237804; --ant-green-9: #135200; --ant-green-10: #092b00; --ant-magenta-1: #fff0f6; --ant-magenta-2: #ffd6e7; --ant-magenta-3: #ffadd2; --ant-magenta-4: #ff85c0; --ant-magenta-5: #f759ab; --ant-magenta-6: #eb2f96; --ant-magenta-7: #c41d7f; --ant-magenta-8: #9e1068; --ant-magenta-9: #780650; --ant-magenta-10: #520339; --ant-pink-1: #fff0f6; --ant-pink-2: #ffd6e7; --ant-pink-3: #ffadd2; --ant-pink-4: #ff85c0; --ant-pink-5: #f759ab; --ant-pink-6: #eb2f96; --ant-pink-7: #c41d7f; --ant-pink-8: #9e1068; --ant-pink-9: #780650; --ant-pink-10: #520339; --ant-red-1: #fff1f0; --ant-red-2: #ffccc7; --ant-red-3: #ffa39e; --ant-red-4: #ff7875; --ant-red-5: #ff4d4f; --ant-red-6: #f5222d; --ant-red-7: #cf1322; --ant-red-8: #a8071a; --ant-red-9: #820014; --ant-red-10: #5c0011; --ant-orange-1: #fff7e6; --ant-orange-2: #ffe7ba; --ant-orange-3: #ffd591; --ant-orange-4: #ffc069; --ant-orange-5: #ffa940; --ant-orange-6: #fa8c16; --ant-orange-7: #d46b08; --ant-orange-8: #ad4e00; --ant-orange-9: #873800; --ant-orange-10: #612500; --ant-yellow-1: #feffe6; --ant-yellow-2: #ffffb8; --ant-yellow-3: #fffb8f; --ant-yellow-4: #fff566; --ant-yellow-5: #ffec3d; --ant-yellow-6: #fadb14; --ant-yellow-7: #d4b106; --ant-yellow-8: #ad8b00; --ant-yellow-9: #876800; --ant-yellow-10: #614700; --ant-volcano-1: #fff2e8; --ant-volcano-2: #ffd8bf; --ant-volcano-3: #ffbb96; --ant-volcano-4: #ff9c6e; --ant-volcano-5: #ff7a45; --ant-volcano-6: #fa541c; --ant-volcano-7: #d4380d; --ant-volcano-8: #ad2102; --ant-volcano-9: #871400; --ant-volcano-10: #610b00; --ant-geekblue-1: #f0f5ff; --ant-geekblue-2: #d6e4ff; --ant-geekblue-3: #adc6ff; --ant-geekblue-4: #85a5ff; --ant-geekblue-5: #597ef7; --ant-geekblue-6: #2f54eb; --ant-geekblue-7: #1d39c4; --ant-geekblue-8: #10239e; --ant-geekblue-9: #061178; --ant-geekblue-10: #030852; --ant-gold-1: #fffbe6; --ant-gold-2: #fff1b8; --ant-gold-3: #ffe58f; --ant-gold-4: #ffd666; --ant-gold-5: #ffc53d; --ant-gold-6: #faad14; --ant-gold-7: #d48806; --ant-gold-8: #ad6800; --ant-gold-9: #874d00; --ant-gold-10: #613400; --ant-lime-1: #fcffe6; --ant-lime-2: #f4ffb8; --ant-lime-3: #eaff8f; --ant-lime-4: #d3f261; --ant-lime-5: #bae637; --ant-lime-6: #a0d911; --ant-lime-7: #7cb305; --ant-lime-8: #5b8c00; --ant-lime-9: #3f6600; --ant-lime-10: #254000; --ant-color-shadow: #000; --ant-color-text: rgba(0,0,0,0.88); --ant-color-text-secondary: rgba(0,0,0,0.65); --ant-color-text-tertiary: rgba(0,0,0,0.45); --ant-color-text-quaternary: rgba(0,0,0,0.25); --ant-color-fill: rgba(0,0,0,0.15); --ant-color-fill-secondary: rgba(0,0,0,0.06); --ant-color-fill-tertiary: rgba(0,0,0,0.04); --ant-color-fill-quaternary: rgba(0,0,0,0.02); --ant-color-bg-solid: rgb(0,0,0); --ant-color-bg-solid-hover: rgba(0,0,0,0.75); --ant-color-bg-solid-active: rgba(0,0,0,0.95); --ant-color-bg-layout: #f5f5f5; --ant-color-bg-container: #ffffff; --ant-color-bg-elevated: #ffffff; --ant-color-bg-spotlight: rgba(0,0,0,0.85); --ant-color-bg-blur: transparent; --ant-color-border: #d9d9d9; --ant-color-border-disabled: #d9d9d9; --ant-color-border-secondary: #f0f0f0; --ant-color-primary-bg: #e6f4ff; --ant-color-primary-bg-hover: #bae0ff; --ant-color-primary-border: #91caff; --ant-color-primary-border-hover: #69b1ff; --ant-color-primary-hover: #4096ff; --ant-color-primary-active: #0958d9; --ant-color-primary-text-hover: #4096ff; --ant-color-primary-text: #1677ff; --ant-color-primary-text-active: #0958d9; --ant-color-success-bg: #f6ffed; --ant-color-success-bg-hover: #d9f7be; --ant-color-success-border: #b7eb8f; --ant-color-success-border-hover: #95de64; --ant-color-success-hover: #95de64; --ant-color-success-active: #389e0d; --ant-color-success-text-hover: #73d13d; --ant-color-success-text: #52c41a; --ant-color-success-text-active: #389e0d; --ant-color-error-bg: #fff2f0; --ant-color-error-bg-hover: #fff1f0; --ant-color-error-bg-filled-hover: #ffdfdc; --ant-color-error-bg-active: #ffccc7; --ant-color-error-border: #ffccc7; --ant-color-error-border-hover: #ffa39e; --ant-color-error-hover: #ff7875; --ant-color-error-active: #d9363e; --ant-color-error-text-hover: #ff7875; --ant-color-error-text: #ff4d4f; --ant-color-error-text-active: #d9363e; --ant-color-warning-bg: #fffbe6; --ant-color-warning-bg-hover: #fff1b8; --ant-color-warning-border: #ffe58f; --ant-color-warning-border-hover: #ffd666; --ant-color-warning-hover: #ffd666; --ant-color-warning-active: #d48806; --ant-color-warning-text-hover: #ffc53d; --ant-color-warning-text: #faad14; --ant-color-warning-text-active: #d48806; --ant-color-info-bg: #e6f4ff; --ant-color-info-bg-hover: #bae0ff; --ant-color-info-border: #91caff; --ant-color-info-border-hover: #69b1ff; --ant-color-info-hover: #69b1ff; --ant-color-info-active: #0958d9; --ant-color-info-text-hover: #4096ff; --ant-color-info-text: #1677ff; --ant-color-info-text-active: #0958d9; --ant-color-link-hover: #69b1ff; --ant-color-link-active: #0958d9; --ant-blue-hover: #4096ff; --ant-blue-active: #0958d9; --ant-purple-hover: #9254de; --ant-purple-active: #531dab; --ant-cyan-hover: #36cfc9; --ant-cyan-active: #08979c; --ant-green-hover: #73d13d; --ant-green-active: #389e0d; --ant-magenta-hover: #f759ab; --ant-magenta-active: #c41d7f; --ant-pink-hover: #f759ab; --ant-pink-active: #c41d7f; --ant-red-hover: #ff4d4f; --ant-red-active: #cf1322; --ant-orange-hover: #ffa940; --ant-orange-active: #d46b08; --ant-yellow-hover: #ffec3d; --ant-yellow-active: #d4b106; --ant-volcano-hover: #ff7a45; --ant-volcano-active: #d4380d; --ant-geekblue-hover: #597ef7; --ant-geekblue-active: #1d39c4; --ant-lime-hover: #bae637; --ant-lime-active: #7cb305; --ant-gold-hover: #ffc53d; --ant-gold-active: #d48806; --ant-color-bg-mask: rgba(0,0,0,0.45); --ant-color-white: #fff; --ant-font-size-sm: 12px; --ant-font-size-lg: 16px; --ant-font-size-xl: 20px; --ant-font-size-heading-1: 38px; --ant-font-size-heading-2: 30px; --ant-font-size-heading-3: 24px; --ant-font-size-heading-4: 20px; --ant-font-size-heading-5: 16px; --ant-line-height: 1.5714285714285714; --ant-line-height-lg: 1.5; --ant-line-height-sm: 1.6666666666666667; --ant-font-height: 22px; --ant-font-height-lg: 24px; --ant-font-height-sm: 20px; --ant-line-height-heading-1: 1.2105263157894737; --ant-line-height-heading-2: 1.2666666666666666; --ant-line-height-heading-3: 1.3333333333333333; --ant-line-height-heading-4: 1.4; --ant-line-height-heading-5: 1.5; --ant-size-xxl: 48px; --ant-size-xl: 32px; --ant-size-lg: 24px; --ant-size-md: 20px; --ant-size-ms: 16px; --ant-size: 16px; --ant-size-sm: 12px; --ant-size-xs: 8px; --ant-size-xxs: 4px; --ant-control-height-sm: 24px; --ant-control-height-xs: 16px; --ant-control-height-lg: 40px; --ant-motion-duration-fast: 0.1s; --ant-motion-duration-mid: 0.2s; --ant-motion-duration-slow: 0.3s; --ant-line-width-bold: 2px; --ant-border-radius-xs: 2px; --ant-border-radius-sm: 4px; --ant-border-radius-lg: 8px; --ant-border-radius-outer: 4px; --ant-color-fill-content: rgba(0,0,0,0.06); --ant-color-fill-content-hover: rgba(0,0,0,0.15); --ant-color-fill-alter: rgba(0,0,0,0.02); --ant-color-bg-container-disabled: rgba(0,0,0,0.04); --ant-color-border-bg: #ffffff; --ant-color-split: rgba(5,5,5,0.06); --ant-color-text-placeholder: rgba(0,0,0,0.25); --ant-color-text-disabled: rgba(0,0,0,0.25); --ant-color-text-heading: rgba(0,0,0,0.88); --ant-color-text-label: rgba(0,0,0,0.65); --ant-color-text-description: rgba(0,0,0,0.45); --ant-color-text-light-solid: #fff; --ant-color-highlight: #ff4d4f; --ant-color-bg-text-hover: rgba(0,0,0,0.06); --ant-color-bg-text-active: rgba(0,0,0,0.15); --ant-color-icon: rgba(0,0,0,0.45); --ant-color-icon-hover: rgba(0,0,0,0.88); --ant-color-error-outline: rgba(255,38,5,0.06); --ant-color-warning-outline: rgba(255,215,5,0.1); --ant-color-error-affix: #ff4d4f; --ant-color-warning-affix: #faad14; --ant-font-size-icon: 12px; --ant-line-width-focus: 3px; --ant-control-outline-width: 2px; --ant-control-interactive-size: 16px; --ant-control-item-bg-hover: rgba(0,0,0,0.04); --ant-control-item-bg-active: #e6f4ff; --ant-control-item-bg-active-hover: #bae0ff; --ant-control-item-bg-active-disabled: rgba(0,0,0,0.15); --ant-control-tmp-outline: rgba(0,0,0,0.02); --ant-control-outline: rgba(5,145,255,0.1); --ant-font-weight-strong: 600; --ant-opacity-loading: 0.65; --ant-link-decoration: none; --ant-link-hover-decoration: none; --ant-link-focus-decoration: none; --ant-control-padding-horizontal: 12px; --ant-control-padding-horizontal-sm: 8px; --ant-padding-xxs: 4px; --ant-padding-xs: 8px; --ant-padding-sm: 12px; --ant-padding: 16px; --ant-padding-md: 20px; --ant-padding-lg: 24px; --ant-padding-xl: 32px; --ant-padding-content-horizontal-lg: 24px; --ant-padding-content-vertical-lg: 16px; --ant-padding-content-horizontal: 16px; --ant-padding-content-vertical: 12px; --ant-padding-content-horizontal-sm: 16px; --ant-padding-content-vertical-sm: 8px; --ant-margin-xxs: 4px; --ant-margin-xs: 8px; --ant-margin-sm: 12px; --ant-margin: 16px; --ant-margin-md: 20px; --ant-margin-lg: 24px; --ant-margin-xl: 32px; --ant-margin-xxl: 48px; --ant-box-shadow: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-secondary: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-tertiary: 0 1px 2px 0 rgba(0,0,0,0.05),\n      0 1px 6px -1px rgba(0,0,0,0.03),\n      0 2px 4px 0 rgba(0,0,0,0.03); --ant-box-shadow-popover-arrow: 2px 2px 5px rgba(0,0,0,0.05); --ant-drop-shadow-popover: drop-shadow(0 6px 16px rgba(0,0,0,0.08)) drop-shadow(0 3px 6px rgba(0,0,0,0.12)) drop-shadow(0 9px 28px rgba(0,0,0,0.05)); --ant-box-shadow-card: 0 1px 2px -2px rgba(0,0,0,0.16),\n      0 3px 6px 0 rgba(0,0,0,0.12),\n      0 5px 12px 4px rgba(0,0,0,0.09); --ant-box-shadow-drawer-right: -6px 0 16px 0 rgba(0,0,0,0.08),\n      -3px 0 6px -4px rgba(0,0,0,0.12),\n      -9px 0 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-left: 6px 0 16px 0 rgba(0,0,0,0.08),\n      3px 0 6px -4px rgba(0,0,0,0.12),\n      9px 0 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-up: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-down: 0 -6px 16px 0 rgba(0,0,0,0.08),\n      0 -3px 6px -4px rgba(0,0,0,0.12),\n      0 -9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-tabs-overflow-left: inset 10px 0 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-right: inset -10px 0 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-top: inset 0 10px 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-bottom: inset 0 -10px 8px -8px rgba(0,0,0,0.08); }",
+          "declarations": [
+            [
+              "--ant-color-text-base",
+              "#000"
+            ],
+            [
+              "--ant-font-size",
+              "14px"
+            ],
+            [
+              "--ant-z-index-popup-base",
+              "1000"
+            ],
+            [
+              "--ant-color-text",
+              "rgba(0,0,0,0.88)"
+            ],
+            [
+              "--ant-color-text-secondary",
+              "rgba(0,0,0,0.65)"
+            ],
+            [
+              "--ant-color-text-tertiary",
+              "rgba(0,0,0,0.45)"
+            ],
+            [
+              "--ant-color-text-quaternary",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-font-size-sm",
+              "12px"
+            ],
+            [
+              "--ant-font-size-lg",
+              "16px"
+            ],
+            [
+              "--ant-font-size-xl",
+              "20px"
+            ],
+            [
+              "--ant-font-size-heading-1",
+              "38px"
+            ],
+            [
+              "--ant-font-size-heading-2",
+              "30px"
+            ],
+            [
+              "--ant-font-size-heading-3",
+              "24px"
+            ],
+            [
+              "--ant-font-size-heading-4",
+              "20px"
+            ],
+            [
+              "--ant-font-size-heading-5",
+              "16px"
+            ],
+            [
+              "--ant-color-text-placeholder",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-color-text-disabled",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-color-text-heading",
+              "rgba(0,0,0,0.88)"
+            ],
+            [
+              "--ant-color-text-label",
+              "rgba(0,0,0,0.65)"
+            ],
+            [
+              "--ant-color-text-description",
+              "rgba(0,0,0,0.45)"
+            ],
+            [
+              "--ant-color-text-light-solid",
+              "#fff"
+            ],
+            [
+              "--ant-font-size-icon",
+              "12px"
+            ]
+          ]
+        },
+        {
+          "selector": ".native58-surface.ant-tooltip-css-var",
+          "cssText": ".native58-surface.ant-tooltip-css-var { --ant-font-size: 22px; --ant-color-text: #654321; --ant-tooltip-z-index-popup: 1070; --ant-tooltip-max-width: 250px; --ant-tooltip-arrow-offset-horizontal: 12px; --ant-tooltip-arrow-offset-vertical: 8px; --ant-tooltip-arrow-shadow-width: 8.970562748477143px; --ant-tooltip-arrow-path: path('M 0 8 A 4 4 0 0 0 2.82842712474619 6.82842712474619 L 6.585786437626905 3.0710678118654755 A 2 2 0 0 1 9.414213562373096 3.0710678118654755 L 13.17157287525381 6.82842712474619 A 4 4 0 0 0 16 8 Z'); --ant-tooltip-arrow-polygon: polygon(1.6568542494923806px 100%, 50% 1.6568542494923806px, 14.34314575050762px 100%, 1.6568542494923806px 100%); }",
+          "declarations": [
+            [
+              "--ant-font-size",
+              "22px"
+            ],
+            [
+              "--ant-color-text",
+              "#654321"
+            ],
+            [
+              "--ant-tooltip-z-index-popup",
+              "1070"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "last-Tooltip-exited-Provider-and-anchor-alive",
+      "triggerPresent": false,
+      "globalAnchorPresent": true,
+      "popup": {
+        "node": 1,
+        "id": "",
+        "connected": true,
+        "classes": "ant-tooltip ant-tooltip-css-var native58-surface ant-tooltip-placement-bottom ant-tooltip-unique-controlled",
+        "style": "--arrow-x: 125px; --arrow-y: -6px; inset: 268px auto auto 245px; box-sizing: border-box;",
+        "fontSize": "14px",
+        "color": "rgba(0, 0, 0, 0.88)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "back": {
+        "node": 2,
+        "id": "",
+        "connected": true,
+        "classes": "ant-tooltip-unique-container ant-tooltip-css-var native58-surface ant-tooltip-placement-bottom ant-tooltip-unique-container-visible",
+        "style": "--arrow-x: 125px; --arrow-y: -6px; inset: 268px auto auto 245px; width: 278.984px; height: 66px;",
+        "fontSize": "16px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "role": {
+        "node": 3,
+        "id": "surface-role",
+        "connected": true,
+        "classes": "ant-tooltip-container ant-fade-appear ant-fade-appear-active ant-fade",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "title": {
+        "node": 4,
+        "id": "surface-title",
+        "connected": true,
+        "classes": "",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "insideInput": {
+        "node": 5,
+        "id": "surface-input",
+        "connected": true,
+        "classes": "ant-input ant-input-outlined native58-surface ant-input-css-var",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgba(0, 0, 0, 0.88)",
+        "zIndex": "auto",
+        "display": "inline-block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "globalAnchor": {
+        "node": 6,
+        "id": "provider-retained-input",
+        "connected": true,
+        "classes": "ant-input ant-input-outlined native58-surface ant-input-css-var",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgba(0, 0, 0, 0.88)",
+        "zIndex": "auto",
+        "display": "inline-block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "body": {
+        "node": 7,
+        "id": "",
+        "connected": true,
+        "classes": "",
+        "style": null,
+        "fontSize": "16px",
+        "color": "rgb(0, 0, 0)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "",
+          "--ant-color-text": "",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "relatedCSSVarRules": [
+        {
+          "selector": ".native58-surface",
+          "cssText": ".native58-surface { --ant-blue: #1677FF; --ant-purple: #722ED1; --ant-cyan: #13C2C2; --ant-green: #52C41A; --ant-magenta: #EB2F96; --ant-pink: #EB2F96; --ant-red: #F5222D; --ant-orange: #FA8C16; --ant-yellow: #FADB14; --ant-volcano: #FA541C; --ant-geekblue: #2F54EB; --ant-gold: #FAAD14; --ant-lime: #A0D911; --ant-color-primary: #1677ff; --ant-color-success: #52c41a; --ant-color-warning: #faad14; --ant-color-error: #ff4d4f; --ant-color-info: #1677ff; --ant-color-link: #1677ff; --ant-color-text-base: #000; --ant-color-bg-base: #fff; --ant-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'; --ant-font-family-code: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; --ant-font-size: 14px; --ant-line-width: 1px; --ant-line-type: solid; --ant-motion-ease-out-circ: cubic-bezier(0.08, 0.82, 0.17, 1); --ant-motion-ease-in-out-circ: cubic-bezier(0.78, 0.14, 0.15, 0.86); --ant-motion-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); --ant-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1); --ant-motion-ease-out-back: cubic-bezier(0.12, 0.4, 0.29, 1.46); --ant-motion-ease-in-back: cubic-bezier(0.71, -0.46, 0.88, 0.6); --ant-motion-ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06); --ant-motion-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1); --ant-border-radius: 6px; --ant-size-unit: 4px; --ant-size-step: 4px; --ant-size-popup-arrow: 16px; --ant-control-height: 32px; --ant-z-index-base: 0; --ant-z-index-popup-base: 1000; --ant-opacity-image: 1; --ant-blue-1: #e6f4ff; --ant-blue-2: #bae0ff; --ant-blue-3: #91caff; --ant-blue-4: #69b1ff; --ant-blue-5: #4096ff; --ant-blue-6: #1677ff; --ant-blue-7: #0958d9; --ant-blue-8: #003eb3; --ant-blue-9: #002c8c; --ant-blue-10: #001d66; --ant-purple-1: #f9f0ff; --ant-purple-2: #efdbff; --ant-purple-3: #d3adf7; --ant-purple-4: #b37feb; --ant-purple-5: #9254de; --ant-purple-6: #722ed1; --ant-purple-7: #531dab; --ant-purple-8: #391085; --ant-purple-9: #22075e; --ant-purple-10: #120338; --ant-cyan-1: #e6fffb; --ant-cyan-2: #b5f5ec; --ant-cyan-3: #87e8de; --ant-cyan-4: #5cdbd3; --ant-cyan-5: #36cfc9; --ant-cyan-6: #13c2c2; --ant-cyan-7: #08979c; --ant-cyan-8: #006d75; --ant-cyan-9: #00474f; --ant-cyan-10: #002329; --ant-green-1: #f6ffed; --ant-green-2: #d9f7be; --ant-green-3: #b7eb8f; --ant-green-4: #95de64; --ant-green-5: #73d13d; --ant-green-6: #52c41a; --ant-green-7: #389e0d; --ant-green-8: #237804; --ant-green-9: #135200; --ant-green-10: #092b00; --ant-magenta-1: #fff0f6; --ant-magenta-2: #ffd6e7; --ant-magenta-3: #ffadd2; --ant-magenta-4: #ff85c0; --ant-magenta-5: #f759ab; --ant-magenta-6: #eb2f96; --ant-magenta-7: #c41d7f; --ant-magenta-8: #9e1068; --ant-magenta-9: #780650; --ant-magenta-10: #520339; --ant-pink-1: #fff0f6; --ant-pink-2: #ffd6e7; --ant-pink-3: #ffadd2; --ant-pink-4: #ff85c0; --ant-pink-5: #f759ab; --ant-pink-6: #eb2f96; --ant-pink-7: #c41d7f; --ant-pink-8: #9e1068; --ant-pink-9: #780650; --ant-pink-10: #520339; --ant-red-1: #fff1f0; --ant-red-2: #ffccc7; --ant-red-3: #ffa39e; --ant-red-4: #ff7875; --ant-red-5: #ff4d4f; --ant-red-6: #f5222d; --ant-red-7: #cf1322; --ant-red-8: #a8071a; --ant-red-9: #820014; --ant-red-10: #5c0011; --ant-orange-1: #fff7e6; --ant-orange-2: #ffe7ba; --ant-orange-3: #ffd591; --ant-orange-4: #ffc069; --ant-orange-5: #ffa940; --ant-orange-6: #fa8c16; --ant-orange-7: #d46b08; --ant-orange-8: #ad4e00; --ant-orange-9: #873800; --ant-orange-10: #612500; --ant-yellow-1: #feffe6; --ant-yellow-2: #ffffb8; --ant-yellow-3: #fffb8f; --ant-yellow-4: #fff566; --ant-yellow-5: #ffec3d; --ant-yellow-6: #fadb14; --ant-yellow-7: #d4b106; --ant-yellow-8: #ad8b00; --ant-yellow-9: #876800; --ant-yellow-10: #614700; --ant-volcano-1: #fff2e8; --ant-volcano-2: #ffd8bf; --ant-volcano-3: #ffbb96; --ant-volcano-4: #ff9c6e; --ant-volcano-5: #ff7a45; --ant-volcano-6: #fa541c; --ant-volcano-7: #d4380d; --ant-volcano-8: #ad2102; --ant-volcano-9: #871400; --ant-volcano-10: #610b00; --ant-geekblue-1: #f0f5ff; --ant-geekblue-2: #d6e4ff; --ant-geekblue-3: #adc6ff; --ant-geekblue-4: #85a5ff; --ant-geekblue-5: #597ef7; --ant-geekblue-6: #2f54eb; --ant-geekblue-7: #1d39c4; --ant-geekblue-8: #10239e; --ant-geekblue-9: #061178; --ant-geekblue-10: #030852; --ant-gold-1: #fffbe6; --ant-gold-2: #fff1b8; --ant-gold-3: #ffe58f; --ant-gold-4: #ffd666; --ant-gold-5: #ffc53d; --ant-gold-6: #faad14; --ant-gold-7: #d48806; --ant-gold-8: #ad6800; --ant-gold-9: #874d00; --ant-gold-10: #613400; --ant-lime-1: #fcffe6; --ant-lime-2: #f4ffb8; --ant-lime-3: #eaff8f; --ant-lime-4: #d3f261; --ant-lime-5: #bae637; --ant-lime-6: #a0d911; --ant-lime-7: #7cb305; --ant-lime-8: #5b8c00; --ant-lime-9: #3f6600; --ant-lime-10: #254000; --ant-color-shadow: #000; --ant-color-text: rgba(0,0,0,0.88); --ant-color-text-secondary: rgba(0,0,0,0.65); --ant-color-text-tertiary: rgba(0,0,0,0.45); --ant-color-text-quaternary: rgba(0,0,0,0.25); --ant-color-fill: rgba(0,0,0,0.15); --ant-color-fill-secondary: rgba(0,0,0,0.06); --ant-color-fill-tertiary: rgba(0,0,0,0.04); --ant-color-fill-quaternary: rgba(0,0,0,0.02); --ant-color-bg-solid: rgb(0,0,0); --ant-color-bg-solid-hover: rgba(0,0,0,0.75); --ant-color-bg-solid-active: rgba(0,0,0,0.95); --ant-color-bg-layout: #f5f5f5; --ant-color-bg-container: #ffffff; --ant-color-bg-elevated: #ffffff; --ant-color-bg-spotlight: rgba(0,0,0,0.85); --ant-color-bg-blur: transparent; --ant-color-border: #d9d9d9; --ant-color-border-disabled: #d9d9d9; --ant-color-border-secondary: #f0f0f0; --ant-color-primary-bg: #e6f4ff; --ant-color-primary-bg-hover: #bae0ff; --ant-color-primary-border: #91caff; --ant-color-primary-border-hover: #69b1ff; --ant-color-primary-hover: #4096ff; --ant-color-primary-active: #0958d9; --ant-color-primary-text-hover: #4096ff; --ant-color-primary-text: #1677ff; --ant-color-primary-text-active: #0958d9; --ant-color-success-bg: #f6ffed; --ant-color-success-bg-hover: #d9f7be; --ant-color-success-border: #b7eb8f; --ant-color-success-border-hover: #95de64; --ant-color-success-hover: #95de64; --ant-color-success-active: #389e0d; --ant-color-success-text-hover: #73d13d; --ant-color-success-text: #52c41a; --ant-color-success-text-active: #389e0d; --ant-color-error-bg: #fff2f0; --ant-color-error-bg-hover: #fff1f0; --ant-color-error-bg-filled-hover: #ffdfdc; --ant-color-error-bg-active: #ffccc7; --ant-color-error-border: #ffccc7; --ant-color-error-border-hover: #ffa39e; --ant-color-error-hover: #ff7875; --ant-color-error-active: #d9363e; --ant-color-error-text-hover: #ff7875; --ant-color-error-text: #ff4d4f; --ant-color-error-text-active: #d9363e; --ant-color-warning-bg: #fffbe6; --ant-color-warning-bg-hover: #fff1b8; --ant-color-warning-border: #ffe58f; --ant-color-warning-border-hover: #ffd666; --ant-color-warning-hover: #ffd666; --ant-color-warning-active: #d48806; --ant-color-warning-text-hover: #ffc53d; --ant-color-warning-text: #faad14; --ant-color-warning-text-active: #d48806; --ant-color-info-bg: #e6f4ff; --ant-color-info-bg-hover: #bae0ff; --ant-color-info-border: #91caff; --ant-color-info-border-hover: #69b1ff; --ant-color-info-hover: #69b1ff; --ant-color-info-active: #0958d9; --ant-color-info-text-hover: #4096ff; --ant-color-info-text: #1677ff; --ant-color-info-text-active: #0958d9; --ant-color-link-hover: #69b1ff; --ant-color-link-active: #0958d9; --ant-blue-hover: #4096ff; --ant-blue-active: #0958d9; --ant-purple-hover: #9254de; --ant-purple-active: #531dab; --ant-cyan-hover: #36cfc9; --ant-cyan-active: #08979c; --ant-green-hover: #73d13d; --ant-green-active: #389e0d; --ant-magenta-hover: #f759ab; --ant-magenta-active: #c41d7f; --ant-pink-hover: #f759ab; --ant-pink-active: #c41d7f; --ant-red-hover: #ff4d4f; --ant-red-active: #cf1322; --ant-orange-hover: #ffa940; --ant-orange-active: #d46b08; --ant-yellow-hover: #ffec3d; --ant-yellow-active: #d4b106; --ant-volcano-hover: #ff7a45; --ant-volcano-active: #d4380d; --ant-geekblue-hover: #597ef7; --ant-geekblue-active: #1d39c4; --ant-lime-hover: #bae637; --ant-lime-active: #7cb305; --ant-gold-hover: #ffc53d; --ant-gold-active: #d48806; --ant-color-bg-mask: rgba(0,0,0,0.45); --ant-color-white: #fff; --ant-font-size-sm: 12px; --ant-font-size-lg: 16px; --ant-font-size-xl: 20px; --ant-font-size-heading-1: 38px; --ant-font-size-heading-2: 30px; --ant-font-size-heading-3: 24px; --ant-font-size-heading-4: 20px; --ant-font-size-heading-5: 16px; --ant-line-height: 1.5714285714285714; --ant-line-height-lg: 1.5; --ant-line-height-sm: 1.6666666666666667; --ant-font-height: 22px; --ant-font-height-lg: 24px; --ant-font-height-sm: 20px; --ant-line-height-heading-1: 1.2105263157894737; --ant-line-height-heading-2: 1.2666666666666666; --ant-line-height-heading-3: 1.3333333333333333; --ant-line-height-heading-4: 1.4; --ant-line-height-heading-5: 1.5; --ant-size-xxl: 48px; --ant-size-xl: 32px; --ant-size-lg: 24px; --ant-size-md: 20px; --ant-size-ms: 16px; --ant-size: 16px; --ant-size-sm: 12px; --ant-size-xs: 8px; --ant-size-xxs: 4px; --ant-control-height-sm: 24px; --ant-control-height-xs: 16px; --ant-control-height-lg: 40px; --ant-motion-duration-fast: 0.1s; --ant-motion-duration-mid: 0.2s; --ant-motion-duration-slow: 0.3s; --ant-line-width-bold: 2px; --ant-border-radius-xs: 2px; --ant-border-radius-sm: 4px; --ant-border-radius-lg: 8px; --ant-border-radius-outer: 4px; --ant-color-fill-content: rgba(0,0,0,0.06); --ant-color-fill-content-hover: rgba(0,0,0,0.15); --ant-color-fill-alter: rgba(0,0,0,0.02); --ant-color-bg-container-disabled: rgba(0,0,0,0.04); --ant-color-border-bg: #ffffff; --ant-color-split: rgba(5,5,5,0.06); --ant-color-text-placeholder: rgba(0,0,0,0.25); --ant-color-text-disabled: rgba(0,0,0,0.25); --ant-color-text-heading: rgba(0,0,0,0.88); --ant-color-text-label: rgba(0,0,0,0.65); --ant-color-text-description: rgba(0,0,0,0.45); --ant-color-text-light-solid: #fff; --ant-color-highlight: #ff4d4f; --ant-color-bg-text-hover: rgba(0,0,0,0.06); --ant-color-bg-text-active: rgba(0,0,0,0.15); --ant-color-icon: rgba(0,0,0,0.45); --ant-color-icon-hover: rgba(0,0,0,0.88); --ant-color-error-outline: rgba(255,38,5,0.06); --ant-color-warning-outline: rgba(255,215,5,0.1); --ant-color-error-affix: #ff4d4f; --ant-color-warning-affix: #faad14; --ant-font-size-icon: 12px; --ant-line-width-focus: 3px; --ant-control-outline-width: 2px; --ant-control-interactive-size: 16px; --ant-control-item-bg-hover: rgba(0,0,0,0.04); --ant-control-item-bg-active: #e6f4ff; --ant-control-item-bg-active-hover: #bae0ff; --ant-control-item-bg-active-disabled: rgba(0,0,0,0.15); --ant-control-tmp-outline: rgba(0,0,0,0.02); --ant-control-outline: rgba(5,145,255,0.1); --ant-font-weight-strong: 600; --ant-opacity-loading: 0.65; --ant-link-decoration: none; --ant-link-hover-decoration: none; --ant-link-focus-decoration: none; --ant-control-padding-horizontal: 12px; --ant-control-padding-horizontal-sm: 8px; --ant-padding-xxs: 4px; --ant-padding-xs: 8px; --ant-padding-sm: 12px; --ant-padding: 16px; --ant-padding-md: 20px; --ant-padding-lg: 24px; --ant-padding-xl: 32px; --ant-padding-content-horizontal-lg: 24px; --ant-padding-content-vertical-lg: 16px; --ant-padding-content-horizontal: 16px; --ant-padding-content-vertical: 12px; --ant-padding-content-horizontal-sm: 16px; --ant-padding-content-vertical-sm: 8px; --ant-margin-xxs: 4px; --ant-margin-xs: 8px; --ant-margin-sm: 12px; --ant-margin: 16px; --ant-margin-md: 20px; --ant-margin-lg: 24px; --ant-margin-xl: 32px; --ant-margin-xxl: 48px; --ant-box-shadow: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-secondary: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-tertiary: 0 1px 2px 0 rgba(0,0,0,0.05),\n      0 1px 6px -1px rgba(0,0,0,0.03),\n      0 2px 4px 0 rgba(0,0,0,0.03); --ant-box-shadow-popover-arrow: 2px 2px 5px rgba(0,0,0,0.05); --ant-drop-shadow-popover: drop-shadow(0 6px 16px rgba(0,0,0,0.08)) drop-shadow(0 3px 6px rgba(0,0,0,0.12)) drop-shadow(0 9px 28px rgba(0,0,0,0.05)); --ant-box-shadow-card: 0 1px 2px -2px rgba(0,0,0,0.16),\n      0 3px 6px 0 rgba(0,0,0,0.12),\n      0 5px 12px 4px rgba(0,0,0,0.09); --ant-box-shadow-drawer-right: -6px 0 16px 0 rgba(0,0,0,0.08),\n      -3px 0 6px -4px rgba(0,0,0,0.12),\n      -9px 0 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-left: 6px 0 16px 0 rgba(0,0,0,0.08),\n      3px 0 6px -4px rgba(0,0,0,0.12),\n      9px 0 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-up: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-down: 0 -6px 16px 0 rgba(0,0,0,0.08),\n      0 -3px 6px -4px rgba(0,0,0,0.12),\n      0 -9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-tabs-overflow-left: inset 10px 0 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-right: inset -10px 0 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-top: inset 0 10px 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-bottom: inset 0 -10px 8px -8px rgba(0,0,0,0.08); }",
+          "declarations": [
+            [
+              "--ant-color-text-base",
+              "#000"
+            ],
+            [
+              "--ant-font-size",
+              "14px"
+            ],
+            [
+              "--ant-z-index-popup-base",
+              "1000"
+            ],
+            [
+              "--ant-color-text",
+              "rgba(0,0,0,0.88)"
+            ],
+            [
+              "--ant-color-text-secondary",
+              "rgba(0,0,0,0.65)"
+            ],
+            [
+              "--ant-color-text-tertiary",
+              "rgba(0,0,0,0.45)"
+            ],
+            [
+              "--ant-color-text-quaternary",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-font-size-sm",
+              "12px"
+            ],
+            [
+              "--ant-font-size-lg",
+              "16px"
+            ],
+            [
+              "--ant-font-size-xl",
+              "20px"
+            ],
+            [
+              "--ant-font-size-heading-1",
+              "38px"
+            ],
+            [
+              "--ant-font-size-heading-2",
+              "30px"
+            ],
+            [
+              "--ant-font-size-heading-3",
+              "24px"
+            ],
+            [
+              "--ant-font-size-heading-4",
+              "20px"
+            ],
+            [
+              "--ant-font-size-heading-5",
+              "16px"
+            ],
+            [
+              "--ant-color-text-placeholder",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-color-text-disabled",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-color-text-heading",
+              "rgba(0,0,0,0.88)"
+            ],
+            [
+              "--ant-color-text-label",
+              "rgba(0,0,0,0.65)"
+            ],
+            [
+              "--ant-color-text-description",
+              "rgba(0,0,0,0.45)"
+            ],
+            [
+              "--ant-color-text-light-solid",
+              "#fff"
+            ],
+            [
+              "--ant-font-size-icon",
+              "12px"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "after-CSSVar-unregister-settled",
+      "triggerPresent": false,
+      "globalAnchorPresent": true,
+      "popup": {
+        "node": 1,
+        "id": "",
+        "connected": true,
+        "classes": "ant-tooltip ant-tooltip-css-var native58-surface ant-tooltip-placement-bottom ant-tooltip-unique-controlled",
+        "style": "--arrow-x: 125px; --arrow-y: -6px; inset: 268px auto auto 245px; box-sizing: border-box;",
+        "fontSize": "14px",
+        "color": "rgba(0, 0, 0, 0.88)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "back": {
+        "node": 2,
+        "id": "",
+        "connected": true,
+        "classes": "ant-tooltip-unique-container ant-tooltip-css-var native58-surface ant-tooltip-placement-bottom ant-tooltip-unique-container-visible",
+        "style": "--arrow-x: 125px; --arrow-y: -6px; inset: 268px auto auto 245px; width: 278.984px; height: 66px;",
+        "fontSize": "16px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "role": {
+        "node": 3,
+        "id": "surface-role",
+        "connected": true,
+        "classes": "ant-tooltip-container ant-fade-appear ant-fade-appear-active ant-fade",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "title": {
+        "node": 4,
+        "id": "surface-title",
+        "connected": true,
+        "classes": "",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgb(255, 255, 255)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "insideInput": {
+        "node": 5,
+        "id": "surface-input",
+        "connected": true,
+        "classes": "ant-input ant-input-outlined native58-surface ant-input-css-var",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgba(0, 0, 0, 0.88)",
+        "zIndex": "auto",
+        "display": "inline-block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "globalAnchor": {
+        "node": 6,
+        "id": "provider-retained-input",
+        "connected": true,
+        "classes": "ant-input ant-input-outlined native58-surface ant-input-css-var",
+        "style": null,
+        "fontSize": "14px",
+        "color": "rgba(0, 0, 0, 0.88)",
+        "zIndex": "auto",
+        "display": "inline-block",
+        "variables": {
+          "--ant-font-size": "14px",
+          "--ant-color-text": "rgba(0,0,0,0.88)",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "body": {
+        "node": 7,
+        "id": "",
+        "connected": true,
+        "classes": "",
+        "style": null,
+        "fontSize": "16px",
+        "color": "rgb(0, 0, 0)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "",
+          "--ant-color-text": "",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "relatedCSSVarRules": [
+        {
+          "selector": ".native58-surface",
+          "cssText": ".native58-surface { --ant-blue: #1677FF; --ant-purple: #722ED1; --ant-cyan: #13C2C2; --ant-green: #52C41A; --ant-magenta: #EB2F96; --ant-pink: #EB2F96; --ant-red: #F5222D; --ant-orange: #FA8C16; --ant-yellow: #FADB14; --ant-volcano: #FA541C; --ant-geekblue: #2F54EB; --ant-gold: #FAAD14; --ant-lime: #A0D911; --ant-color-primary: #1677ff; --ant-color-success: #52c41a; --ant-color-warning: #faad14; --ant-color-error: #ff4d4f; --ant-color-info: #1677ff; --ant-color-link: #1677ff; --ant-color-text-base: #000; --ant-color-bg-base: #fff; --ant-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'; --ant-font-family-code: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; --ant-font-size: 14px; --ant-line-width: 1px; --ant-line-type: solid; --ant-motion-ease-out-circ: cubic-bezier(0.08, 0.82, 0.17, 1); --ant-motion-ease-in-out-circ: cubic-bezier(0.78, 0.14, 0.15, 0.86); --ant-motion-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1); --ant-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1); --ant-motion-ease-out-back: cubic-bezier(0.12, 0.4, 0.29, 1.46); --ant-motion-ease-in-back: cubic-bezier(0.71, -0.46, 0.88, 0.6); --ant-motion-ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06); --ant-motion-ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1); --ant-border-radius: 6px; --ant-size-unit: 4px; --ant-size-step: 4px; --ant-size-popup-arrow: 16px; --ant-control-height: 32px; --ant-z-index-base: 0; --ant-z-index-popup-base: 1000; --ant-opacity-image: 1; --ant-blue-1: #e6f4ff; --ant-blue-2: #bae0ff; --ant-blue-3: #91caff; --ant-blue-4: #69b1ff; --ant-blue-5: #4096ff; --ant-blue-6: #1677ff; --ant-blue-7: #0958d9; --ant-blue-8: #003eb3; --ant-blue-9: #002c8c; --ant-blue-10: #001d66; --ant-purple-1: #f9f0ff; --ant-purple-2: #efdbff; --ant-purple-3: #d3adf7; --ant-purple-4: #b37feb; --ant-purple-5: #9254de; --ant-purple-6: #722ed1; --ant-purple-7: #531dab; --ant-purple-8: #391085; --ant-purple-9: #22075e; --ant-purple-10: #120338; --ant-cyan-1: #e6fffb; --ant-cyan-2: #b5f5ec; --ant-cyan-3: #87e8de; --ant-cyan-4: #5cdbd3; --ant-cyan-5: #36cfc9; --ant-cyan-6: #13c2c2; --ant-cyan-7: #08979c; --ant-cyan-8: #006d75; --ant-cyan-9: #00474f; --ant-cyan-10: #002329; --ant-green-1: #f6ffed; --ant-green-2: #d9f7be; --ant-green-3: #b7eb8f; --ant-green-4: #95de64; --ant-green-5: #73d13d; --ant-green-6: #52c41a; --ant-green-7: #389e0d; --ant-green-8: #237804; --ant-green-9: #135200; --ant-green-10: #092b00; --ant-magenta-1: #fff0f6; --ant-magenta-2: #ffd6e7; --ant-magenta-3: #ffadd2; --ant-magenta-4: #ff85c0; --ant-magenta-5: #f759ab; --ant-magenta-6: #eb2f96; --ant-magenta-7: #c41d7f; --ant-magenta-8: #9e1068; --ant-magenta-9: #780650; --ant-magenta-10: #520339; --ant-pink-1: #fff0f6; --ant-pink-2: #ffd6e7; --ant-pink-3: #ffadd2; --ant-pink-4: #ff85c0; --ant-pink-5: #f759ab; --ant-pink-6: #eb2f96; --ant-pink-7: #c41d7f; --ant-pink-8: #9e1068; --ant-pink-9: #780650; --ant-pink-10: #520339; --ant-red-1: #fff1f0; --ant-red-2: #ffccc7; --ant-red-3: #ffa39e; --ant-red-4: #ff7875; --ant-red-5: #ff4d4f; --ant-red-6: #f5222d; --ant-red-7: #cf1322; --ant-red-8: #a8071a; --ant-red-9: #820014; --ant-red-10: #5c0011; --ant-orange-1: #fff7e6; --ant-orange-2: #ffe7ba; --ant-orange-3: #ffd591; --ant-orange-4: #ffc069; --ant-orange-5: #ffa940; --ant-orange-6: #fa8c16; --ant-orange-7: #d46b08; --ant-orange-8: #ad4e00; --ant-orange-9: #873800; --ant-orange-10: #612500; --ant-yellow-1: #feffe6; --ant-yellow-2: #ffffb8; --ant-yellow-3: #fffb8f; --ant-yellow-4: #fff566; --ant-yellow-5: #ffec3d; --ant-yellow-6: #fadb14; --ant-yellow-7: #d4b106; --ant-yellow-8: #ad8b00; --ant-yellow-9: #876800; --ant-yellow-10: #614700; --ant-volcano-1: #fff2e8; --ant-volcano-2: #ffd8bf; --ant-volcano-3: #ffbb96; --ant-volcano-4: #ff9c6e; --ant-volcano-5: #ff7a45; --ant-volcano-6: #fa541c; --ant-volcano-7: #d4380d; --ant-volcano-8: #ad2102; --ant-volcano-9: #871400; --ant-volcano-10: #610b00; --ant-geekblue-1: #f0f5ff; --ant-geekblue-2: #d6e4ff; --ant-geekblue-3: #adc6ff; --ant-geekblue-4: #85a5ff; --ant-geekblue-5: #597ef7; --ant-geekblue-6: #2f54eb; --ant-geekblue-7: #1d39c4; --ant-geekblue-8: #10239e; --ant-geekblue-9: #061178; --ant-geekblue-10: #030852; --ant-gold-1: #fffbe6; --ant-gold-2: #fff1b8; --ant-gold-3: #ffe58f; --ant-gold-4: #ffd666; --ant-gold-5: #ffc53d; --ant-gold-6: #faad14; --ant-gold-7: #d48806; --ant-gold-8: #ad6800; --ant-gold-9: #874d00; --ant-gold-10: #613400; --ant-lime-1: #fcffe6; --ant-lime-2: #f4ffb8; --ant-lime-3: #eaff8f; --ant-lime-4: #d3f261; --ant-lime-5: #bae637; --ant-lime-6: #a0d911; --ant-lime-7: #7cb305; --ant-lime-8: #5b8c00; --ant-lime-9: #3f6600; --ant-lime-10: #254000; --ant-color-shadow: #000; --ant-color-text: rgba(0,0,0,0.88); --ant-color-text-secondary: rgba(0,0,0,0.65); --ant-color-text-tertiary: rgba(0,0,0,0.45); --ant-color-text-quaternary: rgba(0,0,0,0.25); --ant-color-fill: rgba(0,0,0,0.15); --ant-color-fill-secondary: rgba(0,0,0,0.06); --ant-color-fill-tertiary: rgba(0,0,0,0.04); --ant-color-fill-quaternary: rgba(0,0,0,0.02); --ant-color-bg-solid: rgb(0,0,0); --ant-color-bg-solid-hover: rgba(0,0,0,0.75); --ant-color-bg-solid-active: rgba(0,0,0,0.95); --ant-color-bg-layout: #f5f5f5; --ant-color-bg-container: #ffffff; --ant-color-bg-elevated: #ffffff; --ant-color-bg-spotlight: rgba(0,0,0,0.85); --ant-color-bg-blur: transparent; --ant-color-border: #d9d9d9; --ant-color-border-disabled: #d9d9d9; --ant-color-border-secondary: #f0f0f0; --ant-color-primary-bg: #e6f4ff; --ant-color-primary-bg-hover: #bae0ff; --ant-color-primary-border: #91caff; --ant-color-primary-border-hover: #69b1ff; --ant-color-primary-hover: #4096ff; --ant-color-primary-active: #0958d9; --ant-color-primary-text-hover: #4096ff; --ant-color-primary-text: #1677ff; --ant-color-primary-text-active: #0958d9; --ant-color-success-bg: #f6ffed; --ant-color-success-bg-hover: #d9f7be; --ant-color-success-border: #b7eb8f; --ant-color-success-border-hover: #95de64; --ant-color-success-hover: #95de64; --ant-color-success-active: #389e0d; --ant-color-success-text-hover: #73d13d; --ant-color-success-text: #52c41a; --ant-color-success-text-active: #389e0d; --ant-color-error-bg: #fff2f0; --ant-color-error-bg-hover: #fff1f0; --ant-color-error-bg-filled-hover: #ffdfdc; --ant-color-error-bg-active: #ffccc7; --ant-color-error-border: #ffccc7; --ant-color-error-border-hover: #ffa39e; --ant-color-error-hover: #ff7875; --ant-color-error-active: #d9363e; --ant-color-error-text-hover: #ff7875; --ant-color-error-text: #ff4d4f; --ant-color-error-text-active: #d9363e; --ant-color-warning-bg: #fffbe6; --ant-color-warning-bg-hover: #fff1b8; --ant-color-warning-border: #ffe58f; --ant-color-warning-border-hover: #ffd666; --ant-color-warning-hover: #ffd666; --ant-color-warning-active: #d48806; --ant-color-warning-text-hover: #ffc53d; --ant-color-warning-text: #faad14; --ant-color-warning-text-active: #d48806; --ant-color-info-bg: #e6f4ff; --ant-color-info-bg-hover: #bae0ff; --ant-color-info-border: #91caff; --ant-color-info-border-hover: #69b1ff; --ant-color-info-hover: #69b1ff; --ant-color-info-active: #0958d9; --ant-color-info-text-hover: #4096ff; --ant-color-info-text: #1677ff; --ant-color-info-text-active: #0958d9; --ant-color-link-hover: #69b1ff; --ant-color-link-active: #0958d9; --ant-blue-hover: #4096ff; --ant-blue-active: #0958d9; --ant-purple-hover: #9254de; --ant-purple-active: #531dab; --ant-cyan-hover: #36cfc9; --ant-cyan-active: #08979c; --ant-green-hover: #73d13d; --ant-green-active: #389e0d; --ant-magenta-hover: #f759ab; --ant-magenta-active: #c41d7f; --ant-pink-hover: #f759ab; --ant-pink-active: #c41d7f; --ant-red-hover: #ff4d4f; --ant-red-active: #cf1322; --ant-orange-hover: #ffa940; --ant-orange-active: #d46b08; --ant-yellow-hover: #ffec3d; --ant-yellow-active: #d4b106; --ant-volcano-hover: #ff7a45; --ant-volcano-active: #d4380d; --ant-geekblue-hover: #597ef7; --ant-geekblue-active: #1d39c4; --ant-lime-hover: #bae637; --ant-lime-active: #7cb305; --ant-gold-hover: #ffc53d; --ant-gold-active: #d48806; --ant-color-bg-mask: rgba(0,0,0,0.45); --ant-color-white: #fff; --ant-font-size-sm: 12px; --ant-font-size-lg: 16px; --ant-font-size-xl: 20px; --ant-font-size-heading-1: 38px; --ant-font-size-heading-2: 30px; --ant-font-size-heading-3: 24px; --ant-font-size-heading-4: 20px; --ant-font-size-heading-5: 16px; --ant-line-height: 1.5714285714285714; --ant-line-height-lg: 1.5; --ant-line-height-sm: 1.6666666666666667; --ant-font-height: 22px; --ant-font-height-lg: 24px; --ant-font-height-sm: 20px; --ant-line-height-heading-1: 1.2105263157894737; --ant-line-height-heading-2: 1.2666666666666666; --ant-line-height-heading-3: 1.3333333333333333; --ant-line-height-heading-4: 1.4; --ant-line-height-heading-5: 1.5; --ant-size-xxl: 48px; --ant-size-xl: 32px; --ant-size-lg: 24px; --ant-size-md: 20px; --ant-size-ms: 16px; --ant-size: 16px; --ant-size-sm: 12px; --ant-size-xs: 8px; --ant-size-xxs: 4px; --ant-control-height-sm: 24px; --ant-control-height-xs: 16px; --ant-control-height-lg: 40px; --ant-motion-duration-fast: 0.1s; --ant-motion-duration-mid: 0.2s; --ant-motion-duration-slow: 0.3s; --ant-line-width-bold: 2px; --ant-border-radius-xs: 2px; --ant-border-radius-sm: 4px; --ant-border-radius-lg: 8px; --ant-border-radius-outer: 4px; --ant-color-fill-content: rgba(0,0,0,0.06); --ant-color-fill-content-hover: rgba(0,0,0,0.15); --ant-color-fill-alter: rgba(0,0,0,0.02); --ant-color-bg-container-disabled: rgba(0,0,0,0.04); --ant-color-border-bg: #ffffff; --ant-color-split: rgba(5,5,5,0.06); --ant-color-text-placeholder: rgba(0,0,0,0.25); --ant-color-text-disabled: rgba(0,0,0,0.25); --ant-color-text-heading: rgba(0,0,0,0.88); --ant-color-text-label: rgba(0,0,0,0.65); --ant-color-text-description: rgba(0,0,0,0.45); --ant-color-text-light-solid: #fff; --ant-color-highlight: #ff4d4f; --ant-color-bg-text-hover: rgba(0,0,0,0.06); --ant-color-bg-text-active: rgba(0,0,0,0.15); --ant-color-icon: rgba(0,0,0,0.45); --ant-color-icon-hover: rgba(0,0,0,0.88); --ant-color-error-outline: rgba(255,38,5,0.06); --ant-color-warning-outline: rgba(255,215,5,0.1); --ant-color-error-affix: #ff4d4f; --ant-color-warning-affix: #faad14; --ant-font-size-icon: 12px; --ant-line-width-focus: 3px; --ant-control-outline-width: 2px; --ant-control-interactive-size: 16px; --ant-control-item-bg-hover: rgba(0,0,0,0.04); --ant-control-item-bg-active: #e6f4ff; --ant-control-item-bg-active-hover: #bae0ff; --ant-control-item-bg-active-disabled: rgba(0,0,0,0.15); --ant-control-tmp-outline: rgba(0,0,0,0.02); --ant-control-outline: rgba(5,145,255,0.1); --ant-font-weight-strong: 600; --ant-opacity-loading: 0.65; --ant-link-decoration: none; --ant-link-hover-decoration: none; --ant-link-focus-decoration: none; --ant-control-padding-horizontal: 12px; --ant-control-padding-horizontal-sm: 8px; --ant-padding-xxs: 4px; --ant-padding-xs: 8px; --ant-padding-sm: 12px; --ant-padding: 16px; --ant-padding-md: 20px; --ant-padding-lg: 24px; --ant-padding-xl: 32px; --ant-padding-content-horizontal-lg: 24px; --ant-padding-content-vertical-lg: 16px; --ant-padding-content-horizontal: 16px; --ant-padding-content-vertical: 12px; --ant-padding-content-horizontal-sm: 16px; --ant-padding-content-vertical-sm: 8px; --ant-margin-xxs: 4px; --ant-margin-xs: 8px; --ant-margin-sm: 12px; --ant-margin: 16px; --ant-margin-md: 20px; --ant-margin-lg: 24px; --ant-margin-xl: 32px; --ant-margin-xxl: 48px; --ant-box-shadow: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-secondary: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-tertiary: 0 1px 2px 0 rgba(0,0,0,0.05),\n      0 1px 6px -1px rgba(0,0,0,0.03),\n      0 2px 4px 0 rgba(0,0,0,0.03); --ant-box-shadow-popover-arrow: 2px 2px 5px rgba(0,0,0,0.05); --ant-drop-shadow-popover: drop-shadow(0 6px 16px rgba(0,0,0,0.08)) drop-shadow(0 3px 6px rgba(0,0,0,0.12)) drop-shadow(0 9px 28px rgba(0,0,0,0.05)); --ant-box-shadow-card: 0 1px 2px -2px rgba(0,0,0,0.16),\n      0 3px 6px 0 rgba(0,0,0,0.12),\n      0 5px 12px 4px rgba(0,0,0,0.09); --ant-box-shadow-drawer-right: -6px 0 16px 0 rgba(0,0,0,0.08),\n      -3px 0 6px -4px rgba(0,0,0,0.12),\n      -9px 0 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-left: 6px 0 16px 0 rgba(0,0,0,0.08),\n      3px 0 6px -4px rgba(0,0,0,0.12),\n      9px 0 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-up: 0 6px 16px 0 rgba(0,0,0,0.08),\n      0 3px 6px -4px rgba(0,0,0,0.12),\n      0 9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-drawer-down: 0 -6px 16px 0 rgba(0,0,0,0.08),\n      0 -3px 6px -4px rgba(0,0,0,0.12),\n      0 -9px 28px 8px rgba(0,0,0,0.05); --ant-box-shadow-tabs-overflow-left: inset 10px 0 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-right: inset -10px 0 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-top: inset 0 10px 8px -8px rgba(0,0,0,0.08); --ant-box-shadow-tabs-overflow-bottom: inset 0 -10px 8px -8px rgba(0,0,0,0.08); }",
+          "declarations": [
+            [
+              "--ant-color-text-base",
+              "#000"
+            ],
+            [
+              "--ant-font-size",
+              "14px"
+            ],
+            [
+              "--ant-z-index-popup-base",
+              "1000"
+            ],
+            [
+              "--ant-color-text",
+              "rgba(0,0,0,0.88)"
+            ],
+            [
+              "--ant-color-text-secondary",
+              "rgba(0,0,0,0.65)"
+            ],
+            [
+              "--ant-color-text-tertiary",
+              "rgba(0,0,0,0.45)"
+            ],
+            [
+              "--ant-color-text-quaternary",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-font-size-sm",
+              "12px"
+            ],
+            [
+              "--ant-font-size-lg",
+              "16px"
+            ],
+            [
+              "--ant-font-size-xl",
+              "20px"
+            ],
+            [
+              "--ant-font-size-heading-1",
+              "38px"
+            ],
+            [
+              "--ant-font-size-heading-2",
+              "30px"
+            ],
+            [
+              "--ant-font-size-heading-3",
+              "24px"
+            ],
+            [
+              "--ant-font-size-heading-4",
+              "20px"
+            ],
+            [
+              "--ant-font-size-heading-5",
+              "16px"
+            ],
+            [
+              "--ant-color-text-placeholder",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-color-text-disabled",
+              "rgba(0,0,0,0.25)"
+            ],
+            [
+              "--ant-color-text-heading",
+              "rgba(0,0,0,0.88)"
+            ],
+            [
+              "--ant-color-text-label",
+              "rgba(0,0,0,0.65)"
+            ],
+            [
+              "--ant-color-text-description",
+              "rgba(0,0,0,0.45)"
+            ],
+            [
+              "--ant-color-text-light-solid",
+              "#fff"
+            ],
+            [
+              "--ant-font-size-icon",
+              "12px"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Provider-App-unmounted",
+      "triggerPresent": false,
+      "globalAnchorPresent": false,
+      "popup": null,
+      "back": null,
+      "role": null,
+      "title": null,
+      "insideInput": null,
+      "globalAnchor": null,
+      "body": {
+        "node": 7,
+        "id": "",
+        "connected": true,
+        "classes": "",
+        "style": null,
+        "fontSize": "16px",
+        "color": "rgb(0, 0, 0)",
+        "zIndex": "auto",
+        "display": "block",
+        "variables": {
+          "--ant-font-size": "",
+          "--ant-color-text": "",
+          "--ant-tooltip-font-size": "",
+          "--ant-tooltip-color-text": "",
+          "--ant-tooltip-z-index-popup": ""
+        }
+      },
+      "relatedCSSVarRules": []
+    }
+  ],
+  "conclusion": {
+    "popup": "22px/#654321 -> 14px/global colorText (rgba(0,0,0,0.88)) on same physical node",
+    "role": "22px/white -> 14px/white on same physical node",
+    "background": "16px/white before and after; font size is inherited from native body, not explicitly set by shared body rule",
+    "CSSVarScope": "The component-specific rule sets --ant-font-size and --ant-color-text using global names. Removing the final Tooltip unregisters .native58-surface.ant-tooltip-css-var; .native58-surface global variables remain.",
+    "notProductTestCount": true
+  }
+}

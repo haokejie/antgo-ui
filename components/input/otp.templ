@@ -1,0 +1,27 @@
+package input
+
+import "github.com/haokejie/antgo-ui/internal/contents"
+
+templ otpTemplate(v otpView) {
+ <div {v.attributes()...}>
+  for index := range v.Separators {
+   @otpCellTemplate(v,index)
+   if v.Separators[index].Renderable() {
+    @otpSeparatorTemplate(v,index)
+   }
+  }
+ </div>
+}
+
+templ otpCellTemplate(v otpView,index int) {
+ <span class={v.InnerPrefix+"-input-wrapper"} role="presentation" data-antgo-reset="false" data-antgo-otp-wrapper={v.ID}>
+  if v.Mask && v.value(index)!="" {
+   <span class={v.InnerPrefix+"-mask-icon"} aria-hidden="true" data-antgo-reset="false" data-antgo-otp-mask={v.ID}>{v.MaskText}</span>
+  }
+  @v.cell(index)
+ </span>
+}
+
+templ otpSeparatorTemplate(v otpView,index int) {
+ <span {v.separatorAttrs()...}>@contents.Render(v.Separators[index],nil)</span>
+}

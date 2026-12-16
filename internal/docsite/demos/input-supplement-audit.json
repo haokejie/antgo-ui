@@ -1,0 +1,347 @@
+{
+  "nativeOnly": true,
+  "old44NotModified": true,
+  "profiles": [
+    {
+      "id": "prefix-zero-with-clear",
+      "input": {
+        "prefix": 0,
+        "allowClear": true
+      }
+    },
+    {
+      "id": "suffix-zero-with-count",
+      "input": {
+        "suffix": 0,
+        "showCount": true
+      }
+    },
+    {
+      "id": "suffix-zero-with-clear-no-count",
+      "input": {
+        "suffix": 0,
+        "allowClear": true
+      }
+    },
+    {
+      "id": "bare-input-shorthand-provider-root-longhand",
+      "provider": {
+        "input": {
+          "style": {
+            "paddingLeft": "17px",
+            "border": "3px dashed rgb(11,22,33)"
+          }
+        }
+      },
+      "input": {
+        "styles": {
+          "input": {
+            "padding": "9px 11px",
+            "borderTopWidth": "7px",
+            "borderColor": "rgb(100,110,120)",
+            "borderStyle": "solid"
+          }
+        }
+      }
+    },
+    {
+      "id": "bare-input-shorthand-local-root-longhand",
+      "input": {
+        "styles": {
+          "input": {
+            "padding": "9px 11px",
+            "borderLeftWidth": "7px",
+            "borderColor": "rgb(100,110,120)",
+            "borderStyle": "solid"
+          }
+        },
+        "style": {
+          "paddingLeft": "21px",
+          "border": "2px solid rgb(33,44,55)"
+        }
+      }
+    },
+    {
+      "id": "bare-input-longhand-provider-root-shorthand-local-color",
+      "provider": {
+        "input": {
+          "style": {
+            "padding": "4px 6px",
+            "borderLeft": "5px dotted rgb(10,20,90)"
+          }
+        }
+      },
+      "input": {
+        "styles": {
+          "input": {
+            "paddingLeft": "19px",
+            "borderLeftColor": "rgb(200,20,30)"
+          }
+        },
+        "style": {
+          "borderColor": "rgb(20,130,40)"
+        }
+      }
+    },
+    {
+      "id": "affix-input-shorthand-provider-root-longhand",
+      "provider": {
+        "input": {
+          "style": {
+            "paddingLeft": "17px",
+            "border": "3px dashed rgb(11,22,33)"
+          }
+        }
+      },
+      "input": {
+        "prefix": "P",
+        "styles": {
+          "input": {
+            "padding": "9px 11px",
+            "borderTopWidth": "7px",
+            "borderColor": "rgb(100,110,120)",
+            "borderStyle": "solid"
+          }
+        }
+      }
+    },
+    {
+      "id": "affix-input-shorthand-local-root-longhand",
+      "input": {
+        "prefix": "P",
+        "styles": {
+          "input": {
+            "padding": "9px 11px",
+            "borderLeftWidth": "7px",
+            "borderColor": "rgb(100,110,120)",
+            "borderStyle": "solid"
+          }
+        },
+        "style": {
+          "paddingLeft": "21px",
+          "border": "2px solid rgb(33,44,55)"
+        }
+      }
+    },
+    {
+      "id": "affix-input-longhand-provider-root-shorthand-local-color",
+      "provider": {
+        "input": {
+          "style": {
+            "padding": "4px 6px",
+            "borderLeft": "5px dotted rgb(10,20,90)"
+          }
+        }
+      },
+      "input": {
+        "prefix": "P",
+        "styles": {
+          "input": {
+            "paddingLeft": "19px",
+            "borderLeftColor": "rgb(200,20,30)"
+          }
+        },
+        "style": {
+          "borderColor": "rgb(20,130,40)"
+        }
+      }
+    },
+    {
+      "id": "effective-disabled-true-semantic-callback",
+      "provider": {
+        "componentDisabled": true,
+        "input": {
+          "classNames": {
+            "$callback": "effective-disabled",
+            "whenTrue": {
+              "root": "provider-disabled-root",
+              "input": "provider-disabled-input"
+            },
+            "whenFalse": {
+              "root": "provider-enabled-root",
+              "input": "provider-enabled-input"
+            }
+          },
+          "styles": {
+            "$callback": "effective-disabled",
+            "whenTrue": {
+              "root": {
+                "color": "rgb(111,10,20)"
+              },
+              "input": {
+                "fontWeight": 600
+              }
+            },
+            "whenFalse": {
+              "root": {
+                "color": "rgb(11,100,20)"
+              },
+              "input": {
+                "fontWeight": 400
+              }
+            }
+          }
+        }
+      },
+      "input": {
+        "disabled": true,
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true,
+        "showCount": true,
+        "classNames": {
+          "$callback": "effective-disabled",
+          "whenTrue": {
+            "root": "local-disabled-root",
+            "input": "local-disabled-input"
+          },
+          "whenFalse": {
+            "root": "local-enabled-root",
+            "input": "local-enabled-input"
+          }
+        },
+        "styles": {
+          "$callback": "effective-disabled",
+          "whenTrue": {
+            "root": {
+              "color": "rgb(121,20,30)"
+            },
+            "input": {
+              "fontWeight": 600
+            }
+          },
+          "whenFalse": {
+            "root": {
+              "color": "rgb(21,110,30)"
+            },
+            "input": {
+              "fontWeight": 400
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "effective-disabled-false-semantic-callback",
+      "provider": {
+        "componentDisabled": true,
+        "input": {
+          "classNames": {
+            "$callback": "effective-disabled",
+            "whenTrue": {
+              "root": "provider-disabled-root",
+              "input": "provider-disabled-input"
+            },
+            "whenFalse": {
+              "root": "provider-enabled-root",
+              "input": "provider-enabled-input"
+            }
+          },
+          "styles": {
+            "$callback": "effective-disabled",
+            "whenTrue": {
+              "root": {
+                "color": "rgb(111,10,20)"
+              },
+              "input": {
+                "fontWeight": 600
+              }
+            },
+            "whenFalse": {
+              "root": {
+                "color": "rgb(11,100,20)"
+              },
+              "input": {
+                "fontWeight": 400
+              }
+            }
+          }
+        }
+      },
+      "input": {
+        "disabled": false,
+        "prefix": "P",
+        "suffix": "S",
+        "allowClear": true,
+        "showCount": true,
+        "classNames": {
+          "$callback": "effective-disabled",
+          "whenTrue": {
+            "root": "local-disabled-root",
+            "input": "local-disabled-input"
+          },
+          "whenFalse": {
+            "root": "local-enabled-root",
+            "input": "local-enabled-input"
+          }
+        },
+        "styles": {
+          "$callback": "effective-disabled",
+          "whenTrue": {
+            "root": {
+              "color": "rgb(121,20,30)"
+            },
+            "input": {
+              "fontWeight": 600
+            }
+          },
+          "whenFalse": {
+            "root": {
+              "color": "rgb(21,110,30)"
+            },
+            "input": {
+              "fontWeight": 400
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bare-bold-italic-host",
+      "hostStyle": {
+        "fontWeight": 700,
+        "fontStyle": "italic"
+      },
+      "input": {}
+    },
+    {
+      "id": "bare-bold-italic-host-ordinary-root-font",
+      "hostStyle": {
+        "fontWeight": 700,
+        "fontStyle": "italic"
+      },
+      "input": {
+        "style": {
+          "fontFamily": "Georgia",
+          "lineHeight": "40px"
+        }
+      }
+    },
+    {
+      "id": "affix-bold-italic-host",
+      "hostStyle": {
+        "fontWeight": 700,
+        "fontStyle": "italic"
+      },
+      "input": {
+        "prefix": "P",
+        "suffix": "S"
+      }
+    },
+    {
+      "id": "affix-bold-italic-host-ordinary-root-font",
+      "hostStyle": {
+        "fontWeight": 700,
+        "fontStyle": "italic"
+      },
+      "input": {
+        "prefix": "P",
+        "suffix": "S",
+        "style": {
+          "fontFamily": "Georgia",
+          "lineHeight": "40px"
+        }
+      }
+    }
+  ]
+}

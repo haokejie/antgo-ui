@@ -1,0 +1,43 @@
+package popconfirm
+
+templ sources(id string,v bodyView) {
+ <template data-antgo-popover-source="title" data-antgo-popover-owner={id}></template>
+ <template data-antgo-popover-source="content" data-antgo-popover-owner={id}>@body(v)</template>
+}
+
+templ body(v bodyView) {
+ <div class={v.Prefix+"-inner-content"} data-antgo-popconfirm-owner={v.ID}>
+  <div class={v.Prefix+"-message"}>@messageIcon(v)@messageText(v)</div>
+  <div class={v.Prefix+"-buttons"}>@cancel(v)@v.Ok</div>
+ </div>
+}
+
+templ messageIcon(v bodyView) {
+ if v.Icon.Truthy() {
+  <span class={class(v,v.Prefix+"-message-icon","confirmIcon")} data-antgo-popconfirm-baseclass={v.Prefix+"-message-icon"} data-antgo-semantic-part="confirmIcon" data-antgo-semantic-part-owner={v.ID}>@node(v.Icon)</span>
+ } else if v.Icon.Kind() == "number" && v.Icon.NumberValue() == 0 {
+  @node(v.Icon)
+ }
+}
+
+templ messageText(v bodyView) {
+ <div class={v.Prefix+"-message-text"}>@title(v)@description(v)</div>
+}
+
+templ title(v bodyView) {
+ if v.Title.Renderable() {
+  <div class={class(v,v.Prefix+"-title","confirmTitle")} data-antgo-popconfirm-baseclass={v.Prefix+"-title"} data-antgo-semantic-part="confirmTitle" data-antgo-semantic-part-owner={v.ID}>@node(v.Title)</div>
+ }
+}
+
+templ description(v bodyView) {
+ if v.Description.Renderable() {
+  <div class={class(v,v.Prefix+"-description","confirmContent")} data-antgo-popconfirm-baseclass={v.Prefix+"-description"} data-antgo-semantic-part="confirmContent" data-antgo-semantic-part-owner={v.ID}>@node(v.Description)</div>
+ }
+}
+
+templ cancel(v bodyView) {
+ if v.ShowCancel {
+  @v.Cancel
+ }
+}

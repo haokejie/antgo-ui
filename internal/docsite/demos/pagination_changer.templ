@@ -1,0 +1,12 @@
+package demos
+
+import "github.com/haokejie/antgo-ui/components/pagination"
+import "fmt"
+
+templ nativePageSize(info pagination.SizeChangerInfo) {
+ <select {info.Attributes...}>
+  for _,size:=range info.Options {
+   <option value={fmt.Sprint(size)} selected?={size==info.Value}>{fmt.Sprintf("每页 %g 条",size)}</option>
+  }
+ </select>
+}

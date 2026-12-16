@@ -1,0 +1,14 @@
+package demos
+
+templ themePanelTemplate(id,title,scope string,content templ.Component) {
+ <div id={id} class="theme-panel" data-antgo-theme={scope}>
+  <strong>{title}</strong>
+  <div class="theme-controls">@content</div>
+ </div>
+}
+templ themeRegionBodyTemplate(version string,content templ.Component) {
+ <div class="theme-region-body">
+  <p id="theme-region-label">{ "当前版本："+version }</p>
+  @content
+ </div>
+}

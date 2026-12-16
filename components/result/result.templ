@@ -1,0 +1,25 @@
+package result
+import "github.com/haokejie/antgo-ui/internal/contents"
+import "github.com/haokejie/antgo-ui/internal/protocol"
+
+templ template(v view) {
+ <div id={v.ID} class={v.CSSVar,v.Classes} data-antgo-component="result" data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="static" data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Classes} data-antgo-reset="false" {v.Props.Attrs...}>
+  if v.HasIcon {
+   <div class={v.Prefix+"-icon",templ.KV(v.Prefix+"-image",v.Image),v.Semantics.ClassNames["icon"]} data-antgo-semantic-part="icon" data-antgo-semantic-part-owner={v.ID}>@v.Icon</div>
+  }
+  if v.Props.Title.Renderable() {
+   <div class={v.Prefix+"-title",v.Semantics.ClassNames["title"]} data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Props.Title,nil)</div>
+  }
+  if v.Props.SubTitle.Renderable() {
+   <div class={v.Prefix+"-subtitle",v.Semantics.ClassNames["subTitle"]} data-antgo-semantic-part="subTitle" data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Props.SubTitle,nil)</div>
+  }
+  if v.Props.Extra.Renderable() {
+   <div class={v.Prefix+"-extra",v.Semantics.ClassNames["extra"]} data-antgo-semantic-part="extra" data-antgo-semantic-part-owner={v.ID}>@contents.Render(v.Props.Extra,nil)</div>
+  }
+  @v.Body
+ </div>
+}
+
+templ bodyTemplate(id string,prefix string,selected protocol.SemanticState,body templ.Component){
+ <div class={prefix+"-body",selected.ClassNames["body"]} data-antgo-semantic-part="body" data-antgo-semantic-part-owner={id}>@body</div>
+}

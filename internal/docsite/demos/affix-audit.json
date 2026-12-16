@@ -1,0 +1,161 @@
+{
+  "profiles": [
+    {
+      "id": "default",
+      "target": "window"
+    },
+    {
+      "id": "top",
+      "target": "window",
+      "offsetTop": 24
+    },
+    {
+      "id": "negative",
+      "target": "window",
+      "offsetTop": -12.5
+    },
+    {
+      "id": "fraction",
+      "target": "window",
+      "offsetTop": 0.25
+    },
+    {
+      "id": "bottom",
+      "target": "window",
+      "offsetBottom": 10.5
+    },
+    {
+      "id": "both",
+      "target": "window",
+      "offsetTop": 20,
+      "offsetBottom": 12
+    },
+    {
+      "id": "element",
+      "target": "element",
+      "offsetTop": 0
+    },
+    {
+      "id": "element-bottom",
+      "target": "element",
+      "offsetBottom": 5.5
+    },
+    {
+      "id": "null",
+      "target": "null",
+      "offsetTop": 8
+    },
+    {
+      "id": "provider-target",
+      "target": "inherit",
+      "offsetTop": 8
+    },
+    {
+      "id": "provider-window",
+      "target": "window",
+      "providerTarget": "element",
+      "offsetTop": 8
+    },
+    {
+      "id": "provider-null",
+      "target": "null",
+      "providerTarget": "element",
+      "offsetTop": 8
+    },
+    {
+      "id": "custom-prefix",
+      "target": "element",
+      "offsetTop": 3,
+      "prefix": "audit-affix",
+      "rootClass": "native-root",
+      "outerClass": "native-outer",
+      "variablePrefix": "audit",
+      "variableKey": "affix-audit"
+    },
+    {
+      "id": "dark",
+      "target": "element",
+      "offsetTop": 4,
+      "mode": "dark"
+    },
+    {
+      "id": "compact",
+      "target": "element",
+      "offsetTop": 4,
+      "mode": "compact"
+    },
+    {
+      "id": "dark-compact",
+      "target": "element",
+      "offsetTop": 4,
+      "mode": "dark-compact"
+    },
+    {
+      "id": "custom-token",
+      "target": "element",
+      "offsetTop": 4,
+      "token": {
+        "fontFamily": "serif",
+        "fontSize": 21,
+        "zIndexBase": 37
+      },
+      "componentToken": {
+        "zIndexPopup": 123
+      }
+    },
+    {
+      "id": "nohash",
+      "target": "element",
+      "offsetTop": 4,
+      "hashed": false
+    },
+    {
+      "id": "zero",
+      "target": "element",
+      "offsetTop": 4,
+      "zeroRuntime": true
+    },
+    {
+      "id": "zero-static",
+      "target": "element",
+      "offsetTop": 4,
+      "zeroRuntime": true,
+      "staticStyle": true
+    },
+    {
+      "id": "provider-style",
+      "target": "element",
+      "offsetTop": 4,
+      "providerClass": "context-outer",
+      "providerStyle": {
+        "margin": "11px",
+        "padding": "7px",
+        "background": "red"
+      },
+      "outerStyle": {
+        "background-color": "",
+        "padding-left": "",
+        "padding": "7px"
+      }
+    },
+    {
+      "id": "root-class",
+      "target": "element",
+      "offsetTop": 4,
+      "rootClass": "native-root"
+    },
+    {
+      "id": "raw-prefix-outer",
+      "target": "element",
+      "offsetTop": 4,
+      "hashed": false,
+      "outerClass": "ant-affix"
+    },
+    {
+      "id": "rtl",
+      "target": "element",
+      "offsetTop": 4,
+      "direction": "rtl"
+    }
+  ]
+}

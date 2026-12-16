@@ -1,0 +1,22 @@
+package badge
+
+templ template(v view) {
+ if v.Kind=="ribbon" {
+  <div id={v.ID} class={v.CSSVar,v.Classes,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-component="badge" data-antgo-badge-kind="ribbon" data-antgo-badge-base={v.Base} data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} data-antgo-reset="false" {v.Attrs...}>
+   @v.Body
+   @v.Indicator
+  </div>
+ } else {
+  <span id={v.ID} class={v.CSSVar,v.Classes,v.Hash} data-antgo-css-var={v.CSSVar} data-antgo-structural-hash={v.Hash} data-antgo-css-var-user={templ.Classes(v.Classes,v.Hash).String()} data-antgo-component="badge" data-antgo-badge-kind="badge" data-antgo-badge-base={v.Base} data-antgo-state-key={v.StateKey} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State} data-antgo-reset="false" {v.Attrs...}>
+   if !v.Status {
+    @v.Body
+   }
+   @v.Indicator
+   if v.TextVisible {
+    <span class={v.Prefix+"-status-text"} data-antgo-semantic-part="text" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">@v.Text</span>
+   }
+   <template data-antgo-badge-source={v.ID}>@v.Source</template>
+   <template data-antgo-badge-text={v.ID}>@v.Text</template>
+  </span>
+ }
+}

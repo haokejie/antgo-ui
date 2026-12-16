@@ -1,0 +1,2772 @@
+{
+  "default": {
+    "id": "default",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    }
+  },
+  "title-omitted-uncontrolled": {
+    "id": "title-omitted-uncontrolled",
+    "props": {}
+  },
+  "title-omitted-default-open": {
+    "id": "title-omitted-default-open",
+    "props": {
+      "defaultOpen": true
+    }
+  },
+  "title-omitted-controlled-open": {
+    "id": "title-omitted-controlled-open",
+    "props": {
+      "open": true
+    }
+  },
+  "title-omitted-controlled-closed": {
+    "id": "title-omitted-controlled-closed",
+    "props": {
+      "open": false
+    }
+  },
+  "title-undefined-uncontrolled": {
+    "id": "title-undefined-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "undefined"
+      }
+    }
+  },
+  "title-undefined-default-open": {
+    "id": "title-undefined-default-open",
+    "props": {
+      "title": {
+        "kind": "undefined"
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-undefined-controlled-open": {
+    "id": "title-undefined-controlled-open",
+    "props": {
+      "title": {
+        "kind": "undefined"
+      },
+      "open": true
+    }
+  },
+  "title-undefined-controlled-closed": {
+    "id": "title-undefined-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "undefined"
+      },
+      "open": false
+    }
+  },
+  "title-null-uncontrolled": {
+    "id": "title-null-uncontrolled",
+    "props": {
+      "title": null
+    }
+  },
+  "title-null-default-open": {
+    "id": "title-null-default-open",
+    "props": {
+      "title": null,
+      "defaultOpen": true
+    }
+  },
+  "title-null-controlled-open": {
+    "id": "title-null-controlled-open",
+    "props": {
+      "title": null,
+      "open": true
+    }
+  },
+  "title-null-controlled-closed": {
+    "id": "title-null-controlled-closed",
+    "props": {
+      "title": null,
+      "open": false
+    }
+  },
+  "title-false-uncontrolled": {
+    "id": "title-false-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "bool",
+        "value": false
+      }
+    }
+  },
+  "title-false-default-open": {
+    "id": "title-false-default-open",
+    "props": {
+      "title": {
+        "kind": "bool",
+        "value": false
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-false-controlled-open": {
+    "id": "title-false-controlled-open",
+    "props": {
+      "title": {
+        "kind": "bool",
+        "value": false
+      },
+      "open": true
+    }
+  },
+  "title-false-controlled-closed": {
+    "id": "title-false-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "bool",
+        "value": false
+      },
+      "open": false
+    }
+  },
+  "title-true-uncontrolled": {
+    "id": "title-true-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "bool",
+        "value": true
+      }
+    }
+  },
+  "title-true-default-open": {
+    "id": "title-true-default-open",
+    "props": {
+      "title": {
+        "kind": "bool",
+        "value": true
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-true-controlled-open": {
+    "id": "title-true-controlled-open",
+    "props": {
+      "title": {
+        "kind": "bool",
+        "value": true
+      },
+      "open": true
+    }
+  },
+  "title-true-controlled-closed": {
+    "id": "title-true-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "bool",
+        "value": true
+      },
+      "open": false
+    }
+  },
+  "title-zero-uncontrolled": {
+    "id": "title-zero-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      }
+    }
+  },
+  "title-zero-default-open": {
+    "id": "title-zero-default-open",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-zero-controlled-open": {
+    "id": "title-zero-controlled-open",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      },
+      "open": true
+    }
+  },
+  "title-zero-controlled-closed": {
+    "id": "title-zero-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      },
+      "open": false
+    }
+  },
+  "title-empty-uncontrolled": {
+    "id": "title-empty-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": ""
+      }
+    }
+  },
+  "title-empty-default-open": {
+    "id": "title-empty-default-open",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": ""
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-empty-controlled-open": {
+    "id": "title-empty-controlled-open",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": ""
+      },
+      "open": true
+    }
+  },
+  "title-empty-controlled-closed": {
+    "id": "title-empty-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": ""
+      },
+      "open": false
+    }
+  },
+  "title-text-uncontrolled": {
+    "id": "title-text-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      }
+    }
+  },
+  "title-text-default-open": {
+    "id": "title-text-default-open",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-text-controlled-open": {
+    "id": "title-text-controlled-open",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    }
+  },
+  "title-text-controlled-closed": {
+    "id": "title-text-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": false
+    }
+  },
+  "title-fragment-uncontrolled": {
+    "id": "title-fragment-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "fragment"
+      }
+    }
+  },
+  "title-fragment-default-open": {
+    "id": "title-fragment-default-open",
+    "props": {
+      "title": {
+        "kind": "fragment"
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-fragment-controlled-open": {
+    "id": "title-fragment-controlled-open",
+    "props": {
+      "title": {
+        "kind": "fragment"
+      },
+      "open": true
+    }
+  },
+  "title-fragment-controlled-closed": {
+    "id": "title-fragment-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "fragment"
+      },
+      "open": false
+    }
+  },
+  "title-element-uncontrolled": {
+    "id": "title-element-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "element",
+        "text": "Native content"
+      }
+    }
+  },
+  "title-element-default-open": {
+    "id": "title-element-default-open",
+    "props": {
+      "title": {
+        "kind": "element",
+        "text": "Native content"
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-element-controlled-open": {
+    "id": "title-element-controlled-open",
+    "props": {
+      "title": {
+        "kind": "element",
+        "text": "Native content"
+      },
+      "open": true
+    }
+  },
+  "title-element-controlled-closed": {
+    "id": "title-element-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "element",
+        "text": "Native content"
+      },
+      "open": false
+    }
+  },
+  "title-input-uncontrolled": {
+    "id": "title-input-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "input"
+      }
+    }
+  },
+  "title-input-default-open": {
+    "id": "title-input-default-open",
+    "props": {
+      "title": {
+        "kind": "input"
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-input-controlled-open": {
+    "id": "title-input-controlled-open",
+    "props": {
+      "title": {
+        "kind": "input"
+      },
+      "open": true
+    }
+  },
+  "title-input-controlled-closed": {
+    "id": "title-input-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "input"
+      },
+      "open": false
+    }
+  },
+  "title-fn-empty-uncontrolled": {
+    "id": "title-fn-empty-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "function",
+        "value": null
+      }
+    }
+  },
+  "title-fn-empty-default-open": {
+    "id": "title-fn-empty-default-open",
+    "props": {
+      "title": {
+        "kind": "function",
+        "value": null
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-fn-empty-controlled-open": {
+    "id": "title-fn-empty-controlled-open",
+    "props": {
+      "title": {
+        "kind": "function",
+        "value": null
+      },
+      "open": true
+    }
+  },
+  "title-fn-empty-controlled-closed": {
+    "id": "title-fn-empty-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "function",
+        "value": null
+      },
+      "open": false
+    }
+  },
+  "title-fn-zero-uncontrolled": {
+    "id": "title-fn-zero-uncontrolled",
+    "props": {
+      "title": {
+        "kind": "function",
+        "value": {
+          "kind": "number",
+          "value": 0
+        }
+      }
+    }
+  },
+  "title-fn-zero-default-open": {
+    "id": "title-fn-zero-default-open",
+    "props": {
+      "title": {
+        "kind": "function",
+        "value": {
+          "kind": "number",
+          "value": 0
+        }
+      },
+      "defaultOpen": true
+    }
+  },
+  "title-fn-zero-controlled-open": {
+    "id": "title-fn-zero-controlled-open",
+    "props": {
+      "title": {
+        "kind": "function",
+        "value": {
+          "kind": "number",
+          "value": 0
+        }
+      },
+      "open": true
+    }
+  },
+  "title-fn-zero-controlled-closed": {
+    "id": "title-fn-zero-controlled-closed",
+    "props": {
+      "title": {
+        "kind": "function",
+        "value": {
+          "kind": "number",
+          "value": 0
+        }
+      },
+      "open": false
+    }
+  },
+  "overlay-zero": {
+    "id": "overlay-zero",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "overlay": {
+        "kind": "number",
+        "value": 0
+      }
+    }
+  },
+  "title-zero-overlay-zero": {
+    "id": "title-zero-overlay-zero",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      },
+      "open": true,
+      "overlay": {
+        "kind": "number",
+        "value": 0
+      }
+    }
+  },
+  "overlay-text": {
+    "id": "overlay-text",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "overlay": {
+        "kind": "text",
+        "value": "Overlay text"
+      }
+    }
+  },
+  "title-zero-overlay-text": {
+    "id": "title-zero-overlay-text",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      },
+      "open": true,
+      "overlay": {
+        "kind": "text",
+        "value": "Overlay text"
+      }
+    }
+  },
+  "overlay-false": {
+    "id": "overlay-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "overlay": {
+        "kind": "bool",
+        "value": false
+      }
+    }
+  },
+  "title-zero-overlay-false": {
+    "id": "title-zero-overlay-false",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      },
+      "open": true,
+      "overlay": {
+        "kind": "bool",
+        "value": false
+      }
+    }
+  },
+  "overlay-empty": {
+    "id": "overlay-empty",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "overlay": {
+        "kind": "text",
+        "value": ""
+      }
+    }
+  },
+  "title-zero-overlay-empty": {
+    "id": "title-zero-overlay-empty",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      },
+      "open": true,
+      "overlay": {
+        "kind": "text",
+        "value": ""
+      }
+    }
+  },
+  "overlay-fragment": {
+    "id": "overlay-fragment",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "overlay": {
+        "kind": "fragment"
+      }
+    }
+  },
+  "title-zero-overlay-fragment": {
+    "id": "title-zero-overlay-fragment",
+    "props": {
+      "title": {
+        "kind": "number",
+        "value": 0
+      },
+      "open": true,
+      "overlay": {
+        "kind": "fragment"
+      }
+    }
+  },
+  "placement-top": {
+    "id": "placement-top",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top"
+    }
+  },
+  "placement-bottom": {
+    "id": "placement-bottom",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "bottom"
+    }
+  },
+  "placement-left": {
+    "id": "placement-left",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "left"
+    }
+  },
+  "placement-right": {
+    "id": "placement-right",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "right"
+    }
+  },
+  "placement-topLeft": {
+    "id": "placement-topLeft",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topLeft"
+    }
+  },
+  "placement-topRight": {
+    "id": "placement-topRight",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topRight"
+    }
+  },
+  "placement-bottomLeft": {
+    "id": "placement-bottomLeft",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "bottomLeft"
+    }
+  },
+  "placement-bottomRight": {
+    "id": "placement-bottomRight",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "bottomRight"
+    }
+  },
+  "placement-leftTop": {
+    "id": "placement-leftTop",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "leftTop"
+    }
+  },
+  "placement-leftBottom": {
+    "id": "placement-leftBottom",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "leftBottom"
+    }
+  },
+  "placement-rightTop": {
+    "id": "placement-rightTop",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "rightTop"
+    }
+  },
+  "placement-rightBottom": {
+    "id": "placement-rightBottom",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "rightBottom"
+    }
+  },
+  "center-arrow-topLeft": {
+    "id": "center-arrow-topLeft",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topLeft",
+      "arrow": {
+        "pointAtCenter": true
+      }
+    }
+  },
+  "center-arrow-bottomRight": {
+    "id": "center-arrow-bottomRight",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "bottomRight",
+      "arrow": {
+        "pointAtCenter": true
+      }
+    }
+  },
+  "center-arrow-leftTop": {
+    "id": "center-arrow-leftTop",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "leftTop",
+      "arrow": {
+        "pointAtCenter": true
+      }
+    }
+  },
+  "center-arrow-rightBottom": {
+    "id": "center-arrow-rightBottom",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "rightBottom",
+      "arrow": {
+        "pointAtCenter": true
+      }
+    }
+  },
+  "arrow-false": {
+    "id": "arrow-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "arrow": false
+    }
+  },
+  "arrow-true": {
+    "id": "arrow-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "arrow": true
+    }
+  },
+  "arrow-{}": {
+    "id": "arrow-{}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "arrow": {}
+    }
+  },
+  "arrow-{'pointatcenter'false}": {
+    "id": "arrow-{'pointatcenter'false}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "arrow": {
+        "pointAtCenter": false
+      }
+    }
+  },
+  "color-pink": {
+    "id": "color-pink",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "pink"
+    }
+  },
+  "color-red": {
+    "id": "color-red",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "red"
+    }
+  },
+  "color-yellow": {
+    "id": "color-yellow",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "yellow"
+    }
+  },
+  "color-orange": {
+    "id": "color-orange",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "orange"
+    }
+  },
+  "color-cyan": {
+    "id": "color-cyan",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "cyan"
+    }
+  },
+  "color-green": {
+    "id": "color-green",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "green"
+    }
+  },
+  "color-blue": {
+    "id": "color-blue",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "blue"
+    }
+  },
+  "color-purple": {
+    "id": "color-purple",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "purple"
+    }
+  },
+  "color-geekblue": {
+    "id": "color-geekblue",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "geekblue"
+    }
+  },
+  "color-magenta": {
+    "id": "color-magenta",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "magenta"
+    }
+  },
+  "color-volcano": {
+    "id": "color-volcano",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "volcano"
+    }
+  },
+  "color-gold": {
+    "id": "color-gold",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "gold"
+    }
+  },
+  "color-lime": {
+    "id": "color-lime",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "lime"
+    }
+  },
+  "color-#123456": {
+    "id": "color-#123456",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "#123456"
+    }
+  },
+  "color-#ffffff": {
+    "id": "color-#ffffff",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "#ffffff"
+    }
+  },
+  "color-rgba(200, 10, 20, 0.3)": {
+    "id": "color-rgba(200, 10, 20, 0.3)",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "rgba(200, 10, 20, 0.3)"
+    }
+  },
+  "color-transparent": {
+    "id": "color-transparent",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "transparent"
+    }
+  },
+  "color-var(--native-color)": {
+    "id": "color-var(--native-color)",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "var(--native-color)"
+    }
+  },
+  "container-host": {
+    "id": "container-host",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "container": "host"
+  },
+  "container-custom": {
+    "id": "container-custom",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "container": "custom"
+  },
+  "container-inline": {
+    "id": "container-inline",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "container": "inline"
+  },
+  "root-ordinary-ignored": {
+    "id": "root-ordinary-ignored",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "className": "ordinary-tooltip-class",
+      "style": {
+        "fontSize": 41,
+        "backgroundColor": "red"
+      },
+      "rootClassName": "root-only"
+    },
+    "child": {
+      "kind": "span",
+      "attrs": {
+        "className": "original-trigger"
+      },
+      "style": {
+        "color": "blue",
+        "fontSize": 23
+      }
+    }
+  },
+  "semantic": {
+    "id": "semantic",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "classNames": {
+        "root": "local-root",
+        "container": "local-container",
+        "arrow": "local-arrow"
+      },
+      "styles": {
+        "root": {
+          "fontSize": 18,
+          "padding": 3
+        },
+        "container": {
+          "backgroundColor": "rgb(11, 22, 33)",
+          "color": "rgb(240, 230, 220)",
+          "padding": 9
+        },
+        "arrow": {
+          "background": "red"
+        }
+      }
+    }
+  },
+  "semantic-priority": {
+    "id": "semantic-priority",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "styles": {
+        "root": {
+          "color": "green",
+          "fontSize": 21
+        },
+        "container": {
+          "backgroundColor": "green",
+          "color": "green"
+        }
+      },
+      "overlayStyle": {
+        "fontSize": 31
+      },
+      "overlayInnerStyle": {
+        "background": "blue",
+        "color": "blue"
+      },
+      "color": "#ffffff"
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "style": {
+            "fontSize": 19,
+            "color": "red"
+          },
+          "styles": {
+            "root": {
+              "fontSize": 17
+            },
+            "container": {
+              "backgroundColor": "red",
+              "color": "red"
+            }
+          },
+          "className": "provider-popup"
+        }
+      }
+    ]
+  },
+  "provider": {
+    "id": "provider",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "className": "provider-popup",
+          "style": {
+            "fontSize": 19
+          },
+          "classNames": {
+            "root": "provider-root",
+            "container": "provider-container",
+            "arrow": "provider-arrow"
+          },
+          "styles": {
+            "container": {
+              "fontWeight": 700
+            }
+          },
+          "arrow": false,
+          "trigger": "click",
+          "mouseEnterDelay": 0.2,
+          "mouseLeaveDelay": 0.3
+        }
+      }
+    ]
+  },
+  "provider-empty-clear": {
+    "id": "provider-empty-clear",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "className": "provider-popup",
+          "style": {
+            "fontSize": 19
+          },
+          "arrow": false,
+          "trigger": "click"
+        }
+      },
+      {
+        "tooltip": {}
+      }
+    ]
+  },
+  "provider-local-arrow": {
+    "id": "provider-local-arrow",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "arrow": true
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "arrow": false
+        }
+      }
+    ]
+  },
+  "semantic-function": {
+    "id": "semantic-function",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "semanticFn": true
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "semanticFn": true
+        }
+      }
+    ]
+  },
+  "child-span": {
+    "id": "child-span",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "span"
+    }
+  },
+  "child-button": {
+    "id": "child-button",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "button"
+    }
+  },
+  "child-input": {
+    "id": "child-input",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "input"
+    }
+  },
+  "child-fragment": {
+    "id": "child-fragment",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "fragment",
+      "children": [
+        {
+          "kind": "text",
+          "value": "Fragment child"
+        }
+      ]
+    }
+  },
+  "child-text": {
+    "id": "child-text",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "text",
+      "value": "Primitive child"
+    }
+  },
+  "child-zero": {
+    "id": "child-zero",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "number",
+      "value": 0
+    }
+  },
+  "child-null": {
+    "id": "child-null",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "null"
+    }
+  },
+  "child-false": {
+    "id": "child-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "bool",
+      "value": false
+    }
+  },
+  "disabled-native-button": {
+    "id": "disabled-native-button",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "button",
+      "disabled": true
+    }
+  },
+  "disabled-tooltip": {
+    "id": "disabled-tooltip",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "disabled": true
+    }
+  },
+  "existing-aria": {
+    "id": "existing-aria",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "child": {
+      "kind": "span",
+      "attrs": {
+        "aria-describedby": "prior-description"
+      }
+    }
+  },
+  "open-class": {
+    "id": "open-class",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "openClassName": "custom-open"
+    }
+  },
+  "custom-prefix": {
+    "id": "custom-prefix",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "prefixCls": "custom-tip"
+    }
+  },
+  "custom-ant-prefix": {
+    "id": "custom-ant-prefix",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "antPrefix": "custom"
+  },
+  "rtl": {
+    "id": "rtl",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "direction": "rtl"
+  },
+  "rtl-topLeft": {
+    "id": "rtl-topLeft",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topLeft"
+    },
+    "direction": "rtl"
+  },
+  "rtl-rightTop": {
+    "id": "rtl-rightTop",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "rightTop"
+    },
+    "direction": "rtl"
+  },
+  "z-index": {
+    "id": "z-index",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "zIndex": 1234
+    }
+  },
+  "token": {
+    "id": "token",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "theme": {
+      "token": {
+        "fontSize": 19,
+        "lineHeight": 2,
+        "borderRadius": 12,
+        "sizePopupArrow": 12,
+        "paddingSM": 16,
+        "paddingXS": 12,
+        "controlHeight": 40,
+        "colorBgSpotlight": "#345678",
+        "colorTextLightSolid": "#ffeecc"
+      },
+      "components": {
+        "Tooltip": {
+          "token": {
+            "maxWidth": 180,
+            "zIndexPopup": 1500
+          }
+        }
+      }
+    }
+  },
+  "no-motion": {
+    "id": "no-motion",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "theme": {
+      "token": {
+        "motion": false
+      }
+    }
+  },
+  "dark-default": {
+    "id": "dark-default",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-placement-left": {
+    "id": "dark-placement-left",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "left"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-color-#123456": {
+    "id": "dark-color-#123456",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-semantic": {
+    "id": "dark-semantic",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "classNames": {
+        "root": "local-root",
+        "container": "local-container",
+        "arrow": "local-arrow"
+      },
+      "styles": {
+        "root": {
+          "fontSize": 18,
+          "padding": 3
+        },
+        "container": {
+          "backgroundColor": "rgb(11, 22, 33)",
+          "color": "rgb(240, 230, 220)",
+          "padding": 9
+        },
+        "arrow": {
+          "background": "red"
+        }
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-provider": {
+    "id": "dark-provider",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "className": "provider-popup",
+          "style": {
+            "fontSize": 19
+          },
+          "classNames": {
+            "root": "provider-root",
+            "container": "provider-container",
+            "arrow": "provider-arrow"
+          },
+          "styles": {
+            "container": {
+              "fontWeight": 700
+            }
+          },
+          "arrow": false,
+          "trigger": "click",
+          "mouseEnterDelay": 0.2,
+          "mouseLeaveDelay": 0.3
+        }
+      }
+    ],
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-token": {
+    "id": "dark-token",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "theme": {
+      "token": {
+        "fontSize": 19,
+        "lineHeight": 2,
+        "borderRadius": 12,
+        "sizePopupArrow": 12,
+        "paddingSM": 16,
+        "paddingXS": 12,
+        "controlHeight": 40,
+        "colorBgSpotlight": "#345678",
+        "colorTextLightSolid": "#ffeecc"
+      },
+      "components": {
+        "Tooltip": {
+          "token": {
+            "maxWidth": 180,
+            "zIndexPopup": 1500
+          }
+        }
+      },
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "dark-custom-prefix": {
+    "id": "dark-custom-prefix",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "prefixCls": "custom-tip"
+    },
+    "theme": {
+      "algorithm": [
+        "dark"
+      ]
+    }
+  },
+  "compact-default": {
+    "id": "compact-default",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-placement-left": {
+    "id": "compact-placement-left",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "left"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-color-#123456": {
+    "id": "compact-color-#123456",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "#123456"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-semantic": {
+    "id": "compact-semantic",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "classNames": {
+        "root": "local-root",
+        "container": "local-container",
+        "arrow": "local-arrow"
+      },
+      "styles": {
+        "root": {
+          "fontSize": 18,
+          "padding": 3
+        },
+        "container": {
+          "backgroundColor": "rgb(11, 22, 33)",
+          "color": "rgb(240, 230, 220)",
+          "padding": 9
+        },
+        "arrow": {
+          "background": "red"
+        }
+      }
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-provider": {
+    "id": "compact-provider",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "className": "provider-popup",
+          "style": {
+            "fontSize": 19
+          },
+          "classNames": {
+            "root": "provider-root",
+            "container": "provider-container",
+            "arrow": "provider-arrow"
+          },
+          "styles": {
+            "container": {
+              "fontWeight": 700
+            }
+          },
+          "arrow": false,
+          "trigger": "click",
+          "mouseEnterDelay": 0.2,
+          "mouseLeaveDelay": 0.3
+        }
+      }
+    ],
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-token": {
+    "id": "compact-token",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "theme": {
+      "token": {
+        "fontSize": 19,
+        "lineHeight": 2,
+        "borderRadius": 12,
+        "sizePopupArrow": 12,
+        "paddingSM": 16,
+        "paddingXS": 12,
+        "controlHeight": 40,
+        "colorBgSpotlight": "#345678",
+        "colorTextLightSolid": "#ffeecc"
+      },
+      "components": {
+        "Tooltip": {
+          "token": {
+            "maxWidth": 180,
+            "zIndexPopup": 1500
+          }
+        }
+      },
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "compact-custom-prefix": {
+    "id": "compact-custom-prefix",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "prefixCls": "custom-tip"
+    },
+    "theme": {
+      "algorithm": [
+        "compact"
+      ]
+    }
+  },
+  "extra-color-blue-inverse": {
+    "id": "extra-color-blue-inverse",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "blue-inverse"
+    }
+  },
+  "extra-color-red-inverse": {
+    "id": "extra-color-red-inverse",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "red-inverse"
+    }
+  },
+  "extra-color-pink-inverse": {
+    "id": "extra-color-pink-inverse",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "pink-inverse"
+    }
+  },
+  "extra-color-success": {
+    "id": "extra-color-success",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "success"
+    }
+  },
+  "extra-color-not-a-color": {
+    "id": "extra-color-not-a-color",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "color": "not-a-color"
+    }
+  },
+  "extra-arrow-provider-center-local-true": {
+    "id": "extra-arrow-provider-center-local-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topLeft",
+      "arrow": true
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "arrow": {
+            "pointAtCenter": true
+          }
+        }
+      }
+    ]
+  },
+  "extra-arrow-provider-false-local-point": {
+    "id": "extra-arrow-provider-false-local-point",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topLeft",
+      "arrow": {
+        "pointAtCenter": true
+      }
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "arrow": false
+        }
+      }
+    ]
+  },
+  "extra-container-context-empty-tooltip": {
+    "id": "extra-container-context-empty-tooltip",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "providers": [
+      {
+        "tooltip": {
+          "arrow": false
+        },
+        "container": "host"
+      },
+      {
+        "tooltip": {}
+      }
+    ]
+  },
+  "extra-component-global-overrides": {
+    "id": "extra-component-global-overrides",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "theme": {
+      "components": {
+        "Tooltip": {
+          "token": {
+            "fontSize": 21,
+            "lineHeight": 3,
+            "colorBgSpotlight": "#456789",
+            "controlHeight": 42,
+            "paddingSM": 18,
+            "paddingXS": 13,
+            "borderRadius": 11
+          }
+        }
+      }
+    }
+  },
+  "extra-deprecated-destroy-modern-false": {
+    "id": "extra-deprecated-destroy-modern-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "destroyOnHidden": false,
+      "destroyTooltipOnHide": true
+    }
+  },
+  "extra-title-nonempty-fragment": {
+    "id": "extra-title-nonempty-fragment",
+    "props": {
+      "title": {
+        "kind": "fragment",
+        "children": [
+          {
+            "kind": "text",
+            "value": "First "
+          },
+          {
+            "kind": "element",
+            "text": "Second"
+          }
+        ]
+      },
+      "open": true
+    }
+  },
+  "extra-builtin-placements": {
+    "id": "extra-builtin-placements",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "builtinPlacements": {
+        "top": {
+          "points": [
+            "tc",
+            "bc"
+          ],
+          "offset": [
+            11,
+            13
+          ],
+          "overflow": {
+            "adjustX": 0,
+            "adjustY": 0
+          }
+        }
+      }
+    }
+  },
+  "extra-align-empty-overflow": {
+    "id": "extra-align-empty-overflow",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "align": {
+        "overflow": {}
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 400,
+        "top": 4
+      }
+    }
+  },
+  "g:top-400-4-true": {
+    "id": "top-400-4-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": true
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 400,
+        "top": 4
+      }
+    }
+  },
+  "g:top-400-4-false": {
+    "id": "top-400-4-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": false
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 400,
+        "top": 4
+      }
+    }
+  },
+  "g:top-400-4-{\"adjustX\":0,\"adjustY\":0}": {
+    "id": "top-400-4-{\"adjustX\":0,\"adjustY\":0}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": {
+        "adjustX": 0,
+        "adjustY": 0
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 400,
+        "top": 4
+      }
+    }
+  },
+  "g:bottom-400-680-true": {
+    "id": "bottom-400-680-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "bottom",
+      "autoAdjustOverflow": true
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 400,
+        "top": 680
+      }
+    }
+  },
+  "g:bottom-400-680-false": {
+    "id": "bottom-400-680-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "bottom",
+      "autoAdjustOverflow": false
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 400,
+        "top": 680
+      }
+    }
+  },
+  "g:bottom-400-680-{\"adjustX\":0,\"adjustY\":0}": {
+    "id": "bottom-400-680-{\"adjustX\":0,\"adjustY\":0}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "bottom",
+      "autoAdjustOverflow": {
+        "adjustX": 0,
+        "adjustY": 0
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 400,
+        "top": 680
+      }
+    }
+  },
+  "g:left-4-300-true": {
+    "id": "left-4-300-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "left",
+      "autoAdjustOverflow": true
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:left-4-300-false": {
+    "id": "left-4-300-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "left",
+      "autoAdjustOverflow": false
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:left-4-300-{\"adjustX\":0,\"adjustY\":0}": {
+    "id": "left-4-300-{\"adjustX\":0,\"adjustY\":0}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "left",
+      "autoAdjustOverflow": {
+        "adjustX": 0,
+        "adjustY": 0
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:right-1176-300-true": {
+    "id": "right-1176-300-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "right",
+      "autoAdjustOverflow": true
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:right-1176-300-false": {
+    "id": "right-1176-300-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "right",
+      "autoAdjustOverflow": false
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:right-1176-300-{\"adjustX\":0,\"adjustY\":0}": {
+    "id": "right-1176-300-{\"adjustX\":0,\"adjustY\":0}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "right",
+      "autoAdjustOverflow": {
+        "adjustX": 0,
+        "adjustY": 0
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:top-4-300-true": {
+    "id": "top-4-300-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": true
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:top-4-300-false": {
+    "id": "top-4-300-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": false
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:top-4-300-{\"adjustX\":0,\"adjustY\":0}": {
+    "id": "top-4-300-{\"adjustX\":0,\"adjustY\":0}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": {
+        "adjustX": 0,
+        "adjustY": 0
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:top-1176-300-true": {
+    "id": "top-1176-300-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": true
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:top-1176-300-false": {
+    "id": "top-1176-300-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": false
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:top-1176-300-{\"adjustX\":0,\"adjustY\":0}": {
+    "id": "top-1176-300-{\"adjustX\":0,\"adjustY\":0}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top",
+      "autoAdjustOverflow": {
+        "adjustX": 0,
+        "adjustY": 0
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:topLeft-1176-300-true": {
+    "id": "topLeft-1176-300-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topLeft",
+      "autoAdjustOverflow": true
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:topLeft-1176-300-false": {
+    "id": "topLeft-1176-300-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topLeft",
+      "autoAdjustOverflow": false
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:topLeft-1176-300-{\"adjustX\":0,\"adjustY\":0}": {
+    "id": "topLeft-1176-300-{\"adjustX\":0,\"adjustY\":0}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topLeft",
+      "autoAdjustOverflow": {
+        "adjustX": 0,
+        "adjustY": 0
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 1176,
+        "top": 300
+      }
+    }
+  },
+  "g:topRight-4-300-true": {
+    "id": "topRight-4-300-true",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topRight",
+      "autoAdjustOverflow": true
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:topRight-4-300-false": {
+    "id": "topRight-4-300-false",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topRight",
+      "autoAdjustOverflow": false
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:topRight-4-300-{\"adjustX\":0,\"adjustY\":0}": {
+    "id": "topRight-4-300-{\"adjustX\":0,\"adjustY\":0}",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "topRight",
+      "autoAdjustOverflow": {
+        "adjustX": 0,
+        "adjustY": 0
+      }
+    },
+    "host": {
+      "left": 0,
+      "top": 0
+    },
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 4,
+        "top": 300
+      }
+    }
+  },
+  "g:align-percent-offset": {
+    "id": "align-percent-offset",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "align": {
+        "points": [
+          "tl",
+          "br"
+        ],
+        "offset": [
+          "10%",
+          "-25%"
+        ],
+        "targetOffset": [
+          5,
+          7
+        ]
+      }
+    }
+  },
+  "g:scaled-host-container": {
+    "id": "scaled-host-container",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true
+    },
+    "host": {
+      "transform": "scale(1.5)",
+      "transformOrigin": "0 0"
+    },
+    "container": "host"
+  },
+  "g:clipped-host": {
+    "id": "clipped-host",
+    "props": {
+      "title": {
+        "kind": "text",
+        "value": "Tooltip text"
+      },
+      "open": true,
+      "placement": "top"
+    },
+    "host": {
+      "overflow": "hidden"
+    },
+    "container": "host",
+    "child": {
+      "kind": "span",
+      "style": {
+        "left": 100,
+        "top": 4
+      }
+    }
+  }
+}

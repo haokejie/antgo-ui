@@ -1,0 +1,39 @@
+package demos
+
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/empty"
+import "github.com/haokejie/antgo-ui/content"
+import "github.com/haokejie/antgo-ui/option"
+
+templ emptyRegisteredImage(){
+ <span class="empty-custom-picture" data-empty-registered="true" aria-hidden="true">◇</span>
+}
+templ emptyCustomDescription(){
+ <span>暂无内容，<a href="/getting-started">开始创建</a></span>
+}
+templ emptyRTL(){
+ <div dir="rtl" class="empty-rtl-host">
+  @empty.New(empty.Props{ID:"empty-rtl-target",Image:empty.PresentedImageSimple(),Description:content.Text("لا توجد بيانات — 暂无内容")})
+ </div>
+}
+templ emptyHost(){
+ <div class="empty-host">
+  @empty.New(empty.Props{ID:"empty-host-default",Description:content.Text("宿主文本颜色")})
+  @empty.New(empty.Props{ID:"empty-host-simple",Image:empty.PresentedImageSimple()})
+ </div>
+}
+templ emptyPresence(){
+ <div class="empty-presence-grid">
+  @empty.New(empty.Props{ID:"empty-image-false",Image:content.Bool(false)})
+  @empty.New(empty.Props{ID:"empty-image-zero",Image:content.Number(0)})
+  @empty.New(empty.Props{ID:"empty-image-empty",Image:content.Text("")})
+  @empty.New(empty.Props{ID:"empty-description-false",Image:empty.PresentedImageSimple(),Description:content.Bool(false)})
+  @empty.New(empty.Props{ID:"empty-description-null",Image:empty.PresentedImageSimple(),Description:content.Null()})
+  @empty.New(empty.Props{ID:"empty-description-empty",Image:empty.PresentedImageSimple(),Description:content.Text("")})
+  @empty.New(empty.Props{ID:"empty-description-zero",Image:empty.PresentedImageSimple(),Description:content.Number(0)})
+  @empty.New(empty.Props{ID:"empty-description-true",Image:empty.PresentedImageSimple(),Description:content.Bool(true)})
+  @empty.New(empty.Props{ID:"empty-description-fragment",Image:empty.PresentedImageSimple(),Description:content.View(antgo.Group())})
+  @empty.New(empty.Props{ID:"empty-footer-fragment",Image:empty.PresentedImageSimple(),HasFooter:option.Some(true)}) {}
+  @empty.New(empty.Props{ID:"empty-footer-hidden",Image:empty.PresentedImageSimple(),HasFooter:option.Some(false)}) { 不应执行的隐藏内容 }
+ </div>
+}

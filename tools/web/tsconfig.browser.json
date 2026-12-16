@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noEmit": true,
+    "types": [],
+    "paths": {
+      "@rc-component/async-validator": [
+        "./node_modules/@rc-component/async-validator/lib/index.d.ts"
+      ],
+      "scroll-into-view-if-needed": ["./node_modules/scroll-into-view-if-needed/dist/index.d.ts"],
+      "@rc-component/async-validator/es/util": [
+        "./node_modules/@rc-component/async-validator/lib/util.d.ts"
+      ],
+      "unicode-segmenter/grapheme": ["./node_modules/unicode-segmenter/grapheme.d.ts"],
+      "@rc-component/qrcode/*": ["./node_modules/@rc-component/qrcode/*"],
+      "@rc-component/mini-decimal": ["./node_modules/@rc-component/mini-decimal/es/index.d.ts"],
+      "@rc-component/async-validator/es/rule/*": [
+        "./node_modules/@rc-component/async-validator/lib/rule/*"
+      ]
+    }
+  },
+  "include": ["../../internal/browser/**/*.ts", "../../components/**/*.ts"]
+}

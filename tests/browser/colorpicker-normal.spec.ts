@@ -1,0 +1,359 @@
+import { writeFile } from "node:fs/promises";
+import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+
+type Locator = ReturnType<Page["locator"]>;
+
+type Entry = {
+  path: string;
+  data: Record<string, unknown>;
+  finished: boolean;
+  status?: number;
+  body?: string;
+  failure?: string;
+};
+type NormalWindow = Window & { colorpickerNormal: { errors: string[]; csp: string[] } };
+async function drag(
+  page: Page,
+  target: Locator,
+  mobile: boolean,
+  start: [number, number],
+  end: [number, number],
+) {
+  await target.scrollIntoViewIfNeeded();
+  const box = await target.boundingBox();
+  if (!box) throw Error("missing actual color drag surface");
+  const point = (ratio: [number, number]) => ({
+    x: box.x + box.width * ratio[0],
+    y: box.y + box.height * ratio[1],
+  });
+  const from = point(start);
+  if (mobile) {
+    const session = await page.context().newCDPSession(page);
+    try {
+      await session.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ ...from, id: 1 }],
+      });
+      for (let i = 1; i <= 4; i++)
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchMove",
+          touchPoints: [
+            {
+              ...point([
+                start[0] + ((end[0] - start[0]) * i) / 4,
+                start[1] + ((end[1] - start[1]) * i) / 4,
+              ]),
+              id: 1,
+            },
+          ],
+        });
+      await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    } finally {
+      await session.detach();
+    }
+  } else {
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    for (let i = 1; i <= 4; i++) {
+      const p = point([
+        start[0] + ((end[0] - start[0]) * i) / 4,
+        start[1] + ((end[1] - start[1]) * i) / 4,
+      ]);
+      await page.mouse.move(p.x, p.y);
+    }
+    await page.mouse.up();
+    await page.mouse.move(10, 10);
+  }
+}
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  const mobile = viewport.width === 390;
+  test.describe(`ColorPicker normal ${viewport.width} development`, () => {
+    test.use({ viewport, hasTouch: mobile, isMobile: mobile, timezoneId: "UTC" });
+    test("six Go color demonstrations, actual drag/touch, gradient, typed Form and Region", async ({
+      page,
+    }) => {
+      test.setTimeout(45_000);
+      const errors: string[] = [],
+        ledger: Entry[] = [],
+        screenshots: string[] = [],
+        completed: string[] = [],
+        entries = new WeakMap<object, Entry>();
+      const picker = (name: string) => page.locator(`#colorpicker-normal-${name}`),
+        popup = (name: string) =>
+          page.locator(`.ant-popover.colorpicker-normal-${name}-owner:visible`);
+      const activate = async (locator: Locator) => {
+        if (mobile) await locator.tap();
+        else {
+          await locator.click();
+          await page.mouse.move(10, 10);
+        }
+      };
+      const open = async (name: string) => {
+        await activate(picker(name));
+        await expect(popup(name)).toHaveCount(1);
+        await expect(popup(name)).not.toHaveClass(/\bant-zoom-big-(?:appear|enter)(?:-[\w-]+)?\b/);
+        await expect(popup(name)).toHaveCSS("opacity", "1");
+      };
+      const close = async (name: string) => {
+        await activate(picker(name));
+        const retained = page.locator(`.ant-popover.colorpicker-normal-${name}-owner`);
+        await expect(retained).toHaveCount(1);
+        await expect(retained).not.toBeVisible();
+        await expect(retained).toHaveClass(/ant-popover-hidden/);
+      };
+      const snapshot = async (name: string) => {
+        await page.locator(`#colorpicker-${name}`).scrollIntoViewIfNeeded();
+        await expect(page.locator(`#colorpicker-${name} h3`)).toBeInViewport();
+        const filename = test.info().outputPath(`colorpicker-${name}-${viewport.width}.png`);
+        await page.screenshot({ path: filename, caret: "initial" });
+        screenshots.push(filename);
+      };
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("console", (message) => recordConsoleError(message, errors));
+      page.on("request", (request) => {
+        if (request.method() !== "POST") return;
+        const entry: Entry = {
+          path: new URL(request.url()).pathname,
+          data: request.postDataJSON(),
+          finished: false,
+        };
+        entries.set(request, entry);
+        ledger.push(entry);
+      });
+      page.on("response", async (response) => {
+        const entry = entries.get(response.request());
+        if (!entry) return;
+        entry.status = response.status();
+        try {
+          entry.body = (await response.body()).toString();
+        } catch (error) {
+          entry.failure = String(error);
+        }
+      });
+      page.on("requestfinished", (request) => {
+        const entry = entries.get(request);
+        if (entry) entry.finished = true;
+      });
+      page.on("requestfailed", (request) => {
+        const entry = entries.get(request);
+        if (entry) entry.failure = request.failure()?.errorText ?? "unknown request failure";
+      });
+      await page.addInitScript(() => {
+        const state = { errors: [] as string[], csp: [] as string[] };
+        (window as unknown as NormalWindow).colorpickerNormal = state;
+        document.addEventListener("antgo:error", (event) =>
+          state.errors.push(String((event as CustomEvent).detail)),
+        );
+        document.addEventListener("securitypolicyviolation", (event) =>
+          state.csp.push(event.violatedDirective),
+        );
+      });
+      let passed = false,
+        metrics: unknown,
+        build: string | undefined;
+      try {
+        const response = await page.goto("/components/color-picker?csp=strict#colorpicker-basic");
+        expect(response?.status()).toBe(200);
+        expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
+        await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+        build = await page
+          .locator("#antgo-config")
+          .evaluate((node) => JSON.parse(node.textContent ?? "{}").build as string);
+        expect(build).toBeTruthy();
+        if (process.env.ANTGO_COLORPICKER_BUILD)
+          expect(build).toBe(process.env.ANTGO_COLORPICKER_BUILD);
+        await expect(picker("small")).toHaveClass(/ant-color-picker-sm/);
+        await expect(picker("disabled")).toHaveClass(/ant-color-picker-trigger-disabled/);
+        await activate(picker("disabled"));
+        await expect(page.locator(".ant-popover:visible")).toHaveCount(0);
+        await open("basic");
+        await drag(
+          page,
+          popup("basic").locator(".ant-color-picker-palette"),
+          mobile,
+          [0.25, 0.65],
+          [0.65, 0.3],
+        );
+        await expect(picker("basic").locator(".ant-color-picker-trigger-text")).not.toHaveText(
+          "#1677FF",
+        );
+        await close("basic");
+        completed.push("single color real mouse/touch palette, size and disabled");
+        await snapshot("basic");
+
+        await open("channels");
+        await popup("channels").locator(".ant-color-picker-format-select").click();
+        await activate(
+          page.locator(".ant-select-dropdown:visible").getByText("HEX", { exact: true }),
+        );
+        await expect(page.locator(".ant-select-dropdown:visible")).toHaveCount(0);
+        await popup("channels").locator(".ant-color-picker-hex-input input").fill("ff4d4f");
+        await popup("channels").locator(".ant-color-picker-alpha-input input").fill("40");
+        await popup("channels").locator(".ant-color-picker-alpha-input input").press("Tab");
+        await expect(popup("channels").locator(".ant-color-picker-alpha-input input")).toHaveValue(
+          "40%",
+        );
+        await activate(popup("channels").locator(".ant-color-picker-clear"));
+        await expect(picker("channels").locator(".ant-color-picker-trigger-text")).toHaveText(
+          "无色",
+        );
+        await close("channels");
+        completed.push("format Select, real HEX Input, alpha InputNumber and cleared Color");
+
+        await open("presets");
+        await activate(popup("presets").locator(".ant-color-picker-presets-color").nth(1));
+        await expect(picker("presets").locator(".ant-color-picker-trigger-text")).toHaveText(
+          "#FF4D4F",
+        );
+        await activate(
+          popup("presets").locator(".ant-collapse-header").filter({ hasText: "Gradient" }),
+        );
+        await activate(popup("presets").locator(".ant-color-picker-presets-color").last());
+        await expect(
+          popup("presets").locator(
+            ".ant-color-picker-gradient-slider .ant-color-picker-slider-handle[role=slider]",
+          ),
+        ).toHaveCount(2);
+        await close("presets");
+        completed.push("real Collapse and single/gradient presets");
+
+        await open("gradient");
+        await expect(
+          popup("gradient").locator(
+            ".ant-color-picker-gradient-slider .ant-color-picker-slider-handle[role=slider]",
+          ),
+        ).toHaveCount(2);
+        await drag(
+          page,
+          popup("gradient").locator(".ant-color-picker-gradient-slider"),
+          mobile,
+          [0, 0.5],
+          [0.2, 0.5],
+        );
+        await expect(page.locator("#colorpicker-normal-gradient-result")).toHaveValue(
+          /linear-gradient\(90deg,/,
+        );
+        await activate(
+          popup("gradient").locator(".ant-segmented-item").filter({ hasText: "单色" }),
+        );
+        await expect(popup("gradient").locator(".ant-color-picker-gradient-slider")).toHaveCount(0);
+        await close("gradient");
+        completed.push(
+          "gradient stop actual drag/touch, one Bind authority and typed CSS callback",
+        );
+        await snapshot("gradient");
+
+        await open("form-field");
+        await activate(popup("form-field").locator(".ant-color-picker-presets-color").nth(1));
+        await close("form-field");
+        await activate(page.locator("#colorpicker-normal-form-submit"));
+        await expect(page.locator("#colorpicker-normal-form-output")).toHaveText(
+          "已提交：rgb(255,77,79)",
+        );
+        completed.push("actual typed Form Submit<Color> and registered single owner");
+
+        await open("content");
+        const note = page.locator("#colorpicker-normal-content-panel-note");
+        await note.fill("正常颜色面板草稿");
+        await activate(popup("content").locator(".ant-color-picker-presets-color").nth(1));
+        await expect(picker("content").locator(".ant-color-picker-trigger-text")).toHaveText(
+          "Go: #ff4d4f",
+        );
+        await expect(note).toHaveValue("正常颜色面板草稿");
+        await close("content");
+        await activate(page.locator("#colorpicker-normal-refresh"));
+        await expect(page.locator("#colorpicker-normal-revision")).toHaveText("内容版本：1");
+        await open("content");
+        await expect(note).toHaveValue("正常颜色面板草稿");
+        await close("content");
+        await snapshot("content");
+        await activate(page.locator("#colorpicker-normal-remove"));
+        await expect(page.locator("#colorpicker-normal-removed")).toHaveText("颜色组件已移除");
+        await expect(picker("content")).toHaveCount(0);
+        await expect(page.locator(".ant-popover.colorpicker-normal-content-owner")).toHaveCount(0);
+        completed.push(
+          "Go TextRender real HTTP, finite PanelRender/Input, closed-popup drafts, Region and cleanup",
+        );
+
+        await expect
+          .poll(() => ledger.every((entry) => entry.finished && entry.body !== undefined))
+          .toBe(true);
+        expect(
+          ledger.filter((entry) => entry.path === "/actions/colorpicker/normal/render").length,
+        ).toBeGreaterThan(0);
+        for (const entry of ledger) {
+          expect(entry.failure, entry.path).toBeUndefined();
+          expect(entry.status, entry.path).toBe(200);
+          const body = JSON.parse(entry.body as string);
+          expect(body.outcome).toBe("ok");
+          for (const key of [
+            "protocol",
+            "build",
+            "scope",
+            "request",
+            "sequence",
+            "region",
+            "revision",
+          ])
+            expect(body[key], `${entry.path}:${key}`).toEqual(entry.data[key]);
+        }
+        expect(errors).toEqual([]);
+        metrics = await page.evaluate(() => {
+          const config = document.querySelector<HTMLScriptElement>("#antgo-config"),
+            ids = new Map<string, number>();
+          for (const node of document.querySelectorAll("[id]"))
+            ids.set(node.id, (ids.get(node.id) ?? 0) + 1);
+          return {
+            audit: (window as unknown as NormalWindow).colorpickerNormal,
+            inline: document.querySelectorAll("[style]").length,
+            nonce:
+              !!config?.nonce &&
+              [...document.querySelectorAll("style")].every(
+                (node) => node.nonce === config.nonce && node.sheet !== null,
+              ),
+            duplicates: [...ids].filter(([, count]) => count > 1),
+            width: innerWidth,
+            scroll: document.documentElement.scrollWidth,
+          };
+        });
+        expect(metrics).toMatchObject({
+          audit: { errors: [], csp: [] },
+          inline: 0,
+          nonce: true,
+          duplicates: [],
+        });
+        const width = metrics as { width: number; scroll: number };
+        expect(width.scroll).toBe(width.width);
+        passed = true;
+      } finally {
+        if (!passed && !page.isClosed())
+          await page.screenshot({
+            path: test.info().outputPath(`colorpicker-normal-failure-${viewport.width}.png`),
+          });
+        await writeFile(
+          test.info().outputPath("colorpicker-normal.json"),
+          JSON.stringify(
+            {
+              kind: "development-normal-demonstrations",
+              scope: "Six ordinary ColorPicker examples with actual mouse/touch and Go integration",
+              browser: "Browser plugin unavailable; repository headless Playwright",
+              status: passed ? "passed" : "failed",
+              viewport,
+              build,
+              errors,
+              ledger,
+              screenshots,
+              completed,
+              metrics,
+            },
+            null,
+            2,
+          ),
+        );
+      }
+    });
+  });
+}

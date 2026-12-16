@@ -1,0 +1,147 @@
+package form
+
+import "fmt"
+
+templ customTextarea(attrs templ.Attributes, body templ.Component) {
+	<textarea { attrs... }>@body</textarea>
+}
+
+templ customSelect(attrs templ.Attributes, body templ.Component) {
+	<select { attrs... }>@body</select>
+}
+
+templ customOption(attrs templ.Attributes, label string) {
+	<option { attrs... }>{ label }</option>
+}
+
+templ template(v formView) {
+	if v.Element.transparent {
+		<template id={ v.ID } data-antgo-component="form" data-antgo-form-transparent="true" data-antgo-theme-context-only="true" data-antgo-prefix={ v.Prefix } data-antgo-props={ v.Config } data-antgo-state-key={ v.StateKey } data-antgo-form-layout={ v.Layout } data-antgo-form-size={ v.Size } { v.Attrs... }></template>
+		@v.Content
+		<template data-antgo-form-end={ v.ID }></template>
+	} else {
+		@v.Element.component(v.rootAttrs(), v.Content)
+	}
+}
+
+templ updateTemplate(descriptor string, region templ.Component) {
+	<template data-antgo-form-update={ descriptor }></template>
+	@region
+}
+
+templ listTemplate(id, config string, content templ.Component) {
+	<template id={ id } data-antgo-form-list={ config }></template>
+	@content
+	<template data-antgo-form-list-end={ id }></template>
+}
+
+templ errorListTemplate(prefix, list string, errors []string, attrs templ.Attributes) {
+	<div class={ prefix + "-item-explain" } data-antgo-part="form-errors" data-antgo-form-list-errors={ list } role="alert" hidden?={ len(errors)==0 } { attrs... }>
+		for _, message := range errors {
+			<div class={ prefix + "-item-explain-error" }>{ message }</div>
+		}
+	</div>
+}
+
+templ itemTemplate(v itemView) {
+	if v.NoStyle {
+		<template id={ v.ID } data-antgo-prefix={ v.Prefix } data-antgo-theme={ v.Style.Theme } data-antgo-form-item={ v.Config } data-antgo-form-no-style="true" data-antgo-theme-context-only="true" data-antgo-form-status={ v.Status } data-antgo-item-presentation={ v.Presentation }></template>
+		@v.Content
+		<template data-antgo-form-item-end={ v.ID }></template>
+	} else {
+		<div
+			id={ v.ID }
+			class={ v.classes() }
+			data-antgo-css-var={ v.Style.Key }
+			data-antgo-css-var-user={ v.userClasses() }
+			data-antgo-css-var-caller={ templ.Classes(v.Class, v.RootClass).String() }
+			data-antgo-prefix={ v.Prefix }
+			data-antgo-form-root-prefix={ v.Style.RootPrefix }
+			data-antgo-form-icon-prefix={ v.Style.IconPrefix }
+			data-antgo-form-hash={ v.Style.Hash }
+			data-antgo-theme={ v.Style.Theme }
+			data-antgo-form-item={ v.Config }
+			data-antgo-form-status={ v.Status }
+			data-antgo-item-presentation={ v.Presentation }
+			data-antgo-status={ v.InitialStatus }
+			hidden?={ v.Hidden }
+			data-antgo-part="form-item"
+			if v.styles {
+				data-antgo-form-semantic={ v.semanticState }
+				data-antgo-semantic-owner={ v.ID }
+				data-antgo-semantic-state="static"
+			}
+			data-antgo-form-help={ v.Help }
+			data-antgo-form-help-set={ fmt.Sprint(v.HelpSet) }
+			data-antgo-form-hide-help={ fmt.Sprint(v.HideHelp) }
+		>
+			@v.row()
+		</div>
+	}
+}
+
+templ itemLabelTemplate(v itemView) {
+	<label
+		id={ v.ID + "-label" }
+		if !v.omitFor {
+			for={ v.labelFor() }
+		}
+		if v.Label!="" && v.LabelNode==nil {
+			title={ v.Label }
+		}
+		class={ v.labelClasses() }
+		{ v.part("label")... }
+		data-antgo-required={ fmt.Sprint(v.Required) }
+	>
+		@v.labelBody
+	</label>
+}
+
+templ itemControlTemplate(v itemView) {
+	<div data-antgo-part="form-control-input" class={ v.Prefix + "-item-control-input" }>
+		<div class={ v.Prefix + "-item-control-input-content", v.names["content"] } { v.part("content")... }>@v.Content</div>
+	</div>
+	<div class={ v.Prefix + "-item-additional" }>
+		<div
+			id={ v.ErrorID }
+			class={ v.Prefix + "-item-explain",v.names["help"] }
+			{ v.part("help")... }
+			data-antgo-part="form-errors"
+			if v.names["helpItem"]!="" {
+				data-antgo-help-class={ v.names["helpItem"] }
+			}
+			role="alert"
+			hidden?={ v.HideHelp || !v.HelpSet || v.Help=="" && v.HelpNode==nil }
+		>
+			if v.HelpNode != nil {
+				<div data-antgo-form-help-content class={ v.names["helpItem"], templ.KV(v.Prefix+"-item-explain-"+v.InitialStatus, v.InitialStatus != "") } { v.part("helpItem")... }>@v.HelpNode</div>
+			} else if v.HelpSet {
+				<div class={ v.names["helpItem"], templ.KV(v.Prefix+"-item-explain-"+v.InitialStatus, v.InitialStatus != "") } { v.part("helpItem")... }>{ v.Help }</div>
+			}
+		</div>
+		if v.ExtraNode != nil {
+			<div class={ v.Prefix + "-item-extra",v.names["extra"] } { v.part("extra")... } data-antgo-part="form-extra">@v.ExtraNode</div>
+		} else if v.Extra!="" {
+			<div class={ v.Prefix + "-item-extra",v.names["extra"] } { v.part("extra")... } data-antgo-part="form-extra">{ v.Extra }</div>
+		}
+	</div>
+}
+
+templ providerTemplate(id, config, theme string, content templ.Component) {
+	<template id={ id } data-antgo-component="form" data-antgo-form-provider="true" data-antgo-theme-context-only="true" data-antgo-theme={ theme } data-antgo-props={ config } data-antgo-state-key={ "id-" + id }></template>
+	@content
+}
+
+templ itemsTemplate(id, form, prefix, theme, syncRegion, config string, content templ.Component) {
+	<template id={ id } data-antgo-component="form" data-antgo-form-items={ form } data-antgo-theme-context-only="true" data-antgo-form-sync={ syncRegion } data-antgo-prefix={ prefix } data-antgo-theme={ theme } data-antgo-props={ config }></template>
+	@content
+}
+
+templ itemContentTemplate(id, owner, prefix, theme, config string, content templ.Component) {
+	<template id={ id } data-antgo-component="form" data-antgo-item-content={ owner } data-antgo-theme-context-only="true" data-antgo-prefix={ prefix } data-antgo-theme={ theme } data-antgo-props={ config }></template>
+	@content
+}
+
+templ optionalLabel(prefix, text string) {
+	<span class={ prefix + "-item-optional" }>{ text }</span>
+}

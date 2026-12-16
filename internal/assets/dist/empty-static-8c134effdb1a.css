@@ -1,0 +1,17 @@
+/*! AntGo UI; adapted from Ant Design 6.6.7 Empty. MIT; see THIRD_PARTY_NOTICES.md. */
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]){margin-inline:var(--ant-margin-xs);font-size:var(--ant-font-size);line-height:var(--ant-line-height);text-align:center;font-family:var(--ant-font-family)}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]) :where([data-antgo-semantic-part="image"]){height:calc(var(--ant-control-height-lg) * 2.5);margin-bottom:var(--ant-margin-xs);opacity:var(--ant-opacity-image)}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]) :where([data-antgo-semantic-part="image"] img){height:100%}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]) :where([data-antgo-semantic-part="image"] svg){max-width:100%;height:100%;margin:auto}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]) :where([data-antgo-semantic-part="description"]){color:var(--ant-color-text-description)}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]) :where([data-antgo-semantic-part="footer"]){margin-top:var(--ant-margin)}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]):where([data-antgo-empty-normal="true"]){margin-block:var(--ant-margin-xl);color:var(--ant-color-text-description)}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]):where([data-antgo-empty-normal="true"]) :where([data-antgo-semantic-part="image"]){height:var(--ant-control-height-lg)}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]):where([data-antgo-empty-small="true"]){margin-block:var(--ant-margin-xs);color:var(--ant-color-text-description)}
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]):where([data-antgo-empty-small="true"]) :where([data-antgo-semantic-part="image"]){height:calc(var(--ant-control-height-lg) * .875)}
+
+/* genCommonStyle resets the component's own named parts and pseudos, including
+   when a parent component deliberately isolates the document-wide reset. */
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]),:where([data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]))>[data-antgo-semantic-part],
+[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"])::before,[data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"])::after,
+:where([data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]))>[data-antgo-semantic-part]::before,:where([data-antgo-component="empty"]:where([data-antgo-prefix="ant-empty"]))>[data-antgo-semantic-part]::after{box-sizing:border-box}
