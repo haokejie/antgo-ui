@@ -13,6 +13,29 @@ export type TimeColumns = Map<
   { node: HTMLElement; control: ReturnType<typeof mountTimeColumn>; signature: string }
 >;
 
+function mountColumn(node: HTMLElement, props: ScrollProps) {
+  const control = mountTimeColumn(node, props);
+  // Only classic scrollbars reduce the space available to a time cell.
+  // The separator between columns also contributes to offsetWidth.
+  const observer = new ResizeObserver(() => {
+    const style = getComputedStyle(node);
+    const borders =
+      Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
+    node.toggleAttribute(
+      "data-antgo-time-gutter",
+      node.offsetWidth - node.clientWidth > Math.ceil(borders),
+    );
+  });
+  observer.observe(node);
+  return {
+    ...control,
+    dispose() {
+      observer.disconnect();
+      control.dispose();
+    },
+  };
+}
+
 // The popup keeps its DOM while hidden. Pending scroll selections and frame
 // callbacks belong to a single opening, even if the value does not change.
 export function releaseTimeColumns(columns: TimeColumns) {
@@ -185,7 +208,7 @@ export function paintTimeView(view: TimeView, plan: TimePanel | null) {
         live.control.update(props);
         live.signature = key;
       }
-    } else timeColumns.set(type, { node: ul, control: mountTimeColumn(ul, props), signature: key });
+    } else timeColumns.set(type, { node: ul, control: mountColumn(ul, props), signature: key });
     ordered.push(ul);
   }
   for (const [type, column] of timeColumns)

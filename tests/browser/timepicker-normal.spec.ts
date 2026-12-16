@@ -260,7 +260,7 @@ async function health(page: Page, run: Run) {
         [...document.querySelectorAll<HTMLStyleElement>("style")].every(
           (style) => style.nonce === config.nonce && style.sheet !== null && style.isConnected,
         ),
-      width: innerWidth,
+      width: document.documentElement.clientWidth,
       scroll: document.documentElement.scrollWidth,
       duplicates: [...counts].filter(([, count]) => count > 1),
     };
@@ -514,3 +514,66 @@ for (const viewport of [
     });
   });
 }
+
+// Exercise real gutter space even on hosts that default to overlay scrollbars.
+const scrollbarTest = test.extend({
+  launchOptions: async ({ browserName, launchOptions }, use) => {
+    if (browserName !== "chromium") return use(launchOptions);
+    await use({
+      ...launchOptions,
+      ignoreDefaultArgs: ["--hide-scrollbars"],
+      args: [
+        ...(launchOptions.args ?? []),
+        "--disable-features=OverlayScrollbar,FluentOverlayScrollbar",
+      ],
+    });
+  },
+});
+
+scrollbarTest(
+  "TimePicker keeps the selected time and both rounded edges clear of scrollbars",
+  async ({ page, browserName }) => {
+    const run = await observe(page);
+    const id = "timepicker-normal-twelve";
+    await openPage(page, "/components/time-picker", "timepicker-columns", run);
+    await expect(input(page, id)).toHaveValue("02:30 下午");
+    await openPicker(page, id, false);
+    const cells = popup(page, id).locator(".ant-picker-time-panel-cell-selected");
+    await expect(cells).toHaveText(["02", "30", "下午"]);
+    await expect
+      .poll(() =>
+        cells.evaluateAll(
+          (items, engine) =>
+            items.map((item) => {
+              const column = item.parentElement;
+              const inner = item.firstElementChild;
+              if (!column || !inner) throw Error("missing time column or cell");
+              const box = inner.getBoundingClientRect();
+              const row = item.getBoundingClientRect();
+              const text = document.createRange();
+              text.selectNodeContents(inner);
+              const label = text.getBoundingClientRect();
+              const style = getComputedStyle(inner);
+              const rounded = Number.parseFloat(style.borderRadius) > 0;
+              if (!rounded || label.left < box.left || label.right > box.right) return false;
+              // Firefox can use overlay scrollbars and retain the original cell size.
+              if (column.offsetWidth - column.clientWidth <= 1)
+                return (
+                  engine === "firefox" && box.width === 48 && style.paddingInlineStart === "14px"
+                );
+              return (
+                box.left === row.left &&
+                box.right === row.right &&
+                Math.abs(label.left + label.right - box.left - box.right) <= 1
+              );
+            }),
+          browserName,
+        ),
+      )
+      .toEqual([true, true, true]);
+    await selectUnit(page, id, "minute", 45, false);
+    await confirm(page, id, false);
+    await expect(input(page, id)).toHaveValue("02:45 下午");
+    await health(page, run);
+  },
+);

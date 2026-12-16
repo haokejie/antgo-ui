@@ -14,3 +14,12 @@
 :where([data-antgo-part="datepicker-container"]) {
   margin-inline-end: auto;
 }
+
+/* Keep both rounded edges inside the row when a scrollbar takes up space. */
+[data-antgo-datepicker-time-column][data-antgo-time-gutter]
+  > li[data-antgo-datepicker-time-unit]
+  > div[class$="-time-panel-cell-inner"] {
+  width: auto;
+  padding-inline-start: 0;
+  text-align: center;
+}
