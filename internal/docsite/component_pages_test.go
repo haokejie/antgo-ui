@@ -2,6 +2,7 @@ package docsite
 
 import (
 	antgo "github.com/haokejie/antgo-ui"
+	"github.com/haokejie/antgo-ui/internal/docsite/demos"
 	"html"
 	"net/http/httptest"
 	"regexp"
@@ -44,8 +45,32 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 		return part
 	}
 	home := get("/")
+	for _, path := range []string{"/themes", "/themes/region", "/themes/go", "/themes/css-vars"} {
+		page := get(path)
+		nav := section(page, `aria-label="文档目录"`, "</aside>")
+		if strings.Count(nav, `class="active"`) != 1 || !strings.Contains(nav, `class="active" href="/themes"`) {
+			t.Fatalf("%s did not select the theme section", path)
+		}
+		if !strings.Contains(section(page, `id="main"`, "</main>"), `href="/themes/css-vars"`) {
+			t.Fatalf("%s is missing the CSS variable guide", path)
+		}
+	}
 	sidebar := section(home, `aria-label="文档目录"`, "</aside>")
 	cards := section(home, `class="component-links"`, "</div>")
+	for path, id := range map[string]string{
+		"/components/button?example=types":                           "button-types",
+		"/components/float-button?example=buttons":                   "float-buttons",
+		"/components/float-button?example=float-buttons":             "float-buttons",
+		"/components/spin/defaults?example=default-priority":         "spin-default-priority",
+		"/components/switch?example=wave-demo":                       "wave-demo",
+		"/components/carousel?example=workflow-display-demo":         "workflow-display-demo",
+		"/components/table?example=capability-query-edit&csp=strict": "capability-query-edit",
+	} {
+		body := get(path)
+		if strings.Count(body, `class="demo-stage"`) != 1 || !strings.Contains(body, `id="`+id+`"`) {
+			t.Fatalf("%s did not isolate %s", path, id)
+		}
+	}
 	seen := map[string]bool{}
 	heading := regexp.MustCompile(`(?s)<h1[^>]*>(.*?)</h1>`)
 	for _, page := range componentPages {
@@ -58,6 +83,9 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 			t.Fatalf("%s missing from sidebar or homepage", page.Label)
 		}
 		body := get(page.Path)
+		if !strings.Contains(body, "<pre") || !strings.Contains(body, "<code>") {
+			t.Fatalf("%s is missing its Go example", page.Path)
+		}
 		main := section(body, `id="main"`, "</main>")
 		h1 := heading.FindStringSubmatch(main)
 		name := strings.Fields(page.Label)[0]
@@ -67,6 +95,22 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 		active := section(body, `aria-label="文档目录"`, "</aside>")
 		if strings.Count(active, `class="active"`) != 1 || !strings.Contains(active, `class="active" href="`+page.Path+`"`) {
 			t.Fatalf("%s did not select its sidebar entry", page.Path)
+		}
+	}
+}
+
+func TestComponentExampleKeepsExistingSuffixBeforeLiteralID(t *testing.T) {
+	scenes := []demos.Scenario{{ID: "button-large"}, {ID: "button-button-large"}, {ID: "first-name"}, {ID: "second-name"}}
+	for _, tc := range []struct{ name, want string }{
+		{"large", "button-large"},
+		{"button-large", "button-button-large"},
+		{"first-name", "first-name"},
+		{"name", ""},
+		{"missing", ""},
+	} {
+		match, found := componentExample("/components/button", tc.name, scenes)
+		if match.ID != tc.want || found != (tc.want != "") {
+			t.Errorf("example %q: got %q (%t), want %q", tc.name, match.ID, found, tc.want)
 		}
 	}
 }

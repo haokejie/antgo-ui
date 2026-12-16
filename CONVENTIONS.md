@@ -74,7 +74,7 @@ SSR 与 CSR 的相邻文本节点可按完整字符无损合并后比较，保�
 
 ### 固定浏览器验收入口
 
-浏览器测试默认在本机 8090 端口启动独立的文档服务。端口被占用时可设置 `ANTGO_QA_PORT=8095` 选择空闲端口。新建浏览器上下文沿用 Playwright 提供的 `baseURL`，避免请求其他服务。
+QA 命令在启动 Playwright 前先编译一次文档服务，各浏览器用同一份二进制文件独立启动，结束后清理。直接执行 Playwright 时仍由 go run 启动。浏览器测试默认在本机 8090 端口启动独立的文档服务。端口被占用时可设置 `ANTGO_QA_PORT=8095` 选择空闲端口。新建浏览器上下文沿用 Playwright 提供的 `baseURL`，避免请求其他服务。
 
 | 命令（根目录） | 用途及结果边界 |
 | --- | --- |
@@ -341,13 +341,15 @@ Button loading 的业务可见状态与默认 spinner 的离场存在性分开�
 
 图标只准备本声明可达的有限分支，各分支 Go/templ 内容渲染一次；惰性 source 沿 DeferStyles 与普通受管子树生命周期，不能隐藏仍活跃的旧图标实例。Region project 早于新主题 scope 准入，只准备物理子树并保留旧快照；默认 glyph 没有受管子控件，实际 motion 策略在 mount 时读取已安装 scope，不能提前读取或为缺失 scope 提供默认值。默认 glyph 仍取 internal/icons 的唯一模板，custom wrapper 不加默认 loading-icon 类。默认 motion 的结构/逻辑 margin 规则取同源 internal/schema/buttonstyles，width/opacity/transform 用 nonce 几何样式覆盖 icon 语义，结束撤销；实际宽度读取当时 scrollWidth，不把旋转内容宽度写死。start 后两 RAF 到 active，再两 RAF 到 activated；active 只接受 wrapper 自身首个 transitionend/animationend，不筛 property/name，不增加上游没有的 deadline。motion=false 影响新状态的伸缩，reduced-motion 只抑制 Button 根过渡，二者都不停止既有 glyph 自旋。
 
-同身份 Region 将实际 root opacity transition、wrapper transition 与 glyph animation 的时间进度、延迟剩余及待执行 RAF 一并保存；nonce 临时起点按有界反向起点/缩短系数重建实际 CSS transition；同页私有原生模型保存未序列化的端点和 timing，不能把跨页 JSON 当作原生模型的无损替身。共享 animation-clock 按原生 document timeline 恢复 running 起点或 paused hold，延迟业务计时才使用 performance 时钟，不将同一 JS job 的执行耗时加到 CSS 动画进度。内建 loadingCircle 只读 phase，不替换它的原生 effect。Firefox 外部 JS 在运行中请求暂停时，当前 adapter 未保存其 compositor 样本，该额外场景不承诺完整 presentation 恢复。新输入仍按新的声明决定业务状态，reset/新身份保留首次挂载语义；销毁和失败恢复必须取消任务并恢复子树、样式、焦点与事件发布；root opacity 同时接入既有 native checkpoint，以覆盖 timer/RAF 及本地动作的失败回滚，不能重新进入 loading 事务。此处描述 Button 的有限 loading 生命周期，不把任意持续 Go 内容/回调或全库样式模式视为已经完成。
+Modal 和 Popconfirm 释放临时 loading 时，若默认图标仍在进入阶段，且实际宽度和透明度均为零，直接移除图标并取消其待执行帧。此时收起前后没有可过渡的差异，浏览器可能不会发出结束事件。已展开或正在展开的图标保留正常离场动画。
+
+同身份 Region 将实际 root opacity transition、wrapper transition 与 glyph animation 的时间进度、延迟剩余及待执行 RAF 一并保存；nonce 临时起点按有界反向起点/缩短系数重建实际 CSS transition；同页私有原生模型保存未序列化的端点和 timing，不能把跨页 JSON 当作原生模型的无损替身。共享 animation-clock 按原生 document timeline 恢复 running 起点或 paused hold，延迟业务计时才使用 performance 时钟，不将同一 JS job 的执行耗时加到 CSS 动画进度。内建 loadingCircle 只读 phase，不替换它的原生 effect。外部脚本在运行时暂停 opacity 过渡或内建 loadingCircle 时，先在无目标的副本上验证原生时钟输入。同页恢复时若 Firefox 冻结的合成画面与原生时钟读数不同，只保留该属性的实际暂停值。恢复播放、定位、取消、解绑或销毁时释放临时效果。新输入仍按新的声明决定业务状态，reset/新身份保留首次挂载语义；销毁和失败恢复必须取消任务并恢复子树、样式、焦点与事件发布；root opacity 同时接入既有 native checkpoint，以覆盖 timer/RAF 及本地动作的失败回滚，不能重新进入 loading 事务。此处描述 Button 的有限 loading 生命周期，不把任意持续 Go 内容/回调或全库样式模式视为已经完成。
 
 Button 根节点因鼠标移出而发生透明度反向过渡时，浏览器可能已经取消旧动画。此时用新过渡的实际时长除以当前 CSS 声明中匹配 opacity 的时长，得到反向缩短系数。匹配遵循 transition-property 的最后一个适用项与 transition-duration 的列表重复规则。没有可验证的时长时仍然报错。
 
 root opacity 快照区分静态值、活跃过渡与未渲染状态；断开节点或 display:none 祖先下的节点不创建采样过渡，也不填造静态 opacity。恢复时任一端未渲染，只撤销准备阶段的过渡，由实际 CSS 与浏览器重新决定显示后的行为。 原生回滚时，静态状态仅在当前无活跃过渡且原生 opacity 严格相等时复用当前 before-change；仍未渲染的同态也沿正常 change 边界恢复，避免为未变化的全页根逐一安装临时样式。
 
-共享 animation-clock 对真正 pending play、startTime=null 且本地时间为 0 的 CSS transition 直接保存该精确原点，不为采样替换原生 effect；重复快照不能重排其 ready 任务。其它运行和暂停路径沿原有时钟合同处理。
+共享 animation-clock 对真正 pending play、startTime=null 且本地时间为 0 的 CSS transition 直接保存该精确原点，不为采样替换原生 effect；重复快照不能重排其 ready 任务。零倍速暂停在 ready 之前可保留原生 startTime。该时间只随同页原生模型传递，序列化快照仍用本地时间表示零倍速。
 
 ## 开发诊断
 

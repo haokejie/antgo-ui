@@ -3,7 +3,7 @@ import { expect, type Page, test } from "../../tools/web/testing";
 const parent = (page: Page) => page.locator("#contact-item");
 async function open(page: Page) {
   await page.goto("/components/form?csp=1");
-  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  await expect(page.locator('html[data-antgo-ready="true"]')).toHaveCount(1);
 }
 
 test("NoStyle fields participate directly in layout and aggregate errors at the styled Item", async ({
@@ -67,6 +67,7 @@ test("NoStyle reset remounts wrapperless and grouped content without duplicate o
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  await page.clock.install();
   await open(page);
   await page.locator("#no-style-name").fill("name");
   await page.locator("#no-style-email").fill("valid@example.com");
@@ -81,8 +82,11 @@ test("NoStyle reset remounts wrapperless and grouped content without duplicate o
   await expect(page.locator("#no-style-name")).toHaveValue("");
   await expect(page.locator("#no-style-email")).toHaveValue("");
   await expect(page.locator("#no-style-standalone")).toHaveValue("");
+  // Firefox can take longer to acknowledge the click than the message stays open.
+  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
   await page.locator("#no-style-child-action").click();
   await expect(page.locator('[data-antgo-message-key][role="alert"]')).toHaveText("组合字段按钮");
+  await page.clock.resume();
   await page.locator("#no-style-submit").click();
   await expect(parent(page).getByRole("alert")).toHaveText("请输入姓名请输入邮箱");
   expect(errors).toEqual([]);

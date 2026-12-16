@@ -30,6 +30,11 @@ type ClockWindow = {
   animationClock81: ClockAPI;
   readStaticOpacity(node: HTMLElement): number;
   animationClockRig81: ClockRig;
+  createPopupMotion: typeof import("../../internal/browser/shared/css-motion").createPopupMotion;
+  button: typeof import("../../components/button/root-transition");
+  opacity: ReturnType<
+    typeof import("../../internal/browser/shared/css-transitions").createCSSTransitions
+  >;
 };
 let bundle: Promise<string> | undefined;
 async function setup(page: Page) {
@@ -39,10 +44,15 @@ async function setup(page: Page) {
     stdin: {
       resolveDir: path.resolve(__dirname, "../.."),
       contents: `
+        import { createPopupMotion } from "./internal/browser/shared/css-motion.ts";
+        import * as button from "./components/button/root-transition.ts";
         import * as api from "./internal/browser/shared/animation-clock.ts";
         import { createCSSTransitions } from "./internal/browser/shared/css-transitions.ts";
         globalThis.animationClock81 = api;
         const opacity = createCSSTransitions(["opacity"]);
+        globalThis.button = button;
+        globalThis.createPopupMotion = createPopupMotion;
+        globalThis.opacity = opacity;
         globalThis.readStaticOpacity = (node) => opacity.read(node, "opacity").value;
       `,
       loader: "ts",
@@ -373,7 +383,7 @@ test("settled paused clocks restore directly into fresh pending native targets",
   expect(errors).toEqual([]);
 });
 
-type PendingMode = "initial-play" | "initial-pause" | "running-pause";
+type PendingMode = "initial-play" | "initial-pause" | "running-pause" | "zero-rate" | "zero-seek";
 async function pendingCases(page: Page, modes: PendingMode[]) {
   return page.evaluate(async (modes: PendingMode[]) => {
     const rig = (globalThis as unknown as ClockWindow).animationClockRig81;
@@ -381,11 +391,13 @@ async function pendingCases(page: Page, modes: PendingMode[]) {
     for (const kind of ["transition", "spin"] as const) {
       for (const mode of modes) {
         const source = rig.make(kind);
-        if (mode === "running-pause") {
+        if (mode !== "initial-play" && mode !== "initial-pause") {
           await rig.frame();
           await rig.frame();
           await source.animation.ready;
         }
+        if (mode === "zero-rate" || mode === "zero-seek") source.animation.playbackRate = 0;
+        if (mode === "zero-seek") source.animation.currentTime = 141.567891;
         const pause = mode !== "initial-play";
         if (pause) source.animation.pause();
         const before = rig.view(source),
@@ -440,17 +452,64 @@ test("animation clock preserves genuine initial pending play and pause states be
 
 test("external imperative running-to-pending-pause restores the complete native view", async ({
   page,
-  browserName,
 }) => {
-  // The adapter currently does not retain Firefox's pre-pause compositor sample
-  // for this external JS pause. Keep the strict case for Chromium; declared or
-  // settled/seeked pause, normal running and terminal clocks remain strict in FF.
-  test.skip(
-    browserName === "firefox",
-    "Adapter does not retain Firefox's compositor presentation for external imperative running-to-pending-pause; API/time state alone is insufficient",
-  );
   const errors = await setup(page);
-  assertPending(await pendingCases(page, ["running-pause"]));
+  assertPending(await pendingCases(page, ["running-pause", "zero-rate", "zero-seek"]));
+  expect(errors).toEqual([]);
+});
+
+test("external pause releases its presentation when resumed, sought, cancelled or removed", async ({
+  page,
+}) => {
+  const errors = await setup(page);
+  const result = await page.evaluate(async () => {
+    const rig = (globalThis as unknown as ClockWindow).animationClockRig81;
+    const rows = [];
+    for (const kind of ["transition", "spin"] as const) {
+      for (const action of ["play", "seek", "cancel", "remove"] as const) {
+        const source = rig.make(kind);
+        await rig.frame();
+        await rig.frame();
+        await source.animation.ready;
+        source.animation.pause();
+        const saved = rig.api.animationTimeValue(rig.api.captureAnimationTime(source.animation));
+        const target = rig.make(kind);
+        rig.attach(target, rig.model(source));
+        rig.api.restoreAnimationTime(target.animation, saved);
+        await rig.frame();
+        await Promise.all([source.animation.ready, target.animation.ready]);
+        const styles = (handle: Handle) => {
+          const css = getComputedStyle(handle.node);
+          return [css.opacity, css.transform];
+        };
+        const before = [styles(source), styles(target)];
+        const retentions = target.node.getAnimations().filter((item) => item !== target.animation);
+        for (const item of [source, target]) {
+          if (action === "play") item.animation.play();
+          if (action === "seek") item.animation.currentTime = 100.25;
+          if (action === "cancel") item.animation.cancel();
+          if (action === "remove") item.node.remove();
+        }
+        await rig.frame();
+        await rig.frame();
+        rows.push({
+          kind,
+          action,
+          before,
+          after: [styles(source), styles(target)],
+          retained: retentions.filter((animation) => animation.playState !== "idle").length,
+        });
+        rig.remove(source, target);
+      }
+    }
+    return { rows, remaining: document.getAnimations().length };
+  });
+  for (const row of result.rows) {
+    expect(row.before[1], row.kind).toEqual(row.before[0]);
+    expect(row.after[1], row.action).toEqual(row.after[0]);
+    expect(row.retained, row.action).toBe(0);
+  }
+  expect(result.remaining).toBe(0);
   expect(errors).toEqual([]);
 });
 
@@ -502,5 +561,243 @@ test("terminal transition capture is pure and restored finish emits exactly one 
   expect(result.sourceEnds).toEqual([{ property: "opacity", own: true }]);
   expect(result.targetEnds).toEqual([{ property: "opacity", own: true }]);
   expect(result.remaining).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test("repeated snapshots preserve an external pause after ready at fractional playback rates", async ({
+  page,
+}) => {
+  const errors = await setup(page);
+  const data = await page.evaluate(async () => {
+    const rig = (globalThis as unknown as ClockWindow).animationClockRig81;
+    const rows = [];
+    for (const kind of ["transition", "spin"] as const) {
+      for (const rate of [1, 0.5, 1.25]) {
+        const source = rig.make(kind);
+        await rig.frame();
+        await rig.frame();
+        await source.animation.ready;
+        source.animation.playbackRate = rate;
+        source.animation.pause();
+        await source.animation.ready;
+        await rig.frame();
+        const before = rig.view(source);
+        const first = rig.api.captureAnimationTime(source.animation);
+        const target = rig.make(kind);
+        rig.attach(target, rig.model(source));
+        rig.api.restoreAnimationTime(target.animation, first);
+        const after = rig.view(source),
+          copy = rig.view(target);
+        const second = rig.api.animationTimeValue(rig.api.captureAnimationTime(target.animation));
+        // A later replacement has a new timeline tick but the same held time.
+        await rig.frame();
+        const next = rig.make(kind);
+        rig.attach(next, rig.model(target));
+        rig.api.restoreAnimationTime(next.animation, second);
+        rig.api.restoreAnimationTime(target.animation, second);
+        rows.push({
+          kind,
+          rate,
+          before,
+          after,
+          copy,
+          held: rig.view(source),
+          again: rig.view(target),
+          next: rig.view(next),
+        });
+        rig.remove(source, target, next);
+      }
+    }
+    return { rows, remaining: document.getAnimations().length };
+  });
+  for (const row of data.rows) {
+    const label = `${row.kind}/${row.rate}`;
+    expect(row.after, label).toEqual(row.before);
+    expect(row.copy, label).toEqual(row.before);
+    expect(row.again, label).toEqual(row.held);
+    expect(row.next, label).toEqual(row.held);
+  }
+  expect(data.remaining).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+for (const owner of ["transition", "button"] as const) {
+  test(`external opacity pause survives ${owner} reconstruction and releases on connected disposal`, async ({
+    page,
+  }) => {
+    const errors = await setup(page);
+    const row = await page.evaluate(async (owner) => {
+      const {
+        button,
+        opacity: transitions,
+        animationClockRig81: { frame },
+      } = globalThis as unknown as ClockWindow;
+      const make = (id: string) => {
+        const element = document.createElement("button");
+        element.id = id;
+        element.className = "transition";
+        return element;
+      };
+      const get = (node: HTMLElement) => {
+        const transition = node
+          .getAnimations()
+          .find((a) => a instanceof CSSTransition && a.transitionProperty === "opacity");
+        if (!transition) throw Error("missing native opacity transition");
+        return transition;
+      };
+      const view = (node: HTMLElement) => {
+        const a = get(node);
+        if (!(a.effect instanceof KeyframeEffect)) throw Error("missing native keyframes");
+        return {
+          value: getComputedStyle(node).opacity,
+          time: a.currentTime,
+          state: a.playState,
+          pending: a.pending,
+          rate: a.playbackRate,
+          computed: a.effect.getComputedTiming(),
+          frames: a.effect.getKeyframes(),
+        };
+      };
+      const source = make("old"),
+        target = make(owner === "button" ? "old" : "next");
+      document.body.append(source);
+      const origin = button.mountRootTransition(source);
+      origin.finish();
+      getComputedStyle(source).opacity;
+      origin.change(() => source.classList.add("on"));
+      const native = get(source);
+      await frame();
+      await frame();
+      await native.ready;
+      native.pause();
+      const before = view(source);
+      let captured: ReturnType<typeof view>;
+      target.classList.add("on");
+      let dispose: () => void;
+      if (owner === "button") {
+        const snapshot = origin.snapshot();
+        captured = view(source);
+        button.projectRootTransition(target, snapshot, true);
+        origin.dispose();
+        source.replaceWith(target);
+        const projected = button.mountRootTransition(target);
+        projected.finish();
+        dispose = projected.dispose;
+      } else {
+        const saved = transitions.validate(transitions.capture(source));
+        captured = view(source);
+        document.body.append(target);
+        transitions.restore(
+          target,
+          saved,
+          (styles) => {
+            target.style.cssText = Object.entries(styles)
+              .map(([key, value]) => `${key}:${value}`)
+              .join(";");
+          },
+          { opacity: "1" },
+        );
+        dispose = () => transitions.clear(target);
+      }
+      const after = source.isConnected ? view(source) : null,
+        copy = view(target);
+      const live = get(target);
+      await live.ready;
+      await frame();
+      const settled = source.isConnected ? view(source) : null,
+        restored = view(target);
+      const extra = target.getAnimations().filter((item) => item !== live);
+      dispose();
+      await frame();
+      await frame();
+      const report = {
+        before,
+        captured,
+        after,
+        copy,
+        settled,
+        restored,
+        connected: target.isConnected,
+        retained: extra.filter((a) => a.playState !== "idle").length,
+        remaining: target.getAnimations().filter((a) => a !== live).length,
+        state: live.playState,
+        styles: document.querySelectorAll("style[data-antgo-component-style]").length,
+      };
+      if (source.isConnected) origin.dispose();
+      native.cancel();
+      live.cancel();
+      source.remove();
+      target.remove();
+      return report;
+    }, owner);
+    expect(row.before.pending).toBe(true);
+    expect(row.captured).toEqual(row.before);
+    if (owner === "transition") expect(row.after).toEqual(row.before);
+    else expect(row.after).toBeNull();
+    expect(row.copy).toEqual(row.before);
+    if (owner === "transition") expect(row.restored).toEqual(row.settled);
+    else expect(row.restored).toEqual({ ...row.before, pending: false });
+    expect(row.connected).toBe(true);
+    expect(row.state).toBe("paused");
+    expect(row.retained).toBe(0);
+    expect(row.remaining).toBe(0);
+    expect(row.styles).toBe(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("disposing or unbinding a popup releases only its paused frame while the node stays connected", async ({
+  page,
+}) => {
+  const errors = await setup(page);
+  const rows = await page.evaluate(async () => {
+    const { animationClockRig81: rig, createPopupMotion } = globalThis as unknown as ClockWindow;
+    const results = [];
+    for (const action of ["dispose", "unbind"]) {
+      const owner = new AbortController();
+      const motion = createPopupMotion({
+        signal: owner.signal,
+        name: () => "fade",
+        enabled: () => true,
+        commit: (work) => work(),
+      });
+      const source = rig.make("transition");
+      motion.seed(true);
+      motion.bind(source.node);
+      await rig.frame();
+      await rig.frame();
+      await source.animation.ready;
+      source.animation.pause();
+      const saved = motion.snapshot();
+      const target = rig.make("transition");
+      motion.bind(target.node);
+      motion.restore(saved);
+      motion.afterPaint();
+      await target.animation.ready;
+      const before = getComputedStyle(target.node).opacity;
+      const expected = getComputedStyle(source.node).opacity;
+      if (action === "dispose") motion.dispose();
+      else motion.bind(undefined);
+      await rig.frame();
+      const animations = target.node.getAnimations();
+      results.push({
+        action,
+        expected,
+        before,
+        connected: target.node.isConnected,
+        state: target.animation.playState,
+        onlyNative: animations.length === 1 && animations[0] === target.animation,
+      });
+      owner.abort();
+      rig.remove(source, target);
+    }
+    return results;
+  });
+  for (const row of rows) {
+    expect(row.before, row.action).toBe(row.expected);
+    expect(row.connected, row.action).toBe(true);
+    expect(row.state, row.action).toBe("paused");
+    expect(row.onlyNative, row.action).toBe(true);
+  }
   expect(errors).toEqual([]);
 });

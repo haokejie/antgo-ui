@@ -104,3 +104,22 @@ test("asset names and bytes track production inputs independently of workspace l
     JSON.parse(firstGo["manifest.json"]).build,
   );
 });
+
+test("production notices retain the locked clsx and image licenses", async () => {
+  const read = (name) => readFile(new URL(name, import.meta.url), "utf8");
+  const notices = await read("../../THIRD_PARTY_NOTICES.md");
+  assert.equal(await read("../../internal/assets/dist/THIRD_PARTY_NOTICES.md"), notices);
+  const { packages } = JSON.parse(await read("./package-lock.json"));
+  for (const [name, file] of [
+    ["clsx", "license"],
+    ["@rc-component/image", "LICENSE"],
+  ]) {
+    const dir = `node_modules/${name}`;
+    const heading = `## ${name} ${packages[dir].version}\n`;
+    const start = notices.indexOf(heading);
+    assert.notEqual(start, -1, `missing notice for ${name}`);
+    const section = notices.slice(start).split("\n## ")[0];
+    const license = await read(`./${dir}/${file}`);
+    assert.ok(section.includes(license), `incomplete license for ${name}`);
+  }
+});

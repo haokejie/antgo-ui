@@ -160,6 +160,7 @@ export function createPopupMotion(options: PopupMotionOptions) {
   let generation = 0;
   let disposed = false;
   let restored: SavedEffect[] | undefined;
+  let pausedOwner: AbortController | undefined;
   const cancelFrame = () => {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
@@ -254,11 +255,17 @@ export function createPopupMotion(options: PopupMotionOptions) {
         finish();
     });
   };
-  const bind = (next: Element | undefined) => {
-    if (disposed || node === next) return;
+  const unbind = () => {
     cancelFrame();
+    pausedOwner?.abort();
+    pausedOwner = undefined;
     node?.removeEventListener("animationend", onEnd);
     node?.removeEventListener("transitionend", onEnd);
+    node = undefined;
+  };
+  const bind = (next: Element | undefined) => {
+    if (disposed || node === next) return;
+    unbind();
     node = next;
     node?.addEventListener("animationend", onEnd);
     node?.addEventListener("transitionend", onEnd);
@@ -280,7 +287,10 @@ export function createPopupMotion(options: PopupMotionOptions) {
         );
         // New placement/props own the actual CSS effect. An old animationName
         // never transfers its clock to a different animation on the new popup.
-        if (live) restoreAnimationTime(live.animation, saved);
+        if (live) {
+          if (saved.paused) pausedOwner ??= new AbortController();
+          restoreAnimationTime(live.animation, saved, pausedOwner?.signal);
+        }
       }
       restored = undefined;
     }
@@ -301,10 +311,7 @@ export function createPopupMotion(options: PopupMotionOptions) {
   };
   const dispose = () => {
     if (disposed) return;
-    cancelFrame();
-    node?.removeEventListener("animationend", onEnd);
-    node?.removeEventListener("transitionend", onEnd);
-    node = undefined;
+    unbind();
     restored = undefined;
     disposed = true;
     options.signal.removeEventListener("abort", dispose);

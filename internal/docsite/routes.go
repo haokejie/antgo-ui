@@ -3305,20 +3305,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				scenarios = demos.Inputs(inputUpdate.Binding(), inputClear.Binding())
 				scenarios = append(scenarios, demos.InputEvents(domInput.Binding(), enterInput.Binding(), methodsRefresh.Binding()), demos.InputCounts(countChanged.Binding(), countRefresh.Binding()), demos.InputSearches(searchInput.Binding(), searchChanged.Binding(), searchCleared.Binding(), searchEntered.Binding(), searchRefresh.Binding()), demos.InputSearchConfiguration(searchInput.Binding()), demos.InputSearchClones(searchClones), demos.InputPasswords(passwords), demos.InputTextAreas(textAreas), demos.InputOTPs(otps))
 			}
-			if selected := r.URL.Query().Get("example"); selected != "" && strings.HasPrefix(route, "/components/") {
-				id := strings.ReplaceAll(strings.TrimPrefix(route, "/components/"), "-", "") + "-" + selected
-				var match []demos.Scenario
-				for _, scene := range scenarios {
-					if scene.ID == id {
-						match = append(match, scene)
-					}
-				}
-				if len(match) == 0 {
-					http.NotFound(w, r)
-					return
-				}
-				scenarios = match
-			}
 			pageConfig := config.Props{Locale: locale.ZhCN()}
 			if route == "/configuration/variants" || route == "/components/input" {
 				switch r.URL.Query().Get("theme") {
@@ -3341,19 +3327,28 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 					pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.CompactAlgorithm}}
 				}
 			}
+			selected := r.URL.Query().Get("example")
 			if scene, ok := capabilityScenarios[route]; ok {
 				if r.URL.Query().Get("capabilities") == "1" {
 					scenarios = []demos.Scenario{scene}
-				} else if len(r.URL.Query()) == 0 {
+				} else if len(r.URL.Query()) == 0 || selected == scene.ID {
 					scenarios = append(scenarios[:len(scenarios):len(scenarios)], scene)
 				}
 			}
 			if scene, ok := workflowScenarios[route]; ok {
 				if r.URL.Query().Get("workflow") == "1" {
 					scenarios = []demos.Scenario{scene}
-				} else if len(r.URL.Query()) == 0 {
+				} else if len(r.URL.Query()) == 0 || selected == scene.ID {
 					scenarios = append(scenarios[:len(scenarios):len(scenarios)], scene)
 				}
+			}
+			if selected != "" && strings.HasPrefix(route, "/components/") {
+				scene, found := componentExample(route, selected, scenarios)
+				if !found {
+					http.NotFound(w, r)
+					return
+				}
+				scenarios = []demos.Scenario{scene}
 			}
 			nonce := ""
 			if csp := r.URL.Query().Get("csp"); csp == "1" || csp == "strict" {
@@ -3365,7 +3360,7 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'nonce-"+nonce+"' 'strict-dynamic'; style-src 'self' 'nonce-"+nonce+"'; style-src-attr 'none'; connect-src 'self'; img-src "+imageSources+"; base-uri 'self'")
 			}
 			pageProps := antgo.PageProps{Title: title + " · AntGo UI", Lang: "zh-CN", Head: head(), Nonce: nonce, Config: pageConfig}
-			var pageBody templ.Component = layout(route, title, c, scenarios, devScript)
+			var pageBody templ.Component = layout(route, title, c, scenarios)
 			if route == "/components/affix" && r.URL.Query().Get("frame") != "" {
 				kind := r.URL.Query().Get("frame")
 				if kind != "container" && kind != "bottom" {
@@ -3492,6 +3487,9 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 			}
 			if route == "/components/modal" {
 				pageBody = antgo.Group(pageBody, modal.NewGlobalHolder())
+			}
+			if devScript != "" {
+				pageBody = antgo.Group(pageBody, developmentScript(devScript, pageProps.Nonce))
 			}
 			templ.Handler(pageApp.Document(pageProps, antgo.Group(pageBody, message.NewGlobalHolder())), templ.WithErrorHandler(func(_ *http.Request, err error) http.Handler {
 				return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { http.Error(w, fmt.Sprintf("render error: %v", err), 500) })

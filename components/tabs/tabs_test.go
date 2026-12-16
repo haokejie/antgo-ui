@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/tests/fixtures"
 	"html"
 	"io"
 	"regexp"
@@ -53,6 +54,28 @@ func TestKeyPresenceAndDisabledFirst(t *testing.T) {
 		t.Fatal("controlled unknown rendered live pane")
 	}
 }
+func TestTemplSlotsMatchGoAndRenderOnce(t *testing.T) {
+	calls := 0
+	body := templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		calls++
+		return input.New(input.Props{ID: "slot-input"}).Render(ctx, w)
+	})
+	got := must(t, fixtures.TabsSlots(body))
+	// The active pane and its inert template share the same rendered slot.
+	live := regexp.MustCompile(`(?s)<template[^>]*>.*?</template>`).ReplaceAllString(got, "")
+	const slot = `id="slot-input"`
+	if calls != 1 || strings.Count(live, slot) != 1 || strings.Count(got, slot) != 2 {
+		t.Fatalf("slot renders %d, live inputs %d, total inputs %d", calls, strings.Count(live, slot), strings.Count(got, slot))
+	}
+	want := must(t, tabs.New(tabs.Props{ID: "templ-tabs", Items: []tabs.Item{
+		{Key: "a", Label: content.Text("概览"), Body: content.View(input.New(input.Props{ID: "slot-input"}))},
+		{Key: "b", Label: content.Text("详情"), Body: content.Text("详情内容")},
+	}}))
+	if got != want {
+		t.Error("templ and Go rendered different tab markup")
+	}
+}
+
 func TestFiniteBodiesExecuteOnceAndInertStyles(t *testing.T) {
 	counts := []int{0, 0, 0}
 	items := []tabs.Item{}

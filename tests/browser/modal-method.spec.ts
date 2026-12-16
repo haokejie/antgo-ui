@@ -148,6 +148,88 @@ test("Modal method instances update independently and explicit destruction compl
   }
 });
 
+async function holdRejection(page: Page) {
+  let unlock!: () => void;
+  let announced!: () => void;
+  const held = new Promise<void>((resolve) => {
+      announced = resolve;
+    }),
+    gate = new Promise<void>((resolve) => {
+      unlock = resolve;
+    });
+  await page.route(
+    "**/events/modal-method/http/reject",
+    async (route) => {
+      const response = await route.fetch();
+      expect(response.status()).toBe(500);
+      announced();
+      await gate;
+      await route.fulfill({ response });
+    },
+    { times: 1 },
+  );
+  const reply = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === "/events/modal-method/http/reject",
+  );
+  return { held, reply, unlock };
+}
+
+async function rejectionHealth(page: Page, errors: string[], diagnostic: string) {
+  const health = await page.evaluate(() => (window as unknown as MethodWindow).modalMethodAudit);
+  expect(health.csp).toEqual([]);
+  expect(health.errors).toEqual([`Error: ${diagnostic}`]);
+  expect(
+    errors.every(
+      (error) =>
+        error.includes(diagnostic) ||
+        error ===
+          "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    ),
+  ).toBe(true);
+  return health;
+}
+
+test("Modal method drops an unpainted loading icon on early HTTP rejection", async ({ page }) => {
+  const run = await audit.open(page, "http");
+  await page.locator("#modal-method-open-reject").click();
+  const draft = page.getByLabel("HTTP method draft", { exact: true });
+  await draft.fill("Keep this draft");
+  await stable(page);
+
+  const button = page.locator("#method-http-reject-ok");
+  const icon = button.locator(".ant-btn-loading-icon");
+  const { held, reply, unlock } = await holdRejection(page);
+  await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000));
+  try {
+    await button.click();
+    await held;
+    await expect(button).toHaveClass(/ant-btn-loading/);
+    await expect(icon).toHaveClass(/ant-btn-loading-icon-motion-enter-start/);
+    await expect(icon).toHaveCSS("opacity", "0");
+    await expect(icon).toHaveCSS("width", "0px");
+  } finally {
+    unlock();
+  }
+  const response = await reply;
+  expect(response.status()).toBe(500);
+  await expect(button).not.toHaveClass(/ant-btn-loading/);
+  // No animation frame has run. A collapsed icon cannot rely on a future transitionend.
+  expect(await icon.count()).toBe(0);
+  await page.clock.runFor(96);
+  await expect(icon).toHaveCount(0);
+  await expect(button).toBeEnabled();
+  await expect(draft).toHaveValue("Keep this draft");
+  await page.clock.resume();
+  await page.locator("#method-http-reject-cancel").click();
+  await expect(dialog(page, "method-http-reject")).toHaveCount(0);
+  await rejectionHealth(
+    page,
+    run.errors,
+    `antgo: event request failed (500): ${await response.text()}`,
+  );
+  expect(await page.locator("[style]").count()).toBe(0);
+});
+
 test("Modal method real HTTP rejection clears loading, retains draft and permits cancellation", async ({
   page,
 }) => {
@@ -162,33 +244,22 @@ test("Modal method real HTTP rejection clears loading, retains draft and permits
       await side
         .getByLabel("HTTP method draft", { exact: true })
         .fill("Retained after HTTP rejection 😀");
-    let unlock = () => {},
-      announced = () => {};
-    const held = new Promise<void>((resolve) => {
-        announced = resolve;
-      }),
-      gate = new Promise<void>((resolve) => {
-        unlock = resolve;
-      });
-    await page.route(
-      "**/events/modal-method/http/reject",
-      async (route) => {
-        const response = await route.fetch();
-        expect(response.status()).toBe(500);
-        announced();
-        await gate;
-        await route.fulfill({ response });
-      },
-      { times: 1 },
-    );
-    const reply = page.waitForResponse(
-      (response) => new URL(response.url()).pathname === "/events/modal-method/http/reject",
-    );
-    await audit.click(page, oracle, "method-http-reject-ok");
-    await held;
-    for (const side of [page, oracle])
-      await expect(side.locator("#method-http-reject-ok")).toHaveClass(/ant-btn-loading/);
-    unlock();
+    const { held, reply, unlock } = await holdRejection(page);
+    try {
+      await audit.click(page, oracle, "method-http-reject-ok");
+      await held;
+      for (const side of [page, oracle]) {
+        const button = side.locator("#method-http-reject-ok");
+        const icon = button.locator(".ant-btn-loading-icon");
+        await expect(button).toHaveClass(/ant-btn-loading/);
+        // Reversing an unpainted icon can leave both endpoints collapsed, with no transitionend.
+        await expect(icon).toBeVisible();
+        await expect(icon).toHaveCSS("opacity", "1");
+        await expect(icon).not.toHaveClass(/ant-btn-loading-icon-motion/);
+      }
+    } finally {
+      unlock();
+    }
     expect((await reply).status()).toBe(500);
     await release(oracle, "reject:method-http-reject", true);
     for (const side of [page, oracle]) {
@@ -237,17 +308,7 @@ test("Modal method real HTTP rejection clears loading, retains draft and permits
       ])
         expect(body[name]).toEqual(entry.envelope[name]);
     }
-    const health = await page.evaluate(() => (window as unknown as MethodWindow).modalMethodAudit);
-    expect(health.csp).toEqual([]);
-    expect(health.errors).toEqual([`Error: ${diagnostic}`]);
-    expect(
-      run.errors.every(
-        (error) =>
-          error.includes(diagnostic) ||
-          error ===
-            "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
-      ),
-    ).toBe(true);
+    const health = await rejectionHealth(page, run.errors, diagnostic);
     expect(run.nativeErrors).toEqual([]);
     expect(await page.locator("[style]").count()).toBe(0);
     await writeFile(
@@ -351,8 +412,14 @@ test("Modal method Go drafts and server updates survive Region refresh and Holde
       "render-first",
       "/queries/modal-method/content/render",
     );
-    for (const side of [page, oracle])
+    for (const side of [page, oracle]) {
       await side.getByLabel("Method Renderer draft", { exact: true }).fill("Bound draft 😀");
+      // The first zoom frame can be stable at 20% scale. Click only when
+      // the pointer will stay over Render second after the dialog updates.
+      const panel = dialog(side, "method-server");
+      await expect(panel).toHaveCSS("opacity", "1");
+      await expect(panel).toHaveCSS("transform", "none");
+    }
     await boundary(
       "modal-method-render-second",
       "render-second",
@@ -366,6 +433,7 @@ test("Modal method Go drafts and server updates survive Region refresh and Holde
         "Bound draft 😀",
       );
       await expect(side.locator(".sample-modal:visible")).toHaveCount(1);
+      await expect(side.locator("#modal-method-render-second:hover")).toHaveCount(1);
     }
     const precise = await inspect(page, oracle, "content");
     await boundary("modal-method-remove", "remove", "/actions/modal-method/content/remove");

@@ -447,26 +447,36 @@ function headerStyleRules(id: string, c: DatePickerConfig): SemanticRule[] {
       }),
     }));
 }
-export const stylePlan = (id: string, c: DatePickerConfig) =>
-  prepareSemanticStyle(id, c.semantics, parts, { ownerWeight: 8, ownedParts: true }, undefined, [
-    ...headerStyleRules(id, c),
-    ...c.semantics.flatMap((state) =>
-      state.styles
-        .filter((style) => style.part.startsWith("popup."))
-        .map((style) => ({
-          selector:
-            `[data-antgo-datepicker-popup="${quote(id)}"]`.repeat(8) +
-            `[data-antgo-semantic-state="${quote(state.key)}"]` +
-            (style.part === "popup.root"
-              ? ""
-              : ` [data-antgo-semantic-part="${style.part}"][data-antgo-semantic-part-owner="${quote(id)}"]`),
-          declarations: (style.order ?? Object.keys(style.properties).sort()).map(
-            (name) =>
-              [name, cssValue(style.properties[name] ?? ""), ""] as [string, string, string],
-          ),
-        })),
-    ),
-  ]);
+export const stylePlan = (id: string, c: DatePickerConfig) => {
+  const owner = quote(id);
+  const popup = `[data-antgo-datepicker-popup="${owner}"]`.repeat(8);
+  return prepareSemanticStyle(
+    id,
+    c.semantics,
+    parts,
+    { ownerWeight: 8, ownedParts: true },
+    undefined,
+    [
+      ...headerStyleRules(id, c),
+      ...c.semantics.flatMap((state) => {
+        const selector = `${popup}[data-antgo-semantic-state="${quote(state.key)}"]`;
+        return state.styles
+          .filter((style) => style.part.startsWith("popup."))
+          .map((style) => ({
+            selector:
+              selector +
+              (style.part === "popup.root"
+                ? ""
+                : ` [data-antgo-semantic-part="${style.part}"][data-antgo-semantic-part-owner="${owner}"]`),
+            declarations: (style.order ?? Object.keys(style.properties).sort()).map(
+              (name) =>
+                [name, cssValue(style.properties[name] ?? ""), ""] as [string, string, string],
+            ),
+          }));
+      }),
+    ],
+  );
+};
 export function rootClasses(
   prefix: string,
   c: DatePickerConfig,

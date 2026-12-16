@@ -15,11 +15,11 @@ import {
   transition as parentTransition,
   readState as readParentState,
 } from "../treeselect/native_gen.mjs";
-import { resolveNodeStyle } from "./data-style";
 import { createTreeModel, type TreeResult } from "./logic";
 import { parentFrame } from "./parent-config";
 
 export type ViewInput = {
+  nodeStyles: readonly SemanticStyle[];
   top: number;
   left: number;
   itemHeight: number;
@@ -127,11 +127,16 @@ export function treePresentation(
   }
   add("filler", css("", filler));
   add("inner", css("", inner));
+  // The semantic layer is shared by all nodes in this render.
+  const item = style("item");
+  const shared = ["itemSwitcher", "itemIcon", "itemTitle"].map(
+    (part) => [part, style(part)] as const,
+  );
   for (let i = 0; i < c.nodes.length; i++) {
-    const node = c.nodes[i];
-    add(`node-${i}-item`, node ? resolveNodeStyle(node).style : undefined, style("item"));
-    for (const part of ["itemSwitcher", "itemIcon", "itemTitle"])
-      add(`node-${i}-${part}`, style(part));
+    const style = input.nodeStyles[i];
+    if (!style) throw Error("tree: missing source node style");
+    add(`node-${i}-item`, style, item);
+    for (const [part, layer] of shared) add(`node-${i}-${part}`, layer);
   }
   add("motion", css("", input.motion ?? {}));
   add("drop-indicator", css("", input.drop ?? {}));
@@ -207,6 +212,7 @@ export function prepareConfigSSR(input: {
   );
   const result = model.result();
   const plan = treePresentation(input.id, input.config, result, disabled, {
+    nodeStyles: model.nodeStyles,
     top: 0,
     left: 0,
     itemHeight: input.itemHeight,

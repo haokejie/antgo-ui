@@ -18,6 +18,9 @@ func formGridPart(attrs templ.Attributes, node templ.Component) templ.Component 
 func (view itemView) row() templ.Component {
 	children := []templ.Component{}
 	if view.Label != "" || view.LabelNode != nil {
+		if !view.explicitFor && view.Control == "" {
+			view.omitFor = true
+		}
 		children = append(children, formGridPart(templ.Attributes{"data-antgo-part": "form-label"}, grid.Col(view.labelCol, itemLabelTemplate(view))))
 	}
 	children = append(children, formGridPart(templ.Attributes{"data-antgo-part": "form-control", "data-antgo-form-control-owner": view.FormID}, grid.Col(view.wrapperCol, itemControlTemplate(view))))

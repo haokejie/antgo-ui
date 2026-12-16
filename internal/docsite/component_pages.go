@@ -1,6 +1,10 @@
 package docsite
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/haokejie/antgo-ui/internal/docsite/demos"
+)
 
 type componentPage struct{ Path, Label string }
 
@@ -97,4 +101,31 @@ func documentRoutes() []string {
 		routes = append(routes, page.Path)
 	}
 	return routes
+}
+
+// Existing links use the component name and a short suffix. Keep that match
+// ahead of a literal scene ID, and only accept other suffixes when unique.
+func componentExample(route, selected string, scenes []demos.Scenario) (demos.Scenario, bool) {
+	legacy := strings.ReplaceAll(strings.TrimPrefix(route, "/components/"), "-", "") + "-" + selected
+	var exact, short demos.Scenario
+	suffixes := 0
+	for _, scene := range scenes {
+		if scene.ID == legacy {
+			return scene, true
+		}
+		if scene.ID == selected {
+			exact = scene
+		}
+		if _, suffix, ok := strings.Cut(scene.ID, "-"); ok && suffix == selected {
+			short = scene
+			suffixes++
+		}
+	}
+	if exact.ID != "" {
+		return exact, true
+	}
+	if suffixes == 1 {
+		return short, true
+	}
+	return demos.Scenario{}, false
 }

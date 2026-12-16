@@ -6,8 +6,11 @@ const property = /^(?:-?[a-z][a-z0-9-]*|--[A-Za-z0-9_-]+)$/;
 export function validateCSSProperty(name: string): void {
   if (!property.test(name)) throw Error("semantic: invalid CSS property");
 }
-export const quote = (value: string): string =>
-  Array.from(value, (char) => {
+export function quote(value: string): string {
+  // Ordinary IDs and generated part names need no CSS escaping. Avoid
+  // allocating a character array for every repeated SSR selector.
+  if (/^[a-zA-Z0-9_:.-]+$/.test(value)) return value;
+  return Array.from(value, (char) => {
     if (char === "<") return "\\3c ";
     if (char === "\0") return "\\fffd ";
     if (char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)
@@ -15,6 +18,7 @@ export const quote = (value: string): string =>
     if (char === "\\" || char === '"') return `\\${char}`;
     return char;
   }).join("");
+}
 export const semanticStyleID = (owner: string): string =>
   `antgo-component-style-${sha256(new TextEncoder().encode(owner))}`;
 type SemanticOptions = {
@@ -132,18 +136,19 @@ function semanticRules(
   if (!Number.isInteger(weight) || weight < 1 || weight > 16)
     throw Error("semantic: invalid owner weight");
   const rules: SemanticRule[] = [];
+  const allowedParts = new Set(parts);
+  const escapedOwner = quote(owner);
+  const ownerSelector = `[data-antgo-${namespace}-owner="${escapedOwner}"]`.repeat(weight);
   const keys = new Set<string>();
   for (const state of states) {
     if (keys.has(state.key)) throw Error("semantic: duplicate state");
     keys.add(state.key);
-    if (Object.keys(state.classNames).some((part) => !parts.includes(part)))
+    if (Object.keys(state.classNames).some((part) => !allowedParts.has(part)))
       throw Error("semantic: unknown class part");
-    const root =
-      `[data-antgo-${namespace}-owner="${quote(owner)}"]`.repeat(weight) +
-      `[data-antgo-${namespace}-state="${quote(state.key)}"]`;
+    const root = `${ownerSelector}[data-antgo-${namespace}-state="${quote(state.key)}"]`;
     const seen = new Set<string>();
     for (const style of state.styles) {
-      if (!parts.includes(style.part) || seen.has(style.part))
+      if (!allowedParts.has(style.part) || seen.has(style.part))
         throw Error("semantic: invalid style part");
       seen.add(style.part);
       const names = style.order ?? Object.keys(style.properties).sort();
@@ -163,7 +168,7 @@ function semanticRules(
       let selector: string;
       if (namespace === "menu") {
         const suffix = options.partSuffix?.[style.part] ?? "";
-        const named = `[data-antgo-menu-part="${quote(style.part)}"][data-antgo-menu-part-owner="${quote(owner)}"]`;
+        const named = `[data-antgo-menu-part="${quote(style.part)}"][data-antgo-menu-part-owner="${escapedOwner}"]`;
         selector =
           style.part === "root"
             ? `${root}[data-antgo-component="menu"]${suffix}`
@@ -174,7 +179,7 @@ function semanticRules(
             ? root
             : `${root}${options.directParts ? " >" : ""} [data-antgo-${namespace}-part="${quote(style.part)}"]`;
         if (style.part !== "root" && options.ownedParts)
-          selector += `[data-antgo-${namespace}-part-owner="${quote(owner)}"]`;
+          selector += `[data-antgo-${namespace}-part-owner="${escapedOwner}"]`;
         selector += options.partSuffix?.[style.part] ?? "";
       }
       const declarations: CSSDeclaration[] = names.map((name) => {
@@ -203,6 +208,7 @@ function semanticRules(
 function semanticText(rules: SemanticRule[]): string {
   return rules
     .map(({ selector, declarations, order }) => {
+      if (!declarations.length && !order?.length) return "";
       const css =
         (order ?? []).map((name) => `${name}:initial;`).join("") +
         declarations

@@ -101,3 +101,20 @@ test("semantic, Search and Button selectors remain byte-for-byte unchanged", () 
     `${button}{color:red;}${button} [data-antgo-button-part="icon"][data-antgo-button-part-owner="menu"]{color:blue;}`,
   );
 });
+
+test("Semantic selectors preserve escaped owners and reject unknown empty parts", () => {
+  const style = { part: "item", properties: { color: "blue" } };
+  const options = { ownerWeight: 2, ownedParts: true };
+  for (const [owner, quoted] of [
+    ["date-picker_1:popup.a", "date-picker_1:popup.a"],
+    ['标"题\\<\n\0', '标\\"题\\\\\\3c \\a \\fffd '],
+  ]) {
+    assert.equal(
+      semanticCSS(owner, state([style]), ["item"], options),
+      `${scope("semantic", 2, quoted)} [data-antgo-semantic-part="item"][data-antgo-semantic-part-owner="${quoted}"]{color:blue;}`,
+    );
+  }
+  const empty = { part: "unknown", properties: {} };
+  assert.throws(() => semanticCSS("menu", state([empty]), ["item"]), /invalid style part/);
+  assert.equal(semanticCSS("menu", state([empty]), ["unknown"]), "");
+});

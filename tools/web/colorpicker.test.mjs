@@ -582,6 +582,16 @@ test("original CJS source frontiers reject missing slots, forged scopes and malf
   }
 });
 
+test("generated hook layouts accept every panel, format and alpha setting", () => {
+  for (const open of [false, true])
+    for (const format of ["hex", "rgb", "hsb"])
+      for (const disabledAlpha of [false, true]) {
+        const config = { open, format, disabledAlpha };
+        const state = native.initial(config);
+        assert.deepEqual(native.readState(JSON.parse(JSON.stringify(state)), config), state);
+      }
+});
+
 test("original CJS useColorDrag owns mouse/touch listeners and exact measured offsets", () => {
   class Surface extends EventTarget {
     listeners = new Map();

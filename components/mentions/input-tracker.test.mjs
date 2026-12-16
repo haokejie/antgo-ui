@@ -44,19 +44,41 @@ before(async () => {
     if (
       ts.isCallExpression(node) &&
       node.expression.getText(file) === "input.addEventListener" &&
-      ["input", "compositionend"].includes(node.arguments[0]?.text)
+      ["input", "compositionstart", "compositionend"].includes(node.arguments[0]?.text)
     )
       handlers.push(node.getText(file));
     ts.forEachChild(node, visit);
   }
   visit(file);
-  assert.equal(handlers.length, 2);
+  assert.equal(handlers.length, 3);
   const result = await build({
     stdin: {
-      contents: `import type {JSONValue} from "../../internal/browser/generated/protocol";import {rootClasses} from "./logic";import {ownNativeInputValue} from "../../internal/browser/shared/native-input-value";${declaration(file, "trackTextareaValue")} export {trackTextareaValue,rootClasses};export function connect(input,valueTracker,setValue){const owner=new AbortController();let composing=false;const run=fn=>fn();${handlers.join("; ")};return ()=>owner.abort()}`,
+      contents: `
+        import {rootClasses} from "./logic";
+        import {exceedCount} from "../../internal/browser/shared/input-count";
+        import {ownNativeInputValue} from "../../internal/browser/shared/native-input-value";
+        ${declaration(file, "trackTextareaValue")}
+        export {trackTextareaValue, rootClasses};
+        export function connect(input, valueTracker, setValue) {
+          const owner = new AbortController(), c = {}, pending = [];
+          const context = { events: { afterCommit: fn => pending.push(fn) } };
+          const run = fn => {
+            fn();
+            for (const publish of pending.splice(0)) publish();
+          };
+          let composing = false, compositionInput, disposed = false;
+          ${declaration(file, "changeText")}
+          ${handlers.join(";\n")};
+          return () => {
+            disposed = true;
+            owner.abort();
+          };
+        }
+      `,
       resolveDir: new URL(".", import.meta.url).pathname,
       loader: "ts",
     },
+    nodePaths: [new URL("../../tools/web/node_modules", import.meta.url).pathname],
     bundle: true,
     platform: "node",
     format: "esm",
@@ -143,6 +165,33 @@ test("TextArea compositionend still forwards explicit same-value proposals", () 
   assert.deepEqual(changes, ["same", "same"]);
   node.dispatchEvent(new Event("input"));
   assert.equal(changes.length, 2);
+  stop();
+  tracker.dispose();
+});
+test("Mentions preserves the composed text only for the synchronous final input", async () => {
+  const node = new TextArea(),
+    tracker = core.trackTextareaValue(node),
+    changes = [],
+    stop = core.connect(node, tracker, (value) => {
+      changes.push(value);
+      node.value = value.trim();
+    });
+  const compose = (value) => {
+    node.dispatchEvent(new Event("compositionstart"));
+    edit(node, value);
+    node.dispatchEvent(new Event("compositionend"));
+  };
+  compose(" 一 ");
+  assert.equal(node.value, "一");
+  node.dispatchEvent(new Event("input"));
+  assert.deepEqual(changes, [" 一 ", " 一 "]);
+  compose(" 二 ");
+  await Promise.resolve();
+  node.dispatchEvent(new Event("input"));
+  assert.deepEqual(changes, [" 一 ", " 一 ", " 二 "]);
+  edit(node, "三");
+  node.dispatchEvent(new Event("input"));
+  assert.deepEqual(changes, [" 一 ", " 一 ", " 二 ", "三"]);
   stop();
   tracker.dispose();
 });

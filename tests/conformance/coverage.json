@@ -612,7 +612,7 @@
         "tests/browser/animation-clock.spec.ts"
       ],
       "review": "React 6.6.7 button/Button.tsx、DefaultLoadingIcon.tsx、buttonHelpers.tsx 与 Go components/button 对照 20 行公开 API。核对外观优先级、按钮与链接、禁用、图标放置和延迟加载。loadingIcon 对应 ButtonConfig.LoadingIcon 及局部 Loading.Icon，Compact 仅非链接消费者按需安装。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。 单个声明式 HTML 元素可直接作为内容根。两个汉字的自动空格按 React 的 U+4E00 至 U+9FA5 范围处理。",
-      "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Go Compact 按钮与链接规则通过。Chromium Provider、延迟加载和 Region、FloatButton 组合、紧凑连接线和局部样式优先级通过。 Firefox Provider 与 FloatButton 组合通过。 单测检查自定义根的内容类、两字间距和扩展区字符。 Chromium 和 Firefox 实测保留零值和自定义 em 子项，布尔值不产生空 span。",
+      "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Go Compact 按钮与链接规则通过。Chromium Provider、延迟加载和 Region、FloatButton 组合、紧凑连接线和局部样式优先级通过。 Firefox Provider 与 FloatButton 组合通过。 单测检查自定义根的内容类、两字间距和扩展区字符。 Chromium 和 Firefox 实测保留零值和自定义 em 子项，布尔值不产生空 span。两种浏览器均验证了脚本暂停时的透明度和加载图标，覆盖同一轮更新、暂停生效后再替换和保留 DOM 的销毁。",
       "quickCheck": {
         "file": "button-provider.spec.ts",
         "title": "Button Provider complete defaults follow fixed native priority and content rules"
@@ -5718,5 +5718,5 @@
       }
     }
   ],
-  "quickBuild": "8d5caffa4dbbd070"
+  "quickBuild": "220e1a8ce92fca32"
 }

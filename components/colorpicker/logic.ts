@@ -148,8 +148,12 @@ export function prepare(input: { config: ColorPickerConfig; disabled?: boolean }
     ui = presentation(state, sp);
   const formats: Record<string, typeof ui.panel.input> = {};
   for (const format of ["hex", "rgb", "hsb"] as const) {
-    const projection = { ...sp, format };
-    formats[format] = presentation(readState(state, projection), projection).panel.input;
+    // The current panel already owns this input. Other projections validate
+    // and settle their own state inside presentation().
+    formats[format] =
+      ui.panel.input.field === format
+        ? ui.panel.input
+        : presentation(state, { ...sp, format }).panel.input;
   }
   return {
     state,

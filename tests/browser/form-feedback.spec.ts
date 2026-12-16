@@ -122,7 +122,8 @@ const icon = (page: Page, id: string) =>
   );
 async function open(page: Page) {
   await page.goto("/components/form?csp=1");
-  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  // Avoid building the entire form's accessibility tree while the runtime is still loading.
+  await expect(page.locator('html[data-antgo-ready="true"]')).toHaveCount(1);
 }
 
 test("feedback glyphs and NoStyle status inheritance are correct before JavaScript", async ({

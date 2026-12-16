@@ -16,7 +16,19 @@ export type AnimationTimeState = {
 };
 const duration = 1048576;
 const center = duration / 2;
+type PausedFrame = {
+  property: "opacity" | "transform";
+  value: string;
+  input: PausedInput;
+  phase: number;
+  fixedStart?: number;
+};
 const models = new WeakMap<AnimationClock, KeyframeEffect>();
+const pausedFrames = new WeakMap<AnimationClock, PausedFrame>();
+const heldFrames = new WeakMap<
+  Animation,
+  { sample: PausedFrame; current(): boolean; release(): void }
+>();
 const finite = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value);
 function modelCopy(effect: KeyframeEffect): KeyframeEffect {
@@ -58,6 +70,8 @@ export function clockValue(value: unknown): AnimationClock | null {
   } else throw Error("animation: unsupported clock");
   const model = models.get(value as AnimationClock);
   if (model) models.set(result, modelCopy(model));
+  const frame = pausedFrames.get(value as AnimationClock);
+  if (frame) pausedFrames.set(result, frame);
   return result;
 }
 export function animationTimeValue(value: unknown): AnimationTimeState {
@@ -115,23 +129,164 @@ function builtin(animation: Animation): animation is CSSAnimation {
     timing.iterations === Number.POSITIVE_INFINITY
   );
 }
-function captureClock(animation: Animation, time: number): AnimationClock | null {
+// An external pause can freeze a compositor sample ahead of document.timeline.
+// Replacing the source effect resamples that frame. Resolve the real input on
+// a detached copy and retain the native property value with its clock.
+type PausedInput =
+  | { kind: "start" | "local" | "unit-rate"; value: number }
+  | { kind: "scaled"; value: number; start: number };
+function applyPausedInput(target: Animation, input: PausedInput, rate: number) {
+  switch (input.kind) {
+    case "start":
+      target.startTime = input.value;
+      break;
+    case "local":
+      target.pause();
+      target.currentTime = input.value;
+      break;
+    case "unit-rate":
+      target.playbackRate = 1;
+      target.startTime = input.value;
+      target.playbackRate = rate;
+      break;
+    case "scaled":
+      target.playbackRate = input.value;
+      target.startTime = input.start;
+      // Clearing startTime holds the engine's unrounded local time. The
+      // playbackRate setter would send it through milliseconds once more.
+      target.startTime = null;
+      target.updatePlaybackRate(rate);
+      break;
+  }
+}
+function pausedInput(
+  test: Animation,
+  time: number,
+  phase: number,
+  start: number | null,
+  rate: number,
+): PausedInput {
+  const effect = test.effect;
+  if (!effect) throw Error("animation: missing pause probe");
+  test.playbackRate = rate;
+  const comparePhase = () => {
+    const current = test.currentTime;
+    if (!finite(current)) throw Error("animation: unresolved paused time");
+    if (current !== time) return Math.sign(current - time);
+    const progress = effect.getComputedTiming().progress;
+    if (progress === null) return 1;
+    if (!finite(progress)) throw Error("animation: unresolved paused phase");
+    return Math.sign(progress - phase);
+  };
+  const hint = start ?? time;
+  const direction = start !== null && rate > 0 ? -1 : 1;
+  const direct = search(hint, hint, (v) => {
+    if (start !== null) test.startTime = v;
+    else test.currentTime = v;
+    return direction * comparePhase();
+  });
+  if (direct !== null) return { kind: start === null ? "local" : "start", value: direct };
+  const now = test.timeline?.currentTime;
+  if (!finite(now)) throw Error("animation: unavailable pause timeline");
+  // Setting a non-unit rate can create a start time between adjacent
+  // representable millisecond inputs. Replay the rate change on a unit clock.
+  if (start !== null) {
+    const guess = now - time;
+    const value = search(guess, guess, (v) => {
+      applyPausedInput(test, { kind: "unit-rate", value: v }, rate);
+      return -comparePhase();
+    });
+    if (value !== null) return { kind: "unit-rate", value };
+  } else {
+    // Natural pauses can also have a held time between two millisecond
+    // inputs. Solve in seconds over a power-of-two interval, verifying the
+    // resulting native phase before affecting the real animation.
+    for (let span = 1; span <= 16; span *= 2) {
+      const start = now - span * 1000;
+      const guess = time / (span * 1000);
+      const value = search(guess, guess, (v) => {
+        applyPausedInput(test, { kind: "scaled", start, value: v }, rate);
+        return comparePhase();
+      });
+      if (value !== null) return { kind: "scaled", value, start };
+    }
+  }
+  throw Error("animation: no exact native pause input");
+}
+
+function capturePausedFrame(animation: Animation, original: KeyframeEffect, time: number) {
+  if (!original.target || original.pseudoElement) return;
+  const property = animation instanceof CSSTransition ? animation.transitionProperty : "transform";
+  if (property !== "opacity" && !builtin(animation)) return;
+  const phase = original.getComputedTiming().progress;
+  const start = animation.startTime;
+  if (!finite(phase) || (start !== null && !finite(start)) || (animation.pending && start === null))
+    return;
+  const value =
+    heldFrames.get(animation)?.sample.value ??
+    getComputedStyle(original.target).getPropertyValue(property);
+  const effect = modelCopy(original);
+  const test = new Animation(effect, animation.timeline);
+  try {
+    const rate = animation.playbackRate;
+    const input = pausedInput(test, time, phase, rate === 0 ? null : start, rate);
+    // A bracket endpoint may be exact even though the last probe was at
+    // the other endpoint. Encode only the verified input.
+    applyPausedInput(test, input, animation.playbackRate);
+    const sample: PausedFrame = {
+      property: property === "opacity" ? "opacity" : "transform",
+      value,
+      input,
+      phase,
+    };
+    // A zero-rate pause can still have a native start before ready. The
+    // held time is independent of this timestamp, so verify them separately.
+    if (rate === 0 && start !== null && animation.pending) {
+      const verified = search(start, start, (value) => {
+        test.startTime = value;
+        const actual = test.startTime;
+        if (!finite(actual)) throw Error("animation: unresolved zero-rate start");
+        return Math.sign(actual - start);
+      });
+      if (verified === null) throw Error("animation: no exact zero-rate start");
+      sample.fixedStart = verified;
+    }
+    if (animation instanceof CSSTransition) {
+      const offset = center - Math.trunc(time);
+      encode(effect, { kind: "encoded", duration, offset, progress: 0 });
+    }
+    return { sample, progress: effect.getComputedTiming().progress };
+  } finally {
+    test.cancel();
+  }
+}
+
+function captureClock(
+  animation: Animation,
+  time: number,
+  preserveFrame: boolean,
+): AnimationClock | null {
   const original = animation.effect;
   if (!(original instanceof KeyframeEffect)) throw Error("animation: missing clock effect");
+  const captured = preserveFrame ? capturePausedFrame(animation, original, time) : undefined;
   let clock: AnimationClock;
   if (animation instanceof CSSTransition) {
     const offset = center - Math.trunc(time);
     if (!Number.isSafeInteger(offset)) throw Error("animation: clock offset is not exact");
-    const encoded = modelCopy(original);
-    encoded.target = original.target;
     const shape = { kind: "encoded", duration, offset, progress: 0 } as const;
-    encode(encoded, shape);
     let progress: number | null | undefined;
-    animation.effect = encoded;
-    try {
-      progress = encoded.getComputedTiming().progress;
-    } finally {
-      animation.effect = original;
+    if (captured) {
+      progress = captured.progress;
+    } else {
+      const encoded = modelCopy(original);
+      encoded.target = original.target;
+      encode(encoded, shape);
+      animation.effect = encoded;
+      try {
+        progress = encoded.getComputedTiming().progress;
+      } finally {
+        animation.effect = original;
+      }
     }
     if (!finite(progress) || progress <= 0 || progress >= 1)
       throw Error("animation: native clock is outside its observable range");
@@ -159,6 +314,7 @@ function captureClock(animation: Animation, time: number): AnimationClock | null
     return null;
   }
   models.set(clock, modelCopy(original));
+  if (captured) pausedFrames.set(clock, captured.sample);
   return clock;
 }
 function probe(animation: Animation, clock: AnimationClock): Animation {
@@ -201,6 +357,11 @@ function solve(
     set(value);
     return compare(effect, clock) * direction;
   };
+  const result = search(hint, guess, at);
+  if (result === null) throw Error("animation: no exact native clock input");
+  return result;
+}
+function search(hint: number, guess: number, at: (value: number) => number) {
   if (at(hint) === 0) return hint;
   if (at(guess) === 0) return guess;
   let radius = Math.max(0.001, Math.abs(guess) * Number.EPSILON * 8);
@@ -226,7 +387,7 @@ function solve(
     if (comparison < 0) low = middle;
     else high = middle;
   }
-  throw Error("animation: no exact native clock input");
+  return null;
 }
 function localInput(animation: Animation, clock: AnimationClock, hint: number): number {
   const test = probe(animation, clock);
@@ -275,6 +436,8 @@ function startInput(
   }
 }
 export function captureAnimationTime(animation: Animation): AnimationTimeState {
+  const held = heldFrames.get(animation);
+  if (held && !held.current()) held.release();
   const time = animation.currentTime;
   const rate = animation.playbackRate;
   if ((time !== null && !finite(time)) || !finite(rate))
@@ -293,7 +456,11 @@ export function captureAnimationTime(animation: Animation): AnimationTimeState {
     animation.playState === "running" &&
     animation.startTime === null &&
     time === 0;
-  const clock = time === null || finished || pendingOrigin ? null : captureClock(animation, time);
+  const preserveFrame = paused && animation.timeline === document.timeline;
+  const clock =
+    time === null || finished || pendingOrigin
+      ? null
+      : captureClock(animation, time, preserveFrame);
   let startedAt: number | null = null;
   if (
     time !== null &&
@@ -304,14 +471,71 @@ export function captureAnimationTime(animation: Animation): AnimationTimeState {
     animation.startTime !== null
   ) {
     if (!finite(animation.startTime)) throw Error("animation: unsupported start time");
-    startedAt = clock
-      ? startInput(animation, clock, animation.startTime, rate)
-      : animation.startTime;
+    const input = clock && pausedFrames.get(clock)?.input;
+    startedAt = animation.startTime;
+    if (input?.kind === "start") startedAt = input.value;
+    if (!input && clock) startedAt = startInput(animation, clock, animation.startTime, rate);
   }
   return { time: time as number | null, clock, startedAt, rate, paused, finished, pending };
 }
-export function restoreAnimationTime(animation: Animation, value: AnimationTimeState): void {
+
+// In Firefox a running animation paused by script can have the same native
+// time but a different frozen pixel value on its replacement. Preserve just
+// that property until the native animation resumes, seeks or loses its target.
+export function restorePausedFrame(
+  animation: Animation,
+  clock: AnimationClock,
+  owner?: AbortSignal,
+) {
+  const sample = pausedFrames.get(clock),
+    effect = animation.effect;
+  if (!sample || owner?.aborted || !(effect instanceof KeyframeEffect) || !effect.target) return;
+  releasePausedFrame(animation);
+  const { property, value } = sample,
+    node = effect.target;
+  if (getComputedStyle(node).getPropertyValue(property) === value) return;
+  const frame = { [property]: value };
+  const overlay = new KeyframeEffect(node, [frame, frame], { duration: 1, fill: "both" });
+  const hold = new Animation(overlay, null);
+  hold.currentTime = 0;
+  const time = animation.currentTime;
+  const current = () =>
+    node.isConnected &&
+    animation.playState === "paused" &&
+    animation.currentTime === time &&
+    animation.effect === effect &&
+    effect.target === node &&
+    effect.getComputedTiming().progress === sample.phase &&
+    hold.effect === overlay &&
+    overlay.target === node &&
+    hold.currentTime === 0;
+  const release = () => {
+    cancelAnimationFrame(request);
+    owner?.removeEventListener("abort", release);
+    hold.cancel();
+    heldFrames.delete(animation);
+  };
+  // A seek or play on a paused Animation need not dispatch any DOM event.
+  const check = () => {
+    if (!current()) release();
+    else request = requestAnimationFrame(check);
+  };
+  let request = requestAnimationFrame(check);
+  heldFrames.set(animation, { sample, current, release });
+  owner?.addEventListener("abort", release, { once: true });
+}
+
+export function releasePausedFrame(animation: Animation) {
+  heldFrames.get(animation)?.release();
+}
+
+export function restoreAnimationTime(
+  animation: Animation,
+  value: AnimationTimeState,
+  owner?: AbortSignal,
+): void {
   const saved = animationTimeValue(value);
+  releasePausedFrame(animation);
   if (animation.playbackRate !== saved.rate) animation.playbackRate = saved.rate;
   if (
     saved.finished &&
@@ -325,6 +549,27 @@ export function restoreAnimationTime(animation: Animation, value: AnimationTimeS
     }
     animation.finish();
     return;
+  }
+  if (saved.paused && saved.clock && saved.time !== null) {
+    const frame = pausedFrames.get(saved.clock);
+    if (frame) {
+      let input = frame.input;
+      if (input.kind === "scaled") {
+        const model = models.get(saved.clock);
+        if (!model) throw Error("animation: missing pause model");
+        const test = new Animation(modelCopy(model), animation.timeline);
+        try {
+          input = pausedInput(test, saved.time, frame.phase, null, saved.rate);
+        } finally {
+          test.cancel();
+        }
+      }
+      applyPausedInput(animation, input, saved.rate);
+      if (frame.fixedStart !== undefined) animation.startTime = frame.fixedStart;
+      if (saved.pending) animation.pause();
+      restorePausedFrame(animation, saved.clock, owner);
+      return;
+    }
   }
   if (saved.startedAt !== null) {
     animation.startTime = saved.startedAt;

@@ -48,6 +48,25 @@ func TestFormPresentationDefaultsAndItemOverrides(t *testing.T) {
 	}
 }
 
+func TestFormLabelWithoutControlOmitsOnlyImplicitTarget(t *testing.T) {
+	markup := formHTML(t, form.New(form.Props[profile]{ID: "signup"},
+		form.Item(form.ItemProps{ID: "group", Label: "Group"}, templ.Raw("grouped content")),
+		form.Item(form.ItemProps{ID: "external", Label: "External", HTMLFor: "custom-id"}, templ.Raw("external control")),
+		form.Item(form.ItemProps{ID: "empty", Label: "Empty", HTMLFor: ""}, templ.Raw("explicit empty target")),
+		form.Item(form.ItemProps{ID: "disabled", Label: "Name", Name: form.Path("name"), HTMLFor: option.Null[string]()}, input.New(input.Props{ID: "custom-id"})),
+	))
+	for id, target := range map[string]string{"group": "", "external": ` for="custom-id"`, "empty": ` for=""`, "disabled": ""} {
+		_, rest, found := strings.Cut(markup, `<label id="`+id+`-label"`)
+		label, _, closed := strings.Cut(rest, ">")
+		if !found || !closed {
+			t.Fatalf("missing label for %s", id)
+		}
+		if strings.Contains(label, " for=") != (target != "") || !strings.Contains(label, target) {
+			t.Errorf("%s label attributes %q, expected target %q", id, label, target)
+		}
+	}
+}
+
 func TestFormRequiredMarkRendererAndInvalidPresentation(t *testing.T) {
 	var called int
 	markup := formHTML(t, form.New(form.Props[profile]{ID: "signup", RequiredMark: func(n templ.Component, required bool) templ.Component {

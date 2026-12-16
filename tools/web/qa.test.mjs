@@ -7,7 +7,13 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { browserRuns, mergeBrowserReports, outsideOutput, verifyServer } from "./qa.mjs";
+import {
+  browserRuns,
+  finalizeReport,
+  mergeBrowserReports,
+  outsideOutput,
+  verifyServer,
+} from "./qa.mjs";
 import { acceptanceConfig } from "./qa-config.mjs";
 import {
   additionalSupplementFiles,
@@ -222,6 +228,29 @@ test("new Firefox applicability and real oracle/fixture changes cannot be missed
   assert.throws(() => additionalSupplementFiles(plan, {}, []), /missing its test inventory/);
 });
 
+test("QA preserves the browser summary when the server directory cannot be removed", async (t) => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "antgo qa "));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const file = path.join(dir, "summary.json");
+  const serverDir = await mkdtemp(path.join(dir, "server-"));
+  await writeFile(path.join(serverDir, "docs"), "test");
+  const result = { status: "passed", exitCode: 0, counts: { passed: 3 }, serverBuildMs: 10 };
+  await finalizeReport(file, result, { started: Date.now() - 100, serverDir });
+  await assert.rejects(readFile(path.join(serverDir, "docs")), { code: "ENOENT" });
+  assert.equal(result.runnerOverheadMs, result.totalMs - 10);
+  for (const previous of [undefined, "original failure"]) {
+    const summary = { ...result, error: previous };
+    // An invalid path fails before any filesystem operation, on all hosts.
+    await finalizeReport(file, summary, { started: Date.now(), serverDir: "invalid\0dir" });
+    const saved = JSON.parse(await readFile(file, "utf8"));
+    assert.equal(saved.status, "failed");
+    assert.equal(saved.exitCode, 1);
+    assert.deepEqual(saved.counts, { passed: 3 });
+    assert.ok(saved.error.length > (previous?.length ?? 0));
+    if (previous) assert.ok(saved.error.startsWith(previous));
+  }
+});
+
 test("owned server and browser share an isolated loopback port", () => {
   const previous = process.env.ANTGO_QA_PORT;
   try {
@@ -233,6 +262,13 @@ test("owned server and browser share an isolated loopback port", () => {
     assert.equal(config.webServer.url, config.use.baseURL);
     assert.match(config.webServer.command, /-addr 127\.0\.0\.1:8095$/);
     assert.equal(config.webServer.reuseExistingServer, false);
+    const serverDir = path.join(os.tmpdir(), "qa build with spaces");
+    const compiled = acceptanceConfig({ serverDir });
+    const binary = process.platform === "win32" ? ".\\docs.exe" : "./docs";
+    assert.equal(compiled.webServer.command, `${binary} -addr 127.0.0.1:8095`);
+    assert.equal(compiled.webServer.cwd, serverDir);
+    assert.equal(compiled.webServer.reuseExistingServer, false);
+    assert.equal(compiled.webServer.url, config.use.baseURL);
     const reused = acceptanceConfig({ baseURL: "http://127.0.0.1:8080" });
     assert.equal(reused.use.baseURL, "http://127.0.0.1:8080");
     assert.equal(reused.webServer, undefined);

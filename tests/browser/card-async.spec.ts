@@ -113,13 +113,17 @@ test("Card keeps a loaded panel through More selection, unmount and repeated pub
   async function openMore() {
     await more.focus();
     await page.keyboard.press("ArrowDown");
+    await expect(more).toHaveAttribute("aria-expanded", "true");
     await expect(popup).toBeVisible();
   }
   await openMore();
-  await popup.getByRole("option", { name: "归档 6", exact: true }).click();
+  await popup.getByRole("option", { name: "归档 6", exact: true }).click({ scroll: "none" });
   await expect(tab("archive6")).toHaveAttribute("aria-selected", "true");
   await expect(draft).toBeHidden();
   await expect(draft).toHaveCount(1);
+  // The previous selection schedules a delayed hover close. Let the popup
+  // finish leaving before opening the one we want to restore.
+  await expect(popup).toBeHidden();
   await openMore();
   await lifecycle(page, "destroy");
   await expect(popup).toHaveCount(0);
@@ -127,7 +131,7 @@ test("Card keeps a loaded panel through More selection, unmount and repeated pub
   await lifecycle(page, "mount");
   await expect(popup).toHaveCount(1);
   await expect(popup).toBeVisible();
-  await popup.getByRole("option", { name: "保留", exact: true }).click();
+  await popup.getByRole("option", { name: "保留", exact: true }).click({ scroll: "none" });
   await expect(tab("retain")).toHaveAttribute("aria-selected", "true");
   await expect(draft).toBeVisible();
   await expect(draft).toHaveValue("跨标签保留");

@@ -11,7 +11,6 @@ import (
 	"fmt"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"io/fs"
-	"mime"
 	"net/http"
 	"path"
 	"strings"
@@ -176,7 +175,15 @@ func (b *Bundle) Handler(prefix string) http.Handler {
 			http.NotFound(w, r)
 			return
 		}
-		w.Header().Set("Content-Type", mime.TypeByExtension(path.Ext(name)))
+		// nosniff 要求脚本和样式使用正确的 MIME 类型，宿主系统的扩展名表可能缺失或被覆盖。
+		switch path.Ext(name) {
+		case ".js":
+			w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		case ".css":
+			w.Header().Set("Content-Type", "text/css; charset=utf-8")
+		case ".md":
+			w.Header().Set("Content-Type", "text/markdown; charset=utf-8")
+		}
 		w.Header().Set("ETag", `"`+b.manifest.Files[name]+`"`)
 		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		w.Header().Set("X-Content-Type-Options", "nosniff")

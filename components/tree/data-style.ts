@@ -33,6 +33,7 @@ function declaration(name: string, value: unknown): string | undefined {
 // Keep callback data in React's original style vocabulary. Only the CSS presentation uses kebab names.
 export function resolveNodeStyle(node: { data: ComputedValue; style: SemanticStyle }): {
   data: ComputedValue;
+  record: Record<string, unknown>;
   style: SemanticStyle;
 } {
   const record = readComputed(node.data);
@@ -73,6 +74,7 @@ export function resolveNodeStyle(node: { data: ComputedValue; style: SemanticSty
     : node.data;
   return {
     data,
+    record: own.length ? { ...record, style: merged } : record,
     style: {
       part: node.style.part,
       properties: Object.fromEntries([...declarations].map(([name, item]) => [name, item.value])),

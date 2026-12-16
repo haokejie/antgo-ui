@@ -491,7 +491,9 @@ async function menu(page: Page, oracle: Page, id: string, side: number, text: st
     await section(target, id, side)
       .locator(".ant-transfer-list-header > .ant-dropdown-trigger")
       .hover();
-    await target.getByRole("menuitem", { name: text, exact: true }).click();
+    // Pointer retries during dropdown motion can scroll an already visible item
+    // to the top of only one document and invalidate the final geometry comparison.
+    await target.getByRole("menuitem", { name: text, exact: true }).click({ scroll: "none" });
   }
 }
 

@@ -14,7 +14,7 @@ for (const viewport of [
     page.on("console", (message) => recordConsoleError(message, errors));
     const response = await page.goto("/components/table?csp=strict");
     expect(response?.status()).toBe(200);
-    await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+    await expect(page.locator('html[data-antgo-ready="true"]')).toHaveCount(1);
     const frames = await page
       .locator("#table-basic [data-antgo-component=table]")
       .evaluateAll((nodes) =>

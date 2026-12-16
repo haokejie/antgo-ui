@@ -62,6 +62,7 @@ test("Tree raw style uses the exact locked React DOM numeric property table", ()
     const result = resolve({ key: "a", style });
     assert.equal(css(result.style), nativeCSS(style));
     assert.deepEqual(readComputed(result.data), { key: "a", style });
+    assert.deepEqual(result.record, readComputed(result.data));
   }
 });
 
@@ -110,6 +111,7 @@ test("Tree typed CSS overrides React keys without coercing string numbers or cha
     style: expected,
   });
   assert.deepEqual(input, before, "source record remains immutable");
+  assert.deepEqual(result.record, readComputed(result.data));
   assert.equal(css(result.style), nativeCSS(expected));
   assert.deepEqual(result.style.numberProperties, ["margin-top"]);
   assert.equal(result.style.properties["line-height"], "2");
@@ -122,6 +124,7 @@ test("Tree empty style presence and shorthand assignment order follow the real R
     const result = resolveNodeStyle({ data: input, style: empty });
     assert.equal(result.data, input);
     assert.deepEqual(readComputed(result.data), record);
+    assert.deepEqual(result.record, record);
     assert.equal(css(result.style), "");
   }
   const result = resolve(

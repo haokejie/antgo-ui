@@ -166,10 +166,13 @@ export function createTreeModel(
 ) {
   const sourceFields = fillFieldNames(options.fieldNames);
   let fields = sourceFields;
+  // Node data and its inline style are fixed for this model. Decode both
+  // once so a virtual scroll never reparses the full source tree.
+  const nodeStyles: SemanticStyle[] = [];
   const records = options.nodes.map((node) => {
-    const raw = readComputed(resolveNodeStyle(node).data);
-    if (!isRecord(raw)) throw Error("tree: node data must be an object");
-    return raw;
+    const { record, style } = resolveNodeStyle(node);
+    nodeStyles.push(style);
+    return record;
   });
   const byRecord = new WeakMap<object, number>();
   records.forEach((record, index) => {
@@ -601,6 +604,7 @@ export function createTreeModel(
   return {
     native,
     records,
+    nodeStyles,
     get fields() {
       return fields;
     },

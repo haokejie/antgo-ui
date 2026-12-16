@@ -7,17 +7,17 @@ templ head() {
 	<link rel="stylesheet" href="/static/docs.css"/>
 }
 
-templ layout(route string, title string, catalog catalog, scenarios []demos.Scenario, devScript string) {
+templ layout(route string, title string, catalog catalog, scenarios []demos.Scenario) {
  if route == "/configuration/components" {
-  <div class="root-config-docs">@layoutContent(route,title,catalog,scenarios,devScript)</div>
+  <div class="root-config-docs">@layoutContent(route,title,catalog,scenarios)</div>
  } else if route == "/configuration/variants" || route == "/components/input" {
-  <div class="root-config-docs variant-docs">@layoutContent(route,title,catalog,scenarios,devScript)</div>
+  <div class="root-config-docs variant-docs">@layoutContent(route,title,catalog,scenarios)</div>
  } else {
-  @layoutContent(route,title,catalog,scenarios,devScript)
+  @layoutContent(route,title,catalog,scenarios)
  }
 }
 
-templ layoutContent(route string, title string, catalog catalog, scenarios []demos.Scenario, devScript string) {
+templ layoutContent(route string, title string, catalog catalog, scenarios []demos.Scenario) {
 	<header class="site-header">
 		<a class="brand" href="/" aria-label="AntGo UI 首页"><span class="brand-mark">A</span><strong>AntGo UI</strong></a>
 		<nav aria-label="主导航"><a href="/getting-started">开发文档</a><a href="/components/button">组件</a><a href="/conformance">兼容性</a></nav>
@@ -30,7 +30,7 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 			<a class={ templ.KV("active", route == "/getting-started") } href="/getting-started">快速开始</a>
 			<a class={ templ.KV("active", route == "/runtime") } href="/runtime">状态与事件<span>Runtime</span></a>
 			<a class={ templ.KV("active", route == "/regions") } href="/regions">局部更新<span>Region</span></a>
-			<a class={ templ.KV("active", route == "/themes" || route == "/themes/region" || route == "/themes/go") } href="/themes">主题与配置<span>Theme</span></a>
+			<a class={ templ.KV("active", route == "/themes" || route == "/themes/region" || route == "/themes/go" || route == "/themes/css-vars") } href="/themes">主题与配置<span>Theme</span></a>
 			<a class={ templ.KV("active", route == "/configuration" || route == "/configuration/variants" || route == "/configuration/components" || route == "/configuration/warnings") } href="/configuration">通用配置<span>Config</span></a>
             <a class={templ.KV("active",route=="/configuration/token-warnings")} href="/configuration/token-warnings">主题 token 诊断</a>
 			<a class={ templ.KV("active", route == "/conformance") } href="/conformance">兼容性覆盖<span>{ fmt.Sprint(len(catalog.Components)) } 项</span></a>
@@ -254,7 +254,7 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 				} else if route == "/themes" || route == "/themes/region" || route == "/themes/go" {
 					<h1>主题与配置</h1>
 					<p class="lead">Go 声明作用域，首屏直接应用主题；内置算法本地派生，Go 算法经显式端点重算，保留组件与字段状态。</p>
-					<p><a href="/themes">内置算法</a> · <a href="/themes/go">Go 自定义算法</a> · <a href="/themes/region">Region 与主题</a></p>
+					<p><a href="/themes">内置算法</a> · <a href="/themes/go">Go 自定义算法</a> · <a href="/themes/region">Region 与主题</a> · <a href="/themes/css-vars">变量命名空间</a></p>
 					<div class="notice">主题可在默认、暗色、紧凑和自定义算法间切换。嵌套配置按作用域继承组件 token。自定义 Go 算法可使用预计算结果或显式重算端点。</div>
 				} else if route == "/regions" {
 					<h1>局部更新</h1>
@@ -310,6 +310,7 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 <h2>按需 Go 内容</h2><pre id="select-renderer-example"><code>{demos.SelectRendererExample}</code></pre><p>OptionRenderInfo.GroupOption 标记分组中的叶选项，Index 保留分组标题占据的扁平位置，Option 仍为原始业务数据。使用 renderer.Select() 输出组件。关闭时不生成列表选项；打开、搜索或滚动后只请求实际窗口所需内容。回调在 Go 服务端执行，新内容返回前对应位置等待响应。更换 Options 时以新 Version 替换所在 Region；同一来源内容变化可通过 renderer.Refresh() 显式刷新。</p><p>Popup 回调可返回包含 info.Origin() 的 Go 内容，也可省略菜单；Origin 只能输出一次。Tag 的 Label.Value() 保留精确值，Label.Content() 提供可渲染内容；OnClose 沿现有本地命令执行。子控件可使用稳定 Key 与 Bind 保存身份和模型。</p><p>取消、失败恢复、主题与 Form / Region 组合的验证依据见<a href="/conformance">兼容性覆盖</a>。</p>
 } else if route == "/components/steps" {
 <h2>Go / templ</h2><pre><code>{demos.StepsExample}</code></pre>
+<p>Items 按顺序声明步骤，Title 和 Content 分别显示标题和说明。Current 指定当前步骤，默认从 0 开始计数。使用 Bind 连接数值模型后，可通过鼠标或键盘切换步骤。OnChange 接收新的步骤索引。</p>
 } else if route == "/components/pagination" {
 <h2>Go / templ 用法</h2><pre><code>{demos.PaginationExample}</code></pre>
 <h3>注册 Go 内容来源</h3><pre><code>{demos.PaginationRendererExample}</code></pre>
@@ -705,6 +706,14 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
                 } else if route == "/configuration/token-warnings" {
 <h2>Go 用法</h2><pre><code>{tokenWarningExample}</code></pre><h2>迁移对照</h2><div class="token-warning-table"><table aria-label="主题 token 迁移"><thead><tr><th>组件</th><th>旧字段</th><th>现代字段</th></tr></thead><tbody><tr><td>Layout</td><td>colorBgBody</td><td>bodyBg</td></tr><tr><td>Layout</td><td>colorBgHeader</td><td>headerBg</td></tr><tr><td>Layout</td><td>colorBgTrigger</td><td>triggerBg</td></tr><tr><td>Skeleton</td><td>color</td><td>gradientFromColor</td></tr><tr><td>Skeleton</td><td>colorGradientEnd</td><td>gradientToColor</td></tr></tbody></table></div><h2>消费与发布</h2><p>纯 theme.Resolve / Compute、主题端点及仅 Provider 配置都不发消费警告。算法执行后、默认值合并前产生纯诊断事实，实际 Layout 各区域或 Skeleton 家族消费时才使用；透明加载完成内容与动态主题同样适用。每个 Go 成功请求独立去重；浏览器按当前页面完整消息去重。</p><p>生产模式省略诊断标记与 wire 文案，保留相同 token 映射。Warning.Strict=false 只聚合 prop 弃用，token 诊断始终逐条 error。Go 失败渲染和浏览器失败事务不发布、不占用去重缓存；原生 React/cssinjs 在 render 时即可输出且 SSR 模块全局缓存，AntGo 按请求隔离和成功提交发布，这是明确的运行时映射。</p>
  } else if route == "/components/tooltip" {
+<h2>Go 与 templ 用法</h2>
+<pre><code>{`tooltip.New(tooltip.Props{
+    ID: "help-tip",
+    Title: content.Text("按 Escape 关闭提示"),
+    Trigger: []string{"hover", "focus"},
+    RenderTrigger: element.HTML("button"),
+    TriggerAttrs: templ.Attributes{"type": "button"},
+}, antgo.Text("帮助"))`}</code></pre>
 <h2>Go API 与内容所有权</h2><p>tooltip.New(tooltip.Props, ...templ.Component) 默认用 span 包装不透明 Go/templ 子内容。RenderTrigger 显式接收原生属性并转发到一个原生根；触发根支持既有 aria-describedby。Title 与 Overlay 使用 content.Node；Title 为数字 0 时优先于 Overlay。</p>
 <p>Open / DefaultOpen / Bind 管理显示，Trigger 指定 hover、focus、click、contextMenu 或 touch。Arrow 与 PointAtCenter 独立保留 Provider 合并语义。Styles / ClassNames 有 root、container、arrow 三个语义部位；Style 与 Class 按固定基准不进入 popup，Provider 的普通样式会进入 popup。PopupContainer 指向容器 ID，inline 在触发器的父级插入。</p>
 <p>Go View 与 PrepareTitle 在 SSR 准备一次；打开时挂载准备好的有限内容。PrepareTitle 不表示浏览器可以执行 Go 闭包。BindTitle 支持连续字符串模型。Fresh 控制关闭时的内容更新，DestroyOnHidden 控制离场后销毁。Portal 保留主题、Provider 和实际 Form / Radio 上下文，同时隔离 Compact 与 Form.Item 状态。</p>
@@ -1052,9 +1061,10 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 			<footer class="site-footer">AntGo UI · MIT · 基于 Ant Design 6.6.7 的独立 Go 实现</footer>
 		</main>
 	</div>
-	if devScript != "" {
-		<script type="module" src={ templ.SafeURL(devScript) }></script>
-	}
+}
+
+templ developmentScript(url, nonce string) {
+	<script type="module" src={ templ.SafeURL(url) } if nonce != "" { nonce={ nonce } }></script>
 }
 
 const goExample = `app, err := antgo.New(antgo.Options{})

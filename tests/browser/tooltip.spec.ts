@@ -369,7 +369,9 @@ test("default hover ignores focus, waits enter/leave delay and preserves the des
   await expect(target).toHaveAttribute("aria-describedby", "tooltip-hover-content");
   await page.clock.resume();
   await expect(content(page, "tooltip-hover")).toBeVisible();
-  await content(page, "tooltip-hover").hover();
+  // Keep the pointer over the trigger while the popup enters. A hover retry
+  // must not scroll the visible tooltip under the sticky site header.
+  await content(page, "tooltip-hover").hover({ scroll: "none" });
   await expect(content(page, "tooltip-hover")).toBeVisible();
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 50));
   await page.mouse.move(1, 1);

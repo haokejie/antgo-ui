@@ -388,6 +388,7 @@ export const mount: Mount = (root, context) =>
     };
     const presentation = () =>
       treePresentation(root.id, c, { ...model.result(), rows: displayRows() }, off(), {
+        nodeStyles: model.nodeStyles,
         top,
         left,
         itemHeight: currentItemHeight(),
@@ -411,6 +412,7 @@ export const mount: Mount = (root, context) =>
       transitionRows: NodeView[] = [];
     const displayRows = () => (motionNode ? transitionRows : model.result().rows);
     const initial = treePresentation(root.id, c, firstResult, off(), {
+      nodeStyles: model.nodeStyles,
       top: 0,
       left: 0,
       itemHeight: currentItemHeight(),

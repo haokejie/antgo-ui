@@ -139,7 +139,7 @@ export function transferItems(
   if (!frame || !enabled) return;
   for (const [key, effects] of frame.moving) {
     const row = rows.get(key);
-    if (row) restoreLayoutTransitions(root, row.node, "data-antgo-masonry-item", effects);
+    if (row) restoreLayoutTransitions(root, row.node, "data-antgo-masonry-item", effects, signal);
   }
   let anchor: HTMLElement | null = null;
   for (const key of frame.order.reverse()) {
@@ -196,6 +196,7 @@ export function transferItems(
         node,
         "data-antgo-masonry-leave",
         outgoing.previous.transitions,
+        signal,
       );
   }
 }

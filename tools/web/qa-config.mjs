@@ -12,6 +12,11 @@ export function acceptanceConfig(options = {}) {
     throw Error("ANTGO_QA_PORT must be an integer from 1 to 65535");
   const address = `127.0.0.1:${port}`;
   const baseURL = options.baseURL ?? `http://${address}`;
+  // Direct Playwright invocations do not have an acceptance CLI build.
+  const binary = process.platform === "win32" ? ".\\docs.exe" : "./docs";
+  const launch = options.serverDir
+    ? binary
+    : "asdf current golang && go version && go run ../../cmd/docs";
   const projects = [];
   for (const browserName of options.browsers ?? ["chromium"]) {
     const eligible =
@@ -56,8 +61,8 @@ export function acceptanceConfig(options = {}) {
     webServer: options.baseURL
       ? undefined
       : {
-          command: `asdf current golang && go version && go run ../../cmd/docs -addr ${address}`,
-          cwd: toolsDir,
+          command: `${launch} -addr ${address}`,
+          cwd: options.serverDir ?? toolsDir,
           url: baseURL,
           reuseExistingServer: false,
         },

@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 import ts from "typescript-ast";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -332,9 +333,37 @@ return {...api,panel,gradient,input,inputApi,fieldType,fieldView,clear,rcView,pa
 function execute(memory,spec,effects=[],forcePanel=false){const h=host(memory);let api;for(let count=0;count<20;count++){h.reset();api=renderSource(memory,spec,h,effects,forcePanel);h.prune();h.drain();if(!h.dirty)return api;}throw Error('color-picker: source effects did not settle');}
 function output(memory){return {version:1,memory:Object.fromEntries(Object.entries(memory).map(([key,value])=>[key,encoded(value)]))};}
 export function initial(spec){validateSpec(spec);const memory={};execute(memory,spec);return output(memory);}
-let stateShapes;
 function shape(memory){return JSON.stringify({mounted:memory.__panelMounted,keys:Object.keys(memory).filter(key=>!key.startsWith('__')).sort(),effects:Object.keys(memory.__effects).sort()});}
-function originalShapes(){if(!stateShapes){stateShapes=new Set();for(const open of [false,true])for(const format of ['hex','rgb','hsb'])for(const disabledAlpha of [false,true]){const memory={};execute(memory,{open,format,disabledAlpha});stateShapes.add(shape(memory));}}return stateShapes;}
+`;
+// Derive the allowed hook layouts from the locked renderer once. Every Go
+// request owns a fresh JS runtime, so a module-local lazy cache would render
+// all twelve reference states again on each server-side prepare.
+const shapeProbe = await build({
+  stdin: {
+    contents: `${code}
+      export function initialShape(spec) {
+        const memory = {};
+        execute(memory, spec);
+        return shape(memory);
+      }`,
+    resolveDir: path.join(root, "components/colorpicker"),
+    loader: "js",
+  },
+  nodePaths: [modules],
+  bundle: true,
+  format: "esm",
+  write: false,
+});
+const { initialShape } = await import(
+  `data:text/javascript;base64,${Buffer.from(shapeProbe.outputFiles[0].contents).toString("base64")}`
+);
+const layouts = new Set();
+for (const open of [false, true])
+  for (const format of ["hex", "rgb", "hsb"])
+    for (const disabledAlpha of [false, true])
+      layouts.add(initialShape({ open, format, disabledAlpha }));
+
+code += `const stateShapes=new Set(${JSON.stringify([...layouts])});
 function checkSlot(key,value){const name=key.slice(key.lastIndexOf('/')+1),label=slotLabels[name]||'';if(!Object.hasOwn(slotLabels,name))throw Error('color-picker: unknown hook slot');const fail=()=>{throw Error('color-picker: invalid hook state '+label);},color=(nullable=true)=>{if(!(value instanceof AggregationColor)&&!(nullable&&value==null))fail();};
 if(label.includes('modeState')){if(!['single','gradient'].includes(value))fail();}
 else if(label.includes('activeIndex')||label==='useForceUpdate'){if(!Number.isSafeInteger(value))fail();}
@@ -347,7 +376,7 @@ else if(label.includes('offsetValue')){if(!plain(value)||Object.keys(value).leng
 else if(label.includes('internalValue')){if(key.startsWith('step:')){if(typeof value!=='number')fail();}else color(false);}
 else if(label.includes('innerValue')){if(key.startsWith('root/')){if(key.includes('/useModeColor:'))color();else if(key===rootOpenSlot){if(value!==undefined&&typeof value!=='boolean')fail();}else if(key===rootFormatSlot){if(value!==undefined&&!['hex','rgb','hsb'].includes(value))fail();}else fail();}else if(key.startsWith('input/')){if(value!==undefined&&!['hex','rgb','hsb'].includes(value))fail();}else if(key.startsWith('rc/')){if(value!==undefined&&!(value instanceof RcColor)&&!(plain(value)&&Object.keys(value).length===4&&['h','s','b','a'].every(name=>Number.isFinite(value[name]))))fail();}else fail();}
 else fail();}
-export function readState(value,spec){validateSpec(spec);if(!plain(value)||Object.keys(value).length!==2||value.version!==1||!plain(value.memory))throw Error('color-picker: invalid state envelope');const memory={},budget={left:200000};for(const [key,raw]of Object.entries(value.memory)){const item=decoded(raw,budget);if(key==='__panelMounted'){if(typeof item!=='boolean')throw Error('color-picker: invalid panel mount state');}else if(key==='__effects'){if(!plain(item))throw Error('color-picker: invalid effect state');for(const [effect,state]of Object.entries(item)){if(!Object.hasOwn(slotLabels,effect.slice(effect.lastIndexOf('/')+1))||!plain(state)||Object.keys(state).length!==1||typeof state.signature!=='string')throw Error('color-picker: invalid effect marker');let deps;try{deps=decoded(JSON.parse(state.signature),budget);}catch{throw Error('color-picker: invalid effect dependency signature');}if(!Array.isArray(deps))throw Error('color-picker: invalid effect dependencies');}}else checkSlot(key,item);memory[key]=item;}if(!Object.hasOwn(memory,'__panelMounted')||!Object.hasOwn(memory,'__effects')||!originalShapes().has(shape(memory)))throw Error('color-picker: incomplete or unknown source frontier');execute(memory,spec);return output(memory);}
+export function readState(value,spec){validateSpec(spec);if(!plain(value)||Object.keys(value).length!==2||value.version!==1||!plain(value.memory))throw Error('color-picker: invalid state envelope');const memory={},budget={left:200000};for(const [key,raw]of Object.entries(value.memory)){const item=decoded(raw,budget);if(key==='__panelMounted'){if(typeof item!=='boolean')throw Error('color-picker: invalid panel mount state');}else if(key==='__effects'){if(!plain(item))throw Error('color-picker: invalid effect state');for(const [effect,state]of Object.entries(item)){if(!Object.hasOwn(slotLabels,effect.slice(effect.lastIndexOf('/')+1))||!plain(state)||Object.keys(state).length!==1||typeof state.signature!=='string')throw Error('color-picker: invalid effect marker');let deps;try{deps=decoded(JSON.parse(state.signature),budget);}catch{throw Error('color-picker: invalid effect dependency signature');}if(!Array.isArray(deps))throw Error('color-picker: invalid effect dependencies');}}else checkSlot(key,item);memory[key]=item;}if(!Object.hasOwn(memory,'__panelMounted')||!Object.hasOwn(memory,'__effects')||!stateShapes.has(shape(memory)))throw Error('color-picker: incomplete or unknown source frontier');execute(memory,spec);return output(memory);}
 function memoryFor(state,spec){const checked=readState(state,spec);return Object.fromEntries(Object.entries(checked.memory).map(([key,value])=>[key,decoded(value)]));}
 const text=value=>value==null||typeof value==='boolean'?'':typeof value==='string'||typeof value==='number'?String(value):Array.isArray(value)?value.map(text).join(''):text(value.props?.children);
 function toPresentation(api,mounted){const {root,prefixCls}=api,color=snapshotColor(root.mergedColor),textNode=nodes(api.trigger,'div').find(node=>node.props.className?.includes(prefixCls+'-trigger-text')),segments=textNode?(Array.isArray(textNode.props.children)?textNode.props.children:[textNode.props.children]):[],trigger={css:root.mergedColor.toCssString(),cleared:root.mergedColor.cleared,text:segments.map(node=>({text:text(node),inactive:typeof node==='object'&&!!node?.props?.className?.includes('-inactive')}))};

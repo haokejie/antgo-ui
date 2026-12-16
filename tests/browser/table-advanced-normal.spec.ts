@@ -130,7 +130,7 @@ for (const viewport of [
         const response = await page.goto("/components/table?csp=strict#table-scroll");
         expect(response?.status()).toBe(200);
         expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
-        await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+        await expect(page.locator('html[data-antgo-ready="true"]')).toHaveCount(1);
         build = await page
           .locator("#antgo-config")
           .evaluate((node) => JSON.parse(node.textContent ?? "{}").build as string);

@@ -1,6 +1,6 @@
 import { execFile, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, realpath, stat, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -308,6 +308,7 @@ export async function main(argv, { quick = false } = {}) {
     acceptanceComplete: false,
   };
   const started = Date.now();
+  let serverDir, coverageResult;
   try {
     const options = {
       files: plan.files,
@@ -403,6 +404,23 @@ export async function main(argv, { quick = false } = {}) {
     }
     const before = await workingTree();
     summary.workingTreeToken = before;
+    // Cold Go compilation may take longer than the server readiness window.
+    // Build once for both engines without changing the startup or test limits.
+    if (!values.list && !options.baseURL) {
+      serverDir = await mkdtemp(path.join(output, "server-"));
+      const binary = path.join(serverDir, process.platform === "win32" ? "docs.exe" : "docs");
+      const buildStart = Date.now();
+      const exitCode = await runProcess(
+        "go",
+        ["build", "-mod=readonly", "-o", binary, "./cmd/docs"],
+        root,
+        env,
+      );
+      summary.serverBuildMs = Date.now() - buildStart;
+      summary.serverBuildExitCode = exitCode;
+      if (exitCode !== 0) throw Error("Documentation server build failed before browser checks");
+      options.serverDir = serverDir;
+    }
     const executionStart = Date.now();
     const runs = browserRuns(options);
     const reports = [];
@@ -461,25 +479,42 @@ export async function main(argv, { quick = false } = {}) {
     if (values.list && summary.exitCode === 0) summary.status = "collected";
     if (!values.list && result.tests.some((test) => test.attempts > 1 || test.status === "flaky"))
       throw Error("Retries/flaky outcomes cannot be accepted as a passing run");
-    if (values["record-coverage"] && summary.status === "passed") {
-      const file = path.join(root, "tests/conformance/coverage.json");
-      const updated = quickCoverage(await json(file), result, manifest.build);
-      await writeFile(file, `${JSON.stringify(updated, null, 2)}\n`);
-      summary.quickCoverageCount = updated.components.length;
-    }
+    if (values["record-coverage"] && summary.status === "passed") coverageResult = result;
   } catch (error) {
     summary.status = "failed";
     summary.error = error.message;
     summary.exitCode = 1;
   } finally {
-    summary.totalMs = Date.now() - started;
-    summary.runnerOverheadMs =
-      summary.totalMs - (summary.executionMs ?? 0) - (summary.generationMs ?? 0);
-    await writeFile(summaryFile, `${JSON.stringify(summary, null, 2)}\n`);
+    await finalizeReport(summaryFile, summary, { started, serverDir, coverageResult });
     const label = plan.evidenceLevel === "development" ? "Development" : "Acceptance";
     console.log(`${label} ${summary.status}; summary: ${summaryFile}`);
   }
   return summary.exitCode ?? 1;
+}
+
+// Publish coverage only after teardown succeeds. Even when cleanup fails,
+// retain the browser results and the original error in the final summary.
+export async function finalizeReport(summaryFile, summary, { started, serverDir, coverageResult }) {
+  try {
+    if (serverDir) await rm(serverDir, { recursive: true, force: true });
+    if (coverageResult && summary.status === "passed") {
+      const file = path.join(root, "tests/conformance/coverage.json");
+      const updated = quickCoverage(await json(file), coverageResult, summary.build);
+      await writeFile(file, `${JSON.stringify(updated, null, 2)}\n`);
+      summary.quickCoverageCount = updated.components.length;
+    }
+  } catch (error) {
+    summary.status = "failed";
+    summary.exitCode = 1;
+    summary.error = summary.error ? `${summary.error}\n${error.message}` : error.message;
+  }
+  summary.totalMs = Date.now() - started;
+  summary.runnerOverheadMs =
+    summary.totalMs -
+    (summary.executionMs ?? 0) -
+    (summary.generationMs ?? 0) -
+    (summary.serverBuildMs ?? 0);
+  await writeFile(summaryFile, `${JSON.stringify(summary, null, 2)}\n`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

@@ -2131,7 +2131,6 @@ export function initial(spec) {
   execute(memory, spec);
   return output(memory);
 }
-let stateShapes;
 function shape(memory) {
   return JSON.stringify({
     mounted: memory.__panelMounted,
@@ -2141,19 +2140,15 @@ function shape(memory) {
     effects: Object.keys(memory.__effects).sort(),
   });
 }
-function originalShapes() {
-  if (!stateShapes) {
-    stateShapes = new Set();
-    for (const open of [false, true])
-      for (const format of ["hex", "rgb", "hsb"])
-        for (const disabledAlpha of [false, true]) {
-          const memory = {};
-          execute(memory, { open, format, disabledAlpha });
-          stateShapes.add(shape(memory));
-        }
-  }
-  return stateShapes;
-}
+const stateShapes = new Set([
+  '{"mounted":false,"keys":["root/ColorPicker:3226/useControlledState:458","root/ColorPicker:3357/useControlledState:458","root/ColorPicker:3825/useModeColor:1366","root/ColorPicker:3825/useModeColor:473/useControlledState:458","root/ColorPicker:3825/useModeColor:560","root/ColorPicker:4238","root/ColorPicker:5133","root/ColorPicker:5202"],"effects":["root/ColorPicker:3226/useControlledState:551","root/ColorPicker:3357/useControlledState:551","root/ColorPicker:3825/useModeColor:1949","root/ColorPicker:3825/useModeColor:473/useControlledState:551"]}',
+  '{"mounted":true,"keys":["alpha/ColorAlphaInput:331","gradient/GradientColorBar:1083","hex/ColorHexInput:447","input/ColorInput:728/useControlledState:458","palette/Picker:465","palette/Picker:778/useColorDrag:669","panel/PanelPicker:1630","panel/PanelPicker:2345","panel/PanelPicker:2410/useForceUpdate:73","rc/ColorPicker:1575/useColorState:213/useControlledState:458","root/ColorPicker:3226/useControlledState:458","root/ColorPicker:3357/useControlledState:458","root/ColorPicker:3825/useModeColor:1366","root/ColorPicker:3825/useModeColor:473/useControlledState:458","root/ColorPicker:3825/useModeColor:560","root/ColorPicker:4238","root/ColorPicker:5133","root/ColorPicker:5202","step:alpha:a/ColorSteppers:348"],"effects":["hex/ColorHexInput:517","input/ColorInput:728/useControlledState:551","palette/Picker:778/useColorDrag:777","palette/Picker:778/useColorDrag:884","panel/PanelPicker:1653","panel/PanelPicker:2518","rc/ColorPicker:1575/useColorState:213/useControlledState:551","root/ColorPicker:3226/useControlledState:551","root/ColorPicker:3357/useControlledState:551","root/ColorPicker:3825/useModeColor:1949","root/ColorPicker:3825/useModeColor:473/useControlledState:551"]}',
+  '{"mounted":true,"keys":["gradient/GradientColorBar:1083","hex/ColorHexInput:447","input/ColorInput:728/useControlledState:458","palette/Picker:465","palette/Picker:778/useColorDrag:669","panel/PanelPicker:1630","panel/PanelPicker:2345","panel/PanelPicker:2410/useForceUpdate:73","rc/ColorPicker:1575/useColorState:213/useControlledState:458","root/ColorPicker:3226/useControlledState:458","root/ColorPicker:3357/useControlledState:458","root/ColorPicker:3825/useModeColor:1366","root/ColorPicker:3825/useModeColor:473/useControlledState:458","root/ColorPicker:3825/useModeColor:560","root/ColorPicker:4238","root/ColorPicker:5133","root/ColorPicker:5202"],"effects":["hex/ColorHexInput:517","input/ColorInput:728/useControlledState:551","palette/Picker:778/useColorDrag:777","palette/Picker:778/useColorDrag:884","panel/PanelPicker:1653","panel/PanelPicker:2518","rc/ColorPicker:1575/useColorState:213/useControlledState:551","root/ColorPicker:3226/useControlledState:551","root/ColorPicker:3357/useControlledState:551","root/ColorPicker:3825/useModeColor:1949","root/ColorPicker:3825/useModeColor:473/useControlledState:551"]}',
+  '{"mounted":true,"keys":["alpha/ColorAlphaInput:331","gradient/GradientColorBar:1083","input/ColorInput:728/useControlledState:458","palette/Picker:465","palette/Picker:778/useColorDrag:669","panel/PanelPicker:1630","panel/PanelPicker:2345","panel/PanelPicker:2410/useForceUpdate:73","rc/ColorPicker:1575/useColorState:213/useControlledState:458","rgb/ColorRgbInput:310","root/ColorPicker:3226/useControlledState:458","root/ColorPicker:3357/useControlledState:458","root/ColorPicker:3825/useModeColor:1366","root/ColorPicker:3825/useModeColor:473/useControlledState:458","root/ColorPicker:3825/useModeColor:560","root/ColorPicker:4238","root/ColorPicker:5133","root/ColorPicker:5202","step:alpha:a/ColorSteppers:348","step:rgb:b/ColorSteppers:348","step:rgb:g/ColorSteppers:348","step:rgb:r/ColorSteppers:348"],"effects":["input/ColorInput:728/useControlledState:551","palette/Picker:778/useColorDrag:777","palette/Picker:778/useColorDrag:884","panel/PanelPicker:1653","panel/PanelPicker:2518","rc/ColorPicker:1575/useColorState:213/useControlledState:551","root/ColorPicker:3226/useControlledState:551","root/ColorPicker:3357/useControlledState:551","root/ColorPicker:3825/useModeColor:1949","root/ColorPicker:3825/useModeColor:473/useControlledState:551"]}',
+  '{"mounted":true,"keys":["gradient/GradientColorBar:1083","input/ColorInput:728/useControlledState:458","palette/Picker:465","palette/Picker:778/useColorDrag:669","panel/PanelPicker:1630","panel/PanelPicker:2345","panel/PanelPicker:2410/useForceUpdate:73","rc/ColorPicker:1575/useColorState:213/useControlledState:458","rgb/ColorRgbInput:310","root/ColorPicker:3226/useControlledState:458","root/ColorPicker:3357/useControlledState:458","root/ColorPicker:3825/useModeColor:1366","root/ColorPicker:3825/useModeColor:473/useControlledState:458","root/ColorPicker:3825/useModeColor:560","root/ColorPicker:4238","root/ColorPicker:5133","root/ColorPicker:5202","step:rgb:b/ColorSteppers:348","step:rgb:g/ColorSteppers:348","step:rgb:r/ColorSteppers:348"],"effects":["input/ColorInput:728/useControlledState:551","palette/Picker:778/useColorDrag:777","palette/Picker:778/useColorDrag:884","panel/PanelPicker:1653","panel/PanelPicker:2518","rc/ColorPicker:1575/useColorState:213/useControlledState:551","root/ColorPicker:3226/useControlledState:551","root/ColorPicker:3357/useControlledState:551","root/ColorPicker:3825/useModeColor:1949","root/ColorPicker:3825/useModeColor:473/useControlledState:551"]}',
+  '{"mounted":true,"keys":["alpha/ColorAlphaInput:331","gradient/GradientColorBar:1083","hsb/ColorHsbInput:326","input/ColorInput:728/useControlledState:458","palette/Picker:465","palette/Picker:778/useColorDrag:669","panel/PanelPicker:1630","panel/PanelPicker:2345","panel/PanelPicker:2410/useForceUpdate:73","rc/ColorPicker:1575/useColorState:213/useControlledState:458","root/ColorPicker:3226/useControlledState:458","root/ColorPicker:3357/useControlledState:458","root/ColorPicker:3825/useModeColor:1366","root/ColorPicker:3825/useModeColor:473/useControlledState:458","root/ColorPicker:3825/useModeColor:560","root/ColorPicker:4238","root/ColorPicker:5133","root/ColorPicker:5202","step:alpha:a/ColorSteppers:348","step:hsb:b/ColorSteppers:348","step:hsb:h/ColorSteppers:348","step:hsb:s/ColorSteppers:348"],"effects":["input/ColorInput:728/useControlledState:551","palette/Picker:778/useColorDrag:777","palette/Picker:778/useColorDrag:884","panel/PanelPicker:1653","panel/PanelPicker:2518","rc/ColorPicker:1575/useColorState:213/useControlledState:551","root/ColorPicker:3226/useControlledState:551","root/ColorPicker:3357/useControlledState:551","root/ColorPicker:3825/useModeColor:1949","root/ColorPicker:3825/useModeColor:473/useControlledState:551"]}',
+  '{"mounted":true,"keys":["gradient/GradientColorBar:1083","hsb/ColorHsbInput:326","input/ColorInput:728/useControlledState:458","palette/Picker:465","palette/Picker:778/useColorDrag:669","panel/PanelPicker:1630","panel/PanelPicker:2345","panel/PanelPicker:2410/useForceUpdate:73","rc/ColorPicker:1575/useColorState:213/useControlledState:458","root/ColorPicker:3226/useControlledState:458","root/ColorPicker:3357/useControlledState:458","root/ColorPicker:3825/useModeColor:1366","root/ColorPicker:3825/useModeColor:473/useControlledState:458","root/ColorPicker:3825/useModeColor:560","root/ColorPicker:4238","root/ColorPicker:5133","root/ColorPicker:5202","step:hsb:b/ColorSteppers:348","step:hsb:h/ColorSteppers:348","step:hsb:s/ColorSteppers:348"],"effects":["input/ColorInput:728/useControlledState:551","palette/Picker:778/useColorDrag:777","palette/Picker:778/useColorDrag:884","panel/PanelPicker:1653","panel/PanelPicker:2518","rc/ColorPicker:1575/useColorState:213/useControlledState:551","root/ColorPicker:3226/useControlledState:551","root/ColorPicker:3357/useControlledState:551","root/ColorPicker:3825/useModeColor:1949","root/ColorPicker:3825/useModeColor:473/useControlledState:551"]}',
+]);
 function checkSlot(key, value) {
   const name = key.slice(key.lastIndexOf("/") + 1),
     label = slotLabels[name] || "";
@@ -2267,7 +2262,7 @@ export function readState(value, spec) {
   if (
     !Object.hasOwn(memory, "__panelMounted") ||
     !Object.hasOwn(memory, "__effects") ||
-    !originalShapes().has(shape(memory))
+    !stateShapes.has(shape(memory))
   )
     throw Error("color-picker: incomplete or unknown source frontier");
   execute(memory, spec);

@@ -351,6 +351,10 @@ function cloneSource(sources: Map<Kind, HTMLTemplateElement>, kind: Kind): HTMLS
   if (!(source instanceof HTMLSpanElement)) throw Error(`button: missing ${kind} icon source`);
   return source.cloneNode(true) as HTMLSpanElement;
 }
+function motionClasses(name: string, phase: Exclude<Phase, "none">, step: Step | "prepare") {
+  const status = `${name}-${phase}`;
+  return [status, `${status}-${step === "activated" ? "active" : step}`, name];
+}
 function projectBranch(root: HTMLElement, state: Saved) {
   const { sources, content } = read(root);
   for (const node of [...root.children])
@@ -359,7 +363,7 @@ function projectBranch(root: HTMLElement, state: Saved) {
     const span = cloneSource(sources, state.kind);
     if (state.phase !== "none") {
       const name = `${root.dataset.antgoPrefix}-loading-icon-motion`;
-      span.classList.add(name, `${name}-${state.phase}`, `${name}-${state.phase}-prepare`);
+      span.classList.add(...motionClasses(name, state.phase, "prepare"));
     }
     root.insertBefore(span, content);
   }
@@ -510,11 +514,7 @@ export function mountLoading(
       delete live.dataset.antgoButtonMotionClasses;
       return;
     }
-    const names = [
-      motionName,
-      `${motionName}-${phase}`,
-      `${motionName}-${phase}-${step === "activated" ? "active" : step}`,
-    ];
+    const names = motionClasses(motionName, phase, step);
     live.dataset.antgoButtonMotionClasses = names.join(" ");
     live.classList.add(...names);
   };
@@ -594,7 +594,7 @@ export function mountLoading(
       const animation = matches[spin.index];
       if (!(animation instanceof CSSAnimation))
         throw Error("button: cannot restore loading glyph animation");
-      restoreAnimationTime(animation, spin);
+      restoreAnimationTime(animation, spin, events.signal);
     }
   };
   const replace = (kind: Kind | null, force: boolean, owned: boolean) => {
@@ -859,7 +859,14 @@ export function mountLoading(
       const regions = previousLive ? context.checkpointRegions(previousLive) : undefined;
       const focus = captureFocus();
       const effective = value ? { ...declared, loading: true, delay: 0 } : declared;
-      const next = plan(effective, previous, motionEnabled(root, context));
+      let motion = motionEnabled(root, context);
+      if (!value && previousLive && (previous.phase === "enter" || previous.phase === "appear")) {
+        // A fast reply can reverse the icon before it expands. Both endpoints
+        // are then collapsed, so the browser has no leave transition to finish.
+        const style = getComputedStyle(previousLive);
+        if (style.opacity === "0" && style.width === "0px") motion = false;
+      }
+      const next = plan(effective, previous, motion);
       if (value) next.transient = true;
       transact(() => apply(next, true));
       // An outer transaction may fail after this transition committed. Retain

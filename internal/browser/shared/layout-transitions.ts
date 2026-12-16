@@ -41,6 +41,7 @@ export function restoreLayoutTransitions(
   node: HTMLElement,
   attribute: "data-antgo-masonry-item" | "data-antgo-masonry-leave" | "data-antgo-splitter-panel",
   effects: LayoutTransition[],
+  signal?: AbortSignal,
 ) {
   if (!effects.length) return;
   const value = node.getAttribute(attribute);
@@ -64,6 +65,6 @@ export function restoreLayoutTransitions(
     const saved = effects.find((item) => item.property === animation.transitionProperty);
     const field = saved?.property === "flex-basis" ? "flexBasis" : saved?.property;
     if (saved && field && animation.effect.getKeyframes().at(-1)?.[field] === saved.to)
-      restoreAnimationTime(animation, saved.time);
+      restoreAnimationTime(animation, saved.time, signal);
   }
 }

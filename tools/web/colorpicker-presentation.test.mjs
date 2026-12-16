@@ -10,7 +10,8 @@ const built = await build({
   nodePaths: [path.join(root, "tools/web/node_modules")],
   stdin: {
     contents: `
-export {prepare,stylePlan,geometryStyle} from './components/colorpicker/logic.ts';
+export {prepare,preparedSpec,stylePlan,geometryStyle} from './components/colorpicker/logic.ts';
+export {presentation,readState} from './components/colorpicker/native_gen.mjs';
 export {constructEncoded} from './internal/colorengine/native_gen.mjs';
 export {ownSemanticStyle,ownMutableStyle,semanticStyleID} from './internal/browser/shared/semantic-styles.ts';`,
     resolveDir: root,
@@ -24,8 +25,8 @@ const api = await import(
   `data:text/javascript;base64,${Buffer.from(built.outputFiles[0].text).toString("base64")}`
 );
 
-test("ColorPicker adopts the SSR semantic and mutable presentation sheets without merging popup styles", () => {
-  const c = {
+function colorConfig() {
+  return {
     triggerId: "color-style",
     prefix: "ant-color-picker",
     value: api.constructEncoded("#1677ff"),
@@ -59,6 +60,30 @@ test("ColorPicker adopts the SSR semantic and mutable presentation sheets withou
       ],
     })),
   };
+}
+
+test("ColorPicker SSR keeps every format consistent with a separately settled native panel", () => {
+  for (const open of [false, true])
+    for (const disabledAlpha of [false, true])
+      for (const format of ["hex", "rgb", "hsb"]) {
+        const c = {
+          ...colorConfig(),
+          open,
+          disabledAlpha,
+          format: { kind: "string", scalar: format },
+        };
+        const { state, formats } = api.prepare({ config: c });
+        const spec = api.preparedSpec(c);
+        for (const name of ["hex", "rgb", "hsb"]) {
+          const projected = { ...spec, format: name };
+          const settled = api.readState(state, projected);
+          assert.deepEqual(formats[name], api.presentation(settled, projected).panel.input);
+        }
+      }
+});
+
+test("ColorPicker adopts the SSR semantic and mutable presentation sheets without merging popup styles", () => {
+  const c = colorConfig();
   const prepared = api.prepare({ config: c });
   const owner = { id: `${c.triggerId}-root` };
   assert.equal(prepared.styleCSS, api.stylePlan(owner.id, c));

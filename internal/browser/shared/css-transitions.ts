@@ -2,7 +2,10 @@ import {
   type AnimationTimeState,
   animationTimeValue,
   captureAnimationTime,
+  clockValue,
+  releasePausedFrame,
   restoreAnimationTime,
+  restorePausedFrame,
 } from "./animation-clock";
 import { isRecord } from "./schema";
 
@@ -350,7 +353,11 @@ function createTransitions<E>(
     throw Error("transition: invalid property scope");
   const scope = new Set(properties);
   const cache = new WeakMap<HTMLElement, Map<CSSTransitionProperty, Tracked<E>>>();
-  const clear = (node: HTMLElement) => cache.delete(node);
+  const clear = (node: HTMLElement) => {
+    const tracked = cache.get(node);
+    if (tracked) for (const { animation } of tracked.values()) releasePausedFrame(animation);
+    cache.delete(node);
+  };
   const flush = (node: HTMLElement) => {
     const computed = getComputedStyle(node);
     for (const property of properties) computed.getPropertyValue(property);
@@ -542,7 +549,7 @@ function createTransitions<E>(
             to: codec.clone(state.to),
             start: codec.clone(state.start),
             timing: { ...state.timing },
-            clock: state.clock ? { ...state.clock } : null,
+            clock: clockValue(state.clock),
           };
           if (!(animation.effect instanceof KeyframeEffect))
             throw Error("transition: missing captured native effect");
@@ -596,6 +603,9 @@ function createTransitions<E>(
   const change = (node: HTMLElement, run: () => void): void => {
     try {
       const before = observe(node);
+      // A temporary presentation effect must not become the CSS endpoint
+      // when the owner changes declarations or releases its staging styles.
+      for (const { animation } of before.values()) releasePausedFrame(animation);
       let changed: Map<CSSTransitionProperty, CSSTransition> | undefined;
       if (codec.widthRetargetBoundary) {
         changed = widthBoundary(
@@ -623,6 +633,15 @@ function createTransitions<E>(
           retained ?? (old?.animation === animation ? old : undefined),
         );
         if (!current) continue;
+        if (
+          old?.animation === animation &&
+          old.state.clock &&
+          current.state.paused &&
+          old.state.time === current.state.time &&
+          old.progress === current.progress
+        ) {
+          restorePausedFrame(animation, old.state.clock);
+        }
         if (old && animation !== old.animation && !retained) advance(current, old, old.progress);
         next.set(property, current);
       }

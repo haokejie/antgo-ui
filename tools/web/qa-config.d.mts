@@ -5,6 +5,7 @@ export function acceptanceConfig(options?: {
   output?: string;
   workers?: number;
   baseURL?: string;
+  serverDir?: string;
   smokeOnly?: boolean;
   reporter?: PlaywrightTestConfig["reporter"];
 }): PlaywrightTestConfig;
