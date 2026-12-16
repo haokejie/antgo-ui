@@ -128,6 +128,11 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 	}
 	mux.Handle(save.Path(), app.EventHandler(save))
 	mux.Handle(echo.Path(), app.EventHandler(echo))
+	exactOrder, err := event.NewEndpoint("/actions/exact-order", demos.SubmitExactOrder, event.WithRegions(demos.ExactRegion))
+	if err != nil {
+		return nil, err
+	}
+	mux.Handle(exactOrder.Path(), app.EventHandler(exactOrder))
 	regions, err := event.NewEndpoint[input.Change]("/actions/region", func(_ context.Context, e input.Change) (event.Result, error) {
 		if version, ok := strings.CutPrefix(e.Value, "child:"); ok {
 			return event.Result{Fragments: []event.Fragment{event.Replace("region-child", demos.ChildRegionBody(version))}}, nil
@@ -3238,7 +3243,12 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				scenarios = demos.CheckboxGroups(groupChange.Binding(), groupNumber.Binding(), groupRegion.Binding(), groupChoice.Binding())
 			}
 			if route == "/runtime" {
-				scenarios = demos.Runtime(save.Binding(), echo.Binding())
+				exact, err := demos.ExactRuntime(exactOrder.Binding())
+				if err != nil {
+					http.Error(w, err.Error(), 500)
+					return
+				}
+				scenarios = append(demos.Runtime(save.Binding(), echo.Binding()), exact)
 			}
 			if route == "/regions" {
 				scenarios = demos.Regions(regions.Binding(), child.Binding())

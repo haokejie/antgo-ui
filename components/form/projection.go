@@ -87,6 +87,8 @@ func projectionZero(c protocol.Codec) any {
 		return nil
 	}
 	switch c.Kind {
+	case "bigint", "decimal":
+		return protocol.ExactNumber{Kind: c.Kind, Text: "0"}
 	case "date":
 		return map[string]any{"kind": "undefined"}
 	case "boolean":

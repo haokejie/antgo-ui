@@ -150,7 +150,37 @@ button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(enabled))},
 
 通过 `event.NewEndpoint[E]` 声明类型化业务端点，并显式挂到 `app.EventHandler(endpoint)`；端点不会因渲染而自动公开。查询/校验支持取消过期等待，业务变更不自动重试。运行时检查协议、构建及事件 schema，旧响应不会覆盖后续用户编辑。宿主继续负责业务权限、CSRF 和业务条件校验。
 
-`/runtime` 文档页包含共享模型、受控与非受控字段、输入清除、Go 端点与查询示例。当前通用数据 codec 支持布尔、字符串、安全整数、有限浮点数、数组、map、struct 和可空指针；日期、大整数及高精度专用 codec 尚待完成，不支持的类型明确报错。
+在 `/runtime` 查看模型绑定、受控与非受控字段、清空、Go 端点和查询。模型支持布尔、字符串、安全整数、有限浮点数、数组、map、struct 和可空指针。日期使用 `date.Value` 区分日期、当地时间和带时区的时间点。未定义编解码规则的类型会报错。
+
+### 大整数与高精度小数
+
+订单号超过 JavaScript 安全整数范围（±9,007,199,254,740,991）时，用 `value.ParseBigInt` 从十进制文本创建值。需要保留小数位时用 `value.ParseDecimal`，直接传入原始文本。已经通过浮点数舍入的位数无法恢复。
+
+```go
+id, err := value.ParseBigInt("9007199254740993")
+if err != nil { return err }
+amount, err := value.ParseDecimal("123.000000000000000001")
+if err != nil { return err }
+
+orderID := state.New("order-id", &id)
+total := state.New("order-total", &amount)
+fields := antgo.Group(
+    inputnumber.New(inputnumber.Props[*value.BigInt]{
+        Bind: state.Bind(orderID), StringMode: true,
+    }),
+    inputnumber.New(inputnumber.Props[*value.Decimal]{
+        Bind: state.Bind(total), StringMode: true, Step: "0.000000000000000001",
+    }),
+)
+_ = fields
+```
+
+- 两种类型的零值都表示 0。`String()` 返回十进制文本，可保留负号和小数末尾的零。支持负数，整数部分必须有数字，除 0 本身外不能有前导零。小数点后至少一位。空白、正号、科学计数法、NaN 和 Infinity 会报错。
+- State、Event、Form 和 Region 传递带类型的值，例如 `{"kind":"decimal","text":"1.2300"}`。普通字符串不自动转换。普通整数超出安全范围仍报错。HTTP 事件仍受请求体大小限制。
+- InputNumber 的 Bind 和 OnChange 使用可空指针接收清空时的 `nil`。启用 `StringMode`，Min、Max、Step 使用整数或对应类型的十进制文本。控件编辑沿用 mini-decimal 的规范化和 Precision 舍入规则，显示固定小数位时请显式指定 Precision。
+- 表单字段使用同样的指针类型，命名 Form.Item 独占绑定。Go 端从 `form.Submit[T].Values` 读取类型化结果，用 `Field` 区分未提交和显式清空。精确的业务范围校验可在 Go 端处理。
+
+可运行示例见 `/runtime#runtime-exact` 和 [订单表单与回执](internal/docsite/demos/runtime_exact.go)。
 
 ## 类型化表单
 

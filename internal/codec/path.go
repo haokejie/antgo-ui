@@ -10,7 +10,7 @@ import (
 
 // Partial keeps types but allows omitted object properties, as in a Form store.
 func Partial(c protocol.Codec) protocol.Codec {
-	if c.Kind == "date" {
+	if atomic(c) {
 		return c
 	}
 	c.Required = nil

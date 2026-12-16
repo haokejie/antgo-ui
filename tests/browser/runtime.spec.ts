@@ -264,3 +264,128 @@ test("query channels cancel old waits and show the latest result", async ({ page
   await expect.poll(() => oldDone).toBe(true);
   await expect(page.locator("#server-reply")).toHaveValue("latest");
 });
+
+test("exact models round trip via Form, Go event and Region with strict CSP", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => recordConsoleError(message, errors));
+  const response = await page.goto("/runtime?csp=strict");
+  expect(response?.headers()["content-security-policy"]).toContain("style-src 'self' 'nonce-");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const order = page.locator("#exact-id"),
+    amount = page.locator("#exact-amount"),
+    receipt = page.locator("#exact-receipt");
+  const submit = async (revision: number, id: string, text: string | null) => {
+    const pending = page.waitForResponse("**/actions/exact-order");
+    await page.locator("#exact-submit").click();
+    const answer = await pending;
+    expect(answer.status()).toBe(200);
+    const body = answer.request().postDataJSON();
+    const values = {
+      id: { kind: "bigint", text: id },
+      amount: text === null ? null : { kind: "decimal", text },
+    };
+    expect(body.data.values).toEqual(values);
+    expect((await answer.json()).operations).toEqual([
+      { type: "model.set", target: "exact-result", data: values },
+    ]);
+    await expect(receipt).toHaveAttribute("data-antgo-revision", String(revision));
+    await expect(receipt).toContainText("Go 已收到订单");
+    await expect(page.locator("#exact-return-id")).toHaveValue(id);
+    await expect(page.locator("#exact-return-amount")).toHaveValue(text ?? "");
+    return body;
+  };
+  await expect(order).toHaveValue("9007199254740993");
+  await expect(amount).toHaveValue("123.000000000000000001");
+  await order.press("ArrowUp");
+  await amount.press("ArrowUp");
+  const envelope = await submit(2, "9007199254740994", "123.000000000000000002");
+  for (const id of [
+    123,
+    "9007199254740994",
+    { kind: "decimal", text: "42" },
+    { kind: "bigint", text: "42.0" },
+  ]) {
+    envelope.data.values.id = id;
+    const result = await page.request.post("/actions/exact-order", { data: envelope });
+    expect(result.status()).toBe(400);
+  }
+  await order.fill("-184467440737095516160001");
+  await amount.fill("-0.000000000000000003");
+  await submit(3, "-184467440737095516160001", "-0.000000000000000003");
+  await amount.fill("");
+  await submit(4, "-184467440737095516160001", null);
+  await amount.fill("0");
+  await submit(5, "-184467440737095516160001", "0");
+  await order.fill("");
+  await page.locator("#exact-submit").click();
+  await expect(page.getByText("请输入订单号", { exact: true })).toBeVisible();
+  await expect(receipt).toHaveAttribute("data-antgo-revision", "5");
+  await page.locator("#exact-reset").click();
+  await expect(order).toHaveValue("9007199254740993");
+  await expect(amount).toHaveValue("123.000000000000000001");
+  expect(errors).toEqual([]);
+});
+
+test("an invalid exact value rejects the whole response including a Region replacement", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("console", (message) => recordConsoleError(message, errors));
+  await page.route("**/actions/exact-order", async (route) => {
+    const response = await route.fetch();
+    const result = await response.json();
+    result.operations.unshift({
+      type: "model.set",
+      target: "runtime-name",
+      data: "must not apply",
+    });
+    result.operations[1].data.amount = { kind: "decimal", text: "1e999" };
+    await route.fulfill({ response, json: result });
+  });
+  await page.goto("/runtime?csp=strict");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  await page.locator("#name").fill("保留编辑");
+  await page.locator("#exact-submit").click();
+  await expect.poll(() => errors.join(" ")).toContain("invalid decimal");
+  await expect(page.locator("#name-mirror")).toHaveValue("保留编辑");
+  await expect(page.locator("#exact-receipt")).toHaveAttribute("data-antgo-revision", "1");
+  await expect(page.locator("#exact-return-id")).toHaveValue("");
+});
+
+test("default waves only read native event properties when the snapshot is requested", async ({
+  page,
+}) => {
+  await page.goto("/runtime");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const observations = await page.locator("#toggle").evaluate(async (root) => {
+    let reads = 0;
+    async function fire() {
+      const event = new MouseEvent("click", { bubbles: true });
+      Object.defineProperty(event, "testValue", {
+        get() {
+          reads++;
+          return "available";
+        },
+      });
+      root.dispatchEvent(event);
+      await new Promise(requestAnimationFrame);
+    }
+    await fire();
+    const first = reads;
+    let snapshot = "";
+    root.addEventListener(
+      "antgo:wave",
+      (event) => {
+        const wave = event as CustomEvent<{ event: { testValue: string } }>;
+        const detail = wave.detail;
+        snapshot = detail.event.testValue;
+        if (wave.detail !== detail) throw Error("unstable notification");
+      },
+      { once: true },
+    );
+    await fire();
+    return { first, reads, snapshot };
+  });
+  expect(observations).toEqual({ first: 0, reads: 1, snapshot: "available" });
+});

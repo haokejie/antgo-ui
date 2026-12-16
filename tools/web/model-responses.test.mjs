@@ -214,3 +214,52 @@ test("real Form removal cleans the projected store without creating a local edit
   set("record", { text: "older assignment must not revive" }, older);
   assert.deepEqual(models.get("record"), { text: "initial" });
 });
+
+test("exact model tags, text and presence survive patches; invalid writes never publish", () => {
+  const id = { kind: "bigint", text: "18446744073709551617" };
+  const amount = { kind: "decimal", text: "-0.0000000000000000100" };
+  const codec = {
+    kind: "object",
+    properties: { id: { kind: "bigint" }, amount: { kind: "decimal", nullable: true } },
+    required: ["id"],
+  };
+  const models = new api.Models([{ name: "order", codec, initial: { id, amount } }]);
+  const binding = { model: "order", path: ["amount"] };
+  let changes = 0;
+  models.subscribe(() => changes++);
+  for (const wrong of [
+    0,
+    1.5,
+    "1",
+    id,
+    { ...amount, extra: 1 },
+    { kind: "decimal", text: 1 },
+    ...["", "01", " 1", "+2", "1.", "1.00\n", "1e4", "NaN", "Infinity"].map((text) => ({
+      ...amount,
+      text,
+    })),
+  ]) {
+    assert.throws(() => models.write(binding, wrong));
+  }
+  assert.throws(() =>
+    models.write({ model: "order", path: ["id"] }, { kind: "bigint", text: "3.14" }),
+  );
+  assert.throws(() => models.write({ model: "order", path: ["id", "text"] }, "0"));
+  assert.throws(
+    () =>
+      new api.Models([
+        { name: "bad", codec: { kind: "bigint", nullable: true, format: "float" }, initial: null },
+      ]),
+    /atomic leaf/,
+  );
+  assert.equal(changes, 0);
+  assert.equal(models.version("order"), 0);
+  assert.deepEqual(models.get("order"), { id, amount });
+  models.write(binding, null);
+  assert.deepEqual(models.get("order"), { id, amount: null });
+  models.write(binding, undefined);
+  assert.deepEqual(models.get("order"), { id });
+  models.write(binding, amount);
+  assert.deepEqual(models.get("order"), { id, amount });
+  assert.equal(changes, 3);
+});

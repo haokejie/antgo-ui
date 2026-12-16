@@ -17,6 +17,38 @@ type Info = {
   event: Record<string, unknown>;
   colorSource: keyof CSSStyleDeclaration | null | undefined;
 };
+// Default waves need no mouse properties. Read native getters only if an
+// effect uses the event or a listener actually requests the notification.
+function waveEvent(root: HTMLElement, event: Event): Info["event"] {
+  const snapshot = domSnapshot(root, event) as {
+    properties: Record<string, unknown>;
+    targetID: string;
+    type: string;
+  };
+  const eventValues: Record<string, unknown> = {
+    type: snapshot.type,
+    targetID: snapshot.targetID,
+    currentTargetID: null,
+  };
+  for (const [name, value] of Object.entries(snapshot.properties))
+    eventValues[name] = readComputed(value);
+  return eventValues;
+}
+
+class WaveNotification extends CustomEvent<Info> {
+  readonly #source: Info;
+  #snapshot?: Info;
+  constructor(source: Info) {
+    super("antgo:wave");
+    this.#source = source;
+  }
+
+  override get detail(): Info {
+    this.#snapshot ??= structuredClone(this.#source);
+    return this.#snapshot;
+  }
+}
+
 function declarations(style: Record<string, string>): string {
   return Object.keys(style)
     .sort()
@@ -272,18 +304,7 @@ export function mountWave(
           config = current.settings.wave ?? defaults;
         if (config.disabled) return;
         const target = root.querySelector<HTMLElement>(".ant-wave-target") ?? root;
-        const snapshot = domSnapshot(root, event) as {
-          properties: Record<string, unknown>;
-          targetID: string;
-          type: string;
-        };
-        const eventValues: Record<string, unknown> = {
-          type: snapshot.type,
-          targetID: snapshot.targetID,
-          currentTargetID: null,
-        };
-        for (const [name, value] of Object.entries(snapshot.properties))
-          eventValues[name] = readComputed(value);
+        let eventValues: Info["event"] | undefined;
         const token: Record<string, unknown> = { ...current.result.token };
         for (const [name, override] of Object.entries(current.result.effective.components ?? {}))
           token[name] = { ...override.token };
@@ -305,11 +326,14 @@ export function mountWave(
               target.querySelector<HTMLInputElement>("input")?.checked ??
               root.getAttribute("aria-checked") === "true",
           },
-          event: eventValues,
+          get event() {
+            eventValues ??= waveEvent(root, event);
+            return eventValues;
+          },
           colorSource: colorSource(),
         };
         // Notification snapshots cannot mutate the authoritative plan input.
-        root.dispatchEvent(new CustomEvent("antgo:wave", { detail: structuredClone(info) }));
+        root.dispatchEvent(new WaveNotification(info));
         draw(target, info, config.showEffect?.layers);
       } catch (error) {
         context.report(error);

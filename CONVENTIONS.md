@@ -141,6 +141,8 @@ Go 使用 `gofmt`、小写包名、导出标识符 `MixedCaps`。TS 开启 `stri
 
 日期模型使用 `date.Value` 与原子 `Codec.kind="date"`，七种显式 tag 保留未指定、空值、无效日期及 civil/instant 边界；不自动接受 time.Time 或把日期当普通对象递归。NamePath、Partial、merge 和 Form 投影不能拆入日期字段。模型逻辑转换保留日期 envelope 的独立副本；指针 nil、tagged null/undefined、字段省略和数组空槽分别保持。内置 Form 日期规则只对 date codec 使用共用语义检查；civil 没有 epoch，不把数值 Min/Max/Len 暗当 UTC 界限。日期算术/解析/格式沿固定 picker/Dayjs 共用引擎，thin validator 不把整个引擎带入基础 runtime。
 
+协议 v151 增加 `value.BigInt` 和 `value.Decimal`。两个原子 codec 以 `bigint`、`decimal` 标明类型，传输结构由 `ExactNumber` 定义，十进制语法由 Go 和 TS 共用 [patterns.json](internal/schema/exact/patterns.json)。不根据文本推断类型，不经过 float64 或 JS Number。模型、事件、局部更新和 Form 投影保留原始文本，拒绝类型混用、额外字段与进入原子内部的路径。Go 解码在原始 JSON 上检查重复字段。未提交数组槽的非指针零值为带类型的 0，Field 保留缺失信息。InputNumber 仅在 StringMode 下接入这两种类型，Bind 和 OnChange 使用可空指针，数值编辑沿用 mini-decimal 的规范化和显式精度规则。
+
 颜色模型使用 `colorpicker.Color` 不可变值，复用原子 `Codec.kind="value"`；undefined、null、cleared 与渐变保持区别。颜色快照保留固定 Color/FastColor/AggregationColor 的通道精度、已存在缓存和渐变顺序，模型、Form 与事件不能经 CSS 字符串重新解析。解析、颜色转换与组件状态沿同源引擎；Go/templ 与浏览器共用快照契约，不要求业务传递第三方 JS 对象。
 
 浏览器先校验整份响应及全部操作再执行；查询按通道取消旧等待，校验由每次尝试的 AbortSignal 管理取消，业务变更不自动取消重发；模型记录本地变更发生时的版本和每个目标已接受的 HTTP 请求顺序，防止旧响应覆盖后续本地输入或本地动作，同时允许重叠请求中较新的服务器赋值生效。顺序按请求发起时登记，独立模型互不阻塞；等值响应也确认顺序，事务失败恢复全部标记。普通本地异步动作仍使用严格版本检查。只有实际操作、片段或资源进入事务准备；成功空回包沿请求当前性与 Origin Region 代际确认后发布完成事件，保留现有模型和展示。组件销毁清理订阅、监听、请求、计时器及所属 portal。通用 Ref.Focus/Blur 在提交时读取当前节点登记的组件行为，未登记时使用原生 HTMLElement 方法；登记随实例清理，旧清理不能删除后续同节点登记，组件异常正常进入事务失败。外部局部更新可从页面 ESM 入口使用 `destroy(tree)` 和 `mount(tree)`，重复挂载不重复绑定。Region 使用稳定 ID/Key、目标声明和 revision 执行替换。每次规划尝试为待移除树捕获一份组件快照，投影与提交恢复共用其中的身份、时钟和原生模型引用；等待 Go 主题等异步结果后的新尝试重新读取当前状态。父级更新和外部 destroy/mount 会使旧响应失效。资源准备期间保留旧区域，提交期暂停模型通知；挂载失败恢复旧 DOM、模型、字段、焦点和消息计时器。Reset 只丢弃本地非受控状态，模型更新须明确声明；新受控配置优先于旧快照。未指定稳定身份的组件不保留本地状态。
@@ -296,7 +298,7 @@ Form 内 Region 的完整 Item 片段使用 form.Items，显式复用原 New 的
 NewListFieldsRenderer 复用 ListRenderer 的唯一模型/key 操作与请求校验，Form 自动声明内部字段 Region，持久内容位于其外且不能声明其他动态 List。同步 marker 与 form.sync 必须匹配，同一预览验证模型和 List 注册；ancestor prepareChange 只在提交时更新 Form 的 lists/values，失败恢复原声明。其余 Form 协议字段不能由快照改写。稳定 List key 将旧字段路径映射到当前路径，metadata/pending 复用同一 resumeField；结构删除跳过旧数组子路径清理。完整重置的值由浏览器同一 resetStore 取得以保留持久 Item 初值，服务端仍核对 codec/keys；reset-state 的整表单分支仅用于此字段渲染器。Region 的 Go 输出由 internal/render.Region 统一实现，根 API 与组件拥有的区域都委托它。
 
 
-Wave 的公共数据入口为 wave.Config/Effect/Layer，根/Provider 整对象继承和替换；浏览器唯一实现位于 shared/wave.ts。五种触发使用 capture 与逐帧最后事件合并，执行帧重读全局配置/主题/目标，控件禁用守卫不移到 RAF 重检。声明效果使用既有 expr AST 的 Value 上下文，实时 token/节点几何/事件参与计算，nil 默认与空 Effect 完全区分；不把 SSR 常量或 Go HTTP 通知冒充实时回调。wave.set 与现有主题图和事务共用版本/恢复机制，nonce 图层样式、动画、observer、RAF 由组件所有者管理。自定义效果替换默认，运行中效果不因新 disabled 自动清除；卸载取消并清理，失败恢复不重放瞬时效果。任意 JS showEffect 副作用仍是公开兼容边界。
+Wave 的公共数据入口为 wave.Config/Effect/Layer，根/Provider 整对象继承和替换；浏览器唯一实现位于 shared/wave.ts。五种触发使用 capture 与逐帧最后事件合并，执行帧重读全局配置/主题/目标，控件禁用守卫不移到 RAF 重检。声明效果使用既有 expr AST 的 Value 上下文，实时 token/节点几何/事件参与计算，nil 默认与空 Effect 完全区分；不把 SSR 常量或 Go HTTP 通知冒充实时回调。wave.set 与现有主题图和事务共用版本/恢复机制，nonce 图层样式、动画、observer、RAF 由组件所有者管理。默认波纹按需读取原生事件属性，读取通知 detail 或效果引用事件时保留独立快照。自定义效果替换默认，运行中效果不因新 disabled 自动清除；卸载取消并清理，失败恢复不重放瞬时效果。任意 JS showEffect 副作用仍是公开兼容边界。
 
 
 通用配置 IconPrefixCls 默认为 anticon，空/省略继承，独立于组件 PrefixCls 和主题 inherit。当前内置 Switch/Button Loading 与 Form 默认反馈图标的包裹、前缀类、role/ARIA 和 1 秒旋转统一由 internal/icons 及 base.css 管理；不对自定义 SVG 强制动画，组件不再维护另一份旋转规则。motion=false/reduce 不停止内置 Loading。显式 medium 与兼容 middle 均经共享协议接受，Go 未指定默认仍 middle；Switch 另保留 default 兼容值。Switch 的方向键按原生 keyCode 对齐 React keydown 数字归一化，普通 HTML reset 不重置自持状态；命名 Form 字段仍由原字段所有权和 reset 事务负责。
@@ -341,7 +343,7 @@ Button loading 的业务可见状态与默认 spinner 的离场存在性分开�
 
 图标只准备本声明可达的有限分支，各分支 Go/templ 内容渲染一次；惰性 source 沿 DeferStyles 与普通受管子树生命周期，不能隐藏仍活跃的旧图标实例。Region project 早于新主题 scope 准入，只准备物理子树并保留旧快照；默认 glyph 没有受管子控件，实际 motion 策略在 mount 时读取已安装 scope，不能提前读取或为缺失 scope 提供默认值。默认 glyph 仍取 internal/icons 的唯一模板，custom wrapper 不加默认 loading-icon 类。默认 motion 的结构/逻辑 margin 规则取同源 internal/schema/buttonstyles，width/opacity/transform 用 nonce 几何样式覆盖 icon 语义，结束撤销；实际宽度读取当时 scrollWidth，不把旋转内容宽度写死。start 后两 RAF 到 active，再两 RAF 到 activated；active 只接受 wrapper 自身首个 transitionend/animationend，不筛 property/name，不增加上游没有的 deadline。motion=false 影响新状态的伸缩，reduced-motion 只抑制 Button 根过渡，二者都不停止既有 glyph 自旋。
 
-Modal 和 Popconfirm 释放临时 loading 时，若默认图标仍在进入阶段，且实际宽度和透明度均为零，直接移除图标并取消其待执行帧。此时收起前后没有可过渡的差异，浏览器可能不会发出结束事件。已展开或正在展开的图标保留正常离场动画。
+Modal 和 Popconfirm 释放临时 loading 时，若默认图标仍在进入阶段，且实际宽度和透明度均为零，直接移除图标并取消其待执行帧。此时收起前后没有可过渡的差异，浏览器可能不会发出结束事件。已展开或正在展开的图标保留正常离场动画。弹层先隐藏可能导致浏览器取消过渡。仅对临时 loading 的离场图标，在激活或收到取消事件时核对包装节点自身的动画。没有待启动、运行中或暂停中的过渡和动画时，沿原有事务清理图标。普通 Button 仍按自身结束事件处理。
 
 同身份 Region 将实际 root opacity transition、wrapper transition 与 glyph animation 的时间进度、延迟剩余及待执行 RAF 一并保存；nonce 临时起点按有界反向起点/缩短系数重建实际 CSS transition；同页私有原生模型保存未序列化的端点和 timing，不能把跨页 JSON 当作原生模型的无损替身。共享 animation-clock 按原生 document timeline 恢复 running 起点或 paused hold，延迟业务计时才使用 performance 时钟，不将同一 JS job 的执行耗时加到 CSS 动画进度。内建 loadingCircle 只读 phase，不替换它的原生 effect。外部脚本在运行时暂停 opacity 过渡或内建 loadingCircle 时，先在无目标的副本上验证原生时钟输入。同页恢复时若 Firefox 冻结的合成画面与原生时钟读数不同，只保留该属性的实际暂停值。恢复播放、定位、取消、解绑或销毁时释放临时效果。新输入仍按新的声明决定业务状态，reset/新身份保留首次挂载语义；销毁和失败恢复必须取消任务并恢复子树、样式、焦点与事件发布；root opacity 同时接入既有 native checkpoint，以覆盖 timer/RAF 及本地动作的失败回滚，不能重新进入 loading 事务。此处描述 Button 的有限 loading 生命周期，不把任意持续 Go 内容/回调或全库样式模式视为已经完成。
 

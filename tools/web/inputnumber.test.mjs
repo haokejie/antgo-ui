@@ -249,3 +249,36 @@ test("formatter/parser复用expr并明确拒绝错返回，不截断精度或吞
   });
   assert.throws(() => malformed.collect("1"), /expected number/);
 });
+
+test("exact model input never coerces scientific notation or fractional IDs through Number", () => {
+  for (const [kind, text, step, next, drafts] of [
+    ["bigint", "9007199254740993", "1", "9007199254740994", ["1.5", "9007199254740993e2"]],
+    [
+      "decimal",
+      "0.000000000000000001",
+      "0.000000000000000001",
+      "0.000000000000000002",
+      ["1e-9", "NaN"],
+    ],
+  ]) {
+    const codec = { kind, nullable: true };
+    const raw = { kind, text };
+    const model = candidate.createNumberState({
+      valueCodec: codec,
+      value: candidate.readNumber(codec, raw),
+      step,
+      stringMode: true,
+    });
+    for (const draft of drafts) {
+      assert.deepEqual(model.collect(draft), [{ kind: "input", value: draft }]);
+      assert.deepEqual(model.flush(), []);
+      assert.equal(model.view().input, text);
+    }
+    const change = model.step(true, "keyboard")[0];
+    assert.equal(change.kind, "change");
+    assert.deepEqual(candidate.changeValue(codec, change.value), { kind, text: next });
+    assert.equal(candidate.changeValue(codec, null), null);
+    assert.throws(() => candidate.changeValue(codec, 1.5));
+    assert.throws(() => candidate.readNumber(codec, text));
+  }
+});

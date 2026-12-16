@@ -57,6 +57,7 @@ declare global {
   interface Window {
     otp74Observed: Observation[];
     otp74Pending: number;
+    otp74Completed: Set<string>;
     otp74NativeOperations: { kind: "input" | "select"; id: string; value: string }[];
     otp74NativeDOMObserved: unknown[];
     otp74InitialRoot: Element | null;
@@ -145,18 +146,22 @@ async function settle(page: Page) {
   await page.evaluate(async () => {
     let stable = 0;
     for (let i = 0; i < 120; i++) {
-      await Promise.all(
-        document
-          .getAnimations()
-          .filter(
-            (a) =>
-              a.effect?.getComputedTiming().iterations !== Infinity &&
-              ["running", "pending"].includes(a.playState),
-          )
-          .map((a) => a.finished.catch(() => {})),
-      );
       await new Promise(requestAnimationFrame);
-      stable = window.otp74Pending === 0 ? stable + 1 : 0;
+      const animations = document
+        .getAnimations()
+        .filter(
+          (a) =>
+            a.effect?.getComputedTiming().iterations !== Infinity &&
+            (a.playState === "running" || a.pending),
+        );
+      stable = window.otp74Pending === 0 && animations.length === 0 ? stable + 1 : 0;
+      await Promise.all(
+        animations.map((a) =>
+          a.finished.catch((error) => {
+            if (!(error instanceof DOMException && error.name === "AbortError")) throw error;
+          }),
+        ),
+      );
       if (stable >= 3) return;
     }
     throw Error("OTP did not settle");
@@ -170,6 +175,10 @@ async function open(page: Page, id: string) {
   });
   await page.addInitScript(() => {
     window.otp74Observed = [];
+    window.otp74Completed = new Set();
+    document.addEventListener("antgo:event-complete", (event) => {
+      window.otp74Completed.add((event as CustomEvent<{ request: string }>).detail.request);
+    });
     window.otp74Pending = 0;
     window.otp74NativeOperations = [];
     const nativeSelect = HTMLInputElement.prototype.select;
@@ -735,13 +744,20 @@ async function action(p: Page, a: Action, index: number) {
       const http = a.op === "patch" || a.op === "set-controlled-value";
       const response = http
         ? p.waitForResponse(
-            (r) => r.url().includes("/actions/otp74-") && r.request().method() === "POST",
+            (r) =>
+              new URL(r.url()).pathname ===
+                `/actions/otp74-${new URL(p.url()).searchParams.get("otp-audit")}-${index}` &&
+              r.request().method() === "POST",
           )
         : undefined;
       await driver.evaluate((n) => (n as HTMLButtonElement).click());
       if (response) {
         const result = await response;
         if (result.status() !== 200) throw Error(`OTP endpoint failed: ${await result.text()}`);
+        // Response headers can arrive before the Region and its styles commit.
+        // Wait for this action, not a concurrent input or focus callback.
+        const request = result.request().postDataJSON().request;
+        await p.waitForFunction((id: string) => window.otp74Completed.has(id), request);
       }
       return;
     }

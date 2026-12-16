@@ -17,6 +17,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/icons"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
+	"github.com/haokejie/antgo-ui/internal/schema/exact"
 	"github.com/haokejie/antgo-ui/internal/schema/inputnumberstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
@@ -81,6 +82,12 @@ func scalar(raw any) (protocol.ComputedValue, error) {
 			return protocol.ComputedValue{}, err
 		}
 		return computed.Decode(b)
+	}
+	switch v := raw.(type) {
+	case value.BigInt:
+		raw = v.String()
+	case value.Decimal:
+		raw = v.String()
 	}
 	r := reflect.ValueOf(raw)
 	var result protocol.ComputedValue
@@ -221,7 +228,10 @@ func New[T any](props Props[T]) templ.Component {
 			return err
 		}
 		changeCodec := valueCodec
-		if !slices.Contains([]string{"number", "string", "value"}, valueCodec.Kind) {
+		if exact.IsKind(valueCodec.Kind) && !p.StringMode {
+			return fmt.Errorf("inputnumber: %s requires StringMode", valueCodec.Kind)
+		}
+		if !exact.IsKind(valueCodec.Kind) && !slices.Contains([]string{"number", "string", "value"}, valueCodec.Kind) {
 			return fmt.Errorf("inputnumber: value type must be numeric, string or value.Value")
 		}
 		if p.Value.IsNull() || p.DefaultValue.IsNull() {
@@ -266,17 +276,17 @@ func New[T any](props Props[T]) templ.Component {
 			}
 		}
 		min, max, step := protocol.ComputedValue{}, protocol.ComputedValue{}, protocol.ComputedValue{}
-		if min, err = scalar(p.Min); err != nil {
+		if min, err = numberOption(valueCodec.Kind, p.Min); err != nil {
 			return err
 		}
-		if max, err = scalar(p.Max); err != nil {
+		if max, err = numberOption(valueCodec.Kind, p.Max); err != nil {
 			return err
 		}
 		stepValue := p.Step
 		if stepValue == nil {
 			stepValue = 1
 		}
-		if step, err = scalar(stepValue); err != nil {
+		if step, err = numberOption(valueCodec.Kind, stepValue); err != nil {
 			return err
 		}
 		if step.Kind != "number" && step.Kind != "string" {
@@ -590,6 +600,29 @@ func actionLabel(direction string) string {
 
 func boolText(value bool) string { return strconv.FormatBool(value) }
 
+// Exact model bounds and steps must reach mini-decimal without float conversion.
+func numberOption(kind string, raw any) (protocol.ComputedValue, error) {
+	if raw == nil || !exact.IsKind(kind) {
+		return scalar(raw)
+	}
+	r := reflect.ValueOf(raw)
+	switch r.Kind() {
+	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
+		raw = strconv.FormatInt(r.Int(), 10)
+	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		raw = strconv.FormatUint(r.Uint(), 10)
+	}
+	n, err := scalar(raw)
+	if err != nil {
+		return n, err
+	}
+	var text string
+	if n.Kind != "string" || json.Unmarshal(n.Scalar, &text) != nil || !exact.Valid(kind, text) {
+		return n, fmt.Errorf("inputnumber: %s bounds and step require exact base-ten text or integers", kind)
+	}
+	return n, nil
+}
+
 // 原生清空始终产生null。类型所有者必须接收null，而不是改写为空串或零值。
 func valueContract(codec protocol.Codec, stringMode bool) error {
 	if codec.Kind == "value" {
@@ -598,6 +631,9 @@ func valueContract(codec protocol.Codec, stringMode bool) error {
 	kind := "number"
 	if stringMode {
 		kind = "string"
+		if exact.IsKind(codec.Kind) {
+			kind = codec.Kind
+		}
 	}
 	if codec.Kind != kind || codec.Nullable == nil || !*codec.Nullable {
 		return fmt.Errorf("inputnumber: Bind/OnChange requires nullable %s or value.Value to preserve native null", kind)

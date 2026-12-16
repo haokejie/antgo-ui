@@ -227,16 +227,52 @@ const inputExtras = [
   "--antgo-input-shadow",
   "--antgo-input-status-text",
 ];
-async function inspect(page: Page, full: boolean, mapEndedWave = false) {
+async function inspect(page: Page, full: boolean, nativeReference = false) {
   return page.evaluate(
-    ({ full, inputExtras, mapEndedWave }) => {
+    ({ full, inputExtras, nativeReference }) => {
       const css = (node: Element, pseudo?: string) => {
         const s = getComputedStyle(node, pseudo);
         return Object.fromEntries([...s].map((n) => [n, s.getPropertyValue(n)]));
       };
       const endedWaves: unknown[] = [];
+      const nativeLoadingResidue: unknown[] = [];
+      // React can retain the fully collapsed wrapper when a cached popup
+      // hides before transitionend. Record the native-only subtree separately.
+      const endedLoading = (node: Element) => {
+        if (!nativeReference || !(node instanceof HTMLSpanElement)) return false;
+        const button = node.parentElement;
+        if (
+          !(button instanceof HTMLButtonElement) ||
+          button.id !== "popconfirm-async-ok" ||
+          button.classList.contains("ant-btn-loading") ||
+          button.closest('.ant-popover-container[role="tooltip"]')?.id !==
+            "popconfirm-async-content" ||
+          [...node.classList].sort().join() !==
+            "ant-btn-icon,ant-btn-loading-icon,ant-btn-loading-icon-motion,ant-btn-loading-icon-motion-leave,ant-btn-loading-icon-motion-leave-active" ||
+          node.getAttributeNames().some((name) => name !== "class" && name !== "style") ||
+          node.childNodes.length !== 1 ||
+          node.textContent ||
+          node.getAnimations().length
+        )
+          return false;
+        const glyph = node.firstElementChild;
+        if (
+          !glyph?.matches(
+            'span.anticon.anticon-loading.anticon-spin[role="img"][aria-label="loading"]',
+          ) ||
+          glyph.childNodes.length !== 1 ||
+          glyph.firstElementChild?.childNodes.length !== 1 ||
+          !glyph.querySelector(':scope > svg[data-icon="loading"][aria-hidden="true"] > path')
+        )
+          return false;
+        const rect = node.getBoundingClientRect(),
+          style = getComputedStyle(node);
+        return (
+          rect.width === 0 && rect.height === 0 && style.width === "0px" && style.opacity === "0"
+        );
+      };
       const endedWave = (node: Element) => {
-        if (!mapEndedWave || !(node instanceof HTMLDivElement)) return false;
+        if (!nativeReference || !(node instanceof HTMLDivElement)) return false;
         const button = node.parentElement;
         if (!(button instanceof HTMLButtonElement) || !button.classList.contains("ant-btn"))
           return false;
@@ -276,10 +312,14 @@ async function inspect(page: Page, full: boolean, mapEndedWave = false) {
           style.pointerEvents === "none"
         );
       };
-      const shape = (node: Node, mapWave = true, sampleFull = full): unknown => {
+      const shape = (node: Node, mapNative = true, sampleFull = full): unknown => {
         if (!(node instanceof Element)) return { kind: node.nodeType, text: node.nodeValue };
         if (node.tagName === "TEMPLATE") return null;
-        if (mapWave && endedWave(node)) {
+        if (mapNative && endedLoading(node)) {
+          nativeLoadingResidue.push({ html: node.outerHTML, snapshot: shape(node, false, true) });
+          return null;
+        }
+        if (mapNative && endedWave(node)) {
           endedWaves.push({
             buttonID: node.parentElement?.id,
             contentID: node.closest('.ant-popover-container[role="tooltip"]')?.id,
@@ -334,7 +374,7 @@ async function inspect(page: Page, full: boolean, mapEndedWave = false) {
           .sort((a, b) => a.name.localeCompare(b.name));
         const children: unknown[] = [];
         for (const child of node.childNodes) {
-          const value = shape(child, mapWave, sampleFull);
+          const value = shape(child, mapNative, sampleFull);
           if (value === null) continue;
           const old = children.at(-1) as { kind?: number; text?: string } | undefined,
             next = value as { kind?: number; text?: string };
@@ -372,9 +412,9 @@ async function inspect(page: Page, full: boolean, mapEndedWave = false) {
           r = n.getBoundingClientRect();
         return s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0;
       });
-      return { frames: frames.map((node) => shape(node)), endedWaves };
+      return { frames: frames.map((node) => shape(node)), endedWaves, nativeLoadingResidue };
     },
-    { full, inputExtras, mapEndedWave },
+    { full, inputExtras, nativeReference },
   );
 }
 let loadingClockBundle: Promise<string> | undefined;
@@ -567,6 +607,7 @@ async function compare(page: Page, oracle: Page, label: string, full = true) {
           actual: actual.frames,
           expected: expected.frames,
           endedWaves: { actual: actual.endedWaves, expected: expected.endedWaves },
+          nativeLoadingResidue: expected.nativeLoadingResidue,
         },
         null,
         2,
@@ -824,6 +865,7 @@ test("Popconfirm actual HTTP promises handle success, rejection, reentry and But
     await control(page, "hold");
     await oracle.evaluate(() => (window as unknown as AuditWindow).popconfirmOracle.hold());
     await show(page, oracle, id);
+    await expect(page.locator(`#${id}-ok > .ant-btn-loading-icon`)).toHaveCount(0);
     await compare(page, oracle, `${id} before confirmation`);
     for (const side of [page, oracle]) await side.locator(`#${id}-ok`).click();
     calls++;
@@ -880,6 +922,7 @@ test("Popconfirm actual HTTP promises handle success, rejection, reentry and But
     await expect(popup(side)).toHaveCount(1);
     await expect(side.locator("#popconfirm-async-ok")).not.toHaveClass(/ant-btn-loading/);
   }
+  await expect(page.locator("#popconfirm-async-ok > .ant-btn-loading-icon")).toHaveCount(0);
   await compare(page, oracle, "rejected promise stays open");
   await control(page, "hold");
   await oracle.evaluate(() => (window as unknown as AuditWindow).popconfirmOracle.hold());
@@ -909,3 +952,70 @@ test("Popconfirm actual HTTP promises handle success, rejection, reentry and But
   expect(audit.events.filter((e) => e.name === "cancel")).toHaveLength(0);
   await oracle.close();
 });
+
+for (const duration of ["0s", "2s"]) {
+  test(`Popconfirm removes the transient icon after a ${duration} exit is interrupted by hiding`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => recordConsoleError(message, errors));
+    await page.goto("/components/popconfirm?csp=strict");
+    await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+    const trigger = page.locator("#popconfirm-normal-async-trigger"),
+      ok = page.locator("#popconfirm-normal-async-ok"),
+      icon = ok.locator(":scope > .ant-btn-loading-icon"),
+      draft = page.locator("#popconfirm-normal-input");
+    await trigger.click();
+    await draft.fill("keep draft");
+    await page.evaluate((duration) => {
+      const style = document.createElement("style");
+      const nonce = document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce;
+      if (!nonce) throw Error("missing CSP nonce");
+      style.nonce = nonce;
+      style.textContent = `#popconfirm-normal-async-ok > .ant-btn-loading-icon-motion-leave { transition-duration: ${duration} !important }`;
+      document.head.append(style);
+      document.addEventListener(
+        "transitionrun",
+        (event) => {
+          if (
+            event.propertyName === "opacity" &&
+            event.target instanceof Element &&
+            event.target.matches(
+              "#popconfirm-normal-async-ok > .ant-btn-loading-icon-motion-leave-active",
+            )
+          )
+            document.documentElement.dataset.exitStarted = "true";
+        },
+        true,
+      );
+    }, duration);
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/events/popconfirm/demo-confirm", async (route) => {
+      const response = await route.fetch();
+      await gate;
+      await route.fulfill({ response });
+    });
+    try {
+      await ok.click();
+      await expect(icon).toBeVisible();
+      await expect(icon).not.toHaveClass(/loading-icon-motion/);
+      await expect(icon).toHaveCSS("opacity", "1");
+    } finally {
+      release();
+    }
+    await expect(ok).toBeHidden();
+    if (duration === "2s")
+      await expect(page.locator("html")).toHaveAttribute("data-exit-started", "true");
+    await expect(icon).toHaveCount(0);
+    await trigger.click();
+    await expect(ok).toBeVisible();
+    await expect(ok).toBeEnabled();
+    await expect(icon).toHaveCount(0);
+    await expect(draft).toHaveValue("keep draft");
+    expect(errors).toEqual([]);
+  });
+}

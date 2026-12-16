@@ -248,11 +248,22 @@ test("the Form validation entry is loaded only by pages that use Form", async ({
   page.on("request", (request) => {
     if (request.url().endsWith(".js")) scripts.push(request.url());
   });
-  await page.goto("/runtime");
+  // The runtime demo now includes a real order form. Use a page with
+  // interactive inputs and no form as the negative control.
+  await page.goto("/regions");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const resources = () =>
+    page
+      .locator("#antgo-config")
+      .evaluate((node) => JSON.parse(node.textContent ?? "{}").resources);
+  expect(await resources()).not.toContain("form");
   expect(scripts.some((url) => url.endsWith(`/${entry}`))).toBe(false);
   await open(page);
+  expect(await resources()).toContain("form");
   expect(scripts.some((url) => url.endsWith(`/${entry}`))).toBe(true);
+  await page.goto("/runtime");
+  await expect(page.locator("#exact-form")).toBeVisible();
+  expect(await resources()).toContain("form");
 });
 
 test("validateFirst runs errors before warnings and stops before warning validation", async ({

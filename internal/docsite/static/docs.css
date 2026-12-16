@@ -9,6 +9,10 @@ body{background:#fff}.site-header{height:72px;display:flex;align-items:center;ga
 .config-code-input{max-width:72px}
 
 .demo-wide{grid-column:1/-1}
+#runtime-exact .demo-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start;gap:24px}
+#runtime-exact #exact-receipt .docs-form{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;padding:16px;border:1px solid var(--ant-color-border-secondary);border-radius:var(--ant-border-radius-lg);background:var(--ant-color-fill-quaternary)}
+#runtime-exact #exact-receipt label{color:var(--ant-color-text-secondary);font-size:var(--ant-font-size-sm)}
+#runtime-exact #exact-receipt strong{margin-bottom:4px}
 
 .docs-form{width:100%;max-width:600px}.theme-controls>.docs-form{flex-basis:100%}
 

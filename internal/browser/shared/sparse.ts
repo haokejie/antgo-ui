@@ -1,6 +1,7 @@
 import { readDateValue } from "../../datevalue/native_gen.mjs";
 import type { Codec, JSONValue } from "../generated/protocol";
 import { computedValue, readComputed } from "./computed";
+import { isExact, readExact } from "./exact";
 import { isRecord } from "./schema";
 
 export const maxArrayLength = 0xffff_ffff;
@@ -31,6 +32,7 @@ export function isSparse(codec: Codec): boolean {
 // Only adapters receive logical JS arrays. Store and transport keep tagged data.
 export function logicalValue(codec: Codec, value: JSONValue | undefined): unknown {
   if (value === undefined || value === null) return value;
+  if (isExact(codec.kind)) return readExact(codec.kind, value);
   if (codec.kind === "date") return readDateValue(value);
   if (codec.kind === "value") return readComputed(value);
   if (codec.kind === "array" && codec.items) {
@@ -72,6 +74,7 @@ export function storedValue(codec: Codec, value: unknown): JSONValue | undefined
   }
   if (codec.kind === "value") return computedValue(value) as JSONValue;
   if (value === undefined || value === null) return value;
+  if (isExact(codec.kind)) return readExact(codec.kind, value);
   if (codec.kind === "array" && codec.items && Array.isArray(value)) {
     if (isSparse(codec)) {
       const entries: Record<string, JSONValue> = {};

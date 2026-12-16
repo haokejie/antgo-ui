@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/computed"
 	"github.com/haokejie/antgo-ui/internal/datevalue"
 	"github.com/haokejie/antgo-ui/internal/protocol"
+	"github.com/haokejie/antgo-ui/internal/schema/exact"
 )
 
 type Describer interface {
@@ -168,8 +169,10 @@ func Validate(c protocol.Codec, data []byte) error {
 	if err := validate(c, value, "data", 0); err != nil {
 		return err
 	}
-	if hasDateCodec(c) {
-		return validateRawDates(c, data)
+	// Validate the original bytes too. The model allows 64 nested levels
+	// and a date atom can contain up to 16 further levels.
+	if hasAtom(c) {
+		return protocol.CheckUniqueJSON(data, 64+16)
 	}
 	return nil
 }
@@ -183,14 +186,20 @@ func validate(c protocol.Codec, value any, at string, depth int) error {
 	if c.Length != nil && (c.Kind != "array" || IsSparse(c) || c.Items == nil || *c.Length < 0 || int64(*c.Length) > 9007199254740991) {
 		return fmt.Errorf("antgo: fixed length requires a dense array item codec and a nonnegative safe integer at %s", at)
 	}
-	if c.Kind == "date" && (c.Format != nil || c.Items != nil || c.Additional != nil || len(c.Properties) != 0 || len(c.Required) != 0) {
-		return fmt.Errorf("antgo: date codec must remain an atomic leaf at %s", at)
+	if atomic(c) && (c.Format != nil || c.Items != nil || c.Additional != nil || len(c.Properties) != 0 || len(c.Required) != 0) {
+		return fmt.Errorf("antgo: %s codec must remain an atomic leaf at %s", c.Kind, at)
 	}
 	if value == nil && (c.Kind == "null" || c.Nullable != nil && *c.Nullable) {
 		return nil
 	}
 	fail := func() error { return fmt.Errorf("antgo: expected %s at %s", c.Kind, at) }
 	switch c.Kind {
+	case "bigint", "decimal":
+		object, ok := value.(map[string]any)
+		text, isText := object["text"].(string)
+		if !ok || len(object) != 2 || object["kind"] != c.Kind || !isText || !exact.Valid(c.Kind, text) {
+			return fail()
+		}
 	case "date":
 		raw, err := json.Marshal(value)
 		if err != nil {

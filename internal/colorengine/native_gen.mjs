@@ -1089,7 +1089,7 @@ function isRecord(value) {
 
 // internal/browser/generated/protocol.ts
 var definitions = {
-  version: 150,
+  version: 151,
   types: {
     Transport: {
       headers: {
@@ -1103,7 +1103,19 @@ var definitions = {
     Codec: {
       kind: {
         type: "string",
-        enum: ["boolean", "string", "number", "null", "array", "object", "path", "value", "date"],
+        enum: [
+          "boolean",
+          "string",
+          "number",
+          "null",
+          "array",
+          "object",
+          "path",
+          "value",
+          "date",
+          "bigint",
+          "decimal",
+        ],
       },
       items: {
         type: "Codec",
@@ -1133,6 +1145,15 @@ var definitions = {
       length: {
         type: "integer",
         optional: true,
+      },
+    },
+    ExactNumber: {
+      kind: {
+        type: "string",
+        enum: ["bigint", "decimal"],
+      },
+      text: {
+        type: "string",
       },
     },
     Model: {

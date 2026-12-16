@@ -1,5 +1,5 @@
 {
-  "version": 150,
+  "version": 151,
   "types": {
     "Transport": {
       "headers": {
@@ -13,7 +13,7 @@
     "Codec": {
       "kind": {
         "type": "string",
-        "enum": ["boolean", "string", "number", "null", "array", "object", "path", "value", "date"]
+        "enum": ["boolean", "string", "number", "null", "array", "object", "path", "value", "date", "bigint", "decimal"]
       },
       "items": {
         "type": "Codec",
@@ -43,6 +43,15 @@
       "length": {
         "type": "integer",
         "optional": true
+      }
+    },
+    "ExactNumber": {
+      "kind": {
+        "type": "string",
+        "enum": ["bigint", "decimal"]
+      },
+      "text": {
+        "type": "string"
       }
     },
     "Model": {

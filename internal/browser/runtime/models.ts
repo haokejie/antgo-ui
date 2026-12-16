@@ -9,6 +9,7 @@ import type {
 } from "../generated/protocol";
 import { at, bindingPath, namePath, patchValue, unsetValue } from "../shared/binding";
 import { readComputed } from "../shared/computed";
+import { isExact, readExact } from "../shared/exact";
 import { equalJSON } from "../shared/json";
 import { isRecord } from "../shared/schema";
 import { isSparse, sparseArray } from "../shared/sparse";
@@ -29,19 +30,23 @@ export function validateValue(codec: Codec, value: unknown, depth = 0): asserts 
       "antgo: fixed length requires a dense array item codec and a nonnegative safe integer",
     );
   if (
-    codec.kind === "date" &&
+    (codec.kind === "date" || isExact(codec.kind)) &&
     (codec.format !== undefined ||
       codec.items !== undefined ||
       codec.additional !== undefined ||
       Object.keys(codec.properties ?? {}).length !== 0 ||
       (codec.required?.length ?? 0) !== 0)
   )
-    throw new Error("antgo: date codec must remain an atomic leaf");
+    throw new Error(`antgo: ${codec.kind} codec must remain an atomic leaf`);
   if (value === null && (codec.nullable || codec.kind === "null")) return;
   const fail = (): never => {
     throw new Error(`antgo: value does not match model codec ${codec.kind}`);
   };
   switch (codec.kind) {
+    case "bigint":
+    case "decimal":
+      readExact(codec.kind, value);
+      return;
     case "date":
       validateDateValue(value);
       return;

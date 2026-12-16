@@ -679,6 +679,7 @@ export function mountLoading(
           } else if (state.step === "active") {
             state.step = "activated";
             classes(state.phase, state.step);
+            if (transientLeaveEnded()) completeMotion();
           }
         }),
       );
@@ -789,22 +790,41 @@ export function mountLoading(
     }
     publication.commit();
   };
+  const completeMotion = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    state.phase = "none";
+    state.step = "none";
+    state.frames = 0;
+    state.width = 0;
+    state.kind = logicalKind(state.visible, declared);
+    replace(state.kind, false, true);
+    paint();
+    onChange(state.visible);
+  };
   const finish = (event: Event) => {
     if (event.target !== live || (state.step !== "active" && state.step !== "activated")) return;
-    report(() =>
-      transact(() => {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        state.phase = "none";
-        state.step = "none";
-        state.frames = 0;
-        state.width = 0;
-        state.kind = logicalKind(state.visible, declared);
-        replace(state.kind, false, true);
-        paint();
-        onChange(state.visible);
-      }),
-    );
+    report(() => transact(completeMotion));
+  };
+  // Closing a cached popup can cancel the wrapper's transitions, or prevent
+  // them from starting. Reversals can cancel one transition while another runs.
+  const transientLeaveEnded = () =>
+    declared.transientLoading &&
+    state.phase === "leave" &&
+    state.step === "activated" &&
+    live !== null &&
+    !live
+      .getAnimations()
+      .some(
+        (a) =>
+          (a instanceof CSSTransition || a instanceof CSSAnimation) &&
+          (a.pending || a.playState === "running" || a.playState === "paused"),
+      );
+  const cancelled = (event: Event) => {
+    if (event.target !== live) return;
+    report(() => {
+      if (transientLeaveEnded()) transact(completeMotion);
+    });
   };
   const dispose = () => {
     if (disposed) return;
@@ -828,6 +848,10 @@ export function mountLoading(
     state.spins = [];
     root.addEventListener("transitionend", finish, { signal: events.signal });
     root.addEventListener("animationend", finish, { signal: events.signal });
+    if (declared.transientLoading) {
+      root.addEventListener("transitioncancel", cancelled, { signal: events.signal });
+      root.addEventListener("animationcancel", cancelled, { signal: events.signal });
+    }
     scheduleFrame();
     scheduleTimer();
     context.events.afterCommit(() => {

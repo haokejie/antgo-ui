@@ -26,12 +26,19 @@ import {
 import { equalJSON } from "../../internal/browser/shared/json";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { prepareSemanticStyle } from "../../internal/browser/shared/semantic-styles";
-import { logicalValue, storedValue } from "../../internal/browser/shared/sparse";
+import { storedValue } from "../../internal/browser/shared/sparse";
 import { activateStructuralStyle } from "../../internal/browser/shared/structural-style";
 import { styleHashClass } from "../../internal/browser/theme/style-mode";
 import rules from "../../internal/schema/inputnumberstyles/rules.json";
 import links from "../../internal/schema/sharedlinkstyles/rules.json";
-import { createNumberState, type Emitter, type NumberEvent, numberValue } from "./logic";
+import {
+  changeValue,
+  createNumberState,
+  type Emitter,
+  type NumberEvent,
+  numberValue,
+  readNumber,
+} from "./logic";
 
 const parts = ["root", "prefix", "suffix", "input", "actions"];
 function reflectInputValue(input: HTMLInputElement, text: string): void {
@@ -100,17 +107,14 @@ export const mount: Mount = (root, context) =>
     const prop = () => {
       const parent = readInputNumberParentValue(root);
       if (parent) return parent.value;
-      return numberValue(
-        c.binding
-          ? logicalValue(c.valueCodec, context.models.source(c.binding).value)
-          : logicalValue(c.valueCodec, c.value),
-      );
+      return readNumber(c.valueCodec, c.binding ? context.models.source(c.binding).value : c.value);
     };
     const state = createNumberState({
       value: prop(),
+      valueCodec: c.valueCodec,
       parentFormatter: (value, info) => formatInputNumberParent(root, value, info),
       hasParentFormatter: () => hasInputNumberParentFormatter(root),
-      defaultValue: numberValue(logicalValue(c.changeCodec, c.defaultValue)),
+      defaultValue: readNumber(c.changeCodec, c.defaultValue),
       min: numberValue(readComputed(c.min)),
       max: numberValue(readComputed(c.max)),
       step: numberValue(readComputed(c.step)) ?? 1,
@@ -432,16 +436,17 @@ export const mount: Mount = (root, context) =>
     const emit = (events: NumberEvent[]) => {
       for (const event of events) {
         if (event.kind === "change") {
+          const next = changeValue(c.changeCodec, event.value);
           let changed = true;
           if (c.binding && !readInputNumberParentValue(root)) {
-            const normalized = normalize(root, context, c.binding, event.value);
+            const normalized = normalize(root, context, c.binding, next);
             changed = normalized.changed;
             context.models.write(c.binding, normalized.value);
           }
           fieldChange(root, "change", changed);
           if (c.onChange)
             context.events.emit(root, "inputnumber.change", c.onChange, {
-              value: storedValue(c.changeCodec, event.value) ?? null,
+              value: storedValue(c.changeCodec, next) ?? null,
             });
           if (readInputNumberParentValue(root)) {
             if (event.value !== null && typeof event.value !== "number")

@@ -1,9 +1,9 @@
 // Code generated from internal/schema/protocol.json; DO NOT EDIT.
 import { validate } from '../shared/schema';
-export const VERSION = 150;
+export const VERSION = 151;
 export type JSONValue = null | boolean | number | string | JSONValue[] | { [key: string]: JSONValue };
 export const definitions = {
-  "version": 150,
+  "version": 151,
   "types": {
     "Transport": {
       "headers": {
@@ -17,7 +17,7 @@ export const definitions = {
     "Codec": {
       "kind": {
         "type": "string",
-        "enum": ["boolean", "string", "number", "null", "array", "object", "path", "value", "date"]
+        "enum": ["boolean", "string", "number", "null", "array", "object", "path", "value", "date", "bigint", "decimal"]
       },
       "items": {
         "type": "Codec",
@@ -47,6 +47,15 @@ export const definitions = {
       "length": {
         "type": "integer",
         "optional": true
+      }
+    },
+    "ExactNumber": {
+      "kind": {
+        "type": "string",
+        "enum": ["bigint", "decimal"]
+      },
+      "text": {
+        "type": "string"
       }
     },
     "Model": {
@@ -14266,7 +14275,7 @@ export type Codec = {
 additional?: Codec;
 format?: "integer" | "float" | "sparse";
 items?: Codec;
-kind: "boolean" | "string" | "number" | "null" | "array" | "object" | "path" | "value" | "date";
+kind: "boolean" | "string" | "number" | "null" | "array" | "object" | "path" | "value" | "date" | "bigint" | "decimal";
 length?: number;
 nullable?: boolean;
 properties?: Record<string,Codec>;
@@ -15057,6 +15066,11 @@ scope: string;
 sequence: number;
 };
 export function parseEnvelope(value: unknown): Envelope { validate(definitions.types, "Envelope", value); return value as Envelope; }
+export type ExactNumber = {
+kind: "bigint" | "decimal";
+text: string;
+};
+export function parseExactNumber(value: unknown): ExactNumber { validate(definitions.types, "ExactNumber", value); return value as ExactNumber; }
 export type Expression = {
 args?: (Expression)[];
 object?: ExpressionObject;

@@ -9,6 +9,7 @@ import getMiniDecimal, {
 } from "@rc-component/mini-decimal";
 import type { Codec, Expression, JSONValue } from "../../internal/browser/generated/protocol";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
+import { isExact, readExact } from "../../internal/browser/shared/exact";
 import { evaluateExpression, validateExpression } from "../../internal/browser/shared/expression";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { logicalValue } from "../../internal/browser/shared/sparse";
@@ -24,6 +25,7 @@ export type NumberOptions = {
   precision?: number;
   decimalSeparator?: string;
   stringMode: boolean;
+  valueCodec?: Codec;
   disabled: boolean;
   readOnly: boolean;
   formatter?: Expression;
@@ -50,6 +52,16 @@ export function numberValue(value: unknown): NumberValue {
     return value;
   throw Error("inputnumber: expected number, string, null or undefined");
 }
+export function readNumber(codec: Codec, raw: JSONValue | undefined): NumberValue {
+  if (isExact(codec.kind) && raw != null) return readExact(codec.kind, raw).text;
+  return numberValue(logicalValue(codec, raw));
+}
+
+export function changeValue(codec: Codec, value: NumberValue) {
+  if (!isExact(codec.kind) || value == null) return value;
+  return readExact(codec.kind, { kind: codec.kind, text: value });
+}
+
 const decimal = (value: NumberValue): DecimalClass => getMiniDecimal(value ?? "");
 const validDecimal = (value: NumberValue): DecimalClass | null => {
   const result = decimal(value);
@@ -84,11 +96,25 @@ export function createNumberState(options: NumberOptions) {
     if (options.precision !== undefined && options.precision >= 0) return options.precision;
     return Math.max(getNumberPrecision(value), getNumberPrecision(options.step));
   };
-  const parse = (value: string): NumberValue => {
+  const parseInput = (value: string): NumberValue => {
     if (options.parser) return numberValue(evaluateExpression(options.parser, { value }));
     let result = value;
     if (options.decimalSeparator) result = result.replace(options.decimalSeparator, ".");
     return result.replace(/[^\w.-]+/g, "");
+  };
+  const parse = (value: string): DecimalClass | null => {
+    const parsed = parseInput(value);
+    const kind = options.valueCodec?.kind;
+    if (!kind || !isExact(kind) || parsed == null) return decimal(parsed);
+    // mini-decimal expands exponents through Number. Keep invalid input as
+    // a draft and restore the previous exact value on blur.
+    if (
+      typeof parsed !== "string" ||
+      /[eE]/.test(parsed) ||
+      (kind === "bigint" && parsed.includes("."))
+    )
+      return null;
+    return decimal(parsed);
   };
   const format = (value: ValueType, typing: boolean): string => {
     const parentText = options.parentFormatter?.(value, {
@@ -164,8 +190,8 @@ export function createNumberState(options: NumberOptions) {
     inputValue = text;
     const events: NumberEvent[] = [];
     if (!composing) {
-      const next = decimal(parse(text));
-      if (!next.isNaN()) update(next, true, events, previous);
+      const next = parse(text);
+      if (next && !next.isNaN()) update(next, true, events, previous);
     }
     events.push({ kind: "input", value: text });
     return events;
@@ -181,8 +207,9 @@ export function createNumberState(options: NumberOptions) {
       if (Object.is(value, externalValue)) return;
       externalValue = value;
       current = decimal(value);
-      const parsed = decimal(parse(inputValue));
+      const parsed = parse(inputValue);
       if (
+        !parsed ||
         !current.equals(parsed) ||
         !userTyping ||
         options.formatter ||
@@ -202,8 +229,8 @@ export function createNumberState(options: NumberOptions) {
     composing: () => composing,
     flush(): NumberEvent[] {
       const events: NumberEvent[] = [],
-        parsed = decimal(parse(inputValue));
-      const formatted = update(parsed.isNaN() ? current : parsed, false, events);
+        parsed = parse(inputValue);
+      const formatted = update(!parsed || parsed.isNaN() ? current : parsed, false, events);
       if (controlled()) setInput(current, false);
       else if (!formatted.isNaN()) setInput(formatted, false);
       return events;
@@ -293,8 +320,8 @@ export function prepareSSR(raw: {
 }) {
   const options: NumberOptions = {
     ...raw,
-    value: numberValue(logicalValue(raw.valueCodec, raw.value)),
-    defaultValue: numberValue(logicalValue(raw.changeCodec, raw.defaultValue)),
+    value: readNumber(raw.valueCodec, raw.value),
+    defaultValue: readNumber(raw.changeCodec, raw.defaultValue),
     min: numberValue(readComputed(raw.min)),
     max: numberValue(readComputed(raw.max)),
     step: numberValue(readComputed(raw.step)) ?? 1,

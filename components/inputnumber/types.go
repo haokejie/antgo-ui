@@ -49,7 +49,7 @@ func NativeElementID(ref Ref) string {
 }
 
 // T使用实际Go模型类型。清空会产生null，可用*float64、*string或value.Value接收。
-// stringMode使用十进制字符串，不能先转换为float64。
+// StringMode 也支持 *value.BigInt 和 *value.Decimal，步长及边界用整数或十进制文本。
 // Bind/OnChange会在SSR校验nullable与stringMode；无回调的静态声明仍可用普通标量。
 type Props[T any] struct {
 	ID, Class, RootClass, PrefixCls, Name, Placeholder string

@@ -547,7 +547,7 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 <h2>Go / templ 用法</h2><pre><code>{demos.InputNumberExample}</code></pre>
 <p>inputnumber.NativeElementID(ref) 返回外层容器的 ID，ref.InputID() 返回实际输入控件的 ID。</p>
 <p>使用 Props[T] 声明实际 Go 值类型。数值可为空时使用 *float64；高精度 stringMode 使用 *string 或 value.Value，清空保留 null。Value、DefaultValue 与 Bind 沿用组件库的受控和模型规则，OnChange 接收含 Value 的类型化结果。</p>
-<p>Min、Max、Step 支持数字或十进制字符串。Precision 控制显示精度，StringMode 避免先转浮点数造成精度丢失。Keyboard 控制方向键步进，ChangeOnBlur 控制失焦时提交，ChangeOnWheel 为显式开启的滚轮行为。</p>
+<p>Min、Max、Step 支持数字或十进制字符串。Precision 控制显示精度，StringMode 可绑定 *value.BigInt 和 *value.Decimal。<a href="/runtime#runtime-exact">查看大整数与高精度小数示例</a>。Keyboard 控制方向键步进，ChangeOnBlur 控制失焦时提交，ChangeOnWheel 为显式开启的滚轮行为。</p>
 <p>Mode 支持 input 与 spinner，Controls 可关闭步进按钮或设置上下图标。Prefix、Suffix 使用 content.Node；Size、Variant、Disabled、ReadOnly、Status 可独立设置。Ref.Focus 支持选区和 PreventScroll，操作实际输入框。</p>
 <p>Formatter 与 Parser 使用同步 expr 规则。Formatter 的 Value 含 value 和 info.userTyping / info.input，Parser 的 Value 为显示文本。规则在浏览器与 Go SSR 使用同一实现，业务无需手写脚本。</p>
 <p>ClassNames / Styles / ResolveSemantic 支持 root、input、actions、prefix、suffix。Provider.InputNumber 提供语义与 Variant 默认值，并参与 Form、全局外观与局部参数的优先级。组件仍在完整兼容实现中，未覆盖范围见兼容性清单。</p>
@@ -1010,6 +1010,9 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 					<pre><code>{ runtimeExample }</code></pre>
 					<h2>显式 Go 端点</h2>
 					<pre><code>{ eventExample }</code></pre>
+                    <h2>大整数与高精度小数</h2>
+                    <p>用 value.ParseBigInt 或 value.ParseDecimal 从十进制文本构造值。模型和事件保留类型及原始位数，普通字符串仍按字符串处理。InputNumber 开启 StringMode，绑定指针以接收清空时的 null。</p>
+                    <pre><code>{ exactExample }</code></pre>
 				} else {
 					<h2>Go 用法</h2>
 					<pre><code>{ `button.New(button.Props{Type: button.Primary}, antgo.Text("保存"))` }</code></pre>
@@ -1080,6 +1083,14 @@ const runtimeExample = `enabled := state.New("enabled", false)
 checkbox.New(checkbox.Props{Bind: state.Bind(enabled)}, antgo.Text("允许继续"))
 button.New(button.Props{DisabledWhen: state.Not(enabled)}, antgo.Text("继续"))
 button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(enabled))}, antgo.Text("切换"))`
+
+const exactExample = `amount, err := value.ParseDecimal("123.000000000000000001")
+if err != nil { return err }
+model := state.New("amount", &amount)
+inputnumber.New(inputnumber.Props[*value.Decimal]{
+    Bind: state.Bind(model), StringMode: true,
+    Step: "0.000000000000000001",
+})`
 
 const eventExample = `save, err := event.NewEndpoint[button.Click]("/actions/save",
     func(ctx context.Context, e button.Click) (event.Result, error) {
