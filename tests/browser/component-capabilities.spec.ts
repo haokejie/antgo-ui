@@ -1,10 +1,10 @@
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
 
-async function open(page: Page, path: string) {
+async function open(page: Page, path: string, query = "?capabilities=1&csp=strict") {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => recordConsoleError(message, errors));
-  const response = await page.goto(`${path}?capabilities=1&csp=strict`);
+  const response = await page.goto(path + query);
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   return errors;
@@ -208,6 +208,71 @@ test("Transfer retains its live controls when a Renderer request fails and can r
   expect(errors.filter((error) => !/500|temporary Renderer failure/.test(error))).toEqual([]);
 });
 
+for (const mode of ["static", "runtime"]) {
+  test(`Provider keeps Select anchored and animates overlays with ${mode} styles`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const errors = await open(page, "/configuration", "");
+    const host = page.locator("#cap-popup-host");
+    const select = page.locator("#cap-overlay-select-root");
+    await select.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    if (mode === "runtime") await page.locator("#cap-popup-runtime").click();
+    await select.click();
+    const popup = host.locator("[data-antgo-select-popup]");
+    await expect(popup).toContainText("这个范围没有选项");
+    await expect(popup).toBeInViewport({ ratio: 1 });
+    await popup.hover({ trial: true });
+    const anchor = await select.boundingBox();
+    const menu = await popup.boundingBox();
+    if (!anchor || !menu) throw Error("missing Select geometry");
+    expect(menu.x).toBe(Math.floor(anchor.x));
+    expect(menu.y - anchor.y - anchor.height).toBeGreaterThanOrEqual(0);
+    expect(menu.y - anchor.y - anchor.height).toBeLessThan(8);
+    await page.keyboard.press("Escape");
+    await expect(popup).toBeHidden();
+
+    const completed = await host.evaluateHandle((node) => {
+      const seen = new Set<string>();
+      node.addEventListener(
+        "animationend",
+        (event) => {
+          if (event.target instanceof Element && event.target.matches(".ant-modal"))
+            seen.add("modal");
+        },
+        true,
+      );
+      node.addEventListener(
+        "transitionend",
+        (event) => {
+          if (!(event instanceof TransitionEvent) || !(event.target instanceof Element)) return;
+          if (
+            event.target.matches(".ant-drawer-content-wrapper") &&
+            event.propertyName === "transform"
+          )
+            seen.add("drawer");
+          if (event.target.matches(".ant-notification-notice") && event.propertyName === "opacity")
+            seen.add("notice");
+        },
+        true,
+      );
+      return seen;
+    });
+    const expectMotion = (name: string) =>
+      expect.poll(() => completed.evaluate((seen, key) => seen.has(key), name)).toBe(true);
+    await page.locator("#cap-overlay-open-modal").click();
+    await expectMotion("modal");
+    await host.getByRole("button", { name: /^取\s*消$/ }).click();
+    await page.locator("#cap-overlay-open-drawer").click();
+    await expectMotion("drawer");
+    await page.keyboard.press("Escape");
+    await page.locator("#cap-popup-notify").click();
+    await expectMotion("notice");
+    await expect(host.getByText("处理完成")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}
+
 test("Provider shares popup placement and styles across an open ShadowRoot", async ({ page }) => {
   const errors = await open(page, "/configuration");
   await page.evaluate(async () => {
@@ -239,6 +304,7 @@ test("Provider shares popup placement and styles across an open ShadowRoot", asy
   const popup = host.locator("[data-antgo-select-popup]");
   await expect(popup).toContainText("这个范围没有选项");
   await expect(popup).toHaveCSS("position", "absolute");
+  await expect(popup).toBeInViewport();
   const hashClass = /(?:^|\s)css-(?:dev-only-do-not-override-)?[a-z0-9]+(?=\s|$)/;
   await expect(popup).not.toHaveClass(hashClass);
   await select.press("Escape");
@@ -246,6 +312,7 @@ test("Provider shares popup placement and styles across an open ShadowRoot", asy
   await expectButtonStyles();
   await select.click();
   await expect(popup).toHaveClass(hashClass);
+  await expect(popup).toBeInViewport();
   await select.press("Escape");
   await page.locator("#cap-overlay-tooltip-trigger").hover();
   await expect(host.getByText("此提示使用局部主题")).toBeVisible();

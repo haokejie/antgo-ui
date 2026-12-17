@@ -40,7 +40,7 @@ function Demo({kind}){
  return h(Select,props);
 }
 let root;
-globalThis.select83Oracle={mount(kind,env){document.documentElement.lang=env.lang;const holder=document.getElementById('holder');Object.assign(holder.style,env.css,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});root??=createRoot(holder);flushSync(()=>root.render(h(ConfigProvider,{locale:zhCN,theme:{hashed:false,cssVar:{prefix:'ant',key:'select83-native'}}},h(Demo,{kind}))));}};`,
+globalThis.select83Oracle={mount(kind,env){document.documentElement.lang=env.lang;const holder=document.getElementById('holder');for(const [name,value] of Object.entries(env.css))holder.style.setProperty(name,value);Object.assign(holder.style,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});root??=createRoot(holder);flushSync(()=>root.render(h(ConfigProvider,{locale:zhCN,theme:{hashed:false,cssVar:{prefix:'ant',key:'select83-native'}}},h(Demo,{kind}))));}};`,
     },
     bundle: true,
     format: "iife",
@@ -141,6 +141,7 @@ async function environment(page: Page, kind: Kind): Promise<Environment> {
       "flex-direction",
       "column-gap",
       "row-gap",
+      ...Array.from(css).filter((name) => name.startsWith("--")),
     ];
     return {
       x: rect.x,

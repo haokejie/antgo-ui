@@ -122,7 +122,7 @@ function nativeBundle() {
 import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {Select,Form,Space,ConfigProvider} from 'antd';import zhCN from 'antd/locale/zh_CN';import {NoCompactStyle} from 'antd/es/space/Compact';
 ${factory}
 let root,currentProfile;
-function host(env){const holder=document.getElementById('holder');const box=()=>{const r=holder.getBoundingClientRect();return[r.x+scrollX,r.y+scrollY,r.width,r.height]};const before=box();document.documentElement.lang=env.lang;document.body.style.minHeight=env.documentHeight+'px';Object.assign(holder.style,env.css,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});scrollTo(env.scrollX,env.scrollY);if(root&&before.some((value,index)=>value!==box()[index]))dispatchEvent(new Event('resize'));}
+function host(env){const holder=document.getElementById('holder');const box=()=>{const r=holder.getBoundingClientRect();return[r.x+scrollX,r.y+scrollY,r.width,r.height]};const before=box();document.documentElement.lang=env.lang;document.body.style.minHeight=env.documentHeight+'px';for(const [name,value] of Object.entries(env.css))holder.style.setProperty(name,value);Object.assign(holder.style,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});scrollTo(env.scrollX,env.scrollY);if(root&&before.some((value,index)=>value!==box()[index]))dispatchEvent(new Event('resize'));}
 globalThis.select86Oracle={host,mount(profile,env){currentProfile=profile;host(env);root??=createRoot(document.getElementById('holder'));flushSync(()=>root.render(view(profile)));},command(name,arg){flushSync(()=>{
  if(name==='semantics-disable')changeDisabled(value=>!value);
  else if(name==='semantics-variant'||name==='form-variant')changeVariant('underlined');
@@ -310,6 +310,7 @@ async function environment(page: Page, profile: Profile): Promise<Environment> {
       "flex-direction",
       "column-gap",
       "row-gap",
+      ...Array.from(css).filter((name) => name.startsWith("--")),
     ];
     return {
       x: rect.x + scrollX,

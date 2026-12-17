@@ -302,9 +302,9 @@ func PopupCapabilities() Scenario {
 	}
 	return Scenario{ID: "capability-popups", Title: "局部主题与统一弹层容器", Description: "Select、Tooltip、Modal、Drawer 和 Notification 使用同一作用域，空结果由 ConfigProvider 提供。", Wide: true, Content: antgo.Group(
 		element.HTML("div")(templ.Attributes{"id": hostID}, nil),
-		config.Provider(config.Props{ID: "cap-popup-theme", PopupContainer: hostID, Virtual: option.Some(false), RenderEmpty: map[string]content.Node{"Select": content.Text("这个范围没有选项")}, Theme: &theme.Config{Hashed: option.Some(false), ZeroRuntime: option.Some(true), Token: theme.Token{"colorPrimary": "#7053c2", "motion": false}}},
+		config.Provider(config.Props{ID: "cap-popup-theme", PopupContainer: hostID, Virtual: option.Some(false), RenderEmpty: map[string]content.Node{"Select": content.Text("这个范围没有选项")}, Theme: &theme.Config{Hashed: option.Some(false), ZeroRuntime: option.Some(true), Token: theme.Token{"colorPrimary": "#7053c2"}}},
 			button.Styles(), selectbox.Styles(), tooltip.Styles(), modal.Styles(), drawer.Styles(), notification.Styles(),
-			controls("cap-popup-runtime", "启用运行时主题样式", config.SetTheme("cap-popup-theme", theme.Config{Hashed: option.Some(true), ZeroRuntime: option.Some(false), Token: theme.Token{"colorPrimary": "#26765e", "motion": false}})),
+			controls("cap-popup-runtime", "启用运行时主题样式", config.SetTheme("cap-popup-theme", theme.Config{Hashed: option.Some(true), ZeroRuntime: option.Some(false), Token: theme.Token{"colorPrimary": "#26765e"}})),
 			selectbox.New(selectbox.Props[string]{ID: "cap-overlay-select", Placeholder: "查看空选项"}),
 			tooltip.New(tooltip.Props{ID: "cap-overlay-tooltip", Title: content.Text("此提示使用局部主题")}, antgo.Text("查看提示")),
 			controls("cap-overlay-open-modal", "打开对话框", state.Set(modalOpen, true)),

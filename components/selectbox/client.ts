@@ -660,6 +660,9 @@ const mountSelect: Mount = (root, context) =>
     owner.cleanup(ownSemanticStyle(root, ordinaryCSS, "motion", "select-presentation"));
     owner.cleanup(ownSemanticStyle(root, popupCSS, "motion", "select-popup-semantic"));
     const popupSelector = `[data-antgo-select-popup="${quote(root.id)}"]`;
+    // A theme change can load the dropdown's offscreen defaults after this sheet.
+    // Keep measured geometry above those defaults and below user popup styles.
+    const geometrySelector = popupSelector.repeat(2);
     // BaseSelect renders its live announcement immediately before the trigger.
     // Keep it out of the option list and of the selection's accessible name.
     const polite = root.ownerDocument.createElement("span");
@@ -667,7 +670,7 @@ const mountSelect: Mount = (root, context) =>
     polite.dataset.antgoSelectLive = root.id;
     const politeCSS = `[data-antgo-select-live="${quote(root.id)}"]{width:0;height:0;position:absolute;overflow:hidden;opacity:0}`;
     owner.cleanup(() => polite.remove());
-    const initialGeometry = `${popupSelector}{left:-1000vw;top:-1000vh;right:auto;bottom:auto}`;
+    const initialGeometry = `${geometrySelector}{left:-1000vw;top:-1000vh;right:auto;bottom:auto}`;
     const presentation = ownMutableStyle(root, "select", initialGeometry);
     owner.cleanup(() => presentation.dispose());
     const selectedSemantic = c.semantics.find(
@@ -1063,11 +1066,11 @@ const mountSelect: Mount = (root, context) =>
     const geometryCSS = () => {
       if (geometry === null) return initialGeometry;
       const offset = (value: number | null) => (value === null ? "auto" : `${value}px`);
-      return `${popupSelector}{left:${offset(geometry.left)};top:${offset(geometry.top)};right:${offset(geometry.right)};bottom:${offset(geometry.bottom)};--arrow-x:${geometry.arrowX}px;--arrow-y:${geometry.arrowY}px}`;
+      return `${geometrySelector}{left:${offset(geometry.left)};top:${offset(geometry.top)};right:${offset(geometry.right)};bottom:${offset(geometry.bottom)};--arrow-x:${geometry.arrowX}px;--arrow-y:${geometry.arrowY}px}`;
     };
     const stretchCSS = () =>
       popupWidth
-        ? `${popupSelector}{${c.popupMatchSelectWidth === true ? "width" : "min-width"}:${popupWidth}px}`
+        ? `${geometrySelector}{${c.popupMatchSelectWidth === true ? "width" : "min-width"}:${popupWidth}px}`
         : "";
     const basePopupCSS = () => {
       if (!baseOnly || !baseView) return "";
@@ -1092,7 +1095,7 @@ const mountSelect: Mount = (root, context) =>
         .zIndexPopupBase;
       if (typeof base !== "number") throw Error("selectbox: invalid z-index base");
       const layer = resolveZIndex(root, "SelectLike", base);
-      return layer.zIndex === undefined ? "" : `${popupSelector}{z-index:${layer.zIndex}}`;
+      return layer.zIndex === undefined ? "" : `${geometrySelector}{z-index:${layer.zIndex}}`;
     };
     const flushStyle = () =>
       presentation.write(
