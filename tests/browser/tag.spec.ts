@@ -123,6 +123,26 @@ function allowedAuditDiagnostic(message: string) {
   );
 }
 
+test("Clickable Tag keeps its wave aligned after the close icon", async ({ page }) => {
+  const log = await open(page);
+  const tag = page.locator("#tag-wave");
+  const close = ownPart(page, "tag-wave", "close");
+  await expect(close).toBeVisible();
+  await tag.click();
+  const wave = tag.locator("[data-antgo-wave-default]");
+  await expect(wave).toHaveCSS("margin-inline-start", "0px");
+  const delta = await wave.evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    const owner = node.parentElement?.getBoundingClientRect();
+    if (!owner) throw Error("Missing wave owner");
+    return Math.max(Math.abs(rect.left - owner.left), Math.abs(rect.right - owner.right));
+  });
+  expect(delta).toBeLessThanOrEqual(1);
+  await close.click();
+  await expect(tag).toBeHidden();
+  healthy(log);
+});
+
 test("Tag family SSR exposes native roots, selection roles, close controls and registered content", async ({
   browser,
 }) => {

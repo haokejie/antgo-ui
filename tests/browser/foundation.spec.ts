@@ -1,5 +1,6 @@
 import { parsePageConfig } from "../../internal/browser/generated/protocol";
 import { expect, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 test("docs render meaningful SSR HTML and only their required resources", {
   tag: "@smoke",
@@ -53,6 +54,8 @@ test("homepage samples use the default component sizes and reset together under 
   const progress = page.getByRole("progressbar", { name: "示例进度" });
   await expect(confirm).toHaveCSS("height", "32px");
   await expect(first).toHaveCSS("height", "22px");
+  await expect(first).toHaveCSS("transition-property", "all");
+  await expect(confirm).toHaveCSS("transition-property", /box-shadow/);
   await expect(progress).toHaveAttribute("aria-valuenow", "75");
   await slider.press("ArrowRight");
   await expect(page.getByRole("tooltip")).toHaveText("61");
@@ -168,6 +171,52 @@ test("Button examples expose their Go source and keep interactive previews worki
   await page.keyboard.press("Escape");
   await expect(page.locator("#button-provider-callback, #btn78-clear-parts")).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test("Dropdown placement examples keep their declared limit while the menu is open", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/dropdown");
+  for (const name of ["placement", "arrow", "arrow-center"]) {
+    const container = page.locator(`#dropdown-demo-${name} .demo-stage > div`).first();
+    await expect(container).toHaveCSS("max-width", "390px");
+  }
+  const stage = page.locator("#dropdown-demo-placement .demo-stage");
+  const trigger = stage.getByRole("button", { name: "bottomLeft", exact: true });
+  await trigger.hover();
+  await expect(page.locator(".ant-dropdown:visible")).toHaveCount(1);
+  await expect(stage.locator(":scope > div").first()).toHaveCSS("max-width", "390px");
+  await page.mouse.move(0, 0);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => stage.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+  await healthy();
+});
+
+test("Gradient Button keeps its width and neighboring button in place during the wave", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/button?example=button-demo-linear-gradient",
+  );
+  const stage = page.locator("#button-demo-linear-gradient .demo-stage");
+  const gradient = stage.getByRole("button", { name: "Gradient Button" });
+  const layout = () =>
+    stage.getByRole("button").evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const { x, y, width, height } = button.getBoundingClientRect();
+        return { x, y, width, height };
+      }),
+    );
+  const before = await layout();
+  expect(before).toHaveLength(2);
+  await gradient.click();
+  const wave = gradient.locator("[data-antgo-wave-default]");
+  await expect(wave).toHaveCSS("position", "absolute");
+  expect(await layout()).toEqual(before);
+  await expect(wave).toHaveCount(0);
+  expect(await layout()).toEqual(before);
+  await healthy();
 });
 
 test("Button API filters generated fields and links to types, semantic parts and tokens", async ({
@@ -387,8 +436,11 @@ test("Go examples and API links keep the same order on narrow screens", async ({
   await page.goto("/components/switch?csp=strict");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const basic = page.locator("#switch-demo-basic");
-  await basic.getByRole("switch").click();
-  await expect(basic.getByRole("switch")).not.toBeChecked();
+  const toggle = basic.getByRole("switch");
+  await expect(toggle).toHaveCSS("width", "44px");
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
+  await expect(toggle).toHaveCSS("width", "44px");
   await basic.getByRole("button", { name: "展开代码" }).click();
   const source = await basic.locator("pre code").textContent();
   if (!source) throw Error("missing Go source");
