@@ -517,7 +517,9 @@ export const mount: Mount = (root, context) =>
             renderer.binding,
             {
               version: renderer.version,
-              state: computedValue(state),
+              // The native snapshot already encodes each slot. Keep it as JSON
+              // and let readState validate it without wrapping every entry twice.
+              state: JSON.stringify(state),
               renderContext: computedValue(input),
             },
             valid,

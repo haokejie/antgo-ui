@@ -1,4 +1,5 @@
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Health = { errors: string[]; csp: string[] };
 type CascaderWindow = Window & { cascaderNormal: Health };
@@ -151,5 +152,27 @@ for (const width of [1440, 390]) {
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       ).toBe(true);
     });
+  });
+}
+
+for (const mode of ["hover", "custom-render"]) {
+  test(`Showcase Cascader ${mode} expands nested options and renders the selected path`, async ({
+    page,
+  }) => {
+    const healthy = await openComponent(page, `/components/cascader?example=cascader-demo-${mode}`);
+    const stage = page.locator(".demo-stage");
+    await stage.locator(".ant-select").click({ position: { x: 10, y: 12 } });
+    const list = page.locator(".ant-cascader-dropdown:visible");
+    for (const label of ["Jiangsu", "Nanjing"]) {
+      const item = list.getByText(label, { exact: true });
+      if (mode === "hover") await item.hover();
+      else await item.click();
+    }
+    await list.getByText("Zhong Hua Men", { exact: true }).click();
+    await expect(list).toHaveCount(0);
+    await expect(stage).toContainText("Zhong Hua Men");
+    if (mode === "custom-render") await expect(stage).toContainText("(453400)");
+    else await expect(stage).not.toContainText("Jiangsu /");
+    await healthy();
   });
 }

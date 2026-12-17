@@ -87,11 +87,11 @@ func editor(mux *http.ServeMux, app *antgo.App, id, class string, labels []strin
 		selectbox.RendererConfig{
 			Version: id + "@1",
 			Tag: func(_ context.Context, info selectbox.TagRenderInfo) (content.Node, error) {
-				p := tag.Props{Class: class, Closable: option.Some(info.Closable)}
+				p := tag.Props{Class: class, Content: info.Label.Content(), Closable: option.Some(info.Closable)}
 				if info.Closable {
 					p.OnClose = event.Do[event.DOMEvent](info.OnClose)
 				}
-				return content.View(tag.New(p, info.Label.Content().Component())), nil
+				return content.View(tag.New(p)), nil
 			},
 		},
 	)
@@ -170,10 +170,11 @@ func Icon() templ.Component {
 		pack(labels...),
 		divider.New(divider.Props{TitlePlacement: divider.Start}, antgo.Text("CheckableTag with icon")),
 		pack(checks...),
-		divider.New(divider.Props{TitlePlacement: divider.Start}, antgo.Text("Third-party icons")),
+		divider.New(divider.Props{TitlePlacement: divider.Start}, antgo.Text("Tag with third-party icon")),
 		pack(
-			tag.New(tag.Props{Icon: symbol("★")}, antgo.Text("Star")),
-			tag.New(tag.Props{Icon: symbol("♥")}, antgo.Text("Heart")),
+			tag.New(tag.Props{Icon: symbol("★"), Color: option.Some("#f50")}, antgo.Text("Star (em)")),
+			tag.New(tag.Props{Icon: symbol("♥"), Color: option.Some("#eb2f96")}, antgo.Text("Heart (px)")),
+			tag.New(tag.Props{Icon: symbol("♥"), Closable: option.Some(true)}, antgo.Text("Closable")),
 		),
 	)
 }

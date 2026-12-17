@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { build, expect, type Page, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 async function open(page: Page) {
   const errors: string[] = [];
@@ -519,4 +520,23 @@ test("ordinary Addon public variable style stays above component variables after
   for (const id of ["addon-priority-root", "addon-priority-brand"])
     await expect(page.locator(`#${id}`)).toHaveCSS("font-size", "30px");
   expect(errors).toEqual([]);
+});
+
+test("Showcase Space applies custom spacing without replacing the buttons", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/space?example=space-demo-size");
+  const sample = page.locator("#space-demo-size .demo-stage");
+  const row = sample.locator("#space-size");
+  const primary = row.getByRole("button", { name: "Primary" });
+  const original = await primary.elementHandle();
+  const slider = sample.getByRole("slider");
+  await expect(slider).toBeHidden();
+  await sample.getByText("customize", { exact: true }).click();
+  await expect(slider).toBeVisible();
+  await slider.press("ArrowRight");
+  await expect(row).toHaveCSS("column-gap", "1px");
+  await sample.getByText("large", { exact: true }).click();
+  await expect(slider).toBeHidden();
+  await expect(row).toHaveCSS("column-gap", "24px");
+  expect(await primary.evaluate((node, before) => node === before, original)).toBe(true);
+  await healthy();
 });

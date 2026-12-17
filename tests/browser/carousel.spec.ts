@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { carouselNativeFactory } from "./fixtures/carousel-native";
 import { inheritedLineHeights } from "./fixtures/line-height";
 import { waitForTransitions } from "./fixtures/settled-transitions";
@@ -178,6 +179,7 @@ async function native(page: Page, profile: Profile) {
         "color",
         "direction",
         "text-align",
+        ...[...inherited].filter((name) => name.startsWith("--")),
       ].map((name) => [name, inherited.getPropertyValue(name)]),
     );
     return {
@@ -720,4 +722,25 @@ test("Carousel reports new lazy slides once and distinguishes gesture start from
     errors: [],
     csp: [],
   });
+});
+
+test("Showcase Carousel rotates the track while retaining the current slide", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/carousel?example=carousel-demo-placement");
+  const sample = page.locator("#carousel-demo-placement .demo-stage");
+  const current = sample.locator(".slick-current");
+  const axis = () =>
+    sample.locator(".slick-track").evaluate((node) => {
+      const { e, f } = new DOMMatrixReadOnly(getComputedStyle(node).transform);
+      return [e < 0, f < 0];
+    });
+  await sample.locator(".slick-dots li").nth(2).click();
+  await expect(current).toHaveText("3");
+  await waitForTransitions(page, [".slick-track"]);
+  await sample.getByText("Start", { exact: true }).click();
+  await expect.poll(axis).toEqual([false, true]);
+  await expect(current).toHaveText("3");
+  await sample.getByText("Bottom", { exact: true }).click();
+  await expect.poll(axis).toEqual([true, false]);
+  await expect(current).toHaveText("3");
+  await healthy();
 });

@@ -2,7 +2,6 @@ package qrcodedemo
 
 import (
 	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -11,7 +10,6 @@ import (
 	"github.com/haokejie/antgo-ui/components/inputnumber"
 	"github.com/haokejie/antgo-ui/components/popover"
 	"github.com/haokejie/antgo-ui/components/qrcode"
-	"github.com/haokejie/antgo-ui/components/radio"
 	"github.com/haokejie/antgo-ui/components/segmented"
 	"github.com/haokejie/antgo-ui/components/spin"
 	"github.com/haokejie/antgo-ui/content"
@@ -20,7 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"net/http"
-	"slices"
 )
 
 const target = "https://ant.design/"
@@ -162,18 +159,21 @@ func Download(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 
 // Demo: errorlevel
 func Errorlevel(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return selectPreview(
-		mux,
-		app,
-		"qrcode-error-level",
-		[]string{"L", "M", "Q", "H"},
-		func(level string) templ.Component {
-			return qrcode.New(qrcode.Props{
-				Value:      "https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg",
-				ErrorLevel: qrcode.ErrorLevel(level),
-			})
-		},
-	)
+	const id = "qrcode-error-level"
+	render := func(level string) templ.Component {
+		return qrcode.New(qrcode.Props{
+			Value:      "https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg",
+			ErrorLevel: qrcode.ErrorLevel(level),
+		})
+	}
+	change, err := update(mux, app, id, render)
+	if err != nil {
+		return nil, err
+	}
+	return flex.New(flex.Props{Orientation: flex.Vertical, Align: "start", Gap: 16},
+		antgo.Region(id, render("L")),
+		segmented.New(segmented.Props[string]{Options: segmented.Values("L", "M", "Q", "H"), OnChange: change}),
+	), nil
 }
 
 // Demo: Popover
@@ -199,36 +199,6 @@ func StyleClass() templ.Component {
 		qrcode.New(qrcode.Props{Value: target, Styles: border("#1890ff", "rgba(24,144,255,0.1)")}),
 		qrcode.New(qrcode.Props{Value: target, Type: qrcode.Canvas, Icon: icon, ResolveSemantic: resolve}),
 	)
-}
-
-func selectPreview(mux *http.ServeMux, app *antgo.App, id string, labels []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []radio.GroupOption[string]
-	for _, label := range labels {
-		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
-	}
-	change, err := event.NewEndpoint[radio.GroupChange[string]](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e radio.GroupChange[string]) (event.Result, error) {
-			if e.Value == nil || !slices.Contains(labels, *e.Value) {
-				return event.Result{}, errors.New("invalid option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(*e.Value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return stack(
-		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
-			DefaultValue: option.Some(&labels[0]),
-			Options:      options,
-			OnChange:     change.Binding(),
-		}),
-		antgo.Region(id, render(labels[0])),
-	), nil
 }
 
 func update[T any](mux *http.ServeMux, app *antgo.App, id string, render func(T) templ.Component) (event.Binding[T], error) {

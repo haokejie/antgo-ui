@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Profile = "basic" | "nested" | "resize" | "model";
 type Entry = { name: string; data: unknown };
@@ -865,4 +866,47 @@ test("Drawer closes during enter, keeps destroyOnHidden content through leave an
     audit.ledger.filter((entry) => entry.name === "drawer-destroyed/after").map(normalize),
   ).toEqual([{ name: "drawer-destroyed/after", data: false }]);
   await oracle.close();
+});
+
+test("Showcase Drawer completes its inline slide transition", async ({ page }) => {
+  const healthy = await openComponent(
+    page,
+    "/components/drawer?example=drawer-demo-render-in-current",
+  );
+  const stage = page.locator(".demo-stage");
+  const motion = await stage.evaluateHandle((root) => {
+    const result = { entered: false };
+    root.addEventListener("transitionend", (event) => {
+      if (
+        event instanceof TransitionEvent &&
+        event.propertyName === "transform" &&
+        event.target instanceof Element &&
+        event.target.matches(".ant-drawer-content-wrapper")
+      )
+        result.entered = true;
+    });
+    return result;
+  });
+  await stage.getByRole("button").first().click();
+  await expect(stage.locator(".ant-drawer-content-wrapper")).toBeVisible();
+  await expect.poll(() => motion.evaluate(({ entered }) => entered)).toBe(true);
+  await healthy();
+});
+
+test("Showcase Drawer preserves its panel while loading and stays closed after reload", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/drawer?example=drawer-demo-loading");
+  await page.locator(".demo-stage .ant-btn").first().click();
+  const panel = page.locator(".ant-drawer-content-wrapper");
+  await expect(panel.locator(".ant-skeleton")).toBeVisible();
+  const original = await panel.elementHandle();
+  await panel.getByRole("button", { name: "Reload" }).click();
+  expect(await original.evaluate((node) => node.isConnected)).toBe(true);
+  await expect(panel.locator(".ant-skeleton")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(panel.locator(".ant-skeleton")).toHaveCount(0);
+  await expect(panel).toBeHidden();
+  await healthy();
 });

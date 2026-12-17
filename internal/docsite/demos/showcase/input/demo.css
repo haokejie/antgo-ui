@@ -1,0 +1,4 @@
+.input-demo-visibility:has(input[type="password"]) .hide-password,
+.input-demo-visibility:not(:has(input[type="password"])) .show-password {
+  display: none;
+}

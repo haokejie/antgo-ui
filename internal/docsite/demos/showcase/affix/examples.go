@@ -24,13 +24,13 @@ func Basic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		id := "affix-" + edge
 		clicks := map[int]event.Binding[button.Click]{}
 		show := func(offset int) templ.Component {
-			p := affix.Props{}
+			p := affix.Props{ID: id + "-pin"}
 			if edge == "top" {
 				p.OffsetTop = option.Some(float64(offset))
 			} else {
 				p.OffsetBottom = option.Some(float64(offset))
 			}
-			return affix.New(p, button.New(button.Props{Type: button.Primary, OnClick: clicks[offset]}, antgo.Text("Affix "+edge)))
+			return affix.New(p, button.New(button.Props{ID: id + "-button", Type: button.Primary, OnClick: clicks[offset]}, antgo.Text("Affix "+edge)))
 		}
 		for offset := 100; offset <= 200; offset += 10 {
 			click, err := update(

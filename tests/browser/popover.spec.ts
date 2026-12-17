@@ -1,5 +1,6 @@
 import path from "node:path";
 import { build, expect, type Page, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 const node = (page: Page, id: string) => page.locator(`#${id}`);
 const trigger = (page: Page, id: string) => node(page, `${id}-trigger`);
@@ -536,3 +537,18 @@ for (const outer of ["tooltip", "popover"])
     expect(pageErrors).toEqual([]);
     await expect(page.locator("[style]")).toHaveCount(0);
   });
+
+test("Showcase Popover handles focus on the nested Button and closes when focus leaves", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/popover?example=popover-demo-triggerType");
+  const stage = page.locator(".demo-stage");
+  const focus = stage.getByRole("button", { name: "Focus me" });
+  await focus.focus();
+  await expect(page.locator(".ant-popover:visible")).toContainText("Title");
+  await expect(focus).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(stage.getByRole("button", { name: "Click me" })).toBeFocused();
+  await expect(page.locator(".ant-popover:visible")).toHaveCount(0);
+  await healthy();
+});

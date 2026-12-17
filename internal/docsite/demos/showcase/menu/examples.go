@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
 	"github.com/haokejie/antgo-ui/components/form"
+	"github.com/haokejie/antgo-ui/components/layout"
 	"github.com/haokejie/antgo-ui/components/menu"
 	"github.com/haokejie/antgo-ui/components/segmented"
 	"github.com/haokejie/antgo-ui/components/switcher"
@@ -19,9 +20,9 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"slices"
-	"strconv"
 )
 
 // Demo: horizontal
@@ -246,177 +247,124 @@ func collapsedItems() []menu.Item {
 	}
 }
 
+func collapsible(id string, collapsed state.Ref[bool], tip any) templ.Component {
+	return layout.Sider(layout.SiderProps{
+		Width: 256, CollapsedWidth: 80, Collapsible: true, Trigger: content.Null(), Bind: state.Bind(collapsed),
+	}, menu.New(menu.Props{
+		ID: id, Mode: menu.Inline, Theme: menu.Dark, Tooltip: tip,
+		DefaultOpenKeys: option.Some([]string{"sub1"}), DefaultSelectedKeys: option.Some([]string{"1"}), Items: collapsedItems(),
+	}))
+}
+
+func toggleMenu(collapsed state.Ref[bool]) templ.Component {
+	return button.New(button.Props{Type: button.Primary,
+		OnClick: event.Do[button.Click](state.Toggle(collapsed)),
+		Attrs:   templ.Attributes{"aria-label": "Toggle menu"},
+	}, antgo.Text("☰"))
+}
+
 // Demo: inline-collapsed
-func InlineCollapsed(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "menu-collapsed"
-	var buttons [2]event.Binding[button.Click]
-	render := func(i int) templ.Component {
-		return flex.New(
-			flex.Props{Orientation: flex.Vertical, Gap: "medium", Align: "start"},
-			button.New(
-				button.Props{Type: button.Primary, OnClick: buttons[1-i], Attrs: templ.Attributes{"aria-label": "Toggle menu"}},
-				antgo.Text("☰"),
-			),
-			menu.New(menu.Props{
-				Mode:                "inline",
-				Theme:               "dark",
-				DefaultOpenKeys:     option.Some([]string{"sub1"}),
-				DefaultSelectedKeys: option.Some([]string{"1"}),
-				InlineCollapsed:     option.Some(i == 1),
-				Items:               collapsedItems(),
-			}),
-		)
-	}
-	for i := range 2 {
-		binding, err := update(mux, app, id+strconv.Itoa(i), id, func(button.Click) templ.Component { return render(i) })
-		if err != nil {
-			return nil, err
-		}
-		buttons[i] = binding
-	}
-	return antgo.Region(id, render(0)), nil
+func InlineCollapsed() templ.Component {
+	collapsed := state.New("menu-collapsed", false)
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium", Align: "start"},
+		toggleMenu(collapsed), collapsible("menu-collapsed-items", collapsed, nil))
 }
 
 // Demo: tooltip
 func Tooltip(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type options struct {
-		Collapsed bool `json:"collapsed"`
-		Tooltip   bool `json:"tooltip"`
-	}
 	const id = "menu-tooltip"
-	initial := options{Collapsed: false, Tooltip: true}
-	preview := func(v options) templ.Component {
+	collapsed := state.New("menu-tooltip-collapse", false)
+	render := func(enabled bool) templ.Component {
 		var tip any = false
-		if v.Tooltip {
+		if enabled {
 			tip = tooltip.Props{Placement: "left"}
 		}
-		return menu.New(menu.Props{
-			Mode:                "inline",
-			Theme:               "dark",
-			InlineCollapsed:     option.Some(v.Collapsed),
-			Tooltip:             tip,
-			DefaultSelectedKeys: option.Some([]string{"1"}),
-			DefaultOpenKeys:     option.Some([]string{"sub1"}),
-			Items:               collapsedItems(),
-		})
+		return collapsible("menu-tooltip-items", collapsed, tip)
 	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
-	)
+	change, err := update(mux, app, id, id, func(e switcher.Change) templ.Component { return render(e.Checked) })
 	if err != nil {
 		return nil, err
 	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(form.ItemProps{Name: form.Path("collapsed"), Label: "Collapse"}, switcher.New(switcher.Props{})),
-			form.Item(
-				form.ItemProps{Name: form.Path("tooltip"), Label: "Tooltip"},
-				switcher.New(switcher.Props{CheckedChildren: antgo.Text("Tooltip On"), UncheckedChildren: antgo.Text("Tooltip Off")}),
-			),
-		),
-		antgo.Region(id, preview(initial)),
-	), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium", Align: "start"},
+		flex.New(flex.Props{Gap: "small", Align: "center"}, toggleMenu(collapsed),
+			switcher.New(switcher.Props{DefaultChecked: option.Some(true), OnChange: change, CheckedChildren: antgo.Text("Tooltip On"), UncheckedChildren: antgo.Text("Tooltip Off")})),
+		antgo.Region(id, render(true))), nil
 }
 
 // Demo: sider-current
 func SiderCurrent(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "menu-current"
-	var changed event.Binding[menu.OpenChange]
-	render := func(keys []string) templ.Component {
-		return menu.New(menu.Props{
-			Mode:                "inline",
-			Style:               semantic.Style{"width": "256px"},
-			DefaultSelectedKeys: option.Some([]string{"231"}),
-			OpenKeys:            option.Some(keys),
-			OnOpenChange:        changed,
-			Items: []menu.Item{
-				{
-					Key:   key.String("1"),
-					Icon:  content.Text("✉"),
-					Label: content.Text("Navigation One"),
-					Children: []menu.Item{
-						{Key: key.String("11"), Label: content.Text("Option 1")},
-						{Key: key.String("12"), Label: content.Text("Option 2")},
-						{Key: key.String("13"), Label: content.Text("Option 3")},
-						{Key: key.String("14"), Label: content.Text("Option 4")},
-					},
-				},
-				{
-					Key:   key.String("2"),
-					Icon:  content.Text("▦"),
-					Label: content.Text("Navigation Two"),
-					Children: []menu.Item{
-						{Key: key.String("21"), Label: content.Text("Option 1")},
-						{Key: key.String("22"), Label: content.Text("Option 2")},
-						{
-							Key:   key.String("23"),
-							Label: content.Text("Submenu"),
-							Children: []menu.Item{
-								{Key: key.String("231"), Label: content.Text("Option 1")},
-								{Key: key.String("232"), Label: content.Text("Option 2")},
-								{Key: key.String("233"), Label: content.Text("Option 3")},
-							},
-						},
-						{
-							Key:   key.String("24"),
-							Label: content.Text("Submenu 2"),
-							Children: []menu.Item{
-								{Key: key.String("241"), Label: content.Text("Option 1")},
-								{Key: key.String("242"), Label: content.Text("Option 2")},
-								{Key: key.String("243"), Label: content.Text("Option 3")},
-							},
-						},
-					},
-				},
-				{
-					Key:   key.String("3"),
-					Icon:  content.Text("⚙"),
-					Label: content.Text("Navigation Three"),
-					Children: []menu.Item{
-						{Key: key.String("31"), Label: content.Text("Option 1")},
-						{Key: key.String("32"), Label: content.Text("Option 2")},
-						{Key: key.String("33"), Label: content.Text("Option 3")},
-						{Key: key.String("34"), Label: content.Text("Option 4")},
-					},
-				},
-			},
-		})
-	}
-	var err error
-	changed, err = update(
-		mux,
-		app,
-		id,
-		id,
-		func(keys menu.OpenChange) templ.Component {
-			if len(keys) == 0 {
-				return render([]string{})
-			}
-			last := keys[len(keys)-1]
-			if last == "23" || last == "24" {
-				return render([]string{"2", last})
-			}
-			return render([]string{last})
-		},
-	)
+	open := state.New("menu-current-open", []string{"2", "23"})
+	changed, err := event.NewEndpoint[menu.OpenChange]("/actions/showcase/menu-current", func(_ context.Context, keys menu.OpenChange) (event.Result, error) {
+		if len(keys) < 2 {
+			return event.Result{}, nil
+		}
+		last := keys[len(keys)-1]
+		next := []string{last}
+		if last == "23" || last == "24" {
+			next = []string{"2", last}
+		}
+		return event.Result{Commands: []event.Command{event.Send(state.Set(open, next))}}, nil
+	})
 	if err != nil {
 		return nil, err
 	}
-	return antgo.Region(id, render([]string{"2", "23"})), nil
+	mux.Handle(changed.Path(), app.EventHandler(changed))
+	return menu.New(menu.Props{
+		Mode: menu.Inline, Style: semantic.Style{"width": "256px"},
+		DefaultSelectedKeys: option.Some([]string{"231"}),
+		BindOpenKeys:        state.Bind(open), OnOpenChange: changed.Binding(),
+		Items: []menu.Item{
+			{
+				Key:   key.String("1"),
+				Icon:  content.Text("✉"),
+				Label: content.Text("Navigation One"),
+				Children: []menu.Item{
+					{Key: key.String("11"), Label: content.Text("Option 1")},
+					{Key: key.String("12"), Label: content.Text("Option 2")},
+					{Key: key.String("13"), Label: content.Text("Option 3")},
+					{Key: key.String("14"), Label: content.Text("Option 4")},
+				},
+			},
+			{
+				Key:   key.String("2"),
+				Icon:  content.Text("▦"),
+				Label: content.Text("Navigation Two"),
+				Children: []menu.Item{
+					{Key: key.String("21"), Label: content.Text("Option 1")},
+					{Key: key.String("22"), Label: content.Text("Option 2")},
+					{
+						Key:   key.String("23"),
+						Label: content.Text("Submenu"),
+						Children: []menu.Item{
+							{Key: key.String("231"), Label: content.Text("Option 1")},
+							{Key: key.String("232"), Label: content.Text("Option 2")},
+							{Key: key.String("233"), Label: content.Text("Option 3")},
+						},
+					},
+					{
+						Key:   key.String("24"),
+						Label: content.Text("Submenu 2"),
+						Children: []menu.Item{
+							{Key: key.String("241"), Label: content.Text("Option 1")},
+							{Key: key.String("242"), Label: content.Text("Option 2")},
+							{Key: key.String("243"), Label: content.Text("Option 3")},
+						},
+					},
+				},
+			},
+			{
+				Key:   key.String("3"),
+				Icon:  content.Text("⚙"),
+				Label: content.Text("Navigation Three"),
+				Children: []menu.Item{
+					{Key: key.String("31"), Label: content.Text("Option 1")},
+					{Key: key.String("32"), Label: content.Text("Option 2")},
+					{Key: key.String("33"), Label: content.Text("Option 3")},
+					{Key: key.String("34"), Label: content.Text("Option 4")},
+				},
+			},
+		},
+	}), nil
 }
 
 // Demo: theme

@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { calendarNativeFactory } from "./fixtures/calendar-native";
 import { inheritedLineHeights } from "./fixtures/line-height";
 
@@ -602,4 +603,24 @@ test("Calendar Region preserves date kind, selection and keyed Input; removes he
   } finally {
     await closeOracle(oracle, run);
   }
+});
+
+test("Showcase Calendar custom header navigates by month and year", async ({ page }) => {
+  const healthy = await openComponent(
+    page,
+    "/components/calendar?example=calendar-demo-customize-header",
+  );
+  const sample = page.locator("#calendar-demo-customize-header .demo-stage");
+  const month = (await sample.textContent())?.match(/[A-Z][a-z]+ \d{4}/)?.[0];
+  if (!month) throw Error("Missing calendar month");
+  const move = (name: string) => sample.getByRole("button", { name, exact: true }).click();
+  await move("‹");
+  await expect(sample).not.toContainText(month);
+  await move("›");
+  await expect(sample).toContainText(month);
+  await move("Year");
+  await expect(sample.locator(".ant-picker-month-panel")).toBeVisible();
+  await move("›");
+  await expect(sample).toContainText(month.replace(/\d{4}/, (year) => String(Number(year) + 1)));
+  await healthy();
 });

@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { expect, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import {
   assertMultipart,
   chooseUpload,
@@ -268,3 +269,34 @@ for (const width of [1440, 390])
       );
     });
   });
+
+for (const demo of ["defaultFileList", "fileList", "picture-style", "picture-card"]) {
+  test(`Showcase Upload ${demo} collapses a removed file in its original slot`, async ({
+    page,
+  }) => {
+    const healthy = await openComponent(page, `/components/upload?example=upload-demo-${demo}`);
+    const items = page.locator(".demo-stage .ant-upload-list-item-container");
+    const count = await items.count();
+    const item = items.first();
+    await item.hover();
+    const sample = await item.evaluateHandle((node) => {
+      const height = node.getBoundingClientRect().height;
+      const state = { faded: false, moved: false };
+      function record() {
+        if (!node.isConnected) return;
+        const rect = node.getBoundingClientRect();
+        const opacity = Number(getComputedStyle(node).opacity);
+        if (node.previousElementSibling) state.moved = true;
+        if (rect.height > 0 && rect.height < height && opacity > 0 && opacity < 1)
+          state.faded = true;
+        requestAnimationFrame(record);
+      }
+      record();
+      return state;
+    });
+    await item.locator('[data-antgo-upload-control="remove"]').click();
+    await expect(items).toHaveCount(count - 1);
+    expect(await sample.jsonValue()).toEqual({ faded: true, moved: false });
+    await healthy();
+  });
+}

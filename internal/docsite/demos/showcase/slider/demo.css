@@ -1,0 +1,14 @@
+.slider-demo-icons > .anticon {
+  font-size: var(--ant-font-size-lg);
+  color: var(--ant-color-text-quaternary);
+  transition: color var(--ant-motion-duration-fast) var(--ant-motion-ease-in-out-circ);
+}
+
+.slider-demo-icons:not(.slider-demo-upper) > .anticon:first-child,
+.slider-demo-icons.slider-demo-upper > .anticon:last-child {
+  color: var(--ant-color-primary);
+}
+
+.slider-demo-vertical:hover [role="slider"]::after {
+  box-shadow: 0 0 0 var(--ant-line-width-bold) #722ed1;
+}

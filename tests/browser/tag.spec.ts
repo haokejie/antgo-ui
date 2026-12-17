@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Health = { pageErrors: string[]; consoleErrors: string[] };
 type NativePart = {
@@ -925,4 +926,37 @@ test("real hover, pressed pointer and keyboard focus match the 36 independently 
     if (row.state === "active") await page.mouse.up();
   }
   healthy(log);
+});
+
+test("Showcase Tag animates only removed and newly added labels", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/tag?example=tag-demo-animation");
+  const sample = page.locator("#tag-demo-animation .demo-stage");
+  const tags = sample.locator(".tag-demo-animated");
+  await expect(tags).toHaveText(["Tag 1", "Tag 2", "Tag 3"]);
+  const motion = await sample.evaluateHandle((root) => {
+    const state = { entered: [] as string[], left: "" };
+    new MutationObserver(() => {
+      const leaving = root.querySelector(".tag-demo-leaving");
+      if (leaving?.getAnimations().length) state.left = leaving.textContent ?? "";
+    }).observe(root, { childList: true, subtree: true });
+    root.addEventListener("animationstart", (event) => {
+      if (
+        event instanceof AnimationEvent &&
+        event.animationName === "tag-demo-entrance" &&
+        event.target instanceof Element
+      )
+        state.entered.push(event.target.textContent ?? "");
+    });
+    return state;
+  });
+  await tags.first().locator(".ant-tag-close-icon").click();
+  await expect(tags).toHaveText(["Tag 2", "Tag 3"]);
+  await expect.poll(() => motion.evaluate((state) => state.left)).toBe("Tag 1");
+  await expect(sample.locator(".tag-demo-leaving")).toHaveCount(0);
+  const input = sample.locator("input");
+  await input.fill("Learn Go");
+  await input.press("Enter");
+  await expect(tags).toHaveText(["Tag 2", "Tag 3", "Learn Go"]);
+  await expect.poll(() => motion.jsonValue()).toEqual({ entered: ["Learn Go"], left: "Tag 1" });
+  await healthy();
 });

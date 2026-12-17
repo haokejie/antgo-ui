@@ -2,20 +2,22 @@ package stepsdemo
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
+	"github.com/haokejie/antgo-ui/components/button"
+	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
-	"github.com/haokejie/antgo-ui/components/slider"
+	"github.com/haokejie/antgo-ui/components/inputnumber"
 	"github.com/haokejie/antgo-ui/components/steps"
+	"github.com/haokejie/antgo-ui/components/typography"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"net/http"
-	"strconv"
 )
 
 func stages() []steps.Item {
@@ -76,10 +78,13 @@ func Vertical() templ.Component {
 // Demo: clickable
 func Clickable() templ.Component {
 	current := state.New("steps-clickable", 0.0)
-	return examples(
-		steps.Props{Bind: state.Bind(current), Items: numbered(3)},
-		steps.Props{Bind: state.Bind(current), Orientation: "vertical", Items: numbered(3)},
-	)
+	items := numbered(3)
+	for i := range items {
+		items[i].Content = content.Text("This is a content.")
+	}
+	return antgo.Group(steps.New(steps.Props{Bind: state.Bind(current), Items: items}),
+		divider.New(divider.Props{}),
+		steps.New(steps.Props{Bind: state.Bind(current), Orientation: "vertical", Items: items}))
 }
 
 // Demo: panel
@@ -115,45 +120,89 @@ func TitlePlacement() templ.Component {
 
 // Demo: max-count
 func MaxCount(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type options struct {
-		Count float64 `json:"count"`
-	}
 	const id = "steps-count"
-	initial := options{Count: 7}
-	preview := func(v options) templ.Component {
-		count := min(7, max(3, int(v.Count)))
-		current := state.New("steps-index-"+strconv.Itoa(count), float64((count-1)/2))
-		return steps.New(steps.Props{Bind: state.Bind(current), MaxCount: option.Some(5.0), Items: numbered(count)})
+	current := state.New("steps-index", 3.0)
+	controls := map[int]func(int) []templ.Component{}
+	nav := func(count, index int) []event.Fragment {
+		arrows := controls[count](index)
+		return []event.Fragment{event.Replace(id+"Previous", arrows[0]), event.Replace(id+"Next", arrows[1])}
 	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
+	panels := map[int]templ.Component{}
+	for count := 3; count <= 7; count++ {
+		actions := make([]event.Binding[button.Click], count)
+		controls[count] = func(index int) []templ.Component {
+			arrow := func(label, glyph string, target int) templ.Component {
+				disabled := target < 0 || target >= count
+				var click event.Binding[button.Click]
+				if !disabled {
+					click = actions[target]
+				}
+				return button.New(button.Props{
+					Disabled: option.Some(disabled), OnClick: click, Attrs: templ.Attributes{"aria-label": label},
+				}, antgo.Text(glyph))
 			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
-	)
+			return []templ.Component{arrow("Previous", "‹", index-1), arrow("Next", "›", index+1)}
+		}
+		for index := range count {
+			endpoint, err := event.NewEndpoint[button.Click](fmt.Sprintf("/actions/showcase/steps-%d-%d", count, index),
+				func(context.Context, button.Click) (event.Result, error) {
+					return event.Result{Commands: []event.Command{event.Send(state.Set(current, float64(index)))}, Fragments: nav(count, index)}, nil
+				}, event.WithRegions(id+"Previous", id+"Next"))
+			if err != nil {
+				return nil, err
+			}
+			mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
+			actions[index] = endpoint.Binding()
+		}
+		change, err := event.NewEndpoint[float64](fmt.Sprintf("/actions/showcase/steps-pick-%d", count),
+			func(_ context.Context, index float64) (event.Result, error) {
+				if index < 0 || index >= float64(count) || float64(int(index)) != index {
+					return event.Result{}, errors.New("invalid step")
+				}
+				return event.Result{Fragments: nav(count, int(index))}, nil
+			}, event.WithRegions(id+"Previous", id+"Next"))
+		if err != nil {
+			return nil, err
+		}
+		mux.Handle(change.Path(), app.EventHandler(change))
+		items := make([]steps.Item, count)
+		for i := range items {
+			items[i].Title = content.Text(fmt.Sprintf("Step %d", i+1))
+		}
+		panels[count] = steps.New(steps.Props{Bind: state.Bind(current), MaxCount: option.Some(5.0), Items: items, OnChange: change.Binding()})
+	}
+	countChanged, err := event.NewEndpoint[inputnumber.Change[*float64]]("/actions/showcase/steps-count",
+		func(_ context.Context, e inputnumber.Change[*float64]) (event.Result, error) {
+			if e.Value == nil {
+				return event.Result{}, nil
+			}
+			count := int(*e.Value)
+			if count < 3 || count > 7 || *e.Value != float64(count) {
+				return event.Result{}, errors.New("step count must be an integer between 3 and 7")
+			}
+			index := (count - 1) / 2
+			return event.Result{
+				Commands:  []event.Command{event.Send(state.Set(current, float64(index)))},
+				Fragments: append(nav(count, index), event.Replace(id, panels[count])),
+			}, nil
+		}, event.WithRegions(id, id+"Previous", id+"Next"))
 	if err != nil {
 		return nil, err
 	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(
-				form.ItemProps{Name: form.Path("count"), Label: "Number of Steps"},
-				slider.New(slider.Props[float64]{Min: option.Some(3.0), Max: option.Some(7.0)}),
-			),
-		),
-		antgo.Region(id, preview(initial)),
-	), nil
+	mux.Handle(countChanged.Path(), app.EventHandler(countChanged))
+	initial := 7.0
+	initialControls := controls[7](3)
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "middle"},
+		typography.Title(typography.TitleProps{Level: option.Some(5.0)}, antgo.Text("Number of Steps")),
+		antgo.Region(id, panels[7]),
+		flex.New(flex.Props{Align: "center", Justify: "center", Gap: "small"},
+			antgo.Region(id+"Previous", initialControls[0]),
+			inputnumber.New(inputnumber.Props[*float64]{
+				Attrs: templ.Attributes{"aria-label": "Number of Steps"}, Min: 3, Max: 7, Mode: "spinner", DefaultValue: option.Some(&initial),
+				OnChange: countChanged.Binding(), Style: semantic.Style{"width": "120px"},
+			}),
+			antgo.Region(id+"Next", initialControls[1]),
+		)), nil
 }
 
 // Demo: progress-dot

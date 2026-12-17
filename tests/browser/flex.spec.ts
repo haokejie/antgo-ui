@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 async function open(page: Page) {
   const errors: string[] = [];
@@ -364,3 +365,22 @@ for (const fault of ["state", "style", "root"] as const)
       await page.locator('style[data-antgo-component-style="flex-region-target"]').textContent(),
     ).toBe(before);
   });
+
+test("Showcase Flex applies custom spacing without replacing the buttons", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/flex?example=flex-demo-gap");
+  const sample = page.locator("#flex-demo-gap .demo-stage");
+  const row = sample.locator("#flex-gap");
+  const primary = row.getByRole("button", { name: "Primary" });
+  const original = await primary.elementHandle();
+  const slider = sample.getByRole("slider");
+  await expect(slider).toBeHidden();
+  await sample.getByText("customize", { exact: true }).click();
+  await expect(slider).toBeVisible();
+  await slider.press("ArrowRight");
+  await expect(row).toHaveCSS("column-gap", "1px");
+  await sample.getByText("large", { exact: true }).click();
+  await expect(slider).toBeHidden();
+  await expect(row).toHaveCSS("column-gap", "24px");
+  expect(await primary.evaluate((node, before) => node === before, original)).toBe(true);
+  await healthy();
+});

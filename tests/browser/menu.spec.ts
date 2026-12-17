@@ -810,3 +810,31 @@ test("Menu disabled entries cannot activate through a dispatched Enter", async (
   expect(audit.events.map((event) => event.name)).toEqual(["key"]);
   await oracle.close();
 });
+
+test("Showcase Menu collapses in place and retains the selected item", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/menu?example=menu-demo-inline-collapsed");
+  const menu = page.locator("#menu-collapsed-items");
+  const toggle = page.getByRole("button", { name: "Toggle menu" });
+  await menu.getByText("Option 2", { exact: true }).click();
+  await expect(menu.locator(".ant-menu-item-selected")).toContainText("Option 2");
+  const motion = await menu.evaluateHandle((node) => {
+    const state = { widths: 0 };
+    node.addEventListener("transitionrun", (event) => {
+      if (
+        event instanceof TransitionEvent &&
+        event.target === node &&
+        event.propertyName === "width"
+      )
+        state.widths++;
+    });
+    return state;
+  });
+  await toggle.click();
+  await expect(menu).toHaveCSS("width", "80px");
+  await expect.poll(() => motion.evaluate((state) => state.widths)).toBe(1);
+  await toggle.click();
+  await expect(menu).toHaveCSS("width", "256px");
+  await expect.poll(() => motion.evaluate((state) => state.widths)).toBe(2);
+  await expect(menu.locator(".ant-menu-item-selected")).toContainText("Option 2");
+  await healthy();
+});

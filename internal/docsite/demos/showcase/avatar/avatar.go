@@ -71,8 +71,8 @@ func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 				Body:  content.Text(names[i]),
 				Style: semantic.Style{"background-color": colors[i]},
 			}),
-			button.New(button.Props{Size: button.Small, OnClick: users[i][j]}, antgo.Text("ChangeUser")),
-			button.New(button.Props{Size: button.Small, OnClick: gaps[i][j]}, antgo.Text("changeGap")),
+			button.New(button.Props{ID: "avatar-change-user", Size: button.Small, OnClick: users[i][j]}, antgo.Text("ChangeUser")),
+			button.New(button.Props{ID: "avatar-change-gap", Size: button.Small, OnClick: gaps[i][j]}, antgo.Text("changeGap")),
 		)
 	}
 	for i := range names {

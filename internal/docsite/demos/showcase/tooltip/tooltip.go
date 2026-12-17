@@ -208,10 +208,10 @@ func Disabled(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		if enabled {
 			return tooltip.New(
 				tooltip.Props{Title: content.Text("prompt text")},
-				button.New(button.Props{OnClick: disable}, antgo.Text("Disable")),
+				button.New(button.Props{ID: "tooltip-enabled-button", OnClick: disable}, antgo.Text("Disable")),
 			)
 		}
-		return tooltip.New(tooltip.Props{Title: content.Null()}, button.New(button.Props{OnClick: enable}, antgo.Text("Enable")))
+		return tooltip.New(tooltip.Props{Title: content.Null()}, button.New(button.Props{ID: "tooltip-enabled-button", OnClick: enable}, antgo.Text("Enable")))
 	}
 	for _, enabled := range []bool{true, false} {
 		ep, err := event.NewEndpoint[button.Click](

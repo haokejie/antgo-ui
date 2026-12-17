@@ -1,7 +1,6 @@
 package spacedemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -9,11 +8,10 @@ import (
 	"github.com/haokejie/antgo-ui/components/datepicker"
 	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/input"
 	"github.com/haokejie/antgo-ui/components/inputnumber"
 	"github.com/haokejie/antgo-ui/components/popconfirm"
-	"github.com/haokejie/antgo-ui/components/segmented"
+	"github.com/haokejie/antgo-ui/components/radio"
 	"github.com/haokejie/antgo-ui/components/selectbox"
 	"github.com/haokejie/antgo-ui/components/slider"
 	"github.com/haokejie/antgo-ui/components/space"
@@ -23,10 +21,8 @@ import (
 	"github.com/haokejie/antgo-ui/components/upload"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
-	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
 	"strconv"
 )
 
@@ -68,64 +64,24 @@ func Vertical() templ.Component {
 }
 
 // Demo: size
-func Size(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type options struct {
-		Size string  `json:"size"`
-		Gap  float64 `json:"gap"`
-	}
+func Size() templ.Component {
+
 	const id = "space-size"
-	initial := options{Size: "small", Gap: 0}
-	preview := func(v options) templ.Component {
-		var size any = v.Size
-		if v.Size == "customize" {
-			size = v.Gap
-		}
-		return space.New(
-			space.Props{Size: size, Wrap: true},
+	current := "small"
+	var options []radio.GroupOption[string]
+	for _, label := range []string{"small", "medium", "large", "customize"} {
+		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
+	}
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"},
+		radio.Group(radio.GroupProps[string]{ID: id + "-size", Options: options, DefaultValue: option.Some(&current)}),
+		element.New("div", element.Props{ID: id + "-custom", Attrs: templ.Attributes{"hidden": true}},
+			slider.New(slider.Props[float64]{AriaLabelForHandle: "Custom gap"})),
+		space.New(space.Props{ID: id, Size: "small", Wrap: true},
 			button.New(button.Props{Type: button.Primary}, antgo.Text("Primary")),
 			button.New(button.Props{}, antgo.Text("Default")),
 			button.New(button.Props{Type: button.Dashed}, antgo.Text("Dashed")),
 			button.New(button.Props{Type: button.Link}, antgo.Text("Link")),
-		)
-	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(
-				form.ItemProps{Name: form.Path("size"), Label: ""},
-				segmented.New(segmented.Props[string]{
-					Style: semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-					Options: []segmented.Option[string]{
-						{Value: "small", Label: content.Text("small")},
-						{Value: "medium", Label: content.Text("medium")},
-						{Value: "large", Label: content.Text("large")},
-						{Value: "customize", Label: content.Text("customize")},
-					},
-				}),
-			),
-			form.Item(form.ItemProps{Name: form.Path("gap"), Label: "customize"}, slider.New(slider.Props[float64]{})),
-		),
-		antgo.Region(id, preview(initial)),
-	), nil
+		))
 }
 
 // Demo: align

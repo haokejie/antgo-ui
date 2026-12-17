@@ -1,0 +1,6 @@
+.checkbox-demo-controls:has(input:checked) .when-unchecked,
+.checkbox-demo-controls:not(:has(input:checked)) .when-checked,
+.checkbox-demo-controls:has(input:disabled) .when-enabled,
+.checkbox-demo-controls:not(:has(input:disabled)) .when-disabled {
+  display: none;
+}

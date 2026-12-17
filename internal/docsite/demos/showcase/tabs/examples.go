@@ -166,24 +166,7 @@ func Extra(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 
 // Demo: size
 func Size(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	editableTabs, err := editable(mux, app, "tabs-size-editable", false, false)
-	if err != nil {
-		return nil, err
-	}
-	return choose(
-		mux,
-		app,
-		"tabs-size",
-		[]string{"medium", "small", "large"},
-		func(value string) templ.Component {
-			var rows []templ.Component
-			for _, kind := range []tabs.Kind{"line", "card"} {
-				rows = append(rows, tabs.New(tabs.Props{Type: kind, Items: panes(3), Size: config.Size(value)}))
-			}
-			rows = append(rows, config.Provider(config.Props{ComponentSize: config.Size(value)}, editableTabs))
-			return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"}, rows...)
-		},
-	)
+	return editable(mux, app, "tabs-size-editable", false, false)
 }
 
 // Demo: popupRender-Search
@@ -226,10 +209,20 @@ func CustomTabBar() templ.Component {
 }
 
 func editable(mux *http.ServeMux, app *antgo.App, id string, custom, drag bool) (templ.Component, error) {
-	const initial = "1,2,3"
+	withSizes := id == "tabs-size-editable"
+	initial := "small|1|1,2,3"
+	if custom {
+		initial = "small|1|1,2"
+	}
+
 	render := func(data string) templ.Component {
+		parts := strings.Split(data, "|")
+		if len(parts) != 3 || !slices.Contains([]string{"small", "medium", "large"}, parts[0]) {
+			return antgo.Text("Invalid tab options")
+		}
+		size, active := config.Size(parts[0]), parts[1]
 		var items []tabs.Item
-		for _, label := range strings.FieldsFunc(data, func(c rune) bool { return c == ',' }) {
+		for _, label := range strings.FieldsFunc(parts[2], func(c rune) bool { return c == ',' }) {
 			n, err := strconv.Atoi(label)
 			if err != nil || n < 1 || len(items) >= 100 {
 				return antgo.Text("Invalid tab list")
@@ -238,10 +231,10 @@ func editable(mux *http.ServeMux, app *antgo.App, id string, custom, drag bool) 
 				Key:      label,
 				Label:    content.Text("Tab " + label),
 				Body:     content.Text("Content of Tab " + label),
-				Closable: option.Some(custom || n != 3),
+				Closable: option.Some(custom || withSizes || n != 3),
 			}
 			if n > 3 {
-				item.Label = content.Text("New Tab " + label)
+				item.Label = content.Text("New Tab")
 				item.Body = content.Text("Content of new Tab")
 			}
 			items = append(items, item)
@@ -252,8 +245,16 @@ func editable(mux *http.ServeMux, app *antgo.App, id string, custom, drag bool) 
 			p.RenderTabBar = func(info tabs.TabBarInfo) templ.Component {
 				return element.New("div", element.Props{Class: "showcase-sort-tabs"}, info.Default)
 			}
-		} else if len(items) > 3 {
-			p.DefaultActiveKey = option.Some(items[len(items)-1].Key)
+		}
+		if active != "" {
+			p.DefaultActiveKey = option.Some(active)
+		}
+		if withSizes {
+			p.Size = size
+			return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "large"},
+				tabs.New(tabs.Props{Type: "line", Items: panes(3), Size: size}),
+				tabs.New(tabs.Props{Type: "card", Items: panes(3), Size: size}),
+				tabs.New(p))
 		}
 		return tabs.New(p)
 	}
@@ -262,12 +263,22 @@ func editable(mux *http.ServeMux, app *antgo.App, id string, custom, drag bool) 
 		return nil, err
 	}
 	var controls []templ.Component
+	if withSizes {
+		controls = append(controls, segmented.New(segmented.Props[string]{
+			Class: "showcase-tabs-size", DefaultValue: option.Some("small"),
+			Options: []segmented.Option[string]{
+				{Value: "small", Label: content.Text("Small")},
+				{Value: "medium", Label: content.Text("Medium")},
+				{Value: "large", Label: content.Text("Large")},
+			}, Style: semantic.Style{"margin-bottom": "16px"},
+		}))
+	}
 	if custom {
 		controls = append(controls, button.New(button.Props{Class: "showcase-add-tab"}, antgo.Text("ADD")))
 	}
 	return element.New(
 		"div",
-		element.Props{Class: "showcase-tabs"},
+		element.Props{Class: "showcase-tabs", Attrs: templ.Attributes{"data-previous": !custom && !withSizes}},
 		input.New(input.Props{Style: semantic.Style{"display": "none"}, DefaultValue: option.Some(initial), OnChange: change}),
 		antgo.Group(controls...),
 		antgo.Region(id, render(initial)),

@@ -433,3 +433,38 @@ for (const viewport of [
     }
   });
 }
+
+test("Showcase RangePicker validates typed dates outside the prepared panel and preserves focus", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/components/date-picker?csp=strict&example=date-picker-demo-select-in-range");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const fields = page.locator("#date-picker-demo-select-in-range .demo-stage input");
+  const first = fields.nth(0);
+  const second = fields.nth(1);
+  const panel = page.locator('[data-antgo-datepicker-popup="picker-limit-date-root"]:visible');
+  const date = (text: string) => panel.locator(`td.ant-picker-cell-in-view[title="${text}"]`);
+  await first.click();
+  await expect(panel).toBeVisible();
+  await expect(panel).not.toHaveAttribute("aria-busy", "true");
+  await first.pressSequentially("2024-02-26");
+  await expect(first).toHaveValue("2024-02-26");
+  await expect(date("2024-02-26")).toBeVisible();
+  await expect(first).toBeFocused();
+  await expect(first).toHaveAttribute("aria-invalid", "false");
+  await first.press("Enter");
+  await expect(second).toBeFocused();
+  await expect(date("2024-03-04")).toHaveClass(/ant-picker-cell-disabled/);
+  await expect(date("2024-03-03")).not.toHaveClass(/ant-picker-cell-disabled/);
+  await second.fill("2024-03-04");
+  await expect(second).toHaveAttribute("aria-invalid", "true");
+  await second.fill("2024-03-03");
+  await expect(second).toHaveAttribute("aria-invalid", "false");
+  await second.press("Enter");
+  await expect(panel).toHaveCount(0);
+  await expect(first).toHaveValue("2024-02-26");
+  await expect(second).toHaveValue("2024-03-03");
+  expect(errors).toEqual([]);
+});

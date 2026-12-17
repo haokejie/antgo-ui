@@ -166,3 +166,19 @@ test("mixed Group preserves separate number, string and boolean selection throug
   await expect(text).toBeChecked();
   await expect(flag).not.toBeChecked();
 });
+
+test("Showcase Checkbox check-all keeps keyboard focus across consecutive Space presses", async ({
+  page,
+}) => {
+  await page.goto("/components/checkbox?csp=strict&example=checkbox-demo-check-all");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const stage = page.locator("#checkbox-demo-check-all .demo-stage");
+  const all = stage.getByRole("checkbox", { name: "Check all" });
+  const selected = stage.locator("input[type=checkbox]:checked");
+  await all.focus();
+  for (const count of [4, 0]) {
+    await page.keyboard.press("Space");
+    await expect(selected).toHaveCount(count);
+    await expect(all).toBeFocused();
+  }
+});

@@ -142,9 +142,10 @@ func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 // Demo: search
 func Search(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	const id = "tree-search-preview"
-	search := func(e input.Change) templ.Component {
+	expandedKeys := state.New("tree-search-expanded", []string{})
+	search := func(e input.Change) (templ.Component, []string) {
 		nodes := branches("0", 2, 3, 2)
-		var expanded []string
+		expanded := []string{}
 		var mark func([]tree.Node) bool
 		mark = func(items []tree.Node) bool {
 			found := false
@@ -166,15 +167,23 @@ func Search(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			return found
 		}
 		mark(nodes)
-		return tree.New(tree.Props[string]{TreeData: nodes, DefaultExpandedKeys: option.Some(expanded)})
+		return tree.New(tree.Props[string]{TreeData: nodes, BindExpanded: state.Bind(expandedKeys)}), expanded
 	}
-	change, err := update(mux, app, id, search)
+	change, err := event.NewEndpoint[input.Change]("/actions/showcase/"+id, func(_ context.Context, e input.Change) (event.Result, error) {
+		view, keys := search(e)
+		return event.Result{
+			Fragments: []event.Fragment{event.Replace(id, view)},
+			Commands:  []event.Command{event.Send(state.Set(expandedKeys, keys))},
+		}, nil
+	}, event.WithRegions(id))
 	if err != nil {
 		return nil, err
 	}
+	mux.Handle(change.Path(), app.EventHandler(change))
+	initial, _ := search(input.Change{})
 	return stack(
-		input.New(input.Props{Placeholder: "Search", OnChange: change, AllowClear: true}),
-		antgo.Region(id, search(input.Change{})),
+		input.New(input.Props{Placeholder: "Search", OnChange: change.Binding(), AllowClear: true}),
+		antgo.Region(id, initial),
 	), nil
 }
 
@@ -290,7 +299,7 @@ func VirtualScroll() templ.Component {
 		Height:           option.Some(233.0),
 		Virtual:          option.Some(true),
 		TitleRender: func(n tree.Node) content.Node {
-			return content.View(element.New("span", element.Props{Attrs: templ.Attributes{"title": n.Key.(string)}}, n.Title.Component()))
+			return content.View(element.New("span", element.Props{Attrs: templ.Attributes{"title": n.Key.(string)}}, antgo.Text(n.Title.TextValue())))
 		},
 	})
 }
@@ -298,10 +307,12 @@ func VirtualScroll() templ.Component {
 // Demo: scroll-to
 func ScrollTo() templ.Component {
 	ref := tree.NewRef("tree-scroll-demo")
+	expanded := state.New("tree-scroll-expanded", []string{})
+	path := []string{"0", "0-1", "0-1-1", "0-1-1-1", "0-1-1-1-1"}
 	root := tree.Node{Key: "0", Title: content.Text("0"), Children: branches("0", 3, 2, 2)}
 	return stack(
-		buttonFor("scrollTo: 0-1-1-1-1", ref.ScrollTo(tree.ScrollOptions{Key: "0-1-1-1-1", Align: "top", AutoExpand: true})),
-		tree.New(tree.Props[string]{Ref: ref, Height: option.Some(200.0), TreeData: []tree.Node{root}}),
+		buttonFor("scrollTo: 0-1-1-1-1", state.Set(expanded, path), ref.ScrollTo(tree.ScrollOptions{Key: "0-1-1-1-1", Align: "top"})),
+		tree.New(tree.Props[string]{Ref: ref, BindExpanded: state.Bind(expanded), Height: option.Some(200.0), TreeData: []tree.Node{root}}),
 	)
 }
 
@@ -349,21 +360,6 @@ func StyleClass() templ.Component {
 			ResolveSemantic:     resolve,
 		}),
 	)
-}
-
-func update[T any](mux *http.ServeMux, app *antgo.App, id string, render func(T) templ.Component) (event.Binding[T], error) {
-	change, err := event.NewEndpoint[T](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e T) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[T]{}, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return change.Binding(), nil
 }
 
 func buttonFor(label string, actions ...event.Action) templ.Component {

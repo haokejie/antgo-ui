@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { canvasOracle, canvasStyleKeys } from "./fixtures/canvas-native";
 
 type Profile = "text" | "images" | "mutation" | "lifecycle";
@@ -433,4 +434,33 @@ test("Watermark rolls back the overlay, observer and draft on a failed Region re
     csp: [],
   });
   expect(log.errors.filter((s) => !s.includes("watermark child remount fault"))).toEqual([]);
+});
+
+test("Showcase Watermark updates the preview without replacing the controls", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/watermark?example=watermark-demo-custom");
+  const stage = page.locator(".demo-stage");
+  const preview = stage.locator('#watermark-custom [data-antgo-component="watermark"]');
+  const props = () =>
+    preview.evaluate((node) => JSON.parse(node.getAttribute("data-antgo-props") ?? "{}"));
+  const content = stage.locator("input.ant-input").first();
+  await content.fill("AntGo");
+  await expect.poll(props).toMatchObject({ content: [{ text: "AntGo" }] });
+  await expect(content).toBeFocused();
+  await stage.getByRole("slider").nth(1).press("ArrowRight");
+  await expect.poll(props).toMatchObject({ zIndex: 12 });
+  await stage.getByPlaceholder("gapX").fill("88");
+  await stage.getByPlaceholder("gapX").press("Enter");
+  await expect.poll(props).toMatchObject({ gap: [88, 100] });
+  await stage.getByPlaceholder("offsetTop").fill("15");
+  await stage.getByPlaceholder("offsetTop").press("Enter");
+  await expect.poll(props).toMatchObject({ offset: [44, 15] });
+  const color = (await props()).font.color.value;
+  await stage.locator(".ant-color-picker-trigger").click();
+  await page
+    .locator(".ant-color-picker-select")
+    .first()
+    .click({ position: { x: 170, y: 70 } });
+  await expect.poll(async () => (await props()).font.color.value).not.toBe(color);
+  await expect(content).toHaveValue("AntGo");
+  await healthy();
 });

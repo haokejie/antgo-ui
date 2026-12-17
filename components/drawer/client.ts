@@ -255,7 +255,8 @@ export const mount: Mount = (root, context) =>
       if (c.inline) {
         const parent = root.parentNode;
         if (!parent) throw Error("drawer: missing inline parent");
-        parent.insertBefore(portal, root.nextSibling);
+        // Re-inserting an already placed portal interrupts its CSS motion and focus.
+        if (root.nextSibling !== portal) parent.insertBefore(portal, root.nextSibling);
         holder?.remove();
         holder = undefined;
         return;

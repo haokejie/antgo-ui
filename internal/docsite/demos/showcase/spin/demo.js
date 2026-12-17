@@ -1,0 +1,44 @@
+(() => {
+  // 本地模拟任务进度，没有轮询请求。切换到 Auto 后由 Spin 自己估算进度。
+  function write(input, value) {
+    input.value = String(value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  const cycle = document.getElementById("spin-percent");
+  if (cycle) {
+    let timer;
+    function sync() {
+      clearInterval(timer);
+      const input = cycle.querySelector("#spin-cycle-percent");
+      if (!input) return;
+      let value = -50;
+      timer = setInterval(() => {
+        value = value >= 150 ? -50 : value + 5;
+        write(input, value);
+      }, 100);
+    }
+    new MutationObserver(sync).observe(cycle, { childList: true });
+    sync();
+  }
+
+  const show = document.getElementById("spin-show-fullscreen");
+  if (!show) return;
+  const percent = document.getElementById("spin-fullscreen-percent");
+  const active = document.getElementById("spin-fullscreen-active");
+  let timer;
+  show.addEventListener("click", () => {
+    clearInterval(timer);
+    let value = -10;
+    timer = setInterval(() => {
+      value += 5;
+      if (value <= 120) {
+        write(percent, value);
+        return;
+      }
+      clearInterval(timer);
+      active.checked = false;
+      active.dispatchEvent(new Event("input", { bubbles: true }));
+      write(percent, 0);
+    }, 100);
+  });
+})();

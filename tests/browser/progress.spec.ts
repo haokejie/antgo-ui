@@ -235,6 +235,110 @@ async function region(page: Page, mode: string) {
   await root(page, "progress-region-editor").fill(mode);
   return response;
 }
+async function openProgressExamples(page: Page) {
+  const errors = health(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const response = await page.goto("/components/progress?csp=strict");
+  expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  return errors;
+}
+
+test("dynamic Progress animates both existing tracks on increase and decrease", async ({
+  page,
+}) => {
+  const errors = await openProgressExamples(page);
+  const demo = page.locator("#progress-demo-dynamic .demo-stage");
+  const less = demo.getByRole("button", { name: "−", exact: true });
+  const more = demo.getByRole("button", { name: "+", exact: true });
+  const bars = demo.getByRole("progressbar");
+  await expect(bars).toHaveCount(2);
+  await expect(less).toBeDisabled();
+  const tracks = '[data-antgo-progress-piece="track0"], [data-antgo-progress-piece="path0"]';
+  await expect(demo.locator(tracks)).toHaveCount(2);
+  // Listen on the original elements so a replacement cannot satisfy the assertions.
+  const ended = await demo.evaluateHandle((container, selector) => {
+    const counts = { width: 0, "stroke-dashoffset": 0 };
+    for (const node of container.querySelectorAll(selector)) {
+      node.addEventListener("transitionend", (event) => {
+        const property = (event as TransitionEvent).propertyName;
+        if (event.target === node && (property === "width" || property === "stroke-dashoffset"))
+          counts[property]++;
+      });
+    }
+    return counts;
+  }, tracks);
+  for (const [control, value, count] of [
+    [more, "10", 1],
+    [less, "0", 2],
+  ] as const) {
+    await control.click();
+    await expect(bars.first()).toHaveAttribute("aria-valuenow", value);
+    await expect(bars.last()).toHaveAttribute("aria-valuenow", value);
+    await expect
+      .poll(() => ended.jsonValue())
+      .toEqual({ width: count, "stroke-dashoffset": count });
+  }
+  await expect(less).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
+test("Progress preserves matching circle steps and dashboard motion across Go updates", async ({
+  page,
+}) => {
+  const errors = await openProgressExamples(page);
+
+  const steps = page.locator("#progress-demo-circle-steps .demo-stage");
+  const fixed = steps.getByRole("progressbar").first();
+  const reference = await fixed.elementHandle();
+  const dynamic = steps.getByRole("progressbar").last();
+  const paths = dynamic.locator(".ant-progress-circle-path");
+  const sliders = steps.getByRole("slider");
+  const dashboard = page.locator("#progress-demo-dashboard .demo-stage");
+  // Listen on the demo because Region replaces the SVG nodes.
+  const motion = await steps.evaluateHandle((stage) => {
+    const segments = new Set<EventTarget>();
+    stage.addEventListener("transitionend", (event) => {
+      if (
+        event.target instanceof SVGCircleElement &&
+        (event as TransitionEvent).propertyName === "stroke-dashoffset"
+      ) {
+        segments.add(event.target);
+      }
+    });
+    return segments;
+  });
+  await expect(paths).toHaveCount(5);
+  await expect(fixed).toHaveAttribute("aria-valuenow", "50");
+  for (const [index, key, count] of [
+    [1, "ArrowRight", 5],
+    [0, "ArrowRight", 6],
+    [0, "ArrowLeft", 5],
+  ] as const) {
+    await motion.evaluate((segments) => segments.clear());
+    await sliders.nth(index).press(key);
+    await expect(paths).toHaveCount(count);
+    // As in antd, the five retained paths animate. The added path starts at its final size.
+    await expect.poll(() => motion.evaluate((segments) => segments.size)).toBe(5);
+    expect(await fixed.evaluate((node, old) => node === old, reference)).toBe(true);
+  }
+  await expect(dynamic).toHaveAttribute("aria-valuenow", "100");
+
+  const changed = await dashboard.evaluateHandle((stage) => {
+    const properties = new Set<string>();
+    stage.addEventListener("transitionend", (event) => {
+      if (event.target instanceof SVGCircleElement)
+        properties.add((event as TransitionEvent).propertyName);
+    });
+    return properties;
+  });
+  await dashboard.getByText("100", { exact: true }).click();
+  await expect
+    .poll(() => changed.evaluate((properties) => [...properties].sort()))
+    .toEqual(["stroke-dasharray", "stroke-dashoffset"]);
+  expect(errors).toEqual([]);
+});
+
 test("circle first effect, fast updates, exact100ms boundary and remount follow native duration lists", async ({
   page,
 }) => {

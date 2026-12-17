@@ -54,7 +54,7 @@ func Pending(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		}
 		return antgo.Group(
 			timeline.New(timeline.Props{Items: items, Reverse: reversed}),
-			button.New(button.Props{Type: button.Primary, OnClick: click}, antgo.Text("Toggle Reverse")),
+			button.New(button.Props{ID: "timeline-reverse-button", Type: button.Primary, OnClick: click}, antgo.Text("Toggle Reverse")),
 		)
 	}
 	for _, reversed := range []bool{true, false} {
@@ -225,7 +225,6 @@ func selectPreview(mux *http.ServeMux, app *antgo.App, id string, labels []strin
 	mux.Handle(change.Path(), app.EventHandler(change))
 	return stack(
 		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
 			DefaultValue: option.Some(&labels[0]),
 			Options:      options,
 			OnChange:     change.Binding(),

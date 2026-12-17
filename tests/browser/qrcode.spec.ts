@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { canvasOracle, canvasStyleKeys } from "./fixtures/canvas-native";
 
 type Profile = "render" | "status" | "region" | "icons";
@@ -334,4 +335,30 @@ test("QRCode keeps original modules on icon decode failure in a nested theme", a
   } finally {
     await oracle.close();
   }
+});
+
+test("Showcase QRCode animates the segmented selector while replacing only the preview", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/qr-code?example=qr-code-demo-errorlevel");
+  const stage = page.locator(".demo-stage");
+  const selector = stage.locator(".ant-segmented");
+  const preview = stage.locator("canvas");
+  const pixels = () => preview.evaluate((node) => (node as HTMLCanvasElement).toDataURL());
+  const before = await pixels();
+  const motion = await selector.evaluateHandle((node) => {
+    const result = { node, moving: false };
+    node.addEventListener("transitionrun", (event) => {
+      if (event.target instanceof Element && event.target.classList.contains("ant-segmented-thumb"))
+        result.moving = true;
+    });
+    return result;
+  });
+  await selector.getByText("H", { exact: true }).click();
+  await expect(selector.locator(".ant-segmented-item-selected")).toHaveText("H");
+  await expect.poll(pixels).not.toBe(before);
+  await expect
+    .poll(() => motion.evaluate((state) => state.moving && state.node.isConnected))
+    .toBe(true);
+  await healthy();
 });

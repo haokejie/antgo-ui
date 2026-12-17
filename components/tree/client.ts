@@ -1785,7 +1785,14 @@ export const mount: Mount = (root, context) =>
     }
     owner.cleanup(
       registerTreeScroll(root, {
-        scrollTo: (value) => transaction(() => scroll(value)),
+        scrollTo: (value) =>
+          transaction(() => {
+            // Earlier commands in this batch may have expanded the target's ancestors.
+            // Resolve the target against those rows before model subscribers run.
+            if (c.sources.some((source) => source.kind === "expanded" && source.binding))
+              model.sync();
+            scroll(value);
+          }),
         checkpoint: () => {
           const saved = snapshot();
           return () => load(saved);

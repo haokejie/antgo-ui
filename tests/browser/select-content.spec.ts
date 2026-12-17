@@ -2,6 +2,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import type { ComputedValue } from "../../internal/browser/generated/protocol";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type EventKind = "change" | "select" | "deselect" | "clear";
 type EventVariant = "single" | "multiple" | "tags" | "labelled";
@@ -981,4 +982,27 @@ test("Select public destroy removes prepared child listeners/popups/styles and d
   expect(actual.events).toEqual([]);
   await uniqueLiveIDs(page);
   await healthy(page, errors);
+});
+
+test("Showcase Select adds an option inside the popup and closes when it is chosen", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/select?example=select-demo-custom-dropdown-menu",
+  );
+  const select = page.locator("#select-extend-root");
+  const editor = page.getByPlaceholder("Please enter item");
+  await select.click();
+  await editor.fill("Sample option");
+  await page.getByRole("button", { name: "+ Add item" }).click();
+  await expect(editor).toBeFocused();
+  await expect(editor).toHaveValue("");
+  const choice = page.getByRole("button", { name: "Sample option" });
+  await choice.click();
+  await expect(select).toContainText("Sample option");
+  await expect(editor).toBeHidden();
+  await select.click();
+  await expect(choice).toBeVisible();
+  await healthy();
 });

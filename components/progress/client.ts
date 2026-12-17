@@ -112,16 +112,41 @@ function read(root: HTMLElement, context: ComponentContext) {
     css: semanticCSS(root.id, c.semantics, parts, { ownedParts: true }),
   };
 }
-function compatible(a: ProgressParameters, b: ProgressParameters): boolean {
-  const left = calculate(a),
-    right = calculate(b);
-  return (
-    a.type !== "line" &&
-    left.paths.length === right.paths.length &&
-    left.tooltip === right.tooltip &&
-    left.circleGradient === right.circleGradient &&
-    left.paths.every((path, i) => path.kind === right.paths[i]?.kind)
-  );
+// Match rc-progress's indexed circle paths. Added steps start at their own
+// geometry. Removed steps have no target. Size, rotation and content are current.
+function transitionStart(previous: ProgressParameters, next: Layout): Layout | undefined {
+  const before = calculate(previous);
+  if (
+    before.tooltip !== next.tooltip ||
+    before.circleGradient !== next.circleGradient ||
+    before.paths[0]?.kind !== next.paths[0]?.kind
+  )
+    return;
+  if (before.paths.length !== next.paths.length && next.paths[0]?.kind !== "circle-step") return;
+
+  let changed = false;
+  function startStyle(from: Record<string, string>, to: Record<string, string>) {
+    const style = { ...to };
+    for (const property of ["stroke-dashoffset", "stroke-dasharray", "stroke"]) {
+      const value = from[property];
+      if (value !== to[property]) {
+        changed = true;
+        if (value === undefined) delete style[property];
+        else style[property] = value;
+      }
+    }
+    style.transition = "none";
+    return style;
+  }
+  const styles = { ...next.styles };
+  if (before.styles.rail && styles.rail) styles.rail = startStyle(before.styles.rail, styles.rail);
+  const paths = next.paths.map((path, i) => {
+    const old = before.paths[i];
+    return old && old.kind === path.kind
+      ? { ...path, style: startStyle(old.style, path.style) }
+      : path;
+  });
+  if (changed) return { ...next, styles, paths };
 }
 const caption = (root: HTMLElement) => root.dataset.antgoProgressKind === "indicator";
 function indicatorSemantic(span: HTMLElement, state: SemanticState): void {
@@ -246,12 +271,32 @@ export const mount: Mount = (root, context) =>
       signature = "",
       previous: ProgressParameters | undefined,
       painted = value();
-    let raf = 0,
-      raf2 = 0;
-    owner.cleanup(() => {
+    let raf = 0;
+    owner.cleanup(() => cancelAnimationFrame(raf));
+    const paintLayout = (p: ProgressParameters, layout: Layout, duration: string) => {
       cancelAnimationFrame(raf);
-      cancelAnimationFrame(raf2);
-    });
+      const from = previous;
+      previous = undefined;
+      const target = geometry(root.id, layout, duration);
+      if (from && from.type !== "line" && p.type !== "line" && duration !== "0s, 0s") {
+        const start = transitionStart(from, layout);
+        if (start) {
+          layoutStyle.write(geometry(root.id, start, undefined));
+          raf = requestAnimationFrame(() => {
+            raf = requestAnimationFrame(() => {
+              raf = 0;
+              try {
+                layoutStyle.write(target);
+              } catch (e) {
+                context.report(e);
+              }
+            });
+          });
+          return;
+        }
+      }
+      layoutStyle.write(target);
+    };
     let selected = c.semantics[0];
     if (!selected) throw Error("progress: missing semantics");
     const locate = (piece: string) =>
@@ -318,7 +363,7 @@ export const mount: Mount = (root, context) =>
         }
       }
     };
-    const apply = (p: ProgressParameters, duration: string | undefined) => {
+    const apply = (p: ProgressParameters, duration: string) => {
       const l = calculate(p);
       const frame = parent();
       selected = frame?.semantics ?? c.semantics[0];
@@ -326,7 +371,7 @@ export const mount: Mount = (root, context) =>
       semanticStyle.write(
         semanticCSS(root.id, [selected], parts, { ownedParts: true }) || emptySemanticCSS,
       );
-      layoutStyle.write(geometry(root.id, l, duration));
+      paintLayout(p, l, duration);
       const classes = [
         prefix,
         ...l.suffixes.map((s) => `${prefix}-${s}`),
@@ -383,41 +428,21 @@ export const mount: Mount = (root, context) =>
     return {
       update,
       snapshot: () => ({ painted: painted as unknown as JSONValue, lastTime }),
-      restore: (saved) => {
+      restore: (saved, replacedRoot) => {
         if (!isRecord(saved) || typeof saved.lastTime !== "number")
           throw Error("progress: invalid snapshot");
-        previous = parseProgressParameters(saved.painted);
+        // Region replacement restores a snapshot after mount. A rollback on
+        // the existing node must not replay the replacement animation.
+        const prior = parseProgressParameters(saved.painted);
+        previous = replacedRoot ? prior : undefined;
         lastTime = saved.lastTime;
-        if (ready) {
-          signature = "";
-          update();
-        }
+        signature = "";
+        update();
       },
       afterMount: () => {
         if (ready) return;
         ready = true;
-        const current = value();
-        if (
-          previous &&
-          JSON.stringify(previous) !== JSON.stringify(current) &&
-          current.type !== "line" &&
-          compatible(previous, current)
-        ) {
-          // Only presentation geometry is carried. The current model and Go content
-          // remain authoritative; keyed Region replacement can animate from old paint.
-          layoutStyle.write(geometry(root.id, calculate(previous), undefined));
-          raf = requestAnimationFrame(() => {
-            raf = 0;
-            raf2 = requestAnimationFrame(() => {
-              raf2 = 0;
-              try {
-                update();
-              } catch (e) {
-                context.report(e);
-              }
-            });
-          });
-        } else update();
+        update();
       },
     };
   });

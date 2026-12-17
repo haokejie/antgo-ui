@@ -1,6 +1,6 @@
 @media (prefers-reduced-motion: no-preference) {
-  .tag-demo-animated {
-    animation: tag-demo-entrance 150ms ease-out;
+  .tag-demo-animated.tag-demo-entering {
+    animation: tag-demo-entrance 100ms ease-out;
   }
 }
 @keyframes tag-demo-entrance {
@@ -8,4 +8,13 @@
     opacity: 0;
     transform: scale(0.8);
   }
+}
+.tag-demo-leaving {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: left center;
 }

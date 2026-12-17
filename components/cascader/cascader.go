@@ -456,10 +456,7 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 				return e
 			}
 			if p.renderer.request != nil {
-				wire.RenderState, e = p.renderer.request.State.JSON()
-				if e != nil {
-					return e
-				}
+				wire.RenderState = json.RawMessage(p.renderer.request.State)
 				wire.RenderContext, e = p.renderer.request.RenderContext.JSON()
 				if e != nil {
 					return e

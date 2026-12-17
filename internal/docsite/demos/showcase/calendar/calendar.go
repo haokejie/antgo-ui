@@ -236,11 +236,11 @@ func CustomizeHeader(mux *http.ServeMux, app *antgo.App) (templ.Component, error
 			delta = 12
 		}
 		previous, next := current.AddDate(0, -delta, 0), current.AddDate(0, delta, 0)
-		prevValue, err := date.Date(previous.Year(), int(previous.Month()), 1)
+		prevValue, err := date.Local(date.Civil{Year: previous.Year(), Month: int(previous.Month()), Day: 1})
 		if err != nil {
 			return nil, err
 		}
-		nextValue, err := date.Date(next.Year(), int(next.Month()), 1)
+		nextValue, err := date.Local(date.Civil{Year: next.Year(), Month: int(next.Month()), Day: 1})
 		if err != nil {
 			return nil, err
 		}

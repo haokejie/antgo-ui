@@ -48,29 +48,39 @@ func Basic() templ.Component {
 
 // Demo: no-wrapper
 func NoWrapper(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "badge-standalone"
-	counts := func(e switcher.Change) templ.Component {
-		if !e.Checked {
-			return badge.New(badge.Props{Count: content.Number(0), ShowZero: option.Some(true), Color: option.Some("#faad14")})
-		}
-		return row(
-			badge.New(badge.Props{Count: content.Number(11), ShowZero: option.Some(true), Color: option.Some("#faad14")}),
-			badge.New(badge.Props{Count: content.Number(25)}),
-			badge.New(clock()),
-			badge.New(badge.Props{Count: content.Number(109), Style: semantic.Style{"background-color": "#52c41a"}}),
-		)
+	type counters struct {
+		Gold  float64 `json:"gold"`
+		Red   float64 `json:"red"`
+		Clock string  `json:"clock"`
+		Green float64 `json:"green"`
 	}
-	change, err := update(mux, app, id, counts)
+	shown := counters{11, 25, "◷", 109}
+	counts := state.New("badge-standalone-counts", shown)
+	change, err := event.NewEndpoint[switcher.Change]("/actions/showcase/badge-standalone", func(_ context.Context, e switcher.Change) (event.Result, error) {
+		var next counters
+		if e.Checked {
+			next = shown
+		}
+		return event.Result{Commands: []event.Command{event.Send(state.Set(counts, next))}}, nil
+	})
 	if err != nil {
 		return nil, err
 	}
+	mux.Handle(change.Path(), app.EventHandler(change))
+	number := func(name string) badge.Binding { return badge.Bind(state.Field[float64](counts, state.Path(name))) }
 	return row(
 		switcher.New(switcher.Props{
 			DefaultChecked: option.Some(true),
-			OnChange:       change,
+			OnChange:       change.Binding(),
 			Attrs:          templ.Attributes{"aria-label": "Show badge counts"},
 		}),
-		antgo.Region(id, counts(switcher.Change{Checked: true})),
+		badge.New(badge.Props{BindCount: number("gold"), ShowZero: option.Some(true), Color: option.Some("#faad14")}),
+		badge.New(badge.Props{BindCount: number("red")}),
+		badge.New(badge.Props{
+			BindCount: badge.Bind(state.Field[string](counts, state.Path("clock"))),
+			Styles:    semantic.Styles{"indicator": {"background": "transparent", "box-shadow": "none", "font-size": "20px", "color": "#f5222d"}},
+		}),
+		badge.New(badge.Props{BindCount: number("green"), Style: semantic.Style{"background-color": "#52c41a"}}),
 	), nil
 }
 
@@ -247,21 +257,6 @@ func StyleClass() templ.Component {
 		first,
 		badge.Ribbon(ribbon, example),
 	)
-}
-
-func update[T any](mux *http.ServeMux, app *antgo.App, id string, render func(T) templ.Component) (event.Binding[T], error) {
-	change, err := event.NewEndpoint[T](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e T) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[T]{}, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return change.Binding(), nil
 }
 
 func stack(items ...templ.Component) templ.Component {

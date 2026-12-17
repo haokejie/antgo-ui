@@ -47,51 +47,19 @@ func Basic() templ.Component {
 
 // Demo: input-number
 func InputNumber(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	var items []templ.Component
-	for _, scale := range []struct {
-		name           string
-		min, max, step float64
-	}{{"integer", 1, 20, 1}, {"decimal", 0, 1, .01}} {
-		amount := state.New("slider-"+scale.name, scale.min)
-		number := state.New("number-"+scale.name, ptr(scale.min))
-		slide, err := event.NewEndpoint[slider.Change[float64]]("/actions/slide-"+scale.name, func(_ context.Context, e slider.Change[float64]) (event.Result, error) {
-			return event.Result{Commands: []event.Command{event.Send(state.Set(number, &e.Value))}}, nil
-		})
-		if err != nil {
-			return nil, err
-		}
-		edit, err := event.NewEndpoint[inputnumber.Change[*float64]]("/actions/number-"+scale.name, func(_ context.Context, e inputnumber.Change[*float64]) (event.Result, error) {
-			if e.Value == nil {
-				return event.Result{}, nil
-			}
-			return event.Result{Commands: []event.Command{event.Send(state.Set(amount, *e.Value))}}, nil
-		})
-		if err != nil {
-			return nil, err
-		}
-		mux.Handle(slide.Path(), app.EventHandler(slide))
-		mux.Handle(edit.Path(), app.EventHandler(edit))
-		items = append(
-			items,
-			row(
-				slider.New(slider.Props[float64]{
-					Min:      option.Some(scale.min),
-					Max:      option.Some(scale.max),
-					Step:     option.Some(scale.step),
-					Bind:     state.Bind(amount),
-					Style:    semantic.Style{"flex": "1"},
-					OnChange: slide.Binding(),
-				}),
-				inputnumber.New(inputnumber.Props[*float64]{Min: scale.min, Max: scale.max, Step: scale.step, Bind: state.Bind(number), OnChange: edit.Binding()}),
-			),
+	field := func(name string, min, max, step float64) templ.Component {
+		value := state.New("slider-"+name, ptr(min))
+		return row(
+			slider.New(slider.Props[*float64]{Min: option.Some(min), Max: option.Some(max), Step: option.Some(step), Bind: state.Bind(value), Style: semantic.Style{"flex": "1"}}),
+			inputnumber.New(inputnumber.Props[*float64]{Min: min, Max: max, Step: step, Bind: state.Bind(value)}),
 		)
 	}
-	return column(items...), nil
+	return column(field("integer", 1, 20, 1), field("decimal", 0, 1, .01)), nil
 }
 
 // Demo: icon-slider
 func IconSlider() templ.Component {
-	return row(
+	return flex.New(flex.Props{Class: "slider-demo-icons", Align: "center", Gap: "small"},
 		frownIcon(),
 		slider.New(slider.Props[float64]{Min: option.Some(0.0), Max: option.Some(20.0), Style: semantic.Style{"flex": "1"}}),
 		smileIcon(),
@@ -109,24 +77,31 @@ func TipFormatter() templ.Component {
 
 // Demo: event
 func Event(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	change, err := updateRegion(mux, app, "slider-change", func(e slider.Change[float64]) templ.Component {
-		return antgo.Text(fmt.Sprintf("onChange: %g", e.Value))
-	})
+	single, err := monitorSlider(mux, app, "slider-single", slider.Props[float64]{DefaultValue: option.Some(30.0)})
 	if err != nil {
 		return nil, err
 	}
-	complete, err := updateRegion(mux, app, "slider-complete", func(e slider.Change[[]float64]) templ.Component {
-		return antgo.Text(fmt.Sprintf("onChangeComplete: %v", e.Value))
-	})
+	pair, err := monitorSlider(mux, app, "slider-pair", slider.Props[[]float64]{Range: true, Step: option.Some(10.0), DefaultValue: option.Some([]float64{20, 50})})
 	if err != nil {
 		return nil, err
 	}
-	return column(
-		slider.New(slider.Props[float64]{DefaultValue: option.Some(30.0), OnChange: change}),
-		antgo.Region("slider-change"),
-		slider.New(slider.Props[[]float64]{Range: true, Step: option.Some(10.0), DefaultValue: option.Some([]float64{20, 50}), OnChangeComplete: complete}),
-		antgo.Region("slider-complete"),
-	), nil
+	return column(single, pair), nil
+}
+
+func monitorSlider[T any](mux *http.ServeMux, app *antgo.App, id string, p slider.Props[T]) (templ.Component, error) {
+	show := func(name string) (event.Binding[slider.Change[T]], error) {
+		return updateRegion(mux, app, id+"-"+name, func(e slider.Change[T]) templ.Component { return antgo.Text(fmt.Sprintf("%s: %v", name, e.Value)) })
+	}
+	var err error
+	p.OnChange, err = show("onChange")
+	if err != nil {
+		return nil, err
+	}
+	p.OnChangeComplete, err = show("onChangeComplete")
+	if err != nil {
+		return nil, err
+	}
+	return column(slider.New(p), row(antgo.Region(id+"-onChange"), antgo.Region(id+"-onChangeComplete"))), nil
 }
 
 // Demo: mark
@@ -205,9 +180,10 @@ func Multiple() templ.Component {
 	return slider.New(slider.Props[[]float64]{
 		Range:        true,
 		DefaultValue: option.Some([]float64{0, 10, 20}),
-		TrackStyle: []semantic.Style{
-			{"background": "linear-gradient(to right,#87d068,#ffccc7)"},
-			{"background": "linear-gradient(to right,#ffccc7,#87d068)"},
+		Class:        "slider-demo-gradient",
+		Styles: semantic.Styles{
+			"track":  {"background": "transparent"},
+			"tracks": {"background": "linear-gradient(to right,var(--slider-start,#87d068),var(--slider-end,#9fcf7b))"},
 		},
 	})
 }
@@ -244,7 +220,11 @@ func DisabledHandle(mux *http.ServeMux, app *antgo.App) (templ.Component, error)
 func StyleClass() templ.Component {
 	resolve := func(info semantic.Info) semantic.Slots {
 		if info.Props.(slider.Props[float64]).Orientation == slider.Vertical {
-			return semantic.Slots{Styles: semantic.Styles{"track": {"background-color": "#722ed1"}}}
+			return semantic.Slots{Styles: semantic.Styles{
+				"root":   {"height": "300px"},
+				"track":  {"background-image": "linear-gradient(180deg, #722cc0, #722ed1)"},
+				"handle": {"border-color": "#722ed1", "box-shadow": "0 2px 8px #722ed1"},
+			}}
 		}
 		return semantic.Slots{}
 	}
@@ -252,12 +232,16 @@ func StyleClass() templ.Component {
 		slider.New(slider.Props[float64]{
 			DefaultValue: option.Some(30.0),
 			Style:        width("300px"),
-			Styles:       semantic.Styles{"track": {"background-color": "#1677ff"}, "rail": {"background-color": "#d6e4ff"}},
+			Styles: semantic.Styles{
+				"track":  {"background-image": "linear-gradient(180deg, #91caff, #1677ff)"},
+				"handle": {"border-color": "#1677ff", "box-shadow": "0 2px 8px #1677ff"},
+			},
 		}),
 		slider.New(slider.Props[float64]{
 			DefaultValue:    option.Some(30.0),
 			Orientation:     slider.Vertical,
-			Style:           semantic.Style{"height": "160px"},
+			Reverse:         true,
+			Class:           "slider-demo-vertical",
 			ResolveSemantic: resolve,
 		}),
 	)

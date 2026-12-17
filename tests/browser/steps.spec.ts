@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Profile = "types" | "events-cr" | "events-ff" | "responsive" | "model" | "item-only";
 type Entry = { kind: "item" | "change"; data: unknown };
@@ -522,4 +523,36 @@ test("Steps item-only click emits once without a group callback", async ({ page 
   expect(sent.statuses).toEqual([200]);
   expect(sent.failed).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test("Showcase Steps animates navigation and recenters when the step count changes", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/steps?example=steps-demo-max-count");
+  const steps = page.locator("#steps-count [data-antgo-component=steps]");
+  const active = steps.locator(".ant-steps-item-process .ant-steps-item-title");
+  await expect(active).toHaveText("Step 4");
+  const motion = await steps.evaluateHandle((node) => {
+    const state = { animated: false };
+    node.addEventListener("transitionrun", (event) => {
+      if (
+        event instanceof TransitionEvent &&
+        event.propertyName === "background-color" &&
+        event.target instanceof Element &&
+        event.target.classList.contains("ant-steps-item-icon")
+      )
+        state.animated = true;
+    });
+    return state;
+  });
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(active).toHaveText("Step 5");
+  await expect.poll(() => motion.evaluate((state) => state.animated)).toBe(true);
+  const count = page.getByLabel("Number of Steps");
+  await count.fill("5");
+  await count.press("Enter");
+  await expect(active).toHaveText("Step 3");
+  await page.getByRole("button", { name: "Previous", exact: true }).click();
+  await expect(active).toHaveText("Step 2");
+  await healthy();
 });

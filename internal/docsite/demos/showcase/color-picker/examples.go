@@ -118,7 +118,10 @@ func TextRender(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	return stack(
 		colorpicker.New(colorpicker.Props{DefaultValue: blue, AllowClear: true, ShowText: true}),
 		custom.ColorPicker(),
-		colorpicker.New(colorpicker.Props{DefaultValue: blue, ShowText: true, BindOpen: state.Bind(state.New("color-text-open", false))}),
+		colorpicker.New(colorpicker.Props{
+			DefaultValue: blue, ShowText: true, Class: "color-demo-disclosure",
+			BindOpen: state.Bind(state.New("color-text-open", false)),
+		}),
 	), nil
 }
 

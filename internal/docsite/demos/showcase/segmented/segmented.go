@@ -46,10 +46,12 @@ func Block() templ.Component {
 // Demo: shape
 func Shape(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	const id = "segmented-round"
+	selected := state.New("segmented-theme", "light")
 	render := func(size string) templ.Component {
 		return segmented.New(segmented.Props[string]{
 			Size:    config.Size(size),
 			Shape:   segmented.Round,
+			Bind:    state.Bind(selected),
 			Options: []segmented.Option[string]{{Value: "light", Icon: content.Text("☀")}, {Value: "dark", Icon: content.Text("☾")}},
 		})
 	}

@@ -1,0 +1,19 @@
+.color-demo-disclosure [data-antgo-colorpicker-trigger-text] {
+  font-size: 0;
+}
+
+.color-demo-disclosure [data-antgo-colorpicker-trigger-text]::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 3px;
+  border: solid var(--ant-color-text-quaternary);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform var(--ant-motion-duration-mid);
+}
+
+.color-demo-disclosure.ant-color-picker-trigger-active [data-antgo-colorpicker-trigger-text]::before {
+  transform: rotate(225deg);
+}

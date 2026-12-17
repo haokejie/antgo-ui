@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/input"
 	"github.com/haokejie/antgo-ui/components/segmented"
 	"github.com/haokejie/antgo-ui/components/selectbox"
+	"github.com/haokejie/antgo-ui/components/skeleton"
 	"github.com/haokejie/antgo-ui/components/space"
 	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/content"
@@ -82,6 +83,7 @@ func RenderInCurrent() templ.Component {
 		antgo.Text("Render in this "),
 		show("inline", "Open", drawer.Props{
 			Title:        content.Text("Basic Drawer"),
+			Closable:     false,
 			GetContainer: false,
 			RootStyle:    semantic.Style{"position": "absolute"},
 		}, false),
@@ -327,55 +329,36 @@ func trigger(text string, action event.Action) templ.Component {
 // Demo: loading
 func Loading(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	const id = "drawer-loading-preview"
+	open := state.New(id+"-open", false)
 	var start event.Binding[button.Click]
-	show := func(loading bool) templ.Component {
-		open := state.New(id+"-open", true)
-		return drawer.New(
-			drawer.Props{
-				Title:   content.Text("Loading Drawer"),
-				Loading: loading,
-				Bind:    state.Bind(open),
-				OnClose: event.Do[drawer.Close](state.Set(open, false)),
-			},
-			button.New(button.Props{Type: button.Primary, OnClick: start}, antgo.Text("Reload")),
-			paragraphs(),
-		)
-	}
-	done, err := update(mux, app, id+"-done", id, func(struct{}) templ.Component { return show(false) })
+	done, err := event.NewEndpoint[struct{}]("/actions/showcase/"+id+"-done", func(context.Context, struct{}) (event.Result, error) {
+		reload := button.New(button.Props{Type: button.Primary, OnClick: start, Style: semantic.Style{"margin-bottom": "16px"}}, antgo.Text("Reload"))
+		return event.Result{Fragments: []event.Fragment{event.Replace(id, antgo.Group(reload, paragraphs()))}}, nil
+	}, event.WithRegions(id))
 	if err != nil {
 		return nil, err
 	}
-	start, err = update(
-		mux,
-		app,
-		id,
-		id,
-		func(button.Click) templ.Component {
-			timer := statistic.Timer(statistic.TimerProps{
-				Props:    statistic.Props{Value: time.Now().Add(2 * time.Second).UnixMilli(), Style: semantic.Style{"display": "none"}},
-				Type:     statistic.CountDown,
-				OnFinish: done,
-			})
-			return antgo.Group(show(true), timer)
-		},
-	)
+	mux.Handle(done.Path(), app.EventHandler(done))
+	load, err := event.NewEndpoint[button.Click]("/actions/showcase/"+id, func(context.Context, button.Click) (event.Result, error) {
+		timer := statistic.Timer(statistic.TimerProps{
+			Props: statistic.Props{Value: time.Now().Add(2 * time.Second).UnixMilli(), Style: semantic.Style{"display": "none"}},
+			Type:  statistic.CountDown, OnFinish: done.Binding(),
+		})
+		skeletonBody := skeleton.New(skeleton.Props{Active: true, Title: false, Paragraph: skeleton.ParagraphConfig{Rows: option.Some(5)}})
+		return event.Result{
+			Commands:  []event.Command{event.Send(state.Set(open, true))},
+			Fragments: []event.Fragment{event.Replace(id, antgo.Group(skeletonBody, timer))},
+		}, nil
+	}, event.WithRegions(id))
 	if err != nil {
 		return nil, err
 	}
-	return antgo.Group(button.New(button.Props{Type: button.Primary, OnClick: start}, antgo.Text("Open Drawer")), antgo.Region(id)), nil
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
+	mux.Handle(load.Path(), app.EventHandler(load))
+	start = load.Binding()
+	return antgo.Group(
+		button.New(button.Props{Type: button.Primary, OnClick: start}, antgo.Text("Open Drawer")),
+		drawer.New(drawer.Props{Title: content.Text("Loading Drawer"), Bind: state.Bind(open), ForceRender: true,
+			OnClose: event.Do[drawer.Close](state.Set(open, false)),
+		}, antgo.Region(id)),
+	), nil
 }

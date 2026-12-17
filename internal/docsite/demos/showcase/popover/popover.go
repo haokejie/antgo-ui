@@ -121,21 +121,11 @@ func TriggerType() templ.Component {
 	trigger := func(kind, label string) templ.Component {
 		return popover.New(
 			popover.Props{
-				Title:         content.Text("Title"),
-				Content:       paragraphs(),
-				Trigger:       []string{kind},
-				RenderTrigger: element.HTML("button"),
-				TriggerAttrs:  templ.Attributes{"type": "button"},
-				TriggerStyle: semantic.Style{
-					"color":         "inherit",
-					"background":    "var(--ant-color-bg-container)",
-					"border":        "1px solid var(--ant-color-border)",
-					"padding":       "4px 15px",
-					"border-radius": "6px",
-					"cursor":        "pointer",
-				},
+				Title:   content.Text("Title"),
+				Content: paragraphs(),
+				Trigger: []string{kind},
 			},
-			antgo.Text(label),
+			button.New(button.Props{}, antgo.Text(label)),
 		)
 	}
 	return row(trigger("hover", "Hover me"), trigger("focus", "Focus me"), trigger("click", "Click me"))

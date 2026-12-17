@@ -579,6 +579,7 @@ export const mount: Mount = (root, context) =>
     function snapshot(): JSONValue {
       return {
         version: 1,
+        vertical: p.vertical,
         state: json(state),
         clickable,
         measured: [list.offsetWidth, list.offsetHeight],
@@ -667,7 +668,12 @@ export const mount: Mount = (root, context) =>
           row.id,
         );
       }
-      paint();
+      // A placement change can rotate the track without changing the list's bounds.
+      // In that case the resize observer has no new geometry to report.
+      if (remount && !plain && saved.vertical !== p.vertical) {
+        paint();
+        measure();
+      } else paint();
     }
     function checkpoint(withModels: boolean) {
       const saved = snapshot(),

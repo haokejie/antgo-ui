@@ -76,14 +76,7 @@ import {
 } from "./panel-view";
 import { panelFocus, pickerFieldSnapshot, pickerSource, restorePickerOwned } from "./picker-owned";
 import { bindPresets, presetValues } from "./presets";
-import {
-  rangeModes,
-  rangePanels,
-  rangePreparedState,
-  rangeSpec,
-  rangeTimePanel,
-  rangeValues,
-} from "./range-logic";
+import { rangeModes, rangePanels, rangeSpec, rangeTimePanel, rangeValues } from "./range-logic";
 import { paintTimeView, releaseTimeColumns, type TimeColumns } from "./time-view";
 
 const json = (value: unknown): JSONValue => JSON.parse(JSON.stringify(value));
@@ -137,7 +130,7 @@ export const mountRange: Mount = (root, context) =>
       cells = new Map<HTMLElement, { cell: PanelSelection; side: RangeSide }>(),
       timeColumns: TimeColumns = new Map();
     const preparedSpec = rangeSpec(c),
-      preparedState = rangePreparedState(c, preparedSpec);
+      preparedState = initialRange(preparedSpec);
     for (const i of [0, 1] as const)
       owner.cleanup(
         ownNativeInputValue(
@@ -162,8 +155,8 @@ export const mountRange: Mount = (root, context) =>
         boolean,
       ];
     }
-    function specification() {
-      const sp = rangeSpec(c);
+    function specification(phase: "prepared" | "draft" = "draft") {
+      const sp = rangeSpec(c, phase);
       sp.now = now();
       sp.disabled = disabled();
       if (c.binding) sp.values = rangeValues(bound(c.binding));
@@ -602,7 +595,7 @@ export const mountRange: Mount = (root, context) =>
     }
     function paintPanels() {
       if (!popup) return;
-      const sp = specification(),
+      const sp = specification("prepared"),
         plans = rangePanels(c, state, sp),
         s = semantic(c, state.mode[state.activeIndex], disabled().every(Boolean));
       let layout = popup.querySelector<HTMLElement>(`.${prefix}-panels`);

@@ -67,6 +67,7 @@ func choice(info transfer.ListInfo[string], key, text string) templ.Component {
 	checked := slices.Contains(info.SelectedKeys, key)
 	return checkbox.New(
 		checkbox.Props{
+			ID:       info.Ref.ID() + "-choice-" + key,
 			Checked:  option.Some(checked),
 			OnChange: event.Do[checkbox.Change](info.Select(key, !checked)),
 			Disabled: option.Some(info.Disabled),

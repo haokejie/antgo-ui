@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { readComputed } from "../../internal/browser/shared/computed";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { treeNativeFactory } from "./fixtures/tree-native";
 
 type Profile = "interaction" | "check" | "model" | "virtual";
@@ -987,4 +988,27 @@ test("Tree virtual loading collapses a failed branch, retries once and survives 
   await compareVirtual(page, oracle, run, failedRequest);
   expect(run.ledger.filter((item) => item.name.endsWith("/load"))).toHaveLength(2);
   expect(run.ledger.filter((item) => item.name.endsWith("/loaded"))).toHaveLength(1);
+});
+
+test("Showcase Tree expands matching branches as the search changes", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/tree?example=tree-demo-search");
+  const sample = page.locator("#tree-demo-search .demo-stage");
+  const search = sample.getByPlaceholder("Search");
+  for (const term of ["0-1-0-2", "0-0-1-1"]) {
+    await search.fill(term);
+    await expect(sample.getByText(term, { exact: true })).toBeVisible();
+  }
+  await search.clear();
+  await expect(sample.locator(".ant-tree-title")).toHaveText(["0-0", "0-1", "0-2"]);
+  await healthy();
+});
+
+test("Showcase Tree scrolls to a leaf under collapsed ancestors", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/tree?example=tree-demo-scroll-to");
+  const sample = page.locator("#tree-demo-scroll-to .demo-stage");
+  const target = sample.getByText("0-1-1-1-1", { exact: true });
+  await expect(target).toBeHidden();
+  await sample.getByRole("button", { name: "scrollTo: 0-1-1-1-1" }).click();
+  await expect(target).toBeInViewport();
+  await healthy();
 });

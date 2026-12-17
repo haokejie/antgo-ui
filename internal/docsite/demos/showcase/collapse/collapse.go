@@ -8,7 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/collapse"
 	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/radio"
+	"github.com/haokejie/antgo-ui/components/selectbox"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
@@ -16,12 +16,12 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
-	"slices"
 	"strings"
 )
 
-const description = "templ.Attributes dog is a type of domesticated animal. Known for its loyalty and faithfulness, it can be found as a welcome guest in many households across the world."
+const description = "A dog is a type of domesticated animal. Known for its loyalty and faithfulness, it can be found as a welcome guest in many households across the world."
 
 func panels() []collapse.Item {
 	var items []collapse.Item
@@ -135,19 +135,44 @@ func Noarrow() templ.Component {
 
 // Demo: extra
 func Extra(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return selectPreview(
-		mux,
-		app,
-		"collapse-icon-position",
-		[]string{"Start", "End"},
-		func(label string) templ.Component {
-			items := panels()
-			for i := range items {
-				items[i].Extra = content.Text("⚙")
-			}
-			return collapse.New(collapse.Props{Items: items, DefaultActiveKey: "1", ExpandIconPlacement: collapse.Placement(strings.ToLower(label))})
-		},
-	)
+	const id = "collapse-icon-position"
+	active := state.New("collapse-extra-active", []string{"1"})
+	placement := selectbox.NewRef("collapse-extra-placement")
+	render := func(side collapse.Placement) templ.Component {
+		items := panels()
+		for i := range items {
+			items[i].Extra = content.View(element.New("button", element.Props{
+				Attrs:  templ.Attributes{"type": "button", "aria-label": "Expand Icon Placement"},
+				Style:  semantic.Style{"background": "transparent", "border": "0", "color": "inherit", "cursor": "pointer"},
+				Events: event.DOMEvents{{Type: "click", StopPropagation: true, Binding: event.Do[event.DOMEvent](placement.Focus())}},
+			}, antgo.Text("⚙")))
+		}
+		return collapse.New(collapse.Props{
+			Items:               items,
+			BindActiveKey:       state.Bind(active),
+			ExpandIconPlacement: side,
+		})
+	}
+	change, err := event.NewEndpoint[selectbox.Change[*string]]("/actions/showcase/"+id, func(_ context.Context, e selectbox.Change[*string]) (event.Result, error) {
+		if e.Value == nil || (*e.Value != "start" && *e.Value != "end") {
+			return event.Result{}, errors.New("invalid icon placement")
+		}
+		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(collapse.Placement(*e.Value)))}}, nil
+	}, event.WithRegions(id))
+	if err != nil {
+		return nil, err
+	}
+	mux.Handle(change.Path(), app.EventHandler(change))
+	return stack(
+		antgo.Region(id, render(collapse.Start)),
+		flex.New(flex.Props{Gap: 8, Align: "center", Wrap: true}, antgo.Text("Expand Icon Placement:"),
+			selectbox.New(selectbox.Props[*string]{
+				Ref: placement, DefaultValue: option.Some(new("start")), OnChange: change.Binding(),
+				Options: []selectbox.Option{{Value: "start", Label: content.Text("start")}, {Value: "end", Label: content.Text("end")}},
+				Style:   semantic.Style{"width": "100px"},
+			}),
+		),
+	), nil
 }
 
 // Demo: ghost
@@ -192,36 +217,6 @@ func StyleClass() templ.Component {
 		collapse.New(collapse.Props{Items: panels(), DefaultActiveKey: "1", Styles: styles("#e0e0e0", "#fafafa", "#f0f0f0")}),
 		collapse.New(collapse.Props{Items: panels(), DefaultActiveKey: "2", Size: config.Large, ResolveSemantic: resolve}),
 	)
-}
-
-func selectPreview(mux *http.ServeMux, app *antgo.App, id string, labels []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []radio.GroupOption[string]
-	for _, label := range labels {
-		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
-	}
-	change, err := event.NewEndpoint[radio.GroupChange[string]](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e radio.GroupChange[string]) (event.Result, error) {
-			if e.Value == nil || !slices.Contains(labels, *e.Value) {
-				return event.Result{}, errors.New("invalid option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(*e.Value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return stack(
-		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
-			DefaultValue: option.Some(&labels[0]),
-			Options:      options,
-			OnChange:     change.Binding(),
-		}),
-		antgo.Region(id, render(labels[0])),
-	), nil
 }
 
 func stack(items ...templ.Component) templ.Component {

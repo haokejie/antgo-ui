@@ -1811,8 +1811,18 @@ const mountMember: Mount = (root, context) =>
         });
     }
     if (c.triggers.includes("focus")) {
-      listen("focus", () => request(true, 0));
-      listen("blur", () => request(false, 0));
+      // The default trigger wraps the focusable child. Keep the overlay open
+      // when focus moves between controls in the same trigger.
+      listen("focusin", () => request(true, 0));
+      listen("focusout", (event) => {
+        if (
+          event instanceof FocusEvent &&
+          event.relatedTarget instanceof Node &&
+          trigger.contains(event.relatedTarget)
+        )
+          return;
+        request(false, 0);
+      });
     }
     const touch =
       c.triggers.includes("touch") ||

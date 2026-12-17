@@ -35,7 +35,7 @@
     {
       "Key": "dynamic",
       "Title": "动态展示",
-      "Description": "会动的进度条才是好进度条。"
+      "Description": "点击加减按钮，每次调整 10%。进度条和进度圈绑定同一个进度值。"
     },
     {
       "Key": "format",
@@ -70,7 +70,7 @@
     {
       "Key": "circle-steps",
       "Title": "步骤进度圈",
-      "Description": "步骤进度圈，支持颜色分段展示，默认间隔为 2px。"
+      "Description": "左侧仪表盘固定为 8 段、进度 50%。拖动 Custom count 和 Custom gap，分别调整右侧进度圈的分段数和间距。"
     },
     {
       "Key": "size",
@@ -123,13 +123,19 @@
     "GapDegree": "仪表盘进度条缺口角度，可取值 0 ~ 295。",
     "GapPlacement": "仪表盘进度条缺口位置。",
     "GapPosition": "仪表盘进度条缺口位置，请使用 gapPlacement 替换。",
-    "Steps": "进度条总共步数。",
+    "Bind": "绑定进度值。只更新百分比时，保留组件并更新绑定的状态，避免重建进度条。与 Percent 互斥。",
+    "Key": "在 Region 内更新进度圈或仪表盘的配置时，保持 ID 和 Key 不变，让对应的圆弧从上次的位置开始过渡。",
+    "Steps": "将进度条或进度圈分成指定的段数。与 StepOptions 互斥。",
+    "StepOptions": "同时设置分段数 Count 和段间距 Gap。调整分段数时，保留的圆弧会过渡到新长度。",
+    "StepOptions.Count": "圆环的分段数，应为非负整数。",
+    "StepOptions.Gap": "相邻分段的间距。",
     "Success": "成功进度条相关配置。",
     "PercentPosition": "进度数值位置，传入对象，align 表示数值的水平位置，type 表示数值在进度条内部还是外部。",
     "Format": "内容的模板函数。",
     "Rounding": "用于四舍五入数值的函数。"
   },
   "Defaults": {
+    "StepOptions.Gap": "2",
     "Props.Type": "line",
     "Props.Percent": "0",
     "Props.ShowInfo": "true",

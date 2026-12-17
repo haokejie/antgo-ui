@@ -99,7 +99,10 @@ function time(raw: DatePickerTimeOptions, defaults: unknown): RangeTimeOptions {
   }
   return out;
 }
-export function rangeSpec(c: DatePickerConfig): RangeSpec {
+export function rangeSpec(
+  c: DatePickerConfig,
+  phase: "prepared" | "draft" = "prepared",
+): RangeSpec {
   if (
     c.range !== true ||
     c.multiple ||
@@ -143,8 +146,13 @@ export function rangeSpec(c: DatePickerConfig): RangeSpec {
     multiple: _multiple,
     ...common
   } = scalar;
+  // Renderer 已经确定两个面板的游标。初始化、探测禁用日期和绘制面板
+  // 都要使用同一窗口，避免未选中的端点重新以今天为基准。
   const out: RangeSpec = {
     ...common,
+    ...(phase === "prepared" && c.rangeRenderContext !== undefined
+      ? { pickerValueControlled: true, modeControlled: true }
+      : {}),
     range: true,
     activeIndex: index,
     values: rangeValues(c.rangeValues),
@@ -186,9 +194,11 @@ export function rangeSpec(c: DatePickerConfig): RangeSpec {
     );
     out.disabledDate = (value, info) => {
       const disabled = dates.get(signature({ value, mode: info.type, from: info.from }));
-      if (disabled === undefined)
-        throw Error("datepicker: range disabled callback requires a fresh panel");
-      return disabled;
+      if (disabled !== undefined) return disabled;
+      // 输入框可以移到服务端尚未准备的日期。先保留草稿并阻止提交，
+      // 等面板返回后由 sync 用相同的 value、type 和 from 重新校验。
+      if (phase === "draft") return true;
+      throw Error("datepicker: range disabled callback requires a fresh panel");
     };
   }
   return out;
@@ -210,13 +220,6 @@ export function rangeTimePanel(c: DatePickerConfig, state: RangeState, sp = rang
     return undefined;
   return buildTimePanel(rangeTimeInput(state, sp));
 }
-export function rangePreparedState(c: DatePickerConfig, sp = rangeSpec(c)) {
-  // Renderer requests carry an already resolved cursor/mode frontier. A fresh
-  // uncontrolled declaration still derives its initial window from the source.
-  if (c.rangeRenderContext !== undefined)
-    return initialRange({ ...sp, pickerValueControlled: true, modeControlled: true });
-  return initialRange(sp);
-}
 export function prepareRange(arg: {
   id: string;
   prefix: string;
@@ -225,7 +228,7 @@ export function prepareRange(arg: {
 }) {
   const c = arg.config,
     sp = rangeSpec(c),
-    state = rangePreparedState(c, sp),
+    state = initialRange(sp),
     ui = rangePresentation(state, sp),
     panels = rangePanels(c, state, sp),
     mode = state.mode[state.activeIndex],
@@ -262,7 +265,7 @@ export function rangeProbes(arg: { config: DatePickerConfig }) {
   delete c.renderer;
   delete c.disabledDate;
   const sp = rangeSpec(c),
-    state = rangePreparedState(c, sp),
+    state = initialRange(sp),
     values: { value: DateValue; mode: string; from?: DateValue }[] = [];
   sp.disabledDate = (value, info) => {
     values.push({ value, mode: info.type, ...(info.from ? { from: info.from } : {}) });

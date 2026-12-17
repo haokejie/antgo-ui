@@ -140,7 +140,7 @@ func HiddenColumns(mux *http.ServeMux, app *antgo.App) (templ.Component, error) 
 	var options []checkbox.GroupOption[string]
 	var initial []string
 	for _, col := range wideColumns(8) {
-		options = append(options, checkbox.GroupOption[string]{Value: col.Key, Label: col.Title.Component()})
+		options = append(options, checkbox.GroupOption[string]{Value: col.Key, Label: antgo.Text(col.Title.TextValue())})
 		initial = append(initial, col.Key)
 	}
 	render := func(e checkbox.GroupChange[string]) templ.Component {
@@ -226,17 +226,46 @@ func Sticky(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	p.Columns = append(p.Columns[:10], p.Columns[len(p.Columns)-1])
 	p.DataSource = edwards(100)
 	p.Sticky = table.StickyConfig{OffsetHeader: option.Some(64.0)}
-	p.Summary = func(context.Context, []person) (table.Summary, error) {
-		return table.Summary{
-			Fixed: table.SummaryBottom,
-			Rows: []table.SummaryRow{{Cells: []table.SummaryCell{
-				{Index: 0, ColSpan: option.Some(2), Content: content.Text("Fix Left")},
-				{Index: 2, ColSpan: option.Some(8), Content: content.Text("Scroll Context")},
-				{Index: 10, Content: content.Text("Fix Right")},
-			}}},
-		}, nil
+	const id = "table-sticky-preview"
+	var top, bottom templ.Component
+	change, err := update(mux, app, id, func(e switcher.Change) templ.Component {
+		if e.Checked {
+			return top
+		}
+		return bottom
+	})
+	if err != nil {
+		return nil, err
 	}
-	return renderTable(mux, app, "sticky", p)
+	example := func(position table.SummaryPosition) (templ.Component, error) {
+		settings := p
+		settings.Summary = func(context.Context, []person) (table.Summary, error) {
+			toggle := switcher.New(switcher.Props{
+				DefaultChecked:    option.Some(position == table.SummaryTop),
+				CheckedChildren:   antgo.Text("Fixed Top"),
+				UncheckedChildren: antgo.Text("Fixed Top"),
+				OnChange:          change,
+			})
+			return table.Summary{
+				Fixed: position,
+				Rows: []table.SummaryRow{{Cells: []table.SummaryCell{
+					{Index: 0, ColSpan: option.Some(2), Content: content.View(toggle)},
+					{Index: 2, ColSpan: option.Some(8), Content: content.Text("Scroll Context")},
+					{Index: 10, Content: content.Text("Fix Right")},
+				}}},
+			}, nil
+		}
+		return renderTable(mux, app, "sticky-"+string(position), settings)
+	}
+	top, err = example(table.SummaryTop)
+	if err != nil {
+		return nil, err
+	}
+	bottom, err = example(table.SummaryBottom)
+	if err != nil {
+		return nil, err
+	}
+	return antgo.Region(id, bottom), nil
 }
 
 // Demo: colspan-rowspan

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Health = { errors: string[]; pageErrors: string[] };
 type Vector = {
@@ -734,4 +735,28 @@ test("Spin indicator fragments retain both children through a public remount", a
   await runtime(page, "spin-fragment", "mount");
   await expect(grouped.locator(":scope > *")).toHaveCount(2);
   healthy(log);
+});
+
+test("Showcase Spin fades the same fullscreen layer in and out", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/spin?example=spin-demo-fullscreen");
+  const layer = page.locator(".ant-spin-fullscreen");
+  const motion = await layer.evaluateHandle((node) => {
+    const result = { node, transitions: 0 };
+    node.addEventListener("transitionrun", (event) => {
+      if (
+        event instanceof TransitionEvent &&
+        event.target === node &&
+        event.propertyName === "opacity"
+      )
+        result.transitions++;
+    });
+    return result;
+  });
+  await page.locator(".demo-stage").getByRole("button").click();
+  await expect(layer).toHaveCSS("opacity", "1");
+  await expect(layer).toHaveCSS("opacity", "0");
+  expect(
+    await motion.evaluate(({ node, transitions }) => node.isConnected && transitions === 2),
+  ).toBe(true);
+  await healthy();
 });

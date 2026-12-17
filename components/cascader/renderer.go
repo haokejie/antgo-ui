@@ -2,6 +2,7 @@ package cascader
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/event"
@@ -19,7 +20,7 @@ import (
 type RendererConfig struct{ Version string }
 type rendererRequest struct {
 	Version       string      `json:"version"`
-	State         value.Value `json:"state"`
+	State         string      `json:"state"`
 	RenderContext value.Value `json:"renderContext"`
 }
 type rendererState[K, T any] struct {
@@ -55,7 +56,7 @@ func NewRenderer[K, T any](path string, p props[K, T], c RendererConfig) (*Rende
 	}
 	r := &Renderer[K, T]{props: clone(p), source: &rendererState[K, T]{version: c.Version, bank: p.ID + "-render"}, multiple: kind.Elem().Kind() == reflect.Slice}
 	endpoint, e := event.NewEndpoint(path, func(ctx context.Context, request rendererRequest) (event.Result, error) {
-		if request.Version != r.source.version || request.State.Kind() != "object" || request.RenderContext.Kind() != "object" {
+		if request.Version != r.source.version || !json.Valid([]byte(request.State)) || request.RenderContext.Kind() != "object" {
 			return event.Result{}, fmt.Errorf("cascader: invalid renderer request")
 		}
 		p := clone(r.props)

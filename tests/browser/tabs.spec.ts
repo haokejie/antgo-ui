@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Attributes = Record<string, string>;
 type Part = {
@@ -931,4 +932,30 @@ test("Tabs missing default key preserves SSR absence then falls back without onC
   await expect(page.locator("#tabs-fallback-panel-a")).toHaveText("校正后的内容");
   await expect(tab(page, "tabs-model", "a")).toHaveAttribute("aria-selected", "true");
   await healthy(page, errors);
+});
+
+test("Showcase Tabs selects a new tab even after removing an inactive tab", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/tabs?example=tabs-demo-editable-card");
+  const sample = page.locator("#tabs-demo-editable-card .demo-stage");
+  const active = sample.getByRole("tab", { selected: true });
+  await sample.getByRole("tab", { name: "Tab 2" }).click();
+  await sample.locator("[data-antgo-tabs-remove]").first().click();
+  await expect(sample.getByRole("tab")).toHaveCount(2);
+  await expect(active).toHaveText("Tab 2");
+  await sample.locator("[data-antgo-tabs-add]:visible").click();
+  await expect(active).toHaveText("New Tab");
+  await healthy();
+});
+
+test("Showcase Tabs keeps edits and selection across size changes", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/tabs?example=tabs-demo-size");
+  const sample = page.locator("#tabs-demo-size .demo-stage");
+  const editable = sample.locator("[data-antgo-component=tabs]").last();
+  await editable.locator("[data-antgo-tabs-add]:visible").click();
+  await expect(editable.getByRole("tab", { selected: true })).toHaveText("New Tab");
+  await sample.getByText("Large", { exact: true }).click();
+  await expect(editable).toHaveClass(/ant-tabs-large/);
+  await expect(editable.getByRole("tab")).toHaveCount(4);
+  await expect(editable.getByRole("tab", { selected: true })).toHaveText("New Tab");
+  await healthy();
 });

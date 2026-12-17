@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
 	"github.com/haokejie/antgo-ui/components/grid"
+	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -56,60 +57,20 @@ func Disabled() templ.Component {
 
 // Demo: controller
 func Controller(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	checked := state.New("checkbox-controller-value", true)
-	disabled := state.New("checkbox-controller-lock", false)
-	var choices, locks [2]event.Binding[button.Click]
-	buttonFor := func(label string, click event.Binding[button.Click]) templ.Component {
-		return button.New(button.Props{Size: button.Small, Type: button.Primary, OnClick: click}, antgo.Text(label))
+	checked := state.New("checkbox-controller-checked", true)
+	disabled := state.New("checkbox-controller-disabled", false)
+	label := func(class, text string) templ.Component {
+		return element.New("span", element.Props{Class: class}, antgo.Text(text))
 	}
-	checkState := func(on bool) event.Result {
-		label, index := "Unchecked", 0
-		if on {
-			label, index = "Checked", 1
-		}
-		return event.Result{Commands: []event.Command{event.Send(state.Set(checked, on))}, Fragments: []event.Fragment{
-			event.Replace("checked-label", antgo.Text(label)), event.Replace("checked-button", buttonFor([]string{"Check", "Uncheck"}[index], choices[index]))}}
+	toggle := func(model state.Ref[bool], on, off templ.Component) templ.Component {
+		return button.New(button.Props{Type: button.Primary, Size: button.Small, OnClick: event.Do[button.Click](state.Toggle(model))}, on, off)
 	}
-	for i := range 2 {
-		check, err := event.NewEndpoint[button.Click](
-			fmt.Sprintf("/actions/check-%d", i),
-			func(context.Context, button.Click) (event.Result, error) { return checkState(i == 0), nil },
-			event.WithRegions("checked-label", "checked-button"),
-		)
-		if err != nil {
-			return nil, err
-		}
-		mux.Handle(check.Path(), app.EventHandler(check))
-		choices[i] = check.Binding()
-		lock, err := event.NewEndpoint[button.Click](fmt.Sprintf("/actions/lock-%d", i), func(context.Context, button.Click) (event.Result, error) {
-			return event.Result{Commands: []event.Command{event.Send(state.Set(disabled, i == 0))}, Fragments: []event.Fragment{
-				event.Replace("locked-label", antgo.Text([]string{"Disabled", "Enabled"}[i])), event.Replace("locked-button", buttonFor([]string{"Enable", "Disable"}[i], locks[1-i]))}}, nil
-		}, event.WithRegions("locked-label", "locked-button"))
-		if err != nil {
-			return nil, err
-		}
-		mux.Handle(lock.Path(), app.EventHandler(lock))
-		locks[i] = lock.Binding()
-	}
-	change, err := event.NewEndpoint[checkbox.Change](
-		"/actions/check-controller",
-		func(_ context.Context, e checkbox.Change) (event.Result, error) { return checkState(e.Checked), nil },
-		event.WithRegions("checked-label", "checked-button"),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return stack(checkbox.New(
-		checkbox.Props{Bind: state.Bind(checked), DisabledWhen: state.Truth(disabled), OnChange: change.Binding()},
-		antgo.Region("checked-label", antgo.Text("Checked")),
-		antgo.Text("-"),
-		antgo.Region("locked-label", antgo.Text("Enabled")),
-	),
-		row(
-			antgo.Region("checked-button", buttonFor("Uncheck", choices[1])),
-			antgo.Region("locked-button", buttonFor("Disable", locks[0])),
-		)), nil
+	return flex.New(flex.Props{Class: "checkbox-demo-controls", Orientation: flex.Vertical, Gap: 20, Align: "flex-start"},
+		checkbox.New(checkbox.Props{Bind: state.Bind(checked), DisabledWhen: state.Truth(disabled)},
+			label("when-checked", "Checked"), label("when-unchecked", "Unchecked"), antgo.Text("-"), label("when-disabled", "Disabled"), label("when-enabled", "Enabled")),
+		row(toggle(checked, label("when-checked", "Uncheck"), label("when-unchecked", "Check")),
+			toggle(disabled, label("when-disabled", "Enable"), label("when-enabled", "Disable"))),
+	), nil
 }
 
 // Demo: group
@@ -128,7 +89,7 @@ func CheckAll(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	var all event.Binding[checkbox.Change]
 	header := func(count int) templ.Component {
 		return checkbox.New(
-			checkbox.Props{Checked: option.Some(count == len(choices)), Indeterminate: count > 0 && count < len(choices), OnChange: all},
+			checkbox.Props{ID: "fruit-select-all", Checked: option.Some(count == len(choices)), Indeterminate: count > 0 && count < len(choices), OnChange: all},
 			antgo.Text("Check all"),
 		)
 	}

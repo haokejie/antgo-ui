@@ -215,9 +215,11 @@ func PasswordInput() templ.Component {
 			}
 			return content.View(invisibleIcon())
 		}}),
-		row(
+		flex.New(flex.Props{Class: "input-demo-visibility", Gap: "small", Align: "center"},
 			input.Password(input.PasswordProps{Props: base, VisibilityToggle: input.VisibilityToggle{Bind: state.Bind(visible)}}),
-			button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(visible))}, antgo.Text("Show / Hide")),
+			button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(visible)), Style: semantic.Style{"width": "80px"}},
+				element.New("span", element.Props{Class: "show-password"}, antgo.Text("Show")),
+				element.New("span", element.Props{Class: "hide-password"}, antgo.Text("Hide"))),
 		),
 		input.Password(input.PasswordProps{Props: input.Props{Placeholder: "disabled input password", Disabled: option.Some(true)}}))
 }

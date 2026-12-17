@@ -367,43 +367,56 @@ func CustomDropdownMenu(mux *http.ServeMux, app *antgo.App) (templ.Component, er
 		Item  string
 		Items []string
 	}
-	ref := form.NewRef("select-new-option", option.Some(draft{Items: []string{"jack", "lucy"}}))
-	var field func([]string) templ.Component
-	var submit event.Binding[form.Submit[draft]]
-	field = func(items []string) templ.Component {
-		return selectbox.New(selectbox.Props[*string]{
-			ID:          "select-custom-options",
-			Options:     options(items...),
-			Style:       width("300px"),
-			Placeholder: "custom dropdown render",
-		})
+	ref := form.NewRef("select-new-option", option.Some(draft{Items: []string{}}))
+	text := input.NewRef("select-add-name")
+	selected := state.New("select-custom-value", (*string)(nil))
+	control := selectbox.NewRef("select-extend")
+	choices := func(items []string) templ.Component {
+		var buttons []templ.Component
+		for _, name := range items {
+			// Focus is on the custom button. Blur closes the list only when the
+			// Select input owns focus, just as it does for a built-in option.
+			choose := event.Do[button.Click](
+				state.Set(selected, ptr(name)),
+				control.Focus(selectbox.FocusOptions{PreventScroll: true}),
+				control.Blur(),
+			)
+			buttons = append(buttons, button.New(button.Props{
+				Type: button.Text, Block: true, OnClick: choose,
+				Style: semantic.Style{"justify-content": "flex-start"},
+			}, antgo.Text(name)))
+		}
+		return antgo.Group(buttons...)
 	}
-	endpoint, err := event.NewEndpoint[form.Submit[draft]]("/actions/select-add-option", func(_ context.Context, e form.Submit[draft]) (event.Result, error) {
+	add, err := event.NewEndpoint[form.Submit[draft]]("/actions/select-add-option", func(_ context.Context, e form.Submit[draft]) (event.Result, error) {
 		items := e.Values.Items
 		name := strings.TrimSpace(e.Values.Item)
 		if name == "" {
-			name = fmt.Sprintf("New item %d", len(items)+1)
+			name = fmt.Sprintf("New item %d", len(items))
 		}
-		if !slices.Contains(items, name) {
+		if !slices.Contains(items, name) && name != "jack" && name != "lucy" {
 			items = append(items, name)
 		}
 		return event.Result{
-			Commands:  []event.Command{event.Send(ref.SetFieldsValue(draft{Items: items}))},
-			Fragments: []event.Fragment{event.Replace("custom-options", field(items))},
+			Commands:  []event.Command{event.Send(ref.SetFieldsValue(draft{Items: items})), event.Send(text.Focus())},
+			Fragments: []event.Fragment{event.Replace("select-extra-options", choices(items))},
 		}, nil
-	}, event.WithRegions("custom-options"))
+	}, event.WithRegions("select-extra-options"))
 	if err != nil {
 		return nil, err
 	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	submit = endpoint.Binding()
-	return column(antgo.Region("custom-options", field([]string{"jack", "lucy"})), form.New(form.Props[draft]{Ref: ref, Layout: "inline", OnFinish: submit},
-		form.Item(
-			form.ItemProps{Name: form.Path("Items"), Hidden: true},
-			selectbox.New(selectbox.Props[[]string]{Mode: selectbox.Tags}),
-		),
-		form.Item(form.ItemProps{Name: form.Path("Item")}, input.New(input.Props{Placeholder: "Please enter item"})),
-		button.New(button.Props{Type: button.Text, HTMLType: button.Submit}, antgo.Text("+ Add item")))), nil
+	mux.Handle(add.Path(), app.EventHandler(add))
+	popup := func(_ context.Context, info selectbox.PopupRenderInfo) (content.Node, error) {
+		editor := form.New(form.Props[draft]{Ref: ref, Layout: "inline", OnFinish: add.Binding(), Style: semantic.Style{"padding": "8px", "border-top": "1px solid var(--ant-color-border-secondary)"}},
+			form.Item(form.ItemProps{Name: form.Path("Items"), Hidden: true}, selectbox.New(selectbox.Props[[]string]{Mode: selectbox.Tags})),
+			form.Item(form.ItemProps{Name: form.Path("Item"), NoStyle: true}, input.New(input.Props{Ref: text, Placeholder: "Please enter item", Style: semantic.Style{"flex": "1", "min-width": "120px"}})),
+			button.New(button.Props{Type: button.Text, HTMLType: button.Submit}, antgo.Text("+ Add item")))
+		return content.View(element.New("div", element.Props{}, info.Origin(), antgo.Region("select-extra-options"), editor)), nil
+	}
+	return rendered(mux, app, "extend", selectbox.Props[*string]{
+		Options: options("jack", "lucy"), Bind: state.Bind(selected),
+		Placeholder: "custom dropdown render", Style: width("300px"),
+	}, selectbox.RendererConfig{Popup: popup})
 }
 
 // Demo: hide-selected

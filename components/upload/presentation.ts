@@ -435,15 +435,18 @@ export function createPresentation(options: Options) {
       }, row.gateAt - Date.now());
     return row;
   }
-  function update(row: Row) {
-    const plan = row.plan;
+  function paintMotion(row: Row) {
     const moving = row.motion.style();
     const declarations = [
       ...(moving.height === null ? [] : [`height:${moving.height}px;`]),
       ...(moving.opacity === null ? [] : [`opacity:${moving.opacity};`]),
     ].join("");
     row.style.write(`#${CSS.escape(row.node.id)}{${declarations}}`);
-    row.node.className = [plan.rootClass, ...row.motion.classes()].filter(Boolean).join(" ");
+    row.node.className = [row.plan.rootClass, ...row.motion.classes()].filter(Boolean).join(" ");
+  }
+  function update(row: Row) {
+    const plan = row.plan;
+    paintMotion(row);
     if (row.defaultReady) options.contents.setOrigin(row.uid, row.main);
     let body: Node;
     if (!Object.hasOwn(plan, "itemContent")) {
@@ -659,10 +662,9 @@ export function createPresentation(options: Options) {
       }
       list.className = String(plan.list.className ?? "");
       mark(list, "list");
-      const active = new Set<string>();
+      const active = new Set(plan.items.map((item) => item.uid));
       let cursor = list.firstElementChild;
       for (const item of plan.items) {
-        active.add(item.uid);
         let row = rows.get(item.uid);
         if (!row) {
           if (
@@ -674,6 +676,13 @@ export function createPresentation(options: Options) {
         }
         row.plan = item;
         row.motion.sync(true);
+        // Keep a leaving file in its slot until its height or width collapses.
+        while (
+          cursor instanceof HTMLElement &&
+          cursor.dataset.antgoUploadUid !== undefined &&
+          !active.has(cursor.dataset.antgoUploadUid)
+        )
+          cursor = cursor.nextElementSibling;
         if (row.node !== cursor) list.insertBefore(row.node, cursor);
         cursor = row.node.nextElementSibling;
         update(row);
@@ -683,7 +692,7 @@ export function createPresentation(options: Options) {
       for (const row of [...rows.values()]) {
         if (active.has(row.uid)) continue;
         row.motion.sync(false);
-        row.node.className = [row.plan.rootClass, ...row.motion.classes()].join(" ");
+        paintMotion(row);
         row.motion.afterPaint();
         if (!row.motion.displayed()) context.events.afterCommit(() => dispose(row));
       }

@@ -18,6 +18,7 @@ import (
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"time"
 )
@@ -120,27 +121,42 @@ func Element(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 
 // Demo: children
 func Children(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return timed(
-		mux,
-		app,
-		"skeleton-load",
-		3*time.Second,
-		func(loading bool, click event.Binding[button.Click]) templ.Component {
-			return flex.New(
-				flex.Props{Orientation: flex.Vertical, Gap: 16, Align: "start"},
-				skeleton.New(
-					skeleton.Props{Loading: option.Some(loading)},
-					element.New("h4", element.Props{}, antgo.Text("Ant Design, a design language")),
-					element.New(
-						"p",
-						element.Props{},
-						antgo.Text("We supply a series of design principles, practical patterns and high quality design resources (Sketch and Axure), to help people create their product prototypes beautifully and efficiently."),
-					),
-				),
-				button.New(button.Props{OnClick: click, Disabled: option.Some(loading)}, antgo.Text("Show Skeleton")),
-			)
-		},
-	)
+	const id = "skeleton-load"
+	loading := state.New(id+"-busy", false)
+	body := func() templ.Component {
+		return antgo.Group(
+			element.New("h4", element.Props{Style: semantic.Style{"margin-bottom": "16px"}}, antgo.Text("Ant Design, a design language")),
+			element.New("p", element.Props{}, antgo.Text("We supply a series of design principles, practical patterns and high quality design resources (Sketch and Axure), to help people create their product prototypes beautifully and efficiently.")),
+		)
+	}
+	result := func(active bool, content templ.Component) event.Result {
+		return event.Result{
+			Commands:  []event.Command{event.Send(state.Set(loading, active))},
+			Fragments: []event.Fragment{event.Replace(id, content)},
+		}
+	}
+	done, err := event.NewEndpoint[struct{}]("/actions/showcase/"+id+"-done", func(context.Context, struct{}) (event.Result, error) {
+		return result(false, body()), nil
+	}, event.WithRegions(id))
+	if err != nil {
+		return nil, err
+	}
+	mux.Handle(done.Path(), app.EventHandler(done))
+	start, err := event.NewEndpoint[button.Click]("/actions/showcase/"+id, func(context.Context, button.Click) (event.Result, error) {
+		timer := statistic.Timer(statistic.TimerProps{
+			Props: statistic.Props{Value: time.Now().Add(3 * time.Second).UnixMilli(), Style: semantic.Style{"display": "none"}},
+			Type:  statistic.CountDown, OnFinish: done.Binding(),
+		})
+		return result(true, antgo.Group(skeleton.New(skeleton.Props{}), timer)), nil
+	}, event.WithRegions(id))
+	if err != nil {
+		return nil, err
+	}
+	mux.Handle(start.Path(), app.EventHandler(start))
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: 16},
+		antgo.Region(id, body()),
+		button.New(button.Props{Style: semantic.Style{"align-self": "flex-start"}, OnClick: start.Binding(), DisabledWhen: state.Truth(loading)}, antgo.Text("Show Skeleton")),
+	), nil
 }
 
 // Demo: list
@@ -207,32 +223,6 @@ func StyleClass() templ.Component {
 			},
 		}),
 	)
-}
-
-func timed(mux *http.ServeMux, app *antgo.App, id string, duration time.Duration, render func(bool, event.Binding[button.Click]) templ.Component) (templ.Component, error) {
-	var start event.Binding[button.Click]
-	done, err := update(mux, app, id+"-done", id, func(struct{}) templ.Component { return render(false, start) })
-	if err != nil {
-		return nil, err
-	}
-	start, err = update(
-		mux,
-		app,
-		id,
-		id,
-		func(button.Click) templ.Component {
-			timer := statistic.Timer(statistic.TimerProps{
-				Props:    statistic.Props{Value: time.Now().Add(duration).UnixMilli(), Style: semantic.Style{"display": "none"}},
-				Type:     statistic.CountDown,
-				OnFinish: done,
-			})
-			return antgo.Group(render(true, start), timer)
-		},
-	)
-	if err != nil {
-		return nil, err
-	}
-	return antgo.Region(id, render(false, start)), nil
 }
 
 func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {

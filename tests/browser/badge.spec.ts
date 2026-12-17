@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, type Page, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { displayReference, engineCSS } from "./display-reference";
 
 type Health = { errors: string[]; pageErrors: string[] };
@@ -562,4 +563,27 @@ test("Badge count fragments retain both children through a public remount", asyn
   await expect(grouped.locator(":scope > *")).toHaveCount(2);
   await expect(owner.locator("sup")).toHaveCount(0);
   healthy(log);
+});
+
+test("Showcase Badge toggles counts in place and animates hidden indicators", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/badge?example=badge-demo-no-wrapper");
+  const sample = page.locator("#badge-demo-no-wrapper .demo-stage");
+  const badges = sample.locator(".ant-badge");
+  const toggle = sample.getByRole("switch");
+  const motion = await badges.nth(1).evaluateHandle((node) => {
+    const state = { node, leaving: false };
+    node.addEventListener("animationstart", (event) => {
+      if (event instanceof AnimationEvent && event.animationName.endsWith("badge-alone-out"))
+        state.leaving = true;
+    });
+    return state;
+  });
+  await toggle.click();
+  await expect
+    .poll(() => motion.evaluate((state) => state.leaving && state.node.isConnected))
+    .toBe(true);
+  await expect(badges).toHaveText(["0", "", "", ""]);
+  await toggle.click();
+  await expect(badges).toHaveText(["11", "25", "◷", "99+"]);
+  await healthy();
 });

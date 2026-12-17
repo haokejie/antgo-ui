@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { modalNativeFactory } from "./fixtures/modal-native";
 
 type Profile = "basic" | "semantic" | "lifecycle" | "responsive" | "portals";
@@ -798,4 +799,31 @@ test("Modal and Drawer hidden drafts and the active Tour step survive portal rec
     errors: [],
     csp: [],
   });
+});
+
+test("Showcase Modal keeps the same dialog during async confirmation and plays leave", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/modal?example=modal-demo-async");
+  await page.locator(".demo-stage .ant-btn").first().click();
+  const dialog = page.locator(".ant-modal");
+  await expect(dialog).toBeVisible();
+  const motion = await dialog.evaluateHandle((node) => {
+    const result = { node, leaving: false };
+    node.addEventListener("animationstart", (event) => {
+      if (
+        event instanceof AnimationEvent &&
+        event.target === node &&
+        event.animationName.endsWith("ZoomOut")
+      )
+        result.leaving = true;
+    });
+    return result;
+  });
+  await dialog.locator(".ant-modal-footer .ant-btn-primary").click();
+  await expect(dialog.locator(".ant-btn-loading")).toBeVisible();
+  expect(await motion.evaluate(({ node }) => node.isConnected)).toBe(true);
+  await expect(dialog).toBeHidden();
+  expect(await motion.evaluate(({ leaving }) => leaving)).toBe(true);
+  await healthy();
 });
