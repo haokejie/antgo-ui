@@ -291,7 +291,7 @@ test("custom plans read current real tokens, explicit component overrides and ac
   const latest = (await observed(page))
     .filter((item) => item.component === "Switch" && item.themeScope === "wave-lab")
     .at(-1);
-  // Fixed antd 6.6.7 getDesignToken dark + compact result (the seed is #7b2cbf).
+  // Fixed antd 6.7.4 getDesignToken dark + compact result (the seed is #7b2cbf).
   expect(latest?.token.colorPrimary).toBe("#6c28a5");
   expect(latest?.token.fontSize).toBe(16);
   expect(latest?.token.Switch).toEqual({ trackHeight: 40 });

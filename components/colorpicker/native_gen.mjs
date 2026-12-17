@@ -595,8 +595,14 @@ function panelSources(__h, context, locale, background) {
     };
     // ============================== Key ===============================
     const onKeyDelete = (index) => {
+      if (colorList.length <= 2) {
+        return;
+      }
       const nextColors = _toConsumableArray(colorList);
       nextColors.splice(index, 1);
+      if (activeIndex >= nextColors.length) {
+        onActive(nextColors.length - 1);
+      }
       const nextColor = new AggregationColor(nextColors);
       onChange(nextColor);
       onChangeComplete(nextColor);

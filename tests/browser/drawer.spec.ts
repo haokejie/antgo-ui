@@ -33,8 +33,8 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/drawer", "1.4.2"],
+    ["antd", "6.7.4"],
+    ["@rc-component/drawer", "1.4.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -808,5 +808,61 @@ test("Drawer force render, destroy and loading preserve real Go drafts through R
   await compare(page, oracle, "model", "model-loaded");
   await closeButton(page, oracle, "drawer-loading");
   await healthy(page, oracle, audit);
+  await oracle.close();
+});
+
+test("Drawer closes during enter, keeps destroyOnHidden content through leave and completes on the wrapper event", async ({
+  page,
+}) => {
+  const audit = await open(page, "model"),
+    oracle = await native(page, "model");
+  for (const side of [page, oracle]) {
+    const phases = await side.evaluate(async () => {
+      const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      const trigger = document.querySelector<HTMLButtonElement>("#drawer-destroyed-trigger");
+      if (!trigger) throw Error("missing Drawer trigger");
+      trigger.click();
+      const panel = () =>
+        document.querySelector<HTMLElement>(
+          ".drawer-destroyed-owner > .ant-drawer-content-wrapper",
+        );
+      const until = async (stage: RegExp) => {
+        const timeout = performance.now() + 3000;
+        while (performance.now() < timeout) {
+          const node = panel();
+          if (node && stage.test(node.className)) return node;
+          await frame();
+        }
+        throw Error(`missing Drawer motion ${stage} on ${panel()?.className}`);
+      };
+      const opening = await until(/-(?:appear|enter)-active/);
+      const close = opening.querySelector<HTMLButtonElement>(".ant-drawer-close");
+      if (!close) throw Error("missing Drawer close button");
+      const child = document.getElementById("drawer-destroyed-draft");
+      close.click();
+      const leaving = await until(/-leave-active/);
+      const retained = opening === leaving && !!child && leaving.contains(child);
+      const transitions = leaving
+        .getAnimations()
+        .filter((animation) => animation instanceof CSSTransition);
+      if (!transitions.length) throw Error("missing Drawer leave transitions");
+      const ended = new Promise<void>((resolve) => {
+        leaving.addEventListener("transitionend", (event) => {
+          if (event.target === leaving) resolve();
+        });
+      });
+      for (const transition of transitions) transition.finish();
+      await ended;
+      await frame();
+      await frame();
+      return { retained, removed: !leaving.isConnected };
+    });
+    expect(phases).toEqual({ retained: true, removed: true });
+    await expect(side.locator("#drawer-destroyed-draft")).toHaveCount(0);
+  }
+  await healthy(page, oracle, audit);
+  expect(
+    audit.ledger.filter((entry) => entry.name === "drawer-destroyed/after").map(normalize),
+  ).toEqual([{ name: "drawer-destroyed/after", data: false }]);
   await oracle.close();
 });

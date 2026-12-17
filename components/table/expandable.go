@@ -3,16 +3,19 @@ package table
 import (
 	"context"
 	"fmt"
+	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/internal/codec"
+	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
+	"io"
 )
 
 type FixedType string
@@ -44,6 +47,8 @@ type ExpandedRowsChange[K any] struct {
 	ExpandedRowKeys []K `json:"expandedRowKeys"`
 }
 type ExpandIconInfo[T any] struct {
+	// Type is "row" or "all".
+	Type                 string
 	Record               T
 	Expanded, Expandable bool
 	Index, Indent        int
@@ -52,6 +57,8 @@ type Expandable[T, K any] struct {
 	ExpandedRowKeys, DefaultExpandedRowKeys option.Value[[]K]
 	Bind                                    state.Binding[[]K]
 	DefaultExpandAllRows                    bool
+	ShowExpandAll                           bool
+	OnExpandAll                             event.Binding[bool]
 	ChildrenColumnName                      string
 	RowExpandable                           expr.Expression
 	ExpandedRowRender                       func(context.Context, T, int, int, bool) (content.Node, error)
@@ -63,6 +70,8 @@ type Expandable[T, K any] struct {
 	IndentSize       option.Value[float64]
 	ShowExpandColumn option.Value[bool]
 	ColumnTitle      content.Node
+	// RenderColumnTitle may adopt the expand-all control once.
+	RenderColumnTitle func(context.Context, content.Node) (content.Node, error)
 	// ColumnWidth accepts number|string. Fixed accepts bool or a FixedType constant.
 	ColumnWidth, Fixed   any
 	OnExpand             event.Binding[Expand[T]]
@@ -72,13 +81,14 @@ type expandableSource[T any] interface {
 	tableExpandable(context.Context) (map[string]any, error)
 	tableExpanded(context.Context, T, int, int, bool) (content.Node, error)
 	tableExpandTitle() content.Node
+	tableRenderExpandTitle(context.Context, content.Node) (content.Node, error)
 	tableCustomExpansion() bool
 	tableExpandedClass(T, int, int) string
 	tableExpandIcon(context.Context, ExpandIconInfo[T]) (content.Node, error)
 }
 
 func (e Expandable[T, K]) tableCustomExpansion() bool {
-	return e.ExpandedRowClassName != nil || e.ExpandIcon != nil
+	return e.ExpandedRowClassName != nil || e.ExpandIcon != nil || e.RenderColumnTitle != nil
 }
 func (e Expandable[T, K]) tableExpandedClass(row T, index, indent int) string {
 	if e.ExpandedRowClassName == nil {
@@ -93,6 +103,44 @@ func (e Expandable[T, K]) tableExpandIcon(ctx context.Context, info ExpandIconIn
 	return e.ExpandIcon(ctx, info)
 }
 func (e Expandable[T, K]) tableExpandTitle() content.Node { return e.ColumnTitle }
+func (e Expandable[T, K]) tableRenderExpandTitle(ctx context.Context, icon content.Node) (content.Node, error) {
+	if e.RenderColumnTitle != nil {
+		return e.RenderColumnTitle(ctx, icon)
+	}
+	return icon, nil
+}
+func prepareExpandTitle[T any](ctx context.Context, id string, components Components, expansion expandableSource[T], all *expandAllIcon) (templ.Component, error) {
+	if title := expansion.tableExpandTitle(); !title.IsNullish() {
+		return contents.Render(title, nil), nil
+	}
+	ctx = context.WithValue(control.WithoutField(ctx), roleKey{}, Role{Owner: id, Part: "expand-title"})
+	var icon content.Node
+	if all != nil {
+		adopted := false
+		icon = content.View(templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+			if adopted {
+				return fmt.Errorf("table: expand-all control must be rendered at most once")
+			}
+			adopted = true
+			var body templ.Component
+			if components.ExpandIcon != nil {
+				node, err := components.ExpandIcon(ctx, ExpandIconInfo[any]{Type: "all", Expanded: all.AriaExpanded, Expandable: all.Expandable})
+				if err != nil {
+					return err
+				}
+				if node.IsSet() {
+					body = contents.Render(node, nil)
+				}
+			}
+			return expandAllTemplate(*all, body).Render(ctx, w)
+		}))
+	}
+	title, err := expansion.tableRenderExpandTitle(ctx, icon)
+	if err != nil {
+		return nil, err
+	}
+	return contents.Render(title, nil), nil
+}
 func (e Expandable[T, K]) tableExpanded(ctx context.Context, row T, index, indent int, expanded bool) (content.Node, error) {
 	if e.ExpandedRowRender == nil {
 		return content.Node{}, fmt.Errorf("table: missing expanded row renderer")
@@ -100,6 +148,9 @@ func (e Expandable[T, K]) tableExpanded(ctx context.Context, row T, index, inden
 	return e.ExpandedRowRender(ctx, row, index, indent, expanded)
 }
 func (e Expandable[T, K]) tableExpandable(ctx context.Context) (map[string]any, error) {
+	if e.RenderColumnTitle != nil && e.ColumnTitle.IsSet() {
+		return nil, fmt.Errorf("table: ColumnTitle and RenderColumnTitle are mutually exclusive")
+	}
 	if e.Bind.IsSet() && (e.ExpandedRowKeys.IsSet() || e.DefaultExpandedRowKeys.IsSet()) || e.ExpandedRowKeys.IsSet() && e.DefaultExpandedRowKeys.IsSet() {
 		return nil, fmt.Errorf("table: expanded keys Value/Default/Bind are mutually exclusive")
 	}
@@ -134,6 +185,9 @@ func (e Expandable[T, K]) tableExpandable(ctx context.Context) (map[string]any, 
 		keys = v
 	}
 	out := map[string]any{"keys": keys, "codec": model, "controlled": controlled, "defaultExpandAllRows": e.DefaultExpandAllRows, "childrenColumnName": e.ChildrenColumnName, "expandedRowRender": e.ExpandedRowRender != nil, "expandRowByClick": e.ExpandRowByClick}
+	if e.ShowExpandAll {
+		out["showExpandAll"] = true
+	}
 	if e.ForceRender {
 		out["forceRender"] = true
 	}
@@ -175,6 +229,11 @@ func (e Expandable[T, K]) tableExpandable(ctx context.Context) (map[string]any, 
 		return nil, err
 	} else if p != nil {
 		out["rowExpandable"] = p
+	}
+	if b, err := control.Event(ctx, e.OnExpandAll); err != nil {
+		return nil, err
+	} else if b != nil {
+		out["onExpandAll"] = b
 	}
 	if b, err := control.Event(ctx, e.OnExpand); err != nil {
 		return nil, err

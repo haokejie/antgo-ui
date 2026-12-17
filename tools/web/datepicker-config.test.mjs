@@ -54,6 +54,7 @@ test("DatePicker Provider retains eleven parts, inherited absence and whole-obje
       styles: parts.map((part) => ({ part, properties: { opacity: "0.7" } })),
     }),
     variant: "filled",
+    suffix: { kind: "ref", ref: contentRef },
     suffixIcon: { kind: "ref", ref: contentRef },
     clearIcon: { kind: "text", text: "Legacy clear" },
     allowClear: {
@@ -61,6 +62,8 @@ test("DatePicker Provider retains eleven parts, inherited absence and whole-obje
       object: true,
       icon: { kind: "ref", ref: contentRef },
       disabled: false,
+      label: "Reset",
+      tabIndex: -1,
     },
   };
   const parent = configuration.resolveConfiguration(
@@ -110,7 +113,7 @@ test("DatePicker Provider preserves absent, null, false and empty-text icon pres
     const defaults = {
       semantic: semantic(),
       variant: "",
-      ...(icon ? { suffixIcon: icon, clearIcon: icon } : {}),
+      ...(icon ? { suffix: icon, suffixIcon: icon, clearIcon: icon } : {}),
     };
     assert.deepEqual(configuration.configuration({ datePicker: defaults }).datePicker, defaults);
   }
@@ -126,6 +129,10 @@ test("DatePicker Provider rejects invalid semantic capabilities and malformed cl
     { semantic: semantic(), variant: "invalid" },
     {
       semantic: semantic(),
+      suffix: { kind: "ref", ref: { ...contentRef, registry: "b".repeat(64) } },
+    },
+    {
+      semantic: semantic(),
       suffixIcon: { kind: "ref", ref: { ...contentRef, registry: "b".repeat(64) } },
     },
     {
@@ -135,6 +142,8 @@ test("DatePicker Provider rejects invalid semantic capabilities and malformed cl
     { semantic: semantic(), allowClear: { enabled: false, object: true } },
     { semantic: semantic(), allowClear: { enabled: true, object: false, disabled: false } },
     { semantic: semantic(), allowClear: { enabled: true, object: true, disabled: null } },
+    { semantic: semantic(), allowClear: { enabled: true, object: false, label: "" } },
+    { semantic: semantic(), allowClear: { enabled: true, object: false, tabIndex: 0 } },
     {
       semantic: semantic(),
       allowClear: {

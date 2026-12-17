@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 Tag style/index.ts and hooks/useColor.ts. MIT.
+// Ant Design 6.7.4 Tag style/index.ts and hooks/useColor.ts. MIT.
 import { FastColor } from '@ant-design/fast-color';
 export const prepareComponentToken = (token) => {
  const color = new FastColor(token.colorBgSolid);

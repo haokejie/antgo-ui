@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/alertstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
+	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -246,10 +247,8 @@ func New(props Props) templ.Component {
 			}
 		}
 		if p.Variant == "" {
-			p.Variant = defaults.Variant
-			if p.Variant == "" {
-				p.Variant = Outlined
-			}
+			value, _ := variantcontext.Supported(ctx, string(defaults.Variant), settings.Variant, "outlined", "filled")
+			p.Variant = Variant(value)
 		}
 		show := p.ShowIcon.Or(p.Banner)
 		if p.ShowIcon.IsNull() {

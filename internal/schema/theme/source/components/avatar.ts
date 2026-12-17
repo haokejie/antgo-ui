@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/avatar/style and Avatar size-style order, MIT.
+// Ant Design 6.7.4 components/avatar/style and Avatar size-style order, MIT.
 export const prepareComponentToken = token => ({
  containerSize:token.controlHeight,containerSizeLG:token.controlHeightLG,containerSizeSM:token.controlHeightSM,
  textFontSize:token.fontSize,textFontSizeLG:token.fontSize,textFontSizeSM:token.fontSize,

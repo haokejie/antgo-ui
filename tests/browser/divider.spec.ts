@@ -38,7 +38,7 @@ test("Divider explicit static styles serve zero-runtime without activating its h
   const errors = await open(page);
   const root = page.locator("#divider-static-sample");
   await expect(root).toHaveCSS("display", "flex");
-  await expect(root).not.toHaveClass(/css-(?:dev-only-do-not-override-)?eofgey/);
+  await expect(root).not.toHaveClass(/css-(?:dev-only-do-not-override-)?13xtzji/);
   const resources = await page.evaluate(() => {
     const config = JSON.parse(document.getElementById("antgo-config")?.textContent ?? "{}");
     return config.resources;

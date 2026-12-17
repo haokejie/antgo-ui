@@ -35,8 +35,8 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/pagination", "1.4.0"],
+    ["antd", "6.7.4"],
+    ["@rc-component/pagination", "1.7.0"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -56,12 +56,12 @@ function nativeBundle() {
       contents: `
 import React from'react';import{createRoot}from'react-dom/client';import{flushSync}from'react-dom';import{Pagination,ConfigProvider,Input,Button}from'antd';import zhCN from'antd/locale/zh_CN';
 const h=React.createElement,events=[];let refresh,remove;
-const log=(name,current,pageSize)=>events.push({name,data:{current,pageSize}}),change=(...args)=>log('change',...args),size=(...args)=>log('size',...args);
+const log=(name,current,pageSize,info)=>events.push({name,data:{current,pageSize,...info}}),change=(...args)=>log('change',...args),size=(...args)=>log('size',...args);
 function View({profile}){const[current,setCurrent]=React.useState(2),[pageSize,setSize]=React.useState(10),[updated,setUpdated]=React.useState(false),[renderCurrent,setRenderCurrent]=React.useState(1),[alive,setAlive]=React.useState(true);refresh=()=>setUpdated(true);remove=()=>setAlive(false);let body;
 if(profile==='basic')body=[h(Pagination,{key:'default','data-testid':'pagination-basic',total:240,defaultCurrent:6,showSizeChanger:false,onChange:change,classNames:{root:'local-root',item:'local-item'},styles:{root:{letterSpacing:'0.2px'},item:{borderRadius:'6px'}}}),h(Pagination,{key:'locked','data-testid':'pagination-locked',total:90,current:4,showSizeChanger:false,size:'small',onChange:change})];
-else if(profile==='model')body=[h('div',{id:'pagination-model-region',key:'region'},h(Pagination,{'data-testid':'pagination-model',key:'pager',current,pageSize,total:updated?65:245,showSizeChanger:{id:'pagination-model-size'},pageSizeOptions:updated?[50,20,10]:[10,20,50],onShowSizeChange:size,onChange:(c,s)=>{change(c,s);setCurrent(c);setSize(s);},'data-version':updated?'refresh':'initial'}),h(Input,{id:'pagination-model-draft',key:'draft',defaultValue:'draft',style:{width:'140px'}})),h(Button,{id:'pagination-model-refresh',key:'refresh',onClick:()=>setUpdated(true)},'Refresh')];
+else if(profile==='model')body=[h('div',{id:'pagination-model-region',key:'region'},h(Pagination,{'data-testid':'pagination-model',key:'pager',current,pageSize,total:updated?65:245,showSizeChanger:{id:'pagination-model-size'},pageSizeOptions:updated?[50,20,10]:[10,20,50],onShowSizeChange:size,onChange:(c,s,info)=>{change(c,s,info);setCurrent(c);setSize(s);},'data-version':updated?'refresh':'initial'}),h(Input,{id:'pagination-model-draft',key:'draft',defaultValue:'draft',style:{width:'140px'}})),h(Button,{id:'pagination-model-refresh',key:'refresh',onClick:()=>setUpdated(true)},'Refresh')];
 else if(profile==='keyboard')body=[h(Pagination,{key:'quick','data-testid':'pagination-quick',total:150,defaultCurrent:3,showSizeChanger:false,showQuickJumper:{goButton:'Go'},onChange:change}),h(Pagination,{key:'simple','data-testid':'pagination-simple',total:150,defaultCurrent:2,showSizeChanger:false,simple:true,onChange:change})];
-else body=[h('div',{id:'pagination-renderer-region',key:'region'},alive?h('div',{id:'pagination-renderer-render',style:{display:'contents'}},h(Pagination,{'data-testid':'pagination-renderer',total:95,current:renderCurrent,showSizeChanger:false,onChange:(c,s)=>{change(c,s);setRenderCurrent(c);},itemRender:(p,type,original)=>type==='page'?h('a',{rel:'nofollow'},h('span',{className:'render-page'},String(p))):original,showTotal:(total,range)=>h(React.Fragment,null,h('span',{className:'render-range'},range[0]+'-'+range[1]+' / '+total),h(Input,{id:'pagination-renderer-input',key:'renderer-draft',defaultValue:'Go draft',style:{width:'90px'}}))})):'removed'),h(Button,{key:'remove',id:'pagination-renderer-remove',onClick:()=>setAlive(false)},'Remove')];
+else body=[h('div',{id:'pagination-renderer-region',key:'region'},alive?h('div',{id:'pagination-renderer-render',style:{display:'contents'}},h(Pagination,{'data-testid':'pagination-renderer',total:95,current:renderCurrent,showSizeChanger:false,onChange:(c,s,info)=>{change(c,s,info);setRenderCurrent(c);},itemRender:(p,type,original)=>type==='page'?h('a',{rel:'nofollow'},h('span',{className:'render-page'},String(p))):original,showTotal:(total,range)=>h(React.Fragment,null,h('span',{className:'render-range'},range[0]+'-'+range[1]+' / '+total),h(Input,{id:'pagination-renderer-input',key:'renderer-draft',defaultValue:'Go draft',style:{width:'90px'}}))})):'removed'),h(Button,{key:'remove',id:'pagination-renderer-remove',onClick:()=>setAlive(false)},'Remove')];
 return h(ConfigProvider,{locale:zhCN,direction:profile==='keyboard'?'rtl':'ltr',theme:{hashed:false,cssVar:{prefix:'ant',key:'pagination-audit'}}},...body);}
 window.paginationOracle={events,mount(profile,env){document.documentElement.lang=env.lang;for(const[n,v]of Object.entries(env.bodyCSS))document.body.style.setProperty(n,v);const host=document.getElementById('holder');for(const[n,v]of Object.entries(env.css))host.style.setProperty(n,v);for(const[n,v]of Object.entries({position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'}))host.style.setProperty(n,v);flushSync(()=>createRoot(host).render(h(View,{profile})));},refresh(){flushSync(()=>refresh());},remove(){flushSync(()=>remove());}};
 `,
@@ -727,7 +727,7 @@ test("Pagination Go Query renderer preserves logical child state and cleans its 
     if (side === oracle.page) await remember(side, "pagination-renderer-input");
     // A programmatic page command preserves the focused child as the Query baseline.
     await root(side, "pagination-renderer")
-      .locator(".ant-pagination-item-2")
+      .locator(".ant-pagination-item-2 > a")
       .dispatchEvent("click");
   }
   await expect(root(page, "pagination-renderer").locator(".render-range")).toHaveText("11-20 / 95");
@@ -801,21 +801,21 @@ test("Pagination returning to the rendered page rejects a delayed query and acce
   const pager = root(page, "pagination-renderer");
   const editor = page.locator("#pagination-renderer-input");
   await editor.fill("saved draft");
-  await pager.locator(".ant-pagination-item-2").dispatchEvent("click");
+  await pager.locator(".ant-pagination-item-2 > a").dispatchEvent("click");
   type GateWindow = Window & {
     pageGate: { pending: boolean; aborted: boolean; received: number; release: () => void };
   };
   await expect
     .poll(() => page.evaluate(() => (window as unknown as GateWindow).pageGate.pending))
     .toBe(true);
-  await pager.locator(".ant-pagination-item-1").dispatchEvent("click");
+  await pager.locator(".ant-pagination-item-1 > a").dispatchEvent("click");
   await page.evaluate(() => (window as unknown as GateWindow).pageGate.release());
   await expect
     .poll(() => page.evaluate(() => (window as unknown as GateWindow).pageGate.aborted))
     .toBe(true);
   await expect(pager).not.toHaveAttribute("aria-busy", "true");
   await expect(pager.locator(".render-range")).toHaveText("1-10 / 95");
-  await pager.locator(".ant-pagination-item-3").dispatchEvent("click");
+  await pager.locator(".ant-pagination-item-3 > a").dispatchEvent("click");
   await expect(pager.locator(".render-range")).toHaveText("21-30 / 95");
   await expect(editor).toHaveValue("saved draft");
   await expect(editor).toBeFocused();

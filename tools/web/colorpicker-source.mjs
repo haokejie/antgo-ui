@@ -70,9 +70,9 @@ if (process.argv.includes("--types-only")) process.exit(0);
 const require = createRequire(import.meta.url),
   modules = path.join(root, "tools/web/node_modules");
 for (const [name, version] of [
-  ["antd", "6.6.7"],
+  ["antd", "6.7.4"],
   ["@rc-component/color-picker", "3.1.1"],
-  ["@rc-component/util", "1.14.0"],
+  ["@rc-component/util", "1.14.1"],
 ])
   assert.equal(
     JSON.parse(await readFile(path.join(modules, name, "package.json"), "utf8")).version,

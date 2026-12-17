@@ -1,5 +1,7 @@
 package inputnumber
 
+import "strconv"
+
 templ rootTemplate(v view) {
  <div id={v.RootID} class={v.Class} data-antgo-component="inputnumber" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-caller={v.Base} data-antgo-css-var-user={v.Base} data-antgo-token-consumer="InputNumber" data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-inputnumber-input={v.ID} data-antgo-inputnumber-aria-now-override={boolText(v.AriaNowOverride)} data-antgo-inputnumber-baseclass={v.Base} data-antgo-semantic-owner={v.RootID} data-antgo-semantic-state={v.Semantics.Key} data-antgo-semantic-part="root" data-antgo-semantic-part-owner={v.RootID} data-antgo-reset="false" {v.RootAttrs...} {v.FieldRoot...}>@v.Body</div><template data-antgo-inputnumber-actions={v.RootID}>@v.Inactive</template>
 }
@@ -18,4 +20,8 @@ templ actionTemplate(v view,direction string,disabled bool,body templ.Component)
 
 templ feedbackTemplate(owner,initial string,body templ.Component) {
  <span data-antgo-part="form-feedback" data-antgo-feedback-owner={owner} aria-hidden="true" inert hidden?={initial==""}>@body</span>
+}
+
+templ clearTemplate(v view, label string, tab *int, hidden, hasSuffix bool, icon templ.Component) {
+ <button type="button" aria-label={label} if tab!=nil {tabindex={strconv.Itoa(*tab)}} disabled?={hidden} data-antgo-inputnumber-clear={v.RootID} data-antgo-semantic-part="clear" data-antgo-semantic-part-owner={v.RootID} class={v.Prefix+"-clear-icon",templ.KV(v.Prefix+"-clear-icon-hidden",hidden),templ.KV(v.Prefix+"-clear-icon-has-suffix",hasSuffix),v.Semantics.ClassNames["clear"]}>@icon</button>
 }

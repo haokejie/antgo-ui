@@ -82,7 +82,7 @@ func validateFormPresentation(d *protocol.FormPresentationDefaults) error {
 	if err := semanticstyles.ValidateDefaults(&d.Semantic, FormParts...); err != nil {
 		return err
 	}
-	if d.LabelAlign != nil && *d.LabelAlign != "left" && *d.LabelAlign != "right" {
+	if d.LabelAlign != nil && *d.LabelAlign != "left" && *d.LabelAlign != "right" && *d.LabelAlign != "start" && *d.LabelAlign != "end" {
 		return fmt.Errorf("form: invalid LabelAlign")
 	}
 	if d.RequiredMark != nil && !slices.Contains([]string{"required", "hidden", "optional"}, *d.RequiredMark) {

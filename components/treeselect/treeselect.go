@@ -80,6 +80,9 @@ type view struct {
 
 func clone[T any](p Props[T]) Props[T] {
 	p.TreeData = freezeNodes(p.TreeData)
+	if clear, ok := p.AllowClear.(*ClearOptions); ok && clear != nil {
+		p.AllowClear = *clear
+	}
 	p.Attrs = maps.Clone(p.Attrs)
 	p.Style = maps.Clone(p.Style)
 	p.PopupStyle = maps.Clone(p.PopupStyle)
@@ -277,10 +280,6 @@ func build[T any](frozen Props[T]) templ.Component {
 		if e != nil {
 			return e
 		}
-		hookTreePrefix, e := config.Prefix(ctx, "select-tree", p.PrefixCls)
-		if e != nil {
-			return e
-		}
 		treePrefix := selectPrefix + "-tree"
 		fields, e := p.FieldNames.resolved()
 		if e != nil {
@@ -382,7 +381,7 @@ func build[T any](frozen Props[T]) templ.Component {
 		disabled := p.Disabled.Or(settings.ComponentDisabled)
 		variant := variantcontext.Resolve(ctx, p.Variant, p.Bordered, defaults.Variant, settings.Variant)
 		status := p.Status
-		if status == "" {
+		if status == "" && !p.HasStatus {
 			if s := control.CurrentStatus(ctx); s != nil {
 				status = s.Initial
 			}
@@ -399,7 +398,7 @@ func build[T any](frozen Props[T]) templ.Component {
 		}
 		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
 		zeroRuntime := resolved.Effective.ZeroRuntime.Or(false)
-		wire := protocol.TreeSelectConfig{BaseRoot: inputID + "-root", TreeRoot: id + "-tree-root", Prefix: prefix, SelectPrefix: selectPrefix, TreePrefix: treePrefix, HookTreePrefix: hookTreePrefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, RootClass: p.RootClass, CallerClass: p.Class, Rtl: settings.Direction == config.RTL, ZeroRuntime: zeroRuntime, TreeData: data.Records, FieldNames: fields, ValueCodec: valueCodec, Controlled: controlled, Binding: binding, Multiple: p.Multiple, TreeCheckStrictly: p.TreeCheckStrictly, LabelInValue: p.LabelInValue, Expanded: keyWire("expanded", expanded), Loaded: keyWire("loaded", loaded), TreeDefaultExpandAll: p.TreeDefaultExpandAll, Disabled: disabled, DisabledWhen: condition, Search: search, SearchControlled: searchSet, SearchBinding: searchBinding, OpenControlled: openSet, OpenBinding: openBinding, ListHeight: p.ListHeight.Or(256), Semantics: semantics, Sources: []protocol.TreeSelectSource{}}
+		wire := protocol.TreeSelectConfig{BaseRoot: inputID + "-root", TreeRoot: id + "-tree-root", Prefix: prefix, SelectPrefix: selectPrefix, TreePrefix: treePrefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, RootClass: p.RootClass, CallerClass: templ.Classes(defaults.Class, p.Class).String(), Rtl: settings.Direction == config.RTL, ZeroRuntime: zeroRuntime, TreeData: data.Records, FieldNames: fields, ValueCodec: valueCodec, Controlled: controlled, Binding: binding, Multiple: p.Multiple, TreeCheckStrictly: p.TreeCheckStrictly, LabelInValue: p.LabelInValue, Expanded: keyWire("expanded", expanded), Loaded: keyWire("loaded", loaded), TreeDefaultExpandAll: p.TreeDefaultExpandAll, Disabled: disabled, DisabledWhen: condition, Search: search, SearchControlled: searchSet, SearchBinding: searchBinding, OpenControlled: openSet, OpenBinding: openBinding, ListHeight: p.ListHeight.Or(256), Semantics: semantics, Sources: []protocol.TreeSelectSource{}}
 		if controlled {
 			wire.Value = raw
 		} else {
@@ -582,7 +581,7 @@ func build[T any](frozen Props[T]) templ.Component {
 		}
 		v.Config = string(encoded)
 		if !zeroRuntime && render.FragmentID(ctx) == "" {
-			if e = scope.RegisterSharedStyle(treeselectstyles.IDWithIcon(prefix, hookTreePrefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), treeselectstyles.CSSWithIcon(prefix, hookTreePrefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+			if e = scope.RegisterSharedStyle(treeselectstyles.IDWithIcon(prefix, treePrefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), treeselectstyles.CSSWithIcon(prefix, treePrefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
 				return e
 			}
 		}
@@ -616,7 +615,7 @@ func build[T any](frozen Props[T]) templ.Component {
 				return e
 			}
 		}
-		child := selectbox.Props[value.Value]{ID: inputID, Key: p.Key, Class: p.Class, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Attrs: p.Attrs, Disabled: option.Some(disabled), DisabledWhen: p.DisabledWhen, AllowClear: p.AllowClear, ClearIcon: p.ClearIcon, Prefix: p.Prefix, SuffixIcon: p.SuffixIcon, LoadingIcon: p.LoadingIcon, SearchIcon: p.SearchIcon, RemoveIcon: p.RemoveIcon, NotFoundContent: content.Null(), ShowArrow: p.ShowArrow, Open: p.Open, DefaultOpen: p.DefaultOpen, PopupContainer: p.PopupContainer, PopupClassName: p.PopupClassName, Placement: p.Placement, MaxTagCount: p.MaxTagCount, MaxTagTextLength: p.MaxTagTextLength, MaxTagPlaceholder: p.MaxTagPlaceholder, Placeholder: p.Placeholder, Size: p.Size, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, AutoFocus: p.AutoFocus, OnFocus: p.OnFocus, OnBlur: p.OnBlur, OnInputKeyDown: p.OnInputKeyDown, Events: p.Events}
+		child := selectbox.Props[value.Value]{ID: inputID, Key: p.Key, Class: wire.CallerClass, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Attrs: p.Attrs, Disabled: option.Some(disabled), DisabledWhen: p.DisabledWhen, AllowClear: p.AllowClear, ClearIcon: p.ClearIcon, Prefix: p.Prefix, Suffix: p.Suffix, SuffixIcon: p.SuffixIcon, LoadingIcon: p.LoadingIcon, SearchIcon: p.SearchIcon, RemoveIcon: p.RemoveIcon, NotFoundContent: content.Null(), ShowArrow: p.ShowArrow, Open: p.Open, DefaultOpen: p.DefaultOpen, PopupContainer: p.PopupContainer, PopupClassName: p.PopupClassName, Placement: p.Placement, MaxTagCount: p.MaxTagCount, MaxTagTextLength: p.MaxTagTextLength, MaxTagPlaceholder: p.MaxTagPlaceholder, Placeholder: p.Placeholder, Size: p.Size, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, HasStatus: p.HasStatus, AutoFocus: p.AutoFocus, OnFocus: p.OnFocus, OnBlur: p.OnBlur, OnInputKeyDown: p.OnInputKeyDown, Events: p.Events}
 		if openSet {
 			child.Open = option.Some(openValue)
 		}

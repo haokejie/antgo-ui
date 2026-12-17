@@ -341,7 +341,7 @@ export const mountWithStyle = (
             source.index < 0 ||
             !meta ||
             source.custom ||
-            meta.iconTruthy ||
+            meta.iconRenderable ||
             scene.type === "dot" ||
             scene.type === "inline"
           )
@@ -444,11 +444,7 @@ export const mountWithStyle = (
                 meta.onClick,
                 domSnapshot(source.root, event),
               );
-            if (!hasChange) {
-              context.report(new TypeError("onClick is not a function"));
-              return;
-            }
-            if (next === previous) return;
+            if (!hasChange || next === previous) return;
             try {
               if (config.binding)
                 context.models.write(config.binding, storedValue(config.valueCodec, next));
@@ -462,7 +458,8 @@ export const mountWithStyle = (
         source.root.addEventListener(
           "keydown",
           (event) => {
-            if (event.key !== "Enter" && event.key !== " ") return;
+            if (event.target !== source.root || (event.key !== "Enter" && event.key !== " "))
+              return;
             event.preventDefault();
             source.root.click();
           },

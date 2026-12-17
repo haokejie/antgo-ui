@@ -140,7 +140,7 @@ func TestSSRPresentationSlotsPreserveFalsyAndSingleRenderSources(t *testing.T) {
 	if removeCalls != 1 {
 		t.Fatalf("remove prepared %d times", removeCalls)
 	}
-	if strings.Contains(body, `data-antgo-part="select-prefix"`) || !strings.Contains(body, `data-antgo-select-slot-source="remove"`) {
+	if !strings.Contains(body, `data-antgo-part="select-prefix"`) || !strings.Contains(body, `data-antgo-select-slot-source="remove"`) {
 		t.Fatal(body)
 	}
 	config := selectConfig(t, body)
@@ -159,8 +159,8 @@ func TestSSRPresentationSlotsPreserveFalsyAndSingleRenderSources(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(body, `data-antgo-part="select-suffix"`) {
-		t.Fatal("false suffix retains its Fragment Affix")
+	if strings.Contains(body, `data-antgo-part="select-suffix"`) {
+		t.Fatal("false suffix without showArrow should not render an Affix")
 	}
 	_, _, err = renderSelect(t, selectbox.New(selectbox.Props[[]string]{ID: "repeat-id", Mode: selectbox.Multiple, DefaultValue: option.Some([]string{"a", "b"}), RemoveIcon: content.View(templ.Raw(`<b id="repeated-remove">remove</b>`))}))
 	if err == nil {

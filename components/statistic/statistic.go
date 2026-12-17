@@ -26,6 +26,7 @@ import (
 	"math"
 	"reflect"
 	"slices"
+	"strconv"
 	"time"
 )
 
@@ -115,7 +116,10 @@ func valueText(v any) string {
 	if n == 0 {
 		return "0"
 	}
-	return themeengine.NumberString(n)
+	if math.IsInf(n, 0) || math.IsNaN(n) {
+		return themeengine.NumberString(n)
+	}
+	return strconv.FormatFloat(n, 'f', -1, 64)
 }
 
 func formatter(p Props) (Formatter, error) {

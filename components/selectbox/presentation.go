@@ -28,45 +28,76 @@ type TagCount string
 const Responsive TagCount = "responsive"
 
 // ClearOptions is the native boolean/object alternative to AllowClear.
-// An empty object enables clearing and uses the rc-select text fallback icon.
+// An empty object enables clearing and inherits the provider's fields.
 type ClearOptions = config.SelectClearOptions
 type clearValue struct {
-	enabled, object bool
-	icon            content.Node
-	label           string
+	enabled  bool
+	icon     content.Node
+	label    string
+	tabIndex *int
 }
 
-func normalizeClear(value any, legacy content.Node) (clearValue, error) {
-	result := clearValue{label: "Clear"}
+func clearOptions(value any) (*ClearOptions, bool, error) {
 	switch v := value.(type) {
 	case nil:
-		return result, nil
+		return nil, false, nil
 	case bool:
-		result.enabled = v
+		return nil, v, nil
 	case ClearOptions:
-		result.enabled, result.object, result.icon = true, true, v.ClearIcon
-		if label, ok := v.Label.Get(); ok {
-			result.label = label
+		if v.Disabled.IsNull() || v.TabIndex.IsNull() {
+			return nil, false, fmt.Errorf("selectbox: clear disabled and tabIndex cannot be null")
 		}
-		// Native label ?? 'Clear' treats explicit null as default.
+		return &v, true, nil
 	case *ClearOptions:
 		if v == nil {
-			return result, nil
+			return nil, false, nil
 		}
-		return normalizeClear(*v, legacy)
+		return clearOptions(*v)
 	default:
-		return result, fmt.Errorf("selectbox: AllowClear requires bool or ClearOptions")
+		return nil, false, fmt.Errorf("selectbox: AllowClear requires bool or ClearOptions")
 	}
-	if !result.object {
-		result.icon = legacy
-		if !result.icon.IsSet() {
-			result.icon = content.View(icons.Builtin("close-circle", nil))
+}
+
+// Select, Cascader and TreeSelect share the same BaseSelect button. Each
+// component supplies its own defaults, including the two legacy icon props.
+func normalizeClear(local, provider any, legacy, providerIcon content.Node, label string) (clearValue, error) {
+	own, enabled, err := clearOptions(local)
+	if err != nil {
+		return clearValue{}, err
+	}
+	base, inherited, err := clearOptions(provider)
+	if err != nil {
+		return clearValue{}, err
+	}
+	if pointer, ok := local.(*ClearOptions); local == nil || ok && pointer == nil {
+		enabled = inherited
+	}
+	out := clearValue{enabled: enabled, label: label, icon: providerIcon}
+	disabled := false
+	for _, cfg := range []*ClearOptions{base, own} {
+		if cfg == nil {
+			continue
 		}
+		if cfg.ClearIcon.IsSet() {
+			out.icon = cfg.ClearIcon
+		}
+		if v, ok := cfg.TabIndex.Get(); ok {
+			out.tabIndex = &v
+		}
+		disabled = cfg.Disabled.Or(disabled)
+		out.label = cfg.Label.Or(out.label)
 	}
-	if !result.icon.Truthy() {
-		result.icon = content.Text("×")
+	out.enabled = enabled && !disabled
+	if legacy.IsSet() && (own == nil || !own.ClearIcon.IsSet()) {
+		out.icon = legacy
 	}
-	return result, result.icon.Validate()
+	if !out.icon.IsSet() {
+		out.icon = content.View(icons.Builtin("close-circle", nil))
+	}
+	if !out.icon.Renderable() {
+		out.icon = content.Text("×")
+	}
+	return out, out.icon.Validate()
 }
 
 func finiteNumber(value any) (json.RawMessage, error) {
@@ -278,10 +309,11 @@ func presentationHasID(body string) bool {
 	return false
 }
 
-func preparePresentation(ctx context.Context, scope *render.Scope, owner string, nodes map[string]content.Node, active map[string]int) (presentationValue, error) {
+func preparePresentation(ctx context.Context, scope *render.Scope, owner string, nodes map[string]content.Node, active map[string]int, extraSlots []string) (presentationValue, error) {
 	result := presentationValue{Slots: map[string]protocol.SelectSlot{}, Bodies: map[string]templ.Component{}}
 	// A stable order also keeps automatic child IDs deterministic.
-	for _, key := range []string{"prefix", "suffix", "loading", "search", "clear", "remove", "selected", "empty", "rest", "down", "placeholder"} {
+	keys := []string{"prefix", "suffix", "loading", "search", "clear", "remove", "selected", "empty", "rest", "down", "placeholder"}
+	for _, key := range append(keys, extraSlots...) {
 		node := nodes[key]
 		if err := node.Validate(); err != nil {
 			return result, err
@@ -333,10 +365,10 @@ func preparePresentation(ctx context.Context, scope *render.Scope, owner string,
 }
 func defaultPresentation(ctx context.Context, prefix, suffix, loading, search, remove, selected, notFound, rest content.Node, multiple bool) (map[string]content.Node, error) {
 	if !loading.IsSet() {
-		loading = content.View(icons.Icon("loading", nil, icons.Loading(nil)))
+		loading = content.View(icons.Icon("loading", templ.Attributes{"aria-hidden": "true"}, icons.Loading(nil)))
 	}
 	if !search.IsSet() {
-		search = content.View(icons.Builtin("search", nil))
+		search = content.View(icons.Builtin("search", templ.Attributes{"aria-hidden": "true"}))
 	}
 	if !remove.IsSet() {
 		remove = content.View(icons.Builtin("close", nil))

@@ -258,3 +258,29 @@ test("Message restores the live Input if a same-key Renderer replacement fails",
   await expect(page.locator("[data-message-version]")).toHaveText("服务端版本：二");
   expect(await draft.evaluate((node, previous) => node === previous, original)).toBe(true);
 });
+
+test("Message immediately destroying the first static message leaves the service usable", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => recordConsoleError(message, errors));
+  await page.goto("/components/message?csp=strict");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const appeared = await page.evaluate(() => {
+    const open = document.getElementById("message-normal-success");
+    const destroy = document.getElementById("message-normal-global-clear");
+    if (!open || !destroy) throw Error("missing static Message controls");
+    open.click();
+    const first = document.querySelector(".ant-message-notice")?.textContent;
+    destroy.click();
+    return first;
+  });
+  expect(appeared).toContain("项目设置已保存");
+  await expect(page.locator(lists)).toHaveCount(0);
+  await page.locator("#message-normal-info").click();
+  await expect(page.locator(".ant-message-notice")).toHaveText("有新的项目动态");
+  await page.locator("#message-normal-global-clear").click();
+  await expect(page.locator(lists)).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

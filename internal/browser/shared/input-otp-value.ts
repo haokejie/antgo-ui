@@ -1,4 +1,4 @@
-// Adapted from Ant Design 6.6.7 OTP/index.tsx (MIT), pinned in upstream.json.
+// Adapted from Ant Design 6.7.4 OTP/index.tsx (MIT), pinned in upstream.json.
 // This module is the sole default/patch algorithm for SSR and browser input.
 import type { Expression } from "../generated/protocol";
 import { evaluateExpression, validateExpression } from "./expression";

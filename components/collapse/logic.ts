@@ -1,4 +1,4 @@
-// rc-collapse 1.2.0 preserves unknown keys, duplicates and the first accordion key.
+// rc-collapse 1.3.0 preserves unknown keys, duplicates and the first accordion key.
 export function normalizeKeys(value: unknown): string[] {
   if (Array.isArray(value)) return value.map(String);
   return typeof value === "string" || typeof value === "number" ? [String(value)] : [];

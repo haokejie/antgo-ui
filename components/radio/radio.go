@@ -254,6 +254,10 @@ func newRadio(props Props, button bool, choice *member, children []templ.Compone
 			defaults = &semantic.Config{}
 		}
 		states := []protocol.SemanticState{}
+		var inherited *protocol.SemanticState
+		if group != nil {
+			inherited = group.ItemSemantics
+		}
 		type pair struct{ provider, local semantic.Slots }
 		cache := map[string]pair{}
 		for _, c := range []bool{false, true} {
@@ -286,18 +290,11 @@ func newRadio(props Props, button bool, choice *member, children []templ.Compone
 					resolved = pair{provider, local}
 					cache[cacheKey] = resolved
 				}
-				provider, local := resolved.provider, resolved.local
-				for _, s := range []semantic.Slots{{ClassNames: defaults.ClassNames, Styles: defaults.Styles}, provider, {ClassNames: p.ClassNames, Styles: p.Styles}, local} {
-					if err = semanticstyles.ValidateSlots(s, "root", "icon", "label"); err != nil {
-						return err
-					}
+				state, err := semanticstyles.ChoiceItemState(semanticKey(c, d), *defaults, resolved.provider, inherited, semantic.Slots{ClassNames: p.ClassNames, Styles: p.Styles}, resolved.local, p.Style)
+				if err != nil {
+					return err
 				}
-				styles := semantic.Styles{}
-				for _, part := range []string{"root", "icon", "label"} {
-					styles[part] = semanticstyles.MergeStyle(defaults.Styles[part], provider.Styles[part], p.Styles[part], local.Styles[part])
-				}
-				styles["root"] = semanticstyles.MergeStyle(defaults.Styles["root"], provider.Styles["root"], defaults.Style, p.Styles["root"], local.Styles["root"], p.Style)
-				states = append(states, protocol.SemanticState{Key: semanticKey(c, d), ClassNames: semanticstyles.MergeClasses(defaults.ClassNames, provider.ClassNames, p.ClassNames, local.ClassNames), Styles: semanticstyles.EncodeStyles(styles)})
+				states = append(states, state)
 			}
 		}
 		if err = semanticstyles.Validate(states, "root", "icon", "label"); err != nil {

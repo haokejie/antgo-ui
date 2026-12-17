@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url),
   antd = path.dirname(require.resolve("antd/package.json")),
   react = require("react"),
   root = path.resolve(import.meta.dirname, "../..");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 assert.equal(require("@rc-component/notification/package.json").version, "2.1.1");
 
 // Execute the unmodified locked CJS components. Only React lifecycle and external

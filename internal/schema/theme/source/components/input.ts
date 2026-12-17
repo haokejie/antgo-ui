@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/input/style/token.ts (type imports elided).
+// Ant Design 6.7.4 components/input/style/token.ts (type imports elided).
 export const initComponentToken = (
   token: AliasToken & Partial<SharedComponentToken>,
 ): SharedComponentToken => {

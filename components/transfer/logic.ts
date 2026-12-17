@@ -22,7 +22,6 @@ import {
   pagination,
   renderedText,
   type SelectionState,
-  sectionDirection,
   selection,
   splitData,
 } from "./native_gen.mjs";
@@ -115,7 +114,7 @@ export function layout(c: TransferConfig, state: Local, target: Key[], selected:
       items = logical === "left" ? split.left : split.right,
       checked = logical === "left" ? shown.sourceSelectedKeys : shown.targetSelectedKeys,
       current = state[name],
-      direction = sectionDirection(c.rtl, logical);
+      direction = logical;
     const texts = items.map((item) => {
       const meta = metadata.get(item.key);
       if (!meta) throw Error("transfer: item metadata missing");

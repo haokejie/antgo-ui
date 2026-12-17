@@ -204,16 +204,16 @@ func prepareVirtualRows[T any](ctx context.Context, p Props[T], id string, nativ
 				}
 				rv.Cells = append(rv.Cells, virtualCellView{Native: source, Cell: cell, Part: rv.Part + "-cell-" + strconv.Itoa(source.ColumnIndex)})
 			}
-			if expansion != nil {
+			if expansion != nil || p.Components.ExpandIcon != nil {
 				for _, cell := range rv.Cells {
 					if cell.Cell.Icon != nil {
-						if err := prepareExpandIcon(ctx, id, expansion, &rv.Row, record, flat); err != nil {
+						if err := prepareExpandIcon(ctx, id, p.Components, expansion, &rv.Row, record, flat); err != nil {
 							return nil, err
 						}
 						break
 					}
 				}
-				if row.Expanded != nil {
+				if row.Expanded != nil && expansion != nil {
 					rv.Row.DetailClass = expansion.tableExpandedClass(record, row.Index, row.Indent+1)
 				}
 			}

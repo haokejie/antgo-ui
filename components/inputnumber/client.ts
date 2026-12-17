@@ -40,7 +40,7 @@ import {
   readNumber,
 } from "./logic";
 
-const parts = ["root", "prefix", "suffix", "input", "actions"];
+const parts = ["root", "prefix", "suffix", "input", "actions", "clear"];
 function reflectInputValue(input: HTMLInputElement, text: string): void {
   if (input.value !== text) input.value = text;
   if (
@@ -89,11 +89,15 @@ function read(root: HTMLElement, context: ComponentContext) {
     new Set(actions.map((node) => node.dataset.antgoInputnumberAction)).size !== actions.length
   )
     throw Error("inputnumber: invalid action ownership");
+  const clear = root.querySelector<HTMLButtonElement>(
+    `:scope > [data-antgo-semantic-part="suffix"] > button[data-antgo-inputnumber-clear="${CSS.escape(root.id)}"]`,
+  );
+  if (Boolean(clear) !== Boolean(c.allowClear)) throw Error("inputnumber: invalid clear control");
   const styles = prepareSemanticStyle(root.id, c.semantics, parts, {
     ownedParts: true,
     ownerWeight: 8,
   });
-  return { c, input, prefix, source, actions, styles };
+  return { c, input, prefix, source, actions, styles, clear };
 }
 export const validate = (root: HTMLElement, context: ComponentContext): void => {
   read(root, context);
@@ -101,7 +105,7 @@ export const validate = (root: HTMLElement, context: ComponentContext): void => 
 
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, input, prefix, source, actions, styles } = read(root, context);
+    const { c, input, prefix, source, actions, styles, clear } = read(root, context);
     owner.cleanup(styles.mount(root));
     owner.cleanup(registerInputControl(root, input));
     const prop = () => {
@@ -240,6 +244,11 @@ export const mount: Mount = (root, context) =>
         const view = state.view();
         reflectInputValue(input, view.input);
         input.disabled = disabled;
+        if (clear) {
+          const hidden = disabled || c.readOnly || !view.input;
+          clear.classList.toggle(`${prefix}-clear-icon-hidden`, hidden);
+          clear.disabled = hidden;
+        }
         if (root.dataset.antgoInputnumberAriaNowOverride !== "true") {
           if (view.value === null) input.removeAttribute("aria-valuenow");
           else input.setAttribute("aria-valuenow", view.value);
@@ -478,6 +487,7 @@ export const mount: Mount = (root, context) =>
       });
     };
     const step = (up: boolean, emitter: Emitter) => {
+      if (off() || c.readOnly) return;
       emit(state.step(up, emitter, shift));
       input.focus();
     };
@@ -516,6 +526,33 @@ export const mount: Mount = (root, context) =>
         Math.max(0, due - Date.now()),
       );
     }
+    if (clear) {
+      clear.addEventListener("mousedown", (e) => e.preventDefault(), { signal: owner.signal });
+      clear.addEventListener(
+        "keydown",
+        (e) => {
+          if (
+            e.key === "Enter" ||
+            (c.keyboard && ["Up", "Down", "ArrowUp", "ArrowDown"].includes(e.key))
+          )
+            e.stopPropagation();
+        },
+        { signal: owner.signal },
+      );
+      clear.addEventListener(
+        "click",
+        () => {
+          if (clear.disabled || off() || c.readOnly) return;
+          transact(() => {
+            const changes = state.clear();
+            input.focus();
+            emit(changes);
+            if (c.onClear) context.events.emit(root, "inputnumber.clear", c.onClear, {});
+          });
+        },
+        { signal: owner.signal },
+      );
+    }
     for (const action of actions) {
       action.addEventListener(
         "mousedown",
@@ -549,13 +586,16 @@ export const mount: Mount = (root, context) =>
     );
     root.addEventListener(
       "focusout",
-      () =>
+      (event) => {
+        if (event.relatedTarget instanceof Node && root.contains(event.relatedTarget)) return;
         transact(() => {
           if (c.changeOnBlur) emit(state.flush());
           focused = false;
           state.typing(false);
+          state.resetWheel();
           fieldChange(root, "blur");
-        }),
+        });
+      },
       { signal: owner.signal },
     );
     // rc-input-number observes composition on the whole control. A nested
@@ -642,7 +682,10 @@ export const mount: Mount = (root, context) =>
       "wheel",
       (event) => {
         if (c.changeOnWheel && focused) {
-          transact(() => step(event.deltaY < 0, "wheel"));
+          transact(() => {
+            const up = state.wheel(event);
+            if (up !== undefined) step(up, "wheel");
+          });
           event.preventDefault();
         }
       },

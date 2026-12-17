@@ -333,3 +333,51 @@ func TestAdvancedTreeVisibleIndicesAndWholeScrollOverride(t *testing.T) {
 		})
 	}
 }
+
+func TestExpandAllHeaderAndInertMeasurement(t *testing.T) {
+	props := Props[advancedTreeRecord]{
+		ID: "expand-all", DataSource: []advancedTreeRecord{{Key: "a"}, {Key: "b"}}, Pagination: false, Scroll: &ScrollConfig{Y: 120},
+		Columns: []Column[advancedTreeRecord]{{Key: "key", DataIndex: "key", Title: content.Text("Key")}},
+		Expandable: Expandable[advancedTreeRecord, string]{ShowExpandAll: true, ExpandedRowRender: func(_ context.Context, row advancedTreeRecord, _, _ int, _ bool) (content.Node, error) {
+			return content.Text(row.Key), nil
+		}},
+	}
+	renderer, err := NewRenderer("/table/all", props, RendererConfig[advancedTreeRecord]{Version: "v1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _, err := renderSummaryTable(t, renderer.Table())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(body, `data-antgo-table-expand-all`) || !strings.Contains(body, `aria-label="Expand all rows"`) || !strings.Contains(body, `aria-hidden="true" inert`) {
+		t.Fatal("missing localized expand-all button or inert measure row")
+	}
+	expandable := props.Expandable.(Expandable[advancedTreeRecord, string])
+	expandable.RenderColumnTitle = func(_ context.Context, icon content.Node) (content.Node, error) { return icon, nil }
+	expandable.ExpandIcon = func(_ context.Context, _ ExpandIconInfo[advancedTreeRecord]) (content.Node, error) {
+		t.Fatal("components.ExpandIcon must take precedence")
+		return content.Node{}, nil
+	}
+	props.Expandable = expandable
+	props.Components.ExpandIcon = func(_ context.Context, info ExpandIconInfo[any]) (content.Node, error) {
+		if info.Type == "all" && info.Record == nil && info.Expandable {
+			return content.Text("Toggle all"), nil
+		}
+		return content.Text("Toggle " + info.Record.(advancedTreeRecord).Key), nil
+	}
+	renderer, err = NewRenderer("/table/custom-all", props, RendererConfig[advancedTreeRecord]{Version: "v1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _, err = renderSummaryTable(t, renderer.Table())
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _, _ = strings.Cut(body, `<template data-antgo-table-sources=`)
+	for _, label := range []string{"Toggle all", "Toggle a", "Toggle b"} {
+		if strings.Count(body, ">"+label+"<") != 1 {
+			t.Fatalf("missing custom control %q", label)
+		}
+	}
+}

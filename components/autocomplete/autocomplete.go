@@ -29,6 +29,7 @@ type FieldNames = selectbox.FieldNames
 type OptionsSource = selectbox.OptionsSource
 type SearchOption = selectbox.SearchOption
 type ClearOptions = selectbox.ClearOptions
+type SuffixCase = selectbox.SuffixCase
 type FocusOptions = selectbox.FocusOptions
 type ScrollConfig = selectbox.ScrollConfig
 type ScrollAlign = selectbox.ScrollAlign
@@ -92,15 +93,16 @@ type Props[T any] struct {
 	OptionsSource *OptionsSource
 	FieldNames    FieldNames
 	// PrepareContent prepares finite Go labels without a separate client renderer.
-	PrepareContent                            bool
-	Value, DefaultValue                       option.Value[T]
-	Bind                                      state.Binding[T]
-	Backfill                                  bool
-	Disabled                                  option.Value[bool]
-	DisabledWhen                              state.Condition
-	AllowClear                                any
-	ClearIcon, Prefix, SuffixIcon, SearchIcon content.Node
-	NotFoundContent                           content.Node
+	PrepareContent                                    bool
+	Value, DefaultValue                               option.Value[T]
+	Bind                                              state.Binding[T]
+	Backfill                                          bool
+	Disabled                                          option.Value[bool]
+	DisabledWhen                                      state.Condition
+	AllowClear                                        any
+	ClearIcon, Prefix, Suffix, SuffixIcon, SearchIcon content.Node
+	SuffixRender                                      []SuffixCase
+	NotFoundContent                                   content.Node
 	// ShowSearch accepts bool, option.Value[bool], SearchConfig or *SearchConfig.
 	ShowSearch                 any
 	SearchValue                option.Value[string]
@@ -121,6 +123,7 @@ type Props[T any] struct {
 	Variant               config.Variant
 	Bordered              option.Value[bool]
 	Status                string
+	HasStatus             bool
 	AutoFocus             bool
 	OnChange              event.Binding[Change[T]]
 	OnSelect              event.Binding[Selection]
@@ -173,27 +176,24 @@ func selectProps[T any](p Props[T]) (selectbox.Props[T], error) {
 	if err = semanticstyles.ValidateSlots(semantic.Slots{ClassNames: p.ClassNames, Styles: p.Styles}, semanticParts...); err != nil {
 		return selectbox.Props[T]{}, fmt.Errorf("autocomplete: %w", err)
 	}
-	clear := p.AllowClear
-	if clear == nil {
-		clear = false
-	} else if value, ok := clear.(*ClearOptions); ok && value == nil {
-		clear = false
-	}
-	suffix := p.SuffixIcon
+	suffix := p.Suffix
 	if !suffix.IsSet() {
+		suffix = p.SuffixIcon
+	}
+	if !suffix.IsSet() && len(p.SuffixRender) == 0 {
 		suffix = content.Null()
 	}
 	out := selectbox.Props[T]{
 		Ref: selectbox.NewRef(p.Ref.ID()), ID: p.ID, Class: p.Class, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Key: p.Key, Attrs: p.Attrs,
 		Options: p.Options, OptionsSource: p.OptionsSource, FieldNames: p.FieldNames, PrepareContent: p.PrepareContent,
 		Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind,
-		Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, AllowClear: clear, ClearIcon: p.ClearIcon,
-		Prefix: p.Prefix, SuffixIcon: suffix, SearchIcon: p.SearchIcon, NotFoundContent: p.NotFoundContent,
+		Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, AllowClear: p.AllowClear, ClearIcon: p.ClearIcon,
+		Prefix: p.Prefix, Suffix: p.Suffix, SuffixIcon: suffix, SuffixRender: p.SuffixRender, SearchIcon: p.SearchIcon, NotFoundContent: p.NotFoundContent,
 		ShowSearch: search, SearchValue: p.SearchValue, FilterOption: p.FilterOption,
 		Open: p.Open, DefaultOpen: p.DefaultOpen, DefaultActiveFirstOption: p.DefaultActiveFirstOption,
 		Virtual: p.Virtual, ListHeight: p.ListHeight, ListItemHeight: p.ListItemHeight,
 		PopupContainer: p.PopupContainer, PopupMatchSelectWidth: p.PopupMatchSelectWidth, PopupClassName: p.PopupClassName, PopupStyle: p.PopupStyle, Placement: p.Placement,
-		Placeholder: p.Placeholder, Size: p.Size, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, AutoFocus: p.AutoFocus,
+		Placeholder: p.Placeholder, Size: p.Size, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, HasStatus: p.HasStatus, AutoFocus: p.AutoFocus,
 		OnChange: p.OnChange, OnSelect: p.OnSelect, OnClear: p.OnClear, OnSearch: p.OnSearch, OnOpenChange: p.OnOpenChange,
 		OnFocus: p.OnFocus, OnBlur: p.OnBlur, OnInputKeyDown: p.OnInputKeyDown, OnPopupScroll: p.OnPopupScroll, Events: p.Events,
 		Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles,
@@ -225,12 +225,12 @@ func publicProps[T any](p selectbox.Props[T], backfill bool) Props[T] {
 		Options: p.Options, OptionsSource: p.OptionsSource, FieldNames: p.FieldNames, PrepareContent: p.PrepareContent,
 		Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, Backfill: backfill,
 		Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, AllowClear: p.AllowClear, ClearIcon: p.ClearIcon,
-		Prefix: p.Prefix, SuffixIcon: p.SuffixIcon, SearchIcon: p.SearchIcon, NotFoundContent: p.NotFoundContent,
+		Prefix: p.Prefix, Suffix: p.Suffix, SuffixIcon: p.SuffixIcon, SuffixRender: p.SuffixRender, SearchIcon: p.SearchIcon, NotFoundContent: p.NotFoundContent,
 		ShowSearch: search, SearchValue: p.SearchValue, FilterOption: p.FilterOption,
 		Open: p.Open, DefaultOpen: p.DefaultOpen, DefaultActiveFirstOption: p.DefaultActiveFirstOption,
 		Virtual: p.Virtual, ListHeight: p.ListHeight, ListItemHeight: p.ListItemHeight,
 		PopupContainer: p.PopupContainer, PopupMatchSelectWidth: p.PopupMatchSelectWidth, PopupClassName: p.PopupClassName, PopupStyle: p.PopupStyle, Placement: p.Placement,
-		Placeholder: p.Placeholder, Size: p.Size, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, AutoFocus: p.AutoFocus,
+		Placeholder: p.Placeholder, Size: p.Size, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, HasStatus: p.HasStatus, AutoFocus: p.AutoFocus,
 		OnChange: p.OnChange, OnSelect: p.OnSelect, OnClear: p.OnClear, OnSearch: p.OnSearch, OnOpenChange: p.OnOpenChange,
 		OnFocus: p.OnFocus, OnBlur: p.OnBlur, OnInputKeyDown: p.OnInputKeyDown, OnPopupScroll: p.OnPopupScroll, Events: p.Events,
 		Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles,

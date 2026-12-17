@@ -156,43 +156,43 @@ type SearchConfig struct {
 // Props uses the actual Go value type: scalar, slice or a labeled DTO. Tree
 // expansion/loading keys have independent typed immutable descriptors.
 type Props[T any] struct {
-	Ref                                                                                 Ref
-	ID, Class, RootClass, PrefixCls                                                     string
-	Key                                                                                 key.Value
-	Attrs                                                                               templ.Attributes
-	TreeData                                                                            []Node
-	FieldNames                                                                          FieldNames
-	Value, DefaultValue                                                                 option.Value[T]
-	Bind                                                                                state.Binding[T]
-	Multiple                                                                            bool
-	TreeCheckable                                                                       any
-	TreeCheckStrictly, LabelInValue                                                     bool
-	ShowCheckedStrategy                                                                 CheckedStrategy
-	TreeNodeLabelProp                                                                   string
-	TreeDataSimpleMode                                                                  any
-	TreeDefaultExpandAll                                                                bool
-	TreeExpandedKeys, TreeDefaultExpandedKeys, TreeLoadedKeys                           KeySet
-	BindExpanded, BindLoaded                                                            KeyBinding
-	TreeExpandAction                                                                    ExpandAction
-	Disabled                                                                            option.Value[bool]
-	DisabledWhen                                                                        state.Condition
-	AllowClear                                                                          any
-	Prefix, SuffixIcon, ClearIcon, RemoveIcon, LoadingIcon, SearchIcon, NotFoundContent content.Node
-	ShowArrow                                                                           option.Value[bool]
-	ShowSearch                                                                          any
-	SearchValue, InputValue                                                             option.Value[string]
-	BindSearch                                                                          state.Binding[string]
-	FilterTreeNode                                                                      any
-	TreeNodeFilterProp                                                                  option.Value[string]
-	AutoClearSearchValue                                                                option.Value[bool]
-	Open, DefaultOpen                                                                   option.Value[bool]
-	BindOpen                                                                            state.Binding[bool]
-	TreeIcon                                                                            any
-	TreeLine                                                                            any
-	SwitcherIcon                                                                        content.Node
-	Virtual                                                                             option.Value[bool]
-	ListHeight, ListItemHeight, ListItemScrollOffset                                    option.Value[float64]
-	PopupMatchSelectWidth                                                               any
+	Ref                                                                                         Ref
+	ID, Class, RootClass, PrefixCls                                                             string
+	Key                                                                                         key.Value
+	Attrs                                                                                       templ.Attributes
+	TreeData                                                                                    []Node
+	FieldNames                                                                                  FieldNames
+	Value, DefaultValue                                                                         option.Value[T]
+	Bind                                                                                        state.Binding[T]
+	Multiple                                                                                    bool
+	TreeCheckable                                                                               any
+	TreeCheckStrictly, LabelInValue                                                             bool
+	ShowCheckedStrategy                                                                         CheckedStrategy
+	TreeNodeLabelProp                                                                           string
+	TreeDataSimpleMode                                                                          any
+	TreeDefaultExpandAll                                                                        bool
+	TreeExpandedKeys, TreeDefaultExpandedKeys, TreeLoadedKeys                                   KeySet
+	BindExpanded, BindLoaded                                                                    KeyBinding
+	TreeExpandAction                                                                            ExpandAction
+	Disabled                                                                                    option.Value[bool]
+	DisabledWhen                                                                                state.Condition
+	AllowClear                                                                                  any
+	Prefix, Suffix, SuffixIcon, ClearIcon, RemoveIcon, LoadingIcon, SearchIcon, NotFoundContent content.Node
+	ShowArrow                                                                                   option.Value[bool]
+	ShowSearch                                                                                  any
+	SearchValue, InputValue                                                                     option.Value[string]
+	BindSearch                                                                                  state.Binding[string]
+	FilterTreeNode                                                                              any
+	TreeNodeFilterProp                                                                          option.Value[string]
+	AutoClearSearchValue                                                                        option.Value[bool]
+	Open, DefaultOpen                                                                           option.Value[bool]
+	BindOpen                                                                                    state.Binding[bool]
+	TreeIcon                                                                                    any
+	TreeLine                                                                                    any
+	SwitcherIcon                                                                                content.Node
+	Virtual                                                                                     option.Value[bool]
+	ListHeight, ListItemHeight, ListItemScrollOffset                                            option.Value[float64]
+	PopupMatchSelectWidth                                                                       any
 	// PopupContainer 指定弹层挂载元素的 ID，留空时继承 ConfigProvider 的配置。
 	PopupContainer            string
 	PopupClassName            string
@@ -209,6 +209,7 @@ type Props[T any] struct {
 	Variant                  config.Variant
 	Bordered                 option.Value[bool]
 	Status                   string
+	HasStatus                bool
 	AutoFocus                bool
 	TreeTitleRender          func(context.Context, TitleRenderInfo) (content.Node, error)
 	TagRender                func(context.Context, TagRenderInfo) (content.Node, error)

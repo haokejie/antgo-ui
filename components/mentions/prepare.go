@@ -22,6 +22,9 @@ import (
 var parts = []string{"root", "textarea", "popup", "suffix"}
 
 func cloneProps(p Props) Props {
+	if v, ok := p.AllowClear.(*ClearOptions); ok && v != nil {
+		p.AllowClear = *v
+	}
 	if p.Count != nil {
 		count := *p.Count
 		p.Count = &count
@@ -221,43 +224,27 @@ func textArea(p Props) (*protocol.InputTextArea, error) {
 	}
 	return out, nil
 }
-func resolveClear(local any, provider any) (bool, templ.Component, bool, error) {
-	own, e := configuration.InputClear(local)
+func resolveClear(local, provider any, label string) (enabled bool, icon templ.Component, clearLabel string, tabIndex *int, err error) {
+	clear, e := configuration.MergeInputClear(local, provider)
 	if e != nil {
-		return false, nil, false, e
+		return false, nil, "", nil, e
 	}
-	base, e := configuration.InputClear(provider)
-	if e != nil {
-		return false, nil, false, e
+	if clear == nil || !clear.Enabled {
+		return false, templ.NopComponent, label, nil, nil
 	}
-	chosen := own
-	if chosen == nil {
-		chosen = base
+	if v, ok := clear.TabIndex.Get(); ok {
+		tabIndex = &v
 	}
-	if chosen == nil || !chosen.Enabled {
-		return false, templ.NopComponent, false, nil
+	if !clear.Icon.IsSet() {
+		icon = icons.Builtin("close-circle", nil)
+	} else if !clear.Icon.Renderable() {
+		icon = contents.Render(content.Text("✖"), nil)
+	} else {
+		icon = contents.Render(clear.Icon, nil)
 	}
-	icon := content.Node{}
-	disabled := option.Value[bool]{}
-	if base != nil && base.Object {
-		icon, disabled = base.Icon, base.Disabled
-	}
-	if own != nil && own.Object {
-		if own.Icon.IsSet() {
-			icon = own.Icon
-		}
-		if v, ok := own.Disabled.Get(); ok {
-			disabled = option.Some(v)
-		}
-	}
-	if !icon.IsSet() {
-		return true, icons.Builtin("close-circle", nil), disabled.Or(false), nil
-	}
-	if !icon.Truthy() {
-		icon = content.Text("✖")
-	}
-	return true, contents.Render(icon, nil), disabled.Or(false), nil
+	return true, icon, clear.Label.Or(label), tabIndex, nil
 }
+
 func semanticStates(ctx context.Context, p Props, defaults *config.MentionsConfig) ([]protocol.SemanticState, error) {
 	out := []protocol.SemanticState{}
 	for _, disabled := range []bool{false, true} {

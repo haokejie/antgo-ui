@@ -132,8 +132,12 @@ func prepareAppearance(ctx context.Context, scope *render.Scope, defaults *seman
 	if err := scope.ClaimID(view.holder); err != nil {
 		return view, nil, err
 	}
+	var inherited *protocol.SemanticState
+	if group, _ := ctx.Value(groupKey{}).(*renderGroup); group != nil && !p.SkipGroup {
+		inherited = group.itemSemantics
+	}
 	dynamic := d.Resolve.IsSet() || p.ResolveSemantic != nil
-	styled := dynamic || len(d.Style)+len(d.ClassNames)+len(d.Styles)+len(p.Style)+len(p.ClassNames)+len(p.Styles) > 0
+	styled := dynamic || inherited != nil || len(d.Style)+len(d.ClassNames)+len(d.Styles)+len(p.Style)+len(p.ClassNames)+len(p.Styles) > 0
 	if owner == "" && (p.Ref.ID() != "" || styled) {
 		view.owner = p.ID + "-root"
 		if err := scope.ClaimID(view.owner); err != nil {
@@ -157,13 +161,25 @@ func prepareAppearance(ctx context.Context, scope *render.Scope, defaults *seman
 			c, b, m = i&4 != 0, i&2 != 0, i&1 != 0
 			key = fmt.Sprintf("%t-%t-%t", c, b, m)
 		}
-		state, err := semanticstyles.ResolveState(ctx, key, d, semantic.Slots{ClassNames: p.ClassNames, Styles: p.Styles}, p.Style, p.ResolveSemantic, func() semantic.Info {
+		makeInfo := func() semantic.Info {
 			current := cloneProps(p)
 			current.Checked = option.Some(c)
 			current.Disabled = option.Some(b)
 			current.Indeterminate = m
 			return semantic.Info{Props: current}
-		}, "root", "icon", "label")
+		}
+		var provider, local semantic.Slots
+		if d.Resolve.IsSet() {
+			var err error
+			provider, err = semanticstyles.Registry(ctx).Resolve(d.Resolve, makeInfo())
+			if err != nil {
+				return view, nil, err
+			}
+		}
+		if p.ResolveSemantic != nil {
+			local = semantic.Clone(p.ResolveSemantic(makeInfo()))
+		}
+		state, err := semanticstyles.ChoiceItemState(key, d, provider, inherited, semantic.Slots{ClassNames: p.ClassNames, Styles: p.Styles}, local, p.Style)
 		if err != nil {
 			return view, nil, err
 		}

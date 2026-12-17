@@ -9,7 +9,7 @@ import { build } from "esbuild";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const React = require("react"),
   { renderToStaticMarkup } = require("react-dom/server");
 const List = require("antd/lib/list").default;
@@ -164,4 +164,16 @@ test("List Item/Meta 的实际 renderability、前缀与水平/垂直结构", ()
   );
   assert.ok(horizontal.includes('class="ant-list-item ant-list-item-no-flex"'));
   assert.ok(!horizontal.includes('class="ant-list-item-main"'));
+});
+
+test("pagination only allocates the visible index range", (t) => {
+  const from = Array.from;
+  t.mock.method(Array, "from", function (items, ...params) {
+    if (items.length > 1000) assert.fail("List attempted to allocate indices for hidden pages");
+    return Reflect.apply(from, this, [items, ...params]);
+  });
+  assert.deepEqual(
+    prepareList(input(1000000000, { current: 100000000, pageSize: 10 })).indices,
+    Array.from({ length: 10 }, (_, i) => 999999990 + i),
+  );
 });

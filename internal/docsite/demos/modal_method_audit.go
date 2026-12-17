@@ -59,9 +59,14 @@ func ModalMethodAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 		children := []templ.Component{modalMethodButton("modal-method-outside", "Outside dialog")}
 		switch profile {
 		case "basic":
+			click, err := modalMethodAuditEndpoint[button.Click](mux, app, profile, "button-click")
+			if err != nil {
+				return nil, err
+			}
 			sources := []modal.MethodProps{}
 			for _, kind := range []modal.MethodType{modal.InfoType, modal.SuccessType, modal.ErrorType, modal.WarningType, modal.ConfirmType} {
 				p := props("method-basic-"+string(kind), "Method "+string(kind), "Native method content", kind)
+				p.Props.OkButtonProps.OnClick = click
 				sources = append(sources, p)
 				children = append(children, modalMethodButton("modal-method-open-"+string(kind), "Open "+string(kind), ref.OpenSource(p.Key)))
 			}

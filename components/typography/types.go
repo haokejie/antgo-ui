@@ -53,6 +53,8 @@ type BlockProps struct {
 	Title                                                   option.Value[string]
 	Actions                                                 *ActionsConfig
 	Editable, Copyable, Ellipsis                            any
+	// Shimmer 接受 bool 或 ShimmerConfig。
+	Shimmer any
 }
 type TitleProps struct {
 	BlockProps
@@ -63,6 +65,11 @@ type ParagraphProps = BlockProps
 type LinkProps struct {
 	BlockProps
 	Href, Target, Rel option.Value[string]
+}
+
+type ShimmerConfig struct {
+	// Duration 以秒计，传入一个数设置动画时长，传入 [2]float64 分别设置动画和等待时长。
+	Duration any `json:"duration,omitempty"`
 }
 
 type CopyConfig struct {

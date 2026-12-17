@@ -43,7 +43,7 @@ templ suffixTemplate(v view) {
 }
 
 templ clearTemplate(v view) {
- <button type="button" aria-label={v.ClearLabel} class={v.Prefix+"-clear",v.State.ClassNames["suffix"]} data-antgo-part="datepicker-clear" data-antgo-semantic-part="suffix" data-antgo-semantic-part-owner={v.Root}>@v.ClearIcon</button>
+ <button type="button" aria-label={v.ClearLabel} if v.ClearTabIndex!=nil { tabindex={fmt.Sprint(*v.ClearTabIndex)} } class={v.Prefix+"-clear",v.State.ClassNames["suffix"]} data-antgo-part="datepicker-clear" data-antgo-semantic-part="suffix" data-antgo-semantic-part-owner={v.Root}>@v.ClearIcon</button>
 }
 
 templ panelTemplate(v panelView) {
@@ -242,14 +242,14 @@ templ panelFooter(v panelView) {
  <div class={v.Prefix+"-footer-extra"} data-antgo-part="datepicker-extra-footer">@v.Footer</div>
  }
      if v.ShowNow || v.NeedConfirm {
-      <ul class={v.Prefix+"-ranges"}>
+      <div class={v.Prefix+"-ranges"}>
        if v.ShowNow {
- <li class={v.Prefix+"-now"}><a class={v.Prefix+"-now-btn"} aria-disabled="false" data-antgo-part="datepicker-now">{v.Today}</a></li>
+ @v.NowButton
  }
        if v.NeedConfirm {
- <li class={v.Prefix+"-ok"}>@v.OK</li>
+ @v.OK
  }
-      </ul>
+      </div>
      }
     </div>
    }

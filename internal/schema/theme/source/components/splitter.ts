@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/splitter/style/index.ts, MIT (dc3a92dc).
+// Ant Design 6.7.4 components/splitter/style/index.ts, MIT (f7d669e0).
 export const prepareComponentToken = (token) => {
   const splitBarSize = token.splitBarSize || 2;
   const splitTriggerSize = token.splitTriggerSize || 6;

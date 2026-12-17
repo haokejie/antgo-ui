@@ -97,7 +97,7 @@ test("Form root-private variables, dotted selectors and CSSVar aliases stay sepa
     });
     assert.equal(actual.length, 3);
     for (const row of actual) {
-      assert.match(row.source, /antd@6\.6\.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647/);
+      assert.match(row.source, /antd@6\.7\.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812/);
       assert.ok(row.ruleCount > 0, row.root);
       assert.equal(row.privateRule, true, row.root);
       assert.equal(row.rootSelectorMatches, true, row.root);

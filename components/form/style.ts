@@ -31,7 +31,7 @@ function mountSemantic(node: HTMLElement, isForm: boolean) {
 
 export function formStyleOwners(root: HTMLElement, context: ComponentContext) {
   const owners = new Map<HTMLElement, { hash: string; stop: () => void }>();
-  const update = (fallback = false) => {
+  const update = () => {
     const nodes = formElements(root, '[data-antgo-part="form-item"]');
     if (!(root instanceof HTMLTemplateElement)) nodes.unshift(root);
     const present = new Set(nodes);
@@ -99,17 +99,6 @@ export function formStyleOwners(root: HTMLElement, context: ComponentContext) {
           iconPrefix,
           scope,
         );
-        if (fallback)
-          activateStructuralStyle(
-            "form-fallback",
-            rules.fallback,
-            prefix,
-            hash,
-            scope.namespace.prefix,
-            context,
-            rootPrefix,
-            iconPrefix,
-          );
       }
     }
   };

@@ -27,7 +27,7 @@ const environmentCSS =
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   expect(require("react/package.json").version).toBe("19.2.5");
   bundle ??= build({
     stdin: {
@@ -358,6 +358,12 @@ for (const width of [390, 900]) {
       "grid-ordered-static",
       "grid-ordered-static-col",
     ]);
+    await expect(page.locator("#grid-ordered-static")).toHaveCSS("margin-inline-start", "0px");
+    await expect(page.locator("#grid-ordered-static-col")).toHaveCSS("padding-inline-start", "0px");
+    await expect(page.locator("#grid-ordered-static-col")).toHaveCSS(
+      "padding-inline-end",
+      width === 390 ? "4px" : "12px",
+    );
     await ownership(page, ["grid-ordered-static", "grid-ordered-static-col"]);
     expect(errors).toEqual([]);
     expect(nativeErrors).toEqual([]);
@@ -569,6 +575,9 @@ test("Grid ordered styles survive two real HTTP targets and viewport changes", a
   page,
   context,
 }) => {
+  // The initial write of a shorthand and an empty longhand differs from a
+  // later resize. Mount both trees at the same width before resizing either.
+  await page.setViewportSize({ width: 1440, height: 900 });
   const errors = await open(page);
   await page.locator("#grid-draft-first").fill("retained first");
   await page.locator("#grid-draft-last").fill("retained last");
@@ -578,7 +587,7 @@ test("Grid ordered styles survive two real HTTP targets and viewport changes", a
       ["first", "last"].map(async (cell) => [cell, await context.newPage()] as const),
     ),
   );
-  for (const width of [390, 900, 390]) {
+  for (const width of [1440, 390, 900, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const cell of ["first", "last"]) {
       const oracle = oracles.get(cell);

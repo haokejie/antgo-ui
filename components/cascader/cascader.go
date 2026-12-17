@@ -83,6 +83,9 @@ type view struct {
 
 func clone[K, T any](p props[K, T]) props[K, T] {
 	p.Options = cloneOptions(p.Options)
+	if clear, ok := p.AllowClear.(*ClearOptions); ok && clear != nil {
+		p.AllowClear = *clear
+	}
 	p.Attrs = maps.Clone(p.Attrs)
 	p.Style = maps.Clone(p.Style)
 	p.PopupStyle = maps.Clone(p.PopupStyle)
@@ -96,7 +99,7 @@ func clone[K, T any](p props[K, T]) props[K, T] {
 func New[K any](p Props[K]) templ.Component              { return build(clone(p), false, false) }
 func Multiple[K any](p MultipleProps[K]) templ.Component { return build(clone(p), true, false) }
 func panel[K, T any](p panelProps[K, T]) props[K, T] {
-	return props[K, T]{ID: p.ID, Class: p.Class, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Key: p.Key, Attrs: p.Attrs, Options: p.Options, FieldNames: p.FieldNames, Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, ExpandIcon: p.ExpandIcon, LoadingIcon: p.LoadingIcon, NotFoundContent: p.NotFoundContent, ChangeOnSelect: p.ChangeOnSelect, ShowCheckedStrategy: p.ShowCheckedStrategy, ExpandTrigger: p.ExpandTrigger, OptionRender: p.OptionRender, LoadData: p.LoadData, OnChange: p.OnChange, Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles, ResolveSemantic: p.ResolveSemantic}
+	return props[K, T]{ID: p.ID, Class: p.Class, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Key: p.Key, Attrs: p.Attrs, Options: p.Options, FieldNames: p.FieldNames, Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, ExpandIcon: p.ExpandIcon, LoadingIcon: p.LoadingIcon, NotFoundContent: p.NotFoundContent, CheckStrictly: p.CheckStrictly, ChangeOnSelect: p.ChangeOnSelect, ShowCheckedStrategy: p.ShowCheckedStrategy, ExpandTrigger: p.ExpandTrigger, OptionRender: p.OptionRender, LoadData: p.LoadData, OnChange: p.OnChange, Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles, ResolveSemantic: p.ResolveSemantic}
 }
 func Panel[K any](p PanelProps[K]) templ.Component { return build(clone(panel(p)), false, true) }
 func MultiplePanel[K any](p MultiplePanelProps[K]) templ.Component {
@@ -238,6 +241,9 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 		if e != nil {
 			return e
 		}
+		if p.Suffix.IsSet() {
+			p.SuffixIcon = p.Suffix
+		}
 		defaults := settings.Cascader
 		if defaults == nil {
 			defaults = &configuration.CascaderConfig{}
@@ -246,7 +252,7 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 			for _, slot := range []struct {
 				target *content.Node
 				source content.Node
-			}{{&p.ClearIcon, defaults.ClearIcon}, {&p.RemoveIcon, defaults.RemoveIcon}, {&p.SuffixIcon, defaults.SuffixIcon}, {&p.SearchIcon, defaults.SearchIcon}} {
+			}{{&p.RemoveIcon, defaults.RemoveIcon}, {&p.SuffixIcon, defaults.SuffixIcon}, {&p.SearchIcon, defaults.SearchIcon}} {
 				if !slot.target.IsSet() {
 					*slot.target = slot.source
 				}
@@ -371,7 +377,7 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 		}
 		variant := variantcontext.Resolve(ctx, p.Variant, p.Bordered, defaults.Variant, settings.Variant)
 		status := p.Status
-		if status == "" {
+		if status == "" && !p.HasStatus {
 			if s := control.CurrentStatus(ctx); s != nil {
 				status = s.Initial
 			}
@@ -393,6 +399,9 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
 		zeroRuntime := resolved.Effective.ZeroRuntime.Or(false)
 		wire := protocol.CascaderConfig{Panel: isPanel, Multiple: multiple, Options: options, FieldNames: fields, ValueCodec: valueCodec, Controlled: controlled, Binding: binding, Search: search, SearchControlled: searchSet, SearchBinding: searchBinding, OpenControlled: openSet, OpenBinding: openBinding, ShowCheckedStrategy: string(strategy), ChangeOnSelect: p.ChangeOnSelect, ExpandTrigger: string(expand), Disabled: disabled, DisabledWhen: condition, BaseRoot: inputID + "-root", SelectPrefix: selectPrefix, Prefix: prefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, RootClass: p.RootClass, CallerClass: strings.TrimSpace(defaults.Class + " " + p.Class), Rtl: settings.Direction == config.RTL, ZeroRuntime: zeroRuntime, Semantics: semantics, Sources: []protocol.CascaderSource{}}
+		if p.CheckStrictly {
+			wire.CheckStrictly = &p.CheckStrictly
+		}
 		wire.NotFoundContent, e = nodeJSON(p.NotFoundContent, "empty")
 		if e != nil {
 			return e
@@ -553,10 +562,6 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 				return p.RenderMaxTagPlaceholder(ctx, omitted)
 			}
 		}
-		allowClear := p.AllowClear
-		if allowClear == nil {
-			allowClear = true
-		}
 		loading := p.LoadingIcon
 		if !loading.IsSet() {
 			loading = content.Null()
@@ -565,7 +570,7 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 		if !remove.IsSet() {
 			remove = content.View(icons.Builtin("close", nil))
 		}
-		child := selectbox.Props[value.Value]{ID: inputID, Key: p.Key, Class: wire.CallerClass, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Attrs: p.Attrs, Mode: selectbox.Single, Disabled: option.Some(disabled), DisabledWhen: p.DisabledWhen, AllowClear: allowClear, ClearIcon: p.ClearIcon, Prefix: p.Prefix, SuffixIcon: p.SuffixIcon, LoadingIcon: loading, SearchIcon: p.SearchIcon, RemoveIcon: remove, NotFoundContent: content.Null(), ShowSearch: search.Enabled, SearchValue: option.Some(searchValue), Open: p.Open, DefaultOpen: p.DefaultOpen, PopupMatchSelectWidth: p.PopupMatchSelectWidth, PopupClassName: p.PopupClassName, PopupStyle: p.PopupStyle, Placement: p.Placement, MaxTagCount: p.MaxTagCount, MaxTagTextLength: p.MaxTagTextLength, MaxTagPlaceholder: p.MaxTagPlaceholder, Placeholder: p.Placeholder, Size: p.Size, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, AutoFocus: p.AutoFocus, OnFocus: p.OnFocus, OnBlur: p.OnBlur, OnInputKeyDown: p.OnInputKeyDown, OnPopupScroll: p.OnPopupScroll, Events: p.Events}
+		child := selectbox.Props[value.Value]{ID: inputID, Key: p.Key, Class: wire.CallerClass, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Attrs: p.Attrs, Mode: selectbox.Single, Disabled: option.Some(disabled), DisabledWhen: p.DisabledWhen, AllowClear: p.AllowClear, ClearIcon: p.ClearIcon, Prefix: p.Prefix, SuffixIcon: p.SuffixIcon, LoadingIcon: loading, SearchIcon: p.SearchIcon, RemoveIcon: remove, NotFoundContent: content.Null(), ShowSearch: search.Enabled, SearchValue: option.Some(searchValue), Open: p.Open, DefaultOpen: p.DefaultOpen, PopupMatchSelectWidth: p.PopupMatchSelectWidth, PopupClassName: p.PopupClassName, PopupStyle: p.PopupStyle, Placement: p.Placement, MaxTagCount: p.MaxTagCount, MaxTagTextLength: p.MaxTagTextLength, MaxTagPlaceholder: p.MaxTagPlaceholder, Placeholder: p.Placeholder, Size: p.Size, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, HasStatus: p.HasStatus, AutoFocus: p.AutoFocus, OnFocus: p.OnFocus, OnBlur: p.OnBlur, OnInputKeyDown: p.OnInputKeyDown, OnPopupScroll: p.OnPopupScroll, Events: p.Events}
 		if multiple {
 			child.Mode = selectbox.Multiple
 		}

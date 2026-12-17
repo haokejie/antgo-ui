@@ -9,7 +9,7 @@ import { build } from "esbuild";
 
 const require = createRequire(import.meta.url),
   ts = require("typescript-ast");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const directory = await mkdtemp(path.join(os.tmpdir(), "antgo-splitter-")),
   output = path.join(directory, "logic.mjs");
 after(() => rm(directory, { recursive: true, force: true }));

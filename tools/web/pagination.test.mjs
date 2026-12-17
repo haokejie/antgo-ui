@@ -28,7 +28,11 @@ function oracle(props, hidden = {}) {
           calls.push(key);
           return hidden[key]
             ? false
-            : React.createElement("i", { "data-kind": type, "data-page": String(page) });
+            : React.createElement("button", {
+                type: "button",
+                "data-kind": type,
+                "data-page": String(page),
+              });
         },
       }),
     );
@@ -49,10 +53,11 @@ function oracle(props, hidden = {}) {
           classes.includes("rc-pagination-item-disabled"),
         afterJump: classes.includes("rc-pagination-item-after-jump-prev"),
         beforeJump: classes.includes("rc-pagination-item-before-jump-next"),
-        tabIndex: attribute(attrs, "tabindex"),
-        ariaDisabled: attribute(attrs, "aria-disabled"),
-        buttonDisabled:
-          type === "prev" || type === "next" ? /<i\b[^>]*\bdisabled=""/.test(body) : null,
+        tabIndex: attribute(body, "tabindex"),
+        ariaDisabled: attribute(body, "aria-disabled"),
+        ariaCurrent: attribute(body, "aria-current"),
+        buttonDisabled: /<button\b[^>]*\bdisabled=""/.test(body),
+        parentTab: attribute(attrs, "tabindex"),
       },
     ];
   });
@@ -68,6 +73,7 @@ test("shared Pagination window and renderer calls match actual rc-pagination SSR
     { total: 500, current: 25, pageSize: 10, showPrevNextJumpers: false },
     { total: 20, current: 3, pageSize: 10, simple: true },
     { total: 500, defaultCurrent: 25, defaultPageSize: 10, simple: { readOnly: true } },
+    { total: 500, current: 5, disabled: true },
     { total: 1, hideOnSinglePage: true },
     { total: 500, current: -4, pageSize: 10 },
     { total: 500, current: null, pageSize: 10 },
@@ -90,14 +96,11 @@ test("shared Pagination window and renderer calls match actual rc-pagination SSR
         disabled: !!item.disabled || !!item.disabledClass,
         afterJump: !!item.afterJump,
         beforeJump: !!item.beforeJump,
-        tabIndex:
-          item.type === "page" || item.type.startsWith("jump-")
-            ? "0"
-            : item.tabIndex === null
-              ? null
-              : String(item.tabIndex),
-        ariaDisabled: item.type === "prev" || item.type === "next" ? String(!!item.disabled) : null,
-        buttonDisabled: item.type === "prev" || item.type === "next" ? item.buttonDisabled : null,
+        tabIndex: String(item.tabIndex),
+        ariaDisabled: item.controlDisabled ? "true" : null,
+        ariaCurrent: item.active ? "page" : null,
+        buttonDisabled: item.controlDisabled,
+        parentTab: null,
       }));
       assert.deepEqual(plain(actual), expected.items, JSON.stringify({ props, hidden }));
     }
@@ -206,7 +209,8 @@ test("size changes use the original old-current callback order and native zero-p
           (value) => inputs.push(value),
           (...args) => events.push({ type: "size", current: args[0], pageSize: args[1] }),
           (value) => states.push(value),
-          (...args) => events.push({ type: "change", current: args[0], pageSize: args[1] }),
+          (...args) =>
+            events.push({ type: "change", current: args[0], pageSize: args[1], ...args[2] }),
         )(size);
         // The native closure receives the already-clamped current, as in render.
         const actual = logic.resize({ total }, current, 10, size);
@@ -217,6 +221,7 @@ test("size changes use the original old-current callback order and native zero-p
             type: event.type,
             current: event.current,
             pageSize: event.pageSize,
+            ...(event.type === "change" ? { recommendPage: event.recommendPage } : {}),
           })),
           events,
         );

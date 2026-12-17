@@ -130,7 +130,7 @@ test("DatePicker limits, strict alternate formats, confirmation and controlled p
     await choose(page, oracle, id, "2026-11-14");
     for (const side of [page, oracle]) {
       await expect(popup(side, id)).toBeVisible();
-      await popup(side, id).locator(".ant-picker-ok button").click();
+      await popup(side, id).locator("button.ant-picker-ok").click();
       await expect(popup(side, id)).toHaveCount(0);
     }
     await valueIs(page, oracle, id, "2026/11/14");
@@ -144,7 +144,7 @@ test("DatePicker limits, strict alternate formats, confirmation and controlled p
     for (const side of [page, oracle]) {
       await nativeInput(side, id).fill("2026-11-22");
       await expect(cell(side, id, "2026-11-22")).toHaveClass(/ant-picker-cell-selected/);
-      await popup(side, id).locator(".ant-picker-ok button").click();
+      await popup(side, id).locator("button.ant-picker-ok").click();
     }
     await valueIs(page, oracle, id, "2026/11/22");
     await openPicker(page, oracle, `${id}-controlled`);

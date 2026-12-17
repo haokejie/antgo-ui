@@ -9,8 +9,8 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/slider/package.json").version, "1.1.1");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/slider/package.json").version, "1.2.2");
 const { ConfigProvider, Slider } = require("antd");
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -130,7 +130,7 @@ assert.equal(
 );
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   target = path.join(root, "internal/schema/sliderstyles/rules.json"),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dc components/slider/style/index.ts, rc-slider@1.1.1", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e0 components/slider/style/index.ts, rc-slider@1.2.2", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

@@ -70,7 +70,7 @@ func TestOwnedComponentStyles(t *testing.T) {
 			}
 			marker := `data-antgo-shared-style="antgo-` + c.name + `-style-`
 			body, head := render(config.Props{}, nil)
-			if strings.Count(body, `data-antgo-structural-hash="css-eofgey"`) != 2 || strings.Count(head, marker) != 1 || !strings.Contains(head, `:where([class~="css-eofgey"])`) {
+			if strings.Count(body, `data-antgo-structural-hash="css-13xtzji"`) != 2 || strings.Count(head, marker) != 1 || !strings.Contains(head, `:where([class~="css-13xtzji"])`) {
 				t.Fatal("expected one shared scoped stylesheet for two instances")
 			}
 			custom := config.Props{PrefixCls: "shop", IconPrefixCls: "glyph", Theme: &theme.Config{CSSVar: &theme.CSSVar{Prefix: option.Some("org")}, Hashed: option.Some(false)}}

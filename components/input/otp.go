@@ -42,6 +42,7 @@ type OTPProps struct {
 	Ref                                                      OTPRef
 	Key                                                      key.Value
 	ID, Class, RootClass, PrefixCls, Size, Status, InputMode string
+	HasStatus                                                bool // An explicit empty Status suppresses the Form.Item status.
 	Attrs                                                    templ.Attributes
 	Events                                                   event.DOMEvents
 	Value, DefaultValue                                      option.Value[string]
@@ -335,7 +336,7 @@ func OTP(props OTPProps) templ.Component {
 			proxy.HasFeedback = false
 			proxy.RenderFeedback = nil
 			proxy.FeedbackProxy = p.ID
-			if p.Status != "" {
+			if p.Status != "" || p.HasStatus {
 				proxy.Initial = p.Status
 			}
 		}
@@ -358,6 +359,10 @@ func (v otpView) attributes() templ.Attributes {
 	}
 	for k, x := range v.Field {
 		a[k] = x
+	}
+	delete(a, "aria-invalid")
+	if _, explicit := v.Props.Attrs["aria-invalid"]; !explicit && !v.Props.HasStatus && v.Props.Status == "" {
+		a["data-antgo-otp-auto-invalid"] = "true"
 	}
 	class := templ.Classes(v.CallerClass, v.Prefix, v.CSSVar, v.Selected.ClassNames["root"], templ.KV(v.Prefix+"-sm", v.Size == "small"), templ.KV(v.Prefix+"-lg", v.Size == "large"), templ.KV(v.Prefix+"-rtl", v.Direction == "rtl")).String()
 	a["id"], a["class"], a["role"] = v.ID, class, "group"
@@ -403,7 +408,7 @@ func (v otpView) separatorAttrs() templ.Attributes {
 }
 func (v otpView) cell(index int) templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		p := Props{ID: v.ID + "-cell-" + strconv.Itoa(index), Size: v.Size, Value: option.Some(v.value(index)), Class: v.Prefix + "-input", Status: v.Props.Status, Disabled: v.Props.Disabled, DisabledWhen: v.Props.DisabledWhen, AutoComplete: v.Props.AutoComplete, AutoFocus: index == 0 && v.Props.AutoFocus, Attrs: templ.Attributes{"size": 1, "aria-label": fmt.Sprintf("OTP Input %d", index+1)}}
+		p := Props{ID: v.ID + "-cell-" + strconv.Itoa(index), Size: v.Size, Value: option.Some(v.value(index)), Class: v.Prefix + "-input", Status: v.Props.Status, HasStatus: v.Props.HasStatus, Disabled: v.Props.Disabled, DisabledWhen: v.Props.DisabledWhen, AutoComplete: v.Props.AutoComplete, AutoFocus: index == 0 && v.Props.AutoFocus, Attrs: templ.Attributes{"size": 1}}
 		if v.Props.InputMode != "" {
 			p.Attrs["inputmode"] = v.Props.InputMode
 		}
@@ -434,6 +439,16 @@ func (v otpView) cell(index int) templ.Component {
 		settings, err := config.CurrentConfig(ctx)
 		if err != nil {
 			return err
+		}
+		label, err := settings.Locale.Text("Input", "otpCell")
+		if err != nil {
+			return err
+		}
+		p.Attrs["aria-label"] = strings.NewReplacer("${index}", strconv.Itoa(index+1), "${total}", strconv.FormatFloat(v.Length, 'f', -1, 64)).Replace(label)
+		if invalid, ok := v.Props.Attrs["aria-invalid"]; ok {
+			p.Attrs["aria-invalid"] = invalid
+		} else if selectedStatus == "error" {
+			p.Attrs["aria-invalid"] = "true"
 		}
 		disabled := v.Props.Disabled.Or(settings.ComponentDisabled)
 		possibles := []bool{disabled}

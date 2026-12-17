@@ -32,6 +32,9 @@ templ template(v view) {
   if v.Bar {
    <div class={v.BarClass} data-antgo-listy-bar="" data-antgo-listy-owner={v.ID}><div class={v.ThumbClass} data-antgo-listy-thumb="" data-antgo-listy-owner={v.ID}></div></div>
   }
+  if v.HorizontalBar {
+   <div class={v.HorizontalBarClass} data-antgo-listy-bar-x="" data-antgo-listy-owner={v.ID}><div class={v.HorizontalThumbClass} data-antgo-listy-thumb-x="" data-antgo-listy-owner={v.ID}></div></div>
+  }
   for _,source:=range v.Sources {
    <template data-antgo-listy-source={source.Name} data-antgo-content-owner={source.Name}>@templ.Raw(source.HTML)</template>
   }

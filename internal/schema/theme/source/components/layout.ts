@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/layout/style/index.ts prepareComponentToken.
+// Ant Design 6.7.4 components/layout/style/index.ts prepareComponentToken.
 export const prepareComponentToken = (token) => ({
  colorBgHeader:'#001529',colorBgBody:token.colorBgLayout,colorBgTrigger:'#002140',
  bodyBg:token.colorBgLayout,headerBg:'#001529',headerHeight:token.controlHeight*2,

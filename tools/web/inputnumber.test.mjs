@@ -13,10 +13,10 @@ const require = createRequire(import.meta.url),
   native = require("@rc-component/input-number").default,
   mini = require("@rc-component/mini-decimal"),
   ts = require("typescript-ast");
-let directory, candidate, nativeStep;
+let directory, candidate, nativeStep, nativeWheel;
 before(async () => {
-  assert.equal(require("antd/package.json").version, "6.6.7");
-  assert.equal(require("@rc-component/input-number/package.json").version, "1.6.2");
+  assert.equal(require("antd/package.json").version, "6.7.4");
+  assert.equal(require("@rc-component/input-number/package.json").version, "1.8.1");
   assert.equal(require("@rc-component/mini-decimal/package.json").version, "1.1.4");
   directory = await mkdtemp(path.join(tmpdir(), "antgo-inputnumber-"));
   const output = path.join(directory, "logic.mjs");
@@ -58,6 +58,22 @@ before(async () => {
   for (const name of names) assert.ok(declarations.has(name), `missing locked ${name}`);
   for (const name of ["setUncontrolledDecimalValue", "setInputValue"])
     assert.ok(functions.has(name));
+  const wheelNames = [
+    "WHEEL_STEP_DISTANCE",
+    "WHEEL_LINE_HEIGHT",
+    "WHEEL_PAGE_HEIGHT",
+    "WHEEL_DELTA_RESET_INTERVAL",
+    "getWheelDeltaY",
+    "onInternalWheel",
+  ];
+  for (const name of wheelNames) assert.ok(declarations.has(name), `missing locked ${name}`);
+  nativeWheel = new Function(`
+    const wheelDeltaRef={current:0},wheelTimestampRef={current:0},useEvent=fn=>fn;
+    let direction;
+    const onInternalStep=up=>{direction=up};
+    ${wheelNames.map((name) => `const ${name}=${declarations.get(name)};`).join("\n")}
+    return event=>{direction=undefined;onInternalWheel(event);return direction;}
+  `);
   nativeStep = new Function(
     "getMiniDecimal",
     "getNumberPrecision",
@@ -281,4 +297,50 @@ test("exact model input never coerces scientific notation or fractional IDs thro
     assert.throws(() => candidate.changeValue(codec, 1.5));
     assert.throws(() => candidate.readNumber(codec, text));
   }
+});
+
+test("clear emits null once for numeric input and restores a controlled display", () => {
+  const empty = [{ kind: "change", value: null }];
+  const input = candidate.createNumberState({ ...defaults, defaultValue: 8 });
+  assert.deepEqual(input.clear(), empty);
+  assert.equal(input.view().input, "");
+  input.collect("-");
+  assert.deepEqual(input.clear(), []);
+  assert.equal(input.view().input, "");
+  const controlled = candidate.createNumberState({ ...defaults, value: "123", stringMode: true });
+  assert.deepEqual(controlled.clear(), empty);
+  assert.equal(controlled.view().input, "123");
+  for (const prop of ["disabled", "readOnly"]) {
+    const state = candidate.createNumberState({ ...defaults, defaultValue: 8, [prop]: true });
+    assert.deepEqual(state.clear(), []);
+    assert.equal(state.view().input, "8");
+  }
+});
+
+test("滚轮逐事件对照锁定实现的单位换算、方向切换、余量和超时", () => {
+  const state = candidate.createNumberState(defaults);
+  const native = nativeWheel();
+  for (const [timeStamp, deltaMode, deltaY] of [
+    [10, 0, 45],
+    [20, 0, 50],
+    [30, 0, 0],
+    [40, 0, 10],
+    [50, 1, 2],
+    [60, 0, -20],
+    [70, 1, -2],
+    [80, 2, -1],
+    [90, 0, -1],
+    [300, 0, -40],
+    [500, 0, -60],
+    [501, 0, 80],
+  ]) {
+    const event = { timeStamp, deltaMode, deltaY };
+    assert.equal(state.wheel(event), native(event), JSON.stringify(event));
+  }
+  const partial = state.snapshot();
+  state.resetWheel();
+  const small = { timeStamp: 502, deltaMode: 0, deltaY: 20 };
+  assert.equal(state.wheel(small), undefined);
+  state.restore(partial);
+  assert.equal(state.wheel(small), false);
 });

@@ -7,6 +7,7 @@ import (
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
+	"github.com/haokejie/antgo-ui/internal/cardcontext"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
@@ -58,21 +59,8 @@ func New(p Props) templ.Component { return node{cloneProps(p)} }
 // Components which compose Tabs use the same snapshot rules as New.
 func (p Props) Clone() Props { return cloneProps(p) }
 
-func truth(n content.Node) bool {
-	switch n.Kind() {
-	case "", "null":
-		return false
-	case "bool":
-		return n.BoolValue()
-	case "number":
-		return n.NumberValue() != 0
-	case "text":
-		return n.TextValue() != ""
-	}
-	return true
-}
 func fallback(n content.Node, name string) templ.Component {
-	if truth(n) {
+	if n.Truthy() {
 		return contents.Render(n, nil)
 	}
 	return icons.Builtin(name, nil)
@@ -172,10 +160,10 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	}
 	if p.More != nil {
 		m := p.More
-		if m.BindVisible.IsSet() && m.Visible.IsSet() {
-			return fmt.Errorf("tabs: More visible has two owners")
+		if (m.Open.IsSet() && m.BindOpen.IsSet()) || (!m.Open.IsSet() && !m.BindOpen.IsSet() && m.BindVisible.IsSet() && m.Visible.IsSet()) {
+			return fmt.Errorf("tabs: More open has two owners")
 		}
-		for _, value := range []bool{m.Visible.IsNull(), m.AutoDestroy.IsNull(), m.AutoFocus.IsNull(), m.Arrow.IsNull(), m.MinWidthMatchTrigger.IsNull(), m.MouseEnterDelay.IsNull(), m.MouseLeaveDelay.IsNull()} {
+		for _, value := range []bool{m.Open.IsNull(), m.Visible.IsNull(), m.AutoDestroy.IsNull(), m.AutoFocus.IsNull(), m.Arrow.IsNull(), m.MinWidthMatchTrigger.IsNull(), m.MouseEnterDelay.IsNull(), m.MouseLeaveDelay.IsNull()} {
 			if value {
 				return fmt.Errorf("tabs: null More scalar")
 			}
@@ -312,6 +300,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 		c.ActivePresent = true
 		c.Controlled = true
 	}
+	ctx, c.CardTabChange = cardcontext.TakeTabChange(ctx)
 	c.OnChange, e = control.Event(ctx, p.OnChange)
 	if e != nil {
 		return e
@@ -386,7 +375,9 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	for _, x := range []struct {
 		present   bool
 		old, next string
-	}{{p.DestroyInactiveTabPane.IsSet() || itemDeprecated(p.Items), "destroyInactiveTabPane", "destroyOnHidden"}, {p.TabPosition.IsSet(), "tabPosition", "tabPlacement"}, {indicatorSizeTruthy(p.IndicatorSize), "indicatorSize", "indicator.size"}, {p.PopupClass.IsSet(), "popupClassName", "classNames.popup"}} {
+	}{{p.DestroyInactiveTabPane.IsSet() || itemDeprecated(p.Items), "destroyInactiveTabPane", "destroyOnHidden"}, {p.TabPosition.IsSet(), "tabPosition", "tabPlacement"}, {indicatorSizeTruthy(p.IndicatorSize), "indicatorSize", "indicator.size"}, {p.PopupClass.IsSet(), "popupClassName", "classNames.popup"},
+		{p.More != nil && (p.More.Visible.IsSet() || p.More.BindVisible.IsSet()), "more.visible", "more.open"},
+		{p.More != nil && p.More.OnVisibleChange.IsSet(), "more.onVisibleChange", "more.onOpenChange"}} {
 		if x.present {
 			c.Warnings = append(c.Warnings, devwarning.Add(ctx, "Tabs", "deprecated", "`"+x.old+"` is deprecated. Please use `"+x.next+"` instead.", strict)...)
 		}
@@ -446,7 +437,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 		if async != nil && it.Body.IsSet() {
 			return fmt.Errorf("tabs: Body and BodySource are exclusive")
 		}
-		wire := protocol.TabsItem{Key: it.Key, Disabled: it.Disabled, ForceRender: it.ForceRender, Destroy: destroy, Removable: removable, HasBody: async != nil || it.Body.IsSet() && it.Body.Kind() != "null", ContentSource: async, ClassName: it.Class, Style: map[string]string(semanticstyles.MergeStyle(it.Style)), HasIcon: truth(it.Icon), TextLabel: it.Label.Kind() == "text"}
+		wire := protocol.TabsItem{Key: it.Key, Disabled: it.Disabled, ForceRender: it.ForceRender, Destroy: destroy, Removable: removable, HasBody: async != nil || it.Body.IsSet() && it.Body.Kind() != "null", ContentSource: async, ClassName: it.Class, Style: map[string]string(semanticstyles.MergeStyle(it.Style)), HasIcon: it.Icon.Renderable(), TextLabel: it.Label.Kind() == "text"}
 		c.Items = append(c.Items, wire)
 		body := contents.Render(it.Body, nil)
 		if async != nil {
@@ -469,13 +460,13 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 			remove = content.View(icons.Builtin("close", nil))
 		}
 		close := it.CloseIcon
-		if !truth(close) {
+		if !close.Renderable() {
 			close = remove
 		}
-		closeView := contents.Render(close, nil)
-		if !truth(close) {
-			closeView = contents.Render(content.Text("×"), nil)
+		if !close.Renderable() {
+			close = content.Text("×")
 		}
+		closeView := contents.Render(close, nil)
 		var menuBytes bytes.Buffer
 		restoreMenu := scope.DeferStyles()
 		e = contents.Render(menu, nil).Render(ctx, &menuBytes)
@@ -491,10 +482,11 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 		}
 	}
 	v.Add = fallback(nullish(p.AddIcon, defaults.AddIcon), "plus")
-	moreIcon := nullish(defaults.MoreIcon, p.MoreIcon)
+	moreIcon := defaults.MoreIcon
 	if defaults.More != nil {
 		moreIcon = nullish(defaults.More.Icon, moreIcon)
 	}
+	moreIcon = nullish(p.MoreIcon, moreIcon)
 	if !moreIcon.IsSet() || moreIcon.Kind() == "null" {
 		v.More = icons.Builtin("ellipsis", nil)
 	} else {
@@ -502,12 +494,12 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	}
 	v.Left = templ.NopComponent
 	v.Right = templ.NopComponent
-	if truth(p.Extra.Left) {
+	if p.Extra.Left.Renderable() {
 		v.Left = extra(prefix, contents.Render(p.Extra.Left, nil))
 	}
-	if truth(p.Extra.Right) {
+	if p.Extra.Right.Renderable() {
 		v.Right = extra(prefix, contents.Render(p.Extra.Right, nil))
-	} else if truth(p.ExtraContent) {
+	} else if p.ExtraContent.Renderable() {
 		v.Right = extra(prefix, contents.Render(p.ExtraContent, nil))
 	}
 	m := More{}
@@ -515,6 +507,9 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 		m = *p.More
 	}
 
+	if !m.Open.IsSet() && !m.BindOpen.IsSet() {
+		m.Open, m.BindOpen = m.Visible, m.BindVisible
+	}
 	if m.Icon.IsSet() {
 		v.More = contents.Render(m.Icon, nil)
 	}
@@ -541,7 +536,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	if hide == nil {
 		hide = []string{}
 	}
-	c.More = protocol.TabsMore{Prefix: mp, ClassName: classes(m.Class, p.PopupClass.Or(""), sem.ClassNames["popup.root"]), OpenClass: m.OpenClass, Container: m.PopupContainer, Placement: placement, Trigger: triggers, ShowAction: show, HideAction: hide, Visible: m.Visible.Or(false), Controlled: m.Visible.IsSet(), EnterDelay: .1, LeaveDelay: .1, Destroy: m.AutoDestroy.Or(false), AutoFocus: m.AutoFocus.Or(false), Arrow: m.Arrow.Or(false), MatchWidth: m.MinWidthMatchTrigger.Or(true), Style: map[string]string(semanticstyles.MergeStyle(m.Style)), StylePresent: m.Style != nil, Motion: m.TransitionName, CustomOverlay: overlay.IsSet()}
+	c.More = protocol.TabsMore{Prefix: mp, ClassName: classes(m.Class, p.PopupClass.Or(""), sem.ClassNames["popup.root"]), OpenClass: m.OpenClass, Container: m.PopupContainer, Placement: placement, Trigger: triggers, ShowAction: show, HideAction: hide, Visible: m.Open.Or(false), Controlled: m.Open.IsSet(), EnterDelay: .1, LeaveDelay: .1, Destroy: m.AutoDestroy.Or(false), AutoFocus: m.AutoFocus.Or(false), Arrow: m.Arrow.Or(false), MatchWidth: m.MinWidthMatchTrigger.Or(true), Style: map[string]string(semanticstyles.MergeStyle(m.Style)), StylePresent: m.Style != nil, Motion: m.TransitionName, CustomOverlay: overlay.IsSet()}
 	if c.More.Container == "" {
 		c.More.Container = settings.PopupContainer
 	}
@@ -563,11 +558,8 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	if !finite(c.More.EnterDelay) || !finite(c.More.LeaveDelay) || c.More.EnterDelay < 0 || c.More.LeaveDelay < 0 {
 		return fmt.Errorf("tabs: invalid More delay")
 	}
-	if m.BindVisible.IsSet() {
-		if m.Visible.IsSet() {
-			return fmt.Errorf("tabs: More visible has two owners")
-		}
-		raw, initial, err := m.BindVisible.Source(ctx)
+	if m.BindOpen.IsSet() {
+		raw, initial, err := m.BindOpen.Source(ctx)
 		if err != nil {
 			return err
 		}
@@ -582,7 +574,11 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 		c.More.Visible = initial
 		c.More.Controlled = true
 	}
-	c.More.OnChange, e = control.Event(ctx, m.OnVisibleChange)
+	if m.OnOpenChange.IsSet() {
+		c.More.OnOpenChange, e = control.Event(ctx, m.OnOpenChange)
+	} else {
+		c.More.OnChange, e = control.Event(ctx, m.OnVisibleChange)
+	}
 	if e != nil {
 		return e
 	}

@@ -10,7 +10,7 @@ const result = await build({
   absWorkingDir: root,
   stdin: {
     contents:
-      'export { searchSSR } from "./components/selectbox/search.ts"; export { prepareSSR } from "./components/selectbox/ssr.ts";',
+      'export { searchSSR } from "./components/selectbox/search.ts"; export { prepareSSR } from "./components/selectbox/ssr.ts"; export { suffixSSR } from "./components/selectbox/suffix.ts";',
     resolveDir: root,
     sourcefile: "antgo-select-search-ssr.ts",
   },

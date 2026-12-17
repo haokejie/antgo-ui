@@ -24,8 +24,8 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/collapse", "1.2.0"],
+    ["antd", "6.7.4"],
+    ["@rc-component/collapse", "1.3.0"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -164,6 +164,16 @@ async function inspect(page: Page, roots: string[]) {
           const style = getComputedStyle(node);
           return Object.fromEntries([...style].map((name) => [name, style.getPropertyValue(name)]));
         };
+        // React and Go generate different panel IDs. Compare the actual target
+        // within the item, so broken, duplicate or stale links still fail.
+        const panelIds = new Map<string, string>();
+        for (const [index, item] of [...root.children].entries()) {
+          const panel = item.querySelector(":scope > .ant-collapse-panel");
+          if (!panel) continue;
+          if (!panel.id || document.getElementById(panel.id) !== panel || panelIds.has(panel.id))
+            throw Error("invalid panel ID");
+          panelIds.set(panel.id, `panel-${index}`);
+        }
         const attrs = (node: Element) =>
           Object.fromEntries(
             [...node.attributes]
@@ -172,7 +182,7 @@ async function inspect(page: Page, roots: string[]) {
                 attr.name,
                 attr.name === "class"
                   ? attr.value.split(/\s+/).filter(Boolean).sort().join(" ")
-                  : attr.value,
+                  : (panelIds.get(attr.value) ?? attr.value),
               ])
               .sort(([a], [b]) => a.localeCompare(b)),
           );
@@ -267,8 +277,10 @@ test("Collapse @smoke layout, accordion keys, aria and native trigger areas", as
     await expect(modes.locator(".ant-collapse-item-active")).toHaveCount(1);
     await header(side, "collapse-layout-modes", 1).locator(".ant-collapse-expand-icon").focus();
     await side.keyboard.press("Space");
-    await expect(modes.locator(".ant-collapse-item-active")).toHaveCount(1);
+    await expect(modes.locator(".ant-collapse-item-active")).toHaveCount(2);
     await side.keyboard.press("Enter");
+    await expect(modes.locator(".ant-collapse-item-active")).toHaveCount(1);
+    await side.keyboard.press("Space");
     await stable(side, "collapse-layout-modes");
     await header(side, "collapse-layout-modes", 2).dispatchEvent("click");
     await expect(modes.locator(".ant-collapse-item-active")).toHaveCount(2);

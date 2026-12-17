@@ -62,7 +62,7 @@ const items = (...spans) =>
 
 test("Descriptions oracle uses the exact production package versions", () => {
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])

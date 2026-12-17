@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/statistic/utils.ts, MIT.
+// Ant Design 6.7.4 components/statistic/utils.ts, MIT.
 const units: readonly [string, number][] = [
   ["Y", 1000 * 60 * 60 * 24 * 365],
   ["M", 1000 * 60 * 60 * 24 * 30],

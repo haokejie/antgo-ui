@@ -29,7 +29,7 @@ let nativeConvert;
 // Execute the installed rc functions, including the two closures not exported by Select.
 // Their bodies come from the locked package AST, rather than a test implementation.
 before(async () => {
-  assert.equal(require("@rc-component/select/package.json").version, "1.10.1");
+  assert.equal(require("@rc-component/select/package.json").version, "1.12.1");
   assert.equal(require("react/package.json").version, "19.2.5");
   assert.equal(require("react-dom/package.json").version, "19.2.5");
   const selectPath = require.resolve("@rc-component/select/lib/Select");

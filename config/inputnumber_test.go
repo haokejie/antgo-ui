@@ -31,7 +31,7 @@ func TestInputNumberProviderDefaultsSnapshotAndWholeObjectReplacement(t *testing
 		props := config.Props{Variant: config.Underlined, InputNumber: &config.InputNumberConfig{
 			Variant: config.Filled,
 			Config: semantic.Config{Class: "number-default", Style: semantic.Style{"width": "180px"},
-				ClassNames: semantic.ClassNames{"root": "r", "prefix": "p", "suffix": "s", "input": "i", "actions": "a"},
+				ClassNames: semantic.ClassNames{"root": "r", "prefix": "p", "suffix": "s", "input": "i", "actions": "a", "clear": "c"},
 				Styles:     semantic.Styles{"actions": {"color": "red"}}},
 		}}
 		read := templ.ComponentFunc(func(ctx context.Context, _ io.Writer) error {
@@ -43,7 +43,7 @@ func TestInputNumberProviderDefaultsSnapshotAndWholeObjectReplacement(t *testing
 			if p == nil || p.Variant != config.Filled || current.Variant != config.Underlined || p.Class != "number-default" || p.Style["width"] != "180px" || p.Styles["actions"]["color"] != "red" {
 				t.Fatal("InputNumber defaults changed", p)
 			}
-			for part, class := range map[string]string{"root": "r", "prefix": "p", "suffix": "s", "input": "i", "actions": "a"} {
+			for part, class := range map[string]string{"root": "r", "prefix": "p", "suffix": "s", "input": "i", "actions": "a", "clear": "c"} {
 				if p.ClassNames[part] != class {
 					t.Fatalf("InputNumber semantic part %s was lost", part)
 				}
@@ -138,7 +138,7 @@ func TestInputNumberProviderRejectsInvalidDefaultsBeforeContent(t *testing.T) {
 	wrongRegistry.Registry = strings.Repeat("0", 64)
 	for name, defaults := range map[string]*config.InputNumberConfig{
 		"unknown part":    {Config: semantic.Config{ClassNames: semantic.ClassNames{"up": "invalid"}}},
-		"unknown style":   {Config: semantic.Config{Styles: semantic.Styles{"clear": {"color": "red"}}}},
+		"unknown style":   {Config: semantic.Config{Styles: semantic.Styles{"button": {"color": "red"}}}},
 		"invalid variant": {Variant: "solid"},
 		"wrong component": {Config: semantic.Config{Resolve: wrongComponent}},
 		"wrong registry":  {Config: semantic.Config{Resolve: wrongRegistry}},

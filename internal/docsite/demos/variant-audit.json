@@ -1,7 +1,7 @@
 {
   "source": {
-    "pin": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
-    "antdVersion": "6.6.7",
+    "pin": "f7d669e065e0d1a4cc0f36c9afbb37a98a699812",
+    "antdVersion": "6.7.4",
     "sourceProofSHA256": "6203772066532d874b57392969cb24a533573f64a9074d5b6b53c7fccf6d5a55",
     "packageLockSHA256": "ebcb5f917b9656be2319455132f3cf24d63c741120c8d48135a1611e757f8ef7",
     "browserVersion": "156.0.8078.4",

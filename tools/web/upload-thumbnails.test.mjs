@@ -254,3 +254,16 @@ test("disposing the owner releases pending image, reader, canvas, nonce style an
     assert.equal(fixture.writes, 1);
   });
 });
+
+test("a decode error settles thumbnail work and releases the canvas, URL and stylesheet", async () => {
+  await environment(async (fixture) => {
+    fixture.adopt();
+    fixture.coordinator.sync("picture", true);
+    assert.equal(fixture.images.length, 1);
+    assert.equal(fixture.canvases[0].isConnected, true);
+    fixture.images[0].onerror();
+    await flush();
+    assert.equal(fixture.files[0].thumbUrl, "");
+    fixture.clean();
+  });
+});

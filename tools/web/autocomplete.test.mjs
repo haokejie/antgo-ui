@@ -37,8 +37,8 @@ function renderHook(hook, ...args) {
 // generator metadata. Only React memo/callback wrappers and setters are bound.
 before(async () => {
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/select", "1.10.1"],
+    ["antd", "6.7.4"],
+    ["@rc-component/select", "1.12.1"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -74,7 +74,7 @@ before(async () => {
       "SelectInput/Input.js",
     ].map(read),
   );
-  assert.equal(require("@rc-component/input/package.json").version, "1.3.1");
+  assert.equal(require("@rc-component/input/package.json").version, "1.4.2");
   const inputDependency = path.dirname(require.resolve("@rc-component/input/package.json"));
   const readControl = async (name) =>
     ts.createSourceFile(

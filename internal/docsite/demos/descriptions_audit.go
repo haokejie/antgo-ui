@@ -142,6 +142,9 @@ func DescriptionsAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	for _, profile := range profiles {
 		bound := state.New("descriptions-"+profile+"-model", "bound")
 		body := descriptionsAuditBody(profile, "initial", bound)
+		if profile == "responsive" {
+			body = antgo.Group(body, themeButton("descriptions-screen-xl", "XL 1500px", config.SetToken(config.TokenTarget{Scope: "descriptions-responsive-scope", Name: "screenXL"}, 1500)))
+		}
 		if strings.HasPrefix(profile, "region-") {
 			region := "descriptions-" + profile + "-region"
 			children := []templ.Component{antgo.Region(region, body)}

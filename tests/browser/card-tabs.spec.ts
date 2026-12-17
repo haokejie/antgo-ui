@@ -45,7 +45,7 @@ test("Card Tabs shares real panes and preserves local drafts", async ({ page }) 
   expect(errors).toEqual([]);
 });
 
-test("Card Tabs routes the actual key to Go and overrides only its owned callbacks", async ({
+test("Card tab selection calls TabProps.OnChange and forwards the actual key to Card.OnTabChange", async ({
   page,
 }) => {
   const errors = await open(page);
@@ -56,12 +56,13 @@ test("Card Tabs routes the actual key to Go and overrides only its owned callbac
   await page.locator("#card-tabs-select-b").click();
   await expect(tab(page, "card-tabs-controlled", "b")).toHaveAttribute("aria-selected", "true");
   expect(requests).toHaveLength(0);
+  await expect(page.locator("#card-tabs-change")).toHaveValue("尚未切换");
   const response = page.waitForResponse((r) => r.url().endsWith("/actions/card-tab-change"));
   await tab(page, "card-tabs-controlled", "a").click();
   expect((await response).status()).toBe(200);
   await expect(page.locator("#card-tabs-last")).toHaveValue("a");
   await expect(page.locator("#card-tabs-clicked")).toHaveValue("已点击");
-  await expect(page.locator("#card-tabs-ignored")).toHaveValue("未调用");
+  await expect(page.locator("#card-tabs-change")).toHaveValue("标签已切换");
   await expect(tab(page, "card-tabs-controlled", "a")).toHaveAttribute("aria-selected", "true");
   expect(requests).toHaveLength(1);
   const body = requests[0];

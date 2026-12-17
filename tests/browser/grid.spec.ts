@@ -45,7 +45,7 @@ test("Grid SSR keeps highest declared gutter and defers responsive alignment wit
   );
   await expect(page.locator("template#grid-observer")).toHaveCount(1);
   for (const selector of ["#grid-responsive-row", "#grid-responsive-a"])
-    await expect(page.locator(selector)).toHaveClass(/\bcss-eofgey\b/);
+    await expect(page.locator(selector)).toHaveClass(/\bcss-13xtzji\b/);
   await expect(page.locator("#grid-screen-xs")).not.toBeChecked();
   await expect(page.locator("pre code")).toContainText("grid.Row");
   await context.close();
@@ -175,22 +175,32 @@ test("Regions restore each target current gutter and preserve keyed drafts", asy
   await expect(page.locator("#grid-region-editor")).toBeFocused();
   expect(errors).toEqual([]);
 });
-test("dynamic token and cssVar key retain old queries until Row remount and freeze Col numeric media", async ({
+test("dynamic breakpoints refresh the mounted Row while Col keeps its numeric CSS media", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 550, height: 900 });
   const errors = await open(page);
   const themed = [page.locator("#grid-cache-row"), page.locator("#grid-cache-col")];
-  for (const node of themed) await expect(node).toHaveClass(/\bcss-1hn7g1i\b/);
+  for (const node of themed) await expect(node).toHaveClass(/\bcss-wtzu5g\b/);
+  await expect(page.locator("#grid-cache-row")).toHaveAttribute("data-antgo-semantic-state", "xs");
+  await expect(page.locator("#grid-cache-col")).toHaveCSS("padding-inline-start", "4px");
   await page.locator("#grid-theme-breakpoint").click();
   await expect(page.locator("#grid-cache-row")).toHaveClass(/grid-new-key/);
   for (const node of themed) {
-    await expect(node).toHaveClass(/\bcss-eofgey\b/);
-    await expect(node).not.toHaveClass(/\bcss-1hn7g1i\b/);
+    await expect(node).toHaveClass(/\bcss-13xtzji\b/);
+    await expect(node).not.toHaveClass(/\bcss-wtzu5g\b/);
   }
-  await expect(page.locator("#grid-cache-row")).toHaveAttribute("data-antgo-semantic-state", "xs");
+  await expect(page.locator("#grid-cache-row")).toHaveAttribute(
+    "data-antgo-semantic-state",
+    "none",
+  );
+  await expect(page.locator("#grid-cache-col")).toHaveCSS("padding-inline-start", "0px");
+  await expect(page.locator("#grid-cache-col")).toHaveCSS("flex-basis", "25%");
   await page.setViewportSize({ width: 580, height: 900 });
-  await expect(page.locator("#grid-cache-row")).toHaveAttribute("data-antgo-semantic-state", "sm");
+  await expect(page.locator("#grid-cache-row")).toHaveAttribute(
+    "data-antgo-semantic-state",
+    "none",
+  );
   await expect(page.locator("#grid-cache-col")).toHaveCSS("flex-basis", "50%");
   const response = page.waitForResponse("**/actions/grid-remount");
   await page.locator("#grid-cache-editor").fill("remount");
@@ -210,9 +220,13 @@ test("explicit Grid remount reads the new Row queries and preserves Col media", 
 }) => {
   await page.setViewportSize({ width: 580, height: 900 });
   const errors = await open(page);
+  await expect(page.locator("#grid-cache-row")).toHaveAttribute("data-antgo-semantic-state", "sm");
   await page.locator("#grid-theme-breakpoint").click();
   await expect(page.locator("#grid-cache-row")).toHaveClass(/grid-new-key/);
-  await expect(page.locator("#grid-cache-row")).toHaveAttribute("data-antgo-semantic-state", "sm");
+  await expect(page.locator("#grid-cache-row")).toHaveAttribute(
+    "data-antgo-semantic-state",
+    "none",
+  );
   await runtime(page, "grid-cache-row", "destroy");
   await runtime(page, "grid-cache-row", "mount");
   await expect(page.locator("#grid-cache-row")).toHaveAttribute(

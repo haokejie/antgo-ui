@@ -46,7 +46,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["@rc-component/notification", "2.1.1"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
@@ -250,13 +250,21 @@ async function inspect(page: Page) {
       }
     };
     for (const sheet of document.styleSheets) scan(sheet.cssRules);
+    // Most notices share the same computed styles. Reuse identical records
+    // so Playwright serializes each full declaration list just once per page.
+    const records = new Map<string, Record<string, string>>();
     const css = (node: Element, pseudo?: string) => {
       const style = getComputedStyle(node, pseudo),
         names = new Set([...style]);
       for (const name of custom) if (style.getPropertyValue(name) !== "") names.add(name);
-      return Object.fromEntries(
+      const declarations = Object.fromEntries(
         [...names].sort().map((name) => [name, style.getPropertyValue(name)]),
       );
+      const key = JSON.stringify(declarations);
+      const shared = records.get(key);
+      if (shared) return shared;
+      records.set(key, declarations);
+      return declarations;
     };
     const view = (node: Node): View[] => {
       if (

@@ -34,7 +34,7 @@ func configurationPanel(id, title string, children ...templ.Component) templ.Com
 }
 func Configuration(update event.Binding[input.Change]) ([]Scenario, error) {
 	messageRef := message.NewRef("config-message-holder")
-	language, err := locale.ZhCN().With(map[string]any{"DatePicker": map[string]any{"lang": map[string]any{"clear": "清空文本"}}})
+	language, err := locale.ZhCN().With(map[string]any{"global": map[string]any{"clear": "清空文本"}})
 	if err != nil {
 		return nil, err
 	}

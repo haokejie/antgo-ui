@@ -140,7 +140,7 @@ for (let batch = 0; batch < computedBatches; batch++)
       });
     }
   });
-test("local numbers preserve root identity, raw ARIA and independent success while drawing clamped values @smoke", async ({
+test("local numbers preserve root identity, clamped ARIA and independent success while drawing clamped values @smoke", async ({
   page,
 }) => {
   const errors = health(page);
@@ -148,16 +148,16 @@ test("local numbers preserve root identity, raw ARIA and independent success whi
   const bar = root(page, "progress-bound-line"),
     original = await bar.elementHandle();
   await root(page, "progress-set-120").click();
-  await expect(bar).toHaveAttribute("aria-valuenow", "0");
-  await expect(root(page, "progress-bound-dashboard")).toHaveAttribute("aria-valuenow", "120");
+  await expect(bar).toHaveAttribute("aria-valuenow", "100");
+  await expect(root(page, "progress-bound-dashboard")).toHaveAttribute("aria-valuenow", "100");
   await expect(
     root(page, "progress-bound-dashboard-indicator").locator("[aria-label=check]"),
   ).toHaveCount(1);
   await root(page, "progress-success-set").click();
-  await expect(bar).toHaveAttribute("aria-valuenow", "20");
+  await expect(bar).toHaveAttribute("aria-valuenow", "100");
   await expect(root(page, "progress-bound-format-indicator")).toHaveText("完成 100%，成功 0%");
   await root(page, "progress-set--20").click();
-  await expect(root(page, "progress-bound-dashboard")).toHaveAttribute("aria-valuenow", "-20");
+  await expect(root(page, "progress-bound-dashboard")).toHaveAttribute("aria-valuenow", "0");
   await expect(root(page, "progress-bound-dashboard-indicator")).toHaveText("0%");
   expect(
     await original?.evaluate((n) => n === document.getElementById("progress-bound-line")),

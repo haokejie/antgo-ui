@@ -56,8 +56,8 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/tree", "1.4.0"],
+    ["antd", "6.7.4"],
+    ["@rc-component/tree", "1.5.3"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])

@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"io"
 	"maps"
 	"math"
@@ -199,10 +200,11 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if size != "" && size != config.Small && size != config.Medium && size != config.Middle && size != config.Large {
 			return fmt.Errorf("divider: invalid size %q", size)
 		}
-		variant := p.Variant
-		if variant == "" {
-			variant = Solid
+		if p.Variant == "" {
+			value, _ := variantcontext.Supported(ctx, settings.DividerVariant, settings.Variant, "solid", "dashed", "dotted")
+			p.Variant = Variant(value)
 		}
+		variant := p.Variant
 		if variant != Solid && variant != Dashed && variant != Dotted {
 			return fmt.Errorf("divider: invalid variant %q", variant)
 		}

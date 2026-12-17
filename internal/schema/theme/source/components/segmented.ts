@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/segmented/style/index.ts, MIT.
+// Ant Design 6.7.4 components/segmented/style/index.ts, MIT.
 export const prepareComponentToken = token => ({
   trackPadding: token.lineWidthBold,
   trackBg: token.colorBgLayout,

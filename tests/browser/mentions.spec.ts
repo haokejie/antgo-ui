@@ -51,10 +51,10 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
-    ["@rc-component/mentions", "1.12.0"],
+    ["@rc-component/mentions", "1.14.1"],
   ])
     expect(require(`${name}/package.json`).version).toBe(version);
   bundle ??= build({
@@ -671,9 +671,8 @@ test("Mentions loading, Provider clear union, readonly, autosize and finite Go l
       await input(side, "mn-loading").press("Enter");
       await expect(input(side, "mn-loading")).toHaveValue("@x");
       const clear = host(side, "mn-clear-disabled").locator(".ant-mentions-clear-icon");
-      await expect(clear).toHaveClass(/ant-mentions-clear-icon-hidden/);
-      await expect(clear).toBeHidden();
-      await expect(clear).not.toHaveAttribute("disabled");
+      await expect(clear).toHaveCount(0);
+      await expect(host(side, "mn-clear-disabled").locator(".ant-mentions-suffix")).toHaveCount(0);
       await input(side, "mn-readonly").pressSequentially("x");
       await expect(input(side, "mn-readonly")).toHaveValue("@alice readonly");
       await input(side, "mn-clear").fill("one\ntwo\nthree\nfour");

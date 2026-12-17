@@ -20,7 +20,7 @@ let nativeNormalize, nativeOffset, nativeGeometry, candidate, temporary;
 
 before(async () => {
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["@rc-component/segmented", "1.4.0"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],

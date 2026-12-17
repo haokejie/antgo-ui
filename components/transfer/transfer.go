@@ -247,7 +247,7 @@ func New[K any](props Props[K]) templ.Component {
 		status := p.Status
 		hasFeedback := false
 		if st := control.CurrentStatus(ctx); st != nil {
-			if status == "" {
+			if status == "" && !p.HasStatus {
 				status = st.Initial
 			}
 			hasFeedback = st.HasFeedback

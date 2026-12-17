@@ -1,4 +1,4 @@
-// Generated interface for @rc-component/tour 2.4.0 / antd 6.6.7.
+// Generated interface for @rc-component/tour 2.4.1 / antd 6.7.4.
 export type Rect = { left: number; top: number; width: number; height: number };
 export type Position = Rect & { radius: number };
 export type ViewRect = { left: number; top: number; right: number; bottom: number };

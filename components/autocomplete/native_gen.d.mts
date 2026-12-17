@@ -1,6 +1,6 @@
-// Generated interface for the locked @rc-component/select 1.10.1 combobox rules.
+// Generated interface for the locked @rc-component/select 1.12.1 combobox rules.
 export type ComboClearOptions = {
-  allowClear?: boolean;
+  disabled?: boolean;
   clearIcon?: unknown;
   label?: string;
 };

@@ -421,6 +421,7 @@ export const mount: Mount = (root, context) =>
           for (const [name, value] of [
             ["aria-label", getIndex(c.ariaLabel, i)],
             ["aria-labelledby", getIndex(c.ariaLabelledBy, i)],
+            ["aria-describedby", getIndex(c.ariaDescribedBy, i)],
             ["aria-required", c.ariaRequired],
             ["aria-valuetext", plan.ariaTexts[i]],
           ] as const) {
@@ -689,15 +690,16 @@ export const mount: Mount = (root, context) =>
         report(() => {
           if (!(event instanceof MouseEvent || isTouch(event)) || !dragOrigin)
             throw Error("slider: invalid drag event");
-          event.preventDefault();
+          if (event.cancelable) event.preventDefault();
           const next = point(event),
             box = root.getBoundingClientRect();
           dragChange = undefined;
           emit(state.move(next.x - dragOrigin.x, next.y - dragOrigin.y, box.width, box.height));
           if (dragChange) readSliderParent(root)?.dragChange?.(dragChange);
         });
-      const end = () =>
+      const end = (event: Event) =>
         report(() => {
+          if (event.type === "touchend" && event.cancelable) event.preventDefault();
           const remove = state.dragging().remove;
           const result = state.end();
           if (remove) activeVisible = false;
@@ -711,7 +713,7 @@ export const mount: Mount = (root, context) =>
         target.addEventListener("touchend", end, { signal: control.signal });
       } else {
         document.addEventListener("mousemove", move, { passive: false, signal: control.signal });
-        document.addEventListener("mouseup", end, { signal: control.signal });
+        document.addEventListener("mouseup", end, { capture: true, signal: control.signal });
       }
     };
     const startDrag = (
@@ -938,7 +940,7 @@ export const mount: Mount = (root, context) =>
         }),
       );
     };
-    document.addEventListener("mouseup", queueDocumentUp, { signal: owner.signal });
+    document.addEventListener("mouseup", queueDocumentUp, { capture: true, signal: owner.signal });
     mountDOMEvents(root, c.events, context, owner.signal);
     owner.cleanup(
       registerFocusControl(root, {

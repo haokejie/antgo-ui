@@ -77,7 +77,7 @@ func geometryCSS(id string, l nativeLayout) string {
 	rule("[data-antgo-table-empty-fixed]"+owner, l.EmptyStyle)
 	if l.MeasureColumnWidth {
 		measureScope := strings.Repeat(root, 8) + " "
-		css.WriteString(measureScope + "[data-antgo-table-measure]" + owner + "{height:0;}")
+		css.WriteString(measureScope + "[data-antgo-table-measure]" + owner + "{height:0;visibility:hidden;}")
 		css.WriteString(measureScope + "[data-antgo-table-measure-cell]" + owner + "{padding-top:0;padding-bottom:0;border-top:0;border-bottom:0;height:0;}")
 		css.WriteString(measureScope + "[data-antgo-table-measure-inner]" + owner + "{height:0;overflow:hidden;font-weight:bold;}")
 	}

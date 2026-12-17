@@ -18,6 +18,7 @@ import (
 	"io"
 )
 
+// Direction 始终表示逻辑方向。即使使用 RTL，Left 对应 Source，Right 对应 Target。
 type Direction string
 
 const (
@@ -135,6 +136,7 @@ type Props[K any] struct {
 	BindTargetKeys, BindSelectedKeys                     state.Binding[[]K]
 	Disabled                                             option.Value[bool]
 	Status                                               string
+	HasStatus                                            bool // An explicit empty Status suppresses the Form.Item status.
 	ShowSearch                                           any
 	FilterOption                                         expr.Expression
 	OneWay                                               bool

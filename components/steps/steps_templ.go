@@ -1003,7 +1003,7 @@ func defaultIconContent(v view, slot int) templ.Component {
 			templ_7745c5c3_Var47 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		if v.Type == string(Dot) || v.Type == string(Inline) || v.Items[slot].Item.Icon.Truthy() {
+		if v.Type == string(Dot) || v.Type == string(Inline) || v.Items[slot].Item.Icon.Renderable() {
 			templ_7745c5c3_Err = contents.Render(v.Items[slot].Item.Icon, nil).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

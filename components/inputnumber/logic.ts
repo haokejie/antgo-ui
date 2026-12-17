@@ -86,6 +86,8 @@ export function createNumberState(options: NumberOptions) {
   let disabled = options.disabled;
   let userTyping = false;
   let composing = false;
+  let wheelDelta = 0;
+  let wheelTime = 0;
   let inputValue = "";
   const max = validDecimal(options.max),
     min = validDecimal(options.min);
@@ -227,6 +229,17 @@ export function createNumberState(options: NumberOptions) {
       composing = value;
     },
     composing: () => composing,
+    clear(): NumberEvent[] {
+      if (disabled || options.readOnly) return [];
+      userTyping = false;
+      inputValue = "";
+      const events: NumberEvent[] = [],
+        empty = decimal(null);
+      if (controlled()) setInput(current, false);
+      else if (current.isEmpty()) setInput(empty, false);
+      update(empty, false, events);
+      return events;
+    },
     flush(): NumberEvent[] {
       const events: NumberEvent[] = [],
         parsed = parse(inputValue);
@@ -235,7 +248,27 @@ export function createNumberState(options: NumberOptions) {
       else if (!formatted.isNaN()) setInput(formatted, false);
       return events;
     },
+    wheel(event: Pick<WheelEvent, "deltaMode" | "deltaY" | "timeStamp">): boolean | undefined {
+      let delta = event.deltaY;
+      if (event.deltaMode === 1) delta *= 40;
+      if (event.deltaMode === 2) delta *= 800;
+      if (!delta) return;
+      const time = event.timeStamp || Date.now();
+      if (time - wheelTime > 200 || Math.sign(wheelDelta) !== Math.sign(delta)) wheelDelta = 0;
+      wheelTime = time;
+      wheelDelta += delta;
+      // rc-input-number consumes at most one step per event and keeps the remainder.
+      if (Math.abs(wheelDelta) < 100) return;
+      const up = wheelDelta < 0;
+      wheelDelta -= Math.sign(wheelDelta) * 100;
+      return up;
+    },
+    resetWheel(): void {
+      wheelTime = 0;
+      wheelDelta = 0;
+    },
     step(up: boolean, emitter: Emitter, shift = false): NumberEvent[] {
+      if (disabled || options.readOnly) return [];
       if (
         up
           ? !!max && !current.isInvalidate() && max.lessEquals(current)
@@ -274,13 +307,19 @@ export function createNumberState(options: NumberOptions) {
         input: inputValue,
         userTyping,
         composing,
+        wheelDelta,
+        wheelTime,
         formatKey,
       };
     },
     restore(saved: unknown): void {
       if (
         !isRecord(saved) ||
-        Reflect.ownKeys(saved).length !== 6 ||
+        Reflect.ownKeys(saved).length !== 8 ||
+        typeof saved.wheelDelta !== "number" ||
+        !Number.isFinite(saved.wheelDelta) ||
+        typeof saved.wheelTime !== "number" ||
+        !Number.isFinite(saved.wheelTime) ||
         !Object.hasOwn(saved, "decimal") ||
         typeof saved.input !== "string" ||
         typeof saved.userTyping !== "boolean" ||
@@ -296,6 +335,8 @@ export function createNumberState(options: NumberOptions) {
       inputValue = saved.input;
       userTyping = saved.userTyping;
       composing = saved.composing;
+      wheelDelta = saved.wheelDelta;
+      wheelTime = saved.wheelTime;
       // 原生的precision/formatter effect早于value effect；新配置优先于旧草稿。
       if (saved.formatKey !== formatKey && !current.isInvalidate()) setInput(current, false);
     },

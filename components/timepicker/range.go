@@ -34,36 +34,38 @@ type RangeBlur = datepicker.RangeBlur
 type RangeTimeOptions = datepicker.RangeTimeOptions
 
 type RangeProps struct {
-	ID, PrefixCls, Class, RootClass                           string
-	PickerValue, DefaultPickerValue                           option.Value[*datepicker.RangeValue]
-	InputReadOnly, PreserveInvalidOnBlur, AutoFocus, Required bool
-	Prefix, SuffixIcon, Separator, ExtraFooter                content.Node
-	Ref                                                       datepicker.RangeRef
-	Key                                                       key.Value
-	Value, DefaultValue                                       option.Value[*datepicker.RangeValue]
-	Bind                                                      state.Binding[*datepicker.RangeValue]
-	ValueKind                                                 date.Kind
-	ValueZone                                                 string
-	ValueOffsetSeconds                                        option.Value[int]
-	BindPickerValue                                           state.Binding[*datepicker.RangeValue]
-	Mode                                                      option.Value[[2]datepicker.PanelMode]
-	BindMode                                                  state.Binding[[2]datepicker.PanelMode]
-	Open                                                      option.Value[bool]
-	DefaultOpen                                               bool
-	BindOpen                                                  state.Binding[bool]
-	Now                                                       date.Value
-	Clock                                                     ClockPolicy
-	Format                                                    any
-	MinDate, MaxDate                                          date.Value
-	Disabled                                                  any
-	DisabledWhen                                              state.Condition
-	AllowEmpty                                                [2]bool
-	Order                                                     option.Value[bool]
-	Size                                                      config.Size
-	Status                                                    string
-	Variant                                                   config.Variant
-	Bordered                                                  option.Value[bool]
-	NeedConfirm                                               option.Value[bool]
+	Components                                                    Components
+	ID, PrefixCls, Class, RootClass                               string
+	PickerValue, DefaultPickerValue                               option.Value[*datepicker.RangeValue]
+	InputReadOnly, PreserveInvalidOnBlur, AutoFocus, Required     bool
+	Prefix, Suffix, SuffixIcon, ClearIcon, Separator, ExtraFooter content.Node
+	Ref                                                           datepicker.RangeRef
+	Key                                                           key.Value
+	Value, DefaultValue                                           option.Value[*datepicker.RangeValue]
+	Bind                                                          state.Binding[*datepicker.RangeValue]
+	ValueKind                                                     date.Kind
+	ValueZone                                                     string
+	ValueOffsetSeconds                                            option.Value[int]
+	BindPickerValue                                               state.Binding[*datepicker.RangeValue]
+	Mode                                                          option.Value[[2]datepicker.PanelMode]
+	BindMode                                                      state.Binding[[2]datepicker.PanelMode]
+	Open                                                          option.Value[bool]
+	DefaultOpen                                                   bool
+	BindOpen                                                      state.Binding[bool]
+	Now                                                           date.Value
+	Clock                                                         ClockPolicy
+	Format                                                        any
+	MinDate, MaxDate                                              date.Value
+	Disabled                                                      any
+	DisabledWhen                                                  state.Condition
+	AllowEmpty                                                    [2]bool
+	Order                                                         option.Value[bool]
+	Size                                                          config.Size
+	Status                                                        string
+	HasStatus                                                     bool // An explicit empty Status suppresses the Form.Item status.
+	Variant                                                       config.Variant
+	Bordered                                                      option.Value[bool]
+	NeedConfirm                                                   option.Value[bool]
 	// PreviewValue defaults to hover preview. Explicit false keeps the typed value.
 	PreviewValue                                                  option.Value[bool]
 	ShowNow                                                       option.Value[bool]
@@ -98,7 +100,7 @@ type RangeProps struct {
 }
 
 func convertRange(p RangeProps) (datepicker.RangeProps, pickerfamily.Frame) {
-	q := datepicker.RangeProps{ID: p.ID, PrefixCls: p.PrefixCls, Class: p.Class, RootClass: p.RootClass, PickerValue: p.PickerValue, DefaultPickerValue: p.DefaultPickerValue, InputReadOnly: p.InputReadOnly, PreserveInvalidOnBlur: p.PreserveInvalidOnBlur, AutoFocus: p.AutoFocus, Required: p.Required, Prefix: p.Prefix, SuffixIcon: p.SuffixIcon, Separator: p.Separator, ExtraFooter: p.ExtraFooter, Ref: p.Ref, Key: p.Key, Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, ValueKind: p.ValueKind, ValueZone: p.ValueZone, ValueOffsetSeconds: p.ValueOffsetSeconds, BindPickerValue: p.BindPickerValue, Mode: p.Mode, BindMode: p.BindMode, Open: p.Open, DefaultOpen: p.DefaultOpen, BindOpen: p.BindOpen, Now: p.Now, Clock: p.Clock, Format: p.Format, MinDate: p.MinDate, MaxDate: p.MaxDate, Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, AllowEmpty: p.AllowEmpty, Order: p.Order, Size: p.Size, Status: p.Status, Variant: p.Variant, Bordered: p.Bordered, NeedConfirm: p.NeedConfirm, PreviewValue: p.PreviewValue, ShowNow: p.ShowNow, Placeholder: p.Placeholder, Name: p.Name, AutoComplete: p.AutoComplete, Attrs: p.Attrs, AllowClear: p.AllowClear, Placement: p.Placement, PopupContainer: p.PopupContainer, PopupClassName: p.PopupClassName, DropdownClassName: p.DropdownClassName, PopupStyle: p.PopupStyle, Locale: p.Locale, Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles, ResolveSemantic: p.ResolveSemantic, OnChange: p.OnChange, OnCalendarChange: p.OnCalendarChange, OnPanelChange: p.OnPanelChange, OnPickerValueChange: p.OnPickerValueChange, OnOpenChange: p.OnOpenChange, OnOk: p.OnOk, OnClear: p.OnClear, OnFocus: p.OnFocus, OnBlur: p.OnBlur, TimeCells: p.Cells}
+	q := datepicker.RangeProps{Components: p.Components, ID: p.ID, PrefixCls: p.PrefixCls, Class: p.Class, RootClass: p.RootClass, PickerValue: p.PickerValue, DefaultPickerValue: p.DefaultPickerValue, InputReadOnly: p.InputReadOnly, PreserveInvalidOnBlur: p.PreserveInvalidOnBlur, AutoFocus: p.AutoFocus, Required: p.Required, Prefix: p.Prefix, Suffix: p.Suffix, SuffixIcon: p.SuffixIcon, ClearIcon: p.ClearIcon, Separator: p.Separator, ExtraFooter: p.ExtraFooter, Ref: p.Ref, Key: p.Key, Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, ValueKind: p.ValueKind, ValueZone: p.ValueZone, ValueOffsetSeconds: p.ValueOffsetSeconds, BindPickerValue: p.BindPickerValue, Mode: p.Mode, BindMode: p.BindMode, Open: p.Open, DefaultOpen: p.DefaultOpen, BindOpen: p.BindOpen, Now: p.Now, Clock: p.Clock, Format: p.Format, MinDate: p.MinDate, MaxDate: p.MaxDate, Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, AllowEmpty: p.AllowEmpty, Order: p.Order, Size: p.Size, Status: p.Status, HasStatus: p.HasStatus, Variant: p.Variant, Bordered: p.Bordered, NeedConfirm: p.NeedConfirm, PreviewValue: p.PreviewValue, ShowNow: p.ShowNow, Placeholder: p.Placeholder, Name: p.Name, AutoComplete: p.AutoComplete, Attrs: p.Attrs, AllowClear: p.AllowClear, Placement: p.Placement, PopupContainer: p.PopupContainer, PopupClassName: p.PopupClassName, DropdownClassName: p.DropdownClassName, PopupStyle: p.PopupStyle, Locale: p.Locale, Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles, ResolveSemantic: p.ResolveSemantic, OnChange: p.OnChange, OnCalendarChange: p.OnCalendarChange, OnPanelChange: p.OnPanelChange, OnPickerValueChange: p.OnPickerValueChange, OnOpenChange: p.OnOpenChange, OnOk: p.OnOk, OnClear: p.OnClear, OnFocus: p.OnFocus, OnBlur: p.OnBlur, TimeCells: p.Cells}
 	frame := pickerfamily.Frame{Time: datepicker.RangeTimeOptions{ShowHour: p.ShowHour, ShowMinute: p.ShowMinute, ShowSecond: p.ShowSecond, ShowMillisecond: p.ShowMillisecond, Use12Hours: p.Use12Hours, HourStep: p.HourStep, MinuteStep: p.MinuteStep, SecondStep: p.SecondStep, MillisecondStep: p.MillisecondStep, HideDisabledOptions: p.HideDisabledOptions, ChangeOnScroll: p.ChangeOnScroll, DefaultOpenValue: p.DefaultOpenValue, DisabledTime: p.DisabledTime}, SemanticProps: func(raw any) any {
 		q := p
 		if value, ok := raw.(datepicker.RangeProps); ok {

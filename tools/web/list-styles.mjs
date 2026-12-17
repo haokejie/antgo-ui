@@ -9,7 +9,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const { ConfigProvider, List } = require("antd");
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -178,7 +178,7 @@ assert.equal(
 );
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   target = path.join(root, "internal/schema/liststyles/rules.json"),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dc components/list/style/index.ts (deprecated List, not Listy)", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e0 components/list/style/index.ts (deprecated List, not Listy)", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

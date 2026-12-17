@@ -70,5 +70,5 @@ func Validate(frame *Frame) error {
 	if err := frame.ExpandIcon.Validate(); err != nil {
 		return err
 	}
-	return semanticstyles.Validate([]protocol.SemanticState{{Key: "override", ClassNames: frame.ClassNames, Styles: frame.OrderedStyles}}, "item", "itemTitle", "itemIcon", "itemContent", "subMenu.item", "subMenu.itemTitle", "subMenu.itemIcon", "subMenu.itemContent")
+	return semanticstyles.Validate([]protocol.SemanticState{{Key: "override", ClassNames: frame.ClassNames, Styles: frame.OrderedStyles}}, "root", "item", "itemTitle", "itemIcon", "itemContent", "subMenu.item", "subMenu.itemTitle", "subMenu.itemIcon", "subMenu.itemContent")
 }

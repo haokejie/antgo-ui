@@ -110,6 +110,17 @@ test("Listy SSR returns independent canonical and mutable styles including nativ
   const initial = api.prepare({ id: "list", config: c });
   assert.equal(initial.virtual, true);
   assert.equal(initial.bar, true);
+  assert.match(initial.classes, /ant-listy-hoverable/);
+  const wide = { ...c, scrollWidth: 850, rowHoverable: false };
+  const horizontal = api.prepare({ id: "wide", config: wide });
+  assert.equal(horizontal.horizontalBar, true);
+  assert.doesNotMatch(horizontal.classes, /ant-listy-hoverable/);
+  assert.match(horizontal.geometryCSS, /width:850px/);
+  assert.match(
+    api.geometryStyle("wide", wide, api.plan(wide), undefined, undefined, undefined, false, 45),
+    /margin-left:-45px/,
+  );
+  assert.equal(api.plan(wide, 0, undefined, undefined, 900).range.horizontalScrollbar, false);
   assert.equal(initial.styleCSS, api.stylePlan("list", c));
   assert.match(initial.styleCSS, /position:fixed/);
   assert.match(initial.geometryCSS, /position:relative/);

@@ -6,8 +6,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/tree-select/package.json").version, "1.16.1");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/tree-select/package.json").version, "1.19.0");
 const React = require("react"),
   { renderToString } = require("react-dom/server"),
   { createCache, extractStyle, StyleProvider } = require("@ant-design/cssinjs"),
@@ -48,7 +48,7 @@ function extract({
     key = "antgo-treeselect-source",
     selectPrefix = localPrefix ?? `${rootPrefix}-select`,
     prefix = localPrefix ?? `${rootPrefix}-tree-select`,
-    treePrefix = localPrefix ?? `${rootPrefix}-select-tree`,
+    treePrefix = `${selectPrefix}-tree`,
     html = renderToString(
       React.createElement(
         StyleProvider,
@@ -191,7 +191,7 @@ for (const vector of [
 const target = fileURLToPath(
     new URL("../../internal/schema/treeselectstyles/rules.json", import.meta.url),
   ),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647 components/tree-select/style/index.ts; shared tree genTreeStyle(enableDirectory=false), Checkbox and Tree node keyframe; @rc-component/tree-select@1.16.1", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/tree-select/style/index.ts; shared tree genTreeStyle(enableDirectory=false), Checkbox and Tree node keyframe; @rc-component/tree-select@1.19.0", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

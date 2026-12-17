@@ -8,7 +8,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const { theme, Modal, ConfigProvider } = require("antd"),
   native = require("antd/lib/modal/style").prepareComponentToken;
 const { token2CSSVar } = require("@ant-design/cssinjs/lib/util/css-variables");

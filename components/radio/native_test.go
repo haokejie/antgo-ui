@@ -22,7 +22,7 @@ type node struct {
 func nativeClasses(s string) string {
 	v := []string{}
 	for _, c := range strings.Fields(s) {
-		if c == "css-eofgey" || c == "native-radio" || c == "antgo" || strings.HasPrefix(c, "css-dev-only-") || strings.HasPrefix(c, "css-var-") {
+		if c == "css-13xtzji" || c == "native-radio" || c == "antgo" || strings.HasPrefix(c, "css-dev-only-") || strings.HasPrefix(c, "css-var-") {
 			continue
 		}
 		v = append(v, c)

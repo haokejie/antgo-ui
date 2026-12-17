@@ -28,7 +28,7 @@ function Probe() {
 }
 
 before(async () => {
-  assert.equal(require("antd/package.json").version, "6.6.7");
+  assert.equal(require("antd/package.json").version, "6.7.4");
   renderToStaticMarkup(React.createElement(Probe));
   temporary = await mkdtemp(path.join(os.tmpdir(), "antgo-watermark-"));
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");

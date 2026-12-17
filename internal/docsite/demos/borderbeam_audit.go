@@ -30,7 +30,7 @@ func borderAuditHost(name, tag string, border string) templ.Component {
 
 func borderAuditValues() templ.Component {
 	nodes := []templ.Component{}
-	for _, name := range []string{"default", "custom", "zero", "static"} {
+	for _, name := range []string{"default", "custom", "zero", "static", "items", "none"} {
 		p := borderbeam.Props{ID: "border-beam-" + name}
 		if name == "custom" {
 			p.Count = option.Some(3.9)
@@ -42,6 +42,17 @@ func borderAuditValues() templ.Component {
 		if name == "zero" {
 			p.Count, p.Duration = option.Some(0.0), option.Some(-1.0)
 			p.Color, p.LineWidth, p.Size, p.Outset = "#36cfc9", 0, 24, 0
+		}
+		if name == "items" {
+			p.Color, p.LineWidth, p.Size = "#ff4d4f", 2, 32
+			p.Items = []borderbeam.Item{
+				{},
+				{Color: borderbeam.Gradient{{Color: "#1677ff", Percent: 0}, {Color: "#95de64", Percent: 80}}, LineWidth: "0.25rem", Size: 72, Outset: "0.5em"},
+				{Color: borderbeam.Gradient{}, LineWidth: 0, Outset: 0},
+			}
+		}
+		if name == "none" {
+			p.Items = []borderbeam.Item{}
 		}
 		nodes = append(nodes, borderbeam.New(p, borderAuditHost(name, "section", "1px 2px 3px 4px")))
 	}
@@ -63,6 +74,10 @@ func borderAuditRegion(version string) templ.Component {
 	if version == "update" {
 		p.Count, p.Duration, width = option.Some(2.0), option.Some(9.0), "4px"
 	}
+	if version == "recolor" {
+		p.Items = []borderbeam.Item{{Color: "#1677ff"}, {Color: "#95de64", Outset: 1}}
+		p.Duration, width = option.Some(9.0), "4px"
+	}
 	if version == "prefix" {
 		p.PrefixCls = "accent-beam"
 		p.Count, p.Duration = option.Some(2.0), option.Some(3.0)
@@ -76,7 +91,7 @@ func borderAuditRegion(version string) templ.Component {
 func BorderBeamAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	region := "border-beam-region"
 	actions := []templ.Component{}
-	for _, version := range []string{"update", "retarget", "remove", "prefix"} {
+	for _, version := range []string{"update", "recolor", "retarget", "remove", "prefix"} {
 		endpoint, err := event.NewEndpoint[button.Click]("/actions/borderbeam/"+version, func(context.Context, button.Click) (event.Result, error) {
 			body := borderAuditRegion(version)
 			if version == "remove" {

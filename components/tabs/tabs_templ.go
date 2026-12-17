@@ -1267,11 +1267,6 @@ func label(p pane, prefix string) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-		} else if p.Item.Icon.Kind() == "number" && p.Item.Icon.NumberValue() == 0 {
-			templ_7745c5c3_Err = contents.Render(p.Item.Icon, nil).Render(ctx, templ_7745c5c3_Buffer)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
 		}
 		if p.Wire.HasIcon && p.Wire.TextLabel {
 			templ_7745c5c3_Err = textLabel(p).Render(ctx, templ_7745c5c3_Buffer)

@@ -270,15 +270,22 @@ test.describe("Table selection and Ref desktop", () => {
     const menu = async (index: number) => {
       const trigger = page.locator("#table-selection-tree-table-selection-menu-trigger");
       await trigger.evaluate((n) => n.scrollIntoView({ block: "center" }));
-      await trigger.hover();
+      await expect(trigger).toHaveAttribute("role", "button");
+      await expect(trigger).toHaveAttribute("aria-label", "选择菜单");
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
+      if (index === 0) await trigger.press("Space");
+      else if (index === 1) await trigger.press("Enter");
+      else await trigger.hover();
       const popup = page.locator(".ant-dropdown:not(.ant-dropdown-hidden)");
       await expect(popup).toHaveCount(1);
+      await expect(trigger).toHaveAttribute("aria-expanded", "true");
       const items = popup.getByRole("menuitem");
       await expect(items).toHaveCount(4);
       await expect(items.nth(3)).toHaveText("选择首个子项目");
       await items.nth(index).click();
       await page.mouse.move(2, 2);
       await expect(popup).toHaveCount(0);
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
     };
     await menu(0);
     await expect(parent).toBeChecked();

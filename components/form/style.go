@@ -51,17 +51,6 @@ func prepareFormStyle(ctx context.Context, localPrefix string) (formStyle, error
 	return style, nil
 }
 
-func (style formStyle) fallback(ctx context.Context) error {
-	if style.Zero || render.FragmentID(ctx) != "" {
-		return nil
-	}
-	scope, err := render.FromContext(ctx)
-	if err != nil {
-		return err
-	}
-	return scope.RegisterSharedStyle(formstyles.FallbackIDWithIcon(style.Prefix, style.Hash, style.VariablePrefix, style.RootPrefix, style.IconPrefix), formstyles.FallbackCSSWithIcon(style.Prefix, style.Hash, style.VariablePrefix, style.RootPrefix, style.IconPrefix))
-}
-
 // Styles loads the pinned Form/Item rules for static markup without Form state.
 func Styles() templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, _ io.Writer) error {

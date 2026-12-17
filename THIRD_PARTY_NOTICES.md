@@ -1,48 +1,48 @@
-RangePicker adapts RangePicker, RangeSelector, range value/focus/disabled hooks and PopupPanel from the pinned @rc-component/picker 1.12.2 sources. Endpoint selection, nullable pairs, field switching, disabled ranges and paired panel plans retain their original source authority, using the same Day.js 1.11.23 engine and PickerPanel/TimePanel. The complete MIT notices below apply.
+RangePicker adapts RangePicker, RangeSelector, range value/focus/disabled hooks and PopupPanel from the pinned @rc-component/picker 1.17.0 sources. Endpoint selection, nullable pairs, field switching, disabled ranges and paired panel plans retain their original source authority, using the same Day.js 1.11.23 engine and PickerPanel/TimePanel. The complete MIT notices below apply.
 
 # Third-party notices
 
-DatePicker multiple adapts the same pinned SinglePicker hooks, SingleSelector/MultipleDates and useToggleDates from @rc-component/picker 1.12.2. Tag ordering, nullable values, selection/removal timing and Overflow 1.0.1 rendering retain their original source authority. Go tag content uses finite prepared sources or explicit HTTP renderers with the existing typed model owner; it does not run Go callbacks in the browser or add another date engine. The complete MIT notices below apply.
+DatePicker multiple adapts the same pinned SinglePicker hooks, SingleSelector/MultipleDates and useToggleDates from @rc-component/picker 1.17.0. Tag ordering, nullable values, selection/removal timing and Overflow 1.0.1 rendering retain their original source authority. Go tag content uses finite prepared sources or explicit HTTP renderers with the existing typed model owner; it does not run Go callbacks in the browser or add another date engine. The complete MIT notices below apply.
 
-TimePicker and DatePicker showTime share the pinned picker single-input state machine and DatePicker style domain. TimePanelBody, TimeColumn, DateTimePanel, time validation and scroll scheduling adapt @rc-component/picker 1.12.2. The public Go TimePicker declaration delegates to the same input, popup, resource and date engine; it does not ship a second picker implementation or a React runtime. ClockCircleOutlined comes from icons-svg 4.6.0. The complete MIT notices below apply.
+TimePicker and DatePicker showTime share the pinned picker single-input state machine and DatePicker style domain. TimePanelBody, TimeColumn, DateTimePanel, time validation and scroll scheduling adapt @rc-component/picker 1.17.0. The public Go TimePicker declaration delegates to the same input, popup, resource and date engine; it does not ship a second picker implementation or a React runtime. ClockCircleOutlined comes from icons-svg 4.6.0. The complete MIT notices below apply.
 
-DatePicker single input adapts pinned Ant Design 6.6.7 and @rc-component/picker 1.12.2. The shared PickerPanel projections, committed/calendar/submit value rules, strict parsing, clear/confirm/input/open scheduling and placements retain their original source authority. Calendar uses the same panel source. Day.js 1.11.23 remains the common date engine; date.Value representation and the explicit date.ClockPolicy are Go mappings. Real Go cells, footers and panel content use declared HTTP renderers and ownership transactions. CalendarOutlined comes from the existing icons-svg 4.6.0 authority. No React runtime is shipped to consumers. The complete MIT notices below apply.
+DatePicker single input adapts pinned Ant Design 6.7.4 and @rc-component/picker 1.17.0. The shared PickerPanel projections, committed/calendar/submit value rules, strict parsing, clear/confirm/input/open scheduling and placements retain their original source authority. Calendar uses the same panel source. Day.js 1.11.23 remains the common date engine; date.Value representation and the explicit date.ClockPolicy are Go mappings. Real Go cells, footers and panel content use declared HTTP renderers and ownership transactions. CalendarOutlined comes from the existing icons-svg 4.6.0 authority. No React runtime is shipped to consumers. The complete MIT notices below apply.
 
-Calendar adapts Ant Design 6.6.7 and @rc-component/picker 1.12.2 for the date/month panel, week rows, year/month header options, selection rules, six semantic parts and styles. Its 27 component tokens share the original panel token preparer. The same generated source serves Go SSR and the browser through the shared Day.js engine; actual Select/Radio controls, typed Go cell/header content and explicit HTTP renderers use AntGo ownership. The Go clock policy is explicit and does not imply a browser-local time zone. The React rendering runtime is not shipped.
+Calendar adapts Ant Design 6.7.4 and @rc-component/picker 1.17.0 for the date/month panel, week rows, year/month header options, selection rules, six semantic parts and styles. Its 27 component tokens share the original panel token preparer. The same generated source serves Go SSR and the browser through the shared Day.js engine; actual Select/Radio controls, typed Go cell/header content and explicit HTTP renderers use AntGo ownership. The Go clock policy is explicit and does not imply a browser-local time zone. The React rendering runtime is not shipped.
 
-The shared date engine uses Day.js 1.11.23 with the pinned @rc-component/picker 1.12.2 adapter. Calendar values, parsing, formatting and locale rules share this source in Go SSR and the browser. AntGo date.Value and atomic model validation preserve civil/instant/presence boundaries; named-zone operations require an explicit resolver. The timezone plugin is not loaded implicitly.
+The shared date engine uses Day.js 1.11.23 with the pinned @rc-component/picker 1.17.0 adapter. Calendar values, parsing, formatting and locale rules share this source in Go SSR and the browser. AntGo date.Value and atomic model validation preserve civil/instant/presence boundaries; named-zone operations require an explicit resolver. The timezone plugin is not loaded implicitly.
 
-Tour adapts pinned Ant Design 6.6.7 and @rc-component/tour 2.4.0 for target resolution, gap/placement, SVG masking, closability, navigation and step rules. Shared trigger alignment, portal ownership and scroll locking remain the existing AntGo authorities; Go content and model transactions are AntGo adaptations. The React rendering runtime is not shipped.
+Tour adapts pinned Ant Design 6.7.4 and @rc-component/tour 2.4.1 for target resolution, gap/placement, SVG masking, closability, navigation and step rules. Shared trigger alignment, portal ownership and scroll locking remain the existing AntGo authorities; Go content and model transactions are AntGo adaptations. The React rendering runtime is not shipped.
 
-Carousel adapts pinned Ant Design 6.6.7 and @ant-design/react-slick 2.0.0. Source mathematics drive Go SSR and browser layout, transitions, swipes and autoplay; Go physical slide ownership and nonce-backed style publication are AntGo adaptations. The React rendering runtime is not shipped.
+Carousel adapts pinned Ant Design 6.7.4 and @ant-design/react-slick 2.0.0. Source mathematics drive Go SSR and browser layout, transitions, swipes and autoplay; Go physical slide ownership and nonce-backed style publication are AntGo adaptations. The React rendering runtime is not shipped.
 
-Mentions follows pinned Ant Design 6.6.7 and @rc-component/mentions 1.12.0 for keyup search, UTF-16 prefix scanning, insertion, caret measurement and parsing. It reuses the existing native textarea sizing and Menu controller through private candidate capabilities, without antd Input/Menu skins. Source extraction retains one mathematics authority for Go SSR and browser; typed Go content and ownership transactions are AntGo adaptations. Existing full MIT notices apply.
+Mentions follows pinned Ant Design 6.7.4 and @rc-component/mentions 1.14.1 for keyup search, UTF-16 prefix scanning, insertion, caret measurement and parsing. It reuses the existing native textarea sizing and Menu controller through private candidate capabilities, without antd Input/Menu skins. Source extraction retains one mathematics authority for Go SSR and browser; typed Go content and ownership transactions are AntGo adaptations. Existing full MIT notices apply.
 
-AutoComplete uses pinned Ant Design 6.6.7 and @rc-component/select 1.10.1 combobox rules, including input/search/backfill/clear and custom-input clone contracts. Extracted native mathematics serve Go SSR and the shared Select controller; Go declarations, typed models and private child capabilities are AntGo adaptations. No new runtime dependency is introduced. Existing full MIT notices apply.
+AutoComplete uses pinned Ant Design 6.7.4 and @rc-component/select 1.12.1 combobox rules, including input/search/backfill/clear and custom-input clone contracts. Extracted native mathematics serve Go SSR and the shared Select controller; Go declarations, typed models and private child capabilities are AntGo adaptations. No new runtime dependency is introduced. Existing full MIT notices apply.
 
-Transfer data grouping, selection, Shift ranges, filtering, paging, structure and tokens follow pinned Ant Design 6.6.7 components/transfer and _util/hooks/useMultipleSelect. The extracted native functions are shared by browser and Go SSR. AntGo reuses its actual Checkbox, Input, Button, Pagination, Dropdown and Empty controllers through private parent capabilities; Go content, bindings and lifecycle transactions are AntGo adaptations. DeleteOutlined uses the existing icons-svg 4.6.0 authority. Existing complete MIT notices apply.
+Transfer data grouping, selection, Shift ranges, filtering, paging, structure and tokens follow pinned Ant Design 6.7.4 components/transfer and _util/hooks/useMultipleSelect. The extracted native functions are shared by browser and Go SSR. AntGo reuses its actual Checkbox, Input, Button, Pagination, Dropdown and Empty controllers through private parent capabilities; Go content, bindings and lifecycle transactions are AntGo adaptations. DeleteOutlined uses the existing icons-svg 4.6.0 authority. Existing complete MIT notices apply.
 
-Notification structure, semantics, closable content and seven tokens follow pinned Ant Design 6.6.7. Keyed queue, maxCount, stack positions and cumulative timers are adapted from locked @rc-component/notification 2.1.1, with the existing @rc-component/motion 1.3.3 lifecycle. One extracted math authority serves browser and Go SSR; typed Go content, explicit HTTP renderers and ownership transactions are AntGo mappings. No React runtime is bundled for Notification. Complete MIT notices follow.
+Notification structure, semantics, closable content and seven tokens follow pinned Ant Design 6.7.4. Keyed queue, maxCount, stack positions and cumulative timers are adapted from locked @rc-component/notification 2.1.1, with the existing @rc-component/motion 1.4.0 lifecycle. One extracted math authority serves browser and Go SSR; typed Go content, explicit HTTP renderers and ownership transactions are AntGo mappings. No React runtime is bundled for Notification. Complete MIT notices follow.
 
-Slider layout, handle alignment, range stepping, mark alignment, drag rules and tokens follow fixed Ant Design 6.6.7 and locked `@rc-component/slider` 1.1.1. Maintainer source extraction retains one portable math authority for the browser and Goja SSR. Typed Go content, bindings, CSS ownership and derived Tooltip parent capabilities are AntGo adapters. No React runtime is bundled for Slider.
+Slider layout, handle alignment, range stepping, mark alignment, drag rules and tokens follow fixed Ant Design 6.7.4 and locked `@rc-component/slider` 1.2.2. Maintainer source extraction retains one portable math authority for the browser and Goja SSR. Typed Go content, bindings, CSS ownership and derived Tooltip parent capabilities are AntGo adapters. No React runtime is bundled for Slider.
 
-InputNumber decimal arithmetic directly bundles pinned `@rc-component/mini-decimal` 1.1.4, using the same trusted program in the browser and Goja SSR. Input, stepping, formatting and stringMode behavior follow Ant Design 6.6.7 and locked `@rc-component/input-number` 1.6.2. Typed Go values, expressions, model bindings, native Ref ownership and lifecycle adapters are AntGo mappings. MinusOutlined uses the existing icons-svg 4.6.0 authority. Complete MIT notices follow.
+InputNumber decimal arithmetic directly bundles pinned `@rc-component/mini-decimal` 1.1.4, using the same trusted program in the browser and Goja SSR. Input, stepping, formatting and stringMode behavior follow Ant Design 6.7.4 and locked `@rc-component/input-number` 1.8.1. Typed Go values, expressions, model bindings, native Ref ownership and lifecycle adapters are AntGo mappings. MinusOutlined uses the existing icons-svg 4.6.0 authority. Complete MIT notices follow.
 
-Modal ordinary dialog structure, controlled actions, footer, transform origin, focus and zoom/fade behavior follow the fixed Ant Design 6.6.7 `components/modal/` and locked `@rc-component/dialog` 1.10.0. It reuses the existing Button, Skeleton, portal, focus-lock, scroll-lock and CSSMotion adaptations. Confirm methods also reuse the fixed `ConfirmDialog`, `useModal/HookModal`, `confirm`, `ConfirmOkBtn`, `ConfirmCancelBtn`, and `_util/ActionButton` rules. Typed Go content preparation, model bindings, explicit HTTP completion and lifecycle transactions are AntGo mappings. The complete MIT notices below apply.
+Modal ordinary dialog structure, controlled actions, footer, transform origin, focus and zoom/fade behavior follow the fixed Ant Design 6.7.4 `components/modal/` and locked `@rc-component/dialog` 1.10.0. It reuses the existing Button, Skeleton, portal, focus-lock, scroll-lock and CSSMotion adaptations. Confirm methods also reuse the fixed `ConfirmDialog`, `useModal/HookModal`, `confirm`, `ConfirmOkBtn`, `ConfirmCancelBtn`, and `_util/ActionButton` rules. Typed Go content preparation, model bindings, explicit HTTP completion and lifecycle transactions are AntGo mappings. The complete MIT notices below apply.
 
-Pagination's layout, item window, keyboard and size-change behavior follow the pinned Ant Design 6.6.7 `components/pagination/` and locked `@rc-component/pagination` 1.4.0. The same trusted pagination program runs in the browser and Goja SSR. Its size changer uses AntGo's existing Select controller; explicit Go render callbacks use the existing Query and Region transport. DoubleLeftOutlined and DoubleRightOutlined use the pinned icons-svg 4.6.0 authority. The complete licenses for these sources are retained below.
+Pagination's layout, item window, keyboard and size-change behavior follow the pinned Ant Design 6.7.4 `components/pagination/` and locked `@rc-component/pagination` 1.7.0. The same trusted pagination program runs in the browser and Goja SSR. Its size changer uses AntGo's existing Select controller; explicit Go render callbacks use the existing Query and Region transport. DoubleLeftOutlined and DoubleRightOutlined use the pinned icons-svg 4.6.0 authority. The complete licenses for these sources are retained below.
 
-Drawer's panel, mask, nested push, sizing, resize and focus behavior follows the pinned Ant Design 6.6.7 `components/drawer/`, `_util/hooks/useZIndex.ts`, `@rc-component/drawer` 1.4.2 and `@rc-component/portal`'s `useScrollLocker`. The shared focus lock follows `@rc-component/util` 1.14.0 `Dom/focus` (including `useLockFocus`) and `Dom/isVisible`. These adaptations use AntGo's lifecycle, model, portal and nonce-owned CSS infrastructure. The complete MIT notices below apply.
+Drawer's panel, mask, nested push, sizing, resize and focus behavior follows the pinned Ant Design 6.7.4 `components/drawer/`, `_util/hooks/useZIndex.ts`, `@rc-component/drawer` 1.4.4 and `@rc-component/portal`'s `useScrollLocker`. The shared focus lock follows `@rc-component/util` 1.14.1 `Dom/focus` (including `useLockFocus`) and `Dom/isVisible`. These adaptations use AntGo's lifecycle, model, portal and nonce-owned CSS infrastructure. The complete MIT notices below apply.
 
-Select core option/value/cache behavior, keyboard and IME handling, popup lifecycle, structure and tokens follow the pinned Ant Design 6.6.7 `components/select` and locked `@rc-component/select` 1.10.1 sources. Virtual ranges, measured heights, scrolling and scrollbar behavior follow `@rc-component/virtual-list` 1.6.0. Modern search object resolution follows the locked `hooks/useSearchConfig` and Ant Design `useIcons`/`normalizeIcon`; group-first filtering, tags fill and recursive sorting retain the locked Select pipeline. Field names, original option records, one-level group flattening, labels and cache behavior follow the same locked data utilities and OptionList. Option DOM attribute selection additionally follows `@rc-component/util` 1.14.0 `pickAttrs` (complete MIT notice below); renderer identities and snapshot capabilities remain private AntGo metadata. Native attribute coercion and URL handling follow locked React DOM 19.2.5 `setProp` / `sanitizeURL`, covered by its existing complete MIT notice. AntGo expressions are data-only rules evaluated by the same trusted TypeScript in browsers and the existing pure-Go Goja SSR adapter. Tag measurement and responsive overflow follow `@rc-component/overflow` 1.0.1. Go/templ rendering, typed model/event adapters and CSP-owned declarations are AntGo mappings; no React runtime is shipped for this component. DownOutlined reuses the existing icons-svg 4.6.0 authority. Remaining complete API and composition gaps are tracked separately.
+Select core option/value/cache behavior, keyboard and IME handling, popup lifecycle, structure and tokens follow the pinned Ant Design 6.7.4 `components/select` and locked `@rc-component/select` 1.12.1 sources. Virtual ranges, measured heights, scrolling and scrollbar behavior follow `@rc-component/virtual-list` 1.6.0. Modern search object resolution follows the locked `hooks/useSearchConfig` and Ant Design `useIcons`/`normalizeIcon`; group-first filtering, tags fill and recursive sorting retain the locked Select pipeline. Field names, original option records, one-level group flattening, labels and cache behavior follow the same locked data utilities and OptionList. Option DOM attribute selection additionally follows `@rc-component/util` 1.14.1 `pickAttrs` (complete MIT notice below); renderer identities and snapshot capabilities remain private AntGo metadata. Native attribute coercion and URL handling follow locked React DOM 19.2.5 `setProp` / `sanitizeURL`, covered by its existing complete MIT notice. AntGo expressions are data-only rules evaluated by the same trusted TypeScript in browsers and the existing pure-Go Goja SSR adapter. Tag measurement and responsive overflow follow `@rc-component/overflow` 1.0.1. Go/templ rendering, typed model/event adapters and CSP-owned declarations are AntGo mappings; no React runtime is shipped for this component. DownOutlined reuses the existing icons-svg 4.6.0 authority. Remaining complete API and composition gaps are tracked separately.
 
-Tabs navigation, keyed panels, editable operations, overflow listbox, structure and 26 tokens are adapted from the fixed Ant Design `components/tabs` source and the exact locked @rc-component/tabs 1.13.0, @rc-component/dropdown 1.0.3 and @rc-component/menu 1.5.0 sources. Go/templ preparation, typed models and Runtime transactions are AntGo implementations. PlusOutlined and EllipsisOutlined use the existing icons-svg 4.6.0 authority. Complete arbitrary render callbacks, motion and touch conformance remain incomplete.
+Tabs navigation, keyed panels, editable operations, overflow listbox, structure and 26 tokens are adapted from the fixed Ant Design `components/tabs` source and the exact locked @rc-component/tabs 2.0.0, @rc-component/dropdown 2.0.2 and @rc-component/menu 1.6.3 sources. Go/templ preparation, typed models and Runtime transactions are AntGo implementations. PlusOutlined and EllipsisOutlined use the existing icons-svg 4.6.0 authority. Complete arbitrary render callbacks, motion and touch conformance remain incomplete.
 
-Menu items, key paths, selection, submenus, keyboard handling, collapsed titles, structure and tokens follow the fixed Ant Design `components/menu` source and locked @rc-component/menu 1.5.0. Horizontal fitting uses the shared @rc-component/overflow 1.0.1 adaptation; submenu height and popup transitions use the shared licensed motion adapters. Go/templ content roles, typed bindings and transactional ownership are AntGo mappings. The complete MIT notices for these upstream packages appear below.
+Menu items, key paths, selection, submenus, keyboard handling, collapsed titles, structure and tokens follow the fixed Ant Design `components/menu` source and locked @rc-component/menu 1.6.3. Horizontal fitting uses the shared @rc-component/overflow 1.0.1 adaptation; submenu height and popup transitions use the shared licensed motion adapters. Go/templ content roles, typed bindings and transactional ownership are AntGo mappings. The complete MIT notices for these upstream packages appear below.
 
-Legacy BackTop follows the fixed Ant Design `components/back-top` structure, tokens, threshold, scroll throttling and click behavior. It uses the existing licensed scroll adapter and @rc-component/motion 1.3.3 queue, with Go single-render content preparation and explicit native-root forwarding. VerticalAlignTopOutlined uses the existing icons-svg authority. The native style hook supplies no additional fade rules.
+Legacy BackTop follows the fixed Ant Design `components/back-top` structure, tokens, threshold, scroll throttling and click behavior. It uses the existing licensed scroll adapter and @rc-component/motion 1.4.0 queue, with Go single-render content preparation and explicit native-root forwarding. VerticalAlignTopOutlined uses the existing icons-svg authority. The native style hook supplies no additional fade rules.
 
-Dropdown follows the fixed Ant Design `components/dropdown`, @rc-component/dropdown 1.0.3 and @rc-component/trigger sources for trigger actions, placement, keyboard dismissal, menu overrides, structure and tokens. It reuses the existing Menu, Button, Space.Compact, popup alignment, resize and CSSMotion implementations. Go content preparation, explicit trigger forwarding and transactional model bindings are AntGo mappings. Existing package MIT notices and icons-svg attribution apply.
+Dropdown follows the fixed Ant Design `components/dropdown`, @rc-component/dropdown 2.0.2 and @rc-component/trigger sources for trigger actions, placement, keyboard dismissal, menu overrides, structure and tokens. It reuses the existing Menu, Button, Space.Compact, popup alignment, resize and CSSMotion implementations. Go content preparation, explicit trigger forwarding and transactional model bindings are AntGo mappings. Existing package MIT notices and icons-svg attribution apply.
 
 Breadcrumb structure, route/title parameter replacement, legacy items, menu adaptation, semantics and seven tokens follow the fixed Ant Design `components/breadcrumb` source. Go uses the existing licensed Goja interpreter for the shared parameter rules and reuses Dropdown, Menu and the existing DownOutlined glyph. Single-render content preparation and typed events are AntGo mappings.
 
@@ -52,26 +52,26 @@ Popconfirm follows the fixed Ant Design `components/popconfirm` and `ActionButto
 
 Splitter sizing, constraints, drag/collapse behavior, structural styles and four tokens follow the fixed Ant Design `components/splitter` source. Its shared layout is evaluated by the existing licensed Goja interpreter during SSR; Go bindings and single-render content are AntGo mappings. UpOutlined uses the pinned MIT-licensed icons-svg 4.6.0 source.
 
-Card / CardGrid / CardMeta structure, logical child presence, loading Skeleton composition, Provider semantics, structural styles and thirteen tokens are adapted from `components/card/{Card.tsx,CardGrid.tsx,CardMeta.tsx,style/index.ts}` and `components/style/index.ts` at the fixed Ant Design 6.6.7 pin below. The existing Ant Design MIT license body applies. Card tab APIs compose the existing public Tabs implementation; remaining complete Tabs conformance is tracked independently.
+Card / CardGrid / CardMeta structure, logical child presence, loading Skeleton composition, Provider semantics, structural styles and thirteen tokens are adapted from `components/card/{Card.tsx,CardGrid.tsx,CardMeta.tsx,style/index.ts}` and `components/style/index.ts` at the fixed Ant Design 6.7.4 pin below. The existing Ant Design MIT license body applies. Card tab APIs compose the existing public Tabs implementation; remaining complete Tabs conformance is tracked independently.
 
 Popover title/content presence, PurePanel, independent ConfigProvider defaults, semantic ordering, popup style and twelve component tokens are adapted from `components/popover/{index.tsx,PurePanel.tsx,style/index.ts}` at the fixed Ant Design pin below. Popover reuses the existing Tooltip popup controller and the common arrow source; Go render functions and string-model bindings are AntGo platform mappings.
 
 
-Input four-variant appearance, affix/clear geometry, disabled/status/focus behavior and shared global/component/raw Form variant priority are adapted from the fixed Ant Design `components/input/style/{index,variants}.ts`, `components/input/Input.tsx`, `components/form/hooks/useVariants.ts`, `components/form/Form.tsx` and `components/config-provider/index.tsx` sources below. Typed Go preparation and in-place configuration actions use the existing AntGo Runtime. Native SSR/CSS/state fixtures are independently captured maintainer test data, not browser dependencies. CloseCircleFilled reuses the existing licensed icons-svg 4.6.0 glyph. Bare/affix structure, six semantic parts, clear option fallback and basic UTF-16 showCount additionally follow the locked @rc-component/input 1.3.1 `es/{Input,BaseInput}.js` and `es/hooks/{useCount,useCountDisplay}.js`, plus the pinned Ant Design semantic/allowClear hooks. Enter ordering/IME key locking and forwarded Ref contracts additionally follow locked `@rc-component/input` `es/Input.js` and `es/interface.d.ts`; focus cursor ordering follows `@rc-component/util` 1.14.0 `es/Dom/focus.js`. AntGo uses its own typed action descriptors, native DOM event snapshots and atomic rollback. Stable native-control identities and CSP-owned declarations use AntGo Runtime. Count merge/display/exceed behavior additionally follows the same pinned rc-input `es/hooks/{useCount,useCountDisplay,useCountExceed}.js`. Composable calculations use the AntGo expression evaluator; the exact same trusted TypeScript program is generated for a pure-Go goja SSR VM. Portable Unicode segmentation uses unicode-segmenter 0.17.3 and its Unicode 17 UAX #29 data. The new complete licenses follow the existing unmodified license sections.
+Input four-variant appearance, affix/clear geometry, disabled/status/focus behavior and shared global/component/raw Form variant priority are adapted from the fixed Ant Design `components/input/style/{index,variants}.ts`, `components/input/Input.tsx`, `components/form/hooks/useVariants.ts`, `components/form/Form.tsx` and `components/config-provider/index.tsx` sources below. Typed Go preparation and in-place configuration actions use the existing AntGo Runtime. Native SSR/CSS/state fixtures are independently captured maintainer test data, not browser dependencies. CloseCircleFilled reuses the existing licensed icons-svg 4.6.0 glyph. Bare/affix structure, six semantic parts, clear option fallback and basic UTF-16 showCount additionally follow the locked @rc-component/input 1.4.2 `es/{Input,BaseInput}.js` and `es/hooks/{useCount,useCountDisplay}.js`, plus the pinned Ant Design semantic/allowClear hooks. Enter ordering/IME key locking and forwarded Ref contracts additionally follow locked `@rc-component/input` `es/Input.js` and `es/interface.d.ts`; focus cursor ordering follows `@rc-component/util` 1.14.1 `es/Dom/focus.js`. AntGo uses its own typed action descriptors, native DOM event snapshots and atomic rollback. Stable native-control identities and CSP-owned declarations use AntGo Runtime. Count merge/display/exceed behavior additionally follows the same pinned rc-input `es/hooks/{useCount,useCountDisplay,useCountExceed}.js`. Composable calculations use the AntGo expression evaluator; the exact same trusted TypeScript program is generated for a pure-Go goja SSR VM. Portable Unicode segmentation uses unicode-segmenter 0.17.3 and its Unicode 17 UAX #29 data. The new complete licenses follow the existing unmodified license sections.
 
 Input.Search standard button composition, clear/Enter/IME ordering, focus preservation and button sizing follow pinned `components/input/Search.tsx` and `components/input/style/search.ts`. SearchOutlined uses `@ant-design/icons-svg` 4.6.0 `es/asn/SearchOutlined.js`, under the existing complete MIT license below. Independent InputSearch defaults, two-stage variant fallback, semantic callback preparation and shallow nested button styles additionally follow pinned `components/config-provider/context.ts`, `_util/hooks/useMergeSemantic/{index,utils}.ts`, and `button/Button.tsx`. Button whole-object behavior defaults and registered semantic callbacks share the same merger with standalone and Search buttons; Go finite-state preparation and scoped owned declarations are AntGo mappings. Native/Ant Design button declaration cloning, original-event composition, loading OR precedence and cloned size follow the same pinned Search.tsx and `_util/reactNode.ts`. Local Button finite semantic preparation additionally follows the pinned Button.tsx merged-props contract; native declaration metadata, shared DOM snapshots and CSP lifecycle integration are AntGo mappings. Button shape/color/variant priorities, automatic Chinese spacing and loading-icon truthy fallback additionally follow the same pinned Button.tsx and ConfigProvider context. CSSOM empty shorthand/longhand removal uses the browser declaration API; finite callbacks, immutable snapshots and CSP lifecycle are AntGo mappings.
 
 Input.Password visibility/accessibility, mouse/keyboard actions, independent InputPassword defaults and the shared password value-attribute cleanup follow pinned `components/input/Password.tsx`, `components/input/hooks/useRemovePasswordTimeout.ts`, `components/input/Input.tsx` and the existing input style/config-provider hooks. EyeOutlined and EyeInvisibleOutlined use the locked `@ant-design/icons-svg` 4.6.0 definitions under the complete MIT license already below. Finite Go icon preparation, boolean-model effect mirroring, CSP-owned content and native subtree rollback use the existing AntGo Runtime; opaque synchronous JavaScript callbacks are not shipped to the browser.
 
-Affix measurement, strict rounded thresholds, top/bottom priority, placeholder layout, target event set, two RAF schedulers, ResizeObserver lifetime and common styles follow `components/affix/{index.tsx,utils.ts,style/index.ts}`, `_util/throttleByAnimationFrame.ts` and `style/index.ts` at the fixed Ant Design 6.6.7 commit below. The component token preparer is kept in the trusted theme source; registered Go targets, transactional commands, CSP geometry and lifecycle snapshots are AntGo adaptations. The existing full Ant Design MIT license applies. Affix ResizeObserver floored bounding/offset size filtering and delayed callback ordering additionally follow locked `@rc-component/resize-observer` 1.1.2 `es/useResizeObserver.js`, under its complete MIT license below. Native oracle and ResizeObserver probes remain maintainer tests only.
+Affix measurement, strict rounded thresholds, top/bottom priority, placeholder layout, target event set, two RAF schedulers, ResizeObserver lifetime and common styles follow `components/affix/{index.tsx,utils.ts,style/index.ts}`, `_util/throttleByAnimationFrame.ts` and `style/index.ts` at the fixed Ant Design 6.7.4 commit below. The component token preparer is kept in the trusted theme source; registered Go targets, transactional commands, CSP geometry and lifecycle snapshots are AntGo adaptations. The existing full Ant Design MIT license applies. Affix ResizeObserver floored bounding/offset size filtering and delayed callback ordering additionally follow locked `@rc-component/resize-observer` 1.1.2 `es/useResizeObserver.js`, under its complete MIT license below. Native oracle and ResizeObserver probes remain maintainer tests only.
 
-Button color/variant templates, preset palettes, ghost and disabled states, geometry, focus/reset styles and declaration classes are adapted from `components/button/{Button.tsx,style/index.ts,style/variant.ts,style/token.ts,style/compact.ts}` at the same fixed Ant Design 6.6.7 commit below. The existing complete Ant Design MIT license applies. Opaque Go/templ content presence, typed state conditions, CSP-owned styles and delayed icon-only updates use the existing AntGo rendering and runtime lifecycle. Native comparison bundles remain maintainer tests only. Default loading-icon branch selection, first-mount motion suppression, collapsed/scrollWidth geometry, semantic-icon style precedence and placement-dependent gap transitions additionally follow `components/button/{DefaultLoadingIcon.tsx,IconWrapper.tsx,Button.tsx,style/index.ts}` and `components/config-provider/MotionWrapper.tsx` at that fixed commit. Prefix-scoped descendant box resets additionally follow `components/style/index.tsx` (`genCommonStyle`) at that same commit. Go/templ preparation, nonce-owned geometry, stable Region projection and transactional restoration are AntGo adaptations. The shared LoadingOutlined glyph continues to use the existing icons-svg authority; React remains a conformance-oracle dependency only.
+Button color/variant templates, preset palettes, ghost and disabled states, geometry, focus/reset styles and declaration classes are adapted from `components/button/{Button.tsx,style/index.ts,style/variant.ts,style/token.ts,style/compact.ts}` at the same fixed Ant Design 6.7.4 commit below. The existing complete Ant Design MIT license applies. Opaque Go/templ content presence, typed state conditions, CSP-owned styles and delayed icon-only updates use the existing AntGo rendering and runtime lifecycle. Native comparison bundles remain maintainer tests only. Default loading-icon branch selection, first-mount motion suppression, collapsed/scrollWidth geometry, semantic-icon style precedence and placement-dependent gap transitions additionally follow `components/button/{DefaultLoadingIcon.tsx,IconWrapper.tsx,Button.tsx,style/index.ts}` and `components/config-provider/MotionWrapper.tsx` at that fixed commit. Prefix-scoped descendant box resets additionally follow `components/style/index.tsx` (`genCommonStyle`) at that same commit. Go/templ preparation, nonce-owned geometry, stable Region projection and transactional restoration are AntGo adaptations. The shared LoadingOutlined glyph continues to use the existing icons-svg authority; React remains a conformance-oracle dependency only.
 
-## Ant Design 6.6.7
+## Ant Design 6.7.4
 
 Descriptions row allocation, responsive column/span matching, cell structure, semantic/provider style precedence and component tokens/styles are adapted from `components/descriptions/{index.tsx,Row.tsx,Cell.tsx,hooks/useItems.ts,hooks/useRow.ts,style/index.ts}` at the fixed commit below. Go renders each declared content source once and precomputes finite breakpoint profiles; the browser reuses existing nodes and AntGo's managed styles and lifecycle.
 
-Segmented structural styles and token preparer are adapted from Ant Design 6.6.7 `components/segmented/style` under the same MIT license. Behaviour references `@rc-component/segmented` 1.4.0 (MIT); the implementation is compiled and distributed with this Go package.
+Segmented structural styles and token preparer are adapted from Ant Design 6.7.4 `components/segmented/style` under the same MIT license. Behaviour references `@rc-component/segmented` 1.4.0 (MIT); the implementation is compiled and distributed with this Go package.
 
 Progress structure, sizes/status/semantic/provider rules, active animation, indicator and six tokens follow `components/progress/{progress.tsx,Line.tsx,Circle.tsx,Steps.tsx,utils.ts,style/index.ts}` at the fixed pin. The portable layout source is evaluated by both Go and browser; explicit Go render callbacks are not serialized. CheckOutlined uses the already licensed icons-svg4.6.0 glyph.
 
@@ -87,7 +87,7 @@ Result status selection, semantic/provider behavior, style rules and tokens foll
 
 Alert status, banner, close priority, semantic/provider behavior and structural styles are adapted from `components/alert/Alert.tsx`, `ErrorBoundary.tsx`, and `style/index.ts` at the pinned commit. Alert uses an internal layout-transparent controller and an explicit Go error-state view; it does not execute React componentDidCatch. Five default glyphs use the already pinned icons-svg definitions below.
 
-Source: https://github.com/ant-design/ant-design/tree/dc3a92dcf2fd4d707418c2288901ecc86f26f647
+Source: https://github.com/ant-design/ant-design/tree/f7d669e065e0d1a4cc0f36c9afbb37a98a699812
 
 Reference: Go component behavior, component styles, locale data, token algorithms and conformance inventory are derived from this pinned release. AntGo UI is an independent Go implementation. Switch behavior/styles and component-token preparation are adapted from `components/switch/index.tsx` and `components/switch/style/index.ts` at this commit. Shared Wave capture/RAF/configuration, color, bounds and animation follow `components/_util/wave/index.ts`, `useWave.ts`, `interface.ts`, `components/_util/wave/util.ts`, `WaveEffect.tsx` and `style.ts` at the same commit. CSS variable namespace and provider provenance follow `components/config-provider/hooks/useTheme.ts`, `components/theme/useToken.ts` and the pinned cssinjs variable name conversion. Development warning strict/aggregation behavior follows `components/_util/warning.ts` and ConfigProvider WarningContext at that commit; AntGo uses per-request/per-page collectors and its own diagnostic prefix.
 
@@ -98,7 +98,7 @@ Layout regions, Sider responsive/controlled state, trigger icons selection, sema
 
 Tag, controlled CheckableTag, selection groups, variant/color mapping and style hooks are adapted from `components/tag/index.tsx`, `CheckableTag.tsx`, `CheckableTagGroup.tsx`, `hooks/useColor.ts`, `style/index.ts`, `style/presetCmp.ts`, `style/statusCmp.ts`, `components/_util/hooks/useClosable.tsx`, and the brightness calculation in `components/color-picker/components/ColorPresets.tsx` at the same fixed commit. HSL conversion uses the already licensed FastColor 3.0.1 primitive contract. The close glyph uses @ant-design/icons-svg 4.6.0 `es/asn/CloseOutlined.js`; its full MIT notice is retained below. Native-root rendering, nullable Go field ownership and local/HTTP event transport are AntGo's implementation.
 
-Component token alias truthiness/nullish precedence and diagnostic text follow `@ant-design/cssinjs-utils` 2.1.2 `lib/util/getComponentToken.js`, with warning-once behavior from `@rc-component/util` 1.14.0 `lib/warning.js` and its root export. Layout/Skeleton deprecated-token pairs follow the pinned component style files. AntGo uses successful request/transaction publication and its own diagnostic prefix. Existing full MIT notices for these dependencies are retained below.
+Component token alias truthiness/nullish precedence and diagnostic text follow `@ant-design/cssinjs-utils` 2.1.3 `lib/util/getComponentToken.js`, with warning-once behavior from `@rc-component/util` 1.14.1 `lib/warning.js` and its root export. Layout/Skeleton deprecated-token pairs follow the pinned component style files. AntGo uses successful request/transaction publication and its own diagnostic prefix. Existing full MIT notices for these dependencies are retained below.
 
 MIT LICENSE
 
@@ -225,9 +225,9 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-## @ant-design/cssinjs-utils 2.1.2
+## @ant-design/cssinjs-utils 2.1.3
 
-Source: https://www.npmjs.com/package/@ant-design/cssinjs-utils/v/2.1.2
+Source: https://www.npmjs.com/package/@ant-design/cssinjs-utils/v/2.1.3
 
 Use: token-to-CSS variable naming/units and component token merge semantics in the portable theme adapter.
 
@@ -253,13 +253,13 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-## @rc-component/util 1.14.0
+## @rc-component/util 1.14.1
 
 The floating measurement gate follows `es/Dom/isVisible.js` for HTML targets (offsetParent or nonzero bounding rect), alongside Trigger useAlign; invisible targets retain the existing managed offsets. Shared background sizes follow the offset/bounding-rect reconciliation in locked `@rc-component/resize-observer` `es/useResizeObserver.js`, without distributing that runtime.
 
 Radio.Group static undefined/default selection and controlled-release semantics follow the pinned `lib/hooks/useControlledState.js` hook. AntGo implements its own typed owner and Region context transport; the hook runtime is not distributed. Button loading delay replacement, immediate updates and cancellation additionally follow `es/hooks/useDelayState.js` and `es/raf.js` from this exact locked version. AntGo implements the timers and lifecycle ownership without distributing the React hook runtime.
 
-Source: https://www.npmjs.com/package/@rc-component/util/v/1.14.0
+Source: https://www.npmjs.com/package/@rc-component/util/v/1.14.1
 
 Use: Reference for the independent component-token warning-once channel. AntGo keeps per-request/per-page diagnostic collectors and successful publication; the third-party runtime is not distributed.
 
@@ -286,9 +286,9 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## @rc-component/motion 1.3.3
+## @rc-component/motion 1.4.0
 
-Source: https://www.npmjs.com/package/@rc-component/motion/v/1.3.3 (exact version in `tools/web/package-lock.json`).
+Source: https://www.npmjs.com/package/@rc-component/motion/v/1.4.0 (exact version in `tools/web/package-lock.json`).
 
 Button default loading-icon presence, appear/enter/leave steps, cancellation-aware frame queues and wrapper-target motion-end filtering adapt `es/CSSMotion.js`, `es/hooks/{useStatus,useStepQueue,useNextFrame,useDomMotionEvents}.js` from this locked package. AntGo uses its own component lifecycle, CSP-owned styles and rollback snapshots; the React motion runtime is not distributed. The complete license from the package's `LICENSE.md` follows.
 
@@ -302,9 +302,9 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## @rc-component/pagination 1.4.0
+## @rc-component/pagination 1.7.0
 
-Source: https://www.npmjs.com/package/@rc-component/pagination/v/1.4.0
+Source: https://www.npmjs.com/package/@rc-component/pagination/v/1.7.0
 
 Reference: locale data imported by the pinned Ant Design locale packages, generated into locale/catalog_gen.go and the English browser defaults. JavaScript runtime implementation is not included by this extraction.
 
@@ -319,13 +319,13 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-## @rc-component/picker 1.12.2
+## @rc-component/picker 1.17.0
 
-Month, quarter, year and week selection additionally retains `@rc-component/picker/es/PickerPanel/WeekPanel/index.js` at version 1.12.2, including its original whole-row state and DatePanel rendering. Default picker placeholders retain Ant Design 6.6.7 `components/date-picker/util.ts` at commit dc3a92dcf2fd4d707418c2288901ecc86f26f647. The existing Dayjs facade preserves the original clone locale and offset; no separate week-number algorithm is introduced.
+Month, quarter, year and week selection additionally retains `@rc-component/picker/es/PickerPanel/WeekPanel/index.js` at version 1.17.0, including its original whole-row state and DatePanel rendering. Default picker placeholders retain Ant Design 6.7.4 `components/date-picker/util.ts` at commit f7d669e065e0d1a4cc0f36c9afbb37a98a699812. The existing Dayjs facade preserves the original clone locale and offset; no separate week-number algorithm is introduced.
 
 DatePicker mask input uses `es/PickerInput/Selector/MaskFormat.js`, `Input.js` and `util.js` from the same pinned picker package. The existing date engine validates and formats the edited value.
 
-Source: https://www.npmjs.com/package/@rc-component/picker/v/1.12.2
+Source: https://www.npmjs.com/package/@rc-component/picker/v/1.17.0
 
 Reference: locale data imported by the pinned Ant Design locale packages, generated into locale/catalog_gen.go and the English browser defaults. JavaScript runtime implementation is not included by this extraction.
 
@@ -432,7 +432,7 @@ SOFTWARE.
 ```
 
 
-## scroll-into-view-if-needed 3.1.0
+## scroll-into-view-if-needed 3.2.1
 
 Source: https://github.com/scroll-into-view/scroll-into-view-if-needed
 
@@ -461,7 +461,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## compute-scroll-into-view 3.1.1
+## compute-scroll-into-view 3.2.2
 
 Source: https://github.com/scroll-into-view/compute-scroll-into-view
 
@@ -687,9 +687,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## @rc-component/tooltip 1.5.2
+## @rc-component/tooltip 1.5.3
 
-Source: https://www.npmjs.com/package/@rc-component/tooltip/v/1.5.2
+Source: https://www.npmjs.com/package/@rc-component/tooltip/v/1.5.3
 
 Popup/arrow DOM, aria-describedby and default trigger contracts follow the locked Tooltip source. Go finite content and controlled state use explicit typed descriptors.
 
@@ -734,7 +734,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## @rc-component/progress 1.0.3
+## @rc-component/progress 1.1.0
 
 Circle/steps geometry, reversed percent layers, conic SVG mask/foreignObject and transition timing follow the locked `es/Circle/{index,util,PtgCircle}.js` and `es/common.js`. React is not distributed; the algorithm is adapted into the shared portable rules and the existing lifecycle.
 
@@ -760,7 +760,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## @rc-component/tabs
+## @rc-component/tabs 2.0.0
+
+Source: https://www.npmjs.com/package/@rc-component/tabs/v/2.0.0
 
 MIT License
 
@@ -784,8 +786,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+## @rc-component/dropdown 2.0.2
 
-## @rc-component/dropdown
+Source: https://www.npmjs.com/package/@rc-component/dropdown/v/2.0.2
 
 The MIT License (MIT)
 Copyright (c) 2015-present Alipay.com, https://www.alipay.com/
@@ -808,8 +811,9 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+## @rc-component/menu 1.6.3
 
-## @rc-component/menu
+Source: https://www.npmjs.com/package/@rc-component/menu/v/1.6.3
 
 MIT License
 
@@ -833,9 +837,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## @rc-component/input 1.3.1
+## @rc-component/input 1.4.2
 
-Source: https://www.npmjs.com/package/@rc-component/input/v/1.3.1
+Source: https://www.npmjs.com/package/@rc-component/input/v/1.4.2
 
 Use: native Input topology, clear and count contracts adapted into Go/templ and the existing TypeScript Runtime; the React package remains a maintainer-only reference.
 
@@ -1267,13 +1271,13 @@ IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
 ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
-Input.TextArea adapts Ant Design 6.6.7 `components/input/TextArea.tsx` and `style/textarea.ts`, plus the locked `@rc-component/input` 1.3.1 TextArea, ResizableTextArea and calculateNodeHeight algorithms (MIT). calculateNodeHeight credits https://github.com/andreypopp/react-textarea-autosize/ for its sizing approach. The existing complete Ant Design and rc-input MIT notices above apply; React is used only by the independent conformance oracle.
+Input.TextArea adapts Ant Design 6.7.4 `components/input/TextArea.tsx` and `style/textarea.ts`, plus the locked `@rc-component/input` 1.4.2 TextArea, ResizableTextArea and calculateNodeHeight algorithms (MIT). calculateNodeHeight credits https://github.com/andreypopp/react-textarea-autosize/ for its sizing approach. The existing complete Ant Design and rc-input MIT notices above apply; React is used only by the independent conformance oracle.
 
-Input.OTP adapts the pinned Ant Design 6.6.7 `components/input/OTP/index.tsx`, `OTPInput.tsx`, `style/otp.ts` and `_util/hooks/useSyncState.ts`, together with the locked @rc-component/util 1.14.0 input ref selection and event helpers. The complete Ant Design and rc-util MIT licenses already reproduced above apply. The shared formatter is an AntGo pure expression program; React and production Ant Design remain independent conformance-oracle dependencies, not browser runtime dependencies.
+Input.OTP adapts the pinned Ant Design 6.7.4 `components/input/OTP/index.tsx`, `OTPInput.tsx`, `style/otp.ts` and `_util/hooks/useSyncState.ts`, together with the locked @rc-component/util 1.14.1 input ref selection and event helpers. The complete Ant Design and rc-util MIT licenses already reproduced above apply. The shared formatter is an AntGo pure expression program; React and production Ant Design remain independent conformance-oracle dependencies, not browser runtime dependencies.
 
 ## @emotion/hash 0.8.0
 
-The MurmurHash2 primitive in `internal/themestyle/hash.go` and `internal/browser/theme/style-mode.ts` adapts `@emotion/hash/dist/hash.esm.js` from the installed 0.8.0 package, used by the fixed Ant Design 6.6.7 CSS-in-JS dependency.
+The MurmurHash2 primitive in `internal/themestyle/hash.go` and `internal/browser/theme/style-mode.ts` adapts `@emotion/hash/dist/hash.esm.js` from the installed 0.8.0 package, used by the fixed Ant Design 6.7.4 CSS-in-JS dependency.
 
 MIT License
 
@@ -1297,7 +1301,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## @rc-component/select 1.10.1
+## @rc-component/select 1.12.1
 
 Source: https://github.com/react-component/select
 
@@ -1419,17 +1423,17 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## @rc-component/steps 1.2.3
+## @rc-component/steps 1.2.5
 
-Steps item structure, status mapping and input behavior follow the locked implementation. Ant Design 6.6.7 supplies the Steps layout, collapsing, percentage SVG, tokens and structural styles under the Ant Design license above. Go content ownership, CSP and lifecycle use AntGo.
+Steps item structure, status mapping and input behavior follow the locked implementation. Ant Design 6.7.4 supplies the Steps layout, collapsing, percentage SVG, tokens and structural styles under the Ant Design license above. Go content ownership, CSP and lifecycle use AntGo.
 
-Timeline item conversion, legacy aliases, chronological layouts, colors, loading states, semantic styles and tokens follow `components/timeline/{Timeline.tsx,useItems.tsx,style}` at the fixed Ant Design 6.6.7 pin under its MIT license above. Timeline shares the already licensed Steps structure and uses the existing icons-svg LoadingOutlined glyph.
+Timeline item conversion, legacy aliases, chronological layouts, colors, loading states, semantic styles and tokens follow `components/timeline/{Timeline.tsx,useItems.tsx,style}` at the fixed Ant Design 6.7.4 pin under its MIT license above. Timeline shares the already licensed Steps structure and uses the existing icons-svg LoadingOutlined glyph.
 
-Statistic numeric formatting, Countdown/Timer formatting and update rules, semantic slots, loading composition, tokens and structural styles follow `components/statistic/{Statistic.tsx,Number.tsx,Countdown.tsx,Timer.tsx,utils.ts,style}` at the fixed Ant Design 6.6.7 pin under its MIT license above. Go render callbacks, typed event codecs and transaction snapshots are AntGo mappings.
+Statistic numeric formatting, Countdown/Timer formatting and update rules, semantic slots, loading composition, tokens and structural styles follow `components/statistic/{Statistic.tsx,Number.tsx,Countdown.tsx,Timer.tsx,utils.ts,style}` at the fixed Ant Design 6.7.4 pin under its MIT license above. Go render callbacks, typed event codecs and transaction snapshots are AntGo mappings.
 
-Watermark text/image normalization, Canvas clipping, font metrics, singleton cache, image-error fallback and mutation behavior follow `components/watermark/{index.tsx,useClips.ts,useRafDebounce.ts,useSingletonCache.ts,utils.ts}` at the fixed Ant Design 6.6.7 pin under its MIT license above. Declarative native paint definitions, CSP-owned styles and Go lifecycle adapters are AntGo mappings.
+Watermark text/image normalization, Canvas clipping, font metrics, singleton cache, image-error fallback and mutation behavior follow `components/watermark/{index.tsx,useClips.ts,useRafDebounce.ts,useSingletonCache.ts,utils.ts}` at the fixed Ant Design 6.7.4 pin under its MIT license above. Declarative native paint definitions, CSP-owned styles and Go lifecycle adapters are AntGo mappings.
 
-FloatButton, Group and BackTop structure, semantic styles, positioning, menu behavior and scrolling follow `components/float-button` at the fixed Ant Design 6.6.7 pin under its MIT license above. FileTextOutlined, VerticalAlignTopOutlined and ReloadOutlined use the existing locked icons-svg authority. The shared motion controller retains the licensed CSSMotion state rules used by Select; Go component-family contexts and ordered style adapters are AntGo mappings.
+FloatButton, Group and BackTop structure, semantic styles, positioning, menu behavior and scrolling follow `components/float-button` at the fixed Ant Design 6.7.4 pin under its MIT license above. FileTextOutlined, VerticalAlignTopOutlined and ReloadOutlined use the existing locked icons-svg authority. The shared motion controller retains the licensed CSSMotion state rules used by Select; Go component-family contexts and ordered style adapters are AntGo mappings.
 
 ```text
 MIT License
@@ -1511,10 +1515,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
 
-BorderBeam structure, gradient preparation, host-border measurement, offsets and CSS animation follow `components/border-beam` at the fixed Ant Design 6.6.7 pin under its MIT license above. Go transparent host boundaries, CSP-owned styles and lifecycle/animation restoration use existing AntGo runtime adapters.
+BorderBeam structure, gradient preparation, host-border measurement, offsets and CSS animation follow `components/border-beam` at the fixed Ant Design 6.7.4 pin under its MIT license above. Go transparent host boundaries, CSP-owned styles and lifecycle/animation restoration use existing AntGo runtime adapters.
 
 
-## @rc-component/collapse 1.2.0
+## @rc-component/collapse 1.3.0
 
 Collapse key normalization, controlled state, panel behavior and motion configuration follow the fixed upstream implementation. Go content preparation, scoped semantic styles and the shared motion adapter are AntGo mappings.
 
@@ -1531,9 +1535,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ```
 
 
-Anchor structure, registration, ink geometry and scroll selection follow `components/anchor` at the fixed Ant Design 6.6.7 pin under its MIT license above. Shared scroll easing and scheduling use the existing Ant Design scroll utilities; typed Go titles, context capture and atomic Region restoration are AntGo adapters.
+Anchor structure, registration, ink geometry and scroll selection follow `components/anchor` at the fixed Ant Design 6.7.4 pin under its MIT license above. Shared scroll easing and scheduling use the existing Ant Design scroll utilities; typed Go titles, context capture and atomic Region restoration are AntGo adapters.
 
-## @rc-component/rate 1.0.1
+## @rc-component/rate 1.0.2
 
 Rate star classes, nullish/controlled values, half-pointer calculations, clear suppression, keyboard and focus behavior are adapted from the exact locked Rate/Star sources. Structural styles and component tokens follow the fixed Ant Design Rate source under its MIT license above. StarFilled uses the existing icons-svg 4.6.0 authority. Go models, event transport, two real character owners and Region restoration are AntGo adapters.
 
@@ -1547,7 +1551,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## @rc-component/drawer 1.4.2
+## @rc-component/drawer 1.4.4
 
 MIT LICENSE
 
@@ -1619,9 +1623,9 @@ SOFTWARE.
 ```
 
 
-## @rc-component/input-number 1.6.2
+## @rc-component/input-number 1.8.1
 
-Source: https://www.npmjs.com/package/@rc-component/input-number/v/1.6.2
+Source: https://www.npmjs.com/package/@rc-component/input-number/v/1.8.1
 
 ```text
 The MIT License (MIT)
@@ -1636,9 +1640,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ```
 
 
-## @rc-component/slider 1.1.1
+## @rc-component/slider 1.2.2
 
-Source: https://www.npmjs.com/package/@rc-component/slider/v/1.1.1
+Source: https://www.npmjs.com/package/@rc-component/slider/v/1.2.2
 
 ```text
 The MIT License (MIT)
@@ -1663,7 +1667,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## @rc-component/tree 1.4.0
+## @rc-component/tree 1.5.3
 
 Source: https://github.com/react-component/tree
 
@@ -1733,7 +1737,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## @rc-component/tour 2.4.0
+## @rc-component/tour 2.4.1
 
 MIT License
 
@@ -1783,9 +1787,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-## @rc-component/table 1.11.1
+## @rc-component/table 1.12.1
 
-Table adapts the pinned Ant Design 6.6.7 sorter, filter, pagination and selection hooks together with @rc-component/table header/column/cell rules. Source-derived rules share one SSR/browser program; Go contents use explicit prepared owners and versioned HTTP renderers. Summary reuses the same pinned Footer, Summary Row/Cell, FixedHolder and scroll controller. Sticky headers and scrollbars reuse useSticky and StickyScrollBar with real container measurements and lifecycle cleanup. Ordinary body/header rows and merged cells use the same pinned Body, BodyRow, Header, HeaderRow and shared Cell projection. Radio and conducted tree selection retain the original useSelection hook and reuse the existing Tree conduct/entity conversion implementation. Ref scrolling executes the pinned Table imperative scrollTo function. Virtual rendering additionally adapts the pinned VirtualTable, BodyGrid, BodyLine, VirtualCell and VirtualTable/context. Grid geometry, merged-row extraRender and body ref proxy retain those sources; measured ranges, wheel/touch input, scrollbar controllers and scroll targeting reuse @rc-component/virtual-list 1.6.0. Go content is prepared for the actual window through the existing explicit Renderer and physical ownership adapters, without shipping React. Selection content additionally retains the useSelection renderCell and columnTitle factories at their original Cell and transformed-column call sites. The original Checkbox/Radio props and selected-key context are projected as finite metadata; Go Origin adoption and rendered content use the existing physical owners and explicit Renderer. Filter menus retain Ant Design 6.6.7 `components/table/hooks/useFilter/FilterDropdown.tsx`, `FilterSearch.tsx` and `FilterWrapper.tsx` at commit dc3a92dcf2fd4d707418c2288901ecc86f26f647. Their finite component plans use the existing Menu, Tree, Input, Checkbox, Radio, Button, Dropdown and Empty implementations; custom Go content uses the same explicit Renderer and original filter state.
+Table adapts the pinned Ant Design 6.7.4 sorter, filter, pagination and selection hooks together with @rc-component/table header/column/cell rules. Source-derived rules share one SSR/browser program; Go contents use explicit prepared owners and versioned HTTP renderers. Summary reuses the same pinned Footer, Summary Row/Cell, FixedHolder and scroll controller. Sticky headers and scrollbars reuse useSticky and StickyScrollBar with real container measurements and lifecycle cleanup. Ordinary body/header rows and merged cells use the same pinned Body, BodyRow, Header, HeaderRow and shared Cell projection. Radio and conducted tree selection retain the original useSelection hook and reuse the existing Tree conduct/entity conversion implementation. Ref scrolling executes the pinned Table imperative scrollTo function. Virtual rendering additionally adapts the pinned VirtualTable, BodyGrid, BodyLine, VirtualCell and VirtualTable/context. Grid geometry, merged-row extraRender and body ref proxy retain those sources; measured ranges, wheel/touch input, scrollbar controllers and scroll targeting reuse @rc-component/virtual-list 1.6.0. Go content is prepared for the actual window through the existing explicit Renderer and physical ownership adapters, without shipping React. Selection content additionally retains the useSelection renderCell and columnTitle factories at their original Cell and transformed-column call sites. The original Checkbox/Radio props and selected-key context are projected as finite metadata; Go Origin adoption and rendered content use the existing physical owners and explicit Renderer. Filter menus retain Ant Design 6.7.4 `components/table/hooks/useFilter/FilterDropdown.tsx`, `FilterSearch.tsx` and `FilterWrapper.tsx` at commit f7d669e065e0d1a4cc0f36c9afbb37a98a699812. Their finite component plans use the existing Menu, Tree, Input, Checkbox, Radio, Button, Dropdown and Empty implementations; custom Go content uses the same explicit Renderer and original filter state.
 
 MIT License
 
@@ -1823,9 +1827,9 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## @rc-component/listy 1.2.3
+## @rc-component/listy 1.5.0
 
-Source: https://www.npmjs.com/package/@rc-component/listy/v/1.2.3
+Source: https://www.npmjs.com/package/@rc-component/listy/v/1.5.0
 
 Listy adapts the pinned grouping, row keys, sticky headers and scroll rules. Shared virtual-list mathematics retain their existing source and notice.
 
@@ -1850,9 +1854,9 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-## @rc-component/cascader 1.22.0
+## @rc-component/cascader 1.26.0
 
-Source: https://www.npmjs.com/package/@rc-component/cascader/v/1.22.0
+Source: https://www.npmjs.com/package/@rc-component/cascader/v/1.26.0
 
 Cascader adapts the pinned path selection, checked-node strategy, search, columns and keyboard rules. Go SSR and browser execution share one generated rule program; the selector reuses the existing Select BaseSelect runtime.
 
@@ -1878,9 +1882,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## @rc-component/tree-select 1.16.1
+## @rc-component/tree-select 1.19.0
 
-Source: https://www.npmjs.com/package/@rc-component/tree-select/v/1.16.1
+Source: https://www.npmjs.com/package/@rc-component/tree-select/v/1.19.0
 
 TreeSelect adapts the pinned value, search, checked strategy and OptionList rules. The generated rule program reuses the existing Tree entity and conduction primitives. Input, popup, Tree rendering and virtual ranges use the existing AntGo Select and Tree controllers.
 
@@ -1984,9 +1988,9 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## @rc-component/image 1.10.0
+## @rc-component/image 1.10.1
 
-Image 预览复用 [@rc-component/image 1.10.0](https://www.npmjs.com/package/@rc-component/image/v/1.10.0) 的缩放、位置校正、触摸手势与滚轮处理逻辑，提取入口见 `tools/web/image-source.mjs`。
+Image 预览复用 [@rc-component/image 1.10.1](https://www.npmjs.com/package/@rc-component/image/v/1.10.1) 的缩放、位置校正、触摸手势与滚轮处理逻辑，提取入口见 `tools/web/image-source.mjs`。
 
 ```text
 MIT License

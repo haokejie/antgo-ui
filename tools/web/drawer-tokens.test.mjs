@@ -8,7 +8,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const { theme, ConfigProvider, Drawer } = require("antd");
 const native = require("antd/lib/drawer/style").prepareComponentToken;
 const output = await build({

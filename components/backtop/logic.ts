@@ -1,4 +1,4 @@
-// antd6.6.7 throttleByAnimationFrame保留同一帧的第一次调用参数。
+// antd6.7.4 throttleByAnimationFrame保留同一帧的第一次调用参数。
 export function createScrollThrottle<T>(callback: (value: T) => void) {
   let frame = 0,
     pending: { value: T } | undefined;

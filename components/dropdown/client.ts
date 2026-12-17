@@ -289,6 +289,8 @@ export const mount: Mount = (root, context) =>
     }
     function paint() {
       const open = actual();
+      if (trigger.hasAttribute("aria-expanded"))
+        trigger.setAttribute("aria-expanded", String(open));
       for (const name of config.openClass.split(/\s+/).filter(Boolean))
         trigger.classList.toggle(name, open || authored.has(name));
       if (open !== lastOpen) {

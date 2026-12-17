@@ -1,8 +1,8 @@
 # AntGo UI
 
-Go + templ 服务端渲染组件库，以 Ant Design **6.6.7**（`dc3a92dcf2fd4d707418c2288901ecc86f26f647`）为固定实现基准。项目代码采用 [MIT 许可](LICENSE)。第三方代码、样式和资源沿用各自的许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Go + templ 服务端渲染组件库，以 Ant Design **6.7.4**（`f7d669e065e0d1a4cc0f36c9afbb37a98a699812`）为固定实现基准。项目代码采用 [MIT 许可](LICENSE)。第三方代码、样式和资源沿用各自的许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-兼容范围以 Ant Design React 6.6.7 为基准，涵盖 75 项公开组件及基础能力。查看[兼容性清单](tests/conformance/coverage.json)中的 API 对照、验证依据和 Go 使用边界。文档站的 `/conformance` 根据这份清单统计进度，快速检查与完整验证分别计数。
+兼容范围以 Ant Design React 6.7.4 为基准，涵盖 75 项公开组件及基础能力。查看[兼容性清单](tests/conformance/coverage.json)中的 API 对照、验证依据和 Go 使用边界。文档站的 `/conformance` 根据这份清单统计进度，快速检查与完整验证分别计数。
 
 ## 安装
 
@@ -20,6 +20,16 @@ import (
     "github.com/haokejie/antgo-ui/components/button"
 )
 ```
+
+## 从 6.6.7 升级
+
+React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/tag/6.7.4)。服务端协议升级到 v152，使用自托管静态资源的项目请同时更新 manifest 和对应文件。
+
+- Alert 自定义容器圆角改用 `containerBorderRadius`。Button、Tag、Alert、Steps 和 Timeline 支持全局 `Variant`，分割线可单独设置 `config.Props.DividerVariant`。
+- 清除按钮支持 `Label` 和 `TabIndex`。设置 `Disabled: option.Some(true)` 时不渲染该按钮。输入框默认读屏文案取自 `global.clear`，OTP 单元格使用 `Input.otpCell`。
+- 日期、时间和选择类控件优先使用 `Suffix`，原有 `SuffixIcon` 仍可用。Select 和 AutoComplete 的 `SuffixRender` 按顺序匹配条件，支持读取搜索词、展开状态、焦点、搜索开关和加载状态。AutoComplete 单独读取 `config.AutoCompleteConfig.AllowClear`。Table 支持当前页全部展开、收起，分页回调提供推荐页码。Checkbox.Group 与 Radio.Group 可以分别定制组、选项、图标和文字。
+- 需要显式清除 Form.Item 传给控件的校验样式时，同时设置 `HasStatus: true` 和 `Status: ""`。标签对齐支持 `start` 和 `end`。
+- Modal 和 Popconfirm 的自定义按钮点击会同时执行对应的确认或取消动作。Progress 的 `aria-valuenow` 取整体百分比，范围为 0 到 100。
 
 ## 本地运行
 
@@ -757,7 +767,7 @@ Input 无装饰时以原生 input 为根；Prefix/Suffix、清除、基础计数
 
 ```go
 input.New(input.Props{
-    ID: "email", Prefix: content.Text("@"), AllowClear: input.ClearOptions{Disabled: option.Some(false)},
+    ID: "email", Prefix: content.Text("@"), AllowClear: input.ClearOptions{TabIndex: option.Some(0), Label: option.Some("清空邮箱")},
     ShowCount: true, MaxLength: option.Some(30), DefaultValue: option.Some("A😀B"),
     ClassNames: semantic.ClassNames{"input": "email-native"},
     Styles: semantic.Styles{"root": {"border-radius": "12px"}, "count": {"color": "var(--ant-color-primary)"}},
@@ -865,7 +875,7 @@ input.OTP(input.OTPProps{
 })
 ```
 
-`OnInput.Values` 是每次原生 input 后的逐格草稿，`OnChange.Value` 只在全部填满且内容改变时通知；两者使用 `value.Value` 保留 UTF-16 单元及 undefined，通过 JSON/IsUndefined/Decode 读取。内部仍使用真实 Input，继承 Input 的 clear/语义默认；clear 不提交 OTP 草稿。`Bind` 和命名 Form 只接收完整值，部分草稿属于 OTP 自己。Value 的变化在首次提交后镜像，父级重复同值不会覆盖本地草稿；独立 Value 可与显示用 DefaultValue 共存，命名 Form/Bind 沿既有单值来源规则。
+`OnInput.Values` 是每次有效输入后的逐格草稿。输入法组合期间保留原值，组合结束提交一次，忽略同帧重复 input，`OnChange.Value` 只在全部填满且内容改变时通知；两者使用 `value.Value` 保留 UTF-16 单元及 undefined，通过 JSON/IsUndefined/Decode 读取。内部仍使用真实 Input，继承 Input 的 clear/语义默认；clear 不提交 OTP 草稿。`Bind` 和命名 Form 只接收完整值，部分草稿属于 OTP 自己。Value 的变化在首次提交后镜像，父级重复同值不会覆盖本地草稿；独立 Value 可与显示用 DefaultValue 共存，命名 Form/Bind 沿既有单值来源规则。
 
 `config.OTPConfig` 独立提供 Variant 与 `root`/`input`/`separator` 三部位语义，空对象整体替换。variant 依次从局部、Form、OTP defaults、Input defaults、全局配置解析。OTP resolver 只补默认 length 与有效 variant，保留原始 size/disabled。Ref Focus 聚焦首格，Blur 对全部格失焦；Form 的字段聚焦与滚动聚焦使用同一首格。服务端 UTF-8 不表示孤立 surrogate，SSR 显示替换字符；客户端逐格 UTF-16 与 callback JSON 保留原单元。Go DOMEvent 是快照，不复制 React 的事件对象、select/beforeInput 合成插件或 JS 同步函数调度。React hydrate 的 parsed 密码清理与 Go 的 SSR 保值分开验证；OnInput 的 Go HTTP echo 是异步端点，晚于 focus RAF 的回包更新值会把光标移到末端。HTTP Region 通过稳定 key 恢复草稿与原生选区，真实节点身份随片段替换。分隔符可嵌入 `element.New("input", element.Props{...})` 无皮肤原生编辑器，Style、DOMEvents、Disabled/DisabledWhen 与编辑快照沿既有 runtime；未编辑的原生编辑器保留 HTML parser 的初始选区；编辑后沿真实选区恢复。Class 保持调用方声明，主题变量仍随所在作用域更新。void input 不接受实际子内容，`element.HTML` 仍只接容器。
 
@@ -1029,7 +1039,7 @@ config.Provider(config.Props{
 
 内置 Loading 在 motion=false 与 prefers-reduced-motion 下仍保持固定上游的 1 秒无限旋转；关闭的是组件过渡。Button 自定义 Loading.Icon 不被通用 SVG 规则强制旋转，调用者可提供自己的动画。
 
-Switch 方向键按浏览器 keyCode 37/39 激活，对应上游 React keydown 的数字 which 归一化；仅人工设置 key 字符串不会生成方向键，左右键同值也触发 OnChange。普通 HTML form.reset() 重置原生表单字段并保留自持状态的 Switch；AntGo Form 使用既有模型和字段重挂载重置命名 Switch，未命名开关保留状态。演示见文档站 Switch 页“原生按钮与 Form Reset”和“图标前缀与显式尺寸”。
+Switch 方向键按浏览器 keyCode 37/39 激活，对应上游 React keydown 的数字 which 归一化；仅人工设置 key 字符串不会生成方向键，左右键切换到当前值时不再触发 OnChange。普通 HTML form.reset() 重置原生表单字段并保留自持状态的 Switch；AntGo Form 使用既有模型和字段重挂载重置命名 Switch，未命名开关保留状态。演示见文档站 Switch 页“原生按钮与 Form Reset”和“图标前缀与显式尺寸”。
 
 Empty 空状态支持本地 Go/templ 内容、语言、语义样式和主题插图：
 
@@ -1130,7 +1140,7 @@ func responsiveLayout() templ.Component {
 }
 ```
 
-`RowProps` 提供 Gutter、Align、Justify、Wrap；`ColProps` 提供 Span、Order、Offset、Push、Pull、Flex 与 XS 至 XXXL 七档尺寸。响应式列接受数字或 `ColSize`；基础与响应式属性按 CSS 逐属性级联，零值保留。`grid.Observe` 可将七档结果绑定到 `state.Binding[grid.Screens]` 并调用类型化端点，不输出可见包装。SSR gutter 选择最高已声明断点，响应式对齐等待浏览器匹配。已挂载观察器保留首次查询，重挂后读新断点；列数值媒体按同一页面根前缀与 Col 前缀缓存首次配置。详见文档站 `/components/grid`。
+`RowProps` 提供 Gutter、Align、Justify、Wrap；`ColProps` 提供 Span、Order、Offset、Push、Pull、Flex 与 XS 至 XXXL 七档尺寸。响应式列接受数字或 `ColSize`；基础与响应式属性按 CSS 逐属性级联，零值保留。`grid.Observe` 可将七档结果绑定到 `state.Binding[grid.Screens]` 并调用类型化端点，不输出可见包装。SSR gutter 选择最高已声明断点，响应式对齐等待浏览器匹配。切换主题时观察器按新断点重新订阅；列数值媒体按同一页面根前缀与 Col 前缀缓存首次配置。详见文档站 `/components/grid`。
 
 Layout 提供页面区域与响应式 Sider：
 
@@ -1372,7 +1382,7 @@ func main() {
 
 单项未受控时，输入与内层图标变化，外层 wrapper 的 checked class 沿固定上游保留原始 Checked；原生 HTML form.reset 仅改变 input，不重置组件或模型。AntGo Form 通过统一 store 和字段重挂载恢复初值。Group 自动生成非空 name，显式空字符串保留；同 name、同 form 的成员还遵循原生互斥和固定 React DOM 的 props 恢复行为，不把其他 owner 的模型一起改写。
 
-成员的 `root` / `icon` / `label` 语义支持 Provider.Radio 和纯 Go resolver；Group 在固定上游忽略自身 ClassNames / Styles / ResolveSemantic，只消费普通 Style。`NewRef(id)` 的 ID / InputID 指向实际 input，NativeElementID 指向内部 span，WrapperID 指向 label；Focus/Blur 聚焦输入。完整演示见 `/components/radio`。整组及仅成员 Region 替换共用目标上下文恢复：成员继承当前 Group 的选择、name、禁用和形态，更新/删除/重加成员不重建父 Group 或另存选择；成员 reset 不重置父 Group。
+成员的 `root` / `icon` / `label` 语义支持 Provider.Radio 和纯 Go resolver；Group 的 ClassNames、Styles 和 ResolveSemantic 支持 root、item、itemIcon 和 itemLabel。`NewRef(id)` 的 ID / InputID 指向实际 input，NativeElementID 指向内部 span，WrapperID 指向 label；Focus/Blur 聚焦输入。完整演示见 `/components/radio`。整组及仅成员 Region 替换共用目标上下文恢复：成员继承当前 Group 的选择、name、禁用和形态，更新/删除/重加成员不重建父 Group 或另存选择；成员 reset 不重置父 Group。
 
 
 静态 `Group[value.Value]` 的 `Value: option.Some(&undefined)`（undefined 为 `value.Value{}`）按原生语义视为未指定，仍使用 DefaultValue；null 是受控值，不回退。缺省 undefined 与显式 null 会分别匹配同值选项。受控 Group 变为非受控时，原生 hook 将内部选择同步为 undefined，不重新应用默认值；后续用户选择继续自持。
@@ -1691,7 +1701,7 @@ templ 中可直接声明 New / Grid / Meta；其他 opaque 内容用 `card.Child
 
 `TabList`、`ActiveTabKey`、`DefaultActiveTabKey`、`TabBarExtraContent`、`TabProps` 与 `OnTabChange` 复用公开 Tabs。TabList 的 nil 不渲染导航，非 nil 空切片仍保留导航头；旧 Tab 标签只在 Label 未声明时生效，显式 null / 空文本 / 0 保留原意。HasLabel 可额外声明零 Node 的 undefined 标签，保留字段存在性而不回落旧 Tab。TabBarExtraContent 接受 content.Node 或 tabs.Extra 的左右内容。TabChange 携带实际 key；使用 TabProps.BindActiveKey 连接字符串模型，无需为 Card 声明另一份标签状态。
 
-Card 显式 ActiveTabKey 覆盖 TabProps 的 activeKey（含 Go 模型绑定）；未指定时保留 TabProps.ActiveKey，DefaultActiveTabKey 回落 TabProps.DefaultActiveKey。Card 的 TabList、导航 Class、OnTabChange 和 TabBarExtraContent 最后覆盖 TabProps 同项；Card 未传额外内容也会清除 TabProps 的额外内容，OnTabClick 等其他参数继续透传。Tabs 默认随 Card 取 large / small，TabProps.Size 优先。内层未指定 ID / Ref 时采用 Card 实际 ID 加 `-tabs`，便于 Region 保留身份；嵌套 TabProps 的快照沿 tabs.Props.Clone 唯一入口。
+Card 显式 ActiveTabKey 覆盖 TabProps 的 activeKey（含 Go 模型绑定）；未指定时保留 TabProps.ActiveKey，DefaultActiveTabKey 回落 TabProps.DefaultActiveKey。Card 的 TabList、导航 Class 和 TabBarExtraContent 最后覆盖 TabProps 同项。切换时先调用 TabProps.OnChange，再调用 Card.OnTabChange，两者都收到实际 key；Card 未传额外内容也会清除 TabProps 的额外内容，OnTabClick 等其他参数继续透传。Tabs 默认随 Card 取 large / small，TabProps.Size 优先。内层未指定 ID / Ref 时采用 Card 实际 ID 加 `-tabs`，便于 Region 保留身份；嵌套 TabProps 的快照沿 tabs.Props.Clone 唯一入口。
 
 演示见 `/components/card`。Card 复用 Tabs 的切换动画和溢出菜单。通过 `TabItem.BodySource` 按需查询内容，隐藏时保留已加载的面板，销毁后重新打开会再次查询。`Grid` 和 `Meta` 作为 Card 子节点时应用卡片样式。
 
@@ -1820,7 +1830,7 @@ list.New(list.Props[string]{
 
 `Item`、`Meta`、`Value` 和 `Fragment` 组合真实内容。`ItemLayout` 支持横向和竖向布局；`GridConfig` 复用 Grid 的断点和间距，`PaginationConfig` 复用 Pagination 并支持上、下或两端分页。`RenderItem` 的 index 从当前页的 0 开始。
 
-分页中动态执行 Go 回调使用 `NewRenderer(path, props, RendererConfig[T])`，声明稳定 `Ref` 和版本，通过 `app.EventHandler(renderer)` 注册端点，页面渲染 `renderer.List()`。固定 `Current` / `PageSize` 的内容可由调用方 Region 更新。`config.Props.List` 设置根 Class / Style 及 Item 的 actions / extra 语义默认值，主题域为 `List`。正常演示和参数见 `/components/list`；固定 6.6.7 的 Listy 是独立组件，验证依据见兼容性清单。
+分页中动态执行 Go 回调使用 `NewRenderer(path, props, RendererConfig[T])`，声明稳定 `Ref` 和版本，通过 `app.EventHandler(renderer)` 注册端点，页面渲染 `renderer.List()`。固定 `Current` / `PageSize` 的内容可由调用方 Region 更新。`config.Props.List` 设置根 Class / Style 及 Item 的 actions / extra 语义默认值，主题域为 `List`。正常演示和参数见 `/components/list`；固定 6.7.4 的 Listy 是独立组件，验证依据见兼容性清单。
 
 ### Masonry 瀑布流
 

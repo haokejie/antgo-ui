@@ -147,7 +147,7 @@ for (const viewport of [
         );
         await openPicker("confirmed");
         await choose("confirmed", 14);
-        await activate(popup(page, "confirmed").locator(".ant-picker-ok button"));
+        await activate(popup(page, "confirmed").locator("button.ant-picker-ok"));
         await expect(popup(page, "confirmed")).toHaveCount(0);
         await expect(input(page, "confirmed")).toHaveValue("2026-11-18,2026-11-12,2026-11-14");
         completed.push(

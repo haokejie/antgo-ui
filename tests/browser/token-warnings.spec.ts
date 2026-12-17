@@ -147,10 +147,11 @@ test("dynamic legacy tokens warn in consumer order while modern overrides keep c
 });
 
 for (const initial of ["legacy", "both", "falsy"])
-  test(`SSR ${initial} facts preserve truthiness and modern token precedence`, async ({ page }) => {
+  test(`SSR ${initial} facts preserve falsy overrides and modern token precedence`, async ({
+    page,
+  }) => {
     const errors = await open(page, "primary", `&initial=${initial}`);
-    const expected =
-      initial === "falsy" ? [] : tokenDiagnostics([...layoutMessages, ...skeletonMessages]);
+    const expected = tokenDiagnostics([...layoutMessages, ...skeletonMessages]);
     expect(await diagnostics(page)).toEqual(expected);
     const facts = await page.evaluate(() => {
       const config = JSON.parse(document.getElementById("antgo-config")?.textContent ?? "");
@@ -159,10 +160,10 @@ for (const initial of ["legacy", "both", "falsy"])
       ).result.tokenWarnings;
     });
     if (initial === "falsy") {
-      expect(facts).toBeUndefined();
+      expect(facts).toEqual({ Layout: layoutMessages, Skeleton: skeletonMessages });
       await expect(page.locator("#token-warning-layout")).toHaveCSS(
         "background-color",
-        "rgb(245, 245, 245)",
+        "rgba(0, 0, 0, 0)",
       );
     } else {
       expect(facts).toEqual({ Layout: layoutMessages, Skeleton: skeletonMessages });

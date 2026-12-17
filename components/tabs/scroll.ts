@@ -1,4 +1,4 @@
-// Ant Design 6.6.7, rc-tabs useTouchMove and TabNavList (MIT).
+// Ant Design 6.7.4, rc-tabs useTouchMove and TabNavList (MIT).
 // Releasing a drag decays its last velocity at the native 20 ms cadence.
 export function bindTabScroll(
   wrap: HTMLElement,

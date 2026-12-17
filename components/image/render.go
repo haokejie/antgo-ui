@@ -29,8 +29,11 @@ func origin(owner, part string, component templ.Component) content.Node {
 		return component.Render(context.WithValue(ctx, roleKey{}, role{owner, part}), w)
 	}))
 }
+func customPlaceholder(node content.Node) bool {
+	return node.Renderable() && node.Kind() != "bool"
+}
 func placeholderBody(v view, node content.Node) templ.Component {
-	if !node.Truthy() {
+	if !customPlaceholder(node) {
 		return templ.NopComponent
 	}
 	return placeholderTemplate(v, renderNode(v.ID, "placeholder", node))

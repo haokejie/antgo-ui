@@ -53,7 +53,7 @@ func TestButtonProviderAppearanceDefaultsAndLocalPriority(t *testing.T) {
 	}{
 		{"provider", button.Props{}, "purple", "filled", "round"},
 		{"local-color-without-variant", button.Props{Color: "danger"}, "purple", "filled", "round"},
-		{"local-variant-without-color", button.Props{Variant: button.Outlined}, "purple", "filled", "round"},
+		{"local-variant-without-color", button.Props{Variant: button.Outlined}, "purple", "outlined", "round"},
 		{"local-solid", button.Props{Variant: button.Solid}, "primary", "solid", "round"},
 		{"local-pair", button.Props{Color: "danger", Variant: button.Outlined}, "danger", "outlined", "round"},
 		{"local-primary", button.Props{Type: button.Primary}, "primary", "solid", "round"},
@@ -84,7 +84,7 @@ func TestButtonProviderAppearanceDefaultsAndLocalPriority(t *testing.T) {
 	}{
 		{&config.ButtonConfig{Variant: button.Solid}, "primary", "solid"},
 		{&config.ButtonConfig{Color: "purple"}, "default", "outlined"},
-		{&config.ButtonConfig{Variant: button.TextVariant}, "default", "outlined"},
+		{&config.ButtonConfig{Variant: button.TextVariant}, "default", "text"},
 	} {
 		_, body, _, err := buttonProviderRender(t, antgo.Options{}, config.Props{Button: tc.defaults}, button.New(button.Props{}, antgo.Text("保存")))
 		if err != nil || !strings.Contains(body, `data-antgo-btn-color="`+tc.color+`"`) || !strings.Contains(body, `data-antgo-btn-variant="`+tc.variant+`"`) {

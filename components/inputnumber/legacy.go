@@ -53,7 +53,7 @@ func legacy[T any](ctx context.Context, p Props[T], w io.Writer) (bool, error) {
 	core.legacyAfter = p.AddonAfter.IsSet()
 	items := []templ.Component{}
 	status := p.Status
-	if field := control.CurrentStatus(ctx); field != nil && status == "" {
+	if field := control.CurrentStatus(ctx); field != nil && status == "" && !p.HasStatus {
 		status = field.Initial
 	}
 	addon := func(role string, node content.Node) templ.Component {

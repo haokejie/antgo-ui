@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 dc3a92dc components/transfer/style/index.ts, MIT.
+// Ant Design 6.7.4 f7d669e0 components/transfer/style/index.ts, MIT.
 export const prepareComponentToken = (token) => {
   const { fontSize, lineHeight, controlHeight, controlHeightLG, lineWidth } = token;
   const fontHeight = Math.round(fontSize * lineHeight);

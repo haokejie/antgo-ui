@@ -104,9 +104,13 @@ export function stylePlan(id: string, c: ColorPickerConfig) {
     c.semantics.map((state) => ({
       ...state,
       classNames: Object.fromEntries(
-        Object.entries(state.classNames).filter(([part]) => part !== "popup.root"),
+        Object.entries(state.classNames).filter(
+          ([part]) => part !== "popup.root" && part !== "popup.container",
+        ),
       ),
-      styles: state.styles.filter((style) => style.part !== "popup.root"),
+      styles: state.styles.filter(
+        (style) => style.part !== "popup.root" && style.part !== "popup.container",
+      ),
     })),
     ["root", "body", "content", "description"],
     {

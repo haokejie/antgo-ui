@@ -45,6 +45,7 @@ const fields = [
   "data-antgo-field-item",
   "data-antgo-field-control",
   "data-antgo-input-status",
+  "data-antgo-status-explicit",
   "data-antgo-field-status",
   "data-antgo-has-feedback",
   "data-antgo-status-owner",

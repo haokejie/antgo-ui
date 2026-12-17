@@ -296,6 +296,7 @@ export const mount: Mount = (root, context) =>
         }
         return;
       }
+      const custom = direction === "start" ? c.customStartIcon : c.customEndIcon;
       if (!node) {
         const source = iconHTML[index]?.[direction];
         if (source === undefined) throw Error("splitter: missing collapse icon source");
@@ -305,10 +306,18 @@ export const mount: Mount = (root, context) =>
         node.dataset.antgoSplitterOwner = root.id;
         node.setAttribute("role", "button");
         node.tabIndex = 0;
-        node.setAttribute("aria-label", `Toggle ${direction} panel`);
+        const locale = context.themes.graph.require(root.dataset.antgoTheme ?? "").settings.locale
+          .data.Splitter;
+        const label =
+          isRecord(locale) && locale[direction === "start" ? "toggleStartPanel" : "toggleEndPanel"];
+        if (typeof label !== "string") throw Error("splitter: missing panel toggle label");
         const icon = document.createElement("span");
         icon.className = `${prefix}-bar-collapse-icon ${prefix}-bar-collapse-${direction}`;
         icon.append(prepare(source, node));
+        node.setAttribute(
+          "aria-label",
+          (custom && icon.firstElementChild?.getAttribute("aria-label")) || label,
+        );
         node.append(icon);
         const current = node;
         const after =
@@ -318,9 +327,8 @@ export const mount: Mount = (root, context) =>
         bar.insertBefore(current, after);
         context.mountOwned(current);
       }
-      const custom = direction === "start" ? c.customStartIcon : c.customEndIcon,
-        visibility =
-          mode === "true" ? "always-visible" : mode === "false" ? "always-hidden" : "hover-only";
+      const visibility =
+        mode === "true" ? "always-visible" : mode === "false" ? "always-hidden" : "hover-only";
       node.className = [
         `${prefix}-bar-collapse-bar`,
         `${prefix}-bar-collapse-bar-${direction}`,
@@ -650,6 +658,7 @@ export const mount: Mount = (root, context) =>
         { signal: events.signal },
       );
       window.addEventListener("touchend", () => run(end), { signal: events.signal });
+      window.addEventListener("touchcancel", () => run(end), { signal: events.signal });
     }
     function start(index: number, x: number, y: number) {
       const current = state();

@@ -53,7 +53,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -696,7 +696,7 @@ test("List Bind Pagination Go Query local indexes preserve header state and clea
       .evaluate((node) => (node as HTMLInputElement).setSelectionRange(1, 5, "backward"));
     // Keep the real header Input focused so its range belongs to the HTTP Region bookmark.
     await pager(side)
-      .locator(".ant-pagination-item-3")
+      .locator(".ant-pagination-item-3 > a")
       .evaluate((node) => (node as HTMLElement).click());
     await expect(side.locator("#list-render-item-row-6")).toHaveText("Record 07 · index 0");
     await expect(side.locator("#list-render-item-row-7")).toHaveText("Record 08 · index 1");
@@ -767,7 +767,7 @@ test("List zero total and page size keep native row and simple pager output afte
   await healthy(page, oracle, run);
 });
 
-test("List Steps and Timeline keep mounted breakpoints until an explicit remount", async ({
+test("List, Pagination, Steps and Timeline follow updated breakpoints through Region refresh", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 550, height: 900 });
@@ -778,19 +778,22 @@ test("List Steps and Timeline keep mounted breakpoints until an explicit remount
         sm ? /ant-steps-horizontal/ : /ant-steps-vertical/,
       );
     }
+    const pager = page.locator("#list-screen-pagination-root");
+    if (sm) await expect(pager).not.toHaveClass(/ant-pagination-mini/);
+    else await expect(pager).toHaveClass(/ant-pagination-mini/);
     const first = page.locator("#list-screen-grid .ant-row > div").first();
     await expect(first).toHaveCSS("max-width", sm ? "50%" : "100%");
   };
   await verify(false);
   await page.locator("#list-screen-theme").click();
   await expect(page.locator("#list-screen-grid")).toHaveClass(/list-new-breakpoints/);
-  await verify(false);
+  await verify(true);
   await page.locator("#list-screen-refresh").click();
   await expect(page.locator("#list-breakpoints-region")).toHaveAttribute(
     "data-antgo-revision",
     "2",
   );
-  await verify(false);
+  await verify(true);
   await page.evaluate(async () => {
     const url = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.src;
     const region = document.getElementById("list-breakpoints-region");

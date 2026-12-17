@@ -80,3 +80,24 @@ func Source(ctx context.Context, explicit Variant, bordered option.Value[bool]) 
 	}
 	return s
 }
+
+// Supported uses the ConfigProvider precedence for components with a restricted
+// variant set. An unsupported inherited value selects the component default.
+func Supported(ctx context.Context, component string, global Variant, defaultValue string, other ...string) (string, bool) {
+	value := component
+	if form := Current(ctx); form != nil && form.Variant != "" {
+		value = form.Variant
+	}
+	if value == "" {
+		value = string(global)
+	}
+	if value == defaultValue {
+		return value, true
+	}
+	for _, candidate := range other {
+		if value == candidate {
+			return value, true
+		}
+	}
+	return defaultValue, value != ""
+}

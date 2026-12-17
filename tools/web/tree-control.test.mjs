@@ -35,7 +35,7 @@ function fixture(id = "tree") {
   return { root, target };
 }
 before(async () => {
-  assert.equal(require("@rc-component/tree/package.json").version, "1.4.0");
+  assert.equal(require("@rc-component/tree/package.json").version, "1.5.3");
   assert.equal(require("@rc-component/virtual-list/package.json").version, "1.6.0");
   NativeTree = require("@rc-component/tree/lib/Tree").default;
   Object.assign(globalThis, { HTMLElement: Element, HTMLDivElement: Div });

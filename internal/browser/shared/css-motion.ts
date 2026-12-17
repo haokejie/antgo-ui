@@ -138,7 +138,7 @@ function readSnapshot(value: unknown): Saved {
 }
 
 // CSSMotion/useStatus/useStepQueue/useNextFrame from @rc-component/motion
-// 1.3.3: prepare, start and active each advance after two native RAFs. Leave
+// 1.4.0: prepare, start and active each advance after two native RAFs. Leave
 // has no prepare callback; its prepare is skipped synchronously. Only a real
 // end event on the popup itself can finish an active status, without a deadline.
 function stableState(name: string, visible: boolean): State {

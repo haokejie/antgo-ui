@@ -788,10 +788,10 @@
       }
     }
   },
-  "default-group-own-semantics-ignored": {
+  "default-group-own-semantics": {
     "Theme": "default",
     "Input": {
-      "id": "group-own-semantics-ignored",
+      "id": "group-own-semantics",
       "kind": "group",
       "props": {
         "name": "native-group-name",
@@ -800,8 +800,10 @@
           "b"
         ],
         "classNames": {
-          "root": "ignored-root",
-          "item": "ignored-item"
+          "root": "group-root",
+          "item": "group-item",
+          "itemIcon": "group-icon",
+          "itemLabel": "group-label"
         },
         "styles": {
           "root": {
@@ -810,6 +812,12 @@
           },
           "item": {
             "color": "blue"
+          },
+          "itemIcon": {
+            "borderRadius": "7px"
+          },
+          "itemLabel": {
+            "fontWeight": 700
           }
         },
         "style": {
@@ -2080,10 +2088,10 @@
       }
     }
   },
-  "dark-group-own-semantics-ignored": {
+  "dark-group-own-semantics": {
     "Theme": "dark",
     "Input": {
-      "id": "group-own-semantics-ignored",
+      "id": "group-own-semantics",
       "kind": "group",
       "props": {
         "name": "native-group-name",
@@ -2092,8 +2100,10 @@
           "b"
         ],
         "classNames": {
-          "root": "ignored-root",
-          "item": "ignored-item"
+          "root": "group-root",
+          "item": "group-item",
+          "itemIcon": "group-icon",
+          "itemLabel": "group-label"
         },
         "styles": {
           "root": {
@@ -2102,6 +2112,12 @@
           },
           "item": {
             "color": "blue"
+          },
+          "itemIcon": {
+            "borderRadius": "7px"
+          },
+          "itemLabel": {
+            "fontWeight": 700
           }
         },
         "style": {
@@ -3372,10 +3388,10 @@
       }
     }
   },
-  "compact-group-own-semantics-ignored": {
+  "compact-group-own-semantics": {
     "Theme": "compact",
     "Input": {
-      "id": "group-own-semantics-ignored",
+      "id": "group-own-semantics",
       "kind": "group",
       "props": {
         "name": "native-group-name",
@@ -3384,8 +3400,10 @@
           "b"
         ],
         "classNames": {
-          "root": "ignored-root",
-          "item": "ignored-item"
+          "root": "group-root",
+          "item": "group-item",
+          "itemIcon": "group-icon",
+          "itemLabel": "group-label"
         },
         "styles": {
           "root": {
@@ -3394,6 +3412,12 @@
           },
           "item": {
             "color": "blue"
+          },
+          "itemIcon": {
+            "borderRadius": "7px"
+          },
+          "itemLabel": {
+            "fontWeight": 700
           }
         },
         "style": {
@@ -4889,10 +4913,10 @@
       }
     }
   },
-  "ssr-group-own-semantics-ignored": {
+  "ssr-group-own-semantics": {
     "Theme": "default",
     "Input": {
-      "id": "group-own-semantics-ignored",
+      "id": "group-own-semantics",
       "kind": "group",
       "props": {
         "name": "native-group-name",
@@ -4901,8 +4925,10 @@
           "b"
         ],
         "classNames": {
-          "root": "ignored-root",
-          "item": "ignored-item"
+          "root": "group-root",
+          "item": "group-item",
+          "itemIcon": "group-icon",
+          "itemLabel": "group-label"
         },
         "styles": {
           "root": {
@@ -4911,6 +4937,12 @@
           },
           "item": {
             "color": "blue"
+          },
+          "itemIcon": {
+            "borderRadius": "7px"
+          },
+          "itemLabel": {
+            "fontWeight": 700
           }
         },
         "style": {

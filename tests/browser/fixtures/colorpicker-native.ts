@@ -19,7 +19,7 @@ function Scene({profile}){
  let children=[];
  if(profile==='basic'){
   const controlled=base(id+'-controlled');delete controlled.defaultValue;
-  children=[h(ColorPicker,{...base(id),key:id,classNames:{root:'local-root'},styles:{description:{color:'rgb(90, 60, 30)'},popupOverlayInner:{padding:'10px'}}}),h(ColorPicker,{...controlled,key:'controlled',value:'#1677ff'}),h(ColorPicker,{id:id+'-disabled',key:'disabled',defaultValue:'#1677ff',showText:true,disabled:true})];
+  children=[h(ColorPicker,{...base(id),key:id,classNames:()=>({root:'local-root',popup:{container:'local-container'}}),styles:()=>({description:{color:'rgb(90, 60, 30)'},popupOverlayInner:{width:330},popup:{container:{width:360}}})}),h(ColorPicker,{...controlled,key:'controlled',value:'#1677ff'}),h(ColorPicker,{id:id+'-disabled',key:'disabled',defaultValue:'#1677ff',showText:true,disabled:true})];
  }else if(profile==='channels'){
   children=[h(ColorPicker,{...base(id),key:id,defaultValue:'rgba(22,119,255,0.6)',defaultFormat:'rgb'})];
  }else if(profile==='gradient'){
@@ -34,6 +34,6 @@ function Scene({profile}){
  children.unshift(h(Button,{id:id+'-outside',key:'outside'},'Outside color picker'));
  return h('div',{id:'colorpicker-audit-host',style:{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:'16px',width:'800px',maxWidth:'100%',minWidth:'0'}},...children);
 }
-function View({profile}){const props={locale:zhCN,theme:{hashed:false,cssVar:{prefix:'ant',key:'colorpicker-audit'}}};if(profile==='basic')props.colorPicker={className:'provider-color',style:{letterSpacing:'0.15px'},classNames:{root:'provider-root',body:'provider-body',content:'provider-content',description:'provider-description',popup:{root:'provider-popup'}},styles:{description:{color:'rgb(30, 60, 90)'}},arrow:false};return h(ConfigProvider,props,h(Scene,{profile}));}
+function View({profile}){const props={locale:zhCN,theme:{hashed:false,cssVar:{prefix:'ant',key:'colorpicker-audit'}}};if(profile==='basic')props.colorPicker={className:'provider-color',style:{letterSpacing:'0.15px'},classNames:{root:'provider-root',body:'provider-body',content:'provider-content',description:'provider-description',popup:{root:'provider-popup',container:'provider-container'}},styles:{description:{color:'rgb(30, 60, 90)'},popupOverlayInner:{padding:10,width:326},popup:{container:{width:340}}},arrow:false};return h(ConfigProvider,props,h(Scene,{profile}));}
 window.colorpickerOracle={events,release(action){const index=pending.findIndex(item=>item.action===action);if(index<0)throw Error('missing ColorPicker HTTP boundary '+action);pending.splice(index,1)[0].resolve();},mount(profile,env){document.documentElement.lang=env.lang;for(const[name,value]of Object.entries(env.bodyCSS))document.body.style.setProperty(name,value);document.body.style.minHeight=env.documentHeight+'px';const host=document.getElementById('holder');for(const[name,value]of Object.entries(env.css))host.style.setProperty(name,value);for(const[name,value]of Object.entries({position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'}))host.style.setProperty(name,value);flushSync(()=>createRoot(host).render(h(View,{profile})));}};
 `;

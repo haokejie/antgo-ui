@@ -8,8 +8,8 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/tree/package.json").version, "1.4.0");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/tree/package.json").version, "1.5.3");
 const { theme, Tree, ConfigProvider } = require("antd"),
   native = require("antd/lib/tree/style"),
   { token2CSSVar } = require("@ant-design/cssinjs/lib/util/css-variables");

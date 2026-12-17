@@ -25,7 +25,7 @@ export type ContentLine = { text: string; font: Font };
 export const fontGap = 3;
 export function canvasFont(font: Font, ratio = 1, lineHeight?: number): string {
   const height = lineHeight === undefined ? "" : `/${lineHeight}px`;
-  return `${font.fontStyle} normal ${font.fontWeight} ${Number(font.fontSize) * ratio}px${height} ${font.fontFamily}`;
+  return `${font.fontStyle === "none" ? "normal" : font.fontStyle} normal ${font.fontWeight} ${Number(font.fontSize) * ratio}px${height} ${font.fontFamily}`;
 }
 export function contentLines(content: Content, font: Font): ContentLine[] {
   let values: (string | Text)[];

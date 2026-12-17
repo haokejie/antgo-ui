@@ -1,4 +1,4 @@
-// Package list 提供固定 Ant Design 6.6.7 中保留的 List、Item 与 Meta。
+// Package list 提供固定 Ant Design 6.7.4 中保留的 List、Item 与 Meta。
 package list
 
 import (
@@ -60,7 +60,8 @@ type Props[T any] struct {
 	Attrs                           templ.Attributes
 	Events                          event.DOMEvents
 	DataSource                      []T
-	RenderItem                      func(T, int) templ.Component
+	// RenderItem 只渲染当前页，索引从当前页的第一条记录开始。
+	RenderItem func(T, int) templ.Component
 	// RowKey 接受字段名或 func(T) key.Value；未声明时读取 item.key，再用切片内索引。
 	RowKey     any
 	Grid       *GridConfig

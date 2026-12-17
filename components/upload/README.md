@@ -151,7 +151,7 @@ upload.RequestPlan{Mode: upload.DefaultRequest, DefaultOptions: &upload.DefaultR
 
 覆盖后的请求继续使用实际 parsed File、原 progress/success/error 回调与 abort。组件 `Method` 接受 POST/PUT/PATCH 及对应小写值，不强制改写调用者声明。`FileInfo.Preview`、`AriaLabel`、`AriaLabelledBy` 保留可选字符串；`XHR` 和 `LastModifiedDate` 以 `value.Value` 提供存在性明确的元数据读写，它们不创建浏览器 XHR 或 Date 能力。
 
-`Directory: option.Some(true)` 使用浏览器的目录文件选择器。相对路径保存在原始文件的 `webkitRelativePath` 中；Go 回调可通过 `File.Info().OriginFile.Lookup("webkitRelativePath")` 读取。默认 multipart 文件名仍是文件自身的 `name`，服务端需要相对路径时应通过 `DataResolve` 显式传递。
+`Directory: option.Some(true)` 使用浏览器的目录文件选择器。相对路径保存在原始文件的 `webkitRelativePath` 中；Go 回调可通过 `File.Info().OriginFile.Lookup("webkitRelativePath")` 读取。手动上传时，`BeforeUpload` 返回 `Keep` 后发出的文件保留原始 `lastModified` 和 `webkitRelativePath`。默认 multipart 文件名仍是文件自身的 `name`，服务端需要相对路径时应通过 `DataResolve` 显式传递。
 
 `Pastable: option.Some(true)` 按固定上游在整个文档监听文件粘贴，不以当前焦点、`disabled` 或事件已有的 `defaultPrevented` 为开关。同一文档的多个 Pastable 实例都会接收该事件；需要独立启停时，显式关闭 Pastable 或卸载该实例。文档演示只放一个粘贴实例，禁用文件选择按钮后仍可粘贴，并提供 Region 卸载/恢复开关。`Capture` 接受 bool 或字符串：true 输出空属性，false 省略属性，字符串保留原值。
 
@@ -191,6 +191,8 @@ input.New(input.Props{ReadOnly: true, Bind: state.Field[string](native, state.Pa
 ```
 
 `PreviewFile: &upload.PreviewFileSource{URL, Headers, WithCredentials}` 使用自定义 HTTP 缩略图来源。浏览器发送 POST FormData：`file` 是当时真实的 `originFileObj` File/Blob，`metadata` 是 JSON `{file: ComputedValue}`，不包含 fileList。普通 `net/http` handler 限制请求大小、解析 multipart、关闭文件并清理临时数据后，响应 JSON 字符串，例如 `json.NewEncoder(w).Encode("/previews/document.svg")`；空字符串是有效结果。预览字节不经过 JSON，返回的 URL 字符串仍是可编码的 ThumbURL 元数据。
+
+默认图片缩略图在解码失败时返回空结果，并清理临时画布和对象 URL。根据 URL 扩展名判断图片时忽略查询参数和片段。
 
 自定义预览沿原 picture 系列 effect 执行：需要真实文件能力且 ThumbURL 未指定。预置元数据没有真实 File 时不请求；ThumbURL 已存在时（包括显式空字符串）也不请求。上传进度或完成会产生新文件记录，因此同一 UID 可以再次请求，不能假定只调用一次。结果只更新现有列表的 ThumbURL，不额外触发 OnChange。移除文件或卸载所属 Upload 会取消未完成预览；`Ref.Abort` 仍只取消上传请求。
 

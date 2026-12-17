@@ -24,7 +24,7 @@ func attrs(s string) map[string]string {
 func classes(s string) []string {
 	v := []string{}
 	for _, c := range strings.Fields(s) {
-		if c == "css-eofgey" || c == "native-alert" || strings.HasPrefix(c, "css-dev-only-") || strings.HasPrefix(c, "css-var-") {
+		if c == "css-13xtzji" || c == "native-alert" || strings.HasPrefix(c, "css-dev-only-") || strings.HasPrefix(c, "css-var-") {
 			continue
 		}
 		v = append(v, c)
@@ -66,7 +66,7 @@ func TestSSRMatchesIndependentNativeAlertCases(t *testing.T) {
 			if actualRoot == "" || nativeRoot == "" {
 				t.Fatal("missing real root")
 			}
-			if actual["data-antgo-structural-hash"] != "css-eofgey" || !slices.Contains(strings.Fields(actual["class"]), "css-eofgey") {
+			if actual["data-antgo-structural-hash"] != "css-13xtzji" || !slices.Contains(strings.Fields(actual["class"]), "css-13xtzji") {
 				t.Fatalf("missing production Alert hash on %s", c.ID)
 			}
 			if !reflect.DeepEqual(classes(actual["class"]), classes(native["class"])) {

@@ -402,13 +402,7 @@ export const mount: Mount = (root, context) =>
         buttonParents.push(
           registerButtonParent(button, {
             owner: root,
-            ...(c.parent ? { afterClick: true } : {}),
             click: (event) => {
-              if (
-                (kind === "ok" && c.okOverride) ||
-                (kind === "cancel" && c.parent?.cancelOverride)
-              )
-                return;
               transact(() => action(kind, event, button));
             },
           }),

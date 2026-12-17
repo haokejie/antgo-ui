@@ -151,7 +151,7 @@ func TestOptionPriorityAndDisabledPaths(t *testing.T) {
 		t.Fatal(s, err)
 	}
 }
-func TestResolversCloneRawPropsAndGroupIgnoresOwnSemantic(t *testing.T) {
+func TestResolversCloneRawProps(t *testing.T) {
 	for _, empty := range []bool{false, true} {
 		calls := 0
 		inspect := func(info semantic.Info) semantic.Slots {
@@ -196,11 +196,37 @@ func TestResolversCloneRawPropsAndGroupIgnoresOwnSemantic(t *testing.T) {
 			t.Fatal(calls, err)
 		}
 	}
+}
+func TestGroupSemanticsReachOptions(t *testing.T) {
 	count := 0
-	s, err := render(t, radio.Group(radio.GroupProps[string]{ID: "ignored", ClassNames: semantic.ClassNames{"root": "ignored-class"}, Styles: semantic.Styles{"item": {"color": "red"}}, ResolveSemantic: func(semantic.Info) semantic.Slots { count++; return semantic.Slots{} }, Options: []radio.GroupOption[string]{{Value: "a"}}}))
-	if err != nil || count != 0 || strings.Contains(s, "ignored-class") {
-		t.Fatal(s, count, err)
+	s, err := render(t, radio.Group(radio.GroupProps[string]{
+		ID: "options", ClassNames: semantic.ClassNames{"root": "outer", "item": "member", "itemIcon": "dot", "itemLabel": "text"},
+		Styles: semantic.Styles{"item": {"color": "red"}, "itemLabel": {"color": "blue"}}, Style: semantic.Style{"padding": "3px"},
+		DefaultValue: option.Some(ptr("a")), Vertical: true, Options: []radio.GroupOption[string]{{Value: "a", Style: semantic.Style{"color": "green"}}},
+		ResolveSemantic: func(info semantic.Info) semantic.Slots {
+			count++
+			p := info.Props.(radio.GroupProps[string])
+			if p.Vertical != true || p.Orientation != radio.Vertical || p.OptionType != radio.DefaultOption || p.ButtonStyle != radio.Outline || p.Name.Or("") != "options-name" || p.Value.Or(nil) == nil || *p.Value.Or(nil) != "a" {
+				t.Fatalf("resolved Group props %+v", p)
+			}
+			p.Options[0].Style["color"] = "invalid"
+			return semantic.Slots{ClassNames: semantic.ClassNames{"itemLabel": "resolved"}}
+		}}))
+	if err != nil || count != 1 {
+		t.Fatal(count, err)
 	}
+	for _, part := range []string{`outer`, `member`, `dot`, `text resolved`, `green`, `blue`} {
+		if !strings.Contains(s, part) {
+			t.Fatalf("missing %q", part)
+		}
+	}
+	if strings.Contains(s, "invalid") {
+		t.Fatal("resolver mutated the original option")
+	}
+	if _, err = render(t, radio.Group(radio.GroupProps[string]{Styles: semantic.Styles{"label": {"color": "red"}}})); err == nil {
+		t.Fatal("accepted invalid Group part")
+	}
+
 }
 func TestRefAndInvalidInputsBeforeLabels(t *testing.T) {
 	ref := radio.NewRef("actual")

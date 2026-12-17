@@ -181,7 +181,7 @@ async function openPicker(page: Page, id: string, mobile: boolean) {
   await expect(popup(page, id)).toHaveCSS("transform", "none");
 }
 async function confirm(page: Page, id: string, mobile: boolean) {
-  await activate(popup(page, id).locator(".ant-picker-ok button"), mobile);
+  await activate(popup(page, id).locator("button.ant-picker-ok"), mobile);
   await expect(popup(page, id)).toHaveCount(0);
 }
 function lastPost(run: Run, path: string) {
@@ -556,11 +556,9 @@ scrollbarTest(
               const style = getComputedStyle(inner);
               const rounded = Number.parseFloat(style.borderRadius) > 0;
               if (!rounded || label.left < box.left || label.right > box.right) return false;
-              // Firefox can use overlay scrollbars and retain the original cell size.
-              if (column.offsetWidth - column.clientWidth <= 1)
-                return (
-                  engine === "firefox" && box.width === 48 && style.paddingInlineStart === "14px"
-                );
+              if (engine === "chromium" && column.offsetWidth - column.clientWidth <= 1)
+                return false;
+              if (style.paddingInlineStart !== "0px" || style.textAlign !== "center") return false;
               return (
                 box.left === row.left &&
                 box.right === row.right &&
@@ -577,3 +575,39 @@ scrollbarTest(
     await health(page, run);
   },
 );
+
+test("keyboard navigates available minutes, wraps and commits through the native footer buttons", async ({
+  page,
+}) => {
+  const run = await observe(page);
+  const id = "timepicker-normal-disabled";
+  await openPage(page, "/components/time-picker", "timepicker-disabled", run);
+  await openPicker(page, id, false);
+  const panel = popup(page, id);
+  const minutes = panel.getByRole("listbox", { name: "选择分", exact: true });
+  const half = minutes.locator('[data-value="30"]');
+  const whole = minutes.locator('[data-value="0"]');
+  await expect(minutes.getByRole("option")).toHaveCount(2);
+  await expect(half).toHaveAttribute("aria-selected", "true");
+  await expect(half).toHaveAttribute("tabindex", "0");
+  await expect(whole).toHaveAttribute("aria-disabled", "false");
+  await expect(whole).toHaveAccessibleName(/0.*分钟/);
+  await half.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(whole).toBeFocused();
+  await expect(whole).toHaveAttribute("tabindex", "0");
+  await expect(half).toHaveAttribute("tabindex", "-1");
+  await expect(half).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("ArrowUp");
+  await expect(half).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Space");
+  await expect(whole).toHaveAttribute("aria-selected", "true");
+  await expect(panel.locator("button.ant-picker-now")).toHaveAttribute("type", "button");
+  const ok = panel.locator("button.ant-picker-ok");
+  await expect(ok).toHaveAttribute("type", "button");
+  await ok.press("Enter");
+  await expect(panel).toHaveCount(0);
+  await expect(input(page, id)).toHaveValue("14:00");
+  await health(page, run);
+});

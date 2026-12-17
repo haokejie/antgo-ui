@@ -64,12 +64,14 @@ const (
 	Meridiem    = datepicker.Meridiem
 )
 
+type Components = datepicker.Components
 type TimeCell = datepicker.TimeCell
 type TimeCellInfo = datepicker.TimeCellInfo
 type DisabledTime = datepicker.DisabledTime
 type TimeOptions = datepicker.TimeOptions
 
 type Props struct {
+	Components                      Components
 	ID, PrefixCls, Class, RootClass string
 	Ref                             Ref
 	Key                             key.Value
@@ -91,27 +93,28 @@ type Props struct {
 	DisabledWhen                                              state.Condition
 	Size                                                      config.Size
 	Status                                                    string
+	HasStatus                                                 bool // An explicit empty Status suppresses the Form.Item status.
 	Variant                                                   config.Variant
 	Bordered                                                  option.Value[bool]
 	InputReadOnly, PreserveInvalidOnBlur, AutoFocus, Required bool
 	NeedConfirm                                               option.Value[bool]
 	// PreviewValue defaults to hover preview. Explicit false keeps the typed value.
-	PreviewValue                      option.Value[bool]
-	ShowNow                           option.Value[bool]
-	Placeholder, Name, AutoComplete   string
-	Attrs                             templ.Attributes
-	AllowClear                        any
-	Prefix, SuffixIcon, ExtraFooter   content.Node
-	Placement, PopupContainer         string
-	PopupClassName, DropdownClassName string
-	PopupStyle                        semantic.Style
-	Locale                            locale.Locale
-	Style                             semantic.Style
-	ClassNames                        semantic.ClassNames
-	Styles                            semantic.Styles
-	ResolveSemantic                   semantic.Resolver
-	OnChange                          event.Binding[Change]
-	OnCalendarChange                  event.Binding[CalendarChange]
+	PreviewValue                                       option.Value[bool]
+	ShowNow                                            option.Value[bool]
+	Placeholder, Name, AutoComplete                    string
+	Attrs                                              templ.Attributes
+	AllowClear                                         any
+	Prefix, Suffix, SuffixIcon, ClearIcon, ExtraFooter content.Node
+	Placement, PopupContainer                          string
+	PopupClassName, DropdownClassName                  string
+	PopupStyle                                         semantic.Style
+	Locale                                             locale.Locale
+	Style                                              semantic.Style
+	ClassNames                                         semantic.ClassNames
+	Styles                                             semantic.Styles
+	ResolveSemantic                                    semantic.Resolver
+	OnChange                                           event.Binding[Change]
+	OnCalendarChange                                   event.Binding[CalendarChange]
 	// Deprecated: use OnCalendarChange for the draft value and formatted text.
 	OnSelect event.Binding[Select]
 	// Deprecated: use ExtraFooter.
@@ -142,30 +145,31 @@ func convert(p Props) (datepicker.Props, pickerfamily.Frame) {
 		p.Format = slices.Clone(fs)
 	}
 	out := datepicker.Props{ID: p.ID,
-		PrefixCls:             p.PrefixCls,
-		Class:                 p.Class,
-		RootClass:             p.RootClass,
-		Ref:                   p.Ref,
-		Key:                   p.Key,
-		Value:                 p.Value,
-		DefaultValue:          p.DefaultValue,
-		ValueKind:             p.ValueKind,
-		ValueZone:             p.ValueZone,
-		ValueOffsetSeconds:    p.ValueOffsetSeconds,
-		Bind:                  p.Bind,
-		PickerValue:           p.PickerValue,
-		DefaultPickerValue:    p.DefaultPickerValue,
-		BindPickerValue:       p.BindPickerValue,
-		Open:                  p.Open,
-		DefaultOpen:           p.DefaultOpen,
-		BindOpen:              p.BindOpen,
-		Now:                   p.Now,
-		Clock:                 p.Clock,
-		Format:                p.Format,
-		Disabled:              p.Disabled,
-		DisabledWhen:          p.DisabledWhen,
-		Size:                  p.Size,
-		Status:                p.Status,
+		PrefixCls:          p.PrefixCls,
+		Class:              p.Class,
+		RootClass:          p.RootClass,
+		Ref:                p.Ref,
+		Key:                p.Key,
+		Value:              p.Value,
+		DefaultValue:       p.DefaultValue,
+		ValueKind:          p.ValueKind,
+		ValueZone:          p.ValueZone,
+		ValueOffsetSeconds: p.ValueOffsetSeconds,
+		Bind:               p.Bind,
+		PickerValue:        p.PickerValue,
+		DefaultPickerValue: p.DefaultPickerValue,
+		BindPickerValue:    p.BindPickerValue,
+		Open:               p.Open,
+		DefaultOpen:        p.DefaultOpen,
+		BindOpen:           p.BindOpen,
+		Now:                p.Now,
+		Clock:              p.Clock,
+		Format:             p.Format,
+		Components:         p.Components,
+		Disabled:           p.Disabled,
+		DisabledWhen:       p.DisabledWhen,
+		Size:               p.Size,
+		Status:             p.Status, HasStatus: p.HasStatus,
 		Variant:               p.Variant,
 		Bordered:              p.Bordered,
 		InputReadOnly:         p.InputReadOnly,
@@ -181,7 +185,9 @@ func convert(p Props) (datepicker.Props, pickerfamily.Frame) {
 		Attrs:                 p.Attrs,
 		AllowClear:            p.AllowClear,
 		Prefix:                p.Prefix,
+		Suffix:                p.Suffix,
 		SuffixIcon:            p.SuffixIcon,
+		ClearIcon:             p.ClearIcon,
 		ExtraFooter:           p.ExtraFooter,
 		Placement:             p.Placement,
 		PopupContainer:        p.PopupContainer,

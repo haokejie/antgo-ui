@@ -265,7 +265,12 @@ export const mount: Mount = (root, context) =>
             from +
             offsetTop(element, container) -
             (link.config.targetOffset ?? config.targetOffset ?? config.offsetTop ?? 0);
-        start({ from, to, start: Date.now(), duration: 450 });
+        start({
+          from,
+          to,
+          start: Date.now(),
+          duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450,
+        });
       }),
     );
     const scan = () => {

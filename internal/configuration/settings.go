@@ -189,6 +189,9 @@ func validateSpec(spec protocol.ConfigSpec) error {
 	if _, err := DecodeSelectPopupWidth(spec.PopupMatchSelectWidth); err != nil {
 		return err
 	}
+	if _, err := DecodeAutoComplete(spec.AutoComplete); err != nil {
+		return err
+	}
 	if spec.Select != nil {
 		if err := semanticstyles.ValidateDefaults(&spec.Select.Semantic, "root", "prefix", "suffix", "input", "placeholder", "content", "item", "itemContent", "itemRemove", "clear", "popup.root", "popup.list", "popup.listItem"); err != nil {
 			return err
@@ -206,7 +209,7 @@ func validateSpec(spec protocol.ConfigSpec) error {
 		}
 	}
 	if spec.InputNumber != nil {
-		if err := semanticstyles.ValidateDefaults(&spec.InputNumber.Semantic, "root", "prefix", "suffix", "input", "actions"); err != nil {
+		if err := semanticstyles.ValidateDefaults(&spec.InputNumber.Semantic, "root", "prefix", "suffix", "input", "actions", "clear"); err != nil {
 			return err
 		}
 		if _, err := DecodeInputNumber(spec.InputNumber); err != nil {
@@ -390,7 +393,7 @@ func validateSpec(spec protocol.ConfigSpec) error {
 			return err
 		}
 	}
-	if err := semanticstyles.ValidateDefaults(spec.Dropdown, "root", "item", "itemTitle", "itemIcon", "itemContent"); err != nil {
+	if err := semanticstyles.ValidateDefaults(spec.Dropdown, "root", "menu", "item", "itemTitle", "itemIcon", "itemContent"); err != nil {
 		return err
 	}
 	if spec.Menu != nil {
@@ -553,9 +556,25 @@ func resolveSettings(spec protocol.ConfigSpec, parent *protocol.ConfigResolved) 
 	if spec.Size != nil {
 		result.Size = *spec.Size
 	}
+	if spec.DividerVariant != nil {
+		v := *spec.DividerVariant
+		result.DividerVariant = &v
+	}
+	if spec.StepsVariant != nil {
+		v := *spec.StepsVariant
+		result.StepsVariant = &v
+	}
+	if spec.TimelineVariant != nil {
+		v := *spec.TimelineVariant
+		result.TimelineVariant = &v
+	}
 	if spec.Variant != nil {
 		v := *spec.Variant
 		result.Variant = &v
+	}
+	if spec.AutoComplete != nil {
+		v := *spec.AutoComplete
+		result.AutoComplete = &v
 	}
 	if spec.Select != nil {
 		v := *spec.Select

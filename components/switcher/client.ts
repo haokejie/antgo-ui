@@ -88,7 +88,7 @@ export const mount: Mount = (element, context) =>
     update();
     owner.cleanup(context.models.subscribe(update));
     const trigger = (proposed: boolean, nativeEvent: MouseEvent | KeyboardEvent): boolean => {
-      if (root.disabled) return false;
+      if (root.disabled || proposed === value) return false;
       let changed = false;
       try {
         if (config.binding) {

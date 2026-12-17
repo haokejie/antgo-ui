@@ -252,6 +252,8 @@ export function prepareRange(arg: {
     state: s,
     clearVisible: ui.showClear,
     showNow: ui.showNow,
+    nowDisabled: ui.nowDisabled,
+    okDisabled: ui.okDisabled,
     css: stylePlan(arg.id, c).css,
   };
 }

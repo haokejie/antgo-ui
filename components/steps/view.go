@@ -83,7 +83,7 @@ func (v view) itemAttrs(slot int, forward templ.Attributes) templ.Attributes {
 	maps.Copy(attrs, forward)
 	extra, _ := attrs["class"].(string)
 	base := templ.Classes(v.Prefix+"-item", i.Item.Class).String()
-	attrs["class"] = templ.Classes(base, v.Prefix+"-item-"+i.Status, templ.KV(v.Prefix+"-item-custom", i.Item.Icon.Truthy()), templ.KV(v.Prefix+"-item-active", i.Active), templ.KV(v.Prefix+"-item-disabled", i.Item.Disabled), templ.KV(v.Prefix+"-item-empty-header", i.Item.Title.IsNullish() && i.Item.SubTitle.IsNullish()), v.partClass(i.Source, "root"), extra).String()
+	attrs["class"] = templ.Classes(base, v.Prefix+"-item-"+i.Status, templ.KV(v.Prefix+"-item-custom", i.Item.Icon.Renderable()), templ.KV(v.Prefix+"-item-active", i.Active), templ.KV(v.Prefix+"-item-disabled", i.Item.Disabled), templ.KV(v.Prefix+"-item-empty-header", i.Item.Title.IsNullish() && i.Item.SubTitle.IsNullish()), v.partClass(i.Source, "root"), extra).String()
 	attrs["data-antgo-steps-baseclass"] = base
 	attrs["data-antgo-steps-last"] = strconv.FormatBool(len(v.Display) > 0 && v.Display[len(v.Display)-1] == slot)
 	attrs["data-antgo-steps-source-index"] = strconv.Itoa(max(i.Source, -1))

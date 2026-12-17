@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 dc3a92dc date-picker/style/token.ts, MIT.
+// Ant Design 6.7.4 f7d669e0 date-picker/style/token.ts, MIT.
 import { initComponentToken } from "./input";
 import { initPanelComponentToken } from "./picker-panel";
 import { prepareArrowToken } from "./tooltip";

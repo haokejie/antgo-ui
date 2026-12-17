@@ -6,7 +6,7 @@
 
 `RendererConfig` 可使用 `CellRender` 或 `FullCellRender` 统一处理日、月内容。兼容旧的 `DateCellRender`、`MonthCellRender`、`DateFullCellRender` 和 `MonthFullCellRender`。完整单元格回调优先，同类回调优先使用通用入口。
 
-`ValidRange` 与同步 `DisabledDate` 表达式决定可选日期；表达式 Value 是日期 envelope。`Cells` 提供有限的真实 Go 内容，`Full` 替换整格，其余追加到默认日期内容内。`ContentRole(ctx)` 提供 Owner、CellKey、Type 和 Part，子 Input 可以据此派生稳定 ID/Key。离开面板时销毁内容，回来从 pristine 来源重挂。
+`ValidRange` 包含起止日期，即使传入带时刻的端点，也按日历日判断。同步 `DisabledDate` 表达式可继续禁用范围内的日期；表达式 Value 是日期 envelope。`Cells` 提供有限的真实 Go 内容，`Full` 替换整格，其余追加到默认日期内容内。`ContentRole(ctx)` 提供 Owner、CellKey、Type 和 Part，子 Input 可以据此派生稳定 ID/Key。离开面板时销毁内容，回来从 pristine 来源重挂。
 
 持续 Go cell/full-cell/header/disabled 回调使用显式 `NewRenderer(path, props, RendererConfig{Version: ...})`，登记该 handler 并渲染 `Renderer.Calendar()`。导航通过真实 Query/Region 重新执行 Go；未收到新面板时保留当前面板，不假装 Go 函数已在浏览器执行。自定义 header 完整取代默认头部，HeaderInfo.Change/ChangeMode 创建当前 Calendar 的动作。CellInfo.Origin 返回原 rc cell-inner，至多使用一次。
 

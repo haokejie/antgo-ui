@@ -83,3 +83,22 @@ func TestSSRSourceRolesPrepareGoContentOnceWithOriginalIndices(t *testing.T) {
 		})
 	}
 }
+
+func TestIndexedRowKeyAndHorizontalVirtualList(t *testing.T) {
+	scope := render.NewScope()
+	ctx, _, err := configuration.Initialize(render.WithScope(t.Context(), scope), theme.Config{}, protocol.ConfigSpec{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var indices []int
+	p := Props[string]{ID: "wide", Items: []string{"x", "x"}, Virtual: option.Some(true), Height: option.Some(72.0), ScrollWidth: option.Some(800.0), RowHoverable: option.Some(false),
+		RowKey:     func(_ string, index int) any { indices = append(indices, index); return index },
+		ItemRender: func(_ context.Context, item string, _ int) (content.Node, error) { return content.Text(item), nil }}
+	var body bytes.Buffer
+	if err = New(p).Render(ctx, &body); err != nil {
+		t.Fatal(err)
+	}
+	if fmt.Sprint(indices) != "[0 1]" || !strings.Contains(body.String(), "data-antgo-listy-bar-x") || strings.Contains(body.String(), "ant-listy-hoverable") {
+		t.Fatal("indexed keys or horizontal viewport did not match", indices)
+	}
+}

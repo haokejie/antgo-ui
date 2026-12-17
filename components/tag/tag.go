@@ -19,6 +19,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/tagstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
+	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -176,10 +177,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 			case p.Bordered.IsSet() && !p.Bordered.Or(true):
 				variant = "filled"
 			default:
-				variant = string(defaults.Variant)
-				if variant == "" {
-					variant = "filled"
-				}
+				variant, _ = variantcontext.Supported(ctx, string(defaults.Variant), settings.Variant, "filled", "solid", "outlined")
 			}
 		}
 		if inverse {

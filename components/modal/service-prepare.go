@@ -95,9 +95,9 @@ func methodKeyWire(k key.Value) (*protocol.ComputedValue, error) {
 }
 
 type methodParentWire struct {
-	owner                                                    string
-	key                                                      protocol.ComputedValue
-	cancelOverride, okLoadingOverride, cancelLoadingOverride bool
+	owner                                    string
+	key                                      protocol.ComputedValue
+	okLoadingOverride, cancelLoadingOverride bool
 }
 
 func MethodContentOwner(holder string, k key.Value) string {
@@ -300,7 +300,7 @@ func methodSource(ctx context.Context, holder, source string, p MethodProps) (pr
 	props.ID = modalID
 	props.Ref = Ref{}
 	props.Key = p.Key
-	props.methodParent = &methodParentWire{owner: holder, key: *keyWire, cancelOverride: p.CancelButtonProps != nil && p.CancelButtonProps.OnClick.IsSet(), okLoadingOverride: p.OkButtonLoading != nil, cancelLoadingOverride: p.CancelButtonLoading != nil}
+	props.methodParent = &methodParentWire{owner: holder, key: *keyWire, okLoadingOverride: p.OkButtonLoading != nil, cancelLoadingOverride: p.CancelButtonLoading != nil}
 	var okCancel, hasTitle, hasIcon bool
 	_ = methodLookup(plan.Content, "okCancel").Decode(&okCancel)
 	_ = methodLookup(plan.Content, "hasTitle").Decode(&hasTitle)

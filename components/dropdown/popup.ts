@@ -341,8 +341,13 @@ export function createDropdownPopup(options: Options) {
     focus() {
       const target = nodes.find((node): node is HTMLElement => node instanceof HTMLElement);
       if (!target) return false;
-      if (!invokeFocusControl(target, "focus")) target.focus();
-      return true;
+      const active = target.ownerDocument.activeElement;
+      if (!invokeFocusControl(target, "focus")) target.focus({ preventScroll: true });
+      for (const selector of ['[role="menu"]', "[tabindex]"]) {
+        if (target.ownerDocument.activeElement !== active) break;
+        target.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+      }
+      return target.ownerDocument.activeElement !== active;
     },
     restoreOwned(saved: Map<string, InstanceSnapshot>) {
       if (frame) context.restoreTree(frame, saved);

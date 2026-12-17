@@ -8,7 +8,7 @@ import { fixPosition, getCenter, wheelRatio, zoom } from "../../components/image
 
 const require = createRequire(import.meta.url),
   base = path.dirname(require.resolve("@rc-component/image/package.json"));
-assert.equal(require("@rc-component/image/package.json").version, "1.10.0");
+assert.equal(require("@rc-component/image/package.json").version, "1.10.1");
 const shim = `let state;let tasks=[];export function prepare(value){state=value;tasks=[]}export function useState(value){state??=value;return [state,next=>{state=typeof next==='function'?next(state):next}]}export function useRef(value){return {current:value}}export function raf(run){tasks.push(run);return tasks.length}export function flush(){for(const run of tasks.splice(0))run();return state}export function isEqual(a,b){return JSON.stringify(a)===JSON.stringify(b)}`;
 const result = await build({
   stdin: {

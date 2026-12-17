@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 Empty simple.tsx / empty.tsx: SVGs read global tokens.
+// Ant Design 6.7.4 Empty simple.tsx / empty.tsx: SVGs read global tokens.
 // $color is the existing versioned FastColor primitive in both target runtimes.
 import { FastColor } from '@ant-design/fast-color';
 function solid(color, background) {

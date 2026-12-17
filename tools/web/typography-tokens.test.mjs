@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { isEleEllipsis, resolveShimmer } from "../../components/typography/native_gen.mjs";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const React = require("react"),
   { renderToString } = require("react-dom/server"),
   { createCache, extractStyle, StyleProvider } = require("@ant-design/cssinjs"),
@@ -107,5 +108,77 @@ test("Typography numeric/string title margins use the same real normal and editi
       assert.ok(names.split(/\s+/).includes(key));
       assert.ok(!names.split(/\s+/).includes(`${prefix}-css-var`));
     }
+  }
+});
+
+test("Typography shimmer defaults, zero, and motion/wait pairs follow native SSR", () => {
+  for (const shimmer of [
+    false,
+    true,
+    {},
+    { duration: 0 },
+    { duration: 2.5 },
+    { duration: [1.25, 0.25] },
+  ]) {
+    const html = renderToString(
+      React.createElement(
+        ConfigProvider,
+        { prefixCls: "sample-root" },
+        React.createElement(Typography.Text, { prefixCls: "sample-type", shimmer }, "Demo"),
+      ),
+    );
+    const time = (name) => /^(?:-?\d+)(?:\.\d+)?$/.test(name);
+    const values = [
+      ...html.matchAll(/--sample-root-typography-shimmer-(motion|wait)-time:([^";]+)/g),
+    ];
+    if (!shimmer) {
+      assert.equal(resolveShimmer(shimmer), null);
+      assert.equal(values.length, 0);
+      continue;
+    }
+    assert.match(html, /sample-type-shimmer/);
+    assert.deepEqual(
+      values.map(([, name]) => name),
+      ["motion", "wait"],
+    );
+    assert.ok(values.every(([, , value]) => time(value)));
+    assert.deepEqual(
+      resolveShimmer(shimmer),
+      values.map(([, , value]) => Number(value)),
+    );
+  }
+});
+
+test("Typography native ellipsis tolerates horizontal browser zoom noise only", (t) => {
+  const original = globalThis.document;
+  t.after(() => {
+    if (original === undefined) delete globalThis.document;
+    else globalThis.document = original;
+  });
+  const reference = require("antd/lib/typography/Base/util").isEleEllipsis;
+  for (const [delta, expected] of [
+    [{ left: -0.0005 }, false],
+    [{ right: 100.0005 }, false],
+    [{ right: 100.01 }, true],
+    [{ bottom: 20.0001 }, true],
+  ]) {
+    const rect = { left: 0, right: 100, top: 0, bottom: 20 };
+    globalThis.document = {
+      createElement: () => ({ getBoundingClientRect: () => ({ ...rect, ...delta }) }),
+    };
+    let child;
+    const root = {
+      appendChild(node) {
+        child = node;
+      },
+      removeChild(node) {
+        assert.equal(node, child);
+        child = undefined;
+      },
+      getBoundingClientRect: () => rect,
+    };
+    assert.equal(reference(root), expected);
+    assert.equal(isEleEllipsis(root), expected);
+    assert.equal(child, undefined);
   }
 });

@@ -251,7 +251,7 @@ test("fixed upstream React lifecycle confirms cleanup order and exact missing/nu
   page,
 }) => {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   expect(require("@rc-component/form/package.json").version).toBe("1.8.6");
   const bundle = await build({
     stdin: {

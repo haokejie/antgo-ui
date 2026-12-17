@@ -33,6 +33,8 @@ type Step struct {
 	Type    string      `json:"type"`
 	Emitter string      `json:"emitter"`
 }
+type Clear struct{}
+type ClearOptions = config.InputClearOptions
 type PressEnter = event.DOMEvent
 type FocusOptions = input.FocusOptions
 type Ref = input.Ref
@@ -70,12 +72,15 @@ type Props[T any] struct {
 	// Formatter.Value为{value,info:{userTyping,input}}，Parser.Value为显示文本。
 	// 两者为同步expr描述，不能传Go函数或脚本。
 	Formatter, Parser                       expr.Expression
+	AllowClear                              any
+	OnClear                                 event.Binding[Clear]
 	Controls                                any
 	Prefix, Suffix, AddonBefore, AddonAfter content.Node
 	Size                                    config.Size
 	Variant                                 config.Variant
 	Bordered                                option.Value[bool]
 	Status                                  string
+	HasStatus                               bool // An explicit empty Status suppresses the Form.Item status.
 	Style                                   semantic.Style
 	ClassNames                              semantic.ClassNames
 	Styles                                  semantic.Styles

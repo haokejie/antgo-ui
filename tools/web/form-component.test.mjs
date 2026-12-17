@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url),
   React = require("react"),
   { renderToStaticMarkup } = require("react-dom/server"),
   rc = path.dirname(require.resolve("@rc-component/form/package.json"));
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 assert.equal(require("@rc-component/form/package.json").version, "1.8.6");
 
 function originalForm(props, events = []) {

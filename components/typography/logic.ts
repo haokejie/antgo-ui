@@ -16,6 +16,8 @@ import {
   wrapperDecorations,
 } from "./native_gen.mjs";
 
+export { resolveShimmer } from "./native_gen.mjs";
+
 export type State = {
   editing: boolean;
   expanded: boolean;
@@ -125,6 +127,15 @@ export function present(owner: string, c: TypographyConfig, state: State) {
   if (!state.editing && c.kind !== "article") {
     const root = styles.find((style) => style.part === "root");
     if (!root) throw Error("typography: missing root style");
+    const shimmer = c.semantics.find((entry) => entry.key === "shimmer");
+    if (shimmer) {
+      const variables = shimmer.styles[0];
+      if (variables?.part !== "root") throw Error("typography: missing shimmer style");
+      for (const [key, value] of Object.entries(variables.properties)) {
+        root.properties[key] = value;
+        if (root.order && !root.order.includes(key)) root.order.push(key);
+      }
+    }
     root.properties["-webkit-line-clamp"] = f.multiple ? String(f.rows) : "";
     if (root.order && !root.order.includes("-webkit-line-clamp"))
       root.order.push("-webkit-line-clamp");

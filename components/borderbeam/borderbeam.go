@@ -27,6 +27,12 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
+// Item overrides one beam. Omitted values inherit the corresponding Props field.
+type Item struct {
+	Color                   any
+	LineWidth, Outset, Size any
+}
+
 type Props struct {
 	ID, Class, PrefixCls string
 	Key                  key.Value
@@ -34,17 +40,28 @@ type Props struct {
 	// Color accepts a string or Gradient. An empty gradient uses theme colors.
 	Color           any
 	Count, Duration option.Value[float64]
+	// Items, when non-nil, determines the number of beams. An empty slice renders none.
+	Items []Item
 	// Numeric sizes acquire px; strings retain their CSS value, including empty.
 	LineWidth, Outset, Size any
 }
 
+func cloneColor(raw any) any {
+	switch color := raw.(type) {
+	case Gradient:
+		return slices.Clone(color)
+	case []ColorStop:
+		return slices.Clone(color)
+	}
+	return raw
+}
+
 func clone(p Props) Props {
 	p.Style = maps.Clone(p.Style)
-	switch color := p.Color.(type) {
-	case Gradient:
-		p.Color = slices.Clone(color)
-	case []ColorStop:
-		p.Color = slices.Clone(color)
+	p.Color = cloneColor(p.Color)
+	p.Items = slices.Clone(p.Items)
+	for i := range p.Items {
+		p.Items[i].Color = cloneColor(p.Items[i].Color)
 	}
 	return p
 }
@@ -75,25 +92,25 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if defaults.Resolve.IsSet() || len(defaults.ClassNames) != 0 || len(defaults.Styles) != 0 {
 			return fmt.Errorf("borderbeam: Provider supports Class and Style only")
 		}
-		count, err := beamCount(p.Count.Or(1))
+		count := len(p.Items)
+		var warnings []protocol.DevWarning
+		if p.Items == nil {
+			count, err = beamCount(p.Count.Or(1))
+			if err != nil {
+				return err
+			}
+		} else if _, set := p.Count.Get(); set {
+			warnings = devwarning.Add(ctx, "BorderBeam", "usage", "`count` is ignored when `items` is provided.", false)
+		}
+		base := Item{Color: p.Color, LineWidth: p.LineWidth, Size: p.Size, Outset: p.Outset}
+		name := "--" + settings.PrefixCls + "-border-beam-"
+		baseStyle := semantic.Style{}
+		inset, err := applyItem(baseStyle, name, base)
 		if err != nil {
 			return err
 		}
-		gradient, hasGradient, err := beamGradient(p.Color)
-		if err != nil {
-			return err
-		}
-		inset, err := insetValue(p.Outset)
-		if err != nil {
-			return err
-		}
-		lineWidth, hasWidth, err := semanticstyles.Scalar(p.LineWidth, "px")
-		if err != nil {
-			return err
-		}
-		size, hasSize, err := semanticstyles.Scalar(p.Size, "px")
-		if err != nil {
-			return err
+		if inset == nil {
+			baseStyle[name+"inset-offset"] = "-0px -0px -0px -0px"
 		}
 		duration, validDuration := p.Duration.Get()
 		validDuration = validDuration && duration > 0
@@ -105,28 +122,29 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
+		if validDuration {
+			baseStyle[name+"duration"] = themeengine.NumberString(duration) + "s"
+		}
+		var fixedInsets []int
 		states := make([]protocol.SemanticState, count)
 		for i := range states {
-			variables := semantic.Style{}
-			name := func(suffix string) string { return "--" + settings.PrefixCls + "-border-beam-" + suffix }
-			if hasGradient {
-				variables[name("beam-gradient")] = gradient
-			}
-			if validDuration {
-				variables[name("duration")] = themeengine.NumberString(duration) + "s"
-			}
-			if hasWidth {
-				variables[name("line-width")] = lineWidth
-			}
-			if hasSize {
-				variables[name("size")] = size
+			variables := maps.Clone(baseStyle)
+			if p.Items != nil {
+				item := p.Items[i]
+				if item.Color == "" {
+					item.Color = nil
+				}
+				fixed, err := applyItem(variables, name, item)
+				if err != nil {
+					return fmt.Errorf("borderbeam: Items[%d]: %w", i, err)
+				}
+				if fixed != nil {
+					fixedInsets = append(fixedInsets, i)
+				}
 			}
 			if i > 0 {
-				variables[name("delay")] = themeengine.NumberString(-mergedDuration*float64(i)/float64(count)) + "s"
-			}
-			variables[name("inset-offset")] = "-0px -0px -0px -0px"
-			if inset != nil {
-				variables[name("inset-offset")] = *inset
+				phase := float64(i) / float64(count)
+				variables[name+"delay"] = themeengine.NumberString(-mergedDuration*phase) + "s"
 			}
 			states[i] = protocol.SemanticState{Key: "beam-" + strconv.Itoa(i), ClassNames: map[string]string{}, Styles: []protocol.SemanticStyle{semanticstyles.OrderedStyle("root", defaults.Style, p.Style, variables)}}
 		}
@@ -169,7 +187,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 				classes = append(classes, class)
 			}
 		}
-		wire := protocol.BorderBeamConfig{Prefix: prefix, RootPrefix: settings.PrefixCls, HashClass: hash, ZeroRuntime: zero, CallerClass: strings.Join(classes, " "), SingleChild: len(body) == 1, Semantics: states, Inset: inset}
+		wire := protocol.BorderBeamConfig{Prefix: prefix, RootPrefix: settings.PrefixCls, HashClass: hash, ZeroRuntime: zero, CallerClass: strings.Join(classes, " "), SingleChild: len(body) == 1, Semantics: states, Inset: inset, FixedInsets: fixedInsets, Warnings: warnings}
 		encoded, err := protocol.Marshal("BorderBeamConfig", wire)
 		if err != nil {
 			return err

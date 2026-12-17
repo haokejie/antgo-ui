@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
@@ -13,7 +14,7 @@ import (
 	"slices"
 )
 
-var parts = []string{"root", "body", "content", "description", "popup.root"}
+var parts = configuration.ColorPickerSemanticParts()
 
 func clone(p Props) Props {
 	p.Attrs = maps.Clone(p.Attrs)
@@ -80,8 +81,9 @@ func modes(raw any) ([]string, error) {
 	}
 	return out, nil
 }
-func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protocol.SemanticState, error) {
+func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protocol.SemanticState, bool, error) {
 	out := []protocol.SemanticState{}
+	legacy := false
 	for _, disabled := range []bool{false, true} {
 		raw := clone(p)
 		raw.Disabled = option.Some(disabled)
@@ -89,7 +91,7 @@ func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protoco
 		if d.Resolve.IsSet() {
 			v, e := semanticstyles.Registry(ctx).Resolve(d.Resolve, semantic.Info{Props: raw})
 			if e != nil {
-				return nil, e
+				return nil, false, e
 			}
 			provider = v
 		}
@@ -102,19 +104,29 @@ func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protoco
 		for _, layer := range layers {
 			mapped, e := semanticstyles.ColorPickerSlots(*layer)
 			if e != nil {
-				return nil, e
+				return nil, false, e
 			}
-			delete(mapped.Styles, "popupOverlayInner")
-			if e = semanticstyles.ValidateSlots(mapped, parts...); e != nil {
-				return nil, e
+			if _, ok := mapped.Styles["popupOverlayInner"]; ok {
+				legacy = true
+			}
+			if e = semanticstyles.ValidateSlots(mapped, append(parts, "popupOverlayInner")...); e != nil {
+				return nil, false, e
 			}
 			*layer = mapped
 		}
 		styles := []protocol.SemanticStyle{}
 		for _, part := range parts {
-			if part == "popup.root" {
-				style := semanticstyles.DatePickerPopupPart(part, base.Styles, provider.Styles, own.Styles, local.Styles)
-				styles = append(styles, semanticstyles.OrderedStyle(part, style))
+			if part == "popup.root" || part == "popup.container" {
+				style := semanticstyles.PopupPart(part, base.Styles, provider.Styles, own.Styles, local.Styles)
+				// Ant merges legacy fields individually, then overlays the last
+				// nested popup.container object on top of those declarations.
+				var values []semantic.Style
+				if part == "popup.container" {
+					for _, layer := range layers {
+						values = append(values, layer.Styles["popupOverlayInner"])
+					}
+				}
+				styles = append(styles, semanticstyles.OrderedStyle(part, append(values, style)...))
 				continue
 			}
 			values := []semantic.Style{base.Styles[part], provider.Styles[part]}
@@ -133,7 +145,7 @@ func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protoco
 		}
 		out = append(out, protocol.SemanticState{Key: name, ClassNames: semanticstyles.MergeClasses(base.ClassNames, provider.ClassNames, own.ClassNames, local.ClassNames), Styles: styles})
 	}
-	return out, semanticstyles.Validate(out, parts...)
+	return out, legacy, semanticstyles.Validate(out, parts...)
 }
 func bindings(ctx context.Context, p Props, wire map[string]any) error {
 	change, e := control.Event(ctx, p.OnChange)

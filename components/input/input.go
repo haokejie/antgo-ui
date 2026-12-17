@@ -55,6 +55,7 @@ type Props struct {
 	Variant                                            config.Variant
 	Bordered                                           option.Value[bool]
 	Status                                             string
+	HasStatus                                          bool // An explicit empty Status suppresses the Form.Item status.
 	ReadOnly, AutoFocus                                bool
 	// AllowClear accepts bool or ClearOptions. Nil inherits the Provider setting.
 	AllowClear   any
@@ -76,32 +77,33 @@ type Props struct {
 	OnClear         event.Binding[Clear]
 }
 type view struct {
-	AutoComplete                                           *autocompleteinput.Override
-	Password                                               bool
-	TextArea                                               *protocol.InputTextArea
-	OTPCell                                                *protocol.InputOTPCell
-	CSSVar                                                 string
-	FieldRoot                                              templ.Attributes
-	Prefix, Direction                                      string
-	Theme                                                  string
-	StateKey                                               string
-	Props                                                  Props
-	RootID                                                 string
-	Attrs                                                  templ.Attributes
-	Config, Value                                          string
-	Disabled                                               bool
-	ClearLabel                                             string
-	Feedback                                               templ.Component
-	StatusRoot                                             templ.Attributes
-	CompactAttrs                                           templ.Attributes
-	CompactClasses                                         string
-	Status                                                 string
-	Affix, HasPrefix, HasSuffix, AllowClear, ClearDisabled bool
-	PrefixContent, SuffixContent, ClearIcon                templ.Component
-	CallerClass, ProviderClass                             string
-	ShowCount                                              bool
-	CountView                                              inputeval.View
-	Semantics                                              protocol.SemanticState
+	AutoComplete                            *autocompleteinput.Override
+	Password                                bool
+	TextArea                                *protocol.InputTextArea
+	OTPCell                                 *protocol.InputOTPCell
+	CSSVar                                  string
+	FieldRoot                               templ.Attributes
+	Prefix, Direction                       string
+	Theme                                   string
+	StateKey                                string
+	Props                                   Props
+	RootID                                  string
+	Attrs                                   templ.Attributes
+	Config, Value                           string
+	Disabled                                bool
+	ClearLabel                              string
+	ClearTabIndex                           option.Value[int]
+	Feedback                                templ.Component
+	StatusRoot                              templ.Attributes
+	CompactAttrs                            templ.Attributes
+	CompactClasses                          string
+	Status                                  string
+	Affix, HasPrefix, HasSuffix, AllowClear bool
+	PrefixContent, SuffixContent, ClearIcon templ.Component
+	CallerClass, ProviderClass              string
+	ShowCount                               bool
+	CountView                               inputeval.View
+	Semantics                               protocol.SemanticState
 }
 
 func renderInput(props Props) templ.Component {
@@ -179,7 +181,7 @@ func renderInput(props Props) templ.Component {
 		if err != nil {
 			return err
 		}
-		allowClear, clearIcon, clearDisabled, err := resolveClear(props.AllowClear, inputDefaults)
+		clear, clearIcon, err := resolveClear(props.AllowClear, inputDefaults)
 		if err != nil {
 			return err
 		}
@@ -201,9 +203,15 @@ func renderInput(props Props) templ.Component {
 				props.Size = state.Size
 			}
 		}
-		clearLabel, err := settings.Locale.Text("DatePicker", "lang", "clear")
+		allowClear := clear != nil
+		var clearTabIndex option.Value[int]
+		clearLabel, err := settings.Locale.Text("global", "clear")
 		if err != nil {
 			return err
+		}
+		if allowClear {
+			clearLabel = clear.Label.Or(clearLabel)
+			clearTabIndex = clear.TabIndex
 		}
 		scope, err := render.FromContext(ctx)
 		if err != nil {
@@ -314,10 +322,13 @@ func renderInput(props Props) templ.Component {
 		var statusRoot templ.Attributes
 		fieldStatus := props.Status
 		if status := control.CurrentStatus(ctx); status != nil {
-			if fieldStatus == "" {
+			if fieldStatus == "" && !props.HasStatus {
 				fieldStatus = status.Initial
 			}
 			statusRoot = templ.Attributes{"data-antgo-field-status": fieldStatus, "data-antgo-has-feedback": fmt.Sprint(status.HasFeedback)}
+			if props.HasStatus {
+				statusRoot["data-antgo-status-explicit"] = "true"
+			}
 			if status.ID != "" {
 				statusRoot["data-antgo-status-owner"] = status.ID
 				if status.FeedbackProxy != "" {
@@ -331,10 +342,8 @@ func renderInput(props Props) templ.Component {
 		if statusRoot == nil && fieldStatus != "" {
 			statusRoot = templ.Attributes{"data-antgo-field-status": fieldStatus}
 		}
-		hasPrefix := truthy(prefixContent)
-		// AntD builds a fragment when suffix is truthy or feedback is enabled;
-		// even a boolean/empty fragment therefore retains the suffix wrapper.
-		hasSuffix := truthy(suffixContent) || feedback != nil
+		hasPrefix := prefixContent.Renderable()
+		hasSuffix := suffixContent.Renderable() || feedback != nil
 		count, showCount, err := resolveCount(props)
 		if err != nil {
 			return err
@@ -386,7 +395,7 @@ func renderInput(props Props) templ.Component {
 			providerClass = inputDefaults.Class
 		}
 		callerClass := templ.Classes(props.Class, props.RootClass, providerClass).String()
-		wire := protocol.InputConfig{Events: listeners, OnPressEnter: pressEnter, PressEnterPreventDefault: props.PressEnterOptions.PreventDefault, PressEnterStopPropagation: props.PressEnterOptions.StopPropagation, CallerClass: callerClass, Affix: affix, HasPrefix: hasPrefix, HasSuffix: hasSuffix, ClearDisabled: clearDisabled, Count: count, ShowCount: showCount, Semantics: states, OnClear: clearBinding, VariantSource: variantSource, Status: props.Status, Variant: string(props.Variant), Warnings: warnings, Value: value, Controlled: controlled, Binding: model, Disabled: baseDisabled, DisabledWhen: condition, ReadOnly: props.ReadOnly, AllowClear: allowClear, OnChange: binding}
+		wire := protocol.InputConfig{Events: listeners, OnPressEnter: pressEnter, PressEnterPreventDefault: props.PressEnterOptions.PreventDefault, PressEnterStopPropagation: props.PressEnterOptions.StopPropagation, CallerClass: callerClass, Affix: affix, HasPrefix: hasPrefix, HasSuffix: hasSuffix, Count: count, ShowCount: showCount, Semantics: states, OnClear: clearBinding, VariantSource: variantSource, Status: props.Status, Variant: string(props.Variant), Warnings: warnings, Value: value, Controlled: controlled, Binding: model, Disabled: baseDisabled, DisabledWhen: condition, ReadOnly: props.ReadOnly, AllowClear: allowClear, OnChange: binding}
 		if parentDisabled {
 			enabled := true
 			wire.TransientDisabled = &enabled
@@ -421,7 +430,7 @@ func renderInput(props Props) templ.Component {
 		if textArea != nil {
 			textAreaWire = textArea.Wire
 		}
-		return template(view{AutoComplete: presentation, OTPCell: wire.OtpCell, TextArea: textAreaWire, Password: password != nil, ShowCount: showCount, CountView: countView, Affix: affix, HasPrefix: hasPrefix, HasSuffix: hasSuffix, AllowClear: allowClear, ClearDisabled: clearDisabled, PrefixContent: contents.Render(prefixContent, nil), SuffixContent: contents.Render(suffixContent, nil), ClearIcon: clearIcon, CallerClass: callerClass, ProviderClass: providerClass, Semantics: selected, CompactAttrs: compact.Attributes(compact.Current(ctx)), CompactClasses: compact.Classes(prefix, compact.Current(ctx), string(settings.Direction) == "rtl"), CSSVar: settings.CSSVar.Key, FieldRoot: fieldRoot, StatusRoot: statusRoot, Status: fieldStatus, Feedback: feedback, Prefix: prefix, Direction: string(settings.Direction), Props: props, RootID: rootID, StateKey: stateKey, Attrs: attrs, Config: string(encoded), Value: value, Disabled: baseDisabled || initialDisabled, Theme: themeID, ClearLabel: clearLabel}).Render(ctx, w)
+		return template(view{AutoComplete: presentation, OTPCell: wire.OtpCell, TextArea: textAreaWire, Password: password != nil, ShowCount: showCount, CountView: countView, Affix: affix, HasPrefix: hasPrefix, HasSuffix: hasSuffix, AllowClear: allowClear, PrefixContent: contents.Render(prefixContent, nil), SuffixContent: contents.Render(suffixContent, nil), ClearIcon: clearIcon, CallerClass: callerClass, ProviderClass: providerClass, Semantics: selected, CompactAttrs: compact.Attributes(compact.Current(ctx)), CompactClasses: compact.Classes(prefix, compact.Current(ctx), string(settings.Direction) == "rtl"), CSSVar: settings.CSSVar.Key, FieldRoot: fieldRoot, StatusRoot: statusRoot, Status: fieldStatus, Feedback: feedback, Prefix: prefix, Direction: string(settings.Direction), Props: props, RootID: rootID, StateKey: stateKey, Attrs: attrs, Config: string(encoded), Value: value, Disabled: baseDisabled || initialDisabled, Theme: themeID, ClearLabel: clearLabel, ClearTabIndex: clearTabIndex}).Render(ctx, w)
 	})
 }
 

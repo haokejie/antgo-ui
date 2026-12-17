@@ -78,8 +78,8 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/image", "1.10.0"],
+    ["antd", "6.7.4"],
+    ["@rc-component/image", "1.10.1"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -1000,6 +1000,23 @@ test("Image @chromium-only pinch uses two native touch points and resets on a gr
         ),
       )
       .toBe(0);
+    const prevented = await photo.evaluate((node) =>
+      [false, true].map((cancelable) => {
+        const event = new TouchEvent("touchmove", { bubbles: true, cancelable });
+        let calls = 0;
+        const prevent = event.preventDefault.bind(event);
+        event.preventDefault = () => {
+          calls++;
+          prevent();
+        };
+        node.dispatchEvent(event);
+        return { calls, prevented: event.defaultPrevented };
+      }),
+    );
+    expect(prevented).toEqual([
+      { calls: 0, prevented: false },
+      { calls: 1, prevented: true },
+    ]);
     await photo.evaluate((n) => {
       const points: { type: string; count: number; trusted: boolean }[] = [];
       Reflect.set(window, "imageTouchLog", points);

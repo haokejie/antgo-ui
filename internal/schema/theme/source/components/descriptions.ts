@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/descriptions/style/index.ts, MIT.
+// Ant Design 6.7.4 components/descriptions/style/index.ts, MIT.
 export const prepareComponentToken = token => ({
   labelBg: token.colorFillAlter,
   labelColor: token.colorTextTertiary,

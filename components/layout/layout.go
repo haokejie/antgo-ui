@@ -218,10 +218,10 @@ func part(kind string, p PartProps, children []templ.Component) templ.Component 
 			}
 		}
 		class := prefix
-		if p.PrefixCls == "" && suffix != "" {
+		if suffix != "" {
 			class += "-" + suffix
 		}
-		classes := templ.Classes(class, p.Class).String()
+		classes := templ.Classes(p.PrefixCls, class, p.Class, p.RootClass).String()
 		scope, err := render.FromContext(ctx)
 		if err != nil {
 			return err
@@ -239,12 +239,7 @@ func part(kind string, p PartProps, children []templ.Component) templ.Component 
 		}
 		c.States = []protocol.SemanticState{{Key: "static", ClassNames: map[string]string{}, Styles: semanticstyles.EncodeStyles(semantic.Styles{"root": semanticstyles.MergeStyle(p.Style)})}}
 		attrs := maps.Clone(p.Attrs)
-		if p.RootClass != "" {
-			if attrs == nil {
-				attrs = templ.Attributes{}
-			}
-			attrs["rootclassname"] = p.RootClass
-		}
+		delete(attrs, "hasSider")
 		next, slots := render.Children(ctx, children)
 		return finish(next, w, scope, view{ID: id, Prefix: prefix, Kind: kind, Class: classes, Base: slices.Contains(strings.Fields(classes), prefix), State: "static", Attrs: attrs, Children: render.Group(slots...), Key: p.Key.Canonical()}, c, settings.CSSVar.Key)
 	})

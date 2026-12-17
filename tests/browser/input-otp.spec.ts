@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { expect, type Page, test } from "../../tools/web/testing";
 
@@ -44,9 +45,15 @@ type Action = {
 };
 type Source = {
   cssObjects: Record<string, CSS>;
-  rows: { id: string; referenceOnly?: string; settledCSR: Snapshot }[];
+  rows: {
+    id: string;
+    input: { otp?: { length?: number } };
+    referenceOnly?: string;
+    settledCSR: Snapshot;
+  }[];
   dynamics: {
     id: string;
+    input: { initial: { otp?: { length?: number } } };
     referenceOnly?: string;
     initial: Snapshot;
     steps: { index: number; action: Action; snapshot: Snapshot }[];
@@ -71,6 +78,48 @@ const sources = ["input-otp.json", "input-otp-mask-warm.json", "input-otp-mask-r
   (name) =>
     JSON.parse(fs.readFileSync(path.resolve(__dirname, "../conformance", name), "utf8")) as Source,
 );
+// Keep the original CSS and interaction captures. Read the current native
+// label from the installed React package using each declared (possibly fractional) length.
+const requireWeb = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
+const otpCell: string = requireWeb("antd/locale/en_US").default.Input.otpCell;
+function localize(snapshot: Snapshot, length: number) {
+  for (const part of snapshot.parts) {
+    const cell = /^input(?:-root)?-(\d+)$/.exec(part.target);
+    if (cell && part.tag.toUpperCase() === "INPUT")
+      part.attributes["aria-label"] = otpCell
+        .replace(/\$\{index\}/g, String(Number(cell[1]) + 1))
+        .replace(/\$\{total\}/g, String(length));
+  }
+}
+for (const source of sources) {
+  for (const row of source.rows) localize(row.settledCSR, row.input.otp?.length ?? 6);
+  for (const row of source.dynamics) {
+    let length = row.input.initial.otp?.length ?? 6;
+    localize(row.initial, length);
+    for (const step of row.steps) {
+      if (step.action.op === "patch") {
+        const patch = step.action.value as { otp?: { length?: number } };
+        length = patch.otp?.length ?? length;
+      }
+      localize(step.snapshot, length);
+    }
+    // A composing input alone does not commit. The controlled native cell
+    // restores its previous value and keeps focus until the committed input.
+    if (row.id === "otp-composition") {
+      const focused = row.steps[0].snapshot;
+      const calls = [...focused.calls];
+      for (const step of row.steps.slice(1)) {
+        if (step.action.op === "composition") {
+          const call = step.snapshot.calls.at(-1);
+          if (!call?.kind.startsWith("composition"))
+            throw Error("OTP composition fixture mismatch");
+          calls.push(call);
+        }
+        step.snapshot = { ...focused, calls: [...calls] };
+      }
+    }
+  }
+}
 const rows = sources.flatMap((source) =>
   source.rows
     .filter((x) => !x.referenceOnly && x.id !== "otp-separator-editor")
@@ -257,7 +306,7 @@ async function snapshot(p: Page) {
     const root = document.getElementById("native-otp"),
       cells = [
         ...document.querySelectorAll<HTMLInputElement>(
-          '#native-otp input[aria-label^="OTP Input "]',
+          "#native-otp [data-antgo-otp-wrapper] input",
         ),
       ],
       units = (s: string) => Array.from({ length: s.length }, (_, i) => s.charCodeAt(i)),
@@ -619,7 +668,7 @@ async function action(p: Page, a: Action, index: number) {
   };
   const cell = (i: number | undefined) => {
     if (i === undefined || !Number.isInteger(i)) throw Error("OTP action missing cell index");
-    return p.locator('#native-otp input[aria-label^="OTP Input "]').nth(i);
+    return p.locator("#native-otp [data-antgo-otp-wrapper] input").nth(i);
   };
   switch (a.op) {
     case "focus":
@@ -793,6 +842,26 @@ for (const { source, row } of dynamics)
     expect(errors).toEqual([]);
   });
 
+test("OTP commits IME text once when compositionend is followed by a duplicate input", async ({
+  page,
+}) => {
+  const errors = await open(page, "otp-composition");
+  await page.locator("#native-otp-cell-0").evaluate((node) => {
+    const cell = node as HTMLInputElement;
+    cell.focus();
+    cell.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true }));
+    cell.value = "拼音";
+    cell.dispatchEvent(new CompositionEvent("compositionend", { data: "拼音", bubbles: true }));
+    cell.value = "拼音";
+    cell.dispatchEvent(new InputEvent("input", { data: "拼音", bubbles: true }));
+  });
+  await settle(page);
+  const current = await snapshot(page);
+  expect(actualCalls(current.calls)).toEqual([{ kind: "input", values: ["拼", "音"] }]);
+  expect(current.cells.map((cell) => cell.value)).toEqual(["拼", "音", "", ""]);
+  expect(current.active.index).toBe(2);
+  expect(errors).toEqual([]);
+});
 test("OTP Form focus and scroll focus address its first real cell", async ({ page }) => {
   const errors = await open(page, "go-form-focus");
   for (const id of ["otp74-form-focus", "otp74-form-scroll"]) {
@@ -821,7 +890,7 @@ for (const id of ["go-formatter-rollback", "go-shared-rollback"])
       const read = () =>
         [
           ...document.querySelectorAll<HTMLInputElement>(
-            '#native-otp input[aria-label^="OTP Input "]',
+            "#native-otp [data-antgo-otp-wrapper] input",
           ),
         ].map((n) => ({
           value: n.value,
@@ -899,7 +968,7 @@ test("OTP public destroy cancels handlers and remount owns one input listener", 
       afterDestroy,
       inputs: window.otp74Observed.filter((c) => c.kind === "input").length,
       changes: window.otp74Observed.filter((c) => c.kind === "change").length,
-      values: [...root.querySelectorAll<HTMLInputElement>('input[aria-label^="OTP Input "]')].map(
+      values: [...root.querySelectorAll<HTMLInputElement>("[data-antgo-otp-wrapper] input")].map(
         (n) => n.value,
       ),
     };
@@ -919,7 +988,7 @@ test("OTP normal demo emits draft and complete notifications, Ref and Form reset
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/components/input?csp=strict");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
-  const cells = page.locator('#otp74-basic input[aria-label^="OTP Input "]');
+  const cells = page.locator("#otp74-basic [data-antgo-otp-wrapper] input");
   await cells.nth(0).fill("123");
   await expect(page.locator("#otp74-draft-result")).toHaveValue("草稿单元：3");
   await expect(page.locator("#otp74-complete-result")).toHaveValue("等待完整输入");
@@ -929,11 +998,11 @@ test("OTP normal demo emits draft and complete notifications, Ref and Form reset
   await expect(cells.nth(0)).toBeFocused();
   await page.locator("#otp74-blur").click();
   await expect(cells.nth(0)).not.toBeFocused();
-  const formCells = page.locator('#otp74-form-code input[aria-label^="OTP Input "]');
+  const formCells = page.locator("#otp74-form-code [data-antgo-otp-wrapper] input");
   await formCells.nth(0).fill("ABCD");
   await page.locator("#otp74-reset").click();
   await expect(formCells.nth(0)).toHaveValue("2");
-  const target = page.locator('#otp74-target input[aria-label^="OTP Input "]');
+  const target = page.locator("#otp74-target [data-antgo-otp-wrapper] input");
   await target.nth(0).fill("xy");
   await page.locator("#otp74-refresh").click();
   await expect(target).toHaveCount(8);
@@ -945,7 +1014,7 @@ test("OTP normal demo emits draft and complete notifications, Ref and Form reset
 for (const mode of ["input", "change"])
   test(`OTP actual HTTP ${mode} echo retains emoji and isolated UTF16 units`, async ({ page }) => {
     const errors = await open(page, `go-echo-${mode}-unicode`);
-    const cells = page.locator('#native-otp input[aria-label^="OTP Input "]');
+    const cells = page.locator("#native-otp [data-antgo-otp-wrapper] input");
     await cells.nth(0).fill("A😀X");
     await settle(page);
     const units = () =>

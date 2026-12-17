@@ -1,10 +1,10 @@
 {
   "name": "Ant Design",
-  "version": "6.6.7",
-  "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
-  "verifiedOn": "2026-10-25",
-  "release": "https://github.com/ant-design/ant-design/releases/tag/6.6.7",
-  "registry": "https://registry.npmjs.org/antd/6.6.7",
+  "version": "6.7.4",
+  "commit": "f7d669e065e0d1a4cc0f36c9afbb37a98a699812",
+  "verifiedOn": "2026-12-17",
+  "release": "https://github.com/ant-design/ant-design/releases/tag/6.7.4",
+  "registry": "https://registry.npmjs.org/antd/6.7.4",
   "license": "MIT",
   "sourcePolicy": "Read-only git show at pinned commit; never use moving HEAD",
   "componentCount": 75

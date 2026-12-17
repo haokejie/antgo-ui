@@ -10,8 +10,10 @@ import (
 	"github.com/haokejie/antgo-ui/components/tabs"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
+	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/tests/fixtures"
 	"html"
 	"io"
@@ -223,5 +225,36 @@ func TestMorePopupRejectsConflictingOrRepeatedMenuOwners(t *testing.T) {
 		if strings.Count(body, "id=\"original-more-popup\"") != 1 {
 			t.Fatal("missing original menu")
 		}
+	}
+}
+
+func TestMoreOpenPrecedenceAndZeroSlots(t *testing.T) {
+	configured := &config.TabsConfig{More: &config.TabsMoreConfig{Icon: content.Text("provider-more")}}
+	p := tabs.Props{ID: "open-tabs", Type: tabs.EditableCard, MoreIcon: content.Text("local-more"), ExtraContent: content.Number(0), Items: []tabs.Item{{Key: "one", Label: content.Text("First"), Icon: content.Number(0), CloseIcon: content.Number(0)}}}
+	p.More = &tabs.More{Open: option.Some(false), Visible: option.Some(true), OnOpenChange: event.Do[tabs.OpenChange](input.NewRef("next").Focus()), OnVisibleChange: event.Do[tabs.VisibleChange](input.NewRef("legacy").Focus())}
+	output := must(t, config.Provider(config.Props{Tabs: configured}, tabs.New(p)))
+	for _, want := range []string{`class="ant-tabs-tab-icon">0</span><span>First</span>`, `class="ant-tabs-extra-content" data-antgo-reset="false">0</div>`, `>local-more</button>`, `&#34;visible&#34;:false`, `&#34;controlled&#34;:true`, `&#34;onOpenChange&#34;:`, `&#34;next&#34;`} {
+		if !strings.Contains(output, want) {
+			t.Fatalf("missing %s", want)
+		}
+	}
+	for _, unexpected := range []string{"provider-more", `&#34;legacy&#34;`, "anticon-close"} {
+		if strings.Contains(output, unexpected) {
+			t.Fatalf("unexpected %s", unexpected)
+		}
+	}
+	p.More = &tabs.More{Visible: option.Some(true), OnVisibleChange: event.Do[tabs.VisibleChange](input.NewRef("legacy").Focus())}
+	output = must(t, tabs.New(p))
+	if !strings.Contains(output, `&#34;visible&#34;:true`) || !strings.Contains(output, `&#34;legacy&#34;`) {
+		t.Fatal("legacy More lost its state or callback")
+	}
+	p.More = &tabs.More{BindOpen: state.Bind(state.New("more-open", true))}
+	output = must(t, tabs.New(p))
+	if !strings.Contains(output, `&#34;visible&#34;:true`) || !strings.Contains(output, `&#34;more-open&#34;`) {
+		t.Fatal("More lost its bound open value")
+	}
+	p.More.Open = option.Some(false)
+	if _, err := prepared(t, tabs.New(p)); err == nil {
+		t.Fatal("accepted conflicting More open owners")
 	}
 }

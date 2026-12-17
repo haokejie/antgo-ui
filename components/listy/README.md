@@ -19,7 +19,9 @@ view := listy.New(listy.Props[Record]{
 })
 ```
 
-`RowKey` 必需，可为 JSON 字段名或 `func(T) any`，返回字符串或安全有限数字。缺失、重复及原 tagged key 的数字/字符串冲突明确报错，不用索引代替业务 key。`ItemRender` 收到原数组索引；分组后不会改为组内索引。
+`RowKey` 必需，可为 JSON 字段名、`func(T) any` 或 `func(T, int) any`，返回字符串或安全有限数字。缺失、重复及原 tagged key 的数字/字符串冲突明确报错，不用索引代替业务 key。`RowKey` 和 `ItemRender` 的索引均对应原数组，分组后仍然如此。
+
+虚拟列表可用 `ScrollWidth: option.Some(850.0)` 将内容宽度设为 850px。容器宽度较小时可以横向滚动，也可用 `Ref.ScrollTo(listy.ScrollOptions{Left: option.Some(120.0)})` 定位到指定列。默认启用行悬停效果，设置 `RowHoverable: option.Some(false)` 可关闭。
 
 `Group[T]` 提供 `Key(T)` 与 `Title(ctx, groupKey, items)`。相同组可分散在原数组，组按首次出现顺序排列。`Sticky` 在普通列表使用原 CSS sticky；虚拟列表挂载独立的固定标题。
 

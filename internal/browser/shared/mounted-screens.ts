@@ -3,8 +3,7 @@ import { equalJSON } from "./json";
 import { observeScreens, screenQueries, validateQueries } from "./responsive";
 import { isRecord } from "./schema";
 
-// Grid's useBreakpoint subscribes when refreshOnChange changes. A live theme
-// update leaves that subscription in place; only a new mount reads new tokens.
+// Recompute queries on theme changes and Region restores. An unchanged set keeps its listener.
 export function mountedScreens(
   themes: Themes,
   token: () => Record<string, unknown>,
@@ -22,7 +21,7 @@ export function mountedScreens(
   };
   return {
     start() {
-      if (responsive && !release) subscribe(screenQueries(token()));
+      if (responsive) subscribe(screenQueries(token()));
     },
     snapshot: () => queries,
     restore(raw: unknown) {
@@ -34,7 +33,7 @@ export function mountedScreens(
         saved[key] = value;
       }
       validateQueries(saved);
-      if (responsive) subscribe(saved);
+      if (responsive) subscribe(screenQueries(token()));
     },
     dispose() {
       release?.();

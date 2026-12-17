@@ -15,13 +15,8 @@ import {
   rowProducer,
 } from "../../internal/browser/shared/grid";
 import { equalJSON } from "../../internal/browser/shared/json";
-import {
-  observeScreens,
-  points,
-  screenPoint,
-  screenQueries,
-  validateQueries,
-} from "../../internal/browser/shared/responsive";
+import { mountedScreens } from "../../internal/browser/shared/mounted-screens";
+import { points, screenPoint } from "../../internal/browser/shared/responsive";
 import { isRecord } from "../../internal/browser/shared/schema";
 import {
   ownSemanticStyle,
@@ -74,9 +69,9 @@ export const validate = (root: HTMLElement, context: ComponentContext): void => 
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const media = mediaConfig(root, readGrid(root), context.themes);
-    owner.cleanup(media.dispose);
-    const c = media.config;
+    const profile = mediaConfig(root, readGrid(root), context.themes);
+    owner.cleanup(profile.dispose);
+    const c = profile.config;
     const styles = c.kind === "observer" ? undefined : gridStyles(root, c, owner.cleanup);
     owner.cleanup(ownSemanticStyle(root, gridCSS(root.id, componentPrefix(root), c), "layout"));
     mountDOMEvents(root, c.events, context, owner.signal);
@@ -101,6 +96,7 @@ export const mount: Mount = (root, context) =>
       if (c.row)
         owner.cleanup(
           columnParent(root, c.row, context.themes, (point) => {
+            if (point === "ssr") return;
             styles.select(point);
             root.dataset.antgoSemanticState = point;
           }),
@@ -116,23 +112,13 @@ export const mount: Mount = (root, context) =>
         },
       };
     }
-    if (styles) {
-      if (!c.row) throw Error("grid: missing Row style context");
-      styles.select(c.row.point);
-      root.dataset.antgoSemanticState = c.row.point;
-    }
-    // Explicit mounts can reuse markup rendered before a theme change.
-    let queries = screenQueries(
-      context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token,
-    );
-    let unsubscribe: (() => void) | undefined;
-    owner.cleanup(() => unsubscribe?.());
+    // useBreakpoint reads matchMedia before the first client commit. Applying
+    // SSR values first would make unchanged empty longhands look like updates.
     const producer = c.kind === "row" ? rowProducer(root, context.themes) : undefined;
     if (producer) owner.cleanup(producer.dispose);
     let current: Record<string, boolean> | undefined;
     let published: Record<string, boolean> | undefined;
     let queued = false;
-    let mounting = true;
     const publish = () => {
       if (queued) return;
       queued = true;
@@ -163,44 +149,35 @@ export const mount: Mount = (root, context) =>
     const select = (screens: Record<string, boolean>) => {
       current = screens;
       if (c.kind === "observer") publish();
-      else if (!mounting) present();
+      else present();
     };
-    const subscribe = () => {
-      unsubscribe?.();
-      unsubscribe = undefined;
-      unsubscribe = observeScreens(context.themes, queries, select);
-    };
+    const media = mountedScreens(
+      context.themes,
+      () => context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token,
+      true,
+      select,
+    );
+    owner.cleanup(media.dispose);
     const update = () => {
+      media.start();
       if (!styles) return;
       const state = c.semantics.find((entry) => entry.key === styles.point());
       if (!state) throw Error("grid: missing current Row class");
       publishClass(state.classNames.root);
     };
-    if (styles) document.addEventListener("antgo:theme-change", update, { signal: owner.signal });
-    subscribe();
+    document.addEventListener("antgo:theme-change", update, { signal: owner.signal });
+    media.start();
     return {
-      afterMount: () => {
-        if (!mounting) return;
-        mounting = false;
-        if (c.kind === "row") present();
-      },
       update,
       snapshot: () => ({
         kind: c.kind,
-        queries,
+        queries: media.snapshot(),
         previous: published ?? null,
         style: styles?.snapshot() ?? null,
       }),
       restore: (saved) => {
-        if (!isRecord(saved) || saved.kind !== c.kind || !isRecord(saved.queries))
+        if (!isRecord(saved) || saved.kind !== c.kind)
           throw Error("grid: invalid observer snapshot");
-        const restored: Record<string, string> = {};
-        for (const [name, value] of Object.entries(saved.queries)) {
-          if (typeof value !== "string") throw Error("grid: invalid saved query");
-          restored[name] = value;
-        }
-        validateQueries(restored);
-        queries = restored;
         if (styles) styles.restore(saved.style);
         else if (saved.style !== null) throw Error("grid: invalid observer style snapshot");
         const previous = saved.previous;
@@ -214,7 +191,9 @@ export const mount: Mount = (root, context) =>
             throw Error("grid: invalid saved screens");
           published = previous as Record<string, boolean>;
         }
-        subscribe();
+        media.restore(saved.queries);
+        if (styles) present();
+        else publish();
       },
     };
   });

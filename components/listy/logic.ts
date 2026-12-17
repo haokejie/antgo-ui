@@ -71,7 +71,7 @@ export function normalize(input: {
     else {
       if (!isRecord(record) || input.rowKey === undefined)
         throw Error("listy: RowKey field needs object records");
-      raw = itemKey(record, input.rowKey);
+      raw = itemKey(record, input.rowKey, index);
     }
     const value = key(raw),
       taggedKey = toTaggedKey(value, "item");
@@ -133,6 +133,7 @@ export function plan(
   scrollTop = 0,
   heights: ReadonlyMap<unknown, number> = new Map(),
   token = c.token,
+  holderWidth = 0,
 ) {
   const groups = groupSegments(c.items, c.grouped ? (item) => key(item.groupKey) : undefined);
   const flattened = flattenRows(c.items, groups, (item) => key(item.key), c.grouped);
@@ -147,6 +148,7 @@ export function plan(
     scrollTop,
     virtual: options.virtual,
     ...(c.height === undefined ? {} : { height: c.height }),
+    ...(c.scrollWidth === undefined ? {} : { scrollWidth: c.scrollWidth, holderWidth }),
     heights,
     itemKeys: flattened.rows.map((row) => row.taggedKey),
   });
@@ -187,6 +189,8 @@ export function geometryStyle(
   barStyle?: Record<string, unknown>,
   thumbStyle?: Record<string, unknown>,
   moving = false,
+  left = 0,
+  horizontalBar?: ReturnType<typeof scrollbar>,
 ) {
   const owner = `[data-antgo-listy-owner="${quote(id)}"]`,
     root = `[id="${quote(id)}"]`,
@@ -211,6 +215,7 @@ export function geometryStyle(
         maxHeight: c.height,
         overflowY: p.range.useVirtual ? "hidden" : "auto",
         overflowAnchor: "none",
+        ...(p.range.useVirtual && c.scrollWidth ? { overflowX: "hidden" } : {}),
         ...(moving ? { pointerEvents: "none" } : {}),
       });
     rule("holder", holder);
@@ -224,12 +229,17 @@ export function geometryStyle(
       });
       Object.assign(inner, {
         transform: `translateY(${p.range.offset}px)`,
-        [c.rtl ? "marginRight" : "marginLeft"]: 0,
+        [c.rtl ? "marginRight" : "marginLeft"]: -left || 0,
         position: "absolute",
         left: 0,
         right: 0,
         top: 0,
       });
+    }
+    if (c.scrollWidth) rule("row", { width: c.scrollWidth });
+    if (horizontalBar) {
+      rule("bar-x", horizontalBar.style);
+      rule("thumb-x", horizontalBar.thumbStyle);
     }
     rule("filler", filler);
     rule("inner", inner);
@@ -263,6 +273,18 @@ export function prepare(input: { id: string; config: ListyConfig }) {
         visible: "optional",
       })
     : undefined;
+  const horizontalBar =
+    p.range.horizontalScrollbar && c.scrollWidth
+      ? scrollbar({
+          prefixCls: c.prefix,
+          rtl: c.rtl,
+          horizontal: true,
+          scrollOffset: 0,
+          scrollRange: c.scrollWidth,
+          containerSize: 0,
+          visible: "optional",
+        })
+      : undefined;
   return {
     rows,
     groups: p.groups.map((group) => ({
@@ -278,7 +300,20 @@ export function prepare(input: { id: string; config: ListyConfig }) {
     })),
     virtual: p.options.virtual,
     styleCSS: stylePlan(input.id, c),
-    geometryCSS: geometryStyle(input.id, c, p, undefined, bar?.style, bar?.thumbStyle),
+    geometryCSS: geometryStyle(
+      input.id,
+      c,
+      p,
+      undefined,
+      bar?.style,
+      bar?.thumbStyle,
+      false,
+      0,
+      horizontalBar,
+    ),
+    horizontalBar: !!horizontalBar,
+    horizontalBarClass: horizontalBar?.className ?? "",
+    horizontalThumbClass: horizontalBar?.thumbClassName ?? "",
     bar: !!bar,
     barClass: bar?.className ?? "",
     thumbClass: bar?.thumbClassName ?? "",
@@ -288,6 +323,7 @@ export function prepare(input: { id: string; config: ListyConfig }) {
       c.callerClass,
       state.classNames.root,
       c.rootClass,
+      c.rowHoverable !== false ? `${c.prefix}-hoverable` : "",
       c.hashClass,
       `${c.prefix}-css-var`,
     ]

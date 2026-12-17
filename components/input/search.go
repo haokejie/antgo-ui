@@ -116,7 +116,7 @@ func Search(props SearchProps) templ.Component {
 		if err != nil {
 			return err
 		}
-		withButton := truthy(label)
+		withButton := label.Truthy()
 		var icon templ.Component
 		if label.Kind() == "bool" || label.Kind() == "" {
 			if node, ok := p.SearchIcon.(content.Node); ok && !node.IsSet() {
@@ -132,7 +132,7 @@ func Search(props SearchProps) templ.Component {
 				if err != nil {
 					return err
 				}
-				if truthy(node) {
+				if node.Renderable() {
 					icon = contents.Render(node, nil)
 				}
 			}

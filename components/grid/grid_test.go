@@ -285,14 +285,14 @@ func TestComputedNumberSourcesSurviveCSSStringNormalization(t *testing.T) {
 }
 
 func TestRowAndColEmitNativeThemeHashForStaticAndRuntimeStyles(t *testing.T) {
-	// Production class tokens captured from the pinned 6.6.7 Row and Col hooks.
+	// Production class tokens captured from the pinned 6.7.4 Row and Col hooks.
 	for _, tc := range []struct {
 		prefix string
 		hashed bool
 		want   string
 	}{
-		{"ant", true, "css-eofgey"},
-		{"GridBrand", true, "css-1hn7g1i"},
+		{"ant", true, "css-13xtzji"},
+		{"GridBrand", true, "css-wtzu5g"},
 		{"GridBrand", false, ""},
 	} {
 		for _, zero := range []bool{false, true} {

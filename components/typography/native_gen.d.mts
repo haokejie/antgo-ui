@@ -9,5 +9,6 @@ export function getNode(value:unknown,defaultNode:unknown,needDom?:boolean):unkn
 export function getNodesLen(nodes:unknown[]):number;
 export function sliceNodes(nodes:unknown[],length:number):unknown[];
 export function mergeConfig(value:unknown,template?:object):[boolean,Record<string,unknown>];
+export function resolveShimmer(value:boolean|{duration?:number|[number,number]}):[number,number]|null;
 export function wrapperDecorations<T>(flags:Record<string,boolean>,content:T,createElement:(tag:string,attrs:object,child:T)=>T):T;
 export function createNativeCopy(warning:(valid:boolean,message:string,component:string)=>void):(text:string,config?:{format?:string})=>Promise<boolean>;

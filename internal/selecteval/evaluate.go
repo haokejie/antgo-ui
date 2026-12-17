@@ -22,6 +22,12 @@ var compiled = sync.OnceValues(func() (*goja.Program, error) {
 func Prepare(ctx context.Context, input json.RawMessage) (json.RawMessage, error) {
 	return run(ctx, "prepareSSR", input)
 }
+
+// Suffix resolves the selected prepared slot with the same expressions as the browser.
+func Suffix(ctx context.Context, input json.RawMessage) (json.RawMessage, error) {
+	return run(ctx, "suffixSSR", input)
+}
+
 func run(ctx context.Context, method string, raw json.RawMessage) (json.RawMessage, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err

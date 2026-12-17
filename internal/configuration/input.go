@@ -11,10 +11,12 @@ import (
 )
 
 // InputClearOptions customizes the existing clear button. A non-nil object
-// enables clearing even when both fields are omitted.
+// enables clearing even when all fields are omitted.
 type InputClearOptions struct {
 	ClearIcon content.Node
 	Disabled  option.Value[bool]
+	TabIndex  option.Value[int]
+	Label     option.Value[string]
 }
 
 // InputClearValue is the canonical representation of the boolean/object union.
@@ -23,6 +25,8 @@ type InputClearValue struct {
 	Enabled, Object bool
 	Icon            content.Node
 	Disabled        option.Value[bool]
+	TabIndex        option.Value[int]
+	Label           option.Value[string]
 }
 
 func InputClear(value any) (*InputClearValue, error) {
@@ -35,7 +39,7 @@ func InputClear(value any) (*InputClearValue, error) {
 		if err := v.ClearIcon.Validate(); err != nil {
 			return nil, err
 		}
-		return &InputClearValue{Enabled: true, Object: true, Icon: v.ClearIcon, Disabled: v.Disabled}, nil
+		return &InputClearValue{Enabled: true, Object: true, Icon: v.ClearIcon, Disabled: v.Disabled, TabIndex: v.TabIndex, Label: v.Label}, nil
 	case *InputClearOptions:
 		if v == nil {
 			return nil, nil
@@ -44,6 +48,39 @@ func InputClear(value any) (*InputClearValue, error) {
 	default:
 		return nil, fmt.Errorf("input: allowClear requires bool or ClearOptions")
 	}
+}
+
+// MergeInputClear follows useAllowClear: an explicit boolean controls presence,
+// while individual object fields inherit from the nearest provider.
+func MergeInputClear(local, provider any) (*InputClearValue, error) {
+	current, err := InputClear(local)
+	if err != nil {
+		return nil, err
+	}
+	inherited, err := InputClear(provider)
+	if err != nil {
+		return nil, err
+	}
+	if current == nil {
+		current = inherited
+	} else if current.Enabled && inherited != nil && inherited.Object {
+		if !current.Icon.IsSet() {
+			current.Icon = inherited.Icon
+		}
+		if _, ok := current.Disabled.Get(); !ok {
+			current.Disabled = inherited.Disabled
+		}
+		if _, ok := current.TabIndex.Get(); !ok {
+			current.TabIndex = inherited.TabIndex
+		}
+		if _, ok := current.Label.Get(); !ok {
+			current.Label = inherited.Label
+		}
+	}
+	if current != nil && current.Disabled.Or(false) {
+		current.Enabled = false
+	}
+	return current, nil
 }
 
 func EncodeInput(value *InputConfig) (*protocol.InputDefaults, error) {
@@ -70,6 +107,12 @@ func EncodeInput(value *InputConfig) (*protocol.InputDefaults, error) {
 		if v, ok := clear.Disabled.Get(); ok {
 			out.AllowClear.Disabled = &v
 		}
+		if v, ok := clear.TabIndex.Get(); ok {
+			out.AllowClear.TabIndex = &v
+		}
+		if v, ok := clear.Label.Get(); ok {
+			out.AllowClear.Label = &v
+		}
 	}
 	return out, nil
 }
@@ -84,7 +127,7 @@ func DecodeInput(value *protocol.InputDefaults) (*InputConfig, error) {
 	}
 	if clear := value.AllowClear; clear != nil {
 		if !clear.Object {
-			if clear.Icon != nil || clear.Disabled != nil {
+			if clear.Icon != nil || clear.Disabled != nil || clear.TabIndex != nil || clear.Label != nil {
 				return nil, fmt.Errorf("config: boolean Input allowClear has object fields")
 			}
 			out.AllowClear = clear.Enabled
@@ -99,6 +142,12 @@ func DecodeInput(value *protocol.InputDefaults) (*InputConfig, error) {
 			opts := InputClearOptions{ClearIcon: icon}
 			if clear.Disabled != nil {
 				opts.Disabled = option.Some(*clear.Disabled)
+			}
+			if clear.TabIndex != nil {
+				opts.TabIndex = option.Some(*clear.TabIndex)
+			}
+			if clear.Label != nil {
+				opts.Label = option.Some(*clear.Label)
 			}
 			out.AllowClear = opts
 		}

@@ -1,5 +1,5 @@
 {
-  "upstreamVersion": "6.6.7",
+  "upstreamVersion": "6.7.4",
   "policy": "Complete only after API, state, interaction, theme and responsive conformance evidence. planned/partial/verified are distinct.",
   "components": [
     {
@@ -94,7 +94,7 @@
       "browserTests": [
         "tests/browser/alert.spec.ts"
       ],
-      "review": "React 6.6.7 alert/Alert.tsx、ErrorBoundary.tsx、config-provider/context.ts 与 Go components/alert 对照 22 行公开 API。4 个状态图标属于 AlertConfig。局部 Icon、Provider 类型图标和内建图标依次取非空值，false 与 0 保留。ErrorBoundary 映射为显式错误展示。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
+      "review": "React 6.7.4 alert/Alert.tsx、ErrorBoundary.tsx、config-provider/context.ts 与 Go components/alert 对照 22 行公开 API。4 个状态图标属于 AlertConfig。局部 Icon、Provider 类型图标和内建图标依次取非空值，false 与 0 保留。ErrorBoundary 映射为显式错误展示。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。容器圆角使用 containerBorderRadius。",
       "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 组件原生 SSR 用例和 Chromium 同前缀级联、独立前缀销毁测试通过。Firefox 29 项分批通过，含 138 组原生样式。 Chromium 局部更新用例通过。 当前候选已检查窄屏触摸交互。",
       "quickCheck": {
         "file": "alert.spec.ts",
@@ -222,6 +222,7 @@
         "When To Use",
         "Examples",
         "API",
+        "AllowClearConfig",
         "showSearch",
         "Methods",
         "Semantic DOM",
@@ -231,7 +232,7 @@
         "Why won't a controlled open AutoComplete display a drop-down menu when options are empty? {#faq-empty-options-open}"
       ],
       "upstreamAPIRows": [
-        "| allowClear | Show clear button | boolean \\| { clearIcon?: ReactNode } | false | 5.8.0: Support Object type |",
+        "| allowClear | Whether to show a clear button | boolean \\| [AllowClearConfig](#allowclearconfig) | false | - |",
         "| backfill | If backfill selected item the input when using keyboard | boolean | false |  |",
         "| children | Customize input element | HTMLInputElement \\| HTMLTextAreaElement \\| React.ReactElement&lt;InputProps> | &lt;Input /> |  |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  |",
@@ -247,10 +248,11 @@
         "| options | Select options. Will get better perf than jsx definition | { label, value }\\[] | - |  |",
         "| placeholder | The placeholder of input | string | - |  |",
         "| showSearch | search for configuration | true \\| [Object](#showsearch) | true |  |",
-        "| status | Set validation status | 'error' \\| 'warning' | - | 4.19.0 |",
         "| size | The size of the input box | `large` \\| `medium` \\| `small` | - |  |",
-        "| value | Selected option | string | - |  |",
+        "| status | Set validation status | 'error' \\| 'warning' | - | 4.19.0 |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  |",
+        "| suffix | The custom suffix | ReactNode \\| (props) => ReactNode | - | 6.7.0 |",
+        "| value | Selected option | string | - |  |",
         "| variant | Variants of input | `outlined` \\| `borderless` \\| `filled` \\| `underlined` | `outlined` | 5.13.0 |",
         "| virtual | Disable virtual scroll when set to false | boolean | true | 4.1.0 |",
         "| onBlur | Called when leaving the component | function() | - |  |",
@@ -261,6 +263,10 @@
         "| onClear | Called when clear | function | - | 4.6.0 |",
         "| onInputKeyDown | Called when key pressed | (event: KeyboardEvent) => void | - |  |",
         "| onPopupScroll | Called when dropdown scrolls | (event: UIEvent) => void | - |  |",
+        "| clearIcon | Custom clear icon | ReactNode | - | - | 6.7.0 |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.7.0 | 6.7.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.6.0 | 6.7.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| filterOption | If true, filter options by input, if function, filter options against it. The function will receive two arguments, `inputValue` and `option`, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded | boolean \\| function(inputValue, option) | true |  |",
         "| onSearch | Called when searching items | function(value) | - |  |",
         "| blur()  | Remove focus |         |",
@@ -286,7 +292,7 @@
         "tests/browser/integrated-workflows.spec.ts",
         "tests/browser/autocomplete-data-source.spec.ts"
       ],
-      "review": "对照 AutoComplete.tsx、rc-select 的 Select 与 BaseSelect，核对 34 行接口。autocomplete.New 和 WrapInput 复用一个受管的 Input 或 TextArea。自定义布局把输入、焦点和选区传给这个编辑器。旧 dataSource 通过 data_source.go 转换。",
+      "review": "对照 AutoComplete.tsx、rc-select 的 Select 与 BaseSelect，核对 39 行接口。autocomplete.New 和 WrapInput 复用一个受管的 Input 或 TextArea。自定义布局把输入、焦点和选区传给这个编辑器。旧 dataSource 通过 data_source.go 转换。",
       "proof": "复核自由输入、回填、旧数据源、空候选、Form 归一化与清除顺序。Chromium 和 Firefox 对照 React 注册的自定义 TextArea，输入法录入“京”后回车选择“北京”，编辑器身份、选区和焦点保持，候选弹层截图逐像素一致。两引擎通过动态主题、窄屏触摸和严格 CSP 核验。",
       "quickCheck": {
         "file": "autocomplete.spec.ts",
@@ -396,7 +402,7 @@
         "| offset | Set offset of the badge dot | \\[number, number] | - |  | × |",
         "| overflowCount | Max count to show | number | 99 |  | × |",
         "| showZero | Whether to show badge when `count` is zero | boolean | false |  | × |",
-        "| size | If `count` is set, `size` sets the size of badge | `medium` \\| `small` | - | - | × |",
+        "| size | If `count` is set, `size` sets the size of badge | `medium` \\| `small` | `medium` | - | × |",
         "| status | Set Badge as a status dot | `success` \\| `processing` \\| `default` \\| `error` \\| `warning` | - |  | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.7.0 |",
         "| text | If `status` is set, `text` sets the display text of the status `dot` | ReactNode | - |  | × |",
@@ -436,6 +442,7 @@
         "Examples",
         "API",
         "BorderBeam",
+        "BorderBeamItem",
         "Design Token",
         "FAQ",
         "How does BorderBeam behave when reduced motion is enabled? {#faq-reduced-motion}",
@@ -447,11 +454,16 @@
       "upstreamAPIRows": [
         "| children | Decorated content | `ReactNode` | - | 6.4.0 | × |",
         "| color | Beam color configuration. Supports a single color string or gradient stops. `percent` uses the `0 ~ 100` input range and BorderBeam reserves tail space for the transparent fade | `string \\| { color: string; percent: number }[]` | - | 6.4.0 | × |",
-        "| count | Number of beams | number | 1 | 6.6.0 | × |",
+        "| count | Number of evenly distributed beams. It should be a positive integer | number | 1 | 6.6.0 | × |",
         "| duration | Time in seconds for the beam to complete one loop | number | 6 | 6.5.0 | × |",
+        "| items | Per-beam configurations. The array length determines the number of beams and takes precedence over `count`. Omitted item properties inherit the top-level `color`, `lineWidth`, `outset`, and `size` | `BorderBeamItem[]` | - | 6.7.0 | × |",
         "| lineWidth | Width of the beam line. Numbers are treated as pixels | `number \\| string` | `1px` | 6.5.0 | × |",
         "| outset | Outset distance of the beam layer from the container edge. Set to `0` for clipped containers | `number \\| string` | - | 6.4.0 | × |",
-        "| size | Size of the visible beam segment. Numbers are treated as pixels | `number \\| string` | 100 | 6.5.0 | × |"
+        "| size | Size of the visible beam segment. Numbers are treated as pixels | `number \\| string` | 100 | 6.5.0 | × |",
+        "| color | Color configuration for this beam | `string \\| { color: string; percent: number }[]` | - | 6.7.0 |",
+        "| lineWidth | Line width for this beam. Numbers are treated as pixels | `number \\| string` | - | 6.7.0 |",
+        "| outset | Outset distance for this beam | `number \\| string` | - | 6.7.0 |",
+        "| size | Size of this beam's visible segment. Numbers are treated as pixels | `number \\| string` | - | 6.7.0 |"
       ],
       "demos": [
         "internal/docsite/demos/borderbeam.go",
@@ -466,7 +478,7 @@
       "browserTests": [
         "tests/browser/borderbeam.spec.ts"
       ],
-      "review": "对照 BorderBeam.tsx、BorderBeamEffect.tsx 和 useBorderSize.ts 的 7 条 API。核对单宿主与多节点渲染、边框测量、偏移、渐变留白、多束动画和减少动态效果设置。",
+      "review": "对照 BorderBeam.tsx、BorderBeamEffect.tsx 和 useBorderSize.ts 的 12 条 API。核对单宿主与多节点渲染、边框测量、偏移、渐变留白、多束动画和减少动态效果设置。Items 可以分别设置每束光的颜色、尺寸、线宽和偏移。",
       "proof": "Chromium 和 Firefox 验证减少动态效果及中途替换。暂停动画后替换组件前缀，在新光束挂载失败时保留原宿主、输入内容和动画位置，触摸模拟重试后清理旧效果。对照默认、暗色、紧凑、暗色紧凑和自定义主题，覆盖 1280px 与 390px 视口。",
       "quickCheck": {
         "file": "borderbeam.spec.ts",
@@ -564,7 +576,7 @@
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 | 6.0.0 |",
         "| target | Same as target attribute of a, works when href is specified | string | - |  | × |",
         "| type | Syntactic sugar. Set button type. Will follow `variant` & `color` if provided | `primary` \\| `dashed` \\| `link` \\| `text` \\| `default` | `default` |  | × |",
-        "| variant | Set button variant | `outlined` \\| `dashed` \\| `solid` \\| `filled` \\| `text` \\| `link` | - | 5.21.0 | 5.25.0 |"
+        "| variant | Set button variant | `outlined` \\| `dashed` \\| `solid` \\| `filled` \\| `text` \\| `link` | `outlined` | 5.21.0 | 5.25.0 |"
       ],
       "demos": [
         "button-types",
@@ -611,7 +623,7 @@
         "tests/browser/button-loading.spec.ts",
         "tests/browser/animation-clock.spec.ts"
       ],
-      "review": "React 6.6.7 button/Button.tsx、DefaultLoadingIcon.tsx、buttonHelpers.tsx 与 Go components/button 对照 20 行公开 API。核对外观优先级、按钮与链接、禁用、图标放置和延迟加载。loadingIcon 对应 ButtonConfig.LoadingIcon 及局部 Loading.Icon，Compact 仅非链接消费者按需安装。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。 单个声明式 HTML 元素可直接作为内容根。两个汉字的自动空格按 React 的 U+4E00 至 U+9FA5 范围处理。",
+      "review": "React 6.7.4 button/Button.tsx、DefaultLoadingIcon.tsx、buttonHelpers.tsx 与 Go components/button 对照 20 行公开 API。核对外观优先级、按钮与链接、禁用、图标放置和延迟加载。loadingIcon 对应 ButtonConfig.LoadingIcon 及局部 Loading.Icon，Compact 仅非链接消费者按需安装。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。 单个声明式 HTML 元素可直接作为内容根。两个汉字的自动空格按 React 的 U+4E00 至 U+9FA5 范围处理。链接按钮保留自定义 TabIndex，外边距变化不触发过渡。",
       "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Go Compact 按钮与链接规则通过。Chromium Provider、延迟加载和 Region、FloatButton 组合、紧凑连接线和局部样式优先级通过。 Firefox Provider 与 FloatButton 组合通过。 单测检查自定义根的内容类、两字间距和扩展区字符。 Chromium 和 Firefox 实测保留零值和自定义 em 子项，布尔值不产生空 span。两种浏览器均验证了脚本暂停时的透明度和加载图标，覆盖同一轮更新、暂停生效后再替换和保留 DOM 的销毁。",
       "quickCheck": {
         "file": "button-provider.spec.ts",
@@ -672,7 +684,7 @@
         "tests/browser/calendar.spec.ts",
         "tests/browser/timepicker.spec.ts"
       ],
-      "review": "对照 calendar/generateCalendar.tsx 的 16 行 API，核对日期与月份面板、周数、选择来源、有效范围、禁用日期及渲染优先级。命名时区按整分钟偏移换算。",
+      "review": "对照 calendar/generateCalendar.tsx 的 16 行 API，核对日期与月份面板、周数、选择来源、有效范围、禁用日期及渲染优先级。命名时区按整分钟偏移换算。ValidRange 按日判断首尾日期。",
       "proof": "两种浏览器对照日期选择、切换到年份面板的 12 个月、选月再返回日期面板。核对嵌套主题、窄屏触摸、真实选择器和单选组、受控更新及局部替换后的状态。",
       "quickCheck": {
         "file": "calendar.spec.ts",
@@ -804,7 +816,7 @@
         "tests/browser/carousel.spec.ts",
         "tests/browser/integrated-workflows.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 18 行 API。核对 Carousel 与 Slick 的方向、分组、拖动、自动播放、回调和 Ref。新增 CustomPaging 与 AppendDots，按断点需要的最大页数一次准备，切换时保留同一控件。",
+      "review": "对照 React 6.7.4 的 18 行 API。核对 Carousel 与 Slick 的方向、分组、拖动、自动播放、回调和 Ref。新增 CustomPaging 与 AppendDots，按断点需要的最大页数一次准备，切换时保留同一控件。",
       "proof": "断点间按 4、6、隐藏、4 切换指示点，检查图片解码失败仅回调一次、自动翻页、键盘定位和节点复用。触摸拖动依赖 Chromium 的 CDP 指令，Firefox 覆盖键盘和断点重排。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "carousel.spec.ts",
@@ -820,6 +832,7 @@
         "When To Use",
         "Examples",
         "API",
+        "AllowClearConfig",
         "showSearch",
         "Option",
         "Methods",
@@ -827,7 +840,7 @@
         "Design Token"
       ],
       "upstreamAPIRows": [
-        "| allowClear | Show clear button | boolean \\| { clearIcon?: ReactNode } | true | 5.8.0: Support object type | `clearIcon`: 6.4.0 |",
+        "| allowClear | Whether to show a clear button | boolean \\| [AllowClearConfig](#allowclearconfig) | true | - | 6.7.0 |",
         "| changeOnSelect | Change value on each selection if set to true, see above demo for details | boolean | false |  | × |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.25.0 |",
         "| defaultOpen | Initial visible of cascader popup | boolean | - |  | × |",
@@ -855,7 +868,7 @@
         "| size | The input size | `large` \\| `medium` \\| `small` | `medium` |  | × |",
         "| status | Set validation status | 'error' \\| 'warning' | - | 4.19.0 | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.25.0 |",
-        "| suffixIcon | The custom suffix icon | ReactNode | - |  | 6.4.0 |",
+        "| suffix | The custom suffix. Custom suffixes will not respond to clicks to open, because the replaced suffix may be designed for other interactions. You can use `pointer-events: none` style to bypass | ReactNode \\| (props) => ReactNode | `<DownOutlined />` | 6.7.0 | 6.7.0 |",
         "| value | The selected value | string\\[] \\| number\\[] | - |  | × |",
         "| variant | Variants of selector | `outlined` \\| `borderless` \\| `filled` \\| `underlined` | `outlined` | 5.13.0 \\| `underlined`: 5.24.0 | 5.19.0 |",
         "| onChange | Callback when finishing cascader select | (value, selectedOptions) => void | - |  | × |",
@@ -865,6 +878,10 @@
         "| removeIcon | The custom remove icon | ReactNode | - |  | 6.4.0 |",
         "| showCheckedStrategy | The way to show selected items in the box (only effective when `multiple` is `true`). `Cascader.SHOW_CHILD`: just show child treeNode. `Cascader.SHOW_PARENT`: just show parent treeNode (when all child treeNode under the parent treeNode are checked) | `Cascader.SHOW_PARENT` \\| `Cascader.SHOW_CHILD` | `Cascader.SHOW_PARENT` | 4.20.0 | × |",
         "| optionRender | Customize the rendering dropdown options | (option: Option) => React.ReactNode | - | 5.16.0 | × |",
+        "| clearIcon | Custom clear icon | ReactNode | - | - | 6.7.0 (`cascader.allowClear.clearIcon`), 6.4.0 (`cascader.clearIcon`) |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.7.0 | 6.7.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.6.0 | 6.7.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| autoClearSearchValue | Whether the current search will be cleared on selecting an item. Only applies when `multiple` is `true` | boolean | true | 5.9.0 |",
         "| filter | The function will receive two arguments, inputValue and option, if the function returns true, the option will be included in the filtered set; Otherwise, it will be excluded | function(inputValue, path): boolean | - |  |",
         "| limit | Set the count of filtered items | number \\| false | 50 |  |",
@@ -898,7 +915,7 @@
         "tests/browser/integrated-workflows.spec.ts",
         "tests/browser/cascader-rest.spec.ts"
       ],
-      "review": "按 index.tsx、Panel.tsx 与 rc-cascader 的 OptionList 核对 49 行接口。单选、多选和 Panel 复用类型化路径。跨层加载由 LoadData 返回 Region，动态 Go 标签通过显式 Renderer 重算。",
+      "review": "按 index.tsx、Panel.tsx 与 rc-cascader 的 OptionList 核对 53 行接口。单选、多选和 Panel 复用类型化路径。跨层加载由 LoadData 返回 Region，动态 Go 标签通过显式 Renderer 重算。",
       "proof": "复核单选、联动勾选、搜索、面板、折叠标签和受控路径。Chromium 与 Firefox 在两次加载中切换到 390px 和 800px，核对每层活动列、加载提示、父子路径、两次替换及最终值。与同引擎 React 对照四组截图逐像素一致。两引擎通过动态主题、窄屏触摸和严格 CSP 核验。",
       "quickCheck": {
         "file": "cascader.spec.ts",
@@ -919,6 +936,8 @@
         "Methods",
         "Checkbox",
         "Semantic DOM",
+        "Checkbox",
+        "Checkbox.Group {#semantic-group}",
         "Design Token",
         "FAQ",
         "Why not work in Form.Item? {#faq-form-item-limitations}"
@@ -933,10 +952,12 @@
         "| onBlur | Called when leaving the component | function() | - |  | × |",
         "| onFocus | Called when entering the component | function() | - |  | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |",
-        "| defaultValue | Default selected value | (string \\| number)\\[] | \\[] |  |",
+        "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-group), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-group), string> | - | 6.7.0 |",
+        "| defaultValue | Default selected value | (string \\| number \\| boolean)\\[] | \\[] |  |",
         "| disabled | If disable all checkboxes | boolean | false |  |",
         "| name | The `name` property of all `input[type=\"checkbox\"]` children | string | - |  |",
         "| options | Specifies options | string\\[] \\| number\\[] \\| Option\\[] | \\[] |  |",
+        "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-group), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-group), CSSProperties> | - | 6.7.0 |",
         "| value | Used for setting the currently selected value | (string \\| number \\| boolean)\\[] | \\[] |  |",
         "| title | title of the option | `string` | - |  |",
         "| className | className of the option | `string` | - | 5.25.0 |",
@@ -974,7 +995,7 @@
         "tests/browser/form-array-rules.spec.ts",
         "tests/browser/wave.spec.ts"
       ],
-      "review": "React 6.6.7 checkbox/Checkbox.tsx、Group.tsx、useBubbleLock.ts 与 Go components/checkbox 对照 21 行公开 API。Ref.InputID 定位输入，NativeElementID 对应 React nativeElement 的持有元素，WrapperID 定位外层。Group 追加 value.Value 混合标量，保持数字、字符串、布尔值身份并拒绝重复或非有限值。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
+      "review": "React 6.7.4 checkbox/Checkbox.tsx、Group.tsx、useBubbleLock.ts 与 Go components/checkbox 对照 23 行公开 API。Ref.InputID 定位输入，NativeElementID 对应 React nativeElement 的持有元素，WrapperID 定位外层。Group 追加 value.Value 混合标量，保持数字、字符串、布尔值身份并拒绝重复或非有限值。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
       "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Go 混合项优先级与数字显示通过。Chromium 真实输入 Ref、焦点、键盘、Provider、混合类型模型写回和注册顺序通过。 当前候选已检查窄屏触摸交互。",
       "quickCheck": {
         "file": "checkbox-controls.spec.ts",
@@ -1098,7 +1119,7 @@
       "browserTests": [
         "tests/browser/collapse.spec.ts"
       ],
-      "review": "对照 components/collapse/Collapse.tsx、CollapsePanel.tsx 与 @rc-component/collapse 的 29 行 API，核对活动键、触发区、图标、旧 Panel、手风琴、强制渲染和隐藏销毁。",
+      "review": "对照 components/collapse/Collapse.tsx、CollapsePanel.tsx 与 @rc-component/collapse 的 29 行 API，核对活动键、触发区、图标、旧 Panel、手风琴、强制渲染和隐藏销毁。支持空格键，展开的标题通过 aria-controls 关联面板。",
       "proof": "两引擎对照高度和透明度，离场暂停 75ms 后反向，入场暂停 15ms 后继续。嵌套面板在暂停期间更新 Region 并连续切换八次，输入草稿保留，结束时无残留动画。另验 500ms 截止、键盘与手机视口模拟触摸，五组主题和两档宽度均匹配。自定义前缀下的标题、图标容器与面板条目均与 React 对照。",
       "quickCheck": {
         "file": "collapse.spec.ts",
@@ -1216,7 +1237,7 @@
         "| prefixCls | Set prefix className | string | `ant` |  |",
         "| renderEmpty | Set empty content of components. Ref [Empty](/components/empty/) | function(componentName: string): ReactNode | - |  |",
         "| theme | Set theme, ref [Customize Theme](/docs/react/customize-theme) | [Theme](/docs/react/customize-theme#theme) | - | 5.0.0 |",
-        "| variant | Set variant of data entry components | `outlined` \\| `filled` \\| `borderless` | - | 5.19.0 |",
+        "| variant | Set variant of data entry components | `outlined` \\| `filled` \\| `borderless` \\| `underlined` | - | 5.19.0 \\| `underlined`: 5.24.0 |",
         "| virtual | Disable virtual scroll when set to `false` | boolean | - | 4.3.0 |",
         "| warning | Config warning level, when `strict` is `false`, it will aggregate deprecated information into a single message | { strict: boolean } | - | 5.10.0 |",
         "| componentDisabled | antd component disabled state | boolean | - | 5.3.0 |",
@@ -1303,6 +1324,8 @@
         "API",
         "Localization",
         "Common API",
+        "Components",
+        "AllowClearConfig",
         "Common Methods",
         "DatePicker",
         "DatePicker\\[picker=year]",
@@ -1323,12 +1346,12 @@
         "How to understand disabled time and date? {#faq-disabled-date-time}"
       ],
       "upstreamAPIRows": [
-        "| allowClear | Customize clear button | boolean \\| { clearIcon?: ReactNode } | true | 5.8.0: Support object type | 6.4.0 |",
+        "| allowClear | Whether to show a clear button | boolean \\| [AllowClearConfig](#allowclearconfig) | true | - | 6.4.0 |",
         "| className | The picker className | string | - |  | DatePicker: 5.7.0, RangePicker: 5.11.0 |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | DatePicker: 5.25.0, RangePicker: 5.25.0 |",
         "| dateRender | Custom rendering function for date cells, >= 5.4.0 use `cellRender` instead. | function(currentDate: dayjs, today: dayjs) => React.ReactNode | - | < 5.4.0 | × |",
         "| cellRender | Custom rendering function for picker cells | (current: dayjs, info: { originNode: React.ReactElement,today: DateType, range?: 'start' \\| 'end', type: PanelMode, locale?: Locale, subType?: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 | × |",
-        "| components | Custom panels | Record<Panel \\| 'input', React.ComponentType> | - | 5.14.0 | × |",
+        "| components | Custom panels, input, and footer buttons | [Components](#components) | - | 5.14.0 | × |",
         "| defaultOpen | Initial open state of picker | boolean | - |  | × |",
         "| disabled | Determine whether the DatePicker is disabled | boolean | false |  | × |",
         "| disabledDate | Specify the date that cannot be selected | (currentDate: dayjs, info: { from?: dayjs, type: Picker }) => boolean | - | `info`: 5.14.0 | × |",
@@ -1356,7 +1379,7 @@
         "| status | Set validation status | 'error' \\| 'warning' | - | 4.19.0 | × |",
         "| style | To customize the style of the input box | CSSProperties | {} |  | DatePicker: 5.7.0, RangePicker: 5.11.0 |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | DatePicker: 5.25.0, RangePicker: 5.25.0 |",
-        "| suffixIcon | The custom suffix icon | ReactNode | - |  | DatePicker: 6.3.0, RangePicker: 6.4.0 |",
+        "| suffix | The custom suffix | ReactNode | - | 6.7.0 | 6.7.0 |",
         "| superNextIcon | The custom super next icon | ReactNode | - | 4.17.0 | × |",
         "| superPrevIcon | The custom super prev icon | ReactNode | - | 4.17.0 | × |",
         "| clearIcon | (Only supports global configuration) Custom clear icon | ReactNode | - | × | 6.4.0 |",
@@ -1364,6 +1387,12 @@
         "| onClear | Callback when click the clear button | () => void | - | 6.5.0 | × |",
         "| onOpenChange | Callback function, can be executed whether the popup calendar is popped up or closed | function(open) | - |  | × |",
         "| onPanelChange | Callback when picker panel mode is changed | function(value, mode) | - |  | × |",
+        "| nowButton | Custom Today/Now button | React.ComponentType<any> \\| string | `button` | 6.7.0 | × |",
+        "| okButton | Custom confirmation button | React.ComponentType<any> \\| string | Small primary Button | 6.7.0 | × |",
+        "| clearIcon | Custom clear icon | ReactNode | - | - | 6.4.0 |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.7.0 | 6.7.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.7.0 | 6.7.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| blur()  | Remove focus |         |",
         "| focus() | Get focus    |         |",
         "| defaultPickerValue | Default panel date, will be reset when panel open | [dayjs](https://day.js.org/) | - | 5.14.0 |",
@@ -1476,7 +1505,7 @@
         "tests/browser/component-capabilities.spec.ts",
         "tests/browser/timepicker.spec.ts"
       ],
-      "review": "对照 date-picker/generatePicker 与 rc-picker 的 107 行 API，涵盖单值、多选、区间、面板游标、格式、时间联动和自定义内容。RangeRef.WithInputIDs 可分别指定起止端 ID。命名时区的偏移精度为整分钟。",
+      "review": "对照 date-picker/generatePicker 与 rc-picker 的 113 行 API，涵盖单值、多选、区间、面板游标、格式、时间联动和自定义内容。RangeRef.WithInputIDs 可分别指定起止端 ID。命名时区的偏移精度为整分钟。",
       "proof": "验证区间输入 ID、双面板跨月、确认与清除、多选标签、表单提交、服务端面板回包和局部刷新后的草稿。两种浏览器在弹层打开时切换深层主题，所选日期与 React 一致。",
       "quickCheck": {
         "file": "datepicker.spec.ts",
@@ -1554,7 +1583,7 @@
         "| size | The size of divider. Only valid for horizontal layout | `small` \\| `medium` \\| `large` | - | 5.25.0 | × |",
         "| titlePlacement | The position of title inside divider | `start` \\| `end` \\| `center` | `center` | - | × |",
         "| ~~type~~ | The direction type of divider | `horizontal` \\| `vertical` | `horizontal` | - | × |",
-        "| variant | Whether line is dashed, dotted or solid | `dashed` \\| `dotted` \\| `solid` | solid | 5.20.0 | × |",
+        "| variant | Whether line is dashed, dotted or solid | `dashed` \\| `dotted` \\| `solid` | solid | 5.20.0 | 6.7.0 |",
         "| vertical | Orientation, Simultaneously configure with `orientation` and prioritize `orientation` | boolean | false | - | × |"
       ],
       "demos": [
@@ -1673,7 +1702,7 @@
         "| styles | Customize inline style for each semantic structure inside the Dropdown component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |",
         "| trigger | The trigger mode which executes the dropdown action. Note that hover can't be used on touchscreens | Array&lt;`click`\\|`hover`\\|`contextMenu`> | \\[`hover`] |  | × |",
         "| open | Whether the dropdown menu is currently open | boolean | - |  | × |",
-        "| onOpenChange | Called when the open state is changed. Not trigger when hidden by click item | (open: boolean, info: { source: 'trigger' \\| 'menu' }) => void | - | `info.source`: 5.11.0 | × |"
+        "| onOpenChange | Called when the open state is changed | (open: boolean, info: { source: 'trigger' \\| 'menu' }) => void | - | `info.source`: 5.11.0 | × |"
       ],
       "demos": [
         "internal/docsite/demos/dropdown.go",
@@ -1908,7 +1937,7 @@
         "| form | Form control instance created by `Form.useForm()`. Automatically created when not provided | [FormInstance](#forminstance) | - |  | × |",
         "| feedbackIcons | Can be passed custom icons while `Form.Item` element has `hasFeedback` | [FeedbackIcons](#feedbackicons) | - | 5.9.0 | × |",
         "| initialValues | Set value by Form initialization or reset | object | - |  | × |",
-        "| labelAlign | The text align of label of all items | `left` \\| `right` | `right` |  | 6.4.0 |",
+        "| labelAlign | Label text alignment | `start` \\| `end` | `end` | 6.7.0: `left` → `start`, `right` → `end` | 6.4.0 |",
         "| labelWrap | whether label can be wrap | boolean | false | 4.18.0 | × |",
         "| labelCol | Label layout, like `<Col>` component. Set `span` `offset` value like `{span: 3, offset: 12}` or `sm: {span: 3, offset: 12}` | [object](/components/grid/#col) | - |  | × |",
         "| layout | Form layout. By default, `horizontal` stacks labels above controls when the viewport width is `575px` or less. Use the `xs` settings in `labelCol` and `wrapperCol` to customize column widths on narrow screens | `horizontal` \\| `vertical` \\| `inline` | `horizontal` |  | × |",
@@ -1939,12 +1968,12 @@
         "| htmlFor | Set sub label `htmlFor` | string | - |  |",
         "| initialValue | Config sub default value. Form `initialValues` get higher priority when conflict | string | - | 4.2.0 |",
         "| label | Label text. When there is no need for a label but it needs to be aligned with a colon, it can be set to null | ReactNode | - | null: 5.22.0 |",
-        "| labelAlign | The text alignment of the label | `left` \\| `right` | `right` |  |",
+        "| labelAlign | Label text alignment | `start` \\| `end` | `end` | 6.7.0: `left` → `start`, `right` → `end` |",
         "| labelCol | The layout of label. You can set `span` `offset` to something like `{span: 3, offset: 12}` or `sm: {span: 3, offset: 12}` same as with `<Col>`. You can set `labelCol` on Form which will not affect nest Item. If both exists, use Item first | [object](/components/grid/#col) | - |  |",
         "| messageVariables | The default validate field info, description [see below](#messagevariables) | Record&lt;string, string> | - | 4.7.0 |",
         "| name | Field name, support array | [NamePath](#namepath) | - |  |",
         "| normalize | Normalize value from component value before passing to Form instance. Do not support async | (value, prevValue, prevValues) => any | - |  |",
-        "| noStyle | No style for `true`, used as a pure field control. Will inherit parent Form.Item `validateStatus` if self `validateStatus` not configured | boolean | false |  |",
+        "| noStyle | No style for `true`, used as a pure field control. Will inherit parent Form.Item `validateStatus` if self `validateStatus` not configured, unless the field has its own errors or warnings or is validating | boolean | false |  |",
         "| preserve | Keep field value even when field removed | boolean | true | 4.4.0 |",
         "| required | Display required style. When not set, it will be generated by the validation rule. Set it to `false` to disable the style. | boolean | - |  |",
         "| rules | Rules for field validation. Click [here](#form-demo-basic) to see an example | [Rule](#rule)\\[] | - |  |",
@@ -2185,7 +2214,7 @@
         "tests/browser/grid.spec.ts",
         "tests/browser/grid-ordered.spec.ts"
       ],
-      "review": "上游 Grid 复用 Row 和 Col。核对 17 个文档项、七档断点、响应式间距、媒体查询订阅与主题类名。Observe 通过模型和事件表达 useBreakpoint。跨前缀切换并恢复主题时，Go 恢复当前主题样式，不沿用 React 页面上残留的旧变量引用。",
+      "review": "上游 Grid 复用 Row 和 Col。核对 17 个文档项、七档断点、响应式间距、媒体查询订阅与主题类名。Observe 通过模型和事件表达 useBreakpoint。跨前缀切换并恢复主题时，Go 恢复当前主题样式，不沿用 React 页面上残留的旧变量引用。客户端首次提交即读取屏幕，主题改变断点时重新订阅。",
       "quickCheck": {
         "file": "grid.spec.ts",
         "title": "seven breakpoints update Row, Col and model at their real boundaries"
@@ -2284,7 +2313,7 @@
         "tests/browser/image.spec.ts",
         "tests/browser/component-capabilities.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 53 行 API。核对 Image、Progress、PreviewGroup 的加载、回退、预览、变换与工具栏。声明 GroupProps.Items 后，BindCurrent 可配合组件和 Provider 的 Go 语义函数按索引切换，切图不发额外请求。",
+      "review": "对照 React 6.7.4 的 53 行 API。核对 Image、Progress、PreviewGroup 的加载、回退、预览、变换与工具栏。声明 GroupProps.Items 后，BindCurrent 可配合组件和 Provider 的 Go 语义函数按索引切换，切图不发额外请求。",
       "proof": "快速切图检查语义节点与样式，真实双指缩放后切换分组图片检查变换复位。Firefox 复核预览键盘、变换、RTL、Region 恢复及弹层销毁。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "image.spec.ts",
@@ -2301,6 +2330,7 @@
         "Examples",
         "API",
         "Input",
+        "AllowClearConfig",
         "CountConfig",
         "Input.TextArea",
         "Input.Search",
@@ -2320,7 +2350,7 @@
         "Why TextArea in control can make `value` exceed `maxLength`? {#faq-textarea-exceed-max}"
       ],
       "upstreamAPIRows": [
-        "| allowClear | Whether to show a clear icon to remove input content | boolean \\| { clearIcon: ReactNode, disabled?: boolean } | - | disabled: 6.4.0 | 5.15.0 |",
+        "| allowClear | Whether to show a clear button | boolean \\| [AllowClearConfig](#allowclearconfig) | false | - | ✔ |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-input), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-input), string> | - | 5.4.0 | 5.7.0 |",
         "| count | Character count config | [CountConfig](#countconfig) | - | 5.10.0 | × |",
         "| defaultValue | The initial input content | string | - |  | × |",
@@ -2339,6 +2369,10 @@
         "| onChange | Callback when user input | function(e) | - |  | × |",
         "| onPressEnter | The callback function that is triggered when Enter key is pressed | function(e) | - |  | × |",
         "| onClear | Callback when click the clear button | () => void | - | 5.20.0 | × |",
+        "| clearIcon | Custom clear icon | ReactNode | - | - | ✔ |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.4.0 | 6.4.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.7.0 | 6.7.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| autoSize | Height auto size feature, can be set to true \\| false or an object { minRows: 2, maxRows: 6 } | boolean \\| object | false |  | × |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-textarea), string> \\| (info: { props }) => Record<[SemanticDOM](#semantic-textarea), string> | - | 5.4.0 | 5.15.0 |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-textarea), CSSProperties> \\| (info: { props }) => Record<[SemanticDOM](#semantic-textarea), CSSProperties> | - | 5.4.0 | 5.15.0 |",
@@ -2447,7 +2481,7 @@
         "tests/browser/button-provider.spec.ts",
         "tests/browser/style-precision.spec.ts"
       ],
-      "review": "对照 Input、TextArea、Search、Password、OTP 与 rc-input 的组合事件，核对 54 行接口。计数与截断使用同步表达式。逻辑草稿可以移到新控件，输入法会话仅属于仍连接的原生编辑器。",
+      "review": "对照 Input、TextArea、Search、Password、OTP 与 rc-input 的组合事件，核对 58 行接口。计数与截断使用同步表达式。逻辑草稿可以移到新控件，输入法会话仅属于仍连接的原生编辑器。OTP 逐格提供本地化标签，输入法组合中间态不提交。",
       "proof": "检查普通、附加内容、密码、搜索、文本域、OTP、Ref 和 UTF-16 计数。异步更新把字素上限从 5 改为 3，保留 6 个字的输入法草稿及焦点。原输入框卸载后，无需旧 compositionend，下一次键入按新上限裁剪。Chromium CDP 确认旧编辑器卸载时只收到 blur。两引擎通过动态主题、窄屏触摸和严格 CSP 核验。",
       "quickCheck": {
         "file": "input.spec.ts",
@@ -2463,6 +2497,7 @@
         "When To Use",
         "Examples",
         "API",
+        "AllowClearConfig",
         "Ref",
         "Semantic DOM",
         "Design Token",
@@ -2474,6 +2509,7 @@
         "Why `changeOnWheel` unable to control whether the mouse scroll wheel changes value? {#faq-change-on-wheel}"
       ],
       "upstreamAPIRows": [
+        "| allowClear | Whether to show a clear button (cleared value: `null`) | boolean \\| [AllowClearConfig](#allowclearconfig) | false | 6.7.0 | 6.7.0 |",
         "| changeOnBlur | Trigger `onChange` when blur. e.g. reset value in range by blur | boolean | true | 5.11.0 | × |",
         "| changeOnWheel | Allows control with mouse wheel | boolean | - | 5.14.0 | × |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |",
@@ -2500,8 +2536,13 @@
         "| value | The current value of the component | number | - | - | × |",
         "| variant | Variants of Input | `outlined` \\| `borderless` \\| `filled` \\| `underlined` | `outlined` | 5.13.0 \\| `underlined`: 5.24.0 | 5.19.0 |",
         "| onChange | The callback triggered when the value is changed | function(value: number \\| string \\| null) | - | - | × |",
+        "| onClear | Called when the clear button is activated | () => void | - | 6.7.0 | × |",
         "| onPressEnter | The callback function that is triggered when Enter key is pressed | function(e) | - | - | × |",
         "| onStep | The callback function that is triggered when click up or down buttons / Keyboard / Wheel | (value: number, info: { offset: number, type: 'up' \\| 'down', emitter: 'handler' \\| 'keydown' \\| 'wheel' }) => void | - | - | × |",
+        "| clearIcon | Custom clear icon | ReactNode | - | 6.7.0 | 6.7.0 |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.7.0 | 6.7.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.7.0 | 6.7.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| blur() | Remove focus | - |  |",
         "| focus() | Get focus | (option?: { preventScroll?: boolean, cursor?: 'start' \\| 'end' \\| 'all' }) | cursor - 5.22.0 |",
         "| nativeElement | The native DOM element | - | 5.17.3 |"
@@ -2518,7 +2559,7 @@
       "browserTests": [
         "tests/browser/inputnumber.spec.ts"
       ],
-      "review": "对照 index.tsx、rc-input-number 的 InputNumber.js 与 StepHandler.js 核对 31 行接口。SSR 和浏览器复用 mini-decimal，格式和解析使用同步表达式。长按步进保存方向和下一次触发时间，同任务组合输入按上一轮值比较。",
+      "review": "对照 index.tsx、rc-input-number 的 InputNumber.js 与 StepHandler.js 核对 37 行接口。SSR 和浏览器复用 mini-decimal，格式和解析使用同步表达式。长按步进保存方向和下一次触发时间，同任务组合输入按上一轮值比较。",
       "proof": "对照数字、字符串精度、空值、键盘、RTL、受控状态和模型回调。长按 235ms 后刷新，累计 599、600、799、800ms 时值分别为 5、6、6、7。松开后不再步进。嵌套表单异步替换后仍提交 4.25。两引擎通过动态主题、窄屏触摸和严格 CSP 核验。",
       "quickCheck": {
         "file": "inputnumber.spec.ts",
@@ -2549,7 +2590,7 @@
         "| breakpoint | [Breakpoints](/components/grid/#col) of the responsive layout | `xs` \\| `sm` \\| `md` \\| `lg` \\| `xl` \\| `xxl` \\| `xxxl` | - | xxxl: 6.3.0 |",
         "| classNames | Customize class for each semantic structure inside the Sider component, supports object or function | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  |",
         "| collapsed | To set the current status | boolean | - |  |",
-        "| collapsedWidth | Width of the collapsed sidebar, by setting to 0 a special trigger will appear | number | 80 |  |",
+        "| collapsedWidth | Width of the collapsed sidebar, by setting to 0 a special trigger will appear | number \\| string | 80 |  |",
         "| collapsible | Whether can be collapsed | boolean | false |  |",
         "| defaultCollapsed | To set the initial status | boolean | false |  |",
         "| reverseArrow | Reverse direction of arrow, for a sider that expands from the right | boolean | false |  |",
@@ -2577,7 +2618,7 @@
         "tests/browser/layout.spec.ts",
         "tests/browser/token-warnings.spec.ts"
       ],
-      "review": "React 6.6.7 layout/layout.tsx、Sider.tsx 与 Go components/layout 对照 15 行公开 API。核对固定区域、Sider 受控与非受控、断点、零宽触发器与语义样式。Go 不透明内容可显式声明 HasSider。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
+      "review": "React 6.7.4 layout/layout.tsx、Sider.tsx 与 Go components/layout 对照 15 行公开 API。核对固定区域、Sider 受控与非受控、断点、零宽触发器与语义样式。Go 不透明内容可显式声明 HasSider。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。XXXL 以 1920px 为边界，各分区保留自定义前缀及 RootClass。",
       "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Chromium 主题更新保留断点监听，共享样式按最后一个所有者释放。上一轮 Firefox 20 项分批通过。 当前候选已检查窄屏触摸交互。",
       "quickCheck": {
         "file": "layout.spec.ts",
@@ -2652,7 +2693,7 @@
       "browserTests": [
         "tests/browser/list.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 32 行 API。核对 List、Item、Meta、Grid 与分页分片。total 与 pageSize 均为 0 时保留完整条目，简易分页遵循上游非有限值的显示和事件行为。",
+      "review": "对照 React 6.7.4 的 32 行 API。核对 List、Item、Meta、Grid 与分页分片。total 与 pageSize 均为 0 时保留完整条目，简易分页遵循上游非有限值的显示和事件行为。",
       "proof": "真实 React 同浏览器比较网格和条目。零分页输入 3 后确认及失焦，两端显示 -Infinity，均保留两条数据且没有 change 事件。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "list.spec.ts",
@@ -2674,14 +2715,16 @@
         "Design Token"
       ],
       "upstreamAPIRows": [
-        "| classNames | Semantic class names | `{ root?, item?, groupHeader? }` | - | 6.6.0 | 6.6.0 |",
+        "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.6.0 | 6.6.0 |",
         "| group | Grouping config, see [Group](#group) below | `Group<T, K>` | - | 6.6.0 | × |",
         "| height | Height of the scroll container; content scrolls when it overflows | number | - | 6.6.0 | × |",
         "| itemRender | Render a single row | `(item: T, index: number) => ReactNode` | - | 6.6.0 | × |",
         "| items | Data source of the list | `T[]` | `[]` | 6.6.0 | × |",
-        "| rowKey | Unique key of an item, a field name or a getter | `keyof T \\| (item: T) => Key` | - | 6.6.0 | × |",
+        "| rowHoverable | Whether rows are hoverable | boolean | true | 6.7.0 | × |",
+        "| rowKey | Unique key of an item, a field name or a getter | `keyof T \\| (item: T, index: number) => Key` | - | 6.6.0 | × |",
+        "| scrollWidth | Horizontal scroll width of the content; scrolls horizontally when it exceeds the container, only works with `virtual` | number | - | 6.7.0 | × |",
         "| sticky | Whether group headers stick to the top | boolean | false | 6.6.0 | × |",
-        "| styles | Semantic inline styles | `{ root?, item?, groupHeader? }` | - | 6.6.0 | 6.6.0 |",
+        "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.6.0 | 6.6.0 |",
         "| virtual | Whether to enable virtual scrolling, rendering only rows in view, requires `height` | boolean | false | 6.6.0 | × |",
         "| onScroll | Native scroll event handler | `React.UIEventHandler<HTMLElement>` | - | 6.6.0 | × |",
         "| key | Compute the group key an item belongs to; items with the same key are grouped together | `(item: T) => K` |",
@@ -2703,7 +2746,7 @@
         "tests/browser/listy.spec.ts",
         "tests/browser/listy-normal.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 15 行 API。核对 Listy 与 rc-listy 的项索引、分组、吸顶、虚拟窗口和 scrollTo。上游 Shape 是参数表头，映射到同一 Ref 声明。",
+      "review": "对照 React 6.7.4 的 17 行 API。核对 Listy 与 rc-listy 的项索引、分组、吸顶、虚拟窗口和 scrollTo。上游 Shape 是参数表头，映射到同一 Ref 声明。",
       "proof": "Firefox 对照原始索引、非连续分组、吸顶、滚轮与真实 Go 输入框。两引擎验证错误 Region 被拒后保留输入，恢复后可继续滚动。触摸拖动使用 Chromium 的 CDP，Firefox 通过滚轮操作核对虚拟滚动。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "listy.spec.ts",
@@ -2752,7 +2795,7 @@
       "browserTests": [
         "tests/browser/masonry.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 13 行 API。核对 Masonry、MasonryItem、usePositions 和 CSSMotionList。修复连续替换 Region 时提前消失的离场项，按 key 保留退场画面和透明度动画，重新插入同键时清理副本。",
+      "review": "对照 React 6.7.4 的 13 行 API。核对 Masonry、MasonryItem、usePositions 和 CSSMotionList。修复连续替换 Region 时提前消失的离场项，按 key 保留退场画面和透明度动画，重新插入同键时清理副本。",
       "proof": "双引擎检查连续两次删除、再删除相邻项及反向插入，确认动画透明度、无重复控制器、无残留样式。Firefox 另验 RTL、布局回调及输入保持。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "masonry.spec.ts",
@@ -2769,13 +2812,14 @@
         "Examples",
         "API",
         "Mention",
+        "AllowClearConfig",
         "Mention methods",
         "Option",
         "Semantic DOM",
         "Design Token"
       ],
       "upstreamAPIRows": [
-        "| allowClear | Whether to show a clear icon to remove mentions content | boolean \\| { clearIcon?: ReactNode, disabled?: boolean } | false | 5.13.0, disabled: 6.4.0 | 6.4.0 |",
+        "| allowClear | Whether to show a clear button | boolean \\| [AllowClearConfig](#allowclearconfig) | false | - | 6.4.0 |",
         "| autoSize | Textarea height autosize feature, can be set to true \\| false or an object { minRows: 2, maxRows: 6 } | boolean \\| object | false |  | × |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |",
         "| defaultValue | Default value | string | - |  | × |",
@@ -2802,6 +2846,10 @@
         "| onPopupScroll | Trigger when mentions scroll | (e: Event) => void | - | 5.23.0 | × |",
         "| options | Option Configuration | [Options](#option) | \\[] | 5.1.0 | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |",
+        "| clearIcon | Custom clear icon | ReactNode | - | - | 6.4.0 |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.4.0 | 6.4.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.7.0 | 6.7.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| blur()  | Remove focus |",
         "| focus() | Get focus    |",
         "| value | Value inserted when selected | string | - |",
@@ -2828,7 +2876,7 @@
         "tests/browser/mentions.spec.ts",
         "tests/browser/mentions-count.spec.ts"
       ],
-      "review": "对照 index.tsx、rc-mentions 的 Mentions.js 和 rc-input 的 TextArea.js 核对 35 行接口。候选由有限数据或 Region 提供。滚动位置在镜像已写入完整草稿后同步，组合输入按原编辑值通知。",
+      "review": "对照 index.tsx、rc-mentions 的 Mentions.js 和 rc-input 的 TextArea.js 核对 39 行接口。候选由有限数据或 Region 提供。滚动位置在镜像已写入完整草稿后同步，组合输入按原编辑值通知。",
       "proof": "复核多前缀、禁用候选、清空、RTL、计数和 Form 归一化。长文本输入法、异步候选、快速移焦和再次定位联合验证，核对镜像滚动、弹层实际位置、键盘选中、UTF-16 光标与回调。两引擎通过动态主题、窄屏触摸和严格 CSP 核验。",
       "quickCheck": {
         "file": "mentions.spec.ts",
@@ -2921,7 +2969,7 @@
         "tests/browser/menu.spec.ts",
         "tests/browser/integrated-workflows.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 45 行 API。核对 Menu、SubMenu、rc-menu 和溢出计算，覆盖水平重排、垂直浮层、收起、键盘选择和嵌套所有者的生命周期。",
+      "review": "对照 React 6.7.4 的 45 行 API。核对 Menu、SubMenu、rc-menu 和溢出计算，覆盖水平重排、垂直浮层、收起、键盘选择和嵌套所有者的生命周期。",
       "proof": "桌面 Firefox 同引擎 React 对比行内键盘、水平移位、RTL 浮层和折叠提示。触摸下让二级浮层跨越断点，验证销毁后无残留且重新挂载可操作。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "menu.spec.ts",
@@ -3227,7 +3275,7 @@
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |",
         "| total | Total number of data items | number | 0 |  | × |",
         "| totalBoundaryShowSizeChanger | When `total` larger than it, `showSizeChanger` will be true | number | 50 |  | 6.2.0 |",
-        "| onChange | Called when the page number or `pageSize` is changed, and it takes the resulting page number and pageSize as its arguments | function(page, pageSize) | - |  | × |",
+        "| onChange | Called when the page number or `pageSize` is changed. When `pageSize` changes, the third parameter `info.recommendPage` provides a recommended page number based on the new page size to help preserve the user's data position | function(page, pageSize, info?) | - | info: 6.7.0 | × |",
         "| onShowSizeChange | Called when `pageSize` is changed | function(current, size) | - |  | × |"
       ],
       "demos": [
@@ -3326,7 +3374,7 @@
         "| rootClassName | ClassName on the root element | string | - |",
         "| autoFocus | Auto focus when component mounted, only effective for focusable elements like forms, links, etc. | boolean | false |"
       ],
-      "review": "核对 index.tsx、PurePanel.tsx、ActionButton 和 Tooltip 触发链的 13 行专有与 25 行共享 API。",
+      "review": "核对 index.tsx、PurePanel.tsx、ActionButton 和 Tooltip 触发链的 13 行专有与 25 行共享 API。自定义按钮点击保留确认和取消回调。",
       "proof": "触摸打开 Popover 内的 Tooltip 和确认框。失败回滚及两次同槽替换仍保留两层草稿、焦点和选区。Esc 关闭后重新发起真实确认，请求挂起时移除全部触发器，再放行响应，没有复活或残留。",
       "quickCheck": {
         "file": "popconfirm.spec.ts",
@@ -3461,11 +3509,11 @@
         "tests/browser/progress.spec.ts",
         "tests/browser/theme-fixtures.spec.ts"
       ],
-      "review": "progress.tsx、Line.tsx、Circle.tsx、Steps.tsx 逐行对应 23 条 API，核对成功进度、舍入、格式化、角度、渐变与原始 ARIA。连续更新使用 FormatTemplate 或 RoundingMode，Go 回调在 SSR 或 Region 更新时执行。",
+      "review": "progress.tsx、Line.tsx、Circle.tsx、Steps.tsx 逐行对应 23 条 API，核对成功进度、舍入、格式化、角度、渐变与限制在 0 至 100 的整体进度 ARIA。连续更新使用 FormatTemplate 或 RoundingMode，Go 回调在 SSR 或 Region 更新时执行。",
       "proof": "235 个类型范围内的向量及 1354 个部位分 12 批检查。核对多重渐变、嵌套 Provider 及动画时钟。去掉 SVG 标签间多余空白，Go 原生 SSR 测试不再忽略空白节点。使用 1440px 桌面视口和 390px 模拟触摸视口，检查默认、暗色、紧凑与自定义主题，验证严格 CSP 和页面无横向溢出。Firefox 共 22 项通过。另验结构样式复用、自定义前缀与显式 ZeroRuntime 样式。",
       "quickCheck": {
         "file": "progress.spec.ts",
-        "title": "local numbers preserve root identity, raw ARIA and independent success while drawing clamped values"
+        "title": "local numbers preserve root identity, clamped ARIA and independent success while drawing clamped values"
       }
     },
     {
@@ -3536,6 +3584,8 @@
         "Methods",
         "Radio",
         "Semantic DOM",
+        "Radio",
+        "Radio.Group {#semantic-group}",
         "Design Token"
       ],
       "upstreamAPIRows": [
@@ -3547,7 +3597,7 @@
         "| value | According to value for comparison, to determine whether the selected | any | - |  | × |",
         "| block | Option to fit RadioGroup width to its parent width | boolean | false | 5.21.0 |",
         "| buttonStyle | The style type of radio button | `outline` \\| `solid` | `outline` |  |",
-        "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 |",
+        "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-group), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-group), string> | - | 6.7.0 |",
         "| defaultValue | Default selected value | any | - |  |",
         "| disabled | Disable all radio buttons | boolean | false |  |",
         "| name | The `name` property of all `input[type=\"radio\"]` children. If not set, it will fallback to a randomly generated name | string | - |  |",
@@ -3555,7 +3605,7 @@
         "| optionType | Set Radio optionType | `default` \\| `button` | `default` | 4.4.0 |",
         "| orientation | Orientation | `horizontal` \\| `vertical` | `horizontal` |  |",
         "| size | The size of radio button style | `large` \\| `medium` \\| `small` | - |  |",
-        "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.0.0 |",
+        "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-group), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-group), CSSProperties> | - | 6.7.0 |",
         "| value | Used for setting the currently selected value | any | - |  |",
         "| vertical | If true, the Radio group will be vertical. Simultaneously existing with `orientation`, `orientation` takes priority | boolean | false |  |",
         "| onChange | The callback function that is triggered when the state changes | function(e:Event) | - |  |",
@@ -3603,7 +3653,7 @@
         "tests/browser/theme-fixtures.spec.ts",
         "tests/browser/radio-context.spec.ts"
       ],
-      "review": "React 6.6.7 radio/radio.tsx、group.tsx、radioButton.tsx 与 Go components/radio 对照 31 行公开 API。检查组选择、真实键盘事件、绑定、受控释放和 Form 初始值。追加字段缺失时的 Group 默认展示，保留显式 null 和模型唯一所有权。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
+      "review": "React 6.7.4 radio/radio.tsx、group.tsx、radioButton.tsx 与 Go components/radio 对照 31 行公开 API。检查组选择、真实键盘事件、绑定、受控释放和 Form 初始值。追加字段缺失时的 Group 默认展示，保留显式 null 和模型唯一所有权。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
       "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Go 原生 Radio SSR 组与有名 Form 缺省、undefined、null、有效值四组通过。Chromium 主题切换、Form 选择、重置及成员 Region 均通过。 当前候选已检查窄屏触摸交互。",
       "quickCheck": {
         "file": "radio.spec.ts",
@@ -3826,6 +3876,7 @@
         "Examples",
         "API",
         "Select props",
+        "AllowClearConfig",
         "showSearch",
         "Select Methods",
         "Option props",
@@ -3841,7 +3892,8 @@
         "Why does clicking close on a custom `tagRender` tag open the dropdown? {#faq-tagrender-dropdown}"
       ],
       "upstreamAPIRows": [
-        "| allowClear | Customize clear icon | boolean \\| { clearIcon?: ReactNode } | false | 5.8.0: Support object type | 6.4.0 |",
+        "| allowClear | Whether to show a clear button | boolean \\| [AllowClearConfig](#allowclearconfig) | false | - | 6.4.0 |",
+        "| autoComplete | The HTML `autocomplete` attribute of the input | string | `new-password` | - | 6.7.0 |",
         "| classNames | Customize class for each semantic structure inside the Select component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.25.0 |",
         "| defaultActiveFirstOption | Whether active first option by default | boolean | true |  | × |",
         "| defaultOpen | Initial open state of dropdown | boolean | - |  | × |",
@@ -3874,7 +3926,7 @@
         "| size | Size of Select input | `large` \\| `medium` \\| `small` | `medium` |  | × |",
         "| status | Set validation status | 'error' \\| 'warning' | - | 4.19.0 | × |",
         "| styles | Customize inline style for each semantic structure inside the Select component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.25.0 |",
-        "| suffixIcon | The custom suffix icon. Custom icons will not respond to clicks to open, because the replaced icon may be designed for other interactions. You can use `pointer-events: none` style to bypass | ReactNode | `<DownOutlined />` |  | 6.4.0 |",
+        "| suffix | The custom suffix. Custom suffixes will not respond to clicks to open, because the replaced suffix may be designed for other interactions. You can use `pointer-events: none` style to bypass | ReactNode \\| (props) => ReactNode | `<DownOutlined />` | 6.7.0 | 6.7.0 |",
         "| tagRender | Customize tag render, only applies when `mode` is set to `multiple` or `tags` | (props) => ReactNode | - |  | × |",
         "| labelRender | Customize selected label render (LabelInValueType definition see [LabelInValueType](https://github.com/react-component/select/blob/b39c28aa2a94e7754ebc570f200ab5fd33bd31e7/src/Select.tsx#L70)) | (props: LabelInValueType) => ReactNode | - | 5.15.0 | × |",
         "| tokenSeparators | Separator used to tokenize, only applies when `mode=\"tags\"` or `mode=\"multiple\"` | string[] \\| ((input: string) => string[]) | - | function: 6.5.0 | × |",
@@ -3891,6 +3943,10 @@
         "| onInputKeyDown | Called when key pressed | (event: KeyboardEvent) => void | - |  | × |",
         "| onPopupScroll | Called when dropdown scrolls | (event: UIEvent) => void | - |  | × |",
         "| onSelect | Called when an option is selected, the params are option's value (or key) and option instance | function(value: string \\| number \\| LabeledValue, option: Option) | - |  | × |",
+        "| clearIcon | Custom clear icon | ReactNode | - | - | 6.4.0 |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.7.0 | 6.7.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.6.0 | 6.6.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| autoClearSearchValue | Whether the current search will be cleared on selecting an item. Only applies when `mode` is set to `multiple` or `tags` | boolean | true |  |",
         "| filterOption | If true, filter options by input, if function, filter options against it. The function will receive two arguments, `inputValue` and `option`, if the function returns `true`, the option will be included in the filtered set; Otherwise, it will be excluded | boolean \\| function(inputValue, option) | true |  |",
         "| filterSort | Sort function for search options sorting, see [Array.sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)'s compareFunction | (optionA: Option, optionB: Option, info: { searchValue: string }) => number | - | `searchValue`: 5.19.0 |",
@@ -3980,7 +4036,7 @@
         "tests/browser/component-capabilities.spec.ts",
         "tests/browser/integrated-workflows.spec.ts"
       ],
-      "review": "对照 index.tsx、usePopupRender.tsx、rc-select 的 Select、BaseSelect、useOpen 及 rc-virtual-list，核对 67 行接口。Renderer 承载动态 Go 内容。组合结束及同一任务的最终输入共享提交前的搜索、选值和开关状态。",
+      "review": "对照 index.tsx、usePopupRender.tsx、rc-select 的 Select、BaseSelect、useOpen 及 rc-virtual-list，核对 72 行接口。Renderer 承载动态 Go 内容。组合结束及同一任务的最终输入共享提交前的搜索、选值和开关状态。",
       "proof": "复核选项映射、虚拟滚动、标签、异步 Renderer 和受控输入。单选保持 Enter 至关闭，再按相同次序释放，核对完整 DOM 快照与回调。嵌套多选在输入法搜索期间从 4 个标签缩到 1 个，选定“北京”放宽后还原 5 个。Chromium 触摸滑动一万项虚拟列表，比较松手后的惯性、最终窗口和停止位置。两引擎通过动态主题、窄屏触摸和严格 CSP 核验。下拉列表挂在触发器内部时，按住选项不会提前收起，松开后正常选择。",
       "quickCheck": {
         "file": "select.spec.ts",
@@ -4089,6 +4145,7 @@
         "| orientation | Orientation | `horizontal` \\| `vertical` | `horizontal` |  | × |",
         "| range | Enable dual thumb mode for range selection | boolean \\| [range](#range) | false |  | × |",
         "| reverse | Reverse the component | boolean | false |  | × |",
+        "| startPoint | Starting value of the filled track in single-handle mode | number | `min` | - | × |",
         "| step | The granularity the slider can step through values. Must be greater than 0, and be divisible by (max - min). When `step` is `null` and `marks` exist, valid points will only be marks, `min` and `max` | number \\| null | 1 |  | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.23.0 |",
         "| tooltip | The tooltip related props | [tooltip](#tooltip) | - | 4.23.0 | × |",
@@ -4120,7 +4177,7 @@
       "browserTests": [
         "tests/browser/slider.spec.ts"
       ],
-      "review": "对照 slider/index.tsx、SliderTooltip.tsx 和 rc-slider 的 30 行 API，核对步进、标记、单值、可编辑范围、键盘及提示配置。连续格式化使用表达式。",
+      "review": "对照 slider/index.tsx、SliderTooltip.tsx 和 rc-slider 的 31 行 API，核对步进、标记、单值、可编辑范围、键盘及提示配置。连续格式化使用表达式。",
       "proof": "手柄按下期间切换主题、改变布局并跨出控件，逐步对照值和最终落点。两种浏览器验证键盘与不提供 TouchEvent 构造器的桌面环境，Chromium 另验触摸、模型联动及焦点恢复。",
       "quickCheck": {
         "file": "slider.spec.ts",
@@ -4145,7 +4202,7 @@
         "Design Token"
       ],
       "upstreamAPIRows": [
-        "| align | Align items | `start` \\| `end` \\|`center` \\|`baseline` | - | 4.2.0 | × |",
+        "| align | Align items | `start` \\| `end` \\| `center` \\| `baseline` \\| `stretch` | - | 4.2.0 \\| `stretch`: 6.6.0 | × |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props: SpaceProps })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.6.0 |",
         "| orientation | The space direction | `vertical` \\| `horizontal` | `horizontal` |  | × |",
         "| size | The space size | [Size](#size) \\| [Size\\[\\]](#size) | `small` | 4.1.0 \\| Array: 4.9.0 | 5.6.0 |",
@@ -4169,7 +4226,7 @@
       "browserTests": [
         "tests/browser/space.spec.ts"
       ],
-      "review": "React 6.6.7 space/index.tsx、Item.tsx、Compact.tsx、Addon.tsx 与 Go components/space 对照 13 行公开 API。核对对齐、方向、独立间距、分隔符、Compact 上下文和 Addon 覆盖。Go 逻辑项通过显式 Child 与 Value 表达。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
+      "review": "React 6.7.4 space/index.tsx、Item.tsx、Compact.tsx、Addon.tsx 与 Go components/space 对照 13 行公开 API。核对对齐、方向、独立间距、分隔符、Compact 上下文和 Addon 覆盖。Go 逻辑项通过显式 Child 与 Value 表达。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
       "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Go Compact 注册与锚点排除通过。Chromium 动态间距、Addon 颜色、连接线与层级通过，Firefox 144 组真实 React Addon 样式均通过。 Chromium 局部更新用例通过。 Firefox 自定义前缀共享样式及销毁故障回滚通过。 当前候选已检查窄屏触摸交互。",
       "quickCheck": {
         "file": "space.spec.ts",
@@ -4240,7 +4297,7 @@
       ],
       "upstreamAPIRows": [
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - | 6.0.0 | 6.0.0 |",
-        "| collapsible | `motion` to enable collapse animation, `icon` to customize collapse icons | `{ motion?: boolean; icon?: { start?: ReactNode; end?: ReactNode } }` | - | 6.4.0 | × |",
+        "| collapsible | `motion` to enable collapse animation, `icon` to customize collapse icons. Set `aria-label` on a custom icon to override the localized control name | `{ motion?: boolean; icon?: { start?: ReactNode; end?: ReactNode } }` | - | 6.4.0, `aria-label`: 6.7.0 | × |",
         "| destroyOnHidden | Destroy panel content when collapsed (size is 0). Applies to all panels, can be overridden per panel | `boolean` | `false` | 6.4.0 | × |",
         "| draggerIcon | custom dragger icon | `ReactNode` | - | 6.0.0 | × |",
         "| lazy | Lazy mode | `boolean` | `false` | 5.23.0 | × |",
@@ -4304,7 +4361,7 @@
         "| styles | Customize inline style for each semantic structure inside the Statistic component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props }) => Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |",
         "| suffix | The suffix node of value | ReactNode | - |  | × |",
         "| title | Display title | ReactNode | - |  | × |",
-        "| value | Display value | string \\| number | - |  | × |",
+        "| value | Display value | string \\| number | 0 |  | × |",
         "| format | Format as [dayjs](https://day.js.org/) | string | `HH:mm:ss` |  |",
         "| prefix | The prefix node of value | ReactNode | - |  |",
         "| suffix | The suffix node of value | ReactNode | - |  |",
@@ -4335,7 +4392,7 @@
       "browserTests": [
         "tests/browser/statistic.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 28 行 API。核对 Statistic、Number、Timer 与格式化工具。普通数值支持自定义格式化，Timer 按源码使用内置时间格式，比较倒计时、正向计时和结束顺序。",
+      "review": "对照 React 6.7.4 的 28 行 API。核对 Statistic、Number、Timer 与格式化工具。普通数值支持自定义格式化，Timer 按源码使用内置时间格式，比较倒计时、正向计时和结束顺序。",
       "proof": "双引擎比较 React 计时、原始时间差、同时运行多个计时器，推进 86401000 毫秒模拟后台跨日，核对完成回调和 Region 销毁。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "statistic.spec.ts",
@@ -4366,13 +4423,13 @@
         "| maxCount | Maximum number of step items to display (`>= 3`). Hidden ranges are collapsed into disabled ellipsis steps. | number | - |  | × |",
         "| orientation | To specify the orientation of the step bar, `horizontal` or `vertical` | string | `horizontal` |  | × |",
         "| percent | Progress circle percentage of current step in `process` status (only works on basic Steps) | number | - | 4.5.0 | × |",
-        "| responsive | Change to vertical direction when screen width smaller than `532px` | boolean | true |  | × |",
+        "| responsive | Change to vertical orientation when the screen width is less than the `xs` breakpoint (`576px` by default) | boolean | true |  | × |",
         "| size | To specify the size of the step bar, `medium` and `small` are currently supported | string | `medium` |  | × |",
         "| status | To specify the status of current step, can be set to one of the following values: `wait` `process` `finish` `error` | string | `process` |  | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |",
         "| titlePlacement | Place title and content with `horizontal` or `vertical` direction | string | `horizontal` |  | × |",
         "| type | Type of steps, can be set to one of the following values: `default` `dot` `inline` `navigation` `panel` | string | `default` |  | × |",
-        "| variant | Config style variant | `filled` \\| `outlined` | `filled` |  | × |",
+        "| variant | Config style variant | `filled` \\| `outlined` | `filled` |  | 6.7.0 |",
         "| onChange | Trigger when Step is changed | (current) => void | - |  | × |",
         "| items | StepItem content | [StepItem](#stepitem) | [] | 4.24.0 | × |",
         "| content | Description of the step, optional property | ReactNode | - |  |",
@@ -4395,7 +4452,7 @@
         "tests/browser/steps.spec.ts",
         "tests/browser/list.spec.ts"
       ],
-      "review": "对照 components/steps/index.tsx、useDisplaySteps.ts 和 @rc-component/steps 的 22 行 API，核对五种类型、索引折叠、进度、图标、按键和断点。仅声明项点击时，上游也会先通知再抛出 TypeError。使用受控 Current 和 Region 让 Go 重算图标或语义样式。",
+      "review": "对照 components/steps/index.tsx、useDisplaySteps.ts 和 @rc-component/steps 的 22 行 API，核对五种类型、索引折叠、进度、图标、按键和断点。单独声明步骤项点击时只通知该项。使用受控 Current 和 Region 让 Go 重算图标或语义样式。支持数字 0 图标，内部控件独立处理键盘事件。",
       "proof": "Chromium 与 Firefox 对照五类布局、键盘、Tooltip、折叠和动态主题。受控 Current 配合 Region 重算 Go 图标与语义，点击、Enter、空格均按原序号回传 8、2、8。1440 和 390 宽度各验五组主题，手机视口模拟触摸切换。",
       "quickCheck": {
         "file": "steps.spec.ts",
@@ -4462,7 +4519,7 @@
         "tests/browser/warnings.spec.ts",
         "tests/browser/cssvars.spec.ts"
       ],
-      "review": "React 6.6.7 switch/index.tsx 与 Go components/switcher 对照 15 行公开 API。核对 checked/value 别名、loading、禁用、尺寸、插槽、Ref 聚焦和原生事件语义。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
+      "review": "React 6.7.4 switch/index.tsx 与 Go components/switcher 对照 15 行公开 API。核对 checked/value 别名、loading、禁用、尺寸、插槽、Ref 聚焦和原生事件语义。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。方向键切换到当前值时不重复触发 OnChange。",
       "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Chromium 命名 Form 重置保持非命名状态及 React 键码归一化测试通过。 当前候选已检查窄屏触摸交互。",
       "quickCheck": {
         "file": "switch.spec.ts",
@@ -4509,7 +4566,7 @@
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.1 |",
         "| column | Shared props applied to columns when the same property is not defined on the column itself | Partial<[ColumnType](#column)> | - | 6.4.0 | × |",
         "| columns | Columns of table | [ColumnsType](#column)\\[] | - |  | × |",
-        "| components | Override default table elements | [TableComponents](https://github.com/react-component/table/blob/75ee0064e54a4b3215694505870c9d6c817e9e4a/src/interface.ts#L129) | - |  | × |",
+        "| components | Override default table elements, including row and expand-all icons through `ExpandIcon` | [TableComponents](https://github.com/react-component/table/blob/7977f2b45a501728dddf0853466c1a013a7190dc/src/interface.ts#L180-L196) | - | `ExpandIcon`: 6.7.0 | × |",
         "| dataSource | Data record array to be displayed | object\\[] | - |  | × |",
         "| expandable | Config expandable content | [expandable](#expandable) | - |  | `expandable.expandIcon`: 5.14.0 |",
         "| footer | Table footer renderer | function(currentPageData) | - |  | × |",
@@ -4577,21 +4634,22 @@
         "| title    | Title of the column group | ReactNode | -       |",
         "| placement | Specify the placement of `Pagination`, could be`topStart` \\| `topCenter` \\| `topEnd` \\|`bottomStart` \\| `bottomCenter` \\| `bottomEnd` \\| `none` | Array | \\[`bottomEnd`] |",
         "| childrenColumnName | The column contains children to display | string | children |  |",
-        "| columnTitle | Set the title of the expand column | ReactNode | - | 4.23.0 |",
+        "| columnTitle | Set the title of the expand column | ReactNode \\| ({ expandIcon }) => ReactNode | - | 4.23.0, function: 6.7.0 |",
         "| columnWidth | Set the width of the expand column | string \\| number | - |  |",
         "| defaultExpandAllRows | Expand all rows initially | boolean | false |  |",
         "| defaultExpandedRowKeys | Initial expanded row keys | string\\[] | - |  |",
         "| expandedRowClassName | Expanded row's className | string \\| (record, index, indent) => string | - | string: 5.22.0 |",
         "| expandedRowKeys | Current expanded row keys | string\\[] | - |  |",
         "| expandedRowRender | Expanded container render for each row | function(record, index, indent, expanded): ReactNode | - |  |",
-        "| expandIcon | Customize row expand Icon. Ref [example](https://codesandbox.io/s/fervent-bird-nuzpr) | function(props): ReactNode | - |  |",
         "| expandRowByClick | Whether to expand row by clicking anywhere in the whole row | boolean | false |  |",
         "| fixed | Whether the expansion icon is fixed. Optional true `left` `right` | boolean \\| string | false | 4.16.0 |",
         "| forceRender | Force render expanded row content before expansion. In virtual mode, only rows currently mounted by the virtual list are force-rendered; off-screen rows may still be unmounted | boolean | false | 6.6.0 |",
         "| indentSize | Indent size in pixels of tree data | number | 15 |  |",
         "| rowExpandable | Enable row can be expandable | (record) => boolean | - |  |",
+        "| showExpandAll | Show an expand-all control for expandable rows on the current page. Only available with `expandedRowRender` | boolean | false | 6.7.0 |",
         "| showExpandColumn | Show expand column | boolean | true | 4.18.0 |",
         "| onExpand | Callback executed when the row expand icon is clicked | function(expanded, record) | - |  |",
+        "| onExpandAll | Callback executed when the expand-all icon is clicked | (expanded: boolean) => void | - | 6.7.0 |",
         "| onExpandedRowsChange | Callback executed when the expanded rows change | function(expandedRows) | - |  |",
         "| align | Set the alignment of selection column | `left` \\| `right` \\| `center` | `left` | 5.25.0 |",
         "| checkStrictly | Check table row precisely; parent row and children rows are not associated | boolean | true | 4.4.0 |",
@@ -4670,7 +4728,7 @@
         "tests/browser/integrated-workflows.spec.ts",
         "tests/browser/table-cell-update.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 111 行 API。核对 InternalTable、列、选择、展开、滚动与 rc-table 的单元格渲染。新增根级 SortDirections，按列配置、公共列默认值、表格默认值依次确定，并区分未设置和空数组。",
+      "review": "对照 React 6.7.4 的 112 行 API。核对 InternalTable、列、选择、展开、滚动与 rc-table 的单元格渲染。新增根级 SortDirections，按列配置、公共列默认值、表格默认值依次确定，并区分未设置和空数组。当前页可以一次展开或收起所有可展开行。",
       "proof": "两种浏览器核对嵌套列排序、多级表头、跨行跨列合并、虚拟窗口正反向滚动及六组主题。对一张表筛选、排序和翻页时，旁边的表格保持原有行且不重绘。触摸操作核对树形筛选、确认和重置，取消勾选后恢复全部行。Firefox 在 1440px 和 390px 并行加载全部示例，通过 5 秒就绪检查，核对表头同步、双向滚动、展开内容、树形数据、汇总和粘性定位。",
       "quickCheck": {
         "file": "table.spec.ts",
@@ -4774,7 +4832,8 @@
       ],
       "upstreamAPIRows": [
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 6.0.0 |",
-        "| closeIcon | Custom close icon. 5.7.0: close button will be hidden when setting to `null` or `false` | ReactNode | false | 4.4.0 | 5.14.0 |",
+        "| closable | Whether to show the close button. An object can configure the close icon and `aria-*` attributes | boolean \\| ({ closeIcon?: ReactNode } & React.AriaAttributes) | false | - | ✔ |",
+        "| closeIcon | Custom close icon, as a shorthand for `closable`. When `closable` is not set, `true` shows the default close button, while `null` or `false` hides it (supported since 5.7.0) | ReactNode | false | 4.4.0 | 5.14.0 |",
         "| color | Color of the Tag | string | `default` when `variant=\"solid\"` | `solid` default color: 6.4.0 | × |",
         "| disabled | Whether the tag is disabled | boolean | false | 6.0.0 | × |",
         "| href | The address to jump when clicking, when this property is specified, the `tag` component will be rendered as an `<a>` tag | string | - | 6.0.0 | × |",
@@ -4807,7 +4866,7 @@
       "browserTests": [
         "tests/browser/tag.spec.ts"
       ],
-      "review": "React 6.6.7 tag/index.tsx、CheckableTag.tsx、CheckableTagGroup.tsx 与 Go components/tag 对照 21 行公开 API。multiple 对应 MultipleGroup 泛型入口。核对可关闭标签、链接、单选与多选、图标及 Provider 语义。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
+      "review": "React 6.7.4 tag/index.tsx、CheckableTag.tsx、CheckableTagGroup.tsx 与 Go components/tag 对照 22 行公开 API。multiple 对应 MultipleGroup 泛型入口。核对可关闭标签、链接、单选与多选、图标及 Provider 语义。 结构样式按主题 hash、组件前缀和 CSS 变量命名空间共享，支持 ZeroRuntime 显式 Styles。",
       "proof": "internal/ownedstyles/sheet_test.go 验证双实例去重、关闭 hash、自定义命名空间、ZeroRuntime 默认不注入及显式默认与自定义静态样式。 Go 原生 SSR 组、Chromium Checkable 受控与单选组通过。Firefox 366 组样式和 36 组真实交互通过。 Chromium 局部更新用例通过。 当前候选已检查窄屏触摸交互。",
       "quickCheck": {
         "file": "tag.spec.ts",
@@ -4857,6 +4916,7 @@
         "When To Use",
         "Examples",
         "API",
+        "AllowClearConfig",
         "DisabledTime",
         "Methods",
         "RangePicker",
@@ -4866,10 +4926,11 @@
         "FAQ"
       ],
       "upstreamAPIRows": [
-        "| allowClear | Customize clear icon | boolean \\| { clearIcon?: ReactNode } | true | 5.8.0: Support object type | 6.4.0 |",
+        "| allowClear | Whether to show a clear button | boolean \\| [AllowClearConfig](#allowclearconfig) | true | - | 6.4.0 |",
         "| cellRender | Custom rendering function for picker cells | (current: number, info: { originNode: React.ReactElement, today: dayjs, range?: 'start' \\| 'end', subType: 'hour' \\| 'minute' \\| 'second' \\| 'meridiem' }) => React.ReactNode | - | 5.4.0 | × |",
         "| changeOnScroll | Trigger selection when scroll the column | boolean | false | 5.14.0 | × |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.25.0 |",
+        "| components | Custom panels, input, and footer buttons. See [DatePicker Components](/components/date-picker#components) | [Components](/components/date-picker#components) | - | `nowButton` and `okButton`: 6.7.0 | × |",
         "| defaultValue | To set default time | [dayjs](https://day.js.org/) | - |  | × |",
         "| disabled | Determine whether the TimePicker is disabled | boolean | false |  | × |",
         "| disabledTime | To specify the time that cannot be selected | [DisabledTime](#disabledtime) | - | 4.19.0 | × |",
@@ -4891,7 +4952,7 @@
         "| size | To determine the size of the input box, the height of `large` and `small`, are 40px and 24px respectively, while default size is 32px | `large` \\| `medium` \\| `small` | - |  | × |",
         "| status | Set validation status | 'error' \\| 'warning' \\| 'success' \\| 'validating' | - | 4.19.0 | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.25.0 |",
-        "| suffixIcon | The custom suffix icon | ReactNode | - |  | 6.3.0 |",
+        "| suffix | The custom suffix | ReactNode | - | 6.7.0 | 6.7.0 |",
         "| use12Hours | Display as 12 hours format, with default format `h:mm:ss a` | boolean | false |  | × |",
         "| value | To set time | [dayjs](https://day.js.org/) | - |  | × |",
         "| variant | Variants of picker | `outlined` \\| `borderless` \\| `filled` \\| `underlined` | `outlined` | 5.13.0 \\| `underlined`: 5.24.0 | 5.19.0 |",
@@ -4899,6 +4960,10 @@
         "| onChange | A callback function, can be executed when the selected time is changing | function(time: dayjs, timeString: string): void | - |  | × |",
         "| onClear | Callback when click the clear button | () => void | - | 6.5.0 | × |",
         "| onOpenChange | A callback function which will be called while panel opening/closing | (open: boolean) => void | - |  | × |",
+        "| clearIcon | Custom clear icon | ReactNode | - | - | 6.4.0 |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.7.0 | 6.7.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.7.0 | 6.7.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| blur()  | Remove focus |         |",
         "| focus() | Get focus    |         |",
         "| disabledTime | To specify the time that cannot be selected | [RangeDisabledTime](#rangedisabledtime) | - | 4.19.0 |",
@@ -4928,7 +4993,7 @@
         "tests/browser/datepicker-range-normal.spec.ts",
         "tests/browser/component-capabilities.spec.ts"
       ],
-      "review": "对照 time-picker/index.tsx 及 rc-picker 时间列的 37 行 API。核对步长、禁用时段、格式、确认、滚动和范围排序。与日期范围共用独立输入 ID 和时区规则。",
+      "review": "对照 time-picker/index.tsx 及 rc-picker 时间列的 42 行 API。核对步长、禁用时段、格式、确认、滚动和范围排序。与日期范围共用独立输入 ID 和时区规则。",
       "proof": "两种浏览器验证单值及范围选择、十二小时制、毫秒、日期时间联动和打开时切换主题。Firefox 核对入场动画结束后的精确滚动位置，布局对照使用原始尺寸的 React 面板。保留双方动画另测滚轮、确认和关闭后的延迟滚动。立即重开同一面板时，先前的滚动不会改写已选时间。窄屏验证触摸点选，Chromium 另测原生输入法和触摸滑动。",
       "quickCheck": {
         "file": "timepicker.spec.ts",
@@ -4959,7 +5024,7 @@
         "| reverse | Whether reverse nodes or not | boolean | false |  | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 6.0.0 |",
         "| titleSpan | Set the title span space. It is the distance to the center of the dot <InlinePopover previewURL=\"https://mdn.alipayobjects.com/huamei_7uahnr/afts/img/A*1NJISa7bpqgAAAAAR5AAAAgAerJ8AQ/original\"></InlinePopover> | number \\| string | 12 |  | × |",
-        "| variant | Config style variant | `filled` \\| `outlined` | `outlined` |  | × |",
+        "| variant | Config style variant | `filled` \\| `outlined` | `outlined` |  | 6.7.0 |",
         "| color | Set the circle's color to `blue`, `red`, `green`, `gray` or other custom colors | string | `blue` |",
         "| content | Set the content | ReactNode | - |",
         "| icon | Customize node icon | ReactNode | - |",
@@ -5191,7 +5256,7 @@
         "tests/browser/component-capabilities.spec.ts",
         "tests/browser/transfer-parts.spec.ts"
       ],
-      "review": "对照 index.tsx、Section.tsx 和 Actions.tsx 核对 29 行接口。ListInfo 负责单项和批量选择。ActionInfo.Render 合并禁用条件，真实按钮先触发原始点击，再请求移动。List、Search 和 Operation 复用相同控制器。",
+      "review": "对照 index.tsx、Section.tsx 和 Actions.tsx 核对 29 行接口。ListInfo 负责单项和批量选择。ActionInfo.Render 合并禁用条件，真实按钮先触发原始点击，再请求移动。List、Search 和 Operation 复用相同控制器。RTL 下空状态和操作方向按源列表和目标列表分别取值。",
       "proof": "复核搜索、分页、OneWay、受控选择、独立列表及表单。Chromium 和 Firefox 的自定义按钮双向移动与 React 事件顺序一致。两个 Region 更新时令第二处提交失败，首处按钮身份、已选行、对端草稿和版本一起回滚，再次提交后仅触发一次原回调和一次移动。两引擎通过动态主题、窄屏触摸和严格 CSP 核验。",
       "quickCheck": {
         "file": "transfer.spec.ts",
@@ -5239,7 +5304,7 @@
         "| expandedKeys | (Controlled) Specifies the keys of the expanded treeNodes | string\\[] | \\[] |  | × |",
         "| fieldNames | Customize node title, key, children field name | object | { title: `title`, key: `key`, children: `children` } | 4.17.0 | × |",
         "| filterTreeNode | Defines a function to filter (highlight) treeNodes. When the function returns `true`, the corresponding treeNode will be highlighted | function(node) | - |  | × |",
-        "| height | Config virtual scroll height. Will not support horizontal scroll when enabled | number | - |  | × |",
+        "| height | A positive value sets the maximum height of the Tree's vertical scroll area with either `virtual` setting. The Tree grows with its content when `height` is omitted or `0`. | number | - |  | × |",
         "| icon | Insert a custom icon before the title. Need to set `showIcon` to true | ReactNode \\| (props) => ReactNode | - |  | × |",
         "| loadData | Load data asynchronously | function(node) | - |  | × |",
         "| loadedKeys | (Controlled) Set loaded tree nodes. Need to work with `loadData` | string\\[] | \\[] |  | × |",
@@ -5254,7 +5319,7 @@
         "| switcherLoadingIcon | Customize loading icons for tree nodes | ReactNode | - | 5.20.0 | × |",
         "| titleRender | Customize tree node title render | (nodeData) => ReactNode | - | 4.5.0 | × |",
         "| treeData | The treeNodes data Array, if set it then you need not to construct children TreeNode. (key should be unique across the whole array) | array&lt;{ key, title, children, \\[disabled, selectable] }> | - |  | × |",
-        "| virtual | Disable virtual scroll when set to false | boolean | true | 4.1.0 | × |",
+        "| virtual | Whether to virtualize node rendering when `height` is positive | boolean | true | 4.1.0 | × |",
         "| onCheck | Callback function for when the onCheck event occurs | function(checkedKeys, e:{checked: boolean, checkedNodes, node, event, halfCheckedKeys}) | - |  | × |",
         "| onDoubleClick | Callback function for when the user double clicks a treeNode | function(event, node) | - |  | × |",
         "| onDragEnd | Callback function for when the onDragEnd event occurs | function({event, node}) | - |  | × |",
@@ -5309,6 +5374,7 @@
         "Examples",
         "API",
         "Tree props",
+        "AllowClearConfig",
         "showSearch",
         "Tree Methods",
         "TreeNode props",
@@ -5321,7 +5387,7 @@
         "Why can't popup scroll horizontally? {#faq-popup-not-scroll}"
       ],
       "upstreamAPIRows": [
-        "| allowClear | Customize clear icon | boolean \\| { clearIcon?: ReactNode } | false | 5.8.0: Support object type | × |",
+        "| allowClear | Whether to show a clear button | boolean \\| [AllowClearConfig](#allowclearconfig) | false | - | 6.7.0 |",
         "| classNames | Customize class for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), string> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), string> | - |  | 5.25.0 |",
         "| defaultOpen | Initial open state of dropdown | boolean | - |  | × |",
         "| defaultValue | To set the initial selected treeNode(s) | string \\| string\\[] | - |  | × |",
@@ -5348,7 +5414,7 @@
         "| size | To set the size of the select input | `large` \\| `medium` \\| `small` | - |  | × |",
         "| status | Set validation status | 'error' \\| 'warning' | - | 4.19.0 | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - |  | 5.25.0 |",
-        "| suffixIcon | The custom suffix icon | ReactNode | `<DownOutlined />` |  | × |",
+        "| suffix | The custom suffix. Custom suffixes will not respond to clicks to open, because the replaced suffix may be designed for other interactions. You can use `pointer-events: none` style to bypass | ReactNode \\| (props) => ReactNode | `<DownOutlined />` | 6.7.0 | × |",
         "| switcherIcon | Customize collapse/expand icon of tree node | ReactNode \\| ((props: AntTreeNodeProps) => ReactNode) | - | renderProps: 4.20.0 | 5.28.0 |",
         "| tagRender | Customize tag render when `multiple` | (props) => ReactNode | - |  | × |",
         "| treeCheckable | Whether to show checkbox on the treeNodes | boolean | false |  | × |",
@@ -5373,6 +5439,10 @@
         "| onPopupScroll | Called when dropdown scrolls | (event: UIEvent) => void | - | 5.17.0 | × |",
         "| onSelect | A callback function, can be executed when you select a treeNode | function(value, node, extra) | - |  | × |",
         "| onTreeExpand | A callback function, can be executed when treeNode expanded | function(expandedKeys) | - |  | × |",
+        "| clearIcon | Custom clear icon | ReactNode | - | - | 6.7.0 |",
+        "| disabled | When `true`, equivalent to `allowClear={false}` | boolean | false | 6.7.0 | 6.7.0 |",
+        "| label | Accessible name of the clear button | string | Component locale text | 6.6.0 | 6.7.0 |",
+        "| tabIndex | Tab order of the clear button. `-1` excludes it from Tab navigation | number | 0 | 6.7.0 | 6.7.0 |",
         "| autoClearSearchValue | If auto clear search input value when multiple select is selected/deselected | boolean | true |  |",
         "| filterTreeNode | Whether to filter treeNodes by input value. The value of `treeNodeFilterProp` is used for filtering by default | boolean \\| function(inputValue: string, treeNode: TreeNode) (should return boolean) | function |  |",
         "| searchValue | Work with `onSearch` to make search value controlled | string | - |  |",
@@ -5406,7 +5476,7 @@
         "tests/browser/integrated-workflows.spec.ts",
         "tests/browser/treeselect-rest.spec.ts"
       ],
-      "review": "按 index.tsx、rc-tree-select 的 TreeSelect、OptionList 及共享 BaseSelect 核对 67 行接口。Tree 与 Select 分别管理节点和输入，PopupContainer 可指定实例容器，动态标题和标签通过 Renderer 重算。",
+      "review": "按 index.tsx、rc-tree-select 的 TreeSelect、OptionList 及共享 BaseSelect 核对 71 行接口。Tree 与 Select 分别管理节点和输入，PopupContainer 可指定实例容器，动态标题和标签通过 Renderer 重算。",
       "proof": "复核虚拟列表、搜索、严格勾选、弹层容器、异步分支、Go 标题和表单。嵌套表单加载期间缩到 286px，选择新节点后放宽到 720px，检查折叠标签、已有选值及与数字字段一起提交的完整数组。Firefox 滚轮位置 0、280、890、650px 与实际显示行逐次匹配。两引擎通过动态主题、窄屏触摸和严格 CSP 核验。",
       "quickCheck": {
         "file": "treeselect.spec.ts",
@@ -5429,6 +5499,7 @@
         "copyable",
         "editable",
         "ellipsis",
+        "shimmer",
         "Semantic DOM",
         "Design Token"
       ],
@@ -5444,6 +5515,7 @@
         "| italic | Italic style | boolean | false | 4.16.0 | × |",
         "| keyboard | Keyboard style | boolean | false | 4.3.0 | × |",
         "| mark | Marked style | boolean | false |  | × |",
+        "| shimmer | Show a shimmer effect, customizable via an object | boolean \\| [shimmer](#shimmer) | false | 6.7.0 | × |",
         "| strong | Bold style | boolean | false |  | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.4.0 | 6.4.0 |",
         "| type | Content type | `secondary` \\| `success` \\| `warning` \\| `danger` | - | success: 4.6.0 | × |",
@@ -5460,6 +5532,7 @@
         "| italic | Italic style | boolean | false | 4.16.0 | × |",
         "| level | Set content importance. Match with `h1`, `h2`, `h3`, `h4`, `h5` | number: 1, 2, 3, 4, 5 | 1 | 5: 4.6.0 | × |",
         "| mark | Marked style | boolean | false |  | × |",
+        "| shimmer | Show a shimmer effect, customizable via an object | boolean \\| [shimmer](#shimmer) | false | 6.7.0 | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.4.0 | 6.4.0 |",
         "| type | Content type | `secondary` \\| `success` \\| `warning` \\| `danger` | - | success: 4.6.0 | × |",
         "| underline | Underlined style | boolean | false |  | × |",
@@ -5474,6 +5547,7 @@
         "| ellipsis | Display ellipsis when text overflows, can configure rows and expandable by using object | boolean \\| [ellipsis](#ellipsis) | false |  | × |",
         "| italic | Italic style | boolean | false | 4.16.0 | × |",
         "| mark | Marked style | boolean | false |  | × |",
+        "| shimmer | Show a shimmer effect, customizable via an object | boolean \\| [shimmer](#shimmer) | false | 6.7.0 | × |",
         "| strong | Bold style | boolean | false |  | × |",
         "| styles | Customize inline style for each semantic structure inside the component. Supports object or function. | Record<[SemanticDOM](#semantic-dom), CSSProperties> \\| (info: { props })=> Record<[SemanticDOM](#semantic-dom), CSSProperties> | - | 6.4.0 | 6.4.0 |",
         "| type | Content type | `secondary` \\| `success` \\| `warning` \\| `danger` | - | success: 4.6.0 | × |",
@@ -5486,7 +5560,7 @@
         "| text | The text to copy | string | - |  |",
         "| tooltips | Custom tooltip text, hide when it is false | \\[ReactNode, ReactNode] | \\[`Copy`, `Copied`] | 4.4.0 |",
         "| onCopy | Called when copied text | function | - |  |",
-        "| autoSize | `autoSize` attribute of textarea | boolean \\| { minRows: number, maxRows: number } | - | 4.4.0 |",
+        "| autoSize | `autoSize` attribute of textarea | boolean \\| { minRows: number, maxRows: number } | true | 4.4.0 |",
         "| editing | Whether to be editable | boolean | false |  |",
         "| enterIcon | Custom \"enter\" icon in the edit field (passing `null` removes the icon) | ReactNode | `<EnterOutlined />` | 4.17.0 |",
         "| icon | Custom editable icon | ReactNode | &lt;EditOutlined /> | 4.6.0 |",
@@ -5502,12 +5576,13 @@
         "| defaultExpanded | Default expand or collapse | boolean |  | 5.16.0 |",
         "| expandable | Whether to be expandable | boolean \\| 'collapsible' | - | `collapsible`: 5.16.0 |",
         "| expanded | Expand or Collapse | boolean |  | 5.16.0 |",
-        "| rows | Max rows of content | number | - |  |",
+        "| rows | Max rows of content | number | 1 |  |",
         "| suffix | Suffix of ellipsis content | string | - |  |",
         "| symbol | Custom description of ellipsis | ReactNode \\| ((expanded: boolean) => ReactNode) | `Expand` `Collapse` |  |",
         "| tooltip | Show tooltip when ellipsis | ReactNode \\| [TooltipProps](/components/tooltip/#api) | - | 4.11.0 |",
         "| onEllipsis | Called when enter or leave ellipsis state | function(ellipsis) | - | 4.2.0 |",
-        "| onExpand | Called when expand content | function(event, { expanded: boolean }) | - | `info`: 5.16.0 |"
+        "| onExpand | Called when expand content | function(event, { expanded: boolean }) | - | `info`: 5.16.0 |",
+        "| duration | Motion time in seconds. A number uses a 1-second wait; a tuple sets the motion and wait times separately | number \\| \\[motionTime: number, waitTime: number\\] | 1 | 6.7.0 |"
       ],
       "demos": [
         "internal/docsite/demos/typography.go",
@@ -5527,7 +5602,7 @@
         "tests/browser/typography-copy.spec.ts",
         "tests/browser/integrated-workflows.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 75 行 API。核对 Text、Title、Paragraph、Base、Editable、CopyBtn 和省略逻辑。编辑确认按钮可转发属性，输入法合成期间保留原输入节点。",
+      "review": "对照 React 6.7.4 的 79 行 API。核对 Text、Title、Paragraph、Base、Editable、CopyBtn 和省略逻辑。编辑确认按钮可转发属性，输入法合成期间保留原输入节点。支持通过 Shimmer 设置流光动画和等待时长。",
       "proof": "Chromium 经真实输入法组合事件验证窄屏重排中的输入框身份、事件顺序及仅提交一次。Firefox 比较文字样式和复杂省略。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "typography.spec.ts",
@@ -5590,6 +5665,7 @@
         "| onChange | A callback function, can be executed when uploading state is changing. It will trigger by every uploading phase. see [onChange](#onchange) | function | - |  | × |",
         "| onDrop | A callback function executed when files are dragged and dropped into the upload area | (event: React.DragEvent) => void | - | 4.16.0 | × |",
         "| onDownload | Click the method to download the file, pass the method to perform the method logic, and do not pass the default jump to the new TAB | function(file): void | (Jump to new TAB) |  | × |",
+        "| onFocus | Called when focus enters the Upload component | (event: React.FocusEvent&lt;HTMLSpanElement>) => void | - | 6.7.0 | × |",
         "| onPreview | A callback function, will be executed when the file link or preview icon is clicked | function(file) | - |  | × |",
         "| onRemove | A callback function, will be executed when removing file button is clicked, remove event will be prevented when the return value is false or a Promise which resolve(false) or reject | function(file): boolean \\| Promise | - |  | × |",
         "| uid | unique id. Will auto-generate when not provided | string | - | - |",
@@ -5654,7 +5730,7 @@
         "tests/browser/upload-progress.spec.ts",
         "tests/browser/upload-default-options.spec.ts"
       ],
-      "review": "对照 React 6.6.7 的 52 行 API。核对 Upload、Dragger、UploadList 与 rc-upload 的选择、过滤、转换、列表替换、预览和请求处理。文件转换和自定义请求可并发，移除所有者后终止在途任务。",
+      "review": "对照 React 6.7.4 的 53 行 API。核对 Upload、Dragger、UploadList 与 rc-upload 的选择、过滤、转换、列表替换、预览和请求处理。文件转换和自定义请求可并发，移除所有者后终止在途任务。手动上传目录保留相对路径和原始修改时间，缩略图解码失败后释放资源。",
       "proof": "双引擎实测并发文件转换、流式进度、成功终态、两个在途请求随 Region 移除取消和恢复后重选。Firefox 复核目录路径、剪贴板、真实 multipart 及延迟处理取消。两种浏览器在 1440px 和 390px 下核对六组主题状态的样式、尺寸及文字。",
       "quickCheck": {
         "file": "upload.spec.ts",
@@ -5718,5 +5794,5 @@
       }
     }
   ],
-  "quickBuild": "ecd578cfd6b74285"
+  "quickBuild": "aa10332aee968007"
 }

@@ -119,7 +119,7 @@ test("DatePicker multiple @smoke sorted selection, empty array, null clear, conf
     await openPicker(page, oracle, confirmed);
     await choose(page, oracle, confirmed, 14, [18, 12, 14]);
     for (const side of [page, oracle])
-      await popup(side, confirmed).locator(".ant-picker-ok button").click();
+      await popup(side, confirmed).locator("button.ant-picker-ok").click();
     await valueIs(page, oracle, confirmed, [18, 12, 14]);
     const controlled = `${id}-controlled`;
     await openPicker(page, oracle, controlled);

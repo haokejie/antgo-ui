@@ -108,6 +108,9 @@ test("Modal methods five types, real OK events and afterClose agree with native"
     }
     await audit.healthy(page, oracle, run, await comparable(page, oracle));
     expect(run.ledger.filter((entry) => entry.name === "ok")).toHaveLength(5);
+    expect(run.ledger.filter((entry) => entry.callback).map((entry) => entry.name)).toEqual(
+      Array.from({ length: 5 }, () => ["ok", "button-click", "after-close"]).flat(),
+    );
     expect(run.ledger.filter((entry) => entry.name === "after-close")).toHaveLength(5);
     expect(precise?.actual).toEqual(precise?.expected);
   } finally {

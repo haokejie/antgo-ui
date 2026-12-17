@@ -24,7 +24,7 @@ templ templateBody(v view) {
   for _, source := range v.Presentation.Sources {
    <template data-antgo-select-slot-source={source.Key} data-antgo-select-slot-id={source.ID}>@source.Body</template>
   }
-  <template data-antgo-part="select-down-icon">@icons.Builtin("down", templ.Attributes{})</template>
+  <template data-antgo-part="select-down-icon">@icons.Builtin("down", templ.Attributes{"aria-hidden":"true"})</template>
   if v.HasFeedback&&v.FeedbackInitial=="" {
    @selectFeedback(v)
   }
@@ -47,7 +47,7 @@ templ templateBody(v view) {
    <div class={v.Prefix+"-suffix",templ.KV(v.Prefix+"-suffix-loading",v.Loading),v.Semantics.ClassNames["suffix"]} data-antgo-part="select-suffix" data-antgo-semantic-part="suffix" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes(v.SuffixKey)...}>
     if v.SuffixContent {
      if v.SuffixKey=="down" && v.Presentation.Slots["down"].Kind=="undefined" {
-      @icons.Builtin("down", templ.Attributes{})
+      @icons.Builtin("down", templ.Attributes{"aria-hidden":"true"})
      } else {
       @v.Presentation.Bodies[v.SuffixKey]
      }
@@ -58,7 +58,7 @@ templ templateBody(v view) {
    </div>
   }
   if v.AllowClear {
-   <button type="button" aria-label={v.ClearLabel} class={v.Prefix+"-clear",v.Semantics.ClassNames["clear"]} data-antgo-part="select-clear" data-antgo-semantic-part="clear" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes("clear")...}>@v.Presentation.Bodies["clear"]</button>
+   <button type="button" aria-label={v.ClearLabel} if v.ClearTabIndex!=nil {tabindex={fmt.Sprint(*v.ClearTabIndex)}} class={v.Prefix+"-clear",v.Semantics.ClassNames["clear"]} data-antgo-part="select-clear" data-antgo-semantic-part="clear" data-antgo-semantic-part-owner={v.ID} {v.slotAttributes("clear")...}>@v.Presentation.Bodies["clear"]</button>
   }
 }
 

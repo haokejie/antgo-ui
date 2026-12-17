@@ -1,6 +1,7 @@
 package pagination
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"github.com/haokejie/antgo-ui/content"
@@ -9,21 +10,55 @@ import (
 	"github.com/haokejie/antgo-ui/internal/icons"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
+	"golang.org/x/net/html"
+	"golang.org/x/net/html/atom"
 	"io"
+	"strconv"
+	"strings"
 
 	"github.com/a-h/templ"
 )
 
-func prepareItem(ctx context.Context, p Props, v view, item itemPlan) (templ.Component, bool, error) {
+func controlAttrs(v view, item itemPlan) templ.Attributes {
+	var label string
+	switch item.Type {
+	case "page":
+		label = strings.TrimSpace(v.Locale["page"] + " " + item.Page)
+	case "prev", "next":
+		label = v.Locale[item.Type+"_page"]
+	default:
+		suffix := "_5"
+		if v.ShowLessItems {
+			suffix = "_3"
+		}
+		label = v.Locale[strings.TrimPrefix(item.Type, "jump-")+suffix]
+	}
+	attrs := templ.Attributes{"aria-label": label, "tabindex": strconv.Itoa(item.TabIndex)}
+	if item.Active {
+		attrs["aria-current"] = "page"
+	}
+	if item.ControlDisabled {
+		attrs["aria-disabled"] = "true"
+	}
+	return attrs
+}
+
+type itemBody struct {
+	templ.Component
+	delegated bool
+}
+
+func prepareItem(ctx context.Context, p Props, v view, item itemPlan) (itemBody, bool, error) {
 	number, err := itemNumber(item.Page)
 	if err != nil {
-		return nil, false, err
+		return itemBody{}, false, err
 	}
-	attributes := templ.Attributes{}
+	attributes := controlAttrs(v, item)
+	attributes["role"] = "button"
+	attributes["data-antgo-pagination-control"] = item.Type
+	attributes["data-antgo-pagination-owner"] = v.ID
 	if item.Type == "prev" || item.Type == "next" {
-		attributes["disabled"] = item.ButtonDisabled
-		attributes["data-antgo-pagination-control"] = item.Type
-		attributes["data-antgo-pagination-owner"] = v.ID
+		attributes["disabled"] = item.ControlDisabled
 	}
 	adopted := false
 	original := content.View(templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
@@ -37,23 +72,91 @@ func prepareItem(ctx context.Context, p Props, v view, item itemPlan) (templ.Com
 	if p.renderer != nil && p.renderer.config.ItemRender != nil {
 		node, err = p.renderer.config.ItemRender(ctx, ItemRenderInfo{Page: number, Type: ItemType(item.Type), Original: original, Attributes: attributes})
 		if err != nil {
-			return nil, false, err
+			return itemBody{}, false, err
 		}
 	} else if p.ItemRender != nil {
 		node = p.ItemRender(ItemRenderInfo{Page: number, Type: ItemType(item.Type), Original: original, Attributes: attributes})
 	}
 	if err = node.Validate(); err != nil {
-		return nil, false, err
+		return itemBody{}, false, err
 	}
-	if !node.Truthy() {
-		return templ.NopComponent, false, nil
+	if !node.Renderable() || item.Type == "page" && !node.Truthy() {
+		return itemBody{Component: templ.NopComponent}, false, nil
 	}
-	body, err := capture(ctx, node)
-	return body, true, err
+	var body bytes.Buffer
+	if err := contents.Render(node, nil).Render(ctx, &body); err != nil {
+		return itemBody{}, false, err
+	}
+	markup := body.String()
+	if strings.Contains(markup, `data-antgo-pagination-control="`+item.Type+`"`) {
+		return itemBody{Component: raw(markup)}, true, nil
+	}
+	// A native item renderer can receive control semantics directly. For text,
+	// fragments or other component roots PaginationItem delegates to the li.
+	nodes, err := html.ParseFragment(strings.NewReader(markup), &html.Node{Type: html.ElementNode, Data: "li", DataAtom: atom.Li})
+	if err != nil {
+		return itemBody{}, false, err
+	}
+	if len(nodes) != 1 || nodes[0].Type != html.ElementNode || nodes[0].Namespace != "" {
+		return itemBody{Component: raw(markup), delegated: true}, true, nil
+	}
+	root := nodes[0]
+	for _, attr := range root.Attr {
+		if attr.Key == "data-antgo-component" {
+			return itemBody{Component: raw(markup), delegated: true}, true, nil
+		}
+	}
+	mergeControl(root, attributes, item.ControlDisabled)
+	body.Reset()
+	if err = html.Render(&body, root); err != nil {
+		return itemBody{}, false, err
+	}
+	return itemBody{Component: raw(body.String())}, true, nil
 }
+
+func mergeControl(root *html.Node, attrs templ.Attributes, disabled bool) {
+	existing := map[string]bool{}
+	for _, attr := range root.Attr {
+		existing[attr.Key] = true
+	}
+	if existing["href"] {
+		delete(attrs, "role")
+	}
+	if existing["aria-label"] {
+		delete(attrs, "aria-label")
+	}
+	if existing["disabled"] {
+		attrs["aria-disabled"] = "true"
+		attrs["tabindex"] = "-1"
+		attrs["data-antgo-pagination-disabled"] = ""
+	}
+	if root.Data == "button" {
+		if !existing["type"] {
+			attrs["type"] = "button"
+		}
+		attrs["disabled"] = existing["disabled"] || disabled
+	} else {
+		delete(attrs, "disabled")
+	}
+	keep := root.Attr[:0]
+	for _, attr := range root.Attr {
+		_, replaced := attrs[attr.Key]
+		if !replaced && attr.Key != "aria-current" && attr.Key != "aria-disabled" && attr.Key != "role" {
+			keep = append(keep, attr)
+		}
+	}
+	root.Attr = keep
+	for _, key := range []string{"data-antgo-pagination-control", "data-antgo-pagination-owner", "data-antgo-pagination-disabled", "role", "aria-label", "aria-current", "aria-disabled", "tabindex", "type", "disabled"} {
+		if val, ok := attrs[key]; ok && val != false {
+			root.Attr = append(root.Attr, html.Attribute{Key: key, Val: fmt.Sprint(val)})
+		}
+	}
+}
+
 func defaultItem(p Props, v view, item itemPlan, attributes templ.Attributes) templ.Component {
 	if item.Type == "page" {
-		return element.HTML("a")(templ.Attributes{"rel": "nofollow"}, contents.Render(content.Text(item.Page), nil))
+		attributes["rel"] = "nofollow"
+		return element.HTML("a")(attributes, contents.Render(content.Text(item.Page), nil))
 	}
 	var custom content.Node
 	switch item.Type {
@@ -67,7 +170,7 @@ func defaultItem(p Props, v view, item itemPlan, attributes templ.Attributes) te
 		custom = p.JumpNextIcon
 	}
 	if custom.IsSet() {
-		if custom.Truthy() {
+		if custom.Renderable() {
 			return contents.Render(custom, nil)
 		}
 		attrs := templ.Attributes{"type": "button", "class": v.Prefix + "-item-link", "aria-label": map[string]string{"prev": "prev page", "next": "next page", "jump-prev": "prev page", "jump-next": "next page"}[item.Type]}
@@ -105,7 +208,8 @@ func defaultItem(p Props, v view, item itemPlan, attributes templ.Attributes) te
 			name = "double-left"
 		}
 	}
-	return element.HTML("a")(templ.Attributes{"class": v.Prefix + "-item-link"}, element.HTML("div")(templ.Attributes{"class": v.Prefix + "-item-container"}, render.Group(icons.Builtin(name, templ.Attributes{"class": v.Prefix + "-item-link-icon"}), element.HTML("span")(templ.Attributes{"class": v.Prefix + "-item-ellipsis"}, icons.Builtin("ellipsis", nil)))))
+	attributes["class"] = v.Prefix + "-item-link"
+	return element.HTML("a")(attributes, element.HTML("div")(templ.Attributes{"class": v.Prefix + "-item-container"}, render.Group(icons.Builtin(name, templ.Attributes{"class": v.Prefix + "-item-link-icon"}), element.HTML("span")(templ.Attributes{"class": v.Prefix + "-item-ellipsis"}, icons.Builtin("ellipsis", nil)))))
 }
 func itemClass(prefix string, state protocol.SemanticState, item itemPlan) string {
 	if item.Type == "page" {
@@ -116,38 +220,18 @@ func itemClass(prefix string, state protocol.SemanticState, item itemPlan) strin
 	}
 	return templ.Classes(prefix+"-"+item.Type, state.ClassNames["item"], templ.KV(prefix+"-disabled", item.Disabled)).String()
 }
-func itemAttributes(p Props, v view, item itemPlan) templ.Attributes {
+func itemAttributes(p Props, v view, item itemPlan, delegated bool) templ.Attributes {
 	attrs := templ.Attributes{"data-antgo-pagination-slot": item.Key, "data-antgo-pagination-kind": item.Type, "data-antgo-pagination-page": item.Page, "data-antgo-pagination-owner": v.ID}
-	if item.Type == "page" {
-		attrs["tabindex"] = "0"
-		if p.ShowTitle.Or(true) {
-			attrs["title"] = item.Page
+	if delegated {
+		for k, val := range controlAttrs(v, item) {
+			attrs[k] = val
 		}
-		attrs["data-antgo-semantic-part"], attrs["data-antgo-semantic-part-owner"] = "item", v.ID
-		return attrs
 	}
-	if item.Type == "prev" || item.Type == "next" {
-		if item.TabIndex != nil {
-			attrs["tabindex"] = "0"
-		}
-		attrs["aria-disabled"] = fmt.Sprint(item.Disabled)
-		if p.ShowTitle.Or(true) {
-			attrs["title"] = v.Locale[item.Type+"_page"]
-		}
-		attrs["data-antgo-semantic-part"], attrs["data-antgo-semantic-part-owner"] = "item", v.ID
-		return attrs
+	if item.Type == "page" && p.ShowTitle.Or(true) {
+		attrs["title"] = item.Page
 	}
-	attrs["tabindex"] = "0"
-	if p.ShowTitle.Or(true) {
-		suffix := "5"
-		if p.ShowLessItems {
-			suffix = "3"
-		}
-		direction := "prev"
-		if item.Type == "jump-next" {
-			direction = "next"
-		}
-		attrs["title"] = v.Locale[direction+"_"+suffix]
+	if item.Type == "page" || item.Type == "prev" || item.Type == "next" {
+		attrs["data-antgo-semantic-part"], attrs["data-antgo-semantic-part-owner"] = "item", v.ID
 	}
 	return attrs
 }

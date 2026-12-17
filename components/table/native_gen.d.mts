@@ -39,7 +39,7 @@ export interface RowSelection {
 export interface Expandable {
  expandedRowKeys?:Key[]|null;defaultExpandedRowKeys?:Key[]|null;defaultExpandAllRows?:boolean;
  expandedRowRender?:boolean;rowExpandable?:(row:Row)=>boolean;expandRowByClick?:boolean;
- showExpandColumn?:boolean;expandIconColumnIndex?:number;indentSize?:number;
+ showExpandColumn?:boolean;showExpandAll?:boolean;expandIconColumnIndex?:number;indentSize?:number;
  columnWidth?:number|string;fixed?:boolean|"left"|"right"|"start"|"end";forceRender?:boolean;
 }
 export interface Metrics {widths?:(number|undefined)[];componentWidth?:number;scrollbarSize?:number;scrollLeft?:number;scrollWidth?:number;clientWidth?:number;}
@@ -108,20 +108,20 @@ export interface LayoutColumn {key?:Key;fixed?:Column["fixed"];width?:number|str
 export interface Plan {
  columnTree:LayoutColumn[];
  sortedRows:Row[];filteredRows:Row[];pageRows:Row[];flatRows:FlatRow[];
- expansion:{type:false|"row"|"nest";keys:Key[];expandRowByClick:boolean;indentSize:number};
+ expansion:{all?:ExpandIconPlan & {expandable:boolean};type:false|"row"|"nest";keys:Key[];expandRowByClick:boolean;indentSize:number};
  leafColumns:LeafColumn[];headerRows:HeaderCell[][];
  sortStates:SortState[];filters:Record<string,FilterKey[]|null>;filterStates:FilterState[];
  sorter:SorterInfo|SorterInfo[];
  pagination:{enabled:boolean;current?:number;pageSize?:number;total?:number;param:Record<string,JSONValue>};
  selection?:SelectionPlan;filterDropdowns:FilterDropdownPlan[];
 }
-export type Action={type:"expand";key:Key}|{type:"rowClick";key:Key}|{type:"sync"}|{type:"sort";key:Key}|{type:"paginate";current:number;pageSize?:number}|
+export type Action={type:"expandAll"}|{type:"expand";key:Key}|{type:"rowClick";key:Key}|{type:"sync"}|{type:"sort";key:Key}|{type:"paginate";current:number;pageSize?:number;recommendPage?:number}|
  {type:"filterOpen";key:Key;open:boolean}|{type:"filterKeys";key:Key;keys:Key[]}|
  {type:"filterSearch";key:Key;search:string}|{type:"filterConfirm";key:Key;closeDropdown?:boolean}|
  {type:"filterReset";key:Key;confirm?:boolean;closeDropdown?:boolean}|{type:"filterClose";key:Key}|{type:"filterTreeCheck";key:Key;keys:Key[]|{checked:Key[];halfChecked:Key[]};nodeKey:Key;checked:boolean}|{type:"filterCheckAll";key:Key;checked:boolean}|{type:"filterMenuOpen";key:Key;keys:Key[]}|
  {type:"selectRow";key:Key;shiftKey?:boolean;nativeEvent?:unknown}|{type:"selectAll"}|{type:"selection";key:Key};
-export type Event={type:"expand";expanded:boolean;row:RowRef}|{type:"expandedRowsChange";keys:Key[]}|{type:"change";pagination:Record<string,JSONValue>;filters:Record<string,FilterKey[]|null>;sorter:SorterInfo|SorterInfo[];extra:{action:"sort"|"filter"|"paginate";currentDataSource:Row[]}}|
- {type:"paginationChange";current:number;pageSize?:number}|
+export type Event={type:"expandAll";expanded:boolean}|{type:"expand";expanded:boolean;row:RowRef}|{type:"expandedRowsChange";keys:Key[]}|{type:"change";pagination:Record<string,JSONValue>;filters:Record<string,FilterKey[]|null>;sorter:SorterInfo|SorterInfo[];extra:{action:"sort"|"filter"|"paginate";currentDataSource:Row[]}}|
+ {type:"paginationChange";current:number;pageSize?:number;recommendPage?:number}|
  {type:"selectionChange";keys:Key[];rows:RowRef[];method:"single"|"all"|"invert"|"none"|"multiple"}|
  {type:"select";row:RowRef;selected:boolean;rows:RowRef[];shiftKey:boolean;nativeEvent:unknown}|
  {type:"selectAll"|"selectMultiple";selected:boolean;rows:RowRef[];changeRows:RowRef[]}|

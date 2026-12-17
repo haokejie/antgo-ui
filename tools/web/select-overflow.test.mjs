@@ -58,7 +58,7 @@ async function sourceFile(relative) {
 // only supply their closure inputs and React setters; no fit algorithm is copied.
 before(async () => {
   assert.equal(require("@rc-component/overflow/package.json").version, "1.0.1");
-  assert.equal(require("@rc-component/select/package.json").version, "1.10.1");
+  assert.equal(require("@rc-component/select/package.json").version, "1.12.1");
   const source = await sourceFile("Overflow");
   const text = (name) => declaration(source, name).getText(source);
   nativeData = new Function(

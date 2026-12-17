@@ -38,3 +38,24 @@ func TestNumberFormattingMatchesPinnedFixtures(t *testing.T) {
 		}
 	}
 }
+
+func TestPlainNumbersPreserveStringInput(t *testing.T) {
+	for _, tc := range []struct {
+		value            any
+		precision        float64
+		integer, decimal string
+	}{
+		{1.23e-7, 9, "0", ".000000123"},
+		{-1e21, 2, "-1,000,000,000,000,000,000,000", ".00"},
+		{1e-8, 5, "0", ".00000"},
+	} {
+		got, err := formatNumber(valueText(tc.value), ".", ",", option.Some(tc.precision))
+		if err != nil || !got.Numeric || got.Integer != tc.integer || got.Decimal != tc.decimal {
+			t.Fatalf("value %v: %+v (%v)", tc.value, got, err)
+		}
+	}
+	raw, err := formatNumber(valueText("1e21"), ".", ",", option.Some(2.0))
+	if err != nil || raw.Numeric || raw.Raw != "1e21" {
+		t.Fatalf("exponential string was reformatted: %+v (%v)", raw, err)
+	}
+}

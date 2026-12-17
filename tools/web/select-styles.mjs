@@ -10,8 +10,8 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/select/package.json").version, "1.10.1");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/select/package.json").version, "1.12.1");
 const cache = createCache();
 renderToString(
   React.createElement(
@@ -54,7 +54,7 @@ component = component.replace(
 );
 assert.ok(!component.includes(hash), "hash references must not escape the selector substitution");
 const document = {
-  source: "antd@6.6.7 components/select/style; @rc-component/select@1.10.1",
+  source: "antd@6.7.4 components/select/style; @rc-component/select@1.12.1",
   component,
 };
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");

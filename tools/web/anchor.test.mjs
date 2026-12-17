@@ -10,7 +10,7 @@ import { build } from "esbuild";
 
 const require = createRequire(import.meta.url),
   ts = require("typescript-ast");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const temporary = await mkdtemp(path.join(os.tmpdir(), "antgo-anchor-"));
 const target = path.join(temporary, "geometry.mjs");
 await build({

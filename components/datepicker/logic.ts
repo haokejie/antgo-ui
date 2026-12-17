@@ -609,6 +609,8 @@ export function prepare(arg: {
     state: s,
     clearVisible: ui.showClear,
     showNow: ui.popupShowNow,
+    nowDisabled: ui.nowDisabled,
+    okDisabled: ui.okDisabled,
     css: stylePlan(arg.id, c).css,
   };
 }

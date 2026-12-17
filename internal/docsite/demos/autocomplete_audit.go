@@ -77,7 +77,7 @@ func AutoCompleteAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 		case "legacy":
 			children = append(children, autocompletePartsAudit())
 		case "free":
-			for _, id := range []string{"ac-free", "ac-filtered", "ac-controlled", "ac-isolated", "ac-object", "ac-empty", "ac-empty-content"} {
+			for _, id := range []string{"ac-free", "ac-filtered", "ac-controlled", "ac-isolated", "ac-object", "ac-empty", "ac-empty-content", "ac-provider-clear"} {
 				p, err := autocompleteAuditProps(mux, app, profile, id)
 				if err != nil {
 					return nil, err
@@ -89,7 +89,7 @@ func AutoCompleteAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 					p.ShowSearch = autocomplete.SearchConfig{FilterOption: expr.Call("includes", expr.Lower(expr.String(expr.Get(expr.Get(expr.Value(), expr.Literal("option")), expr.Literal("label")))), expr.Lower(expr.Get(expr.Value(), expr.Literal("inputValue"))))}
 				case "ac-controlled":
 					p.Value = option.Some(autocompleteNormalString("held"))
-				case "ac-isolated":
+				case "ac-isolated", "ac-provider-clear":
 					p.DefaultValue = option.Some(autocompleteNormalString("Alpha"))
 				case "ac-object":
 					p.DefaultValue, p.AllowClear = option.Some(autocompleteNormalString("Alpha")), autocomplete.ClearOptions{}
@@ -99,7 +99,11 @@ func AutoCompleteAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 						p.NotFoundContent = content.Text("Nothing found")
 					}
 				}
-				children = append(children, autocompleteAuditWrap(id, autocomplete.New(p)))
+				node := autocomplete.New(p)
+				if id == "ac-provider-clear" {
+					node = config.Provider(config.Props{AutoComplete: &config.AutoCompleteConfig{AllowClear: config.SelectClearOptions{ClearIcon: content.Text("CLR"), Label: option.Some("Reset entry"), TabIndex: option.Some(-1)}}}, node)
+				}
+				children = append(children, autocompleteAuditWrap(id, node))
 			}
 			provider.Select = &config.SelectConfig{AllowClear: true}
 		case "keyboard":

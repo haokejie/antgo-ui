@@ -24,11 +24,13 @@ type Props[T any] struct {
 	Attrs                           templ.Attributes
 	Events                          event.DOMEvents
 	Items                           []T
-	// RowKey is a JSON field name or func(T) any returning a string or finite number.
-	RowKey     any
-	ItemRender func(context.Context, T, int) (content.Node, error)
-	Group      *Group[T]
-	Height     option.Value[float64]
+	// RowKey is a JSON field name, func(T) any or func(T, int) any. The index is the original item index.
+	RowKey       any
+	ItemRender   func(context.Context, T, int) (content.Node, error)
+	Group        *Group[T]
+	Height       option.Value[float64]
+	ScrollWidth  option.Value[float64]
+	RowHoverable option.Value[bool]
 	// Virtual defaults to the Provider setting, then false.
 	Virtual         option.Value[bool]
 	Sticky          bool

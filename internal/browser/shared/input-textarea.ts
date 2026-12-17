@@ -1,4 +1,4 @@
-// Adapted from pinned @rc-component/input 1.3.1 ResizableTextArea and
+// Adapted from pinned @rc-component/input 1.4.2 ResizableTextArea and
 // calculateNodeHeight (MIT). The latter credits react-textarea-autosize.
 import type { InputConfig, JSONValue, SemanticState } from "../generated/protocol";
 import type { ComponentContext } from "../runtime/lifecycle";

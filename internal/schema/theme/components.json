@@ -171,7 +171,7 @@
       ":where([data-antgo-alert-native])"
     ],
     "union": [
-      "borderRadius",
+      "containerBorderRadius",
       "defaultPadding",
       "withDescriptionPadding",
       "withDescriptionIconSize"

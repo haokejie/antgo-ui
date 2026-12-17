@@ -560,6 +560,8 @@ export const mount: Mount = (root, context) =>
           trigger = active instanceof HTMLElement ? active : null;
           triggerBookmark = captureFocusBookmark();
         }
+        // Keep the portal alive for leave, even if enter has not finished.
+        animatedVisible = true;
         ever = true;
         focusPending = true;
       }

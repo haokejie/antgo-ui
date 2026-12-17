@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 dc3a92dc components/input-number/style/token.ts, MIT.
+// Ant Design 6.7.4 f7d669e0 components/input-number/style/token.ts, MIT.
 import { FastColor } from '@ant-design/fast-color';
 import { initComponentToken } from './input';
 

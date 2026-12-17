@@ -390,20 +390,14 @@ func checked(value, half bool) string {
 	}
 	return strconv.FormatBool(value)
 }
-func (r rowRenderer) switcherPrefix() string {
-	if hasTreeSelectParent(r.wire.Parent) {
-		return r.wire.Parent.Source.HookTreePrefix
-	}
-	return r.v.Prefix
-}
 func (r rowRenderer) switcherClass() string {
 	if r.wire.ShowLine {
-		return r.switcherPrefix() + "-switcher-line-icon"
+		return r.v.Prefix + "-switcher-line-icon"
 	}
-	return r.switcherPrefix() + "-switcher-icon"
+	return r.v.Prefix + "-switcher-icon"
 }
 func (r rowRenderer) switcher(v nodeView, p preparedNode, role func(string, content.Node, string) templ.Component) (templ.Component, bool) {
-	prefix := r.switcherPrefix()
+	prefix := r.v.Prefix
 	// rc-tree gives a truthy per-node switcher directly to its wrapper; Antd's global renderer is bypassed.
 	if computedTruthy(r.wire.Nodes[v.Index].Data.Object.Fields["switcherIcon"]) {
 		return role("switcher", p.Switcher, ""), false

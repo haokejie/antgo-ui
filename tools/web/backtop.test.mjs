@@ -12,8 +12,8 @@ const require = createRequire(import.meta.url),
   React = require("react"),
   { renderToStaticMarkup } = require("react-dom/server"),
   { BackTop, ConfigProvider } = require("antd");
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/motion/package.json").version, "1.3.3");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/motion/package.json").version, "1.4.0");
 const temporary = await mkdtemp(path.join(os.tmpdir(), "antgo-backtop-"));
 const output = path.join(temporary, "motion.mjs");
 await build({

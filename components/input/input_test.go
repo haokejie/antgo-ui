@@ -54,7 +54,7 @@ func TestBareAndAffixPresenceUsesLogicalContentOnce(t *testing.T) {
 		clear  any
 		affix  bool
 	}{
-		{"undefined", nil, nil, false}, {"null", content.Null(), nil, false}, {"zero", content.Number(0), nil, false},
+		{"undefined", nil, nil, false}, {"null", content.Null(), nil, false}, {"zero", content.Number(0), nil, true},
 		{"false", content.Bool(false), nil, false}, {"empty", content.Text(""), nil, false},
 		{"true", content.Bool(true), nil, true}, {"fragment", content.View(antgo.Group()), nil, true},
 		{"clear-object", nil, input.ClearOptions{}, true}, {"clear-false", nil, false, false},
@@ -147,21 +147,21 @@ func TestBareRootStyleMergesAfterInputAndPreservesDeclarationOrder(t *testing.T)
 
 func TestProviderClearFallbackCountAndAutoComplete(t *testing.T) {
 	for _, tc := range []struct {
-		name            string
-		local           any
-		clear, disabled bool
-		icon            string
+		name  string
+		local any
+		clear bool
+		icon  string
 	}{
-		{"inherit", nil, true, true, "PROVIDER"}, {"false", false, false, false, ""}, {"true", true, true, true, "PROVIDER"},
-		{"override-disabled", input.ClearOptions{Disabled: option.Some(false)}, true, false, "PROVIDER"},
-		{"null-icon", input.ClearOptions{ClearIcon: content.Null()}, true, true, "✖"},
+		{"inherit", nil, false, ""}, {"false", false, false, ""}, {"true", true, false, ""},
+		{"override-disabled", input.ClearOptions{Disabled: option.Some(false)}, true, "PROVIDER"},
+		{"null-icon", input.ClearOptions{ClearIcon: content.Null(), Disabled: option.Some(false)}, true, "✖"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			s, wire, err := prepare(t, antgo.Options{}, config.Props{Input: &config.InputConfig{AllowClear: config.InputClearOptions{ClearIcon: content.Text("PROVIDER"), Disabled: option.Some(true)}, AutoComplete: option.Some("email")}}, input.New(input.Props{AllowClear: tc.local, ShowCount: true, MaxLength: option.Some(3), DefaultValue: option.Some("A😀B")}))
 			if err != nil {
 				t.Fatal(err)
 			}
-			if wire.AllowClear != tc.clear || wire.ClearDisabled != tc.disabled || !strings.Contains(s, `autocomplete="email"`) || !strings.Contains(s, `>4 / 3</span>`) {
+			if wire.AllowClear != tc.clear || strings.Contains(s, `data-antgo-part="input-clear-icon"`) != tc.clear || !strings.Contains(s, `autocomplete="email"`) || !strings.Contains(s, `>4 / 3</span>`) {
 				t.Fatal(s)
 			}
 			if tc.icon != "" && !strings.Contains(s, ">"+tc.icon+"</button>") {
@@ -260,6 +260,28 @@ func TestEventBindingsHaveNativeOwnerAndSnapshotOptions(t *testing.T) {
 	for _, p := range []input.Props{{PressEnterOptions: input.PressEnterOptions{PreventDefault: true}}, {Events: event.DOMEvents{{Type: event.KeyDown}}}, {Events: event.DOMEvents{{Type: event.KeyDown, Binding: event.Do[event.DOMEvent](input.NewRef("target").Focus()), Passive: true, PreventDefault: true}}}} {
 		if _, _, err := prepare(t, antgo.Options{}, config.Props{}, input.New(p)); err == nil {
 			t.Fatal("invalid events accepted")
+		}
+	}
+}
+
+func TestClearOptionsMergeAccessibleNameAndTabOrderIndependently(t *testing.T) {
+	root := config.Props{Input: &config.InputConfig{AllowClear: config.InputClearOptions{
+		TabIndex: option.Some(-1), Label: option.Some("Remove email"),
+	}}}
+	for _, tc := range []struct {
+		local      input.ClearOptions
+		tab, label string
+	}{
+		{input.ClearOptions{TabIndex: option.Some(0)}, "0", "Remove email"},
+		{input.ClearOptions{Label: option.Some("Clear address")}, "-1", "Clear address"},
+	} {
+		s, _, err := prepare(t, antgo.Options{}, root, input.New(input.Props{AllowClear: tc.local, DefaultValue: option.Some("a")}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		clear := regexp.MustCompile(`<button [^>]*data-antgo-part="input-clear-icon"[^>]*>`).FindString(s)
+		if !strings.Contains(clear, `tabindex="`+tc.tab+`"`) || !strings.Contains(clear, `aria-label="`+tc.label+`"`) {
+			t.Fatalf("clear button = %q", clear)
 		}
 	}
 }

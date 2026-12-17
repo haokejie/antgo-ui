@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 assert.equal(require("@rc-component/dialog/package.json").version, "1.10.0");
 const output = await build({
   entryPoints: [fileURLToPath(new URL("../../components/modal/logic.ts", import.meta.url))],

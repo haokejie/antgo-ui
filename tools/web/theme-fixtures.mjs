@@ -9,7 +9,7 @@ import { compute } from "../../internal/browser/generated/theme.mjs";
 const require = createRequire(import.meta.url);
 const upstream = require("antd/lib/theme").default;
 const pkg = require("antd/package.json");
-assert.equal(pkg.version, "6.6.7");
+assert.equal(pkg.version, "6.7.4");
 const algorithms = {
   default: upstream.defaultAlgorithm,
   dark: upstream.darkAlgorithm,
@@ -149,7 +149,7 @@ for (const test of cases) {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 await mkdir(path.join(root, "internal/themeengine/testdata"), { recursive: true });
 const fixture = {
-  upstream: "antd@6.6.7",
+  upstream: "antd@6.7.4",
   colors: require("@ant-design/colors/package.json").version,
   fastColor: require("@ant-design/fast-color/package.json").version,
   cases,

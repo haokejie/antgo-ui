@@ -9,7 +9,7 @@ import { build } from "esbuild";
 
 const require = createRequire(import.meta.url);
 const native = require("antd/lib/statistic/utils");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const temporary = await mkdtemp(path.join(os.tmpdir(), "antgo-statistic-"));
 const target = path.join(temporary, "time.mjs");
 await build({

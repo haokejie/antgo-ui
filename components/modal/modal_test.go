@@ -64,7 +64,7 @@ func TestGoOriginsAndFooterFactoriesRenderRealContentOnce(t *testing.T) {
 	// the component variable class (Modal.tsx rootClassName).
 	portal := regexp.MustCompile(`<div class="([^"]*)" data-antgo-modal-portal="modal-once"`).FindStringSubmatch(out)
 	if len(portal) != 2 || !slices.Equal(strings.Fields(portal[1]), []string{
-		"ant-modal-root", "css-dev-only-do-not-override-eofgey", "css-var-root", "ant-modal-css-var",
+		"ant-modal-root", "css-dev-only-do-not-override-13xtzji", "css-var-root", "ant-modal-css-var",
 	}) || !strings.Contains(out, `data-antgo-modal-action="ok"`) || !strings.Contains(out, `data-antgo-modal-action="cancel"`) {
 		t.Fatalf("missing actual source nodes: portal=%q actions=%q", regexp.MustCompile(`<div class="[^"]*" data-antgo-modal-portal[^>]*>`).FindString(out), regexp.MustCompile(`data-antgo-modal-action[^>]*`).FindAllString(out, -1))
 	}

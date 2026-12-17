@@ -9,6 +9,7 @@ import (
 
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
+	"github.com/haokejie/antgo-ui/semantic"
 )
 
 type ColorStop struct {
@@ -83,4 +84,41 @@ func beamCount(value float64) (int, error) {
 		return 0, fmt.Errorf("borderbeam: Count exceeds a representable array length")
 	}
 	return int(value), nil
+}
+
+// An explicit empty gradient restores the theme, even if the group has a color.
+func applyItem(variables semantic.Style, prefix string, item Item) (*string, error) {
+	if item.Color != nil {
+		gradient, ok, err := beamGradient(item.Color)
+		if err != nil {
+			return nil, err
+		}
+		if ok {
+			variables[prefix+"beam-gradient"] = gradient
+		} else {
+			delete(variables, prefix+"beam-gradient")
+		}
+	}
+	width, present, err := semanticstyles.Scalar(item.LineWidth, "px")
+	if err != nil {
+		return nil, err
+	}
+	if present {
+		variables[prefix+"line-width"] = width
+	}
+	size, present, err := semanticstyles.Scalar(item.Size, "px")
+	if err != nil {
+		return nil, err
+	}
+	if present {
+		variables[prefix+"size"] = size
+	}
+	inset, err := insetValue(item.Outset)
+	if err != nil {
+		return nil, err
+	}
+	if inset != nil {
+		variables[prefix+"inset-offset"] = *inset
+	}
+	return inset, nil
 }

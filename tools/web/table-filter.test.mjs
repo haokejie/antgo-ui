@@ -7,8 +7,8 @@ import { native as table } from "./table-native.mjs";
 
 const require = createRequire(import.meta.url);
 const antd = path.dirname(require.resolve("antd/package.json"));
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/table/package.json").version, "1.11.1");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/table/package.json").version, "1.12.1");
 const realReact = require("react");
 const leaf = Object.fromEntries(
   [
@@ -279,7 +279,7 @@ function find(value, type) {
   return [...(value.type === type ? [value] : []), ...find(value.children, type)];
 }
 
-test("FilterDropdown original menu VNodes, trimmed search, inert menu/empty, and single choice", () => {
+test("FilterDropdown original menu VNodes, raw custom search, inert menu/empty, and single choice", () => {
   const seen = [],
     column = {
       key: "name",
@@ -313,7 +313,7 @@ test("FilterDropdown original menu VNodes, trimmed search, inert menu/empty, and
   assert.equal(plan.menuTemplate.props.items.length, 2);
   assert.equal(plan.emptyTemplate.type, "Empty");
   assert.ok(seen.length > 0);
-  assert.ok(seen.every(([value]) => value === "al"));
+  assert.ok(seen.every(([value]) => value === "  AL  "));
   assert.strictEqual(seen[0][1], filters[0]);
   state = table.transition(
     state,

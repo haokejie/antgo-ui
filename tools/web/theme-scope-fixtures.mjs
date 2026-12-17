@@ -13,7 +13,7 @@ const { ConfigProvider, theme } = require("antd");
 const useToken = require("antd/lib/theme/useToken").default;
 const getDefault = require("@ant-design/cssinjs-utils/lib/util/getDefaultComponentToken").default;
 const getComponent = require("@ant-design/cssinjs-utils/lib/util/getComponentToken").default;
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 async function nativePreparer(component) {
   const sourcePath = require.resolve(`antd/lib/${component}/style/index`);
   const tree = ts.createSourceFile(
@@ -247,7 +247,7 @@ for (const test of cases) {
   };
 }
 const target = new URL("../../internal/themeengine/testdata/scopes.json", import.meta.url);
-const fixture = { upstream: "antd@6.6.7", cases };
+const fixture = { upstream: "antd@6.7.4", cases };
 if (process.argv.includes("--update"))
   await writeFile(target, `${JSON.stringify(fixture, null, 2)}\n`);
 else assert.deepEqual(JSON.parse(await readFile(target, "utf8")), fixture);

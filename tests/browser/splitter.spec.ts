@@ -21,7 +21,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -30,10 +30,10 @@ function nativeBundle() {
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),
       contents: `
-import React from'react';import{createRoot}from'react-dom/client';import{flushSync}from'react-dom';import{ConfigProvider,Splitter,Input}from'antd';
+import React from'react';import{createRoot}from'react-dom/client';import{flushSync}from'react-dom';import{ConfigProvider,Splitter,Input}from'antd';import zhCN from'antd/locale/zh_CN';
 const h=React.createElement,events=[];let reset,refresh;const log=(name,data)=>events.push({name,data:structuredClone(data)});
 function View({profile}){const[sizes,setSizes]=React.useState([200,440]),[updated,setUpdated]=React.useState(false);reset=()=>setSizes([180,460]);refresh=()=>setUpdated(true);
-const provider={theme:{hashed:false,cssVar:{prefix:'ant',key:'splitter-audit'}},splitter:{className:'splitter-provider',style:{letterSpacing:'0.2px'},classNames:{panel:'splitter-provider-panel'},styles:{panel:{backgroundColor:'rgb(248, 249, 250)'}}}};
+const provider={locale:zhCN,theme:{hashed:false,cssVar:{prefix:'ant',key:'splitter-audit'}},splitter:{className:'splitter-provider',style:{letterSpacing:'0.2px'},classNames:{panel:'splitter-provider-panel'},styles:{panel:{backgroundColor:'rgb(248, 249, 250)'}}}};
 const p={style:{width:'640px',height:updated?'260px':'240px'},classNames:{root:'splitter-local-root',dragger:{default:'splitter-local-dragger',active:'splitter-local-active'}},styles:{panel:{padding:'12px'},dragger:{default:{backgroundColor:'rgb(230, 232, 235)'},active:{backgroundColor:'rgb(120, 160, 220)'}}},onResizeStart:v=>log('start',v),onResize:v=>{log('resize',v);if(profile==='model')setSizes(v);},onResizeEnd:v=>log('end',v),onCollapse:(collapsed,sizes)=>log('collapse',{collapsed,sizes}),onDraggerDoubleClick:i=>log('double',i)};let panels;
 const input=(id,initial)=>h(Input,{id,defaultValue:initial,style:{width:'140px'}});
 if(profile==='basic'){provider.direction='rtl';panels=[h(Splitter.Panel,{key:'a',defaultSize:'25%',min:80,max:'50%'},'First'),h(Splitter.Panel,{key:'b',defaultSize:'50%',min:120,max:'65%'},'Second'),h(Splitter.Panel,{key:'c',min:64},'Third')];}
@@ -229,7 +229,8 @@ async function inspect(page: Page) {
         (direction === "start" || direction === "end") &&
         button?.dataset.antgoSplitterOwner === root.id &&
         button.getAttribute("role") === "button" &&
-        button.getAttribute("aria-label") === `Toggle ${direction} panel` &&
+        button.getAttribute("aria-label") ===
+          (direction === "start" ? "切换起始面板" : "切换结束面板") &&
         bar?.dataset.antgoSplitterOwner === root.id &&
         bar.parentElement === root &&
         /^(0|[1-9][0-9]*)$/.test(bar.dataset.antgoSplitterBar ?? "") &&
@@ -476,26 +477,22 @@ test("Splitter collapse Enter and Space preserve kept content and reset destroye
     await side.locator("#splitter-kept").fill("kept draft");
     await side.locator("#splitter-destroyed").fill("destroyed draft");
     await remember(side, ["splitter-kept", "splitter-destroyed"]);
-    await root(side)
-      .getByRole("button", { name: "Toggle start panel", exact: true })
-      .press("Enter");
+    await root(side).getByRole("button", { name: "切换起始面板", exact: true }).press("Enter");
   }
   await compare(page, oracle, "collapse-kept");
   for (const side of [page, oracle]) {
     expect(await retained(side, "splitter-kept")).toBe(true);
-    await root(side).getByRole("button", { name: "Toggle end panel", exact: true }).press("Space");
+    await root(side).getByRole("button", { name: "切换结束面板", exact: true }).press("Space");
   }
   await compare(page, oracle, "expanded-kept");
   for (const side of [page, oracle]) {
     await expect(side.locator("#splitter-kept")).toHaveValue("kept draft");
-    await root(side).getByRole("button", { name: "Toggle end panel", exact: true }).press("Enter");
+    await root(side).getByRole("button", { name: "切换结束面板", exact: true }).press("Enter");
     await expect(side.locator("#splitter-destroyed")).toHaveCount(0);
   }
   await compare(page, oracle, "collapse-destroyed");
   for (const side of [page, oracle])
-    await root(side)
-      .getByRole("button", { name: "Toggle start panel", exact: true })
-      .press("Space");
+    await root(side).getByRole("button", { name: "切换起始面板", exact: true }).press("Space");
   await compare(page, oracle, "expanded-destroyed");
   for (const side of [page, oracle]) {
     await expect(side.locator("#splitter-destroyed")).toHaveValue("destroyed");

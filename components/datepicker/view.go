@@ -56,19 +56,19 @@ type nativePanel struct {
 	}
 }
 type initialView struct {
-	ShowNow            bool
-	Panels             []nativePanel
-	Inputs             [2]nativeRangeInput
-	Panel              nativePanel
-	TimePanel          *nativeTimePanel
-	Text, Classes, CSS string
-	Size               int
-	State              protocol.SemanticState
-	ClearVisible       bool
-	Tags, TagItems     []nativeTag
-	TagRest            *string
-	TagRestHidden      bool
-	TagCSS             string
+	ShowNow, NowDisabled, OKDisabled bool
+	Panels                           []nativePanel
+	Inputs                           [2]nativeRangeInput
+	Panel                            nativePanel
+	TimePanel                        *nativeTimePanel
+	Text, Classes, CSS               string
+	Size                             int
+	State                            protocol.SemanticState
+	ClearVisible                     bool
+	Tags, TagItems                   []nativeTag
+	TagRest                          *string
+	TagRestHidden                    bool
+	TagCSS                           string
 }
 type nativeTag struct {
 	Key, ContentKey, Label     string
@@ -129,23 +129,23 @@ type headerCellView struct {
 	Key, Text, LabelMarker string
 }
 type panelView struct {
-	Navigation                 map[string]templ.Component
-	Component                  element.Renderer
-	PanelIndex                 int
-	Owner, Prefix, Type        string
-	ClassName                  string
-	State                      protocol.SemanticState
-	Actions                    []nativeHeaderAction
-	Views                      []nativeHeaderView
-	HeaderCells                []headerCellView
-	Rows                       []rowView
-	Footer, OK                 templ.Component
-	Presets                    []templ.Component
-	ShowNow, NeedConfirm, RTL  bool
-	Today, NowDisabled, OKText string
-	Time                       *timePanelView
-	TimeOnly                   bool
-	ShowTime                   bool
+	Navigation                map[string]templ.Component
+	Component                 element.Renderer
+	PanelIndex                int
+	Owner, Prefix, Type       string
+	ClassName                 string
+	State                     protocol.SemanticState
+	Actions                   []nativeHeaderAction
+	Views                     []nativeHeaderView
+	HeaderCells               []headerCellView
+	Rows                      []rowView
+	Footer, OK, NowButton     templ.Component
+	Presets                   []templ.Component
+	ShowNow, NeedConfirm, RTL bool
+
+	Time     *timePanelView
+	TimeOnly bool
+	ShowTime bool
 }
 type nativeRangeInput struct {
 	Text                                        string
@@ -154,6 +154,7 @@ type nativeRangeInput struct {
 }
 
 type view struct {
+	ClearTabIndex                                                                           *int
 	InputComponent                                                                          element.Renderer
 	Range                                                                                   bool
 	Separator                                                                               templ.Component

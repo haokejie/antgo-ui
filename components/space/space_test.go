@@ -120,7 +120,7 @@ func TestCompactNestedSizeAndItemBoundaries(t *testing.T) {
 			t.Fatal(needle, body)
 		}
 	}
-	if strings.Count(head, `data-antgo-shared-style="`+structuralstyles.IDWithIcon("compact", "ant-btn", "css-eofgey", "ant", "", "")+`"`) != 1 || strings.Count(head, `data-antgo-shared-style="`+structuralstyles.IDWithIcon("button", "ant-btn", "css-eofgey", "ant", "", "")+`"`) != 1 {
+	if strings.Count(head, `data-antgo-shared-style="`+structuralstyles.IDWithIcon("compact", "ant-btn", "css-13xtzji", "ant", "", "")+`"`) != 1 || strings.Count(head, `data-antgo-shared-style="`+structuralstyles.IDWithIcon("button", "ant-btn", "css-13xtzji", "ant", "", "")+`"`) != 1 {
 		t.Fatal(head)
 	}
 }
@@ -159,7 +159,7 @@ func TestButtonRootStyleWinsCompactHookAndAnchorDoesNotInstallIt(t *testing.T) {
 		t.Fatal(err, body, head)
 	}
 	_, head, err = prepare(t, antgo.Options{}, config.Props{}, space.Compact(space.CompactProps{}, button.New(button.Props{Href: "/safe"}, antgo.Text("anchor"))))
-	if err != nil || strings.Contains(head, `data-antgo-shared-style="`+structuralstyles.IDWithIcon("compact", "ant-btn", "css-eofgey", "ant", "", "")+`"`) || strings.Count(head, `data-antgo-shared-style="`+structuralstyles.IDWithIcon("button", "ant-btn", "css-eofgey", "ant", "", "")+`"`) != 1 {
+	if err != nil || strings.Contains(head, `data-antgo-shared-style="`+structuralstyles.IDWithIcon("compact", "ant-btn", "css-13xtzji", "ant", "", "")+`"`) || strings.Count(head, `data-antgo-shared-style="`+structuralstyles.IDWithIcon("button", "ant-btn", "css-13xtzji", "ant", "", "")+`"`) != 1 {
 		t.Fatal(err, head)
 	}
 }
@@ -175,7 +175,7 @@ func TestAddonOnlyUsesOwnPropsAndCompactContext(t *testing.T) {
 func TestInvalidBeforeChildrenAndNoMutation(t *testing.T) {
 	count := 0
 	child := templ.ComponentFunc(func(context.Context, io.Writer) error { count++; return nil })
-	for _, p := range []space.Props{{Size: "12"}, {Size: []int{1}}, {Vertical: option.Null[bool]()}, {Align: "stretch"}, {Attrs: templ.Attributes{"style": "color:red"}}, {Styles: semantic.Styles{"other": {"color": "red"}}}} {
+	for _, p := range []space.Props{{Size: "12"}, {Size: []int{1}}, {Vertical: option.Null[bool]()}, {Align: "invalid"}, {Attrs: templ.Attributes{"style": "color:red"}}, {Styles: semantic.Styles{"other": {"color": "red"}}}} {
 		_, _, err := prepare(t, antgo.Options{}, config.Props{}, space.New(p, child))
 		if err == nil || count != 0 {
 			t.Fatal(fmt.Sprint(p), err, count)

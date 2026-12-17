@@ -50,7 +50,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -409,11 +409,22 @@ test("AutoComplete @smoke free values, default filtering, clear isolation and em
     for (const side of [page, oracle]) {
       await expect(control(side, "ac-isolated").locator(".ant-select-clear")).toHaveCount(0);
       await expect(control(side, "ac-object").locator(".ant-select-clear")).toHaveCount(1);
+      const providerClear = control(side, "ac-provider-clear").getByRole("button", {
+        name: "Reset entry",
+      });
+      await expect(providerClear).toHaveText("CLR");
+      await expect(providerClear).toHaveAttribute("tabindex", "-1");
       await expect(input(side, "ac-empty")).toHaveAttribute("aria-expanded", "false");
       await expect(input(side, "ac-empty-content")).toHaveAttribute("aria-expanded", "true");
       await expect(
         (await popup(side, "ac-empty-content")).locator(".ant-select-item-empty"),
       ).toHaveText("Nothing found");
+    }
+    for (const side of [page, oracle]) {
+      await control(side, "ac-provider-clear")
+        .getByRole("button", { name: "Reset entry" })
+        .press("Enter");
+      await expect(input(side, "ac-provider-clear")).toHaveValue("");
     }
     await fill(page, oracle, "ac-free", "outside");
     for (const side of [page, oracle]) {

@@ -1,4 +1,4 @@
-// Ant Design6.6.7 components/result/style/index.ts, MIT.
+// Ant Design6.7.4 components/result/style/index.ts, MIT.
 export const prepareComponentToken=(token)=>({
  titleFontSize:token.fontSizeHeading3,
  subtitleFontSize:token.fontSize,

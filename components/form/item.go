@@ -559,11 +559,6 @@ func renderItem(props ItemProps, contentOnly bool, children ...templ.Component) 
 		if err = itemTemplate(view).Render(control.WithoutField(ctx), &output); err != nil {
 			return err
 		}
-		if !view.NoStyle {
-			if err = style.fallback(ctx); err != nil {
-				return err
-			}
-		}
 		if style.Consumer {
 			if err = configuration.TokenConsumerComment(ctx, w, "Form"); err != nil {
 				return err

@@ -406,7 +406,7 @@ export const mount: Mount = (root, context) =>
           .filter(Boolean)
           .join(" ");
       const clear = root.querySelector<HTMLElement>('[data-antgo-part="mentions-clear"]');
-      clear?.classList.toggle(`${prefix}-clear-icon-hidden`, disabled || c.clearDisabled || !v);
+      clear?.classList.toggle(`${prefix}-clear-icon-hidden`, disabled || !v);
       const scope = context.themes.graph.require(root.dataset.antgoTheme ?? "");
       if (!scope.result.effective.zeroRuntime)
         activateStructuralStyle(
@@ -766,7 +766,7 @@ export const mount: Mount = (root, context) =>
       "click",
       (event) =>
         run(() => {
-          if (disabled || c.clearDisabled || !value()) return;
+          if (disabled || !value()) return;
           setValue("");
           emit("clear", c.onClear, {});
           event.preventDefault();

@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/form/style/index.ts; prepareComponentToken.
+// Ant Design 6.7.4 components/form/style/index.ts; prepareComponentToken.
 export const prepareComponentToken: GetDefaultToken<'Form'> = (token) => ({
   labelRequiredMarkColor: token.colorError,
   labelColor: token.colorTextHeading,

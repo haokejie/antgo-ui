@@ -61,61 +61,22 @@ func slot(value any) (content.Node, error) {
 	return node, node.Validate()
 }
 
-func truthy(node content.Node) bool {
-	switch node.Kind() {
-	case "", "null":
-		return false
-	case "bool":
-		return node.BoolValue()
-	case "text":
-		return node.TextValue() != ""
-	case "number":
-		return node.NumberValue() != 0
-	default:
-		return true
-	}
-}
-
-func resolveClear(local any, defaults *config.InputConfig) (bool, templ.Component, bool, error) {
-	selected, err := configuration.InputClear(local)
-	if err != nil {
-		return false, nil, false, err
-	}
-	var provider *configuration.InputClearValue
+func resolveClear(local any, defaults *config.InputConfig) (*configuration.InputClearValue, templ.Component, error) {
+	var provider any
 	if defaults != nil {
-		provider, err = configuration.InputClear(defaults.AllowClear)
-		if err != nil {
-			return false, nil, false, err
-		}
+		provider = defaults.AllowClear
 	}
-	merged := selected
-	if merged == nil {
-		merged = provider
+	clear, err := configuration.MergeInputClear(local, provider)
+	if err != nil || clear == nil || !clear.Enabled {
+		return nil, nil, err
 	}
-	if merged == nil || !merged.Enabled {
-		return false, nil, false, nil
+	if !clear.Icon.IsSet() {
+		return clear, icons.Builtin("close-circle", nil), nil
 	}
-	icon := content.Node{}
-	disabled := option.Value[bool]{}
-	if provider != nil && provider.Object {
-		icon, disabled = provider.Icon, provider.Disabled
+	if !clear.Icon.Renderable() {
+		return clear, contents.Render(content.Text("✖"), nil), nil
 	}
-	if selected != nil && selected.Object {
-		// Native fallbackProp skips only undefined; null deliberately stops inheritance.
-		if selected.Icon.IsSet() {
-			icon = selected.Icon
-		}
-		if !selected.Disabled.IsNull() && selected.Disabled.IsSet() {
-			disabled = selected.Disabled
-		}
-	}
-	if !icon.IsSet() {
-		return true, icons.Builtin("close-circle", nil), disabled.Or(false), nil
-	}
-	if !truthy(icon) {
-		return true, contents.Render(content.Text("✖"), nil), disabled.Or(false), nil
-	}
-	return true, contents.Render(icon, nil), disabled.Or(false), nil
+	return clear, contents.Render(clear.Icon, nil), nil
 }
 
 type inputSemanticCase struct {
@@ -236,7 +197,7 @@ func (v view) hasPartClass(part, name string) bool {
 }
 
 func (v view) clearHidden() bool {
-	return v.Value == "" || v.Disabled || v.Props.ReadOnly || v.ClearDisabled || v.hasPartClass("clear", "-clear-icon-hidden")
+	return v.Value == "" || v.Disabled || v.Props.ReadOnly || v.hasPartClass("clear", "-clear-icon-hidden")
 }
 
 func (v view) clearHasSuffix() bool {

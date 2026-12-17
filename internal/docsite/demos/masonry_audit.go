@@ -161,6 +161,9 @@ func MasonryAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 				props.Items[i].Children = content.View(child)
 			}
 			body = masonry.New(props)
+			if profile == "responsive" {
+				body = antgo.Group(body, themeButton("masonry-screen-xl", "XL 1500px", config.SetToken(config.TokenTarget{Scope: provider.ID, Name: "screenXL"}, 1500)))
+			}
 			if profile == "motion" {
 				nodes := []templ.Component{antgo.Region("masonry-motion-region", body)}
 				for _, action := range []string{"refresh", "remove", "remove-pair"} {

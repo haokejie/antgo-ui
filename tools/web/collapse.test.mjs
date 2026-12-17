@@ -9,8 +9,8 @@ import { build } from "esbuild";
 
 const require = createRequire(import.meta.url),
   ts = require("typescript-ast");
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/collapse/package.json").version, "1.2.0");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/collapse/package.json").version, "1.3.0");
 const nativeItems = require("@rc-component/collapse/lib/hooks/useItems").default;
 const source = await readFile(require.resolve("@rc-component/collapse/es/Collapse.js"), "utf8"),
   tree = ts.createSourceFile("Collapse.js", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);

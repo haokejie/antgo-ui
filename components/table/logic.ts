@@ -373,6 +373,7 @@ export function tableSpec(
     const e = c.expandable;
     spec.expandable = {
       defaultExpandAllRows: e.defaultExpandAllRows,
+      showExpandAll: e.showExpandAll === true,
       expandedRowRender: e.expandedRowRender,
       expandRowByClick: e.expandRowByClick,
     };

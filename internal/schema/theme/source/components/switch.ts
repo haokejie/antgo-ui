@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/switch/style/index.ts prepareComponentToken.
+// Ant Design 6.7.4 components/switch/style/index.ts prepareComponentToken.
 import { FastColor } from '@ant-design/fast-color';
 export const prepareComponentToken = (token) => {
   const height = token.fontSize * token.lineHeight;

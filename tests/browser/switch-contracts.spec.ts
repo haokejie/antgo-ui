@@ -82,7 +82,7 @@ test("keydown activation follows React-normalized numeric keyCode, including mis
   const cases = [
     { key: "ArrowRight", keyCode: 0, checked: false, emit: false },
     { key: "x", keyCode: 39, checked: true, emit: true },
-    { key: "ArrowLeft", keyCode: 39, checked: true, emit: true },
+    { key: "ArrowLeft", keyCode: 39, checked: true, emit: false },
     { key: "ArrowRight", keyCode: 37, checked: false, emit: true },
     { key: "ArrowLeft", keyCode: 39, which: 37, checked: true, emit: true },
     { key: "ArrowRight", keyCode: 37, which: 39, checked: false, emit: true },

@@ -11,8 +11,8 @@ const require = createRequire(import.meta.url),
   rc = path.dirname(require.resolve("@rc-component/table/package.json")),
   util = path.dirname(require.resolve("@rc-component/util/package.json")),
   vl = path.dirname(require.resolve("@rc-component/virtual-list/package.json"));
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/table/package.json").version, "1.11.1");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/table/package.json").version, "1.12.1");
 function control(node) {
   assert.ok(["checkbox", "radio", "__checkbox", "__radio"].includes(node.type));
   const attrs = {};

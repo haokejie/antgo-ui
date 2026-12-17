@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/card/style/index.ts, MIT.
+// Ant Design 6.7.4 components/card/style/index.ts, MIT.
 export const prepareComponentToken = token => ({
  headerBg: 'transparent', headerFontSize: token.fontSizeLG, headerFontSizeSM: token.fontSize,
  headerHeight: token.fontSizeLG * token.lineHeightLG + token.padding * 2,

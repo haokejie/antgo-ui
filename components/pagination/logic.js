@@ -1,4 +1,4 @@
-// @rc-component/pagination 1.4.0 Pagination/Options. MIT.
+// @rc-component/pagination 1.7.0 Pagination/Options. MIT.
 // One trusted data program is used by Goja SSR and the browser adapter.
 globalThis.AntgoPagination = {
   pages(pageSize, total) { return Math.floor((total - 1) / pageSize) + 1; },
@@ -46,12 +46,18 @@ globalThis.AntgoPagination = {
       if (left !== 1) pages.unshift(item("page", 1));
       if (right !== allPages) pages.push(item("page", allPages));
     }
-    const prev = item("prev", current - 1 > 0 ? current - 1 : 0, { disabled: !result.hasPrev || !allPages, buttonDisabled: !result.hasPrev });
-    const next = item("next", current + 1 < allPages ? current + 1 : allPages, { disabled: props.simple ? !result.hasNext : !result.hasNext || !allPages, buttonDisabled: !result.hasNext });
+    const prev = item("prev", current - 1 > 0 ? current - 1 : 0, { disabled: !result.hasPrev || !allPages });
+    const next = item("next", current + 1 < allPages ? current + 1 : allPages, { disabled: props.simple ? !result.hasNext : !result.hasNext || !allPages });
     prev.tabIndex = prev.disabled ? null : 0;
     next.tabIndex = props.simple ? (result.hasPrev ? 0 : null) : (next.disabled ? null : 0);
+    const controls = [prev, ...(!props.simple ? pages : []), next];
+    for (const entry of [...controls, ...result.calls]) {
+      entry.active = entry.type === "page" && !entry.disabledClass && Number(entry.page) === current;
+      entry.controlDisabled = !!(props.disabled || entry.disabled || entry.disabledClass);
+      entry.tabIndex = entry.controlDisabled || entry.tabIndex === null ? -1 : 0;
+    }
     result.calls.push(prev, next, ...(!props.simple ? pages.filter((entry) => entry.type === "page") : []));
-    result.items = [prev, ...(!props.simple ? pages : []), next].filter((entry) => !hidden[entry.key]).map((entry) => ({ ...entry, active: entry.type === "page" && !entry.disabledClass && Number(entry.page) === current }));
+    result.items = controls.filter((entry) => !hidden[entry.key]);
     return result;
   },
   valid(page, current, total) {
@@ -68,8 +74,10 @@ globalThis.AntgoPagination = {
   },
   resize(props, innerCurrent, pageSize, nextSize) {
     const current = this.current(innerCurrent, pageSize, props.total), max = this.pages(nextSize, props.total),
+      preserved = Math.floor((current - 1) * pageSize / nextSize) + 1,
+      recommendPage = max === 0 ? 1 : Math.min(preserved, max),
       next = current > max && max !== 0 ? max : current;
-    return { current: next, pageSize: nextSize, input: next, events: [{ type: "size", current, pageSize: nextSize }, { type: "change", current: next, pageSize: nextSize }] };
+    return { current: next, pageSize: nextSize, input: next, events: [{ type: "size", current, pageSize: nextSize }, { type: "change", current: next, pageSize: nextSize, recommendPage }] };
   },
   input(value, previous, pageSize, total) {
     const allPages = this.pages(pageSize, total);

@@ -264,6 +264,7 @@ function oracle(configuration, normalizedValue) {
   const layout = load(path.join(utilRoot, "lib/hooks/useLayoutEffect.js"));
   facade = {
     ...actualUtil,
+    useAllowClear: load(path.join(utilRoot, "lib/hooks/useAllowClear.js")).default,
     raf,
     useControlledState: load(path.join(utilRoot, "lib/hooks/useControlledState.js")).default,
     useEvent: load(path.join(utilRoot, "lib/hooks/useEvent.js")).default,
@@ -553,7 +554,7 @@ function oracle(configuration, normalizedValue) {
           .props.onClick();
       } else if (action.type === "now") {
         const footerTree = call("footer", () => Footer(footer.props));
-        find(footerTree, "a").props.onClick();
+        find(footerTree, "button").props.onClick();
       } else if (action.type === "clear") selector.props.onClear();
       else if (action.type === "blur") {
         if (configuration.range) {

@@ -146,6 +146,7 @@ export function createSliderState(
         options.maxCount,
         options.range,
         options.count,
+        offsets()[1],
       );
       if (!chosen) return null;
       const events: SliderEvent[] = [{ kind: "before", value: chosen.nextValue }];

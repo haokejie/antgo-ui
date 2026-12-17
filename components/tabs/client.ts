@@ -1,4 +1,4 @@
-// Navigation, item visibility and operation menu adapted from @rc-component/tabs 1.13.0 (MIT).
+// Navigation, item visibility and operation menu adapted from @rc-component/tabs 2.0.0 (MIT).
 
 import { measureAlign } from "../../internal/browser/floating/measure";
 import {
@@ -665,7 +665,10 @@ export const mount: Mount = (root, context) =>
           present = true;
         }
         panePaint();
-        if (old !== it.key) emit("tabs.change", c.onChange, { key: it.key });
+        if (old !== it.key) {
+          emit("tabs.change", c.onChange, { key: it.key });
+          emit("card.tabChange", c.cardTabChange, { key: it.key });
+        }
         measure(true);
       };
       if (busy) run();
@@ -963,12 +966,14 @@ export const mount: Mount = (root, context) =>
       guard(() => {
         if (next === actualOpen()) return;
         if (timer !== undefined) clearTimeout(timer);
-        if (c.more.onChange) {
+        if (c.more.onOpenChange) {
+          emit("tabs.more.openChange", c.more.onOpenChange, { open: next });
+        } else if (c.more.onChange) {
           emit("tabs.more.visibleChange", c.more.onChange, { visible: next });
         } else {
           open = next;
-          if (c.more.binding) context.models.write(c.more.binding, next);
         }
+        if (c.more.binding) context.models.write(c.more.binding, next);
         if (!open) selected = -1;
         paintPopup();
         if (event && next && c.more.autoFocus)

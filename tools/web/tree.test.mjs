@@ -13,8 +13,8 @@ const support = supportArgument
   ? path.resolve(supportArgument.slice("--support-root=".length))
   : root;
 const require = createRequire(import.meta.url);
-assert.equal(require("@rc-component/tree/package.json").version, "1.4.0");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("@rc-component/tree/package.json").version, "1.5.3");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const NativeTree = require("@rc-component/tree/lib/Tree").default;
 const nativeUtil = require("@rc-component/tree/lib/utils/treeUtil");
 const React = require("react");

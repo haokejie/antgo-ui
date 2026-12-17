@@ -320,6 +320,27 @@ test("bound Badge rolls nine to ten and back, preserving its root through zero a
   healthy(log);
 });
 
+test("Badge keeps the latest count when a digit stays unchanged before reversing", async ({
+  page,
+}) => {
+  const log = await open(page);
+  const badge = root(page, "badge-live");
+  const digits = badge.locator(".ant-scroll-number-only");
+  await root(page, "badge-count-nineteen").click();
+  await expect(digits).toHaveCount(2);
+  await expect(digits.last()).toHaveText("9");
+  const down = await root(page, "badge-count-eighteen").evaluate((button) => {
+    (button as HTMLElement).click();
+    const ones = document.querySelector("#badge-live .ant-scroll-number-only:last-child");
+    if (!ones) throw Error("missing ones digit");
+    return [ones.getAttribute("data-antgo-badge-shift"), ones.textContent, ones.childElementCount];
+  });
+  expect(down).toEqual(["-1", "89", 2]);
+  await expect(digits.last()).toHaveText("8");
+  await expect(digits.last()).toHaveCSS("transition-property", "none");
+  healthy(log);
+});
+
 test("Region updates consume new count props and preserve independent body drafts until reset", async ({
   page,
 }) => {

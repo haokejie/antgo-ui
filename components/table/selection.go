@@ -105,7 +105,11 @@ func selectionHeader(id, prefix, rootClass, container string, locale map[string]
 	trigger := func(attrs templ.Attributes, _ templ.Component) templ.Component {
 		return element.HTML("span")(attrs, icons.Icon("down", nil, icons.Glyph("down", nil)))
 	}
-	popup := dropdown.New(dropdown.Props{ID: id + "-selection-menu", PopupContainer: container, RootClass: templ.Classes(rootClass, prefix+"-css-var").String(), Menu: &menu.Props{ID: id + "-selection-options", Items: menuItems, Selectable: option.Some(false)}, RenderTrigger: trigger})
+	label, ok := locale["selectionMenu"].(string)
+	if !ok {
+		label = "Selection menu"
+	}
+	popup := dropdown.New(dropdown.Props{ID: id + "-selection-menu", Trigger: []dropdown.Trigger{dropdown.Click, dropdown.Hover}, TriggerAttrs: templ.Attributes{"role": "button", "tabindex": "0", "aria-haspopup": "menu", "aria-expanded": "false", "aria-label": label}, PopupContainer: container, RootClass: templ.Classes(rootClass, prefix+"-css-var").String(), Menu: &menu.Props{ID: id + "-selection-options", Items: menuItems, Selectable: option.Some(false)}, RenderTrigger: trigger})
 	extra := element.HTML("div")(templ.Attributes{"class": prefix + "-selection-extra"}, popup)
 	return element.HTML("div")(templ.Attributes{"class": prefix + "-selection"}, render.Group(choice, extra)), nil
 }

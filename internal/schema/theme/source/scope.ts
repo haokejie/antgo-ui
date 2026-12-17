@@ -42,7 +42,7 @@ import { prepareComponentToken as popover } from './components/popover';
 import { prepareComponentToken as progress } from './components/progress';
 import { prepareComponentToken as tooltip } from './components/tooltip';
 // Portable ConfigProvider inheritance and component-token order from Ant Design
-// 6.6.7 useTheme/useToken and cssinjs-utils getDefaultComponentToken.
+// 6.7.4 useTheme/useToken and cssinjs-utils getDefaultComponentToken.
 import { compute, derive } from './core';
 import { applyDeprecatedTokens } from './deprecated-tokens';
 import { prepareComponentToken as button } from './components/button';

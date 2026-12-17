@@ -1,4 +1,4 @@
-// rc-rate 1.0.1 preserves fractional/out-of-range controlled values; it does not clamp.
+// rc-rate 1.0.2 preserves fractional/out-of-range controlled values; it does not clamp.
 export function starClasses(
   prefix: string,
   index: number,

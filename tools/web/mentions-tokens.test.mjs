@@ -5,8 +5,8 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/mentions/package.json").version, "1.12.0");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/mentions/package.json").version, "1.14.1");
 const React = require("react"),
   { renderToString } = require("react-dom/server"),
   { createCache, extractStyle, StyleProvider } = require("@ant-design/cssinjs"),

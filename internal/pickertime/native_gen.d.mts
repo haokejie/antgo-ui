@@ -22,6 +22,11 @@ export declare function dateTimeEvent(input:Input,action:{type:"select"|"hover";
 export declare function timeInfo(generateConfig:Record<string,any>,options?:TimeOptions,date?:DateValue):[getValidTime:(next:DateValue,certainDate?:DateValue)=>DateValue,hours:Omit<Unit,"selected">[],minutes:(hour:number)=>Omit<Unit,"selected">[],seconds:(hour:number,minute:number)=>Omit<Unit,"selected">[],milliseconds:(hour:number,minute:number,second:number)=>Omit<Unit,"selected">[]];
 export declare function flattenUnits(units:readonly {label:unknown;value:UnitValue;disabled?:boolean}[]):string;
 export declare const scrollDelay:number;
-export interface ScrollProps {units:readonly {label:unknown;value:UnitValue;disabled?:boolean}[];value:UnitValue|null;optionalValue?:number|null;type:ColumnType;changeOnScroll?:boolean;onChange(value:UnitValue):void;onHover?(value:UnitValue|null):void;}
-export interface ScrollEnvironment {requestFrame?:(callback:FrameRequestCallback)=>number;cancelFrame?:(id:number)=>void;setDelay?:(callback:()=>void,ms:number)=>unknown;clearDelay?:(id:unknown)=>void;isVisible?:(element:HTMLElement)=>boolean;}
+export interface ScrollProps {locale:Locale;units:readonly {label:unknown;value:UnitValue;disabled?:boolean}[];value:UnitValue|null;optionalValue?:number|null;type:ColumnType;changeOnScroll?:boolean;onChange(value:UnitValue):void;onHover?(value:UnitValue|null):void;}
+export interface TimeColumnView {
+  role:string;
+  "aria-label"?:string;
+  children:{props:{"aria-label":()=>string;"aria-selected":boolean;"aria-disabled":boolean;role:string;tabIndex:number;ref?:(element:HTMLElement)=>void}}[];
+}
+export interface ScrollEnvironment {render?:(view:TimeColumnView)=>void;requestFrame?:(callback:FrameRequestCallback)=>number;cancelFrame?:(id:number)=>void;setDelay?:(callback:()=>void,ms:number)=>unknown;clearDelay?:(id:unknown)=>void;isVisible?:(element:HTMLElement)=>boolean;}
 export declare function mountTimeColumn(element:HTMLElement,props:ScrollProps,environment?:ScrollEnvironment):{update(props:ScrollProps):void;settleScroll():void;dispose():void};

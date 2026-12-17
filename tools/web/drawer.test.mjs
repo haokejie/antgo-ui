@@ -9,8 +9,8 @@ import { build } from "esbuild";
 
 const require = createRequire(import.meta.url),
   ts = require("typescript-ast");
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/drawer/package.json").version, "1.4.2");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/drawer/package.json").version, "1.4.4");
 const dir = await mkdtemp(path.join(os.tmpdir(), "antgo-drawer-")),
   output = path.join(dir, "logic.mjs");
 after(() => rm(dir, { recursive: true, force: true }));
@@ -87,6 +87,8 @@ test("Drawer尺寸优先级与固定原生一致，保数字字符串、百分�
     null,
     0,
     12.5,
+    "",
+    "  ",
     "default",
     "large",
     "320",

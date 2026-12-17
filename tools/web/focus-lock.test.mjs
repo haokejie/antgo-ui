@@ -32,7 +32,7 @@ async function bundle(contents) {
 }
 
 test("focus lock matches fixed rc-util nodes, Tab memory, top lock and ignore lifecycle", async () => {
-  assert.equal(require("@rc-component/util/package.json").version, "1.14.0");
+  assert.equal(require("@rc-component/util/package.json").version, "1.14.1");
   const [actualBundle, nativeBundle] = await Promise.all([
     bundle(`import{registerFocusLock}from'./internal/browser/shared/focus-lock.ts';
 const controls=new Map();window.lockTest={register(id,enabled){controls.set(id,registerFocusLock(document.getElementById(id),{enabled}));},sync(id,value){controls.get(id).sync(value);},ignore(id,target){controls.get(id).ignoreElement(document.getElementById(target));},dispose(id){controls.get(id).dispose();},checkpoint(id){window.undoLock=controls.get(id).checkpoint();},duplicate(id){registerFocusLock(document.getElementById(id),{enabled:true});}};`),

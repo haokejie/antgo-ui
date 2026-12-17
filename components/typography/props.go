@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
+	"github.com/haokejie/antgo-ui/internal/themeengine"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -40,6 +41,10 @@ func cloneBlock(p BlockProps) BlockProps {
 	if p.Actions != nil {
 		copy := *p.Actions
 		p.Actions = &copy
+	}
+	if v, ok := p.Shimmer.(*ShimmerConfig); ok && v != nil {
+		copy := *v
+		p.Shimmer = &copy
 	}
 	switch v := p.Copyable.(type) {
 	case CopyConfig:
@@ -104,6 +109,46 @@ func hasChild(node templ.Component) bool {
 		return false
 	}
 	return !(v.Kind() == reflect.Func && v.Pointer() == reflect.ValueOf(templ.NopComponent).Pointer())
+}
+func shimmerStyle(ctx context.Context, raw any, rootPrefix string, style semantic.Style) (semantic.Style, error) {
+	var cfg ShimmerConfig
+	switch v := raw.(type) {
+	case nil:
+		return nil, nil
+	case bool:
+		if !v {
+			return nil, nil
+		}
+	case ShimmerConfig:
+		cfg = v
+	case *ShimmerConfig:
+		if v == nil {
+			return nil, nil
+		}
+		cfg = *v
+	default:
+		return nil, fmt.Errorf("typography: shimmer requires bool or ShimmerConfig")
+	}
+	switch cfg.Duration.(type) {
+	case nil, int, float64, [2]float64, [2]int:
+	default:
+		return nil, fmt.Errorf("typography: shimmer duration requires a number or [2]float64")
+	}
+	var times [2]float64
+	if err := evaluate(ctx, "resolveShimmer", cfg, &times); err != nil {
+		return nil, err
+	}
+	variables := semantic.Style{}
+	for i, name := range []string{"motion-time", "wait-time"} {
+		if !finite(times[i]) {
+			return nil, fmt.Errorf("typography: invalid shimmer duration")
+		}
+		key := "--" + rootPrefix + "-typography-shimmer-" + name
+		if _, overridden := style[key]; !overridden {
+			variables[key] = themeengine.NumberString(times[i])
+		}
+	}
+	return variables, nil
 }
 func effectiveCopy(raw any) (*CopyConfig, error) {
 	switch v := raw.(type) {

@@ -11,7 +11,7 @@ import { renderToString } from "react-dom/server";
 import { compile } from "stylis";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const states = [
   "",
   ":hover",
@@ -134,7 +134,7 @@ assert.deepEqual(
 );
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const target = path.join(root, "internal/schema/sharedlinkstyles/rules.json");
-const data = `${JSON.stringify({ source: "antd@6.6.7 style/genLinkStyle; theme/util/genStyleUtils Shared", component }, null, 2)}\n`;
+const data = `${JSON.stringify({ source: "antd@6.7.4 style/genLinkStyle; theme/util/genStyleUtils Shared", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

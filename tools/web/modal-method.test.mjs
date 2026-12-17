@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url),
   react = require("react"),
   defaultLocale = require("antd/lib/locale/en_US").default.Modal,
   root = path.resolve(import.meta.dirname, "../..");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 
 // The oracle runs the original CJS functions. Hook storage and external Modal,
 // Button and render owners are the only replacements; props stay at their real layer.
@@ -512,13 +512,17 @@ test("ActionButton Promise success, failure, silent mode and Button overrides ma
           outcome === "resolve",
         );
       }
-  const override = () => {},
+  const calls = [],
+    override = (event) => calls.push(event),
     props = { type: "primary", buttonProps: { type: "dashed", loading: false, onClick: override } },
     oracle = original(),
     actual = adapted.nativeActionButton({ clicked: false, loading: true }, props),
     expected = oracle.action(props, true);
   assert.equal(actual.type, "Button");
-  assert.equal(actual.props.onClick, override);
+  assert.notEqual(actual.props.onClick, override);
+  actual.props.onClick("test");
+  expected.props.onClick("test");
+  assert.deepEqual(calls, ["test", "test"]);
   assert.equal(actual.props.loading, false);
   assert.equal(actual.props.type, expected.props.type);
 });

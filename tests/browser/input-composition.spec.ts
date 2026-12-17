@@ -5,8 +5,8 @@ import { build, expect, type Page, recordConsoleError, test } from "../../tools/
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
-  expect(require("@rc-component/input/package.json").version).toBe("1.3.1");
+  expect(require("antd/package.json").version).toBe("6.7.4");
+  expect(require("@rc-component/input/package.json").version).toBe("1.4.2");
   bundle ??= build({
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),

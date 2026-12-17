@@ -1,31 +1,31 @@
 {
   "upstream": {
     "package": "antd",
-    "version": "6.6.7",
-    "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "version": "6.7.4",
+    "commit": "f7d669e065e0d1a4cc0f36c9afbb37a98a699812",
     "pinnedFileSHA256": {
       "components/alert/index.tsx": "144e9d324b8fe43ad6701412fab85ca6b0c6005b2d575bfcb9aca05199b9734e",
-      "components/alert/Alert.tsx": "47df9cfa45ece4b860bcd6a159d63fc30a86d3ac2a40109e922daabbc153347d",
-      "components/alert/ErrorBoundary.tsx": "401ff3cb7afdd2ac121ae0c526f5eb171cba2035fa65b6f849e08ad67e86a60e",
-      "components/alert/style/index.ts": "5860e4237cfc81b3f26d4c602576659f9b6ad5700c42878f7b159da0ad8109ac",
+      "components/alert/Alert.tsx": "f1efcaebc490b1d273d0a914d0ca519e74c72c846852e5043c6898a4980aeec5",
+      "components/alert/ErrorBoundary.tsx": "9d864aa412701177492f4edc4b4e42175b12e0b501e2506fc61389c9b847141b",
+      "components/alert/style/index.ts": "376db05bc951b5353ce6740974e4ca53436be5f1b844f0f438535dfac830c99b",
       "components/alert/__tests__/index.test.tsx": "bead5a406bf3ecd302e13efd6feeafec21927a47f4602b25d1684ae37a18bd96",
       "components/alert/__tests__/semantic.test.tsx": "4ad2ef44ba33fe8d8a6902a255fc067ed4536f6c8b1a2bf2a0b4b62a6644fdbb",
       "components/alert/index.en-US.md": "7e9d620f203d1f202cf713e29d51e9ffb8221f33b8564d6e1e05080f32facd69",
       "components/_util/hooks/useMergeSemantic/index.ts": "f7104ca04ae094c721a418e65959a0e168ffd2d65cc55186e45f858a876e160b",
       "components/_util/hooks/useMergeSemantic/utils.ts": "e15b25454b2cbd40695fe608fb5b4e046d480579082772d918af07dd60d27656",
-      "components/_util/hooks/useClosable.tsx": "be28a80e31f37796437a86905e8260cd7b7659f114f78a0c2a5638e8d1ec4cae",
+      "components/_util/hooks/useClosable.tsx": "d16481b75545241a3e6499be7f3d596a851be0410c8673137d42d6ddd10c746a",
       "components/_util/is.ts": "e21b36125548c8a6482371be193bff83dd16829b340417aa63429e658ce4951d",
-      "components/_util/warning.ts": "f11630633e1efdf22078fbba67765b5c61d4a3249e83ffacf4dfbcf871dabaf0",
-      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667",
-      "components/config-provider/index.tsx": "96e49116cc16174689f1b6c3ad78c4fbabf114f2fc047ad4af5deeac97893f8e",
+      "components/_util/warning.ts": "603f0b394af0802d6c51e4e102726f7e49a19972afd0a8dd46d15688cd952a5b",
+      "components/config-provider/context.ts": "29daa3f30cd008db481f61c3740e580fcd01c6d0bef6278160f46ec9d97d3af7",
+      "components/config-provider/index.tsx": "e36c56d84b18b53bb53615532e06201177268e977452f0180916b93dc4d8ab0a",
       "components/style/index.tsx": "01787d0b5ef07dc98e18f89fa25113c6c2eef7d99bc591e76808de91dc594180",
       "components/theme/useToken.ts": "bcacd8bb6393be92bad473eaee618b78033a9e0ecc9c5dd44caa5c734c88ebec"
     }
   },
   "runtimePackages": {
     "antd": {
-      "version": "6.6.7",
-      "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+      "version": "6.7.4",
+      "packageJSONSHA256": "6caedb512d95fd315c13c72955cd474adaba3e73a1fef954805d18fe9b8589a5"
     },
     "react": {
       "version": "19.2.5",
@@ -36,16 +36,16 @@
       "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
     },
     "@rc-component/util": {
-      "version": "1.14.0",
-      "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+      "version": "1.14.1",
+      "packageJSONSHA256": "e1158a2f8d09b902c7c5af1d61a58e5fe60e01cc40340dd5cab354ad407fc12f"
     },
     "@rc-component/motion": {
-      "version": "1.3.3",
-      "packageJSONSHA256": "f62f24dce90f466fa1eb3ac9ecea62fd21df6856e33dd76da6f3c92cff02ac33"
+      "version": "1.4.0",
+      "packageJSONSHA256": "35e239ea48b8def729c23d15b37ff1f297316194f98dab79a596d7b09777e785"
     },
     "@ant-design/cssinjs-utils": {
-      "version": "2.1.2",
-      "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470"
+      "version": "2.1.3",
+      "packageJSONSHA256": "e76d2ebfbf89092e4e13274b588d158f9fa8fcdae95cbea4acd73a31a58a572b"
     },
     "@ant-design/cssinjs": {
       "version": "2.1.2",
@@ -66,13 +66,10 @@
   },
   "sourceFixture": {
     "path": "internal/themeengine/testdata/scopes.json",
-    "sha256": "5a66d9c736f2b8732ebd998e6cdf148de23b8a753c91c26bb156bef1768581da",
+    "sha256": "f4ac6be360ecfe674d15732a314dd2006cc201df630c77673a1fc7f041fa912a",
     "cases": 42,
-    "priorNative15ReceiptSHA256": "4dccb9e0e9bbbbabc5ba4bf2de05159ec96f0e2d75d627b9ed4bf76990d2744d",
-    "identity": "name/parent/local and full native globals independently matched all42 earlier native results; old6/15 fixture files unmodified",
-    "baseCaseCount": 42,
     "supplementalCaseCount": 13,
-    "supplementalIdentity": "Independent native ConfigProvider/getDefaultComponentToken/getComponentToken; source and runtime identity in this file. The first42 cases remain byte-equivalent as parsed JSON."
+    "identity": "React ConfigProvider SSR + useToken + Alert.prepareComponentToken + getComponentToken"
   },
   "component": "Alert",
   "cases": [
@@ -145,7 +142,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -220,7 +217,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -302,7 +299,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -377,7 +374,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -452,7 +449,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -534,7 +531,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -609,7 +606,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -684,7 +681,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -766,7 +763,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -841,7 +838,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -916,7 +913,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -998,7 +995,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -1073,7 +1070,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -1148,7 +1145,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -1230,7 +1227,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -1305,7 +1302,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -1380,7 +1377,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -1462,7 +1459,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -1538,7 +1535,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -1614,7 +1611,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -1697,7 +1694,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -1773,7 +1770,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -1849,7 +1846,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -1932,7 +1929,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2008,7 +2005,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -2084,7 +2081,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -2167,7 +2164,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"
@@ -2243,7 +2240,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2319,7 +2316,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2402,7 +2399,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2478,7 +2475,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2554,7 +2551,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2637,7 +2634,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 30,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2713,7 +2710,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2789,7 +2786,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2872,7 +2869,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2900,7 +2897,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2928,7 +2925,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2956,7 +2953,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -2984,7 +2981,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -3012,7 +3009,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -3040,7 +3037,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px"
@@ -3052,16 +3049,16 @@
         "components": {
           "Alert": {
             "token": {
-              "borderRadius": 0,
               "defaultPadding": 0,
               "withDescriptionPadding": 0,
-              "withDescriptionIconSize": 0
+              "withDescriptionIconSize": 0,
+              "containerBorderRadius": 0
             }
           }
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 0,
         "defaultPadding": 0,
         "withDescriptionPadding": 0
@@ -3073,16 +3070,16 @@
         "components": {
           "Alert": {
             "token": {
-              "borderRadius": "1em",
               "defaultPadding": "2px 3px",
               "withDescriptionPadding": "4px 5px",
-              "withDescriptionIconSize": "2em"
+              "withDescriptionIconSize": "2em",
+              "containerBorderRadius": "1em"
             }
           }
         }
       },
       "expected": {
-        "borderRadius": "1em",
+        "containerBorderRadius": "1em",
         "withDescriptionIconSize": "2em",
         "defaultPadding": "2px 3px",
         "withDescriptionPadding": "4px 5px"
@@ -3094,16 +3091,16 @@
         "components": {
           "Alert": {
             "token": {
-              "borderRadius": 1.5,
               "defaultPadding": 3,
               "withDescriptionPadding": 5,
-              "withDescriptionIconSize": 17.5
+              "withDescriptionIconSize": 17.5,
+              "containerBorderRadius": 1.5
             }
           }
         }
       },
       "expected": {
-        "borderRadius": 1.5,
+        "containerBorderRadius": 1.5,
         "withDescriptionIconSize": 17.5,
         "defaultPadding": 3,
         "withDescriptionPadding": 5
@@ -3115,16 +3112,16 @@
         "components": {
           "Alert": {
             "token": {
-              "borderRadius": "",
               "defaultPadding": "",
               "withDescriptionPadding": "",
-              "withDescriptionIconSize": ""
+              "withDescriptionIconSize": "",
+              "containerBorderRadius": ""
             }
           }
         }
       },
       "expected": {
-        "borderRadius": "",
+        "containerBorderRadius": "",
         "withDescriptionIconSize": "",
         "defaultPadding": "",
         "withDescriptionPadding": ""
@@ -3148,7 +3145,7 @@
         }
       },
       "expected": {
-        "borderRadius": 15,
+        "containerBorderRadius": 15,
         "withDescriptionIconSize": 37,
         "defaultPadding": "17px 12px",
         "withDescriptionPadding": "29px 31px",
@@ -3179,7 +3176,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 31,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px",
@@ -3204,7 +3201,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 34,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "20px 24px",
@@ -3264,7 +3261,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 28,
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px",
@@ -3732,13 +3729,13 @@
           "Alert": {
             "token": {
               "withDescriptionPadding": "3px 7px",
-              "borderRadius": 0
+              "containerBorderRadius": 0
             }
           }
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": 29,
         "defaultPadding": "9px 11px",
         "withDescriptionPadding": "3px 7px"
@@ -3774,7 +3771,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 24,
         "defaultPadding": "8px 12px",
         "withDescriptionPadding": "3px 7px"
@@ -3820,7 +3817,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 30,
         "defaultPadding": "9px",
         "withDescriptionPadding": 0,
@@ -3867,7 +3864,7 @@
         }
       },
       "expected": {
-        "borderRadius": 8,
+        "containerBorderRadius": 8,
         "withDescriptionIconSize": 32,
         "defaultPadding": 0,
         "withDescriptionPadding": "16px 16px",
@@ -4311,7 +4308,7 @@
         }
       },
       "expected": {
-        "borderRadius": 0,
+        "containerBorderRadius": 0,
         "withDescriptionIconSize": "2.5em",
         "defaultPadding": "4px 12px",
         "withDescriptionPadding": "16px 16px"

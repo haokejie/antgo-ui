@@ -116,6 +116,14 @@ func TestGetMentionsUsesIndependentTokenParser(t *testing.T) {
 	if err != nil || len(got) != 1 || got[0].Value != "Beta" {
 		t.Fatal(got, err)
 	}
+	got, err = GetMentions("@Alpha\r\n@Beta\n@Gamma")
+	if err != nil || len(got) != 3 || got[1].Value != "Beta" || got[2].Value != "Gamma" {
+		t.Fatal(got, err)
+	}
+	got, err = GetMentions("@Alpha\n@Beta,@Gamma", MentionConfig{Split: option.Some(",")})
+	if err != nil || len(got) != 2 || got[0].Value != "Alpha\n@Beta" {
+		t.Fatal(got, err)
+	}
 	if _, err = GetMentions("", MentionConfig{}, MentionConfig{}); err == nil {
 		t.Fatal("accepted multiple configs")
 	}

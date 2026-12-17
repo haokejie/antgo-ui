@@ -47,11 +47,13 @@ type SorterTooltipOptions struct {
 type Components struct {
 	Table, HeaderWrapper, HeaderRow, HeaderCell element.Renderer
 	BodyWrapper, BodyRow, BodyCell              element.Renderer
+	// ExpandIcon supplies the contents of row and expand-all controls. Record is nil for the latter.
+	ExpandIcon func(context.Context, ExpandIconInfo[any]) (content.Node, error)
 }
 
 func (c Components) custom() bool {
 	return c.Table != nil || c.HeaderWrapper != nil || c.HeaderRow != nil || c.HeaderCell != nil ||
-		c.BodyWrapper != nil || c.BodyRow != nil || c.BodyCell != nil
+		c.BodyWrapper != nil || c.BodyRow != nil || c.BodyCell != nil || c.ExpandIcon != nil
 }
 
 type Column[T any] struct {

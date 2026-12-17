@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url),
   ts = require("typescript-ast"),
   rc = path.dirname(require.resolve("@rc-component/table/package.json")),
   vl = path.dirname(require.resolve("@rc-component/virtual-list/package.json"));
-assert.equal(require("@rc-component/table/package.json").version, "1.11.1");
+assert.equal(require("@rc-component/table/package.json").version, "1.12.1");
 assert.equal(require("@rc-component/virtual-list/package.json").version, "1.6.0");
 function variable(file, name) {
   const nodes = [];

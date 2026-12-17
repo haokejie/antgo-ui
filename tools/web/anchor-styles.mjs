@@ -7,7 +7,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const cache = createCache();
 renderToString(
   React.createElement(
@@ -41,7 +41,7 @@ const target = new URL(
     : "../../internal/schema/anchorstyles/rules.json",
   import.meta.url,
 );
-const text = `${JSON.stringify({ source: "antd@6.6.7 components/anchor/style", component }, null, 2)}\n`;
+const text = `${JSON.stringify({ source: "antd@6.7.4 components/anchor/style", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(new URL(".", target), { recursive: true });
   await writeFile(target, text);

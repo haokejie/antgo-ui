@@ -42,7 +42,7 @@ function hook(fn, ...args) {
 
 before(async () => {
   for (const [name, version] of [
-    ["@rc-component/select", "1.10.1"],
+    ["@rc-component/select", "1.12.1"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])

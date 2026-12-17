@@ -90,7 +90,7 @@ templ defaultProgress(v view) {
 }
 
 templ defaultIconContent(v view,slot int) {
- if v.Type==string(Dot)||v.Type==string(Inline)||v.Items[slot].Item.Icon.Truthy() {
+ if v.Type==string(Dot)||v.Type==string(Inline)||v.Items[slot].Item.Icon.Renderable() {
   @contents.Render(v.Items[slot].Item.Icon,nil)
  } else if v.Items[slot].Status==string(Finish) {
   @icons.Builtin("check",templ.Attributes{"class":v.Prefix+"-item-icon-finish"})

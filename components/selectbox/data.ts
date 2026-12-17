@@ -1,4 +1,4 @@
-// Pure data behavior translated from @rc-component/select 1.10.1:
+// Pure data behavior translated from @rc-component/select 1.12.1:
 // utils/valueUtil, utils/commonUtil, hooks/useFilterOptions, hooks/useOptions,
 // hooks/useCache and Select's convert2LabelValues/sorter. React memoization and
 // development warnings stay outside this module.
@@ -20,6 +20,21 @@ export type FlatOption<OptionType extends Option = Option> = {
   group?: boolean;
   groupOption?: boolean;
 };
+// Virtual accessibility rows use option positions rather than flattened indexes.
+// Derive these once per option list, never once per scroll or active change.
+export function optionAccessibility(rows: readonly FlatOption[]) {
+  let size = 0,
+    group: FlatOption | undefined;
+  const positions: number[] = [];
+  const groups: (FlatOption | undefined)[] = [];
+  for (const row of rows) {
+    if (row.group) group = row;
+    else size++;
+    positions.push(size);
+    groups.push(row.groupOption ? group : undefined);
+  }
+  return { positions, groups, size };
+}
 export type FilterOption<OptionType extends Option = Option> =
   | boolean
   | ((inputValue: string, option: OptionType) => boolean);

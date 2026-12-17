@@ -233,7 +233,6 @@ for (const id of staticComponents) {
     );
     structural = rules.parts + arrow.parts.replaceAll("__DOMAIN__", "tooltip");
   }
-  if (id === "form") structural += rules.fallback;
   if (
     id === "form" ||
     id === "breadcrumb" ||

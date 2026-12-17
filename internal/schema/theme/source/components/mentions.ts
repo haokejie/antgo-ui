@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 dc3a92dc components/mentions/style/index.ts, MIT.
+// Ant Design 6.7.4 f7d669e0 components/mentions/style/index.ts, MIT.
 import { initComponentToken } from './input';
 
 export const prepareComponentToken = (token) => ({

@@ -2659,8 +2659,8 @@ function progressLayout(p) {
   const percent = valid(p.percent);
   const success = valid(p.successPercent);
   const remainder = valid(percent - success);
-  const aria = parseInt((p.hasSuccess ? p.successPercent : p.percent) + "", 10);
-  const status = p.status || (aria >= 100 ? "success" : "normal");
+  const statusPercent = parseInt((p.hasSuccess ? p.successPercent : p.percent) + "", 10);
+  const status = p.status || (statusPercent >= 100 ? "success" : "normal");
   const steps = p.stepsKind === "object" || p.stepsKind === "number" && !!p.stepsCount;
   const line = p.type === "line";
   const pureLine = line && !steps;
@@ -2785,7 +2785,7 @@ function progressLayout(p) {
       }
     }
   }
-  return { percent, success, aria, status, suffixes, infoClasses, icon, tooltip, bodyClass, circleGradient, conic, linear, radius: radius + "", strokeWidth: strokeWidth + "", cap, styles, paths };
+  return { percent, success, aria: percent, status, suffixes, infoClasses, icon, tooltip, bodyClass, circleGradient, conic, linear, radius: radius + "", strokeWidth: strokeWidth + "", cap, styles, paths };
 }
 
 // internal/schema/theme/source/deprecated-tokens.ts
@@ -2837,8 +2837,8 @@ function applyDeprecatedTokens(component, values) {
   (deprecatedTokens[component] ?? []).forEach((pair) => {
     const old = pair[0];
     const next = pair[1];
-    if (token[old]) warnings.push(tokenWarning(component, old, next));
-    if (token[old] || token[next]) token[next] = token[next] ?? token[old];
+    if (token[old] != null) warnings.push(tokenWarning(component, old, next));
+    if (token[old] != null || token[next] != null) token[next] = token[next] ?? token[old];
   });
   return { token, warnings };
 }
@@ -3028,7 +3028,7 @@ function tagColorStyle(color, variant) {
 
 // internal/schema/theme/source/components/alert.ts
 var prepareComponentToken52 = (token) => ({
-  borderRadius: token.borderRadiusLG,
+  containerBorderRadius: token.borderRadiusLG,
   withDescriptionIconSize: token.fontSizeHeading3,
   defaultPadding: `${token.paddingContentVerticalSM}px 12px`,
   withDescriptionPadding: `${token.paddingMD}px ${token.paddingContentHorizontalLG}px`

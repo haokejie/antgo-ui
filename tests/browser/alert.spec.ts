@@ -976,7 +976,7 @@ for (const theme of ["default", "dark", "compact"])
         };
       }, row);
       await expect(page.locator("#alert-audit-root")).toHaveClass(
-        /\bcss-(?:dev-only-do-not-override-)?eofgey\b/,
+        /\bcss-(?:dev-only-do-not-override-)?13xtzji\b/,
       );
       expect(actual, row.id).toEqual({
         parts: parts[index],

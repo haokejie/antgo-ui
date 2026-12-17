@@ -24,6 +24,17 @@ export function clearPopupView(popup: HTMLElement): void {
   popupClasses.delete(popup);
 }
 
+function applyPopupClasses(node: HTMLElement, names: string[]) {
+  const added = new Set<string>();
+  for (const name of names) {
+    if (node.classList.contains(name)) continue;
+    node.classList.add(name);
+    added.add(name);
+  }
+  popupClasses.set(node, added);
+  return added.size;
+}
+
 function semantic(node: HTMLElement, owner: string, part: string): void {
   node.dataset.antgoSemanticPart = part;
   node.dataset.antgoSemanticPartOwner = owner;
@@ -172,32 +183,34 @@ export function paintView(view: View): string {
         state.classNames["popup.root"],
       ),
     );
-    const added = new Set<string>();
-    for (const name of names) {
-      if (popup.classList.contains(name)) continue;
-      popup.classList.add(name);
-      added.add(name);
-    }
+    const added = applyPopupClasses(popup, names);
     // rc-trigger appends placement after the composed overlay classes.
     const placement = [...popup.classList].find((name) =>
       name.startsWith(`${popup.classList.item(0)}-placement-`),
     );
-    if (placement && added.size) {
+    if (placement && added) {
       popup.classList.remove(placement);
       popup.classList.add(placement);
     }
-    popupClasses.set(popup, added);
     popup.dataset.antgoColorpickerPopupOwner = c.triggerId;
-    const declarations: string[] = [];
+    if (content) {
+      clearPopupView(content);
+      applyPopupClasses(content, tokens(state.classNames["popup.container"] ?? ""));
+      content.dataset.antgoColorpickerContainerOwner = c.triggerId;
+    }
     for (const style of state.styles) {
-      if (style.part !== "popup.root") continue;
-      for (const [name, value] of Object.entries(style.properties)) {
+      if (style.part !== "popup.root" && style.part !== "popup.container") continue;
+      const part = style.part === "popup.root" ? "popup" : "container";
+      const selector = `[data-antgo-colorpicker-${part}-owner="${quote(c.triggerId)}"]`;
+      const declarations: string[] = [];
+      for (const name of style.order ?? Object.keys(style.properties)) {
         validateCSSProperty(name);
+        const value = style.properties[name];
+        if (value === undefined) throw Error("colorpicker: missing popup style property");
         declarations.push(`${name}:${cssValue(value)};`);
       }
+      if (declarations.length) css.push(`${selector.repeat(9)}{${declarations.join("")}}`);
     }
-    const selector = `[data-antgo-colorpicker-popup-owner="${quote(c.triggerId)}"]`;
-    css.push(`${selector.repeat(9)}{${declarations.join("")}}`);
   }
   return css.join("");
 }

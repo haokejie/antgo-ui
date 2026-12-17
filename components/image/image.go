@@ -109,6 +109,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			placeholderTrue = v
 		case content.Node:
 			placeholder = v
+			placeholderTrue = v.Kind() == "bool" && v.BoolValue()
 			if p.Src == "" && v.Truthy() {
 				progress = true
 			}
@@ -157,7 +158,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		wire["preview"] = enabled
 		wire["cover"] = false
 		wire["placeholder"] = placeholderTrue
-		wire["customPlaceholder"] = placeholder.Truthy()
+		wire["customPlaceholder"] = customPlaceholder(placeholder)
 		wire["kind"] = "image"
 		wire["previewRootClass"] = p.RootClass
 		if x := pointer(p.Alt); x != nil {

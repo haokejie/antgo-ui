@@ -16,7 +16,7 @@ type ColorPickerConfig struct {
 }
 
 func ColorPickerSemanticParts() []string {
-	return []string{"root", "body", "content", "description", "popup.root"}
+	return []string{"root", "body", "content", "description", "popup.root", "popup.container"}
 }
 
 func EncodeColorPicker(value *ColorPickerConfig) (*protocol.ColorPickerDefaults, error) {
@@ -27,8 +27,6 @@ func EncodeColorPicker(value *ColorPickerConfig) (*protocol.ColorPickerDefaults,
 	if err != nil {
 		return nil, err
 	}
-	// Upstream reads this legacy style only from the component's local styles.
-	delete(slots.Styles, "popupOverlayInner")
 	config := value.Config
 	config.ClassNames, config.Styles = slots.ClassNames, slots.Styles
 	out := &protocol.ColorPickerDefaults{Semantic: *semanticstyles.Encode(&config)}
@@ -64,7 +62,10 @@ func validateColorPicker(value *protocol.ColorPickerDefaults) error {
 	if value == nil {
 		return nil
 	}
-	return semanticstyles.ValidateDefaults(&value.Semantic, ColorPickerSemanticParts()...)
+	if _, invalid := value.Semantic.ClassNames["popupOverlayInner"]; invalid {
+		return fmt.Errorf("colorpicker: popupOverlayInner is a style alias only")
+	}
+	return semanticstyles.ValidateDefaults(&value.Semantic, append(ColorPickerSemanticParts(), "popupOverlayInner")...)
 }
 
 func validateColorPickerReferences(ctx context.Context, value *protocol.ColorPickerDefaults) error {

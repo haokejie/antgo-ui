@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/pagination/style/index.ts, MIT (dc3a92dc).
+// Ant Design 6.7.4 components/pagination/style/index.ts, MIT (f7d669e0).
 import { initComponentToken } from "./input";
 
 export const prepareComponentToken = (token) => ({

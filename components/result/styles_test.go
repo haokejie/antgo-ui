@@ -38,9 +38,9 @@ func resultPage(t *testing.T, settings config.Props, head templ.Component, devel
 func TestResultScopedStyles(t *testing.T) {
 	for _, dev := range []bool{false, true} {
 		body, head := resultPage(t, config.Props{}, nil, dev)
-		hash := "css-eofgey"
+		hash := "css-13xtzji"
 		if dev {
-			hash = "css-dev-only-do-not-override-eofgey"
+			hash = "css-dev-only-do-not-override-13xtzji"
 		}
 		if strings.Count(body, `data-antgo-structural-hash="`+hash+`"`) != 2 ||
 			!strings.Contains(strings.Join(strings.Fields(body), " "), "ant-result-info "+hash) ||
@@ -68,7 +68,7 @@ func TestResultScopedStyles(t *testing.T) {
 func TestResultZeroRuntimeStyles(t *testing.T) {
 	settings := config.Props{Theme: &theme.Config{ZeroRuntime: option.Some(true)}}
 	body, head := resultPage(t, settings, nil, false)
-	if !strings.Contains(body, "css-eofgey") || strings.Contains(head, `data-antgo-shared-style="antgo-result-style-`) || strings.Contains(head, "result-static-") {
+	if !strings.Contains(body, "css-13xtzji") || strings.Contains(head, `data-antgo-shared-style="antgo-result-style-`) || strings.Contains(head, "result-static-") {
 		t.Fatal("zero-runtime Result implicitly installed a structural style")
 	}
 	_, head = resultPage(t, settings, result.Styles(), false)

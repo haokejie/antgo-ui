@@ -11,7 +11,7 @@ type NativeFillWindow = Window & {
 let fillBundle: Promise<string> | undefined;
 async function nativeFillOracle(page: Page, value: string) {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   expect(require("react/package.json").version).toBe("19.2.5");
   fillBundle ??= build({
     stdin: {

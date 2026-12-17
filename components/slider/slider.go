@@ -265,6 +265,10 @@ func New[T any](props Props[T]) templ.Component {
 		if err != nil {
 			return err
 		}
+		ariaDescribed, err := indexed(p.AriaDescribedByForHandle, "string", nil)
+		if err != nil {
+			return err
+		}
 		marks := []map[string]any{}
 		labels := []content.Node{}
 		seen := map[float64]Mark{}
@@ -313,6 +317,9 @@ func New[T any](props Props[T]) templ.Component {
 			if n, ok := v.Get(); ok {
 				wire[name] = n
 			}
+		}
+		if ariaDescribed != nil {
+			wire["ariaDescribedBy"] = ariaDescribed
 		}
 		if n, ok := p.AriaRequired.Get(); ok {
 			wire["ariaRequired"] = n

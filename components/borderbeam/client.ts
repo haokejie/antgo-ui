@@ -26,7 +26,7 @@ function read(root: HTMLElement) {
   if (!(root instanceof HTMLTemplateElement) || root.content.childNodes.length !== 0)
     throw Error("borderbeam: invalid metadata root");
   const config = parseBorderBeamConfig(JSON.parse(root.dataset.antgoProps ?? ""));
-  if (root.dataset.antgoPrefix !== config.prefix || !config.semantics.length)
+  if (root.dataset.antgoPrefix !== config.prefix)
     throw Error("borderbeam: invalid component declaration");
   for (const [index, state] of config.semantics.entries())
     if (
@@ -36,9 +36,15 @@ function read(root: HTMLElement) {
       state.styles[0]?.part !== "root"
     )
       throw Error("borderbeam: invalid effect style declaration");
+  const fixedInsets = new Set(config.fixedInsets);
+  if (
+    fixedInsets.size !== (config.fixedInsets?.length ?? 0) ||
+    [...fixedInsets].some((index) => index < 0 || index >= config.semantics.length)
+  )
+    throw Error("borderbeam: invalid fixed inset indices");
   childHost(root, config.singleChild);
   const styles = prepareSemanticStyle(root.id, config.semantics, ["root"], { ownerWeight: 4 });
-  return { config, styles };
+  return { config, styles, fixedInsets };
 }
 
 export function validate(root: HTMLElement, _context: ComponentContext): void {
@@ -59,7 +65,8 @@ export function project(
 
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { config, styles } = read(root);
+    const { config, styles, fixedInsets } = read(root);
+    context.events.devWarning(root, config.warnings);
     owner.cleanup(styles.mount(root));
     const preserved = root.dataset.antgoBorderbeamZeroPreserved;
     if (preserved !== undefined && preserved !== "true" && preserved !== "false")
@@ -88,7 +95,7 @@ export const mount: Mount = (root, context) =>
       const inset = config.inset ?? borderInset(widths);
       const selector = `[data-antgo-semantic-owner="${quote(root.id)}"]`.repeat(5);
       insetStyle.write(
-        `${selector}{--${CSS.escape(config.rootPrefix)}-border-beam-inset-offset:${cssValue(inset)};}`,
+        `${selector}:not([data-antgo-borderbeam-fixed-inset]){--${CSS.escape(config.rootPrefix)}-border-beam-inset-offset:${cssValue(inset)};}`,
       );
     };
     const theme = () => {
@@ -128,13 +135,14 @@ export const mount: Mount = (root, context) =>
       measured = false;
       widths = [0, 0, 0, 0];
       if (host)
-        for (const state of config.semantics) {
+        for (const [index, state] of config.semantics.entries()) {
           const node = root.ownerDocument.createElement("div");
           node.setAttribute("aria-hidden", "true");
           node.className = [config.prefix, config.callerClass, hash].join(" ");
           node.dataset.antgoTheme = root.dataset.antgoTheme ?? "";
           node.dataset.antgoReset = "false";
           node.dataset.antgoBorderbeamEffect = "true";
+          if (fixedInsets.has(index)) node.dataset.antgoBorderbeamFixedInset = "true";
           node.dataset.antgoCssVarUser = node.className;
           node.dataset.antgoSemanticOwner = root.id;
           node.dataset.antgoSemanticState = state.key;
@@ -190,6 +198,7 @@ export const mount: Mount = (root, context) =>
     const snapshot = () => ({
       zeroRuntime: zero,
       host: hostIdentity(host),
+      count: config.semantics.length,
       widths,
       effects: animations().map(({ animation, ...identity }) => ({
         ...identity,
@@ -201,6 +210,8 @@ export const mount: Mount = (root, context) =>
         !isRecord(raw) ||
         typeof raw.zeroRuntime !== "boolean" ||
         !(raw.host === null || typeof raw.host === "string") ||
+        !Number.isSafeInteger(raw.count) ||
+        (raw.count as number) < 0 ||
         !Array.isArray(raw.widths) ||
         raw.widths.length !== 4 ||
         raw.widths.some((width) => typeof width !== "number" || !Number.isFinite(width)) ||
@@ -232,6 +243,9 @@ export const mount: Mount = (root, context) =>
       widths = raw.widths as number[];
       measured = host !== null;
       writeInset();
+      // React keys include the beam count and phase. A new count restarts
+      // every animation but preserves the measurement of the same host.
+      if (raw.count !== config.semantics.length) return;
       for (const effect of effects) {
         const live = animations().find(
           (entry) =>

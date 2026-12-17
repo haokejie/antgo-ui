@@ -36,6 +36,7 @@ export interface Spec {
     autoClearSearchValue?: boolean;
     showCheckedStrategy?: "SHOW_PARENT" | "SHOW_CHILD";
     changeOnSelect?: boolean;
+    checkStrictly?: boolean;
     expandTrigger?: "click" | "hover";
     disabled?: boolean;
     direction?: "ltr" | "rtl";

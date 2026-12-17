@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/select/style/token.ts, MIT.
+// Ant Design 6.7.4 components/select/style/token.ts, MIT.
 export const prepareComponentToken = (token) => {
   const {
     fontSize,

@@ -10,7 +10,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const frameNames = [
   "antSlideUpIn",
   "antSlideUpOut",
@@ -111,7 +111,7 @@ assert.equal(
 );
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const target = path.join(root, "internal/schema/menustyles/rules.json");
-const data = `${JSON.stringify({ source: "antd@6.6.7 components/menu/style", component }, null, 2)}\n`;
+const data = `${JSON.stringify({ source: "antd@6.7.4 components/menu/style", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

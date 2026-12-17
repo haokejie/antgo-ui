@@ -34,3 +34,16 @@ func TestFormItemInputFlagRetainsValidationStatus(t *testing.T) {
 		t.Fatal("a nested Form.Item did not restore its own input-layout context")
 	}
 }
+
+func TestExplicitEmptyStatusSuppressesFormStatus(t *testing.T) {
+	_, body, err := renderSelect(t, templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		ctx = control.WithStatus(ctx, &control.Status{ID: "owner", Initial: "warning"})
+		return selectbox.New(selectbox.Props[string]{ID: "explicit-empty", HasStatus: true}).Render(ctx, w)
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(body, "ant-select-status-warning") || !strings.Contains(body, `data-antgo-status-explicit="true"`) || !strings.Contains(body, `data-antgo-field-status=""`) {
+		t.Fatal("empty explicit status did not suppress inherited warning")
+	}
+}

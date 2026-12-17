@@ -33,6 +33,7 @@ type itemView struct {
 	ItemIconVariant, ExpandVariant *iconVariant
 	Tooltip                        templ.Component
 	Shell                          templ.Component
+	Disabled                       bool
 	Adopts                         bool
 	Initialized                    bool
 	IconsReady                     bool
@@ -318,6 +319,8 @@ func New(props Props, children ...templ.Component) templ.Component {
 		}
 		v := &view{Primitive: primitive, Props: p, ID: id, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Attrs: attrs, Roots: roots, Selected: currentSelected, Open: currentOpen, Collapsed: collapsed, DynamicCollapsed: !p.InlineCollapsed.IsSet() && sider != nil, TooltipPossible: !primitive && (collapsed || sider != nil), StateKey: render.StateKey(p.ID, p.Key), Disabled: p.Disabled || conditionDisabled, State: state, States: states, Items: make([]itemView, len(items))}
 		dynamicIcons := !p.Disabled || p.DisabledWhen.IsSet() || p.BindSelectedKeys.IsSet() || p.BindOpenKeys.IsSet()
+		type iconDefaults struct{ item, expand any }
+		inherited := make([]iconDefaults, len(items))
 		for index, item := range items {
 			nativeAttrs, err := render.NativeAttributes(item.Item.Attrs)
 			if err != nil {
@@ -327,21 +330,29 @@ func New(props Props, children ...templ.Component) templ.Component {
 				nativeAttrs = templ.Attributes{}
 			}
 			info := IconInfo{IsSelected: item.Kind == MenuItem && slices.Contains(currentSelected, item.Key), IsOpen: item.Kind == SubMenu && slices.Contains(currentOpen, item.Key), IsSubMenu: item.Kind == SubMenu, Disabled: item.Item.Disabled}
+			parentIcons := iconDefaults{p.ItemIcon, p.ExpandIcon}
+			disabled := item.Item.Disabled
+			if item.Parent >= 0 {
+				parentIcons = inherited[item.Parent]
+				disabled = disabled || v.Items[item.Parent].Disabled
+			}
 			itemIcon := item.Item.ItemIcon
-			if itemIcon == nil {
-				itemIcon = p.ItemIcon
+			node, isNode := itemIcon.(content.Node)
+			if itemIcon == nil || (isNode && (node.IsNullish() || item.Kind == MenuItem && !node.Renderable())) {
+				itemIcon = parentIcons.item
 			}
 			expand := item.Item.ExpandIcon
-			if expand == nil {
-				expand = p.ExpandIcon
+			if node, ok := expand.(content.Node); expand == nil || (ok && node.IsNullish()) {
+				expand = parentIcons.expand
 			}
+			inherited[index] = iconDefaults{itemIcon, expand}
 			if err := validateIcon(itemIcon); err != nil {
 				return err
 			}
 			if err := validateIcon(expand); err != nil {
 				return err
 			}
-			v.Items[index] = itemView{Prepared: item, Attrs: nativeAttrs, Icon: item.Item.Icon, Adopts: true}
+			v.Items[index] = itemView{Prepared: item, Attrs: nativeAttrs, Icon: item.Item.Icon, Disabled: disabled, Adopts: true}
 			v.Items[index].Initialize = func() error {
 				chosen, err := icon(itemIcon, info)
 				if err != nil {
@@ -387,7 +398,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 				return nil
 			}
 
-			entry := protocol.MenuItem{Key: item.Key, OriginalKey: item.Original, Type: string(item.Kind), Parent: float64(item.Parent), Children: []float64{}, Disabled: item.Item.Disabled, Danger: item.Item.Danger, Dashed: item.Item.Dashed, HasIcon: item.Item.Icon.Truthy(), HasExtra: hasExtra(item.Item.Extra), Theme: string(item.Item.Theme), ItemData: item.Data, Events: []protocol.DOMListener{}}
+			entry := protocol.MenuItem{Key: item.Key, OriginalKey: item.Original, Type: string(item.Kind), Parent: float64(item.Parent), Children: []float64{}, Disabled: disabled, Danger: item.Item.Danger, Dashed: item.Item.Dashed, HasIcon: item.Item.Icon.Truthy(), HasExtra: hasExtra(item.Item.Extra), Theme: string(item.Item.Theme), ItemData: item.Data, Events: []protocol.DOMListener{}}
 			if title, ok := item.Item.Title.Get(); ok {
 				entry.Title = &title
 			}
@@ -449,7 +460,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 	})
 }
 func hasExtra(node content.Node) bool {
-	return node.Truthy() || (node.Kind() == "number" && node.NumberValue() == 0)
+	return node.Renderable()
 }
 func (v *view) part(index int, part string) templ.Attributes {
 	return templ.Attributes{"data-antgo-semantic-part": itemPart(index, part), "data-antgo-semantic-part-owner": v.ID, "data-antgo-menu-part": itemPart(index, part), "data-antgo-menu-part-owner": v.ID}
@@ -469,7 +480,7 @@ func (v *view) leafAttrs(index int) templ.Attributes {
 	if attrs == nil {
 		attrs = templ.Attributes{}
 	}
-	classes := []any{v.Prefix + "-item", item.Prepared.Item.Class, v.partClass(index, "root"), templ.KV(v.Prefix+"-item-selected", slices.Contains(v.Selected, p.Key)), templ.KV(v.Prefix+"-item-disabled", v.Disabled || p.Item.Disabled), templ.KV(v.Prefix+"-item-danger", p.Item.Danger), templ.KV(v.Prefix+"-item-only-child", !v.Primitive && onlyChild(p.Item))}
+	classes := []any{v.Prefix + "-item", item.Prepared.Item.Class, v.partClass(index, "root"), templ.KV(v.Prefix+"-item-selected", slices.Contains(v.Selected, p.Key)), templ.KV(v.Prefix+"-item-disabled", v.Disabled || item.Disabled), templ.KV(v.Prefix+"-item-danger", p.Item.Danger), templ.KV(v.Prefix+"-item-only-child", !v.Primitive && onlyChild(p.Item))}
 	if ownClass := attrs["class"]; ownClass != nil {
 		classes = append([]any{ownClass}, classes...)
 	}
@@ -480,7 +491,8 @@ func (v *view) leafAttrs(index int) templ.Attributes {
 	attrs["role"] = "menuitem"
 	if !p.Item.Disabled {
 		attrs["tabindex"] = "-1"
-	} else {
+	}
+	if v.Disabled || item.Disabled {
 		attrs["aria-disabled"] = "true"
 	}
 	if title, ok := p.Item.Title.Get(); ok {
@@ -534,7 +546,7 @@ func (v *view) subClass(index int) string {
 	if item.Level > 1 && mode == Horizontal {
 		mode = Vertical
 	}
-	return templ.Classes(v.Prefix+"-submenu", v.Prefix+"-submenu-"+string(mode), item.Item.Class, templ.KV(v.Prefix+"-submenu-open", slices.Contains(v.Open, item.Key)), templ.KV(v.Prefix+"-submenu-selected", selected), templ.KV(v.Prefix+"-submenu-disabled", v.Disabled || item.Item.Disabled), templ.KV(v.Prefix+"-overflow-item", item.Parent < 0 && v.Props.Mode == Horizontal)).String()
+	return templ.Classes(v.Prefix+"-submenu", v.Prefix+"-submenu-"+string(mode), item.Item.Class, templ.KV(v.Prefix+"-submenu-open", slices.Contains(v.Open, item.Key)), templ.KV(v.Prefix+"-submenu-selected", selected), templ.KV(v.Prefix+"-submenu-disabled", v.Disabled || v.Items[index].Disabled), templ.KV(v.Prefix+"-overflow-item", item.Parent < 0 && v.Props.Mode == Horizontal)).String()
 }
 
 // Styles 显式加载 zeroRuntime 模式使用的静态 Menu 样式。

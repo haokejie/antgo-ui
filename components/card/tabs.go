@@ -1,14 +1,18 @@
 package card
 
 import (
+	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/components/tabs"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
+	"github.com/haokejie/antgo-ui/internal/cardcontext"
+	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
+	"io"
 )
 
 // TabItem is a Tabs item with Card's deprecated Tab label alias.
@@ -65,7 +69,6 @@ func composeTabs(p Props, size Size, b base) (templ.Component, error) {
 		return nil, fmt.Errorf("card: TabBarExtraContent requires content.Node or tabs.Extra")
 	}
 	t.Class = b.prefix + "-head-tabs"
-	t.OnChange = p.OnTabChange
 	t.Items = make([]tabs.Item, len(p.TabList))
 	for i, item := range p.TabList {
 		label := item.Label
@@ -84,5 +87,15 @@ func composeTabs(p Props, size Size, b base) (templ.Component, error) {
 	if t.ID == "" && t.Ref.ID() == "" {
 		t.ID = b.id + "-tabs"
 	}
-	return tabs.New(t), nil
+	child := tabs.New(t)
+	if !p.OnTabChange.IsSet() {
+		return child, nil
+	}
+	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		change, err := control.Event(ctx, p.OnTabChange)
+		if err != nil {
+			return err
+		}
+		return child.Render(cardcontext.WithTabChange(ctx, change), w)
+	}), nil
 }

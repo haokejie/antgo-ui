@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 Tooltip/roundedArrow token preparation, fixed pin. MIT.
+// Ant Design 6.7.4 Tooltip/roundedArrow token preparation, fixed pin. MIT.
 import { FastColor } from '@ant-design/fast-color';
 // Shared raw roundedArrow authority. Consumers choose their native radius clamp.
 export function prepareArrowToken(token) {

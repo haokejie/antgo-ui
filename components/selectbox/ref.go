@@ -92,11 +92,11 @@ func (r Ref) refresh() event.Action {
 	return refAction{ref: r, control: selectControl{Action: "refresh"}}
 }
 
-// ScrollTo mirrors BaseSelectRef.scrollTo. In rc-select 1.10.1, OptionList
+// ScrollTo mirrors BaseSelectRef.scrollTo. In rc-select 1.12.1, OptionList
 // converts a number to {index: number}; it is not virtual-list's pixel offset.
 // Use ScrollConfig{Top: ...} for a pixel offset. No argument omits scroll
 // (undefined), nil preserves null, and ScrollConfig{} preserves an empty object.
-// Source: @rc-component/select 1.10.1 BaseSelect/OptionList and
+// Source: @rc-component/select 1.12.1 BaseSelect/OptionList and
 // @rc-component/virtual-list 1.6.0 List/hooks/useScrollTo.
 func (r Ref) ScrollTo(args ...any) event.Action {
 	a := refAction{ref: r, control: selectControl{Action: "scroll"}}

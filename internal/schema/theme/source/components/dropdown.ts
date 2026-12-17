@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/dropdown/style/index.ts, MIT.
+// Ant Design 6.7.4 components/dropdown/style/index.ts, MIT.
 import { prepareArrowToken } from './tooltip';
 
 export const prepareComponentToken = (token) => ({

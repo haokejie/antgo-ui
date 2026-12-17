@@ -6,8 +6,8 @@ import { build } from "esbuild";
 
 const require = createRequire(import.meta.url),
   root = path.resolve(import.meta.dirname, "../..");
-assert.equal(require("@rc-component/tree/package.json").version, "1.4.0");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("@rc-component/tree/package.json").version, "1.5.3");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const Tree = require("@rc-component/tree/lib/Tree").default,
   util = require("@rc-component/tree/lib/utils/treeUtil"),
   React = require("react");

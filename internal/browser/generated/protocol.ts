@@ -1,9 +1,9 @@
 // Code generated from internal/schema/protocol.json; DO NOT EDIT.
 import { validate } from '../shared/schema';
-export const VERSION = 151;
+export const VERSION = 152;
 export type JSONValue = null | boolean | number | string | JSONValue[] | { [key: string]: JSONValue };
 export const definitions = {
-  "version": 151,
+  "version": 152,
   "types": {
     "Transport": {
       "headers": {
@@ -344,9 +344,6 @@ export const definitions = {
       "hasSuffix": {
         "type": "boolean"
       },
-      "clearDisabled": {
-        "type": "boolean"
-      },
       "showCount": {
         "type": "boolean"
       },
@@ -402,6 +399,22 @@ export const definitions = {
       }
     },
     "InputNumberConfig": {
+      "allowClear": {
+        "type": "boolean",
+        "optional": true
+      },
+      "clearTabIndex": {
+        "type": "integer",
+        "optional": true
+      },
+      "clearLabel": {
+        "type": "string",
+        "optional": true
+      },
+      "onClear": {
+        "type": "Binding",
+        "optional": true
+      },
       "valueCodec": {
         "type": "Codec"
       },
@@ -866,7 +879,7 @@ export const definitions = {
       "semantic": { "type": "SemanticDefaults" },
       "colon": { "type": "boolean", "optional": true },
       "labelWrap": { "type": "boolean", "optional": true },
-      "labelAlign": { "type": "string", "enum": ["left", "right"], "optional": true },
+      "labelAlign": { "type": "string", "enum": ["left", "right", "start", "end"], "optional": true },
       "requiredMark": { "type": "string", "enum": ["required", "hidden", "optional"], "optional": true },
       "tooltipTitle": { "type": "ContentNode", "optional": true },
       "tooltipIcon": { "type": "ContentNode", "optional": true },
@@ -880,6 +893,21 @@ export const definitions = {
       "binding": { "type": "Binding" }
     },
     "ConfigSpec": {
+      "dividerVariant": {
+        "type": "string",
+        "enum": ["solid", "dashed", "dotted"],
+        "optional": true
+      },
+      "stepsVariant": {
+        "type": "string",
+        "enum": ["filled", "outlined"],
+        "optional": true
+      },
+      "timelineVariant": {
+        "type": "string",
+        "enum": ["filled", "outlined"],
+        "optional": true
+      },
       "checkbox": { "type": "SemanticDefaults", "optional": true },
       "formPresentation": { "type": "FormPresentationDefaults", "optional": true },
       "popupOverflow": { "type": "string", "enum": ["viewport", "scroll"], "optional": true },
@@ -1057,6 +1085,10 @@ export const definitions = {
       },
       "targetContainer": {
         "type": "ContainerTarget",
+        "optional": true
+      },
+      "autoComplete": {
+        "type": "AutoCompleteDefaults",
         "optional": true
       },
       "select": {
@@ -1249,6 +1281,21 @@ export const definitions = {
       }
     },
     "ConfigResolved": {
+      "dividerVariant": {
+        "type": "string",
+        "enum": ["solid", "dashed", "dotted"],
+        "optional": true
+      },
+      "stepsVariant": {
+        "type": "string",
+        "enum": ["filled", "outlined"],
+        "optional": true
+      },
+      "timelineVariant": {
+        "type": "string",
+        "enum": ["filled", "outlined"],
+        "optional": true
+      },
       "checkbox": { "type": "SemanticDefaults", "optional": true },
       "formPresentation": { "type": "FormPresentationDefaults", "optional": true },
       "popupOverflow": { "type": "string", "enum": ["viewport", "scroll"], "optional": true },
@@ -1420,6 +1467,10 @@ export const definitions = {
       },
       "targetContainer": {
         "type": "ContainerTarget",
+        "optional": true
+      },
+      "autoComplete": {
+        "type": "AutoCompleteDefaults",
         "optional": true
       },
       "select": {
@@ -2158,6 +2209,10 @@ export const definitions = {
       }
     },
     "CheckboxGroupConfig": {
+      "semantics": {
+        "type": "[]SemanticState",
+        "optional": true
+      },
       "value": {
         "type": "[]json"
       },
@@ -3476,6 +3531,10 @@ export const definitions = {
       }
     },
     "RadioContext": {
+      "itemSemantics": {
+        "type": "SemanticState",
+        "optional": true
+      },
       "owner": {
         "type": "string"
       },
@@ -4436,6 +4495,10 @@ export const definitions = {
       }
     },
     "TabsMore": {
+      "onOpenChange": {
+        "type": "Binding",
+        "optional": true
+      },
       "prefix": {
         "type": "string"
       },
@@ -4511,6 +4574,10 @@ export const definitions = {
       }
     },
     "TabsConfig": {
+      "cardTabChange": {
+        "type": "Binding",
+        "optional": true
+      },
       "kind": {
         "type": "string",
         "enum": ["line", "card", "editable-card"]
@@ -4629,6 +4696,10 @@ export const definitions = {
       }
     },
     "InputNumberDefaults": {
+      "allowClear": {
+        "type": "InputClearSpec",
+        "optional": true
+      },
       "semantic": {
         "type": "SemanticDefaults"
       },
@@ -4666,6 +4737,14 @@ export const definitions = {
       }
     },
     "InputClearSpec": {
+      "tabIndex": {
+        "type": "integer",
+        "optional": true
+      },
+      "label": {
+        "type": "string",
+        "optional": true
+      },
       "enabled": {
         "type": "boolean"
       },
@@ -5094,6 +5173,26 @@ export const definitions = {
       "binding": { "type": "Binding" }
     },
     "SelectBoxConfig": {
+      "suffixConditions": {
+        "type": "[]Expression",
+        "optional": true
+      },
+      "providerSuffixConditions": {
+        "type": "[]Expression",
+        "optional": true
+      },
+      "forceArrow": {
+        "type": "boolean",
+        "optional": true
+      },
+      "autoComplete": {
+        "type": "string",
+        "optional": true
+      },
+      "clearTabIndex": {
+        "type": "integer",
+        "optional": true
+      },
       "popupTemplate": { "type": "string", "enum": ["wrap", "replace"], "optional": true },
       "popupOverflow": { "type": "string", "enum": ["viewport", "scroll"], "optional": true },
       "optionsSource": { "type": "SelectOptionsSource", "optional": true },
@@ -5394,7 +5493,30 @@ export const definitions = {
         "optional": true
       }
     },
+    "AutoCompleteDefaults": {
+      "allowClear": {
+        "type": "SelectClearSpec",
+        "optional": true
+      }
+    },
+    "SelectSuffixRule": {
+      "when": {
+        "type": "Expression"
+      },
+      "content": {
+        "type": "ContentNode",
+        "optional": true
+      }
+    },
     "SelectDefaults": {
+      "suffixRender": {
+        "type": "[]SelectSuffixRule",
+        "optional": true
+      },
+      "autoComplete": {
+        "type": "string",
+        "optional": true
+      },
       "semantic": {
         "type": "SemanticDefaults"
       },
@@ -5436,6 +5558,14 @@ export const definitions = {
       }
     },
     "SelectClearSpec": {
+      "tabIndex": {
+        "type": "integer",
+        "optional": true
+      },
+      "disabled": {
+        "type": "boolean",
+        "optional": true
+      },
       "enabled": {
         "type": "boolean"
       },
@@ -5797,7 +5927,7 @@ export const definitions = {
       "disabled": {
         "type": "boolean"
       },
-      "iconTruthy": {
+      "iconRenderable": {
         "type": "boolean"
       },
       "contentTruthy": {
@@ -6350,6 +6480,14 @@ export const definitions = {
       }
     },
     "BorderBeamConfig": {
+      "fixedInsets": {
+        "type": "[]integer",
+        "optional": true
+      },
+      "warnings": {
+        "type": "[]DevWarning",
+        "optional": true
+      },
       "prefix": {
         "type": "string"
       },
@@ -7149,12 +7287,6 @@ export const definitions = {
       "disabled": {
         "type": "boolean"
       },
-      "confirmOverride": {
-        "type": "boolean"
-      },
-      "cancelOverride": {
-        "type": "boolean"
-      },
       "loadingOverride": {
         "type": "boolean"
       },
@@ -7776,9 +7908,6 @@ export const definitions = {
       "confirmLoading": {
         "type": "boolean"
       },
-      "okOverride": {
-        "type": "boolean"
-      },
       "centered": {
         "type": "boolean"
       },
@@ -7889,6 +8018,10 @@ export const definitions = {
       }
     },
     "SliderConfig": {
+      "ariaDescribedBy": {
+        "type": "json",
+        "optional": true
+      },
       "rootPrefix": {
         "type": "string"
       },
@@ -9736,9 +9869,6 @@ export const definitions = {
       "allowClear": {
         "type": "boolean"
       },
-      "clearDisabled": {
-        "type": "boolean"
-      },
       "clearLabel": {
         "type": "string"
       },
@@ -10462,6 +10592,10 @@ export const definitions = {
       }
     },
     "DatePickerDefaults": {
+      "suffix": {
+        "type": "ContentNode",
+        "optional": true
+      },
       "semantic": {
         "type": "SemanticDefaults"
       },
@@ -11692,6 +11826,14 @@ export const definitions = {
       }
     },
     "TableExpandable": {
+      "showExpandAll": {
+        "type": "boolean",
+        "optional": true
+      },
+      "onExpandAll": {
+        "type": "Binding",
+        "optional": true
+      },
       "keys": {
         "type": "json"
       },
@@ -11806,6 +11948,10 @@ export const definitions = {
       }
     },
     "ColorPickerConfig": {
+      "warnings": {
+        "type": "[]DevWarning",
+        "optional": true
+      },
       "value": {
         "type": "ComputedValue"
       },
@@ -11971,6 +12117,14 @@ export const definitions = {
       }
     },
     "ListyConfig": {
+      "scrollWidth": {
+        "type": "number",
+        "optional": true
+      },
+      "rowHoverable": {
+        "type": "boolean",
+        "optional": true
+      },
       "items": {
         "type": "[]ListyItem"
       },
@@ -12098,6 +12252,10 @@ export const definitions = {
       }
     },
     "CascaderConfig": {
+      "checkStrictly": {
+        "type": "boolean",
+        "optional": true
+      },
       "renderRest": {
         "type": "boolean",
         "optional": true
@@ -12261,6 +12419,10 @@ export const definitions = {
       }
     },
     "CascaderDefaults": {
+      "allowClear": {
+        "type": "SelectClearSpec",
+        "optional": true
+      },
       "semantic": {
         "type": "SemanticDefaults"
       },
@@ -12294,6 +12456,10 @@ export const definitions = {
       }
     },
     "TreeSelectDefaults": {
+      "allowClear": {
+        "type": "SelectClearSpec",
+        "optional": true
+      },
       "semantic": {
         "type": "SemanticDefaults"
       },
@@ -12565,9 +12731,6 @@ export const definitions = {
         "type": "string"
       },
       "treePrefix": {
-        "type": "string"
-      },
-      "hookTreePrefix": {
         "type": "string"
       },
       "rootPrefix": {
@@ -12853,10 +13016,6 @@ export const definitions = {
       },
       "key": {
         "type": "ComputedValue"
-      },
-      "cancelOverride": {
-        "type": "boolean",
-        "optional": true
       },
       "okLoadingOverride": {
         "type": "boolean",
@@ -13817,6 +13976,10 @@ binding: Binding;
 slot: string;
 };
 export function parseAsyncContent(value: unknown): AsyncContent { validate(definitions.types, "AsyncContent", value); return value as AsyncContent; }
+export type AutoCompleteDefaults = {
+allowClear?: SelectClearSpec;
+};
+export function parseAutoCompleteDefaults(value: unknown): AutoCompleteDefaults { validate(definitions.types, "AutoCompleteDefaults", value); return value as AutoCompleteDefaults; }
 export type AvatarConfig = {
 baseClass: string;
 context?: AvatarContext;
@@ -13918,12 +14081,14 @@ targets?: (string)[];
 export function parseBinding(value: unknown): Binding { validate(definitions.types, "Binding", value); return value as Binding; }
 export type BorderBeamConfig = {
 callerClass: string;
+fixedInsets?: (number)[];
 hashClass: string;
 inset?: string;
 prefix: string;
 rootPrefix: string;
 semantics: (SemanticState)[];
 singleChild: boolean;
+warnings?: (DevWarning)[];
 zeroRuntime: boolean;
 };
 export function parseBorderBeamConfig(value: unknown): BorderBeamConfig { validate(definitions.types, "BorderBeamConfig", value); return value as BorderBeamConfig; }
@@ -14159,6 +14324,7 @@ baseRoot: string;
 binding?: ValueBinding;
 callerClass: string;
 changeOnSelect: boolean;
+checkStrictly?: boolean;
 controlled: boolean;
 defaultOpen?: boolean;
 defaultValue?: JSONValue;
@@ -14204,6 +14370,7 @@ zeroRuntime: boolean;
 };
 export function parseCascaderConfig(value: unknown): CascaderConfig { validate(definitions.types, "CascaderConfig", value); return value as CascaderConfig; }
 export type CascaderDefaults = {
+allowClear?: SelectClearSpec;
 clearIcon?: ContentNode;
 expandIcon?: ContentNode;
 loadingIcon?: ContentNode;
@@ -14259,6 +14426,7 @@ controlled: boolean;
 disabled: boolean;
 item: Codec;
 onChange?: Binding;
+semantics?: (SemanticState)[];
 value: (JSONValue)[];
 };
 export function parseCheckboxGroupConfig(value: unknown): CheckboxGroupConfig { validate(definitions.types, "CheckboxGroupConfig", value); return value as CheckboxGroupConfig; }
@@ -14360,6 +14528,7 @@ size: string;
 triggerId: string;
 value: ComputedValue;
 valueCodec: Codec;
+warnings?: (DevWarning)[];
 zeroRuntime: boolean;
 };
 export function parseColorPickerConfig(value: unknown): ColorPickerConfig { validate(definitions.types, "ColorPickerConfig", value); return value as ColorPickerConfig; }
@@ -14439,6 +14608,7 @@ affix?: LayoutDefaults;
 alert?: AlertDefaults;
 anchor?: SemanticDefaults;
 app?: AppDefaults;
+autoComplete?: AutoCompleteDefaults;
 avatar?: LayoutDefaults;
 badge?: SemanticDefaults;
 borderBeam?: SemanticDefaults;
@@ -14457,6 +14627,7 @@ descriptions?: SemanticDefaults;
 direction: "ltr" | "rtl";
 disabled: boolean;
 divider?: SemanticDefaults;
+dividerVariant?: "solid" | "dashed" | "dotted";
 drawer?: DrawerDefaults;
 dropdown?: SemanticDefaults;
 empty?: EmptyDefaults;
@@ -14509,6 +14680,7 @@ spin?: SpinDefaults;
 splitter?: SemanticDefaults;
 statistic?: SemanticDefaults;
 steps?: SemanticDefaults;
+stepsVariant?: "filled" | "outlined";
 switch?: SemanticDefaults;
 table?: TableDefaults;
 tabs?: TabsDefaults;
@@ -14517,6 +14689,7 @@ targetContainer?: ContainerTarget;
 textArea?: InputDefaults;
 timePicker?: DatePickerDefaults;
 timeline?: SemanticDefaults;
+timelineVariant?: "filled" | "outlined";
 tooltip?: TooltipDefaults;
 tour?: TourDefaults;
 transfer?: TransferDefaults;
@@ -14536,6 +14709,7 @@ affix?: LayoutDefaults;
 alert?: AlertDefaults;
 anchor?: SemanticDefaults;
 app?: AppDefaults;
+autoComplete?: AutoCompleteDefaults;
 avatar?: LayoutDefaults;
 badge?: SemanticDefaults;
 borderBeam?: SemanticDefaults;
@@ -14554,6 +14728,7 @@ descriptions?: SemanticDefaults;
 direction?: "ltr" | "rtl";
 disabled?: boolean;
 divider?: SemanticDefaults;
+dividerVariant?: "solid" | "dashed" | "dotted";
 drawer?: DrawerDefaults;
 dropdown?: SemanticDefaults;
 empty?: EmptyDefaults;
@@ -14606,6 +14781,7 @@ spin?: SpinDefaults;
 splitter?: SemanticDefaults;
 statistic?: SemanticDefaults;
 steps?: SemanticDefaults;
+stepsVariant?: "filled" | "outlined";
 switch?: SemanticDefaults;
 table?: TableDefaults;
 tabs?: TabsDefaults;
@@ -14614,6 +14790,7 @@ targetContainer?: ContainerTarget;
 textArea?: InputDefaults;
 timePicker?: DatePickerDefaults;
 timeline?: SemanticDefaults;
+timelineVariant?: "filled" | "outlined";
 tooltip?: TooltipDefaults;
 tour?: TourDefaults;
 transfer?: TransferDefaults;
@@ -14793,6 +14970,7 @@ export type DatePickerDefaults = {
 allowClear?: InputClearSpec;
 clearIcon?: ContentNode;
 semantic: SemanticDefaults;
+suffix?: ContentNode;
 suffixIcon?: ContentNode;
 variant: "" | "outlined" | "borderless" | "filled" | "underlined";
 };
@@ -15332,7 +15510,7 @@ mismatch?: string;
 export function parseFormPatternMessages(value: unknown): FormPatternMessages { validate(definitions.types, "FormPatternMessages", value); return value as FormPatternMessages; }
 export type FormPresentationDefaults = {
 colon?: boolean;
-labelAlign?: "left" | "right";
+labelAlign?: "left" | "right" | "start" | "end";
 labelWrap?: boolean;
 requiredMark?: "required" | "hidden" | "optional";
 semantic: SemanticDefaults;
@@ -15619,7 +15797,9 @@ export type InputClearSpec = {
 disabled?: boolean;
 enabled: boolean;
 icon?: ContentNode;
+label?: string;
 object: boolean;
+tabIndex?: number;
 };
 export function parseInputClearSpec(value: unknown): InputClearSpec { validate(definitions.types, "InputClearSpec", value); return value as InputClearSpec; }
 export type InputConfig = {
@@ -15627,7 +15807,6 @@ affix: boolean;
 allowClear: boolean;
 binding?: ValueBinding;
 callerClass: string;
-clearDisabled: boolean;
 controlled: boolean;
 count: InputCount;
 disabled: boolean;
@@ -15690,11 +15869,14 @@ preventScroll: boolean;
 };
 export function parseInputFocusOptions(value: unknown): InputFocusOptions { validate(definitions.types, "InputFocusOptions", value); return value as InputFocusOptions; }
 export type InputNumberConfig = {
+allowClear?: boolean;
 autoFocus: boolean;
 binding?: ValueBinding;
 changeCodec: Codec;
 changeOnBlur: boolean;
 changeOnWheel: boolean;
+clearLabel?: string;
+clearTabIndex?: number;
 controlled: boolean;
 controls: boolean;
 decimalSeparator?: string;
@@ -15711,6 +15893,7 @@ max: ComputedValue;
 min: ComputedValue;
 mode: "input" | "spinner";
 onChange?: Binding;
+onClear?: Binding;
 onInput?: Binding;
 onPressEnter?: Binding;
 onStep?: Binding;
@@ -15732,6 +15915,7 @@ zeroRuntime: boolean;
 };
 export function parseInputNumberConfig(value: unknown): InputNumberConfig { validate(definitions.types, "InputNumberConfig", value); return value as InputNumberConfig; }
 export type InputNumberDefaults = {
+allowClear?: InputClearSpec;
 semantic: SemanticDefaults;
 variant: "" | "outlined" | "borderless" | "filled" | "underlined";
 };
@@ -15922,7 +16106,9 @@ onScroll?: Binding;
 prefix: string;
 rootClass: string;
 rootPrefix: string;
+rowHoverable?: boolean;
 rtl: boolean;
+scrollWidth?: number;
 semantics: (SemanticState)[];
 sticky: boolean;
 token: Record<string,JSONValue>;
@@ -15986,7 +16172,6 @@ export type MentionsConfig = {
 allowClear: boolean;
 binding?: ValueBinding;
 callerClass: string;
-clearDisabled: boolean;
 clearLabel: string;
 controlled: boolean;
 count?: InputCount;
@@ -16223,7 +16408,6 @@ maskBlur: boolean;
 maskClosable: boolean;
 maskTransitionName: string;
 mousePosition?: ModalMousePosition;
-okOverride: boolean;
 onCancel?: Binding;
 onClosableClose?: Binding;
 onOk?: Binding;
@@ -16290,7 +16474,6 @@ update?: boolean;
 export function parseModalServiceOpen(value: unknown): ModalServiceOpen { validate(definitions.types, "ModalServiceOpen", value); return value as ModalServiceOpen; }
 export type ModalServiceParent = {
 cancelLoadingOverride?: boolean;
-cancelOverride?: boolean;
 key: ComputedValue;
 okLoadingOverride?: boolean;
 owner: string;
@@ -16500,8 +16683,6 @@ virtual?: boolean;
 };
 export function parsePaginationSizeChanger(value: unknown): PaginationSizeChanger { validate(definitions.types, "PaginationSizeChanger", value); return value as PaginationSizeChanger; }
 export type PopconfirmConfig = {
-cancelOverride: boolean;
-confirmOverride: boolean;
 disabled: boolean;
 loadingOverride: boolean;
 onCancel?: Binding;
@@ -16696,6 +16877,7 @@ block: boolean;
 disabled: boolean;
 inForm: boolean;
 item: Codec;
+itemSemantics?: SemanticState;
 name?: string;
 optionType: "" | "default" | "button";
 owner: string;
@@ -16819,6 +17001,7 @@ export type SelectBoxConfig = {
 allowClear: boolean;
 animation?: string;
 autoClearSearchValue: boolean;
+autoComplete?: string;
 autoFocus: boolean;
 backfill?: boolean;
 baseSelect?: ComputedValue;
@@ -16830,6 +17013,7 @@ builtinPlacements?: Record<string,TooltipAlign>;
 callerClass: string;
 changeCodec: Codec;
 clearLabel: string;
+clearTabIndex?: number;
 compactClass: string;
 controlled: boolean;
 customInput?: SelectCustomInput;
@@ -16841,6 +17025,7 @@ fieldNames: SelectFieldNames;
 filterExpr?: Expression;
 filterOption: boolean;
 filterSort?: Expression;
+forceArrow?: boolean;
 hasFeedback: boolean;
 hashClass: string;
 labelInValue: boolean;
@@ -16881,6 +17066,7 @@ popupStyle: Record<string,string>;
 popupTemplate?: "wrap" | "replace";
 preparedContent: boolean;
 presentation: Record<string,SelectSlot>;
+providerSuffixConditions?: (Expression)[];
 renderer?: SelectRendererConfig;
 rootClass: string;
 searchControlled: boolean;
@@ -16890,6 +17076,7 @@ semantics: (SemanticState)[];
 showArrow: boolean;
 showScrollBar?: boolean;
 status: "" | "error" | "warning" | "success" | "validating";
+suffixConditions?: (Expression)[];
 tokenSeparatorExpr?: Expression;
 tokenSeparators: (string)[];
 transitionName?: string;
@@ -16901,10 +17088,12 @@ virtual: boolean;
 };
 export function parseSelectBoxConfig(value: unknown): SelectBoxConfig { validate(definitions.types, "SelectBoxConfig", value); return value as SelectBoxConfig; }
 export type SelectClearSpec = {
+disabled?: boolean;
 enabled: boolean;
 icon?: ContentNode;
 label?: JSONValue;
 object: boolean;
+tabIndex?: number;
 };
 export function parseSelectClearSpec(value: unknown): SelectClearSpec { validate(definitions.types, "SelectClearSpec", value); return value as SelectClearSpec; }
 export type SelectControl = {
@@ -16923,6 +17112,7 @@ valueOwned: boolean;
 export function parseSelectCustomInput(value: unknown): SelectCustomInput { validate(definitions.types, "SelectCustomInput", value); return value as SelectCustomInput; }
 export type SelectDefaults = {
 allowClear?: SelectClearSpec;
+autoComplete?: string;
 clearIcon?: ContentNode;
 loadingIcon?: ContentNode;
 menuItemSelectedIcon?: ContentNode;
@@ -16931,6 +17121,7 @@ searchIcon?: ContentNode;
 semantic: SemanticDefaults;
 showSearch?: SelectSearchSpec;
 suffixIcon?: ContentNode;
+suffixRender?: (SelectSuffixRule)[];
 variant: "" | "outlined" | "borderless" | "filled" | "underlined";
 };
 export function parseSelectDefaults(value: unknown): SelectDefaults { validate(definitions.types, "SelectDefaults", value); return value as SelectDefaults; }
@@ -16993,6 +17184,11 @@ number?: number;
 text?: string;
 };
 export function parseSelectSlot(value: unknown): SelectSlot { validate(definitions.types, "SelectSlot", value); return value as SelectSlot; }
+export type SelectSuffixRule = {
+content?: ContentNode;
+when: Expression;
+};
+export function parseSelectSuffixRule(value: unknown): SelectSuffixRule { validate(definitions.types, "SelectSuffixRule", value); return value as SelectSuffixRule; }
 export type SemanticDefaults = {
 class: string;
 classNames: Record<string,string>;
@@ -17060,6 +17256,7 @@ warnings?: (DevWarning)[];
 export function parseSkeletonConfig(value: unknown): SkeletonConfig { validate(definitions.types, "SkeletonConfig", value); return value as SkeletonConfig; }
 export type SliderConfig = {
 allowCross: boolean;
+ariaDescribedBy?: JSONValue;
 ariaLabel: JSONValue;
 ariaLabelledBy: JSONValue;
 ariaRequired?: boolean;
@@ -17280,7 +17477,7 @@ contentTruthy: boolean;
 customIcon: boolean;
 disabled: boolean;
 events: (DOMListener)[];
-iconTruthy: boolean;
+iconRenderable: boolean;
 key: ComputedValue;
 onClick?: Binding;
 };
@@ -17464,8 +17661,10 @@ forceRender?: boolean;
 indentSize?: number;
 keys: JSONValue;
 onExpand?: Binding;
+onExpandAll?: Binding;
 onExpandedRowsChange?: Binding;
 rowExpandable?: Expression;
+showExpandAll?: boolean;
 showExpandColumn?: boolean;
 };
 export function parseTableExpandable(value: unknown): TableExpandable { validate(definitions.types, "TableExpandable", value); return value as TableExpandable; }
@@ -17656,6 +17855,7 @@ export type TabsConfig = {
 activeKey: string;
 activePresent: boolean;
 binding?: ValueBinding;
+cardTabChange?: Binding;
 controlled: boolean;
 events: (DOMListener)[];
 gutter?: number;
@@ -17737,6 +17937,7 @@ matchWidth: boolean;
 motion: string;
 onChange?: Binding;
 onClick?: Binding;
+onOpenChange?: Binding;
 openClass: string;
 placement: "topLeft" | "top" | "topRight" | "bottomLeft" | "bottom" | "bottomRight";
 prefix: string;
@@ -18270,7 +18471,6 @@ disabledWhen?: Condition;
 expanded: TreeKeySource;
 fieldNames: TreeSelectFieldNames;
 hashClass: string;
-hookTreePrefix: string;
 iconPrefix: string;
 labelInValue: boolean;
 listHeight: number;
@@ -18332,6 +18532,7 @@ zeroRuntime: boolean;
 };
 export function parseTreeSelectConfig(value: unknown): TreeSelectConfig { validate(definitions.types, "TreeSelectConfig", value); return value as TreeSelectConfig; }
 export type TreeSelectDefaults = {
+allowClear?: SelectClearSpec;
 semantic: SemanticDefaults;
 switcherIcon?: ContentNode;
 variant: "" | "outlined" | "borderless" | "filled" | "underlined";

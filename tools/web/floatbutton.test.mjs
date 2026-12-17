@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const temporary = await mkdtemp(path.join(os.tmpdir(), "antgo-floatbutton-"));
 async function moduleAt(source, name) {
   const target = path.join(temporary, `${name}.mjs`);
@@ -41,6 +41,26 @@ test("BackTop easing is the pinned native function across duration and direction
         }
 });
 
+test("BackTop preserves the target window's own horizontal position", () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "Window");
+  try {
+    globalThis.Window = class {
+      pageXOffset = 83;
+      pageYOffset = 395;
+      scrollTo(left, top) {
+        this.pageXOffset = left;
+        this.pageYOffset = top;
+      }
+    };
+    const target = new Window();
+    scroll.setScroll(target, 0);
+    assert.equal(target.pageYOffset, 0);
+    assert.equal(target.pageXOffset, 83);
+  } finally {
+    if (original) Object.defineProperty(globalThis, "Window", original);
+    else delete globalThis.Window;
+  }
+});
 test("BackTop progress clamps native overscroll and non-scrollable ranges", () => {
   for (const [top, height, client, expected] of [
     [0, 1000, 500, 0],

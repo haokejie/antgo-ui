@@ -1,5 +1,5 @@
 // Package themetypes supplies public token unions that cannot be inferred from defaults.
-// Source: Ant Design 6.6.7 components/theme/interface/maps/font.ts.
+// Source: Ant Design 6.7.4 components/theme/interface/maps/font.ts.
 package themetypes
 
 import (

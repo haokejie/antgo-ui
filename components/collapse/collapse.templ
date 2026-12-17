@@ -28,7 +28,7 @@ templ currentPanel(v view,p panelView){
  }
 }
 templ panel(v view,p panelView){
- <div class={v.Prefix+"-panel",templ.KV(v.Prefix+"-panel-active",p.Active),templ.KV(v.Prefix+"-panel-inactive",!p.Active)} if v.Props.Accordion {role="tabpanel"} data-antgo-collapse-panel={strconv.Itoa(p.Index)} data-antgo-collapse-owner={v.ID}><div class={v.Prefix+"-body",v.partClass(p.Index,"body")} data-antgo-semantic-part={itemPart(p.Index,"body")} data-antgo-semantic-part-owner={v.ID}>@p.Body</div></div>
+ <div id={panelID(v.ID,p.Index)} class={v.Prefix+"-panel",templ.KV(v.Prefix+"-panel-active",p.Active),templ.KV(v.Prefix+"-panel-inactive",!p.Active)} if v.Props.Accordion {role="tabpanel"} data-antgo-collapse-panel={strconv.Itoa(p.Index)} data-antgo-collapse-owner={v.ID}><div class={v.Prefix+"-body",v.partClass(p.Index,"body")} data-antgo-semantic-part={itemPart(p.Index,"body")} data-antgo-semantic-part-owner={v.ID}>@p.Body</div></div>
 }
 templ currentIcon(v view,p panelView){
  if p.Wire.ShowArrow {

@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/theme"
 	"github.com/haokejie/antgo-ui/value"
@@ -272,5 +273,26 @@ func TestNodeSnapshotsPreserveMissingNullAndRejectSourceImpersonation(t *testing
 	}
 	if _, e = prepareNodes("fake", freezeNodes([]Node{{Data: map[string]any{"code": "a", "name": map[string]any{"content": "fake-source"}}}}), fields); e == nil {
 		t.Fatal("undeclared object title impersonated a Go source")
+	}
+}
+
+func TestCustomTreePrefixAndRootProviderStayIndependentOfPopup(t *testing.T) {
+	body, _, err := testRender(t, config.Provider(config.Props{TreeSelect: &config.TreeSelectConfig{
+		Config:     semantic.Config{Class: "provider-tree", Style: semantic.Style{"width": "340px"}},
+		AllowClear: ClearOptions{TabIndex: option.Some(-1), Label: option.Some("Clear tree")},
+	}}, New(Props[string]{ID: "custom-tree", PrefixCls: "acme", Value: option.Some("a"), TreeData: testNodes(), ClassNames: semantic.ClassNames{"root": "only-root"}, Styles: semantic.Styles{"root": {"opacity": "0.9"}, "popup.root": {"color": "red"}}})))
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := testConfig(t, body, "treeselect")
+	if string(c["treePrefix"]) != `"acme-tree"` || !strings.Contains(body, "provider-tree") {
+		t.Fatalf("wrong prefix or provider class: %s %s", c["treePrefix"], c["callerClass"])
+	}
+	var popup map[string]string
+	if err = json.Unmarshal(c["popupStyle"], &popup); err != nil || len(popup) != 1 || popup["color"] != "red" {
+		t.Fatalf("popup inherited root styles: %v %v", popup, err)
+	}
+	if !strings.Contains(body, `aria-label="Clear tree"`) || !strings.Contains(body, `tabindex="-1"`) {
+		t.Fatal("tree clear defaults were lost")
 	}
 }

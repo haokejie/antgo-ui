@@ -51,24 +51,24 @@ type Props[T any] struct {
 	Bind                            state.Binding[T]
 	Min, Max                        option.Value[float64]
 	// Step.Null仅按marks/min/max对齐，不将null改成默认步长。
-	Step                                        option.Value[float64]
-	Range                                       any
-	Count                                       option.Value[float64]
-	Disabled                                    any
-	DisabledWhen                                state.Condition
-	AllowCross, Included, Keyboard, Track       option.Value[bool]
-	Pushable                                    any
-	Reverse                                     bool
-	Orientation                                 Orientation
-	Vertical                                    option.Value[bool]
-	StartPoint                                  option.Value[float64]
-	Marks                                       []Mark
-	Dots, AutoFocus                             bool
-	TabIndex                                    any
-	AriaLabelForHandle, AriaLabelledByForHandle any
-	AriaRequired                                option.Value[bool]
-	AriaValueTextFormatterForHandle             any
-	Tooltip                                     *TooltipConfig
+	Step                                                                  option.Value[float64]
+	Range                                                                 any
+	Count                                                                 option.Value[float64]
+	Disabled                                                              any
+	DisabledWhen                                                          state.Condition
+	AllowCross, Included, Keyboard, Track                                 option.Value[bool]
+	Pushable                                                              any
+	Reverse                                                               bool
+	Orientation                                                           Orientation
+	Vertical                                                              option.Value[bool]
+	StartPoint                                                            option.Value[float64]
+	Marks                                                                 []Mark
+	Dots, AutoFocus                                                       bool
+	TabIndex                                                              any
+	AriaLabelForHandle, AriaLabelledByForHandle, AriaDescribedByForHandle any
+	AriaRequired                                                          option.Value[bool]
+	AriaValueTextFormatterForHandle                                       any
+	Tooltip                                                               *TooltipConfig
 	// 单值用Style，范围可用[]Style；旧dot函数只对有限dots预备样式。
 	HandleStyle, TrackStyle                                   any
 	RailStyle                                                 semantic.Style

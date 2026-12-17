@@ -9,17 +9,18 @@ import (
 	"testing"
 )
 
-func TestColorPickerDefaultsKeepArrowPresenceAndLocalOnlyLegacyStyle(t *testing.T) {
-	input := &ColorPickerConfig{Config: semantic.Config{ClassNames: semantic.ClassNames{"popup": "menu"}, Styles: semantic.Styles{"popup": {"color": "red"}, "popupOverlayInner": {"width": "500px"}}}, Arrow: option.Some(false), PointAtCenter: option.Some(true)}
+func TestColorPickerDefaultsKeepArrowPresenceAndContainerStyles(t *testing.T) {
+	input := &ColorPickerConfig{Config: semantic.Config{ClassNames: semantic.ClassNames{"popup": "menu", "popup.container": "panel"}, Styles: semantic.Styles{"popup": {"color": "red"}, "popupOverlayInner": {"width": "500px"}, "popup.container": {"padding": "9px"}}}, Arrow: option.Some(false), PointAtCenter: option.Some(true)}
 	wire, err := EncodeColorPicker(input)
 	if err != nil {
 		t.Fatal(err)
 	}
 	input.ClassNames["popup"] = "changed"
 	input.Styles["popup"]["color"] = "blue"
+	input.Styles["popupOverlayInner"]["width"] = "100px"
 	decoded := DecodeColorPicker(wire)
-	if decoded.ClassNames["popup.root"] != "menu" || decoded.Styles["popup.root"]["color"] != "red" || decoded.Styles["popupOverlayInner"] != nil {
-		t.Fatalf("Provider alias, snapshot or ignored legacy style changed: %+v", decoded)
+	if decoded.ClassNames["popup.root"] != "menu" || decoded.Styles["popup.root"]["color"] != "red" || decoded.Styles["popupOverlayInner"]["width"] != "500px" || decoded.Styles["popup.container"]["padding"] != "9px" || decoded.ClassNames["popup.container"] != "panel" {
+		t.Fatalf("Provider popup alias, container or legacy style lost its snapshot: %+v", decoded)
 	}
 	if arrow, ok := decoded.Arrow.Get(); !ok || arrow {
 		t.Fatal("explicit false arrow was lost")

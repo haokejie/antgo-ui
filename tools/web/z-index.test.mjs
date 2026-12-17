@@ -9,7 +9,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const { ConfigProvider } = require("antd");
 const native = require("antd/lib/_util/hooks/useZIndex");
 const Context = require("antd/lib/_util/zindexContext").default;

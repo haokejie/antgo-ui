@@ -102,6 +102,10 @@ export function configuration(
     throw Error("config: popupMatchSelectWidth requires boolean or a finite safe number");
   if (spec.select) {
     const d = spec.select.semantic;
+    for (const rule of spec.select.suffixRender ?? []) {
+      validateExpression(rule.when, false);
+      validateContent(rule.content, contents);
+    }
     if (d.resolve) validateSemanticReference(d.resolve, "Select", semantics);
     semanticCSS(
       "defaults",
@@ -132,7 +136,6 @@ export function configuration(
       spec.select.removeIcon,
       spec.select.suffixIcon,
       spec.select.searchIcon,
-      spec.select.allowClear?.icon,
     ])
       validateContent(node, contents);
     const search = spec.select.showSearch;
@@ -157,14 +160,38 @@ export function configuration(
       if (search.filterSort) validateExpression(search.filterSort, false);
       validateContent(search.searchIcon, contents);
     }
-    const clear = spec.select.allowClear;
+  }
+  for (const clear of [
+    spec.autoComplete?.allowClear,
+    spec.select?.allowClear,
+    spec.treeSelect?.allowClear,
+    spec.cascader?.allowClear,
+    spec.inputNumber?.allowClear,
+  ]) {
+    if (!clear) continue;
     if (
-      clear &&
-      ((!clear.object && (clear.icon !== undefined || clear.label !== undefined)) ||
-        (clear.object && !clear.enabled) ||
-        (clear.label !== undefined && clear.label !== null && typeof clear.label !== "string"))
+      (!clear.object &&
+        (clear.icon !== undefined ||
+          clear.label !== undefined ||
+          clear.disabled !== undefined ||
+          clear.tabIndex !== undefined)) ||
+      (clear.object && !clear.enabled) ||
+      (clear.label !== undefined && clear.label !== null && typeof clear.label !== "string")
     )
-      throw Error("config: invalid Select clear union");
+      throw Error("config: invalid Select or InputNumber clear union");
+    validateContent(clear.icon, contents);
+  }
+  if (spec.inputNumber) {
+    const d = spec.inputNumber.semantic;
+    if (d.resolve) validateSemanticReference(d.resolve, "InputNumber", semantics);
+    semanticCSS(
+      "defaults",
+      [
+        { key: "semantic", classNames: d.classNames, styles: d.styles },
+        { key: "ordinary", classNames: {}, styles: [{ part: "root", properties: d.style }] },
+      ],
+      ["root", "prefix", "suffix", "input", "actions", "clear"],
+    );
   }
   if (spec.button) {
     const d = spec.button.semantic;
@@ -247,7 +274,11 @@ export function configuration(
     const clear = spec.textArea.allowClear;
     if (clear) {
       if (
-        (!clear.object && (clear.icon !== undefined || clear.disabled !== undefined)) ||
+        (!clear.object &&
+          (clear.icon !== undefined ||
+            clear.disabled !== undefined ||
+            clear.tabIndex !== undefined ||
+            clear.label !== undefined)) ||
         (clear.object && !clear.enabled)
       )
         throw Error("config: invalid TextArea clear union");
@@ -268,7 +299,11 @@ export function configuration(
     const clear = spec.input.allowClear;
     if (clear) {
       if (
-        (!clear.object && (clear.icon !== undefined || clear.disabled !== undefined)) ||
+        (!clear.object &&
+          (clear.icon !== undefined ||
+            clear.disabled !== undefined ||
+            clear.tabIndex !== undefined ||
+            clear.label !== undefined)) ||
         (clear.object && !clear.enabled)
       )
         throw Error("config: invalid Input clear union");
@@ -583,6 +618,8 @@ export function configuration(
   }
   if (spec.colorPicker) {
     const defaults = spec.colorPicker.semantic;
+    if (Object.hasOwn(defaults.classNames, "popupOverlayInner"))
+      throw Error("colorpicker: popupOverlayInner is a style only");
     if (defaults.resolve) validateSemanticReference(defaults.resolve, "ColorPicker", semantics);
     semanticCSS(
       "defaults",
@@ -590,7 +627,15 @@ export function configuration(
         { key: "semantic", classNames: defaults.classNames, styles: defaults.styles },
         { key: "ordinary", classNames: {}, styles: [{ part: "root", properties: defaults.style }] },
       ],
-      ["root", "body", "content", "description", "popup.root"],
+      [
+        "root",
+        "body",
+        "content",
+        "description",
+        "popup.root",
+        "popup.container",
+        "popupOverlayInner",
+      ],
     );
   }
   if (spec.table) {
@@ -683,10 +728,15 @@ export function configuration(
     const clear = defaults.allowClear;
     if (
       clear &&
-      ((!clear.object && (clear.icon !== undefined || clear.disabled !== undefined)) ||
+      ((!clear.object &&
+        (clear.icon !== undefined ||
+          clear.disabled !== undefined ||
+          clear.tabIndex !== undefined ||
+          clear.label !== undefined)) ||
         (clear.object && !clear.enabled))
     )
       throw Error(`config: invalid ${name} clear union`);
+    validateContent(defaults.suffix, contents);
     validateContent(defaults.suffixIcon, contents);
     validateContent(defaults.clearIcon, contents);
     validateContent(clear?.icon, contents);
@@ -705,7 +755,11 @@ export function configuration(
     const clear = spec.mentions.allowClear;
     if (
       clear &&
-      ((!clear.object && (clear.icon !== undefined || clear.disabled !== undefined)) ||
+      ((!clear.object &&
+        (clear.icon !== undefined ||
+          clear.disabled !== undefined ||
+          clear.tabIndex !== undefined ||
+          clear.label !== undefined)) ||
         (clear.object && !clear.enabled))
     )
       throw Error("config: invalid Mentions clear union");
@@ -1084,7 +1138,7 @@ export function configuration(
         { key: "semantic", classNames: d.classNames, styles: d.styles },
         { key: "ordinary", classNames: {}, styles: [{ part: "root", properties: d.style }] },
       ],
-      ["root", "item", "itemTitle", "itemIcon", "itemContent"],
+      ["root", "menu", "item", "itemTitle", "itemIcon", "itemContent"],
     );
   }
   if (spec.menu) {

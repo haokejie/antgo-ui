@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/date"
+	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
@@ -252,7 +253,7 @@ func TestDateStringPreservesNativeNullAndUndefined(t *testing.T) {
 	}
 }
 
-func TestClearObjectPresenceShadowsTheDeprecatedProviderIcon(t *testing.T) {
+func TestClearObjectFieldsInheritTheProviderIcon(t *testing.T) {
 	ctx := render.WithScope(t.Context(), render.NewScope())
 	ctx, _, err := configuration.Initialize(ctx, theme.Config{}, protocol.ConfigSpec{})
 	if err != nil {
@@ -265,19 +266,23 @@ func TestClearObjectPresenceShadowsTheDeprecatedProviderIcon(t *testing.T) {
 		want            string
 		enabled         bool
 	}{
-		{"provider empty object", nil, ClearOptions{}, content.Text("X"), `data-icon="close-circle"`, true},
+		{"provider empty object", nil, ClearOptions{}, content.Text("X"), "X", true},
+		{"default icon", nil, ClearOptions{}, content.Node{}, `data-icon="close-circle"`, true},
+		{"disabled object", ClearOptions{Disabled: option.Some(true)}, true, content.Text("X"), "", false},
+		{"local object enables disabled provider", ClearOptions{Disabled: option.Some(false)}, ClearOptions{Disabled: option.Some(true)}, content.Text("X"), "X", true},
+		{"null icon", ClearOptions{ClearIcon: content.Null()}, true, content.Text("X"), "", false},
 		{"provider boolean", nil, true, content.Text("X"), "X", true},
 		{"local empty object retains provider object icon", ClearOptions{}, ClearOptions{ClearIcon: content.Text("P")}, content.Text("X"), "P", true},
 		{"local object icon", ClearOptions{ClearIcon: content.Text("L")}, ClearOptions{}, content.Text("X"), "L", true},
 		{"local false", false, ClearOptions{ClearIcon: content.Text("P")}, content.Text("X"), "", false},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			enabled, icon, err := resolveClear(test.local, test.provider, test.legacy)
+			clear, icon, err := resolveClear(test.local, test.provider, content.Node{}, test.legacy)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if enabled != test.enabled {
-				t.Fatal(enabled)
+			if clear.Enabled != test.enabled {
+				t.Fatal(clear.Enabled)
 			}
 			var b bytes.Buffer
 			if err = icon.Render(ctx, &b); err != nil {
@@ -326,5 +331,66 @@ func TestLegacyCellRendererReceivesTodayAndHonorsModernPrecedence(t *testing.T) 
 	}
 	if _, err := cfg.cellRenderer()(t.Context(), d, CellInfo{Today: today, Type: Date}); err != nil || got != "modern" {
 		t.Fatalf("cell render: %s %v", got, err)
+	}
+}
+
+func TestPickerSuffixAndClearFieldPriority(t *testing.T) {
+	today := day(t, 2026, 12, 16)
+	defaults := config.Props{DatePicker: &config.DatePickerConfig{
+		Suffix: content.Text("modern-default"), SuffixIcon: content.Text("legacy-default"),
+		AllowClear: ClearOptions{ClearIcon: content.Text("clear-default"), Label: option.Some("Reset"), TabIndex: option.Some(-1)},
+	}}
+	for _, tc := range []struct {
+		suffix, legacy content.Node
+		want           string
+	}{
+		{content.Node{}, content.Node{}, "modern-default"},
+		{content.Node{}, content.Text("legacy-local"), "legacy-local"},
+		{content.Text("modern-local"), content.Text("legacy-local"), "modern-local"},
+		{content.Bool(false), content.Text("legacy-local"), ""},
+	} {
+		body, _, err := direct(t, Props{ID: "icons", Now: today, Value: today, Suffix: tc.suffix, SuffixIcon: tc.legacy, AllowClear: ClearOptions{Label: option.Some("Reset local")}}, defaults)
+		if err != nil {
+			t.Fatal(err)
+		}
+		live := strings.Split(body, `<template data-antgo-datepicker-sources=`)[0]
+		if tc.want == "" && strings.Contains(live, `data-antgo-part="datepicker-suffix"`) || tc.want != "" && !strings.Contains(live, ">"+tc.want+"</span>") {
+			t.Fatalf("suffix %q absent", tc.want)
+		}
+		for _, part := range []string{`aria-label="Reset local"`, `tabindex="-1"`, ">clear-default</button>"} {
+			if !strings.Contains(live, part) {
+				t.Fatalf("missing clear field %s", part)
+			}
+		}
+	}
+}
+
+func TestPickerUsesSeparateNativeFooterButtons(t *testing.T) {
+	today := day(t, 2026, 12, 16)
+	custom := func(role string) element.Renderer {
+		return func(attrs templ.Attributes, child templ.Component) templ.Component {
+			attrs["data-role"] = role
+			return element.HTML("button")(attrs, child)
+		}
+	}
+	for _, tc := range []struct {
+		buttons Components
+		want    string
+	}{
+		{Components{}, "ant-btn-primary"},
+		{Components{Button: custom("legacy")}, `data-role="legacy"`},
+		{Components{NowButton: custom("today"), OKButton: custom("ok"), Button: custom("legacy")}, `data-role="ok"`},
+	} {
+		body, _, err := direct(t, Props{ID: "footer", Now: today, MinDate: day(t, 2026, 12, 17), NeedConfirm: option.Some(true), ShowNow: option.Some(true), Components: tc.buttons})
+		if err != nil {
+			t.Fatal(err)
+		}
+		now := regexp.MustCompile(`<button [^>]*data-antgo-part="datepicker-now"[^>]*>`).FindString(body)
+		if !strings.Contains(now, `type="button"`) || !strings.Contains(now, "disabled") || !strings.Contains(body, tc.want) {
+			t.Fatalf("missing disabled today or OK %q: %s", tc.want, now)
+		}
+		if tc.buttons.NowButton != nil && (!strings.Contains(now, `data-role="today"`) || strings.Contains(body, `data-role="legacy"`)) {
+			t.Fatal("custom buttons did not take precedence")
+		}
 	}
 }

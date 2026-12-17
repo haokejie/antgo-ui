@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url),
   ts = require("typescript-ast"),
   root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   antd = path.dirname(require.resolve("antd/package.json"));
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const bundle = await build({
   absWorkingDir: root,
   stdin: {

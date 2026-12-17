@@ -12,9 +12,9 @@ const require = createRequire(import.meta.url),
   antd = path.dirname(require.resolve("antd/package.json")),
   util = path.dirname(require.resolve("@rc-component/util/package.json")),
   rc = path.dirname(require.resolve("@rc-component/table/package.json"));
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/table/package.json").version, "1.11.1");
-assert.equal(require("@rc-component/tree/package.json").version, "1.4.0");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/table/package.json").version, "1.12.1");
+assert.equal(require("@rc-component/tree/package.json").version, "1.5.3");
 const marker = (value) => ({ __esModule: true, default: value });
 function find(tree, type) {
   if (Array.isArray(tree)) {
@@ -24,6 +24,7 @@ function find(tree, type) {
     }
   } else if (tree && typeof tree === "object") {
     if (tree.type === type) return tree;
+    if (type === "dropdown" && tree.type?.name === "SelectionMenu") return tree.type(tree.props);
     return find(tree.props?.children, type);
   }
   return undefined;
@@ -430,7 +431,7 @@ test("native builtin/custom menus and preserve cache retain order and changeable
   assert.deepEqual(called, [["b"], ["b"]]);
   assert.equal(
     table.plan(state, spec).selection.rows[0].control.attrs["aria-label"],
-    "Row 1 selected",
+    "Row selected",
   );
   assert.deepEqual(table.plan(state, spec).selection.selections, [
     "all",

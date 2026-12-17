@@ -7,14 +7,8 @@ import {
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { mountDOMEvents, validateDOMEvents } from "../../internal/browser/shared/dom-events";
-import {
-  observeScreens,
-  pointKeys,
-  screenPoint,
-  screenQueries,
-  validateBreakpoints,
-  validateQueries,
-} from "../../internal/browser/shared/responsive";
+import { mountedScreens } from "../../internal/browser/shared/mounted-screens";
+import { pointKeys, screenPoint, validateQueries } from "../../internal/browser/shared/responsive";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { prepareSemanticStyle } from "../../internal/browser/shared/semantic-styles";
 import { activateStructuralStyle } from "../../internal/browser/shared/structural-style";
@@ -203,15 +197,13 @@ export const mount: Mount = (root, context) =>
       current = key;
       if (profile.exceed) context.events.devWarning(root, c.config.warnings);
     };
-    // The upstream useBreakpoint subscription is tied to the mounted instance.
-    // Token changes update its styles, but only a remount takes new thresholds.
-    let queries = screenQueries(
-      context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token,
+    const media = mountedScreens(
+      context.themes,
+      () => context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token,
+      true,
+      (screens) => apply(screenPoint(screens)),
     );
-    const observe = () =>
-      observeScreens(context.themes, queries, (screens) => apply(screenPoint(screens)));
-    let stopMedia = observe();
-    owner.cleanup(() => stopMedia());
+    owner.cleanup(media.dispose);
     const update = () => {
       const scope = context.themes.graph.require(root.dataset.antgoTheme ?? "");
       hash = styleHashClass(
@@ -228,29 +220,18 @@ export const mount: Mount = (root, context) =>
           scope.namespace.prefix,
           context,
         );
-      validateBreakpoints(scope.result.token);
+      media.start();
       apply(current);
     };
     update();
     document.addEventListener("antgo:theme-change", update, { signal: owner.signal });
     return {
       update,
-      snapshot: () => ({ zeroRuntime: zero, queries }),
+      snapshot: () => ({ zeroRuntime: zero, queries: media.snapshot() }),
       restore: (saved) => {
         if (!isRecord(saved) || typeof saved.zeroRuntime !== "boolean" || !isRecord(saved.queries))
           throw Error("descriptions: invalid snapshot");
-        const previous: Record<string, string> = {};
-        for (const [name, value] of Object.entries(saved.queries)) {
-          if (typeof value !== "string") throw Error("descriptions: invalid saved query");
-          previous[name] = value;
-        }
-        validateQueries(previous);
-        if (Object.keys(previous).some((name) => previous[name] !== queries[name])) {
-          const release = stopMedia;
-          queries = previous;
-          stopMedia = observe();
-          release();
-        }
+        media.restore(saved.queries);
         zero = saved.zeroRuntime;
         update();
       },

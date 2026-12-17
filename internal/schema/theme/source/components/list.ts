@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 dc3a92dc components/list/style/index.ts, MIT.
+// Ant Design 6.7.4 f7d669e0 components/list/style/index.ts, MIT.
 import { unit } from './primitives';
 
 export const prepareComponentToken = (token) => ({

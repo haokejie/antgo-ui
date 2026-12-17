@@ -135,7 +135,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		wire := &protocol.PopconfirmConfig{Prefix: prefix, Disabled: p.Disabled.Or(false), ConfirmOverride: p.OkButtonProps != nil && p.OkButtonProps.OnClick.IsSet(), CancelOverride: p.CancelButtonProps != nil && p.CancelButtonProps.OnClick.IsSet(), LoadingOverride: loadingOverride(p), OnConfirm: confirm, OnCancel: cancel, OnPopupClick: popupClick}
+		wire := &protocol.PopconfirmConfig{Prefix: prefix, Disabled: p.Disabled.Or(false), LoadingOverride: loadingOverride(p), OnConfirm: confirm, OnCancel: cancel, OnPopupClick: popupClick}
 		resolved, err := config.Current(ctx)
 		if err != nil {
 			return err

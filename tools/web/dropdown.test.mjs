@@ -12,8 +12,8 @@ const require = createRequire(import.meta.url),
   React = require("react"),
   { renderToStaticMarkup } = require("react-dom/server"),
   { Dropdown, ConfigProvider } = require("antd");
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/dropdown/package.json").version, "1.0.3");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/dropdown/package.json").version, "2.0.2");
 assert.equal(require("@rc-component/trigger/package.json").version, "3.10.1");
 const directory = await mkdtemp(path.join(os.tmpdir(), "antgo-dropdown-")),
   output = path.join(directory, "logic.mjs");
@@ -92,10 +92,12 @@ test("Dropdown Tab首次焦点转移、随后关闭与ESC保持原生调用次�
     const nativeLog = [],
       actualLog = [],
       listeners = new Map();
+    const focusDocument = { activeElement: null };
     let focused = false;
     const nativeAccessibility = new Function(
       "React",
       "window",
+      "document",
       "ESC",
       "TAB",
       "raf",
@@ -103,6 +105,7 @@ test("Dropdown Tab首次焦点转移、随后关闭与ESC保持原生调用次�
     )(
       { useRef: () => ({ current: false }), useEffect: (callback) => callback() },
       { addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: () => {} },
+      focusDocument,
       27,
       9,
       () => {
@@ -110,13 +113,20 @@ test("Dropdown Tab首次焦点转移、随后关闭与ESC保持原生调用次�
       },
     );
     nativeAccessibility({
-      visible: true,
+      open: true,
       triggerRef: { current: { focus: () => nativeLog.push("trigger.focus") } },
       overlayRef: {
-        current: overlayExists ? { focus: () => nativeLog.push("overlay.focus") } : null,
+        current: overlayExists
+          ? {
+              focus() {
+                nativeLog.push("overlay.focus");
+                focusDocument.activeElement = this;
+              },
+            }
+          : null,
       },
       autoFocus: false,
-      onVisibleChange: (value) => nativeLog.push(["open", value]),
+      onOpenChange: (value) => nativeLog.push(["open", value]),
     });
     for (const key of [65, 9, 9, 27]) {
       let prevented = false;

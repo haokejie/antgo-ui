@@ -17,8 +17,6 @@ func semanticStates[T any](ctx context.Context, p Props[T], defaults *configurat
 	base := semantic.Config{}
 	if defaults != nil {
 		base = defaults.Config
-		base.Class = ""
-		base.Style = nil
 	}
 	normalize := func(slots semantic.Slots) (semantic.Slots, error) {
 		out, e := semanticstyles.PopupClassSlots(slots, "treeselect")
@@ -47,7 +45,7 @@ func semanticStates[T any](ctx context.Context, p Props[T], defaults *configurat
 		ds = []bool{false, true}
 	}
 	statuses := []string{status}
-	if p.Status == "" && control.CurrentStatus(ctx) != nil {
+	if p.Status == "" && !p.HasStatus && control.CurrentStatus(ctx) != nil {
 		statuses = []string{"", "success", "warning", "error", "validating"}
 	}
 	for _, off := range ds {
@@ -76,7 +74,6 @@ func semanticStates[T any](ctx context.Context, p Props[T], defaults *configurat
 					return nil, nil, e
 				}
 				styles := []protocol.SemanticStyle{}
-				rootSemantic := semantic.Style{}
 				popupSemantic := semantic.Style{}
 				for _, part := range configuration.TreeSelectSemanticParts() {
 					layers := []semantic.Style{a.Styles[part], provider.Styles[part]}
@@ -85,7 +82,6 @@ func semanticStates[T any](ctx context.Context, p Props[T], defaults *configurat
 					}
 					layers = append(layers, b.Styles[part], local.Styles[part])
 					if part == "root" {
-						rootSemantic = semanticstyles.MergeStyle(layers...)
 						layers = append(layers, p.Style)
 					}
 					if strings.HasPrefix(part, "popup.") {
@@ -98,7 +94,7 @@ func semanticStates[T any](ctx context.Context, p Props[T], defaults *configurat
 					styles = append(styles, semanticstyles.OrderedStyle(part, layers...))
 				}
 				key := fmt.Sprintf("%t:%s:%s", off, v, s)
-				popups[key] = semanticstyles.MergeStyle(rootSemantic, popupSemantic)
+				popups[key] = popupSemantic
 				states = append(states, protocol.SemanticState{Key: fmt.Sprintf("%t:%s:%s", off, v, s), ClassNames: semanticstyles.MergeClasses(a.ClassNames, provider.ClassNames, b.ClassNames, local.ClassNames), Styles: styles})
 			}
 		}

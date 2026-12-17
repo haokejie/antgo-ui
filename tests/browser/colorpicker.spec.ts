@@ -95,6 +95,44 @@ async function fullTail(page: Page, oracle: Page, id: string, stage: string) {
   ] as const)
     await side.screenshot({ path: test.info().outputPath(`${stage}-${name}.png`) });
   const view = await presentation(page, oracle, id, stage);
+  if (id === "cp-gradient" || id === "cp-content-form-region") {
+    // Collapse generates an ID for the open preset panel in each renderer.
+    // Verify the actual control relationship before comparing the two trees.
+    for (const [side, roots] of [
+      [page, view.actual],
+      [oracle, view.expected],
+    ] as const) {
+      const groups = side.locator(`.ant-popover.${id}-owner .ant-collapse-item`);
+      await expect(groups).toHaveCount(id === "cp-gradient" ? 2 : 1);
+      const header = groups.first().locator(":scope > .ant-collapse-header");
+      await expect(header).toHaveAttribute("aria-expanded", "true");
+      if (id === "cp-gradient") {
+        await expect(groups.last().locator(":scope > .ant-collapse-header")).not.toHaveAttribute(
+          "aria-controls",
+        );
+      }
+      const target = await header.getAttribute("aria-controls");
+      if (!target) throw Error("missing expanded preset panel id");
+      if (side === page) expect(target).toBe(`${id}-presets-panel-0`);
+      else expect(target).toMatch(/^_r_[0-9a-z]+_$/);
+      await expect(side.locator(`[id="${target}"]`)).toHaveCount(1);
+      await expect(groups.first().locator(":scope > .ant-collapse-panel-active")).toHaveAttribute(
+        "id",
+        target,
+      );
+      let matches = 0;
+      const visit = (node: (typeof roots)[number]) => {
+        if (node.attrs?.["aria-controls"] === target) {
+          expect(node.attrs["aria-expanded"]).toBe("true");
+          node.attrs["aria-controls"] = "expanded-preset";
+          matches++;
+        }
+        node.children?.forEach(visit);
+      };
+      roots.forEach(visit);
+      expect(matches).toBe(1);
+    }
+  }
   if (id === "cp-gradient") {
     // The two runtimes allocate different radio names. Both names must be
     // unique to the two inputs of this Segmented group.
@@ -173,11 +211,20 @@ test("ColorPicker @smoke native HEX, controlled proposal, disabled and Provider/
       await openPicker(side, id);
       await expect(popup(side, id)).toHaveClass(/provider-popup/);
       await expect(popup(side, id).locator(".ant-popover-arrow")).toHaveCount(0);
-      await expect(popup(side, id).locator(".ant-popover-container")).toHaveCSS("padding", "10px");
+      const container = popup(side, id).locator(".ant-popover-container");
+      await expect(container).toHaveClass(/provider-container/);
+      await expect(container).toHaveClass(/local-container/);
+      await expect(container).toHaveCSS("padding", "10px");
+      await expect(container).toHaveCSS("width", "360px");
       await popup(side, id).locator(".ant-color-picker-hex-input input").fill("ff4d4f");
       await expect(side.locator(`#${id} .ant-color-picker-trigger-text`)).toHaveText("#FF4D4F");
       await closePicker(side, id, id);
       await openPicker(side, `${id}-controlled`);
+      const inherited = popup(side, `${id}-controlled`).locator(".ant-popover-container");
+      await expect(inherited).toHaveClass(/provider-container/);
+      await expect(inherited).not.toHaveClass(/local-container/);
+      await expect(inherited).toHaveCSS("width", "340px");
+      await expect(inherited).toHaveCSS("padding", "10px");
       await popup(side, `${id}-controlled`)
         .locator(".ant-color-picker-hex-input input")
         .fill("ff4d4f");
@@ -272,6 +319,10 @@ test("ColorPicker gradient add/delete and drag stops, Segmented mode and Collaps
           ".ant-color-picker-gradient-slider .ant-color-picker-slider-handle[role=slider]",
         );
       await expect(handles).toHaveCount(2);
+      for (const key of ["Delete", "Backspace"]) {
+        await handles.first().press(key);
+        await expect(handles).toHaveCount(2);
+      }
       const track = panel.locator(".ant-color-picker-gradient-slider"),
         box = await track.boundingBox();
       if (!box) throw Error("missing real gradient slider");
@@ -279,6 +330,12 @@ test("ColorPicker gradient add/delete and drag stops, Segmented mode and Collaps
       await expect(handles).toHaveCount(3);
       await handles.nth(1).press("Delete");
       await expect(handles).toHaveCount(2);
+      await track.click({ position: { x: box.width / 2, y: box.height / 2 } });
+      await expect(handles).toHaveCount(3);
+      await handles.last().press("Delete");
+      await expect(handles).toHaveCount(2);
+      await panel.locator(".ant-color-picker-hex-input input").fill("ffffff");
+      await expect(handles.last()).toHaveAttribute("aria-valuenow", "50");
       await drag(
         side,
         `.ant-popover.${id}-owner .ant-color-picker-gradient-slider`,

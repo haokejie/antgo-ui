@@ -11,7 +11,8 @@ import (
 // InputNumberConfig replaces inherited semantic and variant defaults as a whole.
 type InputNumberConfig struct {
 	semantic.Config
-	Variant variantcontext.Variant
+	AllowClear any
+	Variant    variantcontext.Variant
 }
 
 func EncodeInputNumber(value *InputNumberConfig) (*protocol.InputNumberDefaults, error) {
@@ -21,7 +22,11 @@ func EncodeInputNumber(value *InputNumberConfig) (*protocol.InputNumberDefaults,
 	if value.Variant != "" && !variantcontext.Valid(value.Variant) {
 		return nil, fmt.Errorf("config: invalid InputNumber variant")
 	}
-	return &protocol.InputNumberDefaults{Semantic: *semanticstyles.Encode(&value.Config), Variant: string(value.Variant)}, nil
+	input, err := EncodeInput(&InputConfig{AllowClear: value.AllowClear})
+	if err != nil {
+		return nil, err
+	}
+	return &protocol.InputNumberDefaults{AllowClear: input.AllowClear, Semantic: *semanticstyles.Encode(&value.Config), Variant: string(value.Variant)}, nil
 }
 
 func DecodeInputNumber(value *protocol.InputNumberDefaults) (*InputNumberConfig, error) {
@@ -31,5 +36,9 @@ func DecodeInputNumber(value *protocol.InputNumberDefaults) (*InputNumberConfig,
 	if value.Variant != "" && !variantcontext.Valid(variantcontext.Variant(value.Variant)) {
 		return nil, fmt.Errorf("config: invalid InputNumber variant")
 	}
-	return &InputNumberConfig{Config: *semanticstyles.Decode(&value.Semantic), Variant: variantcontext.Variant(value.Variant)}, nil
+	input, err := DecodeInput(&protocol.InputDefaults{AllowClear: value.AllowClear})
+	if err != nil {
+		return nil, err
+	}
+	return &InputNumberConfig{AllowClear: input.AllowClear, Config: *semanticstyles.Decode(&value.Semantic), Variant: variantcontext.Variant(value.Variant)}, nil
 }

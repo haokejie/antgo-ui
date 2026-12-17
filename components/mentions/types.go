@@ -107,6 +107,7 @@ type Props struct {
 	Size                                                             config.Size
 	Variant                                                          config.Variant
 	Status                                                           string
+	HasStatus                                                        bool // An explicit empty Status suppresses the Form.Item status.
 	Style                                                            semantic.Style
 	ClassNames                                                       semantic.ClassNames
 	Styles                                                           semantic.Styles

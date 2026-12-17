@@ -374,7 +374,10 @@ export const mount: Mount = (root, context) =>
           if (!trigger.isConnected || !root.contains(trigger) || owner.signal.aborted) return;
           if (event.type === "keydown") {
             const keyboard = event as KeyboardEvent;
-            if (keyboard.key !== "Enter" && keyboard.keyCode !== 13 && keyboard.which !== 13)
+            if (event.target !== trigger || trigger.getAttribute("aria-disabled") === "true")
+              return;
+            if (keyboard.key === " ") keyboard.preventDefault();
+            else if (keyboard.key !== "Enter" && keyboard.keyCode !== 13 && keyboard.which !== 13)
               return;
           }
           try {
@@ -418,12 +421,17 @@ export const mount: Mount = (root, context) =>
           record.node = undefined;
         }
         record.item.classList.toggle(`${prefix}-item-active`, active);
+        const updateTrigger = (trigger: HTMLElement) => {
+          trigger.setAttribute("aria-expanded", String(active));
+          if (active && record.node) trigger.setAttribute("aria-controls", record.node.id);
+          else trigger.removeAttribute("aria-controls");
+        };
         for (const trigger of record.header.querySelectorAll<HTMLElement>(
           `[data-antgo-collapse-trigger-owner="${CSS.escape(root.id)}"]`,
         ))
-          trigger.setAttribute("aria-expanded", String(active));
+          updateTrigger(trigger);
         if (record.header.dataset.antgoCollapseTriggerOwner === root.id)
-          record.header.setAttribute("aria-expanded", String(active));
+          updateTrigger(record.header);
         if (record.node) {
           record.node.className = [
             `${prefix}-panel`,

@@ -1,5 +1,5 @@
 // Direct translations of @rc-component/overflow 1.0.1 es/Overflow.js and
-// es/Item.js, locked with @rc-component/select 1.10.1. React owns these states
+// es/Item.js, locked with @rc-component/select 1.12.1. React owns these states
 // upstream; callers supply the same measured widths and own the actual DOM.
 export type MaxCount = number | "responsive" | "invalidate" | undefined;
 export type OverflowState = {

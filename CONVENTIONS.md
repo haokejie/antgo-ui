@@ -141,6 +141,8 @@ Go 使用 `gofmt`、小写包名、导出标识符 `MixedCaps`。TS 开启 `stri
 
 日期模型使用 `date.Value` 与原子 `Codec.kind="date"`，七种显式 tag 保留未指定、空值、无效日期及 civil/instant 边界；不自动接受 time.Time 或把日期当普通对象递归。NamePath、Partial、merge 和 Form 投影不能拆入日期字段。模型逻辑转换保留日期 envelope 的独立副本；指针 nil、tagged null/undefined、字段省略和数组空槽分别保持。内置 Form 日期规则只对 date codec 使用共用语义检查；civil 没有 epoch，不把数值 Min/Max/Len 暗当 UTC 界限。日期算术/解析/格式沿固定 picker/Dayjs 共用引擎，thin validator 不把整个引擎带入基础 runtime。
 
+协议 v152 对应 Ant Design 6.7.4，清除按钮共享 Disabled、TabIndex、Label 字段，新增组件变体、后缀、分组语义、分页和展开事件等配置。旧版确认按钮覆盖标记已移除。服务端与客户端使用同一构建的协议和资源。
+
 协议 v151 增加 `value.BigInt` 和 `value.Decimal`。两个原子 codec 以 `bigint`、`decimal` 标明类型，传输结构由 `ExactNumber` 定义，十进制语法由 Go 和 TS 共用 [patterns.json](internal/schema/exact/patterns.json)。不根据文本推断类型，不经过 float64 或 JS Number。模型、事件、局部更新和 Form 投影保留原始文本，拒绝类型混用、额外字段与进入原子内部的路径。Go 解码在原始 JSON 上检查重复字段。未提交数组槽的非指针零值为带类型的 0，Field 保留缺失信息。InputNumber 仅在 StringMode 下接入这两种类型，Bind 和 OnChange 使用可空指针，数值编辑沿用 mini-decimal 的规范化和显式精度规则。
 
 颜色模型使用 `colorpicker.Color` 不可变值，复用原子 `Codec.kind="value"`；undefined、null、cleared 与渐变保持区别。颜色快照保留固定 Color/FastColor/AggregationColor 的通道精度、已存在缓存和渐变顺序，模型、Form 与事件不能经 CSS 字符串重新解析。解析、颜色转换与组件状态沿同源引擎；Go/templ 与浏览器共用快照契约，不要求业务传递第三方 JS 对象。
@@ -149,7 +151,7 @@ Go 使用 `gofmt`、小写包名、导出标识符 `MixedCaps`。TS 开启 `stri
 
 ## 上游、测试与许可
 
-唯一基准是 `tests/conformance/upstream.json` 的正式版本与 commit；参考目录 HEAD 不是基准。读取参考源码时使用固定 tag/commit，独立的上游源码目录始终只读。
+唯一基准是 `tests/conformance/upstream.json` 的正式版本与 commit；参考目录 HEAD 不是基准。升级时按当前版本重新提取 API、样式、主题和语言包。保留历史对照数据的原始采样版本和输入，行为变化处以新版本实测值或运行时 React 对照更新，避免将旧采样标成新版本。读取参考源码时使用固定 tag/commit，独立的上游源码目录始终只读。
 
 Go 测试采用标准库 `testing`，优先验证行为和契约。浏览器用例基于文档站真实场景，记录桌面、移动、控制台和交互证据。`coverage.json` 以 planned/partial/verified 区分状态，完整兼容需要 API、视觉、状态、交互、主题与响应式证据；不能以单次构建或组件存在判定完成。未测性能和一致性只能描述为目标。
 
@@ -186,7 +188,7 @@ Input Count 复用唯一 expr AST 与算子目录。SSR 的纯 Go VM 仅执行�
 
 普通 Input 的 compositionEnd 在不裁剪时保留浏览器已写入的 DOM 值，交给随后 input 提交和派生 Change，避免重复回调；不能用旧逻辑值在两事件之间重绘，覆盖尚待提交的原生编辑。
 
-InputConfig 在现有配置入口中整体替换，包含 semantic.Config、Variant、AutoComplete 和 AllowClear。AllowClear 接受 bool 或 InputClearOptions/ClearOptions；nil 继承、false 关闭、空对象启用。图标只跳过 undefined 再继承 Provider，显式 falsey 图标按固定 rc-input 显示 ✖；Disabled 使用 nullish 字段继承。清除按钮以 visibility 隐藏且保留原生 tabIndex，真实 Tab 跳过隐藏态；点击先聚焦输入再发值变更，最后发 OnClear。ShowCount 的基础计数为 UTF-16 长度；正 maxLength 显示分母，0/负数不显示分母，原生 maxlength 仍作用实际 input。Count 的可组合策略/formatter/exceed 沿上述合同；任意持续 Go 回调/动态组件内容、附加单元与各子型继续按 coverage 推进。
+InputConfig 在现有配置入口中整体替换，包含 semantic.Config、Variant、AutoComplete 和 AllowClear。AllowClear 接受 bool 或 InputClearOptions/ClearOptions；nil 继承、false 关闭、空对象启用。图标、Disabled、TabIndex 和 Label 按字段继承 Provider。Disabled 为 true 时不渲染按钮。未提供 Label 时使用 locale.global.clear。清除按钮以 visibility 隐藏且保留原生 tabIndex，真实 Tab 跳过隐藏态；点击先聚焦输入再发值变更，最后发 OnClear。ShowCount 的基础计数为 UTF-16 长度；正 maxLength 显示分母，0/负数不显示分母，原生 maxlength 仍作用实际 input。Count 的可组合策略/formatter/exceed 沿上述合同；任意持续 Go 回调/动态组件内容、附加单元与各子型继续按 coverage 推进。
 
 Runtime 的组件身份默认仍为根 ID；Input 通过纯模块 identity 返回实际、唯一的 input ID，使同事务 bare/affix 根变化沿既有 snapshot/restore 恢复，不建立第二值仓库或假控制节点。Input 挂载从声明初值开始，不回放 retired 的本地草稿；真正销毁后重建与 reset 恢复初值，保留状态由仍存活的组件所有者显式捕获/恢复。稳定控件的焦点快照包含实际值：值未变才恢复旧选区，值已被新受控配置替换时使用新值 UTF-16 末尾；不支持选区的原生类型不调用 setSelectionRange。身份模块必须已加载；Region 验证声明资源并在首次身份/投影预览前加载模块，同一资源 lease 覆盖预览、提交与所有退出。形状/ID 错误或重复身份明确失败。新受控配置与模型优先，reset 不复用旧快照。未聚焦的 SSR 输入保持解析后选区，不能为了对齐 React createRoot 初态而盲写 caret；Region 的焦点恢复沿既有稳定控件身份。
 
@@ -260,6 +262,8 @@ Checkbox 的单项、Options 和 Choice 在真实 input 上监听 Focus、Blur �
 
 ## Form 反馈状态与图标
 
+支持 Status 的输入和选择控件可用 HasStatus=true 显式声明空 Status，清除继承的校验样式并保留 Form.Item 反馈。NoStyle 子项因编辑自动变为 success 时沿用父项非空状态，显式校验状态和子项自身的错误、警告仍优先。LabelAlign 支持逻辑方向 start 和 end，兼容 left 和 right。
+
 每个 Item（包括无名称布局项和 NoStyle）通过协议 FormItemStatus 声明状态父级、显式状态和 hasFeedback；浏览器按实际 DOM/无包装边界及运行时已登记的 Portal 逻辑链校验最近状态父级和 Input 归属。命名字段注册仍校验物理边界，不因状态继承扩大字段所有权。字段值与校验 metadata 仍由原 Form 实例维护，显示状态不另建模型。显式 ValidateStatus（包括空字符串）优先，再按 validating、errors、warnings、touched 或反馈启用且已校验的顺序计算；NoStyle 无本地状态时继承父状态，未指定 hasFeedback 时继承父图标来源，两者可以不同。真实错误和 aria-invalid 不因显式显示状态改变。
 
 Form 与每个有布局的 Item 分别注册固定上游的 Form 结构样式，Item 使用当层配置的 prefix/theme/hash/cssVar，组件变量同时发布到真实 Item。ItemHolder 使用实际 Grid Row/Col；主体样式先于子 Grid，原 -998 fallback 子块在 Grid 后注册，SSR 与重挂共用同一规则。控制区的私有 Grid display 和 item-label-margin 变量沿根 PrefixCls 去点后命名，保留大小写，不使用 Form 自定义前缀或 CSSVar.prefix；Grid selector 则保留根前缀中的点。私有变量占位符一次展开，不能再被普通 token 的 --ant- 别名替换。Form 不从 locale 自动附加 lang，调用方显式 Attrs.lang 保留。
@@ -319,7 +323,7 @@ TextArea bare/affix 改变只保留外层逻辑值、focused/resized/dirty 展�
 
 TextArea 自动高度沿锁定 18 项 computed sizing/scrollHeight 算法，使用 owned nonce 测量节点及同一个 canonical semantic sheet；detached CSSOM 承担声明赋值/移除规则，不用 fallback 掩盖无效有限 CSS 值。root/textarea 的活跃 longhand 保留原始声明来源，名称顺序由原生 CSSOM 管理；快照保存当前顺序、仍占属性槽位的原始来源及 previous props，不累计操作历史，不用 cssText/getPropertyValue 重解析普通 Go Props。恢复先建立属性顺序，再重放原始来源并移除已清除 longhand，维持跨 shorthand 清除、原始数值和优先级。测量 CSS、几何、observer frontier 与 RAF 同属实例展示状态，snapshot 为 JSON；不另建文本 store。稳定 Region 更新先恢复旧 effect 展示，只有 value/min/max/enabled 或真实 bbox ResizeObserver→RAF 触发重测，placeholder/font/size 的 prop 更新不擅自冷启动；原生拖拽写入的尺寸合入已有展示快照。所有 TextArea 都有内部 resize observer，鼠标/文档 mouseup、observer、RAF、测量节点与可变样式同 owner 清理，失败恢复原 presentation 与未发布回调。
 
-OTP 复用真实 Input 子格，组是唯一草稿与 Form 字段所有者；子格通过所有权桥读取显示值，不建立第二份文本 store。共享 inputeval 将同一纯表达式 formatter 用于 SSR 与客户端；原始 length 的有限零、负数、分数、UTF-16 split 和先补洞再 formatter 的顺序保持固定上游。完整值变化才写入 Bind/Form；每个原生 input 始终通知逐格值，包括 composition 与重复值，computed value 保留 undefined/孤立 surrogate。受控 value 以 effect 镜像，不按父级每次同值刷新重置草稿。
+OTP 复用真实 Input 子格，组是唯一草稿与 Form 字段所有者；子格通过所有权桥读取显示值，不建立第二份文本 store。共享 inputeval 将同一纯表达式 formatter 用于 SSR 与客户端；原始 length 的有限零、负数、分数、UTF-16 split 和先补洞再 formatter 的顺序保持固定上游。完整值变化才写入 Bind/Form；组合输入期间跳过中间值，compositionend 提交时忽略同帧重复 input。每格读屏标签使用 locale.Input.otpCell，aria-invalid 由输入格承载。computed value 保留 undefined/孤立 surrogate。受控 value 以 effect 镜像，不按父级每次同值刷新重置草稿。
 
 OTP 子格保留原生 Input 的 focused 展示状态；bare/affix 槽改变可丢失实际焦点但不擅自清组件展示态，disabled 才清。同 key 的 HTTP 更新禁用原焦点格时，在旧 owner 仍存活的事务阶段执行真实 blur；实际事件通知归属已校验的后继 owner，失败则随 publication 丢弃并恢复焦点。选区前沿是同一 Input 的展示元数据，select/beforeinput/真实值写入时更新，失败输入在值与原生 checkpoint 恢复后复原该前沿。父组真实 patch/effect 重绘与无关 model refresh 区分，密码 defaultValue 按实际渲染反射；prop 更新保留原已缺失的空 value 属性。
 
@@ -330,6 +334,8 @@ OTP 客户端对已有 class 串按 HTML ASCII 空白重分词，内部 NBSP 等
 Search 的 AddonAfter 与输入框和搜索按钮同属 Compact。声明式 HTML 元素保留内容根，数值零保留文本节点，布尔值不产生空白标签。加载状态沿用 aria-busy。
 
 ## Button 外观与内容存在性
+
+Button、Tag、Steps、Alert、Timeline 和 Divider 通过 variantcontext.Supported 解析受限的变体。显式组件选项优先，继承顺序为 Form、组件级配置、全局 Variant。继承值超出组件支持范围时选用组件自己的默认变体。
 
 Button 外观由唯一 CSS 变量模板合成，颜色层覆盖 default / primary / danger / link 与固定预设色，variant 层覆盖六种外观；disabled 与 ghost 在其后。预设 hover / active 使用真实派生 token，不能用固定色板索引代替暗色算法结果。原始 Danger 控制兼容 dangerous 类，有效 danger 色输出 color-dangerous；text / link 不添加 ghost 类。根 button 使用 UA normal 行高，anchor 继承宿主行高；Provider RTL 仅添加原生类，不额外输出 dir / lang 或强制方向，显式 Attrs 仍可声明。
 
@@ -416,12 +422,12 @@ Grid 使用 Row/Col 两个透明内容入口，均为实际 div；Observe 用 te
 
 Grid 响应式列按 CSS 属性级联，不把最大断点对象整体替换；基础 span 显式0会隐藏，基础 offset/order/push/pull 数字0省略、字符串"0"保留，响应式 ColSize 的0生成复位类，裸字符串尺寸沿原生忽略。基础 flex 声明优先于响应式 class，响应式变量使用 ConfigProvider 根 prefix（保留大小写、去点），不借用 CSSVar prefix。计算样式先写、普通 Style 覆盖相同声明位置，新 map 属性按字典序追加，响应式变量最后写；Row 始终创建 row-gap 槽，margin-inline、列 padding-inline/flex/min-width 只在实际计算时占槽，不能把未生成的属性当作已有计算样式；Go map 不承诺 React 对象任意插入顺序。有限状态 SemanticStyle.order 是共享唯一 CSS 序列化入口的可选精确排列，既有组件仍默认排序。
 
-Row/Col 的样式状态复用共享 style-declarations 与有序 CSSOM 计划，保留原始声明来源、属性顺序及上一组 props；只重写发生变化的字段，不在每次断点变化时重复清除未变的空 longhand。Row 先建立初始屏幕未知的样式，全子树挂载后在事务内选择实际断点；Col 读取逻辑父 Row 当前阶段的 gutter。SemanticStyle.numberProperties 标记计算声明的原始 number 类型，CSS 值仍按字符串传输；普通 Style 覆盖后去掉标记，避免 number 12 与字符串 12px 序列化相同却漏掉原生更新。双端拒绝重复、缺失属性或空值的 number 来源标记；有序层合并保留最终来源。SSR 输出原始非空声明，浏览器从声明计划接管，不从 cssText 反推原始值。稳定 ID/Ref/Key 通过共享 StateKey 标记保存样式状态，Region 与失败回滚恢复该状态；真正重挂须使用新 Key 或显式销毁后挂载。语义样式与布局/媒体/响应式变量使用独立 owned 样式，前者先于后者；布局样式沿 canonical semantic ID 加 -layout、owner 加 :layout，统一 nonce、销毁与失败清理。Grid 普通后代不统一重置 box-sizing，对应 Row/Col 前缀后代和受管组件各自沿既有规则重置；同源选择器在 grid schema 维护。Row/Col 上游独立入口是 Grid 重导出，Go 统一使用 components/grid。
+Row/Col 的样式状态复用共享 style-declarations 与有序 CSSOM 计划，保留原始声明来源、属性顺序及上一组 props；只重写发生变化的字段，不在每次断点变化时重复清除未变的空 longhand。SSR 使用未知屏幕，浏览器首次提交时读取 matchMedia 并选择实际断点；Col 读取逻辑父 Row 当前阶段的 gutter。SemanticStyle.numberProperties 标记计算声明的原始 number 类型，CSS 值仍按字符串传输；普通 Style 覆盖后去掉标记，避免 number 12 与字符串 12px 序列化相同却漏掉原生更新。双端拒绝重复、缺失属性或空值的 number 来源标记；有序层合并保留最终来源。SSR 输出原始非空声明，浏览器从声明计划接管，不从 cssText 反推原始值。稳定 ID/Ref/Key 通过共享 StateKey 标记保存样式状态，Region 与失败回滚恢复该状态；真正重挂须使用新 Key 或显式销毁后挂载。语义样式与布局/媒体/响应式变量使用独立 owned 样式，前者先于后者；布局样式沿 canonical semantic ID 加 -layout、owner 加 :layout，统一 nonce、销毁与失败清理。Grid 普通后代不统一重置 box-sizing，对应 Row/Col 前缀后代和受管组件各自沿既有规则重置；同源选择器在 grid schema 维护。Row/Col 上游独立入口是 Grid 重导出，Go 统一使用 components/grid。
 
-固定原生 Grid 已挂载观察器保留首次媒体查询，动态主题/key 不重订阅，重挂后读取新全局 token；列数值媒体按页面根 prefix 与 Col prefix 的首份 profile 保留，Go 请求内及客户端页面内各自隔离，不跨用户请求缓存。失败挂载不得发布 profile 或断点通知，最后监听器清理与样式清理均由组件生命周期负责。Row context 穿过普通包装，嵌套 Row 替换外层 gutter/wrap；Portal 中的 Col 和 Region 沿运行时登记的逻辑祖先校验实际 Row，物理容器不替换声明来源。协议 LayoutContext.grid 独立于 Compact，Region 发送目标实际当前 point 并逐目标恢复，非法 union/owner/point/CSS 在相应入场阶段拒绝。Row 与 Col 子内容只执行一次，共用指纹化 internal/schema/grid 规则。Row 和 Col 的 hash 随主题与 CSSVar 前缀同步。Descriptions 的响应式列沿用首次订阅的断点，显式重挂后读取新断点。
+Grid、Steps、List、Pagination、Descriptions、Avatar 和 Masonry 随主题重算媒体查询，查询变化时重新订阅，Region 恢复也读取当前主题；列数值媒体按页面根 prefix 与 Col prefix 的首份 profile 保留，Go 请求内及客户端页面内各自隔离，不跨用户请求缓存。失败挂载不得发布 profile 或断点通知，最后监听器清理与样式清理均由组件生命周期负责。Row context 穿过普通包装，嵌套 Row 替换外层 gutter/wrap；Portal 中的 Col 和 Region 沿运行时登记的逻辑祖先校验实际 Row，物理容器不替换声明来源。协议 LayoutContext.grid 独立于 Compact，Region 发送目标实际当前 point 并逐目标恢复，非法 union/owner/point/CSS 在相应入场阶段拒绝。Row 与 Col 子内容只执行一次，共用指纹化 internal/schema/grid 规则。Row 和 Col 的 hash 随主题与 CSSVar 前缀同步。Descriptions 的响应式列沿用首次订阅的断点，显式重挂后读取新断点。
 
 
-Layout 的 New/Header/Footer/Content/Sider 返回真实语义节点；只有 New 消费 Provider.Layout 的 Class/Style，局部非 nil LayoutConfig 整体替换父对象。Part 自定义 PrefixCls 为最终类名，RootClass 按原生作为 rootclassname 属性。New 的 SSR 只识别直接 variadic Sider，不执行不透明 children 探测；Go/templ 调用方以 HasSider 明确 SSR 提示，客户端注册最近 Layout，内层 Layout 重置侧栏所有权。Sider body 始终单次渲染，Collapse 受控值优先于 DefaultCollapsed；bool Bind 独立于 Form 字段所有权。固定 max-width 七档断点与 Grid token 独立，先 OnBreakpoint 再按需 OnCollapse；修改 breakpoint 重订阅，清空保留当前 below/collapsed。
+Layout 的 New/Header/Footer/Content/Sider 返回真实语义节点；只有 New 消费 Provider.Layout 的 Class/Style，局部非 nil LayoutConfig 整体替换父对象。Header、Content 和 Footer 的 RootClass 合并到根节点 class，自定义 PrefixCls 也使用对应的布局样式。New 的 SSR 只识别直接 variadic Sider，不执行不透明 children 探测；Go/templ 调用方以 HasSider 明确 SSR 提示，客户端注册最近 Layout，内层 Layout 重置侧栏所有权。Sider body 始终单次渲染，Collapse 受控值优先于 DefaultCollapsed；bool Bind 独立于 Form 字段所有权。Sider 固定 max-width 七档断点与 Grid token 独立，XXXL 的上限为 1919.98px，先 OnBreakpoint 再按需 OnCollapse；修改 breakpoint 重订阅，清空保留当前 below/collapsed。
 
 Sider 的有限自定义 Go trigger 若 SSR 隐藏但未来可响应显示，必须显式 PrepareTrigger。预备一次声明 ID、模型和依赖，组件/共享 CSS 与数值 profile 不提前发布；首次实际挂载使用当前主题的 Grid 结构输入。客户端克隆先按片段规则与活文档 ID 检查，再通过唯一运行时和 Region 协调器同步挂载。普通隐藏后显示重新从模板初值创建，同身份 Region 恢复使用共享平面快照；不把 HTTP 懒生成、无界新内容或任意 Go 闭包伪装为本地可执行内容。owned 子树嵌套事务使用 Models 通知 savepoint，严格后进先出；失败恢复原模型/DOM/焦点/样式/Region 代际并关闭全部事务层，提交前产生的回调不得漏发。
 
@@ -554,7 +560,7 @@ Card 按逻辑项决定 body 与 contain-grid；显式 Fragment 展平，Grid �
 
 Card 与 CardMeta Provider 对象独立且整体替换。Card callback 收到原始 Props 加有效 size/variant，Meta callback 保留 raw Props；Provider 与局部函数各取独立快照。HeadStyle / BodyStyle 低于对应语义样式，普通 Style 最后覆盖 root；有序属性合并复用 OrderedStyle。Card 与 Input 共用显式 Variant → Bordered=false → 最近 Form 的原始 Variant → 对应组件默认 Variant → 全局 Variant → outlined 链路。Bordered=true 不阻止继承；Card 显式与 Card Provider 仅接受 outlined/borderless，Form/global 的四种有效值进入 Card callback，除 borderless 外均保留边框。size 沿既有 Go ComponentSize 的 middle 默认归一，原生省略 undefined 不作等价声明。
 
-Card 的六项标签 API 组合公开 Tabs，不持有第二份标签状态。TabList 的 nil 不渲染、非 nil 空切片保留头但无 contain-tabs；TabItem.Label 非零值优先于旧 Tab，HasLabel 显式保留零 Node 的 undefined presence。Card 显式 ActiveTabKey 覆盖 TabProps 的静态或绑定 activeKey，否则保留该受控入口，并以 Card 默认值回落子默认值；Card default 的 null 沿 nullish 规则回落。TabList、导航 Class、OnChange 与 TabBarExtraContent 最后覆盖子参数，额外内容缺省也覆盖；其他 Tabs 参数透传，size 默认 Card small→small、其他→large，子显式 size 优先。TabBarExtraContent 只接受 content.Node / tabs.Extra。内层 ID 与 Ref 均未指定时由 Card 实际 ID 加 -tabs，Region 沿同一 Runtime 保留身份。嵌套 TabProps 克隆复用 tabs.Props.Clone 的唯一实现；loading 只替 Card 正文，导航保持挂载。
+Card 的六项标签 API 组合公开 Tabs，不持有第二份标签状态。TabList 的 nil 不渲染、非 nil 空切片保留头但无 contain-tabs；TabItem.Label 非零值优先于旧 Tab，HasLabel 显式保留零 Node 的 undefined presence。Card 显式 ActiveTabKey 覆盖 TabProps 的静态或绑定 activeKey，否则保留该受控入口，并以 Card 默认值回落子默认值；Card default 的 null 沿 nullish 规则回落。TabList、导航 Class 与 TabBarExtraContent 最后覆盖子参数，额外内容缺省也覆盖。切换时先调用 TabProps.OnChange，再调用 Card.OnTabChange，二者收到相同的实际 key；其他 Tabs 参数透传，size 默认 Card small→small、其他→large，子显式 size 优先。TabBarExtraContent 只接受 content.Node / tabs.Extra。内层 ID 与 Ref 均未指定时由 Card 实际 ID 加 -tabs，Region 沿同一 Runtime 保留身份。嵌套 TabProps 克隆复用 tabs.Props.Clone 的唯一实现；loading 只替 Card 正文，导航保持挂载。
 
 Tabs 通过唯一 Runtime 管理 key 切换、有限预备面板、访问缓存与 More portal；ActiveKey / DefaultActiveKey 区分受控与初始化，BindActiveKey 使用既有字符串 Models。受控展示与内部初值/当前值分开保存；协议保留 default/first 的 initialKey 和 initialPresent，初次受控挂载也不能以展示值覆盖初值。点击始终更新内部值，受控属性变化按实际值同步，解除控制恢复内部值。缺 key 的回退仅随可见 key、原生 joined item keys 或索引依赖变化执行，不因同值重绘抹掉提议；内部值、索引与 effect 依赖纳入同一 project/snapshot/restore 和事务回滚，不属于第二份 Card 状态。键盘导航与选择分开，可编辑项只通知业务更新 Items。触摸拖动导航后按释放速度继续滚动，再次触摸时立即停止。切换标签时，面板在离场动画结束后才按 DestroyOnHidden 卸载。ForceRender 保留隐藏面板，全局显式 false 的 DestroyOnHidden 覆盖单项 true。Go 内容一次有限预备不等于远程懒执行；受管理 Label 的 More 内容声明独立 MenuLabel 身份。IndicatorScale 是显式浏览器长度规则，RenderTabBar 是 SSR/Region 包装，不能把任意 Go 函数当持续浏览器回调。Provider.Tabs 默认对象整体替换，图标使用有限标量或注册内容引用；结构 CSS 与 26 token 以 schema 为唯一源，动态几何复用 nonce、既有 portal/主题捕获与事务。Card 复用此实现；后续组合也不建立第二份标签状态。
 
@@ -652,9 +658,9 @@ Provider 的 QRCode 配置支持 root/cover 语义部位。StatusRender 在非 a
 
 ## BorderBeam
 
-`borderbeam.New(Props, child)` 给唯一的真实 HTML 子根增加边框光束，业务内容只渲染一次，不增加布局包装。子根自行提供定位上下文；文本、SVG 和多个根保留原内容并跳过光束。Color 接受颜色字符串或 Gradient，Count/Duration 控制数量与秒数，LineWidth/Size/Outset 接受数值或 CSS 长度。
+`borderbeam.New(Props, child)` 给唯一的真实 HTML 子根增加边框光束，业务内容只渲染一次，不增加布局包装。子根自行提供定位上下文；文本、SVG 和多个根保留原内容并跳过光束。Color 接受颜色字符串或 Gradient，Count/Duration 控制数量与秒数，LineWidth/Size/Outset 接受数值或 CSS 长度。Items 非 nil 时按切片长度决定数量，空切片不渲染光束，每项可覆盖 Color、Size、LineWidth、Outset。
 
-Provider 的 BorderBeam 仅支持普通 Class/Style。浏览器首次按宿主边框计算偏移，同身份 Region 恢复测量和动画；新宿主重新测量，销毁清理实际光束与 portal。动画沿用原生 CSS 和 reduced-motion 媒体规则；zeroRuntime 使用 `borderbeam.Styles()`。
+Provider 的 BorderBeam 仅支持普通 Class/Style。浏览器首次按宿主边框计算偏移，同身份 Region 在光束数量不变时恢复测量和动画，数量变化时按新相位开始；新宿主重新测量，销毁清理实际光束与 portal。动画沿用原生 CSS 和 reduced-motion 媒体规则；zeroRuntime 使用 `borderbeam.Styles()`。
 
 ## Collapse
 
@@ -678,7 +684,7 @@ Timeline 复用 Steps 的结构与生命周期，输出 ol/li；标题、内容�
 
 ## Steps
 
-`steps.New(Props)` 支持 default/dot/inline/navigation/panel、横纵布局、响应式、百分比与折叠步骤。`Current` 是外部状态，点击只发送 `OnChange`；`Bind` 通过现有模型更新当前步骤，两者互斥。每项点击先通知自身，再通知根；Enter 和空格触发同一路径。仅声明项点击而未声明根变化处理时，固定上游会在项通知后报错，该行为保留在兼容性记录中。
+`steps.New(Props)` 支持 default/dot/inline/navigation/panel、横纵布局、响应式、百分比与折叠步骤。`Current` 是外部状态，点击只发送 `OnChange`；`Bind` 通过现有模型更新当前步骤，两者互斥。每项点击先通知自身，再通知根；Enter 和空格触发同一路径。单独声明步骤项点击时触发该项回调，内部可聚焦控件自行处理 Enter 和空格。
 
 标题、副标题和内容按 nullish 判断，false、空字符串和 0 保留容器。布局算法由同一 TypeScript 源生成 SSR 程序，浏览器移动原有 Go 内容节点；折叠缓存不参与实际首尾项样式判断。图标及语义 Go 回调配合 `Current` 和 Region 使用，不能与本地 `Bind` 组合。Provider 支持十个语义部位；结构样式使用固定上游规则，zeroRuntime 通过 `steps.Styles()` 引入静态资源。
 
@@ -703,6 +709,8 @@ Menu 的方向沿原生 DOM 继承与 RTL class，不额外强加 dir 属性；�
 ## 交互内容与局部更新
 
 Rate 的交互式 CharacterFunc、CharacterRender 用 rate.NewRenderer 注册查询端点，稳定 Ref 标记根。查询只传版本、显示评分、焦点和禁用状态，回到原状态或卸载时取消过期响应。具名 Form.Item 的交互式评分保留字段所有权、标签和必填状态。表单重置重新登记字符渲染区域的版本，失败时恢复原区域和字段。静态内容及只读回调仍可直接使用 rate.New。
+
+Typography 的 BlockProps.Shimmer 接受 bool 或 ShimmerConfig。Duration 为单个数值时指定动画秒数，默认等待 1 秒，使用 [2]float64 可分别设置动画和等待秒数。
 
 Typography 的复制提示按原始、已复制两种状态各准备一次，文字和模板复用 Tooltip 的父控件接口。图标的 class 只转发至支持声明式属性的根。Input 选择范围随相同值和兼容身份恢复，失焦时不主动取得焦点。
 
@@ -742,7 +750,7 @@ Breadcrumb 将固定上游 Shared 链接规则与结构规则组合。`internal/
 
 Provider 的 Trigger 区分省略与显式空数组，空数组关闭自动触发。实际 Popover 浮层保留自身变量，并承接 Popconfirm 及 Tooltip 的变量；公共 reset 不进入其原生内容边界，Popover 的根伪元素保留原生默认 box-sizing。
 
-OnConfirm 的本地动作同步关闭，HTTP endpoint 作为异步确认，在现有响应事务成功后关闭；失败清除内建加载并保留浮层。临时加载复用真实 Button controller、语义和图标来源；只有内部 TransientLoading 声明的按钮预备该状态。OkButtonLoading 指针优先于 OkButtonProps 的非零 Loading，再优先于内建异步加载，显式 Active=false 可覆盖内建加载。按钮自身 OnClick 覆盖默认确认/取消动作。
+OnConfirm 的本地动作同步关闭，HTTP endpoint 作为异步确认，在现有响应事务成功后关闭；失败清除内建加载并保留浮层。临时加载复用真实 Button controller、语义和图标来源；只有内部 TransientLoading 声明的按钮预备该状态。OkButtonLoading 指针优先于 OkButtonProps 的非零 Loading，再优先于内建异步加载，显式 Active=false 可覆盖内建加载。自定义 Button.OnClick 与确认、取消动作同时生效，先触发对应动作。
 
 Disabled 只限制触发器提出的开关变化，不限制外部受控值或确认/取消关闭。每个真实确认按钮的异步请求使用独立短生命周期通道，事件名称与父浮层所有权保持；浮层 owner 销毁取消请求。zeroRuntime 使用 `popconfirm.Styles()`。
 

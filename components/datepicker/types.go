@@ -123,11 +123,14 @@ type RendererConfig struct {
 // MaskFormat enables segmented input for a Day.js date or time format.
 type MaskFormat string
 
-// Components forwards picker attributes to one native input or panel root.
+// Components forwards picker attributes to an input, a panel or native footer buttons.
 // Panel roots receive the corresponding panel body and use NewRenderer.
 type Components struct {
-	Input  element.Renderer
-	Panels map[PanelMode]element.Renderer
+	Input               element.Renderer
+	Panels              map[PanelMode]element.Renderer
+	NowButton, OKButton element.Renderer
+	// Deprecated: use OKButton.
+	Button element.Renderer
 }
 
 type Props struct {
@@ -161,6 +164,7 @@ type Props struct {
 	DisabledWhen                                              state.Condition
 	Size                                                      config.Size
 	Status                                                    string
+	HasStatus                                                 bool // An explicit empty Status suppresses the Form.Item status.
 	Variant                                                   config.Variant
 	Bordered                                                  option.Value[bool]
 	InputReadOnly, PreserveInvalidOnBlur, AutoFocus, Required bool
@@ -171,36 +175,36 @@ type Props struct {
 	// PreviewValue defaults to hover preview. Explicit false keeps the typed value.
 	PreviewValue option.Value[bool]
 	// ShowWeek controls the week number column independently of the selection mode.
-	ShowWeek                                         option.Value[bool]
-	PrevIcon, NextIcon, SuperPrevIcon, SuperNextIcon content.Node
-	ShowNow                                          option.Value[bool]
-	Placeholder, Name, AutoComplete                  string
-	Attrs                                            templ.Attributes
-	AllowClear                                       any
-	Prefix, SuffixIcon, ExtraFooter                  content.Node
-	Placement, PopupContainer                        string
-	PopupClassName, DropdownClassName                string
-	PopupStyle                                       semantic.Style
-	Locale                                           locale.Locale
-	Cells                                            []Cell
-	Style                                            semantic.Style
-	ClassNames                                       semantic.ClassNames
-	Styles                                           semantic.Styles
-	ResolveSemantic                                  semantic.Resolver
-	OnChange                                         event.Binding[Change]
-	OnCalendarChange                                 event.Binding[CalendarChange]
-	OnPanelChange                                    event.Binding[PanelChange]
-	OnPickerValueChange                              event.Binding[PickerValueChange]
-	OnOpenChange                                     event.Binding[OpenChange]
-	OnOk                                             event.Binding[Ok]
-	OnClear                                          event.Binding[Clear]
-	OnFocus                                          event.Binding[Focus]
-	OnBlur                                           event.Binding[Blur]
-	rangeState                                       *rangeState
-	multiple                                         *multipleState
-	renderer                                         *rendererState
-	timePicker                                       bool
-	timeOptions                                      *protocol.DatePickerTimeOptions
-	showTime                                         *protocol.DatePickerTimeOptions
-	semanticProps                                    func(any) any
+	ShowWeek                                           option.Value[bool]
+	PrevIcon, NextIcon, SuperPrevIcon, SuperNextIcon   content.Node
+	ShowNow                                            option.Value[bool]
+	Placeholder, Name, AutoComplete                    string
+	Attrs                                              templ.Attributes
+	AllowClear                                         any
+	Prefix, Suffix, SuffixIcon, ClearIcon, ExtraFooter content.Node
+	Placement, PopupContainer                          string
+	PopupClassName, DropdownClassName                  string
+	PopupStyle                                         semantic.Style
+	Locale                                             locale.Locale
+	Cells                                              []Cell
+	Style                                              semantic.Style
+	ClassNames                                         semantic.ClassNames
+	Styles                                             semantic.Styles
+	ResolveSemantic                                    semantic.Resolver
+	OnChange                                           event.Binding[Change]
+	OnCalendarChange                                   event.Binding[CalendarChange]
+	OnPanelChange                                      event.Binding[PanelChange]
+	OnPickerValueChange                                event.Binding[PickerValueChange]
+	OnOpenChange                                       event.Binding[OpenChange]
+	OnOk                                               event.Binding[Ok]
+	OnClear                                            event.Binding[Clear]
+	OnFocus                                            event.Binding[Focus]
+	OnBlur                                             event.Binding[Blur]
+	rangeState                                         *rangeState
+	multiple                                           *multipleState
+	renderer                                           *rendererState
+	timePicker                                         bool
+	timeOptions                                        *protocol.DatePickerTimeOptions
+	showTime                                           *protocol.DatePickerTimeOptions
+	semanticProps                                      func(any) any
 }

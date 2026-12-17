@@ -16,13 +16,14 @@ import { mountElementDOMEvents, validateDOMEvents } from "../../internal/browser
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
 import { registerFocusControl } from "../../internal/browser/shared/focus-control";
 import { resolveVariant, validateVariantSource } from "../../internal/browser/shared/form-variant";
+import { mountedScreens } from "../../internal/browser/shared/mounted-screens";
 import {
   notifyPaginationParentChange,
   notifyPaginationParentShowSizeChange,
   observePaginationParent,
   readPaginationParent,
 } from "../../internal/browser/shared/pagination-parent";
-import { observeScreens, validateQueries } from "../../internal/browser/shared/responsive";
+import { validateQueries } from "../../internal/browser/shared/responsive";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { registerSelectParent } from "../../internal/browser/shared/select-parent";
 import { prepareSemanticStyle } from "../../internal/browser/shared/semantic-styles";
@@ -44,11 +45,11 @@ type Item = {
   page: string;
   active?: boolean;
   disabled?: boolean;
-  buttonDisabled?: boolean;
+  controlDisabled: boolean;
   disabledClass?: boolean;
   beforeJump?: boolean;
   afterJump?: boolean;
-  tabIndex?: number | null;
+  tabIndex: number;
 };
 type Plan = {
   current: number;
@@ -83,7 +84,7 @@ type Logic = {
     current: number;
     pageSize: number;
     input: number;
-    events: { type: string; current: number; pageSize: number }[];
+    events: { type: string; current: number; pageSize: number; recommendPage?: number }[];
   };
   input(value: string, previous: number | string, size: Numeric, total: number): number | string;
 };
@@ -227,6 +228,10 @@ export const mount: Mount = (root, context) =>
         if (item.type === "page") {
           const a = document.createElement("a");
           a.rel = "nofollow";
+          a.setAttribute("role", "button");
+          a.dataset.antgoPaginationControl = "page";
+          a.dataset.antgoPaginationOwner = root.id;
+          a.setAttribute("aria-label", `${c.locale.page} ${item.page}`.trim());
           a.textContent = item.page;
           node.append(a);
         } else node.append(...source(item.type));
@@ -248,7 +253,6 @@ export const mount: Mount = (root, context) =>
         ]
           .filter(Boolean)
           .join(" ");
-        node.tabIndex = 0;
         title(node, item.page);
         semantic(node);
       } else if (item.type === "prev" || item.type === "next") {
@@ -259,33 +263,25 @@ export const mount: Mount = (root, context) =>
         ]
           .filter(Boolean)
           .join(" ");
-        if (item.tabIndex === null || item.tabIndex === undefined) node.removeAttribute("tabindex");
-        else node.tabIndex = item.tabIndex;
-        node.setAttribute("aria-disabled", String(!!item.disabled));
-        title(node, c.locale[`${item.type}_page`] ?? "");
         semantic(node);
-        for (const control of node.querySelectorAll<HTMLElement>(
-          "[data-antgo-pagination-control]",
-        )) {
-          if (
-            control.dataset.antgoPaginationOwner !== root.id ||
-            control.dataset.antgoPaginationControl !== item.type
-          )
-            throw Error("pagination: invalid projected item");
-          if (control instanceof HTMLButtonElement) control.disabled = !!item.buttonDisabled;
-          else if (item.buttonDisabled) control.setAttribute("disabled", "");
-          else control.removeAttribute("disabled");
-        }
       } else {
         node.className = `${prefix}-${item.type} ${prefix}-${item.type}-custom-icon`;
-        node.tabIndex = 0;
-        title(
-          node,
-          c.locale[
-            (item.type === "jump-prev" ? "prev_" : "next_") + (c.showLessItems ? "3" : "5")
-          ] ?? "",
-        );
       }
+      const control = node.querySelector<HTMLElement>("[data-antgo-pagination-control]") ?? node;
+      if (
+        control !== node &&
+        (control.dataset.antgoPaginationOwner !== root.id ||
+          control.dataset.antgoPaginationControl !== item.type)
+      )
+        throw Error("pagination: invalid projected item");
+      const disabled =
+        item.controlDisabled || control.hasAttribute("data-antgo-pagination-disabled");
+      control.tabIndex = disabled ? -1 : item.tabIndex;
+      if (disabled) control.setAttribute("aria-disabled", "true");
+      else control.removeAttribute("aria-disabled");
+      if (item.active) control.setAttribute("aria-current", "page");
+      else control.removeAttribute("aria-current");
+      if (control instanceof HTMLButtonElement) control.disabled = disabled;
       return node;
     };
     const bareInput = (kind: "simple" | "quick") => {
@@ -432,9 +428,15 @@ export const mount: Mount = (root, context) =>
         );
       }
     };
-    const emit = (name: string, binding: typeof c.onChange, page: number, pageSize: Numeric) => {
+    const emit = (
+      name: string,
+      binding: typeof c.onChange,
+      page: number,
+      pageSize: Numeric,
+      recommendPage?: number,
+    ) => {
       if (pageSize !== null) {
-        if (name === "change") notifyPaginationParentChange(root, page, pageSize);
+        if (name === "change") notifyPaginationParentChange(root, page, pageSize, recommendPage);
         else if (name === "showSizeChange")
           notifyPaginationParentShowSizeChange(root, page, pageSize);
       } else if (readPaginationParent(root)) {
@@ -443,7 +445,11 @@ export const mount: Mount = (root, context) =>
       if (binding) {
         if (!finite(page) || !finite(pageSize))
           throw Error("pagination: callback cannot encode nonfinite numbers");
-        context.events.emit(root, `pagination.${name}`, binding, { current: page, pageSize });
+        context.events.emit(root, `pagination.${name}`, binding, {
+          current: page,
+          pageSize,
+          ...(recommendPage === undefined ? {} : { recommendPage }),
+        });
       }
     };
     const store = (binding: ValueBinding | undefined, next: number) => {
@@ -775,6 +781,7 @@ export const mount: Mount = (root, context) =>
           event.type === "size" ? c.onShowSizeChange : c.onChange,
           event.current,
           event.pageSize,
+          event.recommendPage,
         );
     };
     const quickGo = () => {
@@ -793,6 +800,13 @@ export const mount: Mount = (root, context) =>
       if ((kind === "prev" && !p.hasPrev) || (kind === "next" && !p.hasNext)) return;
       change(Number(item.dataset.antgoPaginationPage));
     };
+    function itemFor(target: Element | null) {
+      const item = target?.closest<HTMLElement>("li[data-antgo-pagination-slot]");
+      if (item?.dataset.antgoPaginationOwner !== root.id) return;
+      const control = item.querySelector<HTMLElement>("[data-antgo-pagination-control]");
+      if (control && !control.contains(target)) return;
+      return item;
+    }
     function bindUI() {
       if (!ul || uiAbort) return;
       const node = ul;
@@ -800,6 +814,21 @@ export const mount: Mount = (root, context) =>
       const signal = uiAbort.signal;
       variables = context.themes.registerComponentVariables(node, "Pagination", prefix);
       mountElementDOMEvents(node, root, c.events, context, signal);
+      const blockDisabled = (event: MouseEvent | KeyboardEvent) => {
+        const target = event.target;
+        if (
+          !(target instanceof Element) ||
+          !itemFor(target) ||
+          !target.closest('[aria-disabled="true"]')
+        )
+          return;
+        if (event instanceof KeyboardEvent && !["Enter", " ", "Spacebar"].includes(event.key))
+          return;
+        event.preventDefault();
+        event.stopPropagation();
+      };
+      node.addEventListener("click", blockDisabled, { signal, capture: true });
+      node.addEventListener("keydown", blockDisabled, { signal, capture: true });
       node.addEventListener(
         "click",
         (event) => {
@@ -813,8 +842,9 @@ export const mount: Mount = (root, context) =>
             if (c.simple && go.dataset.antgoPaginationGo === "simple") run(quickGo);
             return;
           }
-          const item = target?.closest<HTMLElement>("li[data-antgo-pagination-slot]");
-          if (item?.dataset.antgoPaginationOwner === root.id) run(() => activateItem(item));
+          const item = itemFor(target);
+          if (!item) return;
+          run(() => activateItem(item));
         },
         { signal },
       );
@@ -833,12 +863,20 @@ export const mount: Mount = (root, context) =>
         { signal },
       );
       node.addEventListener(
-        "keypress",
+        "keydown",
         (event) => {
-          if (event.key !== "Enter") return;
-          const target = event.target instanceof Element ? event.target : null,
-            item = target?.closest<HTMLElement>("li[data-antgo-pagination-slot]");
-          if (item?.dataset.antgoPaginationOwner === root.id) run(() => activateItem(item));
+          if (event.defaultPrevented || !["Enter", " ", "Spacebar"].includes(event.key)) return;
+          const target = event.target;
+          if (
+            !(target instanceof HTMLElement) ||
+            target instanceof HTMLButtonElement ||
+            (target instanceof HTMLAnchorElement && target.hasAttribute("href"))
+          )
+            return;
+          const item = itemFor(target);
+          if (!item) return;
+          event.preventDefault();
+          run(() => activateItem(item));
         },
         { signal },
       );
@@ -977,14 +1015,25 @@ export const mount: Mount = (root, context) =>
           update();
       }),
     );
-    if (c.responsive)
-      owner.cleanup(
-        observeScreens(context.themes, c.queries, (screens) => {
-          xs = !!screens.xs;
-          syncStyles();
-        }),
-      );
-    document.addEventListener("antgo:theme-change", syncStyles, { signal: owner.signal });
+    const media = mountedScreens(
+      context.themes,
+      () => context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token,
+      c.responsive,
+      (screens) => {
+        xs = !!screens.xs;
+        syncStyles();
+      },
+    );
+    owner.cleanup(media.dispose);
+    media.start();
+    document.addEventListener(
+      "antgo:theme-change",
+      () => {
+        media.start();
+        syncStyles();
+      },
+      { signal: owner.signal },
+    );
     owner.cleanup(() => {
       ++query;
       context.events.cancel(root, "pagination.render");
@@ -1004,6 +1053,8 @@ export const mount: Mount = (root, context) =>
         paint(false);
       },
       afterMount: () => {
+        // A public destroy removes the live list, but preserves its source template.
+        if (!ul) paint(false);
         if (readPaginationParent(root)) update();
         parent?.sync();
       },

@@ -5,7 +5,9 @@ import (
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/checkbox"
 	"github.com/haokejie/antgo-ui/components/selectbox"
+	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -67,6 +69,27 @@ func SelectPresentation(audit bool) []Scenario {
 		change(&p)
 		scenarios = append(scenarios, Scenario{ID: "select-audit-" + id, Title: id, Content: selectbox.New(p)})
 	}
+	field := func(name string) expr.Expression { return expr.Get(expr.Value(), expr.Literal(name)) }
+	suffixRules := []selectbox.SuffixCase{
+		{When: expr.Boolean(field("loading")), Content: content.Text("WAIT")},
+		{When: expr.Call("equal", field("searchValue"), expr.Literal("hide")), Content: content.Null()},
+		{When: expr.Boolean(field("searchValue")), Content: content.Number(0)},
+		{When: field("open"), Content: content.Text("OPEN")},
+		{When: field("focused"), Content: content.Text("FOCUS")},
+		{When: field("showSearch"), Content: content.Text("READY")},
+	}
+	singleCase("suffix-dynamic", func(p *selectbox.Props[*string]) {
+		p.ShowSearch = option.Some(true)
+		p.SuffixRender = suffixRules
+	})
+	singleCase("suffix-dynamic-loading", func(p *selectbox.Props[*string]) {
+		p.Loading = true
+		p.ShowSearch = option.Some(true)
+		p.SuffixRender = suffixRules
+	})
+	dynamic := basic("select85-suffix-provider")
+	dynamic.ShowSearch = option.Some(true)
+	scenarios = append(scenarios, Scenario{ID: "select-audit-suffix-provider", Title: "suffix-provider", Content: config.Provider(config.Props{Select: &config.SelectConfig{SuffixRender: suffixRules}}, selectbox.New(dynamic))})
 	singleCase("suffix-null", func(p *selectbox.Props[*string]) { p.SuffixIcon = content.Null() })
 	singleCase("suffix-false", func(p *selectbox.Props[*string]) { p.SuffixIcon = content.Bool(false); p.Loading = true })
 	singleCase("suffix-zero", func(p *selectbox.Props[*string]) { p.SuffixIcon = content.Number(0) })

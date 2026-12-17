@@ -50,6 +50,7 @@ export function spec(c: CascaderConfig, input: Inputs = {}): Spec {
     showSearch: c.search.enabled ? search : false,
     showCheckedStrategy: c.showCheckedStrategy,
     changeOnSelect: c.changeOnSelect,
+    checkStrictly: !!c.checkStrictly,
     expandTrigger: c.expandTrigger,
     disabled: input.disabled ?? c.disabled,
     direction: c.rtl ? "rtl" : "ltr",

@@ -6,8 +6,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/image/package.json").version, "1.10.0");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/image/package.json").version, "1.10.1");
 const React = require("react"),
   { renderToString } = require("react-dom/server"),
   { createCache, extractStyle, StyleProvider } = require("@ant-design/cssinjs"),
@@ -237,7 +237,7 @@ assert.equal(
 );
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   target = path.join(root, "internal/schema/imagestyles/rules.json"),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647 components/image/style/{index,progressAnimation}.ts (full Image/common reset/preview/progress/four keyframes)", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/image/style/{index,progressAnimation}.ts (full Image/common reset/preview/progress/four keyframes)", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

@@ -11,7 +11,7 @@ const require = createRequire(path.resolve(__dirname, "../../tools/web/package.j
 expect(
   require(path.resolve(path.dirname(require.resolve("@rc-component/table")), "../package.json"))
     .version,
-).toBe("1.11.1");
+).toBe("1.12.1");
 test.use({ timezoneId: "UTC" });
 const { open, native, healthy, presentation, closeOracle } = createComponentAudit({
   nativeFactory: tableNativeFactory,

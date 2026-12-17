@@ -135,14 +135,14 @@ test("DatePicker Range @smoke dual panels, hover preview, native alternate input
     await activate(page, oracle, confirmed, 0);
     await choose(page, oracle, confirmed, 13);
     for (const side of [page, oracle]) {
-      await popup(side, confirmed).locator(".ant-picker-ok button").click();
+      await popup(side, confirmed).locator("button.ant-picker-ok").click();
       await expect(popup(side, confirmed)).toBeVisible();
       await expect(input(side, confirmed, 1)).toBeFocused();
     }
     await choose(page, oracle, confirmed, 18);
     for (const side of [page, oracle]) {
       await expect(popup(side, confirmed)).toBeVisible();
-      await popup(side, confirmed).locator(".ant-picker-ok button").click();
+      await popup(side, confirmed).locator("button.ant-picker-ok").click();
       await expect(popup(side, confirmed)).toHaveCount(0);
     }
     await valueIs(page, oracle, confirmed, ["2026-11-13", "2026-11-18"]);

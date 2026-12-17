@@ -9,7 +9,7 @@ const built = await build({
   platform: "node",
   write: false,
 });
-const { paintInputStatus } = await import(
+const { paintInputStatus, resolveStatuses } = await import(
   `data:text/javascript;base64,${Buffer.from(built.outputFiles[0].text).toString("base64")}`
 );
 
@@ -44,4 +44,41 @@ test("ordinary Input still requires its declared Form feedback container", () =>
     () => paintInputStatus(root, { status: "error", hasFeedback: true, icon: undefined }, () => {}),
     /feedback container missing/,
   );
+});
+
+test("NoStyle inherits the parent warning after an edit unless validation gives it its own status", () => {
+  const child = { noStyle: true, parent: "parent" };
+  const providers = new Map([
+    ["parent", { config: { status: "warning" } }],
+    ["child", { config: child }],
+  ]);
+  const meta = { touched: true, errors: [], warnings: [] };
+  const read = () => resolveStatuses(providers, new Map([["child", meta]])).get("child").status;
+  assert.equal(read(), "warning");
+  meta.errors = ["invalid"];
+  assert.equal(read(), "error");
+  meta.errors = [];
+  child.status = "success";
+  assert.equal(read(), "success");
+  child.status = "";
+  assert.equal(read(), "");
+});
+
+test("an explicit empty control status suppresses inherited validation styling", () => {
+  const root = {
+    dataset: {
+      antgoComponent: "input",
+      antgoPrefix: "ant-input",
+      antgoInputStatus: "",
+      antgoStatusExplicit: "true",
+    },
+    hasAttribute: () => false,
+    querySelector: () => null,
+  };
+  const active = new Set();
+  paintInputStatus(root, { status: "error", hasFeedback: false }, (name, on) => {
+    if (on) active.add(name);
+  });
+  assert.equal(root.dataset.antgoFieldStatus, "");
+  assert.equal(active.size, 0);
 });

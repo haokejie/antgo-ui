@@ -35,7 +35,7 @@ test("Chromium resolves all inherited and component tokens against React SSR fix
     }
   ).cases;
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   const nativeSelectToken = require("antd/lib/select/style/token").prepareComponentToken as (
     token: Resolved["token"],
   ) => Record<string, string | number | boolean>;

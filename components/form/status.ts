@@ -171,7 +171,10 @@ export function resolveStatuses(
       validationFailed: false,
     };
     const own = statusType(meta, config.feedback === true, config.status);
-    const status = own ?? (config.noStyle ? parent?.status : undefined) ?? "";
+    const inheritedStatus = config.noStyle ? parent?.status : undefined;
+    const automaticSuccess = own === "success" && config.status === undefined;
+    const status =
+      automaticSuccess && inheritedStatus ? inheritedStatus : (own ?? inheritedStatus ?? "");
     const inherited = config.noStyle && config.feedback === undefined;
     const hasFeedback = inherited ? (parent?.hasFeedback ?? false) : (config.feedback ?? false);
     let icon: FeedbackState | undefined;
@@ -202,7 +205,7 @@ export function paintInputStatus(
         ? "form: invalid Select status override"
         : "form: invalid Input status override",
     );
-  const status = custom || resolved.status;
+  const status = root.dataset.antgoStatusExplicit === "true" ? custom : custom || resolved.status;
   root.dataset.antgoFieldStatus = status;
   root.dataset.antgoHasFeedback = String(resolved.hasFeedback);
   const prefix = root.dataset.antgoPrefix;

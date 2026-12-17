@@ -12,7 +12,7 @@ function prepare(width: number, height: number, ratio = 1) {
   return { ctx, canvas, width: realWidth, height: realHeight };
 }
 
-// Ant Design 6.6.7 useClips, including native canvas dimension parsing.
+// Ant Design 6.7.4 useClips, including native canvas dimension parsing.
 export function clips(
   content: ContentLine[] | HTMLImageElement,
   rotate: number,

@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 Progress and @rc-component/progress 1.0.3. MIT.
+// Ant Design 6.7.4 Progress and @rc-component/progress 1.1.0. MIT.
 // These trusted layout rules run through the existing Go interpreter and JS
 // generator. Renderers only publish their result; geometry has one authority.
 import { FastColor } from '@ant-design/fast-color';
@@ -97,8 +97,8 @@ export function progressLayout(p) {
   const percent = valid(p.percent);
   const success = valid(p.successPercent);
   const remainder = valid(percent - success);
-  const aria = parseInt((p.hasSuccess ? p.successPercent : p.percent) + '', 10);
-  const status = p.status || (aria >= 100 ? 'success' : 'normal');
+  const statusPercent = parseInt((p.hasSuccess ? p.successPercent : p.percent) + '', 10);
+  const status = p.status || (statusPercent >= 100 ? 'success' : 'normal');
   const steps = p.stepsKind === 'object' || (p.stepsKind === 'number' && !!p.stepsCount);
   const line = p.type === 'line';
   const pureLine = line && !steps;
@@ -211,5 +211,5 @@ export function progressLayout(p) {
       }
     }
   }
-  return { percent, success, aria, status, suffixes, infoClasses, icon, tooltip, bodyClass, circleGradient, conic, linear, radius: radius + '', strokeWidth: strokeWidth + '', cap, styles, paths };
+  return { percent, success, aria: percent, status, suffixes, infoClasses, icon, tooltip, bodyClass, circleGradient, conic, linear, radius: radius + '', strokeWidth: strokeWidth + '', cap, styles, paths };
 }

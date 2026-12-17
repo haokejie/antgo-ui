@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 Breadcrumb getPath/getBreadcrumbName; trusted SSR data only.
+// Ant Design 6.7.4 Breadcrumb getPath/getBreadcrumbName; trusted SSR data only.
 globalThis.AntgoBreadcrumb = {
   path(params, path) {
     if (path === undefined) return path;

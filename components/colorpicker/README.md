@@ -29,6 +29,6 @@ view := colorpicker.New(colorpicker.Props{
 
 默认关闭保留真实 Popover 内容与输入草稿；`DestroyOnHidden` 在浮层实际销毁后清理对应状态。Region 沿稳定 ID 恢复当前组件与 Go 内容，不将离开页面的内容保存成另一份业务模型。
 
-`config.ColorPickerConfig` 提供语义样式与箭头设置，局部非 nil 对象整体覆盖父对象。公开语义为 root、body、content、description、popup.root，popup 是后者别名。旧 `popupOverlayInner` 只从组件本身的直接 Styles 对象传给 Popover 容器。组件没有公开的专属默认 token，使用原 alias 与组件主题覆盖。
+`config.ColorPickerConfig` 提供语义样式与箭头设置，局部非 nil 对象整体覆盖父对象。触发器支持 `root`、`body`、`content` 和 `description`。浮层支持 `popup.root`（别名 `popup`）和面板容器 `popup.container`。Provider、组件和语义回调仍可传入旧样式 `popupOverlayInner`。同名样式优先使用 `popup.container`，开发模式下会提示迁移。组件没有公开的专属默认 token，使用原 alias 与组件主题覆盖。
 
 完整兼容状态与尚未验收范围见 `tests/conformance/coverage.json`；文档演示入口为 `/components/color-picker`。

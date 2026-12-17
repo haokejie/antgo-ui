@@ -79,9 +79,15 @@ type nativeSortState struct {
 	Key       string
 	SortOrder *string
 }
+type expandAllIcon struct {
+	nativeIcon
+	Expandable bool
+}
+
 type nativePlan struct {
 	FlatRows  []nativeFlatRow
 	Expansion struct {
+		All              *expandAllIcon
 		Type             any
 		Keys             []json.RawMessage
 		IndentSize       float64
@@ -345,9 +351,10 @@ func New[T any](props Props[T]) templ.Component {
 		}
 		if expandable != nil {
 			wire["expandable"] = expandable
-			if expansion.tableCustomExpansion() {
-				wire["customExpansion"] = true
-			}
+		}
+		customExpansion := (expansion != nil && expansion.tableCustomExpansion()) || p.Components.ExpandIcon != nil
+		if customExpansion {
+			wire["customExpansion"] = true
 		}
 		scroll := p.Scroll
 		if scroll == nil {
@@ -798,7 +805,11 @@ func New[T any](props Props[T]) templ.Component {
 				for _, leaf := range initial.Plan.LeafColumns {
 					if leaf.Key == native.ColumnKey && leaf.Kind == "expand" {
 						if expansion != nil {
-							title, e := capture("expand-title", Role{Owner: id, Part: "expand-title"}, contents.Render(expansion.tableExpandTitle(), nil))
+							titleBody, e := prepareExpandTitle(ctx, id, p.Components, expansion, initial.Plan.Expansion.All)
+							if e != nil {
+								return e
+							}
+							title, e := capture("expand-title", Role{Owner: id, Part: "expand-title"}, titleBody)
 							if e != nil {
 								return e
 							}
@@ -911,7 +922,7 @@ func New[T any](props Props[T]) templ.Component {
 			p.Attrs["data-antgo-token-consumer"] = "Table"
 		}
 		nativeCSS := geometryCSS(id, initial.SerializedLayout) + summaryGeometryCSS(id, summary.Native) + presentationCSS(id, initial.Presentation)
-		if expansion != nil && expansion.tableCustomExpansion() {
+		if customExpansion {
 			anchor := "[id=\"" + semanticstyles.Quote(id) + "\"] [data-antgo-table-custom-expand]"
 			if e = scope.RegisterStyle(semanticstyles.ID(id+"-expansion"), id, anchor+"::before,"+anchor+"::after{display:none}"); e != nil {
 				return e

@@ -1,6 +1,7 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
-import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
 
 type Attributes = Record<string, string>;
 type Part = {
@@ -18,7 +19,8 @@ type Part = {
 type Case = {
   id: string;
   input: {
-    props?: { prefixCls?: string };
+    props?: { prefixCls?: string; type?: string };
+    items?: unknown[];
     provider?: { prefixCls?: string };
     viewport?: { width: number; height: number };
     openMore?: boolean;
@@ -182,104 +184,209 @@ async function healthy(page: Page, errors: string[]) {
   expect(errors).toEqual([]);
 }
 
+async function measurements(page: Page, keys: string[], native = false) {
+  return page.locator("#native-tabs-host").evaluate(
+    (host, { keys, native }) => {
+      const root = host.firstElementChild;
+      if (!(root instanceof HTMLElement)) throw Error("Tabs root missing");
+      const prefix = native ? "ant-tabs" : root.dataset.antgoPrefix;
+      if (!prefix) throw Error("Tabs prefix missing");
+      const rows = [{ target: "root", index: 0, node: root as Element }];
+      for (const name of [
+        "nav",
+        "nav-wrap",
+        "nav-list",
+        "tab",
+        "tab-btn",
+        "tab-icon",
+        "tab-remove",
+        "tab-focus",
+        "ink-bar",
+        "body-holder",
+        "body",
+        "content",
+        "extra-content",
+        "nav-operations",
+        "nav-more",
+        "nav-add",
+        "dropdown",
+        "dropdown-menu",
+        "dropdown-menu-item",
+        "dropdown-menu-item-remove",
+      ]) {
+        const selector = `.${CSS.escape(`${prefix}-${name}`)}`;
+        const nodes = name.startsWith("dropdown")
+          ? [...document.querySelectorAll(selector)]
+          : [...root.querySelectorAll(selector)];
+        nodes.forEach((node, index) => {
+          rows.push({ target: name, index, node });
+        });
+      }
+      const attrs = (node: Element) =>
+        Object.fromEntries([...node.attributes].map((a) => [a.name, a.value]));
+      const css = (node: Element, pseudo?: string) =>
+        Object.fromEntries(
+          keys.map((k) => [k, getComputedStyle(node, pseudo).getPropertyValue(k)]),
+        );
+      const rect = (node: Element) => {
+        const r = node.getBoundingClientRect();
+        return { x: r.x, y: r.y, width: r.width, height: r.height };
+      };
+      return {
+        prefix,
+        cssVars: [
+          ...new Set(
+            [...document.querySelectorAll<HTMLElement>("[data-antgo-css-var]")].map(
+              (node) => node.dataset.antgoCssVar ?? "",
+            ),
+          ),
+        ],
+        parts: rows.map(({ target, index, node }) => ({
+          target,
+          index,
+          tag: node.tagName,
+          text: node.textContent ?? "",
+          attributes: attrs(node),
+          computed: css(node),
+          before: css(node, "::before"),
+          after: css(node, "::after"),
+          rect: rect(node),
+          offset: {
+            width: node instanceof HTMLElement ? node.offsetWidth : null,
+            height: node instanceof HTMLElement ? node.offsetHeight : null,
+          },
+        })),
+        svg: [
+          ...document.querySelectorAll(
+            '#native-tabs-host svg,#native-tabs-host svg *,[role="listbox"] svg,[role="listbox"] svg *',
+          ),
+        ].map((node) => ({ tag: node.tagName, attributes: attrs(node) })),
+        geometry: {
+          host: rect(host),
+          root: rect(root),
+          viewport: { width: innerWidth, height: innerHeight },
+        },
+      };
+    },
+    { keys, native },
+  );
+}
+
+// These plain scalar fixtures changed in rc-tabs 2. Render the same original inputs
+// with the pinned React packages, leaving the historical native captures intact.
+const scalarLayout = new Set(["slot-icon-zero", "slot-closeIcon-zero", "extra-zero"]);
+const requireWeb = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
+const nativeHost = {
+  width: 600,
+  fontFamily: "Courier",
+  fontSize: 27,
+  lineHeight: 2,
+  color: "rgb(1,2,3)",
+};
+const nativeTheme = { hashed: false, cssVar: { key: "native-tabs-scope" } };
+const nativeProps = (c: Case) => ({
+  id: "native-tabs-root",
+  ...c.input.props,
+  items: c.input.items,
+});
+
+function expectedSSR(c: Case): string {
+  if (!scalarLayout.has(c.id)) return c.ssr.html;
+  const { createElement: h } = requireWeb("react");
+  const { renderToString } = requireWeb("react-dom/server");
+  const { ConfigProvider, Tabs } = requireWeb("antd");
+  return renderToString(
+    h(
+      "div",
+      { id: "native-tabs-host", style: nativeHost },
+      h(ConfigProvider, { theme: nativeTheme }, h(Tabs, nativeProps(c))),
+    ),
+  );
+}
+
+let nativeBundle: Promise<string> | undefined;
+async function currentLayout(page: Page, c: Case) {
+  expect(requireWeb("antd/package.json").version).toBe("6.7.4");
+  expect(requireWeb("@rc-component/tabs/package.json").version).toBe("2.0.0");
+  nativeBundle ??= build({
+    stdin: {
+      resolveDir: path.resolve(__dirname, "../../tools/web"),
+      contents: `
+        import React from 'react';
+        import {createRoot} from 'react-dom/client';
+        import {flushSync} from 'react-dom';
+        import {ConfigProvider,Tabs} from 'antd';
+        const h=React.createElement;
+        const root=createRoot(document.body.appendChild(document.createElement("div")));
+        globalThis.renderTabs=(props)=>flushSync(()=>root.render(
+          h("div",{id:"native-tabs-host",style:${JSON.stringify(nativeHost)}},
+            h(ConfigProvider,{theme:${JSON.stringify(nativeTheme)}},h(Tabs,props)))));
+      `,
+    },
+    bundle: true,
+    format: "iife",
+    write: false,
+    define: { "process.env.NODE_ENV": '"production"' },
+  }).then((result) => {
+    const text = result.outputFiles[0]?.text;
+    if (!text) throw Error("Missing native Tabs bundle");
+    return text;
+  });
+  const oracle = await page.context().newPage();
+  try {
+    await oracle.setViewportSize(c.input.viewport ?? { width: 1280, height: 900 });
+    await oracle.setContent("<!doctype html><html><body></body></html>");
+    await oracle.addScriptTag({ content: await nativeBundle });
+    await oracle.evaluate(
+      (props) => (window as unknown as { renderTabs: (p: unknown) => void }).renderTabs(props),
+      nativeProps(c),
+    );
+    await settle(oracle, "native-tabs-root");
+    return await measurements(oracle, Object.keys(c.expected.parts[0]?.computed ?? {}), true);
+  } finally {
+    await oracle.close();
+  }
+}
+
+let transitions: Promise<Attributes> | undefined;
+async function expectedLayout(page: Page, c: Case) {
+  if (scalarLayout.has(c.id)) return currentLayout(page, c);
+  const base = centeredByID.get(c.id)?.expected ?? c.expected;
+  if (!["card", "editable-card"].includes(c.input.props?.type ?? "")) return base;
+  // Only the card transition list changed. Measure it in React, preserving all
+  // independent theme, placement, interaction and geometry checks for each case.
+  const card = cases.find((item) => item.id === "default-card");
+  if (!card) throw Error("Missing native card fixture");
+  transitions ??= currentLayout(page, card).then(({ parts }) => {
+    const tab = parts.find((part) => part.target === "tab");
+    if (!tab) throw Error("Missing native card tab");
+    return Object.fromEntries(
+      Object.entries(tab.computed).filter(([key]) => key.startsWith("transition-")),
+    );
+  });
+  const current = await transitions;
+  return {
+    ...base,
+    parts: base.parts.map((part) =>
+      part.target === "tab" ? { ...part, computed: { ...part.computed, ...current } } : part,
+    ),
+  };
+}
+
 const cssomFixture = { tag: "@chromium-fixture" };
 for (const c of cases)
   test(`Tabs independent computed ${c.id}`, cssomFixture, async ({ page }) => {
     await page.setViewportSize(c.input.viewport ?? { width: 1280, height: 900 });
     const errors = await open(page, c.id);
     const centered = centeredByID.get(c.id),
-      wanted = centered?.expected ?? c.expected;
+      wanted = await expectedLayout(page, c);
     await settle(page, "native-tabs-root");
     if (c.input.openMore && c.moreAvailable) {
       await page.locator("#native-tabs-root-more").hover();
       await expect(page.locator('[role="listbox"]')).toBeVisible();
       await settle(page, "native-tabs-root");
     }
-    const actual = await page.locator("#native-tabs-host").evaluate(
-      (host, keys) => {
-        const root = host.firstElementChild;
-        if (!(root instanceof HTMLElement)) throw Error("Tabs root missing");
-        const prefix = root.dataset.antgoPrefix;
-        if (!prefix) throw Error("Tabs prefix missing");
-        const rows = [{ target: "root", index: 0, node: root as Element }];
-        for (const name of [
-          "nav",
-          "nav-wrap",
-          "nav-list",
-          "tab",
-          "tab-btn",
-          "tab-icon",
-          "tab-remove",
-          "tab-focus",
-          "ink-bar",
-          "body-holder",
-          "body",
-          "content",
-          "extra-content",
-          "nav-operations",
-          "nav-more",
-          "nav-add",
-          "dropdown",
-          "dropdown-menu",
-          "dropdown-menu-item",
-          "dropdown-menu-item-remove",
-        ]) {
-          const selector = `.${CSS.escape(`${prefix}-${name}`)}`;
-          const nodes = name.startsWith("dropdown")
-            ? [...document.querySelectorAll(selector)]
-            : [...root.querySelectorAll(selector)];
-          nodes.forEach((node, index) => {
-            rows.push({ target: name, index, node });
-          });
-        }
-        const attrs = (node: Element) =>
-          Object.fromEntries([...node.attributes].map((a) => [a.name, a.value]));
-        const css = (node: Element, pseudo?: string) =>
-          Object.fromEntries(
-            keys.map((k) => [k, getComputedStyle(node, pseudo).getPropertyValue(k)]),
-          );
-        const rect = (node: Element) => {
-          const r = node.getBoundingClientRect();
-          return { x: r.x, y: r.y, width: r.width, height: r.height };
-        };
-        return {
-          prefix,
-          cssVars: [
-            ...new Set(
-              [...document.querySelectorAll<HTMLElement>("[data-antgo-css-var]")].map(
-                (node) => node.dataset.antgoCssVar ?? "",
-              ),
-            ),
-          ],
-          parts: rows.map(({ target, index, node }) => ({
-            target,
-            index,
-            tag: node.tagName,
-            text: node.textContent ?? "",
-            attributes: attrs(node),
-            computed: css(node),
-            before: css(node, "::before"),
-            after: css(node, "::after"),
-            rect: rect(node),
-            offset: {
-              width: node instanceof HTMLElement ? node.offsetWidth : null,
-              height: node instanceof HTMLElement ? node.offsetHeight : null,
-            },
-          })),
-          svg: [
-            ...document.querySelectorAll(
-              '#native-tabs-host svg,#native-tabs-host svg *,[role="listbox"] svg,[role="listbox"] svg *',
-            ),
-          ].map((node) => ({ tag: node.tagName, attributes: attrs(node) })),
-          geometry: {
-            host: rect(host),
-            root: rect(root),
-            viewport: { width: innerWidth, height: innerHeight },
-          },
-        };
-      },
-      Object.keys(wanted.parts[0]?.computed ?? {}),
-    );
+    const actual = await measurements(page, Object.keys(wanted.parts[0]?.computed ?? {}));
     try {
       expect(actual.prefix, c.id).toBe(wanted.prefix);
       if (centered) {
@@ -460,7 +567,7 @@ for (let partition = 0; partition < 5; partition++)
             };
           };
           return { actual: tree(host), expected: tree(expected) };
-        }, c.ssr.html);
+        }, expectedSSR(c));
         try {
           expect(result.actual, c.id).toEqual(result.expected);
         } catch {

@@ -1,4 +1,4 @@
-// @rc-component/menu 1.5.0 的选择、展开和键盘方向规则；DOM 和模型由 Menu 自身生命周期持有。
+// @rc-component/menu 1.6.3 的选择、展开和键盘方向规则；DOM 和模型由 Menu 自身生命周期持有。
 export const OVERFLOW_KEY = "rc-menu-more";
 export type Mode = "inline" | "vertical" | "horizontal";
 export function selectKeys(

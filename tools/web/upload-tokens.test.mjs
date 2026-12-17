@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { transform } from "esbuild";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const { prepareComponentToken: original } = require("antd/lib/upload/style"),
   { theme } = require("antd"),
   source = await readFile(

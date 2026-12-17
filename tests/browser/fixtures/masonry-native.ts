@@ -51,10 +51,11 @@ function View({profile}){
  const[alive,setAlive]=React.useState(true),[revision,setRevision]=React.useState(0);
  const items=React.useMemo(()=>profile==='renderer'?baseItems(profile):childrenItems(profile),[profile]);
  const provider={locale:zhCN,theme:{hashed:false,cssVar:{prefix:'ant',key:'masonry-audit'}},masonry:{classNames:{root:'provider-masonry',item:'provider-masonry-item'},styles:{root:{letterSpacing:'0.2px'},item:{color:'rgb(45, 60, 75)'}}}};
- if(profile==='responsive')provider.direction='rtl';
+ if(profile==='responsive'){provider.direction='rtl';if(revision)provider.theme.token={screenXL:1500};}
  const props={className:'masonry-audit-'+profile,rootClassName:'caller-masonry-root',classNames:{item:'local-masonry-item'},styles:{item:{fontWeight:400}},style:{width:'600px',maxWidth:'100%'},fresh:true,columns:profile==='responsive'?{xs:1,sm:2,md:3,xl:4}:profile==='renderer'?{xs:1,sm:2,md:3}:3,gutter:profile==='responsive'?[{xs:8,md:16},{xs:10,md:20}]:[12,16],items,onLayoutChange:items=>recordLayout(profile,items)};
  if(profile==='renderer')props.itemRender=info=>{renders.push({key:info.key,index:info.index,column:info.column});return h(Tile,{key:info.key,info,profile});};
  const root=alive?h(Masonry,props):h('div',{id:'masonry-renderer-removed'},'Removed');
+ if(profile==='responsive')return h(ConfigProvider,provider,root,h(Button,{id:'masonry-screen-xl',type:'primary',onClick:()=>setRevision(1)},'XL 1500px'));
  if(profile!=='renderer')return h(ConfigProvider,provider,root);
  return h(ConfigProvider,provider,h('div',{id:'masonry-renderer-parent'},alive?h('div',{id:'masonry-renderer-render',style:{display:'contents'}},root):root),h(Button,{id:'masonry-renderer-sibling',onClick:()=>setRevision(1)},'Update sibling'),h('div',{id:'masonry-renderer-sibling-region'},h('div',{id:'masonry-renderer-revision'},String(revision))),h(Button,{id:'masonry-renderer-remove',onClick:()=>setAlive(false)},'Remove'));
 }

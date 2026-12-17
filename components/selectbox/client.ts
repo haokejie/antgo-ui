@@ -101,6 +101,7 @@ import {
   type LabeledValue,
   type Option,
   type OptionValue,
+  optionAccessibility,
   updateValueCache,
 } from "./data";
 import {
@@ -129,9 +130,10 @@ import {
 import { type RenderSlot, renderedContent, renderSlot } from "./rendered";
 import { mountRootWidth, projectRootWidth } from "./root-width";
 import { resolveSearchOptions, splitSearchTokens } from "./search";
-import { slotDefined, slotTruthy, slotValue } from "./slots";
+import { slotDefined, slotRenderable, slotValue } from "./slots";
+import { suffixKey } from "./suffix";
 
-// Input/open/value transitions follow @rc-component/select 1.10.1 BaseSelect,
+// Input/open/value transitions follow @rc-component/select 1.12.1 BaseSelect,
 // SelectInput and OptionList. Measurement and scrolling follow virtual-list
 // 1.6.0; nonce rules replace its per-element inline presentation.
 const parts = [
@@ -149,7 +151,7 @@ const parts = [
   "popup.list",
   "popup.listItem",
 ];
-const slotKeys = [
+const fixedSlotKeys = [
   "down",
   "prefix",
   "suffix",
@@ -162,7 +164,7 @@ const slotKeys = [
   "rest",
   "placeholder",
 ];
-// Ant Design 6.6.7 select/mergedBuiltinPlacements overrides SelectTrigger's
+// Ant Design 6.7.4 select/mergedBuiltinPlacements overrides SelectTrigger's
 // rc defaults. Its default popupOverflow is visible, with dynamic insets.
 const selectPlacements: Record<string, TooltipAlign> = {};
 const placementName = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
@@ -220,6 +222,11 @@ function read(root: HTMLElement, context: ComponentContext) {
   )
     throw Error("selectbox: invalid tag count");
   declarations(c.popupStyle);
+  if (c.suffixConditions && c.providerSuffixConditions)
+    throw Error("selectbox: suffix has multiple owners");
+  const conditions = c.suffixConditions ?? c.providerSuffixConditions ?? [];
+  for (const condition of conditions) validateExpression(condition, false);
+  const slotKeys = [...fixedSlotKeys, ...conditions.map((_, index) => `suffix-case-${index}`)];
   if (
     Object.keys(c.presentation).length !== slotKeys.length ||
     Object.keys(c.presentation).some((key) => !slotKeys.includes(key))
@@ -266,7 +273,9 @@ function read(root: HTMLElement, context: ComponentContext) {
       ? ["borderless"]
       : variants;
   const statuses =
-    !c.status && root.hasAttribute("data-antgo-field-status")
+    !c.status &&
+    !root.hasAttribute("data-antgo-status-explicit") &&
+    root.hasAttribute("data-antgo-field-status")
       ? ["", "success", "warning", "error", "validating"]
       : [c.status];
   const disabledKeys = !c.disabled && c.disabledWhen ? [false, true] : [c.disabled];
@@ -698,7 +707,9 @@ const mountSelect: Mount = (root, context) =>
       c.ownsPresentationContent ||
       c.filterExpr ||
       c.filterSort ||
-      c.tokenSeparatorExpr
+      c.tokenSeparatorExpr ||
+      c.suffixConditions ||
+      c.providerSuffixConditions
     );
     const atomicContent = () => preparedAtomicContent || hasSelectParent(root);
     let suffix = initialSuffix ?? undefined;
@@ -1002,6 +1013,9 @@ const mountSelect: Mount = (root, context) =>
       { content: HTMLDivElement; mark?: HTMLSpanElement }
     >();
     const accessibleRows = new Map<number, HTMLDivElement>();
+    let accessibleSource: FlatOption[] | undefined;
+    let accessibleInfo: ReturnType<typeof optionAccessibility>;
+    const accessibleGroups = new WeakMap<FlatOption, HTMLDivElement>();
     let emptyOption: HTMLDivElement | undefined;
     const optionResize = new ResizeObserver(() => schedule());
     owner.cleanup(() => optionResize.disconnect());
@@ -1092,10 +1106,12 @@ const mountSelect: Mount = (root, context) =>
         return (
           !frame.emptyOptions ||
           frame.notFoundContent === undefined ||
-          Boolean(frame.notFoundContent)
+          (frame.notFoundContent !== null &&
+            frame.notFoundContent !== false &&
+            frame.notFoundContent !== "")
         );
       }
-      return !!displayOptions.length || slotTruthy(c.presentation.empty);
+      return !!displayOptions.length || slotRenderable(c.presentation.empty);
     };
     const motionName = c.animation
       ? `${prefix}-dropdown-${c.animation}`
@@ -1167,7 +1183,6 @@ const mountSelect: Mount = (root, context) =>
           rtl && `${familyPrefix}-dropdown-rtl`,
           c.rootClass,
           cascader && `${prefix}-css-var`,
-          !cascader && semantic.classNames.root,
         ];
         const tail = [
           !cascader && namespace.key,
@@ -1848,6 +1863,7 @@ const mountSelect: Mount = (root, context) =>
       }
       attribute(clear, "hidden", null);
       attribute(clear, "aria-label", c.clearLabel);
+      attribute(clear, "tabindex", c.clearTabIndex === undefined ? null : String(c.clearTabIndex));
       const label = {
         target: clear,
         label: slotValue(c.presentation.clear),
@@ -1929,7 +1945,7 @@ const mountSelect: Mount = (root, context) =>
         if (!fillLabel(label)) prepared.text(label.target, text(label.label));
     };
     const paintAffixes = () => {
-      if (slotTruthy(c.presentation.prefix)) {
+      if (slotRenderable(c.presentation.prefix)) {
         if (!affixPrefix) {
           affixPrefix = document.createElement("div");
           affixPrefix.dataset.antgoPart = "select-prefix";
@@ -1944,7 +1960,23 @@ const mountSelect: Mount = (root, context) =>
         affixPrefix?.remove();
         affixPrefix = undefined;
       }
-      const hasSuffix = c.hasFeedback || !(c.presentation.suffix?.kind === "null" && !c.showArrow);
+      const conditions = c.suffixConditions ?? c.providerSuffixConditions;
+      let key = "suffix";
+      if (conditions || !slotDefined(c.presentation.suffix)) {
+        key = suffixKey(conditions ?? [], !c.suffixConditions, {
+          open: visible(),
+          focused: root.classList.contains(`${prefix}-focused`),
+          showSearch: c.searchEnabled,
+          searchValue: combobox ? comboSearch(labels[0]?.value) : search,
+          loading: loading(),
+        });
+      }
+      const suffixSlot = c.presentation[key];
+      const hasSuffix =
+        c.hasFeedback ||
+        c.forceArrow === true ||
+        !slotDefined(suffixSlot) ||
+        slotRenderable(suffixSlot);
       root.classList.toggle(`${prefix}-show-arrow`, hasSuffix);
       root.classList.toggle(`${prefix}-loading`, loading());
       if (c.optionsSource) {
@@ -1973,18 +2005,9 @@ const mountSelect: Mount = (root, context) =>
       let label: unknown;
       let kind = "empty";
       if (c.showArrow) {
-        if (slotDefined(c.presentation.suffix)) {
-          label = slotValue(c.presentation.suffix);
+        if (slotDefined(suffixSlot)) {
+          label = slotValue(suffixSlot);
           kind = "custom";
-        } else if (loading()) {
-          label = slotValue(c.presentation.loading);
-          kind = "loading";
-        } else if (visible() && c.searchEnabled) {
-          label = slotValue(c.presentation.search);
-          kind = "search";
-        } else if (slotDefined(c.presentation.down)) {
-          label = slotValue(c.presentation.down);
-          kind = "context-down";
         } else kind = "down";
       }
       if (kind === "down") {
@@ -2704,7 +2727,7 @@ const mountSelect: Mount = (root, context) =>
             ? { render: optionSlot(row, index) }
             : {}),
         });
-        if (!slotTruthy(c.presentation.selected) || isSelected) {
+        if (!slotRenderable(c.presentation.selected) || isSelected) {
           if (!view.mark) {
             const mark = document.createElement("span");
             mark.className = `${prefix}-item-option-state`;
@@ -2903,11 +2926,16 @@ const mountSelect: Mount = (root, context) =>
       virtualCSS = `${popupSelector} [data-antgo-select-accessible]{height:0;width:0;overflow:hidden}${popupSelector} [data-antgo-select-list]{position:relative}${popupSelector} [data-antgo-select-window]{${holderCSS};${dragging ? "pointer-events:none;" : ""}}${popupSelector} [data-antgo-select-spacer]{${inVirtual ? `height:${scrollHeight}px;position:relative;overflow:hidden` : ""}}${popupSelector} [data-antgo-select-items]{display:flex;flex-direction:column;${inVirtual ? `transform:translateY(${range.offset ?? 0}px);position:absolute;top:0;left:0;right:0` : ""}}`;
       flushStyle();
       if (accessible) {
+        if (flattened !== accessibleSource) {
+          accessibleInfo = optionAccessibility(flattened);
+          accessibleSource = flattened;
+        }
         const rendered: HTMLElement[] = [];
         const retained = new Set<number>();
+        const grouped = new Map<HTMLDivElement, HTMLDivElement[]>();
         for (const index of [active - 1, active, active + 1]) {
           const row = flattened[index];
-          if (!row) continue;
+          if (!row || row.group) continue;
           let node = accessibleRows.get(index);
           if (!node) {
             node = document.createElement("div");
@@ -2916,8 +2944,15 @@ const mountSelect: Mount = (root, context) =>
           retained.add(index);
           const literalValue = row.data.value as OptionValue;
           const attrs = optionAttributes(row.data, fields, true);
-          if (typeof row.label === "string" && !row.group && !Object.hasOwn(row.data, "aria-label"))
-            attrs["aria-label"] = row.label;
+          if (
+            (typeof row.label === "string" || typeof row.label === "number") &&
+            !Object.hasOwn(row.data, "aria-label")
+          )
+            attrs["aria-label"] = String(row.label);
+          if (!Object.hasOwn(row.data, "aria-setsize"))
+            attrs["aria-setsize"] = String(accessibleInfo.size);
+          if (!Object.hasOwn(row.data, "aria-posinset"))
+            attrs["aria-posinset"] = String(accessibleInfo.positions[index]);
           applyOptionAttributes(node, attrs);
           attribute(node, "id", `${input.id}_list_${index}`);
           attribute(
@@ -2925,7 +2960,7 @@ const mountSelect: Mount = (root, context) =>
             "data-antgo-select-accessible-value",
             JSON.stringify(literalValue) ?? null,
           );
-          attribute(node, "role", row.group ? "presentation" : "option");
+          attribute(node, "role", "option");
           attribute(node, "aria-selected", String(ariaSelected(literalValue)));
           attribute(
             node,
@@ -2935,8 +2970,31 @@ const mountSelect: Mount = (root, context) =>
               : String(row.data.disabled),
           );
           textContent(node, text(literalValue));
-          rendered.push(node);
+          const group = accessibleInfo.groups[index];
+          if (!group) rendered.push(node);
+          else {
+            let wrapper = accessibleGroups.get(group);
+            if (!wrapper) {
+              wrapper = document.createElement("div");
+              wrapper.setAttribute("role", "group");
+              accessibleGroups.set(group, wrapper);
+            }
+            const title = group.data.title ?? group.label;
+            attribute(
+              wrapper,
+              "aria-label",
+              typeof title === "string" || typeof title === "number" ? String(title) : null,
+            );
+            let children = grouped.get(wrapper);
+            if (!children) {
+              children = [];
+              grouped.set(wrapper, children);
+              rendered.push(wrapper);
+            }
+            children.push(node);
+          }
         }
+        for (const [wrapper, children] of grouped) reconcileChildren(wrapper, children);
         reconcileChildren(accessible, rendered);
         for (const index of accessibleRows.keys())
           if (!retained.has(index)) accessibleRows.delete(index);
@@ -3240,7 +3298,9 @@ const mountSelect: Mount = (root, context) =>
             baseOnly ? (c.baseSelectComponent as "cascader" | "treeSelect") : "select",
             context.parentOf,
           );
-          const status = c.status || root.dataset.antgoFieldStatus || "";
+          const status = root.hasAttribute("data-antgo-status-explicit")
+            ? c.status
+            : c.status || root.dataset.antgoFieldStatus || "";
           const next = c.semantics.find(
             (state) => state.key === `${disabled}:${variant}:${status}`,
           );
@@ -3419,7 +3479,10 @@ const mountSelect: Mount = (root, context) =>
           document.activeElement &&
           logicalContains(root, document.activeElement)
         ) {
-          optionsLocked = false;
+          update(() => {
+            optionsLocked = false;
+            closeInside = false;
+          });
           return;
         }
         update(() => commitOpen(false));

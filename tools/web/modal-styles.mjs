@@ -9,7 +9,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 assert.equal(require("@rc-component/dialog/package.json").version, "1.10.0");
 const portal = require("@rc-component/portal/lib/Portal"),
   nativePortal = portal.default;
@@ -271,7 +271,7 @@ try {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   target = path.join(root, "internal/schema/modalstyles/rules.json");
 const data = `${JSON.stringify(
-  { source: "antd@6.6.7 dc3a92dc components/modal/style/{index,confirm}", ...source },
+  { source: "antd@6.7.4 f7d669e0 components/modal/style/{index,confirm}", ...source },
   null,
   2,
 )}\n`;

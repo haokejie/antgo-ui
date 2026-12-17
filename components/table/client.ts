@@ -646,6 +646,8 @@ export const mount: Mount = (root, context) =>
             c.expandable?.onExpand,
             json({ expanded: event.expanded, record: computedValue(event.row.record) }),
           );
+        else if (event.type === "expandAll")
+          emit("expandAll", c.expandable?.onExpandAll, event.expanded);
         else if (event.type === "expandedRowsChange") {
           const source = c.expandable;
           if (source?.binding)
@@ -681,7 +683,11 @@ export const mount: Mount = (root, context) =>
           emit(
             "paginationChange",
             p?.onChange,
-            json({ current: event.current, pageSize: event.pageSize }),
+            json({
+              current: event.current,
+              pageSize: event.pageSize,
+              recommendPage: event.recommendPage,
+            }),
           );
         } else if (event.type === "selectionChange") {
           const s = c.selection;
@@ -1535,6 +1541,21 @@ export const mount: Mount = (root, context) =>
       }
     }
     function paintHeaders(p: Plan) {
+      const all = p.expansion.all;
+      if (all)
+        for (const node of root.querySelectorAll<HTMLElement>("[data-antgo-table-expand-all]")) {
+          if (node.closest('[data-antgo-component="table"]') !== root) continue;
+          const tag = all.expandable ? "button" : "span";
+          const control = node.localName === tag ? node : document.createElement(tag);
+          control.dataset.antgoTableExpandAll = "";
+          control.className = all.classNames.join(" ");
+          if (control instanceof HTMLButtonElement) {
+            control.type = "button";
+            control.setAttribute("aria-label", all.ariaLabel);
+            control.setAttribute("aria-expanded", String(all.ariaExpanded));
+          }
+          if (control !== node) node.replaceWith(control);
+        }
       for (const node of root.querySelectorAll<HTMLElement>("[data-antgo-table-header]")) {
         if (node.closest('[data-antgo-component="table"]') !== root) continue;
         const key = node.dataset.antgoTableHeader as string,
@@ -1636,8 +1657,15 @@ export const mount: Mount = (root, context) =>
         current: () => current().pagination.current,
         pageSize: () => current().pagination.pageSize,
         total: () => current().pagination.total,
-        change: (value, size) =>
-          run(() => perform({ type: "paginate", current: value, pageSize: size })),
+        change: (value, size, recommendPage) =>
+          run(() =>
+            perform({
+              type: "paginate",
+              current: value,
+              pageSize: size,
+              ...(recommendPage === undefined ? {} : { recommendPage }),
+            }),
+          ),
         showSizeChange: (value, size) =>
           run(() =>
             emit("showSizeChange", c.pagination?.onShowSizeChange, {
@@ -1916,6 +1944,12 @@ export const mount: Mount = (root, context) =>
       "click",
       (event) => {
         if (!(event.target instanceof Element)) return;
+        const all = event.target.closest("button[data-antgo-table-expand-all]");
+        if (all && all.closest('[data-antgo-component="table"]') === root) {
+          event.stopPropagation();
+          run(() => perform({ type: "expandAll" }));
+          return;
+        }
         const expand = event.target.closest<HTMLElement>("[data-antgo-table-expand]");
         if (expand && expand.closest('[data-antgo-component="table"]') === root) {
           event.stopPropagation();
@@ -1973,6 +2007,15 @@ export const mount: Mount = (root, context) =>
         const header = event.target.closest<HTMLElement>("[data-antgo-table-header]");
         if (!header || header.closest('[data-antgo-component="table"]') !== root) return;
         const key = header.dataset.antgoTableHeader as string;
+        if (
+          event.target instanceof HTMLElement &&
+          event.target.dataset.antgoDropdownTrigger === `${root.id}-selection-menu` &&
+          (event.key === "Enter" || event.key === " ")
+        ) {
+          event.preventDefault();
+          event.target.click();
+          return;
+        }
         if (event.keyCode === 13 && findColumn(c.columns, key)?.sorter)
           run(() => perform({ type: "sort", key }));
         emitNative(header, "keydown", event);

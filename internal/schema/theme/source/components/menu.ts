@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/menu/style/index.ts, MIT.
+// Ant Design 6.7.4 components/menu/style/index.ts, MIT.
 import { FastColor } from "@ant-design/fast-color";
 
 export const prepareComponentToken = (token) => {

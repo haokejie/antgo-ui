@@ -95,7 +95,7 @@ func renderBody[T any](ctx context.Context, p Props[T], v view, state protocol.S
 				attrs["tabindex"] = n
 			}
 		}
-		for key, name := range map[string]string{"ariaLabel": "aria-label", "ariaLabelledBy": "aria-labelledby", "ariaRequired": "aria-required"} {
+		for key, name := range map[string]string{"ariaLabel": "aria-label", "ariaLabelledBy": "aria-labelledby", "ariaDescribedBy": "aria-describedby", "ariaRequired": "aria-required"} {
 			if n := indexNumber(wire[key], i); n != nil {
 				attrs[name] = fmt.Sprint(n)
 			}

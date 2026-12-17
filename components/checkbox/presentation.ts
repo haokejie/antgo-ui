@@ -48,7 +48,18 @@ export function mountAppearance(
   const release = ownSemanticStyle(node, css);
   const states = config.semantics;
   const label = node.querySelector<HTMLElement>(':scope>[data-antgo-part="checkbox-label"]');
-  if (config.events) mountElementDOMEvents(input, root, config.events, context, controller.signal);
+  if (config.events) {
+    const hover = (listener: NonNullable<Config["events"]>[number]) =>
+      listener.type === "mouseenter" || listener.type === "mouseleave";
+    mountElementDOMEvents(node, root, config.events.filter(hover), context, controller.signal);
+    mountElementDOMEvents(
+      input,
+      root,
+      config.events.filter((listener) => !hover(listener)),
+      context,
+      controller.signal,
+    );
+  }
   const prefix = root.dataset.antgoPrefix;
   const standalone = node === root;
   return {

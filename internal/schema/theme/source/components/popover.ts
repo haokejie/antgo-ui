@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 Popover. Shared rounded-arrow authority stays in Tooltip.
+// Ant Design 6.7.4 Popover. Shared rounded-arrow authority stays in Tooltip.
 import { prepareComponentToken as tooltip } from './tooltip';
 export function prepareComponentToken(token) {
  const arrow = tooltip(token);

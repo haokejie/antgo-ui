@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const modules = path.join(root, "tools/web/node_modules"),
   directory = path.join(root, "internal/colorengine");
 for (const [name, version] of [
-  ["antd", "6.6.7"],
+  ["antd", "6.7.4"],
   ["@rc-component/color-picker", "3.1.1"],
   ["@ant-design/fast-color", "3.0.1"],
 ])

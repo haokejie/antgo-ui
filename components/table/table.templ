@@ -134,7 +134,7 @@ templ bodyRowsTemplate(v view) {
 
 templ bodyRows(v view) {
  if v.Layout.MeasureColumnWidth {
-  <tr aria-hidden="true" class={v.Prefix+"-measure-row"} data-antgo-table-measure data-antgo-table-geometry-owner={v.ID}>
+  <tr aria-hidden="true" inert class={v.Prefix+"-measure-row"} data-antgo-table-measure data-antgo-table-geometry-owner={v.ID}>
    for index,title:=range v.MeasureTitles {
     <td data-antgo-table-measure-cell={fmt.Sprint(index)} data-antgo-table-geometry-owner={v.ID}><div data-antgo-table-measure-inner data-antgo-table-geometry-owner={v.ID}>@title</div></td>
    }
@@ -281,4 +281,20 @@ templ filterTemplate(v filterView) {
    <template data-antgo-table-filter-template="empty">@v.Empty</template>
   }
  </div>
+}
+
+templ expandAllTemplate(icon expandAllIcon, body templ.Component) {
+ if icon.Expandable {
+  <button type="button" class={icon.ClassNames} aria-label={icon.AriaLabel} aria-expanded={fmt.Sprint(icon.AriaExpanded)} data-antgo-table-expand-all data-antgo-table-custom-expand?={body!=nil}>
+   if body!=nil {
+    @body
+   }
+  </button>
+ } else {
+  <span class={icon.ClassNames} data-antgo-table-expand-all>
+   if body!=nil {
+    @body
+   }
+  </span>
+ }
 }

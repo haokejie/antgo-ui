@@ -58,6 +58,9 @@ const profiles: Profile[] = [
     },
   },
   { name: "suffix-null", props: { suffixIcon: null } },
+  { name: "suffix-dynamic", props: { showSearch: true } },
+  { name: "suffix-dynamic-loading", props: { showSearch: true, loading: true } },
+  { name: "suffix-provider", props: { showSearch: true } },
   { name: "suffix-false", props: { suffixIcon: false, loading: true } },
   { name: "suffix-zero", props: { suffixIcon: 0 } },
   { name: "arrow-hidden", props: { showArrow: false } },
@@ -124,21 +127,30 @@ function node(value){
  }
  return value;
 }
+function dynamicSuffix({loading,searchValue,open,focused,showSearch}){
+ if(loading)return 'WAIT';
+ if(searchValue==='hide')return null;
+ if(searchValue)return 0;
+ if(open)return 'OPEN';
+ if(focused)return 'FOCUS';
+ if(showSearch)return 'READY';
+ return null;
+}
 function nativeProps(profile){
  const options=profile.emptyOptions?[]:names.map((value,index)=>({value,label:labels[index]}));
  if(profile.styled)Object.assign(options[0],{className:'select85-option',style:{color:'rgb(120, 32, 90)','font-weight':'600',visibility:'visible'}});
  if(profile.emptyStyle)options[0].style={};
- return {id:'select85-'+profile.name,options,defaultValue:profile.initialEmpty?undefined:profile.multiple?names:'a',mode:profile.multiple?'multiple':undefined,allowClear:true,style:{width:'320px',maxWidth:'100%'},...node(profile.props||{})};
+ return {id:'select85-'+profile.name,options,defaultValue:profile.initialEmpty?undefined:profile.multiple?names:'a',mode:profile.multiple?'multiple':undefined,allowClear:true,style:{width:'320px',maxWidth:'100%'},...node(profile.props||{}),...(profile.name.startsWith('suffix-dynamic')?{suffix:dynamicSuffix}:{})};
 }
-function view(profile){return h(ConfigProvider,{locale:zhCN,theme:{hashed:false,cssVar:{prefix:'ant',key:'select85-native'}}},h(Select,nativeProps(profile)));}
+function view(profile){return h(ConfigProvider,{locale:zhCN,select:profile.name==='suffix-provider'?{suffix:dynamicSuffix}:undefined,theme:{hashed:false,cssVar:{prefix:'ant',key:'select85-native'}}},h(Select,nativeProps(profile)));}
 `;
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
-    ["@rc-component/select", "1.10.1"],
+    ["@rc-component/select", "1.12.1"],
     ["@rc-component/overflow", "1.0.1"],
   ])
     expect(require(`${name}/package.json`).version).toBe(version);
@@ -486,6 +498,21 @@ for (const profile of profiles) {
         ).toBe(320);
       for (const target of [page, oracle]) await target.locator(`#${idOf(profile)}`).click();
       await compare(page, oracle, profile, "opened");
+      if (profile.name === "suffix-dynamic" || profile.name === "suffix-provider") {
+        for (const query of ["a", "hide", ""]) {
+          for (const target of [page, oracle])
+            await target.locator(`#${idOf(profile)}`).fill(query);
+          await compare(page, oracle, profile, `suffix-${query || "empty"}`);
+        }
+        for (const target of [page, oracle]) {
+          const input = target.locator(`#${idOf(profile)}`);
+          await input.press("Escape");
+          await expect(root(target, profile).locator(".ant-select-suffix")).toHaveText("FOCUS");
+          await input.blur();
+          await expect(root(target, profile).locator(".ant-select-suffix")).toHaveText("READY");
+        }
+        await compare(page, oracle, profile, "blurred");
+      }
       if (profile.name === "styled") {
         for (const target of [page, oracle]) {
           await expect(target.locator(".ant-select-dropdown:visible")).toHaveCSS(

@@ -1,4 +1,4 @@
-// 固定 Form/Item 样式；主体先于 Grid，fallback 子块后于 Grid 注册。
+// 固定 Form/Item 样式，主体先于 Grid 注册。
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const formPackage = JSON.parse(
   await readFile(
     path.resolve(path.dirname(require.resolve("@rc-component/form")), "../package.json"),
@@ -110,7 +110,7 @@ function extract(prefix, rootPrefix, iconPrefix, variablePrefix, hashed, state =
       text.includes(`.${prefix}-item-control{`) &&
       text.startsWith("@media screen and (-ms-high-contrast:"),
   );
-  assert.equal(fallback.length, 1, "Form.Item fallbackCmp 原子块唯一");
+  assert.equal(fallback.length, 0, "6.7.4 已移除 IE fallback 子块");
   const elements = [...html.matchAll(/<(form|section|div)\b([^>]*)>/g)].map(([, tag, attrs]) => ({
       tag,
       classes: (/class="([^"]*)"/.exec(attrs)?.[1] ?? "").split(/\s+/),
@@ -198,8 +198,7 @@ function extract(prefix, rootPrefix, iconPrefix, variablePrefix, hashed, state =
       )
       .replaceAll(`${rootPrefix}-col-`, "__ROOT_PREFIX__-col-");
   };
-  const componentCSS = normalize(css + frames[0][2]),
-    fallbackCSS = normalize(fallback[0][2]);
+  const componentCSS = normalize(css + frames[0][2]);
   for (const part of [
     "item",
     "item-row",
@@ -221,7 +220,7 @@ function extract(prefix, rootPrefix, iconPrefix, variablePrefix, hashed, state =
   assert.ok(componentCSS.includes("--__ROOT_VARIABLE_PREFIX__-form-item-label-margin"));
   assert.ok(componentCSS.includes(`@keyframes ${hash ? "__KEYFRAME_PREFIX__" : ""}antZoomIn`));
   assert.equal(componentCSS.includes("loadingCircle"), false, "共享 icon motion 不复制进 Form");
-  return { component: componentCSS, fallback: fallbackCSS };
+  return { component: componentCSS };
 }
 
 const target = fileURLToPath(
@@ -230,7 +229,7 @@ const target = fileURLToPath(
   dottedOnly = process.argv.includes("--dotted-root-only"),
   previous = dottedOnly ? JSON.parse(await readFile(target, "utf8")) : undefined,
   source = dottedOnly
-    ? { component: previous.component, fallback: previous.fallback }
+    ? { component: previous.component }
     : extract("ant-form", "ant", "anticon", "ant", true);
 if (!dottedOnly) {
   for (const state of [
@@ -265,12 +264,12 @@ assert.deepEqual(
   source,
   "带点 rootPrefix 的私有变量去点，Grid selector 保留原前缀",
 );
-const data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647 components/form/style/index.ts + explain.ts + fallbackCmp.ts + antZoomIn", ...source }, null, 2)}\n`;
+const data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/form/style/index.ts + explain.ts + antZoomIn", ...source }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);
 } else if (!process.argv.includes("--source-only"))
   assert.equal(await readFile(target, "utf8"), data, "Form 原结构样式漂移");
 console.log(
-  `Form CSS ${Buffer.byteLength(source.component)}B + fallback ${Buffer.byteLength(source.fallback)}B；${dottedOnly ? "1 个带点 rootPrefix" : "9 个实际 public"} SSR 向量通过`,
+  `Form CSS ${Buffer.byteLength(source.component)}B；${dottedOnly ? "1 个带点 rootPrefix" : "9 个实际 public"} SSR 向量通过`,
 );

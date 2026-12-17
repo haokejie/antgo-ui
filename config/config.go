@@ -104,16 +104,19 @@ type FloatButtonConfig = configuration.FloatButtonConfig
 type FloatButtonGroupConfig = configuration.FloatButtonGroupConfig
 
 type Resolved struct {
-	Affix             *LayoutConfig
-	TargetContainer   container.Ref
-	CSSVar            theme.CSSVarResolved
-	PrefixCls         string
-	IconPrefixCls     string
-	ComponentSize     Size
-	ComponentDisabled bool
-	Variant           Variant
-	Select            *SelectConfig
-	Virtual           option.Value[bool]
+	DividerVariant                string
+	StepsVariant, TimelineVariant Variant
+	Affix                         *LayoutConfig
+	TargetContainer               container.Ref
+	CSSVar                        theme.CSSVarResolved
+	PrefixCls                     string
+	IconPrefixCls                 string
+	ComponentSize                 Size
+	ComponentDisabled             bool
+	Variant                       Variant
+	AutoComplete                  *AutoCompleteConfig
+	Select                        *SelectConfig
+	Virtual                       option.Value[bool]
 	// PopupOverflow selects the clipping area for Select-family popups (viewport or scroll).
 	PopupOverflow         string
 	PopupMatchSelectWidth any
@@ -277,6 +280,17 @@ func CurrentConfig(ctx context.Context) (Resolved, error) {
 	if settings.PopupContainer != nil {
 		popupContainer = *settings.PopupContainer
 	}
+	var dividerVariant string
+	var stepsVariant, timelineVariant Variant
+	if settings.DividerVariant != nil {
+		dividerVariant = *settings.DividerVariant
+	}
+	if settings.StepsVariant != nil {
+		stepsVariant = Variant(*settings.StepsVariant)
+	}
+	if settings.TimelineVariant != nil {
+		timelineVariant = Variant(*settings.TimelineVariant)
+	}
 	variant := Variant("")
 	if settings.Variant != nil {
 		variant = Variant(*settings.Variant)
@@ -322,6 +336,10 @@ func CurrentConfig(ctx context.Context) (Resolved, error) {
 		return Resolved{}, err
 	}
 	transferDefaults, err := configuration.DecodeTransfer(settings.Transfer)
+	if err != nil {
+		return Resolved{}, err
+	}
+	autoCompleteDefaults, err := configuration.DecodeAutoComplete(settings.AutoComplete)
 	if err != nil {
 		return Resolved{}, err
 	}
@@ -381,7 +399,7 @@ func CurrentConfig(ctx context.Context) (Resolved, error) {
 	if err != nil {
 		return Resolved{}, err
 	}
-	return Resolved{Upload: uploadDefaults, App: configuration.DecodeApp(settings.App), Virtual: virtual, PopupMatchSelectWidth: popupWidth, Select: selectDefaults, Affix: decodeLayout(settings.Affix), TargetContainer: targetContainer, OTP: otp, TextArea: textArea, InputPassword: inputPassword, Variant: variant, Input: input, InputNumber: inputNumber, InputSearch: inputSearch, Button: button, PopupContainer: popupContainer, PopupOverflow: popupOverflow, CSSVar: theme.CSSVarResolved{Prefix: namespace.Prefix, Key: namespace.Key}, PrefixCls: settings.PrefixCls, IconPrefixCls: settings.IconPrefixCls, ComponentSize: Size(settings.Size), ComponentDisabled: settings.Disabled, Direction: Direction(settings.Direction), Locale: language, Form: form, Switch: semanticstyles.Decode(settings.Switch), Divider: semanticstyles.Decode(settings.Divider), Skeleton: semanticstyles.Decode(settings.Skeleton), Result: semanticstyles.Decode(settings.Result), Descriptions: semanticstyles.Decode(settings.Descriptions), Segmented: semanticstyles.Decode(settings.Segmented), Slider: semanticstyles.Decode(settings.Slider), Tree: semanticstyles.Decode(settings.Tree), Masonry: semanticstyles.Decode(settings.Masonry), Listy: semanticstyles.Decode(settings.Listy), Typography: semanticstyles.Decode(settings.Typography), Image: imageDefaults, Notification: notificationDefaults, Message: semanticstyles.Decode(settings.Message), Carousel: decodeLayout(settings.Carousel), Tour: tourDefaults, Calendar: semanticstyles.Decode(settings.Calendar), DatePicker: datePickerDefaults, TimePicker: timePickerDefaults, RangePicker: rangePickerDefaults, Mentions: mentionsDefaults, Transfer: transferDefaults, Table: tableDefaults, ColorPicker: configuration.DecodeColorPicker(settings.ColorPicker), Cascader: cascaderDefaults, TreeSelect: treeSelectDefaults, List: configuration.DecodeList(settings.List), Drawer: drawer, Modal: modal, Pagination: configuration.DecodePagination(settings.Pagination), Splitter: semanticstyles.Decode(settings.Splitter), Steps: semanticstyles.Decode(settings.Steps), Timeline: semanticstyles.Decode(settings.Timeline), Statistic: semanticstyles.Decode(settings.Statistic), QRCode: semanticstyles.Decode(settings.Qrcode), Watermark: semanticstyles.Decode(settings.Watermark), BorderBeam: semanticstyles.Decode(settings.BorderBeam), Breadcrumb: breadcrumb, Dropdown: semanticstyles.Decode(settings.Dropdown), Anchor: semanticstyles.Decode(settings.Anchor), Rate: semanticstyles.Decode(settings.Rate), Menu: menu, Collapse: collapse, FloatButton: floatButton, FloatButtonGroup: floatButtonGroup, Progress: semanticstyles.Decode(settings.Progress), Checkbox: semanticstyles.Decode(settings.Checkbox), Radio: semanticstyles.Decode(settings.Radio), Badge: semanticstyles.Decode(settings.Badge), Ribbon: semanticstyles.Decode(settings.Ribbon), Tooltip: configuration.DecodeTooltip(settings.Tooltip), Popover: configuration.DecodePopover(settings.Popover), Popconfirm: configuration.DecodePopconfirm(settings.Popconfirm), Spin: spin, Tag: tag, Alert: alert, Flex: decodeFlex(settings.Flex), Empty: empty, Space: space, Layout: decodeLayout(settings.Layout), Avatar: decodeAvatar(settings.Avatar), Card: decodeCard(settings.Card), CardMeta: semanticstyles.Decode(settings.CardMeta), Tabs: tabs, Wave: waveConfig, Warning: decodeWarning(settings.Warning)}, nil
+	return Resolved{DividerVariant: dividerVariant, StepsVariant: stepsVariant, TimelineVariant: timelineVariant, Upload: uploadDefaults, App: configuration.DecodeApp(settings.App), Virtual: virtual, PopupMatchSelectWidth: popupWidth, AutoComplete: autoCompleteDefaults, Select: selectDefaults, Affix: decodeLayout(settings.Affix), TargetContainer: targetContainer, OTP: otp, TextArea: textArea, InputPassword: inputPassword, Variant: variant, Input: input, InputNumber: inputNumber, InputSearch: inputSearch, Button: button, PopupContainer: popupContainer, PopupOverflow: popupOverflow, CSSVar: theme.CSSVarResolved{Prefix: namespace.Prefix, Key: namespace.Key}, PrefixCls: settings.PrefixCls, IconPrefixCls: settings.IconPrefixCls, ComponentSize: Size(settings.Size), ComponentDisabled: settings.Disabled, Direction: Direction(settings.Direction), Locale: language, Form: form, Switch: semanticstyles.Decode(settings.Switch), Divider: semanticstyles.Decode(settings.Divider), Skeleton: semanticstyles.Decode(settings.Skeleton), Result: semanticstyles.Decode(settings.Result), Descriptions: semanticstyles.Decode(settings.Descriptions), Segmented: semanticstyles.Decode(settings.Segmented), Slider: semanticstyles.Decode(settings.Slider), Tree: semanticstyles.Decode(settings.Tree), Masonry: semanticstyles.Decode(settings.Masonry), Listy: semanticstyles.Decode(settings.Listy), Typography: semanticstyles.Decode(settings.Typography), Image: imageDefaults, Notification: notificationDefaults, Message: semanticstyles.Decode(settings.Message), Carousel: decodeLayout(settings.Carousel), Tour: tourDefaults, Calendar: semanticstyles.Decode(settings.Calendar), DatePicker: datePickerDefaults, TimePicker: timePickerDefaults, RangePicker: rangePickerDefaults, Mentions: mentionsDefaults, Transfer: transferDefaults, Table: tableDefaults, ColorPicker: configuration.DecodeColorPicker(settings.ColorPicker), Cascader: cascaderDefaults, TreeSelect: treeSelectDefaults, List: configuration.DecodeList(settings.List), Drawer: drawer, Modal: modal, Pagination: configuration.DecodePagination(settings.Pagination), Splitter: semanticstyles.Decode(settings.Splitter), Steps: semanticstyles.Decode(settings.Steps), Timeline: semanticstyles.Decode(settings.Timeline), Statistic: semanticstyles.Decode(settings.Statistic), QRCode: semanticstyles.Decode(settings.Qrcode), Watermark: semanticstyles.Decode(settings.Watermark), BorderBeam: semanticstyles.Decode(settings.BorderBeam), Breadcrumb: breadcrumb, Dropdown: semanticstyles.Decode(settings.Dropdown), Anchor: semanticstyles.Decode(settings.Anchor), Rate: semanticstyles.Decode(settings.Rate), Menu: menu, Collapse: collapse, FloatButton: floatButton, FloatButtonGroup: floatButtonGroup, Progress: semanticstyles.Decode(settings.Progress), Checkbox: semanticstyles.Decode(settings.Checkbox), Radio: semanticstyles.Decode(settings.Radio), Badge: semanticstyles.Decode(settings.Badge), Ribbon: semanticstyles.Decode(settings.Ribbon), Tooltip: configuration.DecodeTooltip(settings.Tooltip), Popover: configuration.DecodePopover(settings.Popover), Popconfirm: configuration.DecodePopconfirm(settings.Popconfirm), Spin: spin, Tag: tag, Alert: alert, Flex: decodeFlex(settings.Flex), Empty: empty, Space: space, Layout: decodeLayout(settings.Layout), Avatar: decodeAvatar(settings.Avatar), Card: decodeCard(settings.Card), CardMeta: semanticstyles.Decode(settings.CardMeta), Tabs: tabs, Wave: waveConfig, Warning: decodeWarning(settings.Warning)}, nil
 }
 func Prefix(ctx context.Context, suffix, custom string) (string, error) {
 	settings, err := configuration.CurrentSettings(ctx)

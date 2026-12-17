@@ -19,18 +19,21 @@ import (
 )
 
 type Props struct {
-	Affix             *LayoutConfig
-	TargetContainer   container.Ref
-	ID                string
-	Key               key.Value
-	Theme             *theme.Config
-	PrefixCls         string
-	IconPrefixCls     string
-	ComponentSize     Size
-	ComponentDisabled option.Value[bool]
-	Variant           variantcontext.Variant
-	Select            *SelectConfig
-	Virtual           option.Value[bool]
+	DividerVariant                string
+	StepsVariant, TimelineVariant variantcontext.Variant
+	Affix                         *LayoutConfig
+	TargetContainer               container.Ref
+	ID                            string
+	Key                           key.Value
+	Theme                         *theme.Config
+	PrefixCls                     string
+	IconPrefixCls                 string
+	ComponentSize                 Size
+	ComponentDisabled             option.Value[bool]
+	Variant                       variantcontext.Variant
+	AutoComplete                  *AutoCompleteConfig
+	Select                        *SelectConfig
+	Virtual                       option.Value[bool]
 	// RenderEmpty supplies named empty content, with "*" as the default entry.
 	RenderEmpty map[string]content.Node
 	// PopupOverflow selects the clipping area for Select-family popups (viewport or scroll).
@@ -270,9 +273,24 @@ func EncodeProps(props Props) (protocol.ConfigSpec, error) {
 		}
 		preferences.RenderEmpty = &entries
 	}
+	if props.DividerVariant != "" {
+		v := props.DividerVariant
+		preferences.DividerVariant = &v
+	}
+	if props.StepsVariant != "" {
+		v := string(props.StepsVariant)
+		preferences.StepsVariant = &v
+	}
+	if props.TimelineVariant != "" {
+		v := string(props.TimelineVariant)
+		preferences.TimelineVariant = &v
+	}
 	if props.Variant != "" {
 		v := string(props.Variant)
 		preferences.Variant = &v
+	}
+	if settingsErr == nil {
+		preferences.AutoComplete, settingsErr = EncodeAutoComplete(props.AutoComplete)
 	}
 	if settingsErr == nil {
 		preferences.Select, settingsErr = EncodeSelect(props.Select)

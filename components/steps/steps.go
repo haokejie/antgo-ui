@@ -20,6 +20,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/stepseval"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
 	"github.com/haokejie/antgo-ui/internal/themestyle"
+	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -236,10 +237,11 @@ func New(props Props, _ ...templ.Component) templ.Component {
 				return err
 			}
 		}
-		variant := p.Variant
-		if variant == "" {
-			variant = config.Filled
+		if p.Variant == "" {
+			value, _ := variantcontext.Supported(ctx, string(settings.StepsVariant), settings.Variant, "filled", "outlined")
+			p.Variant = config.Variant(value)
 		}
+		variant := p.Variant
 		ordinary := semantic.Style{privateVariable(settings.PrefixCls, "items-offset"): themeengine.NumberString(p.Offset)}
 		states := []protocol.SemanticState{}
 		seen := map[string]bool{}
@@ -298,7 +300,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			if err != nil {
 				return err
 			}
-			wireItems[i] = protocol.StepsItem{Key: key, Disabled: item.Disabled, IconTruthy: item.Icon.Truthy(), ContentTruthy: itemContent(item).Truthy(), OnClick: click, Events: listeners}
+			wireItems[i] = protocol.StepsItem{Key: key, Disabled: item.Disabled, IconRenderable: item.Icon.Renderable(), ContentTruthy: itemContent(item).Truthy(), OnClick: click, Events: listeners}
 		}
 		base := templ.Classes(prefix, prefix+"-"+plan.Orientation, prefix+"-title-"+plan.TitlePlacement, defaults.Class, prefix+"-"+string(variant), templ.KV(prefix+"-"+plan.Type, plan.Type != "" && plan.Type != string(Dot)), templ.KV(prefix+"-dot", plan.Type == string(Dot) || plan.Type == string(Inline)), templ.KV(prefix+"-rtl", settings.Direction == config.RTL), templ.KV(prefix+"-ellipsis", p.Ellipsis), templ.KV(prefix+"-max-count", plan.CanApplyMaxCount), templ.KV(prefix+"-with-progress", plan.Percent != nil), templ.KV(prefix+"-small", size == config.Small), p.Class, p.RootClass).String()
 		v := view{ID: id, Prefix: prefix, RootPrefix: settings.PrefixCls, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(p.ID, p.Key), BaseClass: base, CallerClass: templ.Classes(defaults.Class, p.Class, p.RootClass).String(), RootTag: frame.RootTag, ItemTag: frame.ItemTag, Component: frame.Component, Type: plan.Type, Orientation: plan.Orientation, TitlePlacement: plan.TitlePlacement, Attrs: p.Attrs, Semantics: states[0], SemanticStates: states, Percent: plan.Percent, Items: make([]itemView, len(p.Items)+2), RailFollowPrevStatus: frame.RailFollowPrevStatus}

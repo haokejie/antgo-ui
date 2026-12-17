@@ -46,7 +46,7 @@ func clone[T any](p Props[T]) Props[T] {
 	if v, ok := p.TabIndex.([]float64); ok {
 		p.TabIndex = slices.Clone(v)
 	}
-	for _, target := range []*any{&p.AriaLabelForHandle, &p.AriaLabelledByForHandle} {
+	for _, target := range []*any{&p.AriaLabelForHandle, &p.AriaLabelledByForHandle, &p.AriaDescribedByForHandle} {
 		if v, ok := (*target).([]string); ok {
 			*target = slices.Clone(v)
 		}

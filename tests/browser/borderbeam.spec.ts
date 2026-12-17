@@ -7,13 +7,13 @@ type AuditWindow = Window & {
   borderErrors: { runtime: string[]; csp: string[] };
   borderOracle: {
     mount(profile: Profile, css: Record<string, string>): void;
-    change(version: "update" | "retarget" | "remove" | "prefix"): void;
+    change(version: "update" | "recolor" | "retarget" | "remove" | "prefix"): void;
   };
 };
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   bundle ??= build({
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),
@@ -23,12 +23,14 @@ const h=React.createElement;let root,setVersion;
 const provider={borderBeam:{className:'beam-provider',style:{opacity:0.6,padding:'2px'}},theme:{hashed:false,cssVar:{prefix:'ant',key:'border-audit'},components:{BorderBeam:{lineWidth:3,colorPrimary:'#722ed1',colorPrimaryHover:'#9254de'}}}};
 const host=(name,tag,border)=>h(tag,{id:'border-host-'+name,style:{...(name==='static'?{}:{position:'relative'}),width:'260px',height:'100px',borderStyle:'solid',borderWidth:border,borderColor:'#ddd',borderRadius:'12px',marginBottom:'20px'}},name);
 function View({profile}){const[version,change]=React.useState('initial');setVersion=change;let body;
-if(profile==='values'){body=['default','custom','zero','static'].map(name=>{const p={key:name};
+if(profile==='values'){body=['default','custom','zero','static','items','none'].map(name=>{const p={key:name};
  if(name==='custom')Object.assign(p,{count:3.9,duration:9,color:[{color:'#1677ff',percent:0},{color:'#36cfc9',percent:55},{color:'#95de64',percent:100}],lineWidth:'0.25rem',size:'5em',outset:'calc(2px + 1px)',className:'beam-local',style:{opacity:0.8,paddingLeft:'7px'}});
  if(name==='zero')Object.assign(p,{count:0,duration:-1,color:'#36cfc9',lineWidth:0,size:24,outset:0});
+ if(name==='items')Object.assign(p,{color:'#ff4d4f',lineWidth:2,size:32,items:[{},{color:[{color:'#1677ff',percent:0},{color:'#95de64',percent:80}],lineWidth:'0.25rem',size:72,outset:'0.5em'},{color:[],lineWidth:0,outset:0}]});
+ if(name==='none')p.items=[];
  return h(BorderBeam,p,host(name,'section','1px 2px 3px 4px'));
 });body.push(h(BorderBeam,{key:'card'},h(Card,{id:'border-host-card',title:'Real Card',style:{width:'260px'}},h(Input,{id:'border-draft',defaultValue:'Go content'}))),h(BorderBeam,{key:'text'},'plain text'),h(BorderBeam,{key:'multi'},[host('multi-a','div','1px'),host('multi-b','div','1px')]),h(BorderBeam,{key:'svg'},h('svg',{id:'border-host-svg',width:20,height:20})));}
-else if(profile==='region'){const p={};let tag='section',width='2px';if(version==='update'){p.count=2;p.duration=9;width='4px';}if(version==='prefix'){p.prefixCls='accent-beam';p.count=2;p.duration=3;}if(version==='retarget'){p.count=3;tag='article';width='6px';}body=version==='remove'?'removed':h(BorderBeam,p,host('region',tag,width));}
+else if(profile==='region'){const p={};let tag='section',width='2px';if(version==='update'){p.count=2;p.duration=9;width='4px';}if(version==='recolor'){p.items=[{color:'#1677ff'},{color:'#95de64',outset:1}];p.duration=9;width='4px';}if(version==='prefix'){p.prefixCls='accent-beam';p.count=2;p.duration=3;}if(version==='retarget'){p.count=3;tag='article';width='6px';}body=version==='remove'?'removed':h(BorderBeam,p,host('region',tag,width));}
 else throw Error('unknown BorderBeam profile');return h(ConfigProvider,provider,body);}
 window.borderOracle={mount(profile,css){Object.assign(document.getElementById('holder').style,css);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},change(version){flushSync(()=>setVersion(version));}};
 `,
@@ -162,6 +164,8 @@ test("BorderBeam @smoke matches native hosts, Provider styles, gradient, geometr
   const { oracle, errors } = await open(page, "values");
   for (const side of [page, oracle]) {
     await expect(side.locator("#border-host-custom > .ant-border-beam")).toHaveCount(3);
+    await expect(side.locator("#border-host-items > .ant-border-beam")).toHaveCount(3);
+    await expect(side.locator("#border-host-none > .ant-border-beam")).toHaveCount(0);
     await expect(side.locator("#border-host-card > .ant-border-beam")).toHaveCount(1);
     await expect(side.locator("#border-host-multi-a > .ant-border-beam")).toHaveCount(0);
     await expect(side.locator("#border-host-multi-b > .ant-border-beam")).toHaveCount(0);
@@ -193,7 +197,7 @@ test("BorderBeam Region preserves initial borders and recreates a changed host w
   }
   expect(await effects(page)).toEqual(await effects(oracle));
   let revision = 1;
-  for (const version of ["update", "retarget"] as const) {
+  for (const version of ["update", "recolor", "retarget"] as const) {
     const response = page.waitForResponse(`**/actions/borderbeam/${version}`);
     await page.locator(`#border-${version}`).dispatchEvent("click");
     expect((await response).status()).toBe(200);
@@ -207,7 +211,7 @@ test("BorderBeam Region preserves initial borders and recreates a changed host w
     );
     for (const side of [page, oracle]) {
       await expect(side.locator("#border-host-region > .ant-border-beam")).toHaveCount(
-        version === "update" ? 2 : 3,
+        version === "retarget" ? 3 : 2,
       );
       const first = side.locator("#border-host-region > .ant-border-beam").first();
       const clock = await first.evaluate((node) => {
@@ -217,7 +221,7 @@ test("BorderBeam Region preserves initial borders and recreates a changed host w
         if (!animation) throw Error("missing native beam animation");
         return { state: animation.playState, time: animation.currentTime };
       });
-      if (version === "update") expect(clock).toEqual({ state: "paused", time: 1456 });
+      if (version === "recolor") expect(clock).toEqual({ state: "paused", time: 1456 });
       else expect(clock.state).toBe("running");
       await seek(side);
     }

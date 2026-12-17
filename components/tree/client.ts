@@ -127,8 +127,6 @@ export const mount: Mount = (root, context) =>
     const { c, list, source, icons, holder, filler, inner, prefix } = read(root, context);
     const parent = c.parent ? readTreeParent(root) : undefined;
     const treeSelectParent = !!c.parent && c.parent.kind !== "table-filter";
-    const switcherPrefix = treeSelectParent ? c.parent?.source?.hookTreePrefix : prefix;
-    if (!switcherPrefix) throw Error("tree: missing actual parent prefix");
     if (c.parent && !parent) throw Error("tree: missing actual parent capability");
     const parentState = () => {
       if (!parent) throw Error("tree: missing parent");
@@ -619,17 +617,16 @@ export const mount: Mount = (root, context) =>
         if (nodeSwitcher) custom(switcher, view.index, "switcher");
         else if (view.loading) {
           if (c.customLoadingIcon) custom(switcher, view.index, "loading");
-          else icon(switcher, "loading", `${switcherPrefix}-switcher-loading-icon`);
+          else icon(switcher, "loading", `${prefix}-switcher-loading-icon`);
         } else if (view.leaf) {
           if (!c.showLine || c.leafIcon === "none") icon(switcher, "", "");
           else if (c.leafIcon === "custom") custom(switcher, view.index, "leaf");
-          else if (c.leafIcon === "file")
-            icon(switcher, "file", `${switcherPrefix}-switcher-line-icon`);
+          else if (c.leafIcon === "file") icon(switcher, "file", `${prefix}-switcher-line-icon`);
           else {
             park(switcher);
             if (switcher.dataset.antgoTreeBuiltin !== "line") {
               const line = document.createElement("span");
-              line.className = `${switcherPrefix}-switcher-leaf-line`;
+              line.className = `${prefix}-switcher-leaf-line`;
               switcher.replaceChildren(line);
               switcher.dataset.antgoTreeBuiltin = "line";
             }
@@ -640,7 +637,7 @@ export const mount: Mount = (root, context) =>
           icon(
             switcher,
             c.showLine ? (view.expanded ? "minus-square" : "plus-square") : "caret-down",
-            c.showLine ? `${switcherPrefix}-switcher-line-icon` : `${switcherPrefix}-switcher-icon`,
+            c.showLine ? `${prefix}-switcher-line-icon` : `${prefix}-switcher-icon`,
           );
       }
       let drop = part(row, "drop-indicator");
@@ -1639,10 +1636,10 @@ export const mount: Mount = (root, context) =>
             try {
               if (type === "dragstart") {
                 finishMotion();
-                model.native.onNodeDragStart(nativeEvent(event), node.props);
                 try {
                   event.dataTransfer?.setData("text/plain", "");
                 } catch {}
+                model.native.onNodeDragStart(nativeEvent(event), node.props);
               } else if (type === "dragenter")
                 model.native.onNodeDragEnter(nativeEvent(event), node.props);
               else if (type === "dragover")

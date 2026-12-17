@@ -44,8 +44,8 @@ func TestSelectProviderClearObjectsRenderNativeIconAndLabel(t *testing.T) {
 		name, icon, label string
 		clear             any
 	}{
-		{"empty object", "×", "Clear", config.SelectClearOptions{}},
-		{"pointer object", "×", "Clear", &config.SelectClearOptions{}},
+		{"empty object", "LEGACY", "Clear", config.SelectClearOptions{}},
+		{"pointer object", "LEGACY", "Clear", &config.SelectClearOptions{}},
 		{"icon with null label", "OBJECT", "Clear", config.SelectClearOptions{ClearIcon: content.Text("OBJECT"), Label: option.Null[string]()}},
 		{"null icon with empty label", "×", "", config.SelectClearOptions{ClearIcon: content.Null(), Label: option.Some("")}},
 		{"custom label", "OBJECT", "全部清除", config.SelectClearOptions{ClearIcon: content.Text("OBJECT"), Label: option.Some("全部清除")}},
@@ -60,7 +60,7 @@ func TestSelectProviderClearObjectsRenderNativeIconAndLabel(t *testing.T) {
 			}
 			clear := wire["presentation"].(map[string]any)["clear"].(map[string]any)
 			if clear["kind"] != "text" || clear["text"] != tc.icon {
-				t.Fatalf("object icon fell back to Provider legacy clearIcon: %v", clear)
+				t.Fatalf("unexpected clear icon after merging local and Provider fields: %v", clear)
 			}
 			if strings.Count(body, `data-antgo-part="select-clear"`) != 1 || !strings.Contains(body, `aria-label="`+html.EscapeString(tc.label)+`"`) {
 				t.Fatalf("selected SSR value did not render its clear button and label: %s", body)
@@ -122,7 +122,7 @@ func TestSelectProviderDefaultsAndLocalPresence(t *testing.T) {
 	}{
 		{name: "inherit", search: true, clear: true, variant: "filled", down: "provider-down", clearText: "provider-clear"},
 		{name: "empty object", empty: true, variant: "outlined", down: "", clearText: ""},
-		{name: "explicit values", local: true, search: false, clear: true, virtual: true, variant: "borderless", down: "provider-down", clearText: "×"},
+		{name: "explicit values", local: true, search: false, clear: true, virtual: true, variant: "borderless", down: "provider-down", clearText: "provider-clear"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			p := selectbox.Props[*string]{ID: "provider"}
@@ -229,5 +229,29 @@ func TestPopupOverflowInheritanceAndBuiltinPlacementPriority(t *testing.T) {
 	}
 	if _, err := variantBody(t, config.Props{PopupOverflow: "other"}, selectbox.New(props)); err == nil {
 		t.Error("invalid popup overflow accepted")
+	}
+}
+
+func TestSelectClearMergesProviderOptionsAndBrowserCompletion(t *testing.T) {
+	defaults := config.Props{Select: &config.SelectConfig{AutoComplete: option.Some("country"), AllowClear: config.SelectClearOptions{
+		ClearIcon: content.Text("provider-icon"), TabIndex: option.Some(-1), Label: option.Some("Provider label"), Disabled: option.Some(true),
+	}}}
+	props := selectbox.Props[string]{ID: "clear-merged", Value: option.Some("a"), Options: []selectbox.Option{{Value: "a", Label: content.Text("Alpha")}}, AllowClear: true}
+	wire, body := selectWireAndBody(t, defaults, selectbox.New(props))
+	if wire["allowClear"] != false || strings.Contains(body, `data-antgo-part="select-clear"`) || !strings.Contains(body, `autocomplete="country"`) {
+		t.Fatal("allowClear=true must inherit the disabled field and autoComplete")
+	}
+	props.AllowClear = selectbox.ClearOptions{Disabled: option.Some(false), Label: option.Some("Local label")}
+	props.AutoComplete = option.Some("off")
+	props.Suffix = content.Number(0)
+	props.SuffixIcon = content.Text("old")
+	wire, body = selectWireAndBody(t, defaults, selectbox.New(props))
+	for _, want := range []string{`tabindex="-1"`, `aria-label="Local label"`, `autocomplete="off"`, ">provider-icon</button>"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("missing %s", want)
+		}
+	}
+	if wire["presentation"].(map[string]any)["suffix"].(map[string]any)["number"] != float64(0) {
+		t.Error("Suffix must override the old SuffixIcon even for zero")
 	}
 }

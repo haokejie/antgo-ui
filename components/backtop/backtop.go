@@ -1,4 +1,4 @@
-// Package backtop 提供固定 Ant Design 6.6.7 的旧版返回顶部组件。
+// Package backtop 提供固定 Ant Design 6.7.4 的旧版返回顶部组件。
 package backtop
 
 import (

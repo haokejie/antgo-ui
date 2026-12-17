@@ -4,7 +4,7 @@ import type {
   StepsPlanItem,
 } from "../../internal/browser/generated/protocol";
 
-// Ant Design 6.6.7 useDisplaySteps; rc-steps 1.2.3 status calculation.
+// Ant Design 6.7.4 useDisplaySteps; rc-steps 1.2.5 status calculation.
 function collapsedIndexes(total: number, current: number, limit: number): (number | null)[] {
   const safe = Math.min(Math.max(current, 0), total - 1);
   const target = Math.min(limit, total);

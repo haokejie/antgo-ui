@@ -44,7 +44,7 @@ templ suffixTemplate(v view) {
 
 templ clearTemplate(v view) {
  if v.AllowClear {
-  <button type="button" data-antgo-part="input-clear-icon" data-antgo-semantic-part="clear" data-antgo-semantic-part-owner={v.RootID} data-antgo-clear-has-suffix={fmt.Sprint(v.clearHasSuffix())} class={v.Prefix+"-clear-icon",v.Semantics.ClassNames["clear"],templ.KV(v.Prefix+"-clear-icon-has-suffix",v.clearHasSuffix()),templ.KV(v.Prefix+"-clear-icon-hidden",v.clearHidden())} aria-label={v.ClearLabel} data-antgo-clear-hidden={fmt.Sprint(v.clearHidden())}>@v.ClearIcon</button>
+  <button type="button" data-antgo-part="input-clear-icon" data-antgo-semantic-part="clear" data-antgo-semantic-part-owner={v.RootID} data-antgo-clear-has-suffix={fmt.Sprint(v.clearHasSuffix())} class={v.Prefix+"-clear-icon",v.Semantics.ClassNames["clear"],templ.KV(v.Prefix+"-clear-icon-has-suffix",v.clearHasSuffix()),templ.KV(v.Prefix+"-clear-icon-hidden",v.clearHidden())} if tab, ok := v.ClearTabIndex.Get(); ok { tabindex={fmt.Sprint(tab)} } aria-label={v.ClearLabel} data-antgo-clear-hidden={fmt.Sprint(v.clearHidden())}>@v.ClearIcon</button>
  }
 }
 

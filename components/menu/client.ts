@@ -701,14 +701,11 @@ export const mount: Mount = (root, context) =>
           node.classList.toggle(`${prefix}-item-selected`, selected().includes(item.key));
           node.classList.toggle(`${prefix}-item-active`, currentActive === item.key);
           node.classList.toggle(`${prefix}-item-disabled`, off);
+          if (off) node.setAttribute("aria-disabled", "true");
+          else node.removeAttribute("aria-disabled");
           if (config.primitive) {
-            if (off) {
-              node.setAttribute("aria-disabled", "true");
-              node.removeAttribute("tabindex");
-            } else {
-              node.removeAttribute("aria-disabled");
-              node.tabIndex = -1;
-            }
+            if (off) node.removeAttribute("tabindex");
+            else node.tabIndex = -1;
           }
         } else if (item.type === "submenu") {
           for (const name of ["inline", "vertical", "horizontal"])
@@ -1204,7 +1201,7 @@ export const mount: Mount = (root, context) =>
           "keydown",
           (event) =>
             report(() => {
-              if (event.which === 13 && (!config.primitive || (!disabled() && !item.disabled)))
+              if (event.which === 13 && !disabled() && !item.disabled)
                 transaction(() => activate(index, event), true);
             }),
           { signal: events.signal },
@@ -1334,6 +1331,14 @@ export const mount: Mount = (root, context) =>
     }
     function navigation(event: KeyboardEvent) {
       const which = event.which;
+      if (which === 27 && mode() !== "inline" && event.target === root) {
+        if (opened().length) {
+          updateModel("open", []);
+          publish("menu.openChange", config.onOpenChange, []);
+        }
+        if (config.onKeyDown) publish("menu.keyDown", config.onKeyDown, domSnapshot(root, event));
+        return;
+      }
       if (![37, 38, 39, 40, 13, 27, 36, 35].includes(which)) {
         if (config.onKeyDown) publish("menu.keyDown", config.onKeyDown, domSnapshot(root, event));
         return;
@@ -1387,6 +1392,12 @@ export const mount: Mount = (root, context) =>
           ? [...elements].find(([, element]) => element === next)?.[0]
           : undefined;
         if (nextKey !== undefined) focusKey(nextKey);
+      } else if (
+        (offset?.inlineTrigger || offset?.offset === 1) &&
+        target.getAttribute("aria-disabled") === "true"
+      ) {
+        if (config.onKeyDown) publish("menu.keyDown", config.onKeyDown, domSnapshot(root, event));
+        return;
       } else if (offset?.inlineTrigger && key !== undefined) openKey(key, !opened().includes(key));
       else if (offset?.offset === 1 && key !== undefined) {
         openKey(key, true);
@@ -1413,6 +1424,7 @@ export const mount: Mount = (root, context) =>
       } else if (offset?.offset === -1) {
         const parentKey = pathKeys.at(-2);
         if (parentKey !== undefined) {
+          if (which === 27 && elements.has(parentKey)) event.stopPropagation();
           openKey(parentKey, false);
           focusKey(parentKey);
         }
@@ -1432,7 +1444,9 @@ export const mount: Mount = (root, context) =>
           for (const type of ["click", "keydown"])
             frame.addEventListener(
               type,
-              (event) => readMenuControlledParent(root)?.bubble?.(event),
+              (event) => {
+                if (!event.cancelBubble) readMenuControlledParent(root)?.bubble?.(event);
+              },
               {
                 signal: owner.signal,
               },

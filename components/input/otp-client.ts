@@ -342,7 +342,48 @@ export const mountOTP: Mount = (root, context) =>
       publication.commit();
     };
     for (const [index, input] of inputs.entries()) {
-      input.addEventListener("input", () => change(index, input.value), { signal: owner.signal });
+      let composing = false;
+      let committed: string | undefined;
+      let frame = 0;
+      const signal = owner.signal;
+      owner.cleanup(() => cancelAnimationFrame(frame));
+      input.addEventListener(
+        "compositionstart",
+        () => {
+          composing = true;
+          committed = undefined;
+          cancelAnimationFrame(frame);
+        },
+        { signal },
+      );
+      input.addEventListener(
+        "compositionend",
+        () => {
+          composing = false;
+          committed = input.value;
+          if (committed !== (cells[index] ?? "")) change(index, committed);
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            committed = undefined;
+          });
+        },
+        { signal },
+      );
+      input.addEventListener(
+        "input",
+        (event) => {
+          if (composing || (event instanceof InputEvent && event.isComposing)) {
+            // Match the controlled cell after React processes a composing input.
+            input.value = cells[index] ?? "";
+            return;
+          }
+          const previous = committed;
+          committed = undefined;
+          if (previous === input.value) input.value = cells[index] ?? "";
+          else change(index, input.value);
+        },
+        { signal },
+      );
       input.addEventListener(
         "focus",
         () => {

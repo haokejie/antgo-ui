@@ -25,5 +25,5 @@ export function styleHash(text: string): string {
 }
 export function styleHashClass(prefix: string, enabled: boolean, development: boolean): string {
   if (!enabled) return "";
-  return `${development ? "css-dev-only-do-not-override-" : "css-"}${styleHash(`6.6.7-true_${prefix}`)}`;
+  return `${development ? "css-dev-only-do-not-override-" : "css-"}${styleHash(`6.7.4-true_${prefix}`)}`;
 }

@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/timelinestyles"
 	"github.com/haokejie/antgo-ui/internal/stepscontext"
 	"github.com/haokejie/antgo-ui/internal/themestyle"
+	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
@@ -111,7 +112,8 @@ func New(props Props, children ...templ.Component) templ.Component {
 			p.Orientation = Vertical
 		}
 		if p.Variant == "" {
-			p.Variant = config.Outlined
+			value, _ := variantcontext.Supported(ctx, string(settings.TimelineVariant), settings.Variant, "outlined", "filled")
+			p.Variant = config.Variant(value)
 		}
 		p.Items = convertItems(items, p, prefix, settings.PrefixCls)
 		classes, styles, err := semanticPlans(ctx, p, defaults, prefix)

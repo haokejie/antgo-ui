@@ -10,7 +10,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const cache = createCache();
 renderToString(
   React.createElement(
@@ -45,7 +45,7 @@ const candidate = path.join(repository, "components/borderbeam/rules.json");
 const target = process.argv.includes("--candidate")
   ? candidate
   : path.join(repository, "internal/schema/borderbeamstyles/rules.json");
-const data = `${JSON.stringify({ source: "antd@6.6.7 components/border-beam/style", component }, null, 2)}\n`;
+const data = `${JSON.stringify({ source: "antd@6.7.4 components/border-beam/style", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

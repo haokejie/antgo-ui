@@ -11,8 +11,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const supportArgument = process.argv.find((value) => value.startsWith("--support-root="));
 const support = supportArgument ? path.resolve(supportArgument.slice(15)) : root;
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/motion/package.json").version, "1.3.3");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/motion/package.json").version, "1.4.0");
 const React = require("react"),
   { renderToStaticMarkup } = require("react-dom/server"),
   Masonry = require("antd/lib/masonry").default,

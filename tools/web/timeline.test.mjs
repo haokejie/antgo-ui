@@ -12,8 +12,8 @@ const h = React.createElement;
 
 before(() => {
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/steps", "1.2.3"],
+    ["antd", "6.7.4"],
+    ["@rc-component/steps", "1.2.5"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])

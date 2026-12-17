@@ -20,7 +20,7 @@ export function decode(value: ComputedValue): Dimension {
 }
 // rc-drawer parseWidthHeight保留百分比，完整数值或px字符串转为number。
 export function parseSize(value: Dimension): Dimension {
-  if (typeof value === "string") {
+  if (typeof value === "string" && value.trim() !== "") {
     const n = Number(value.replace(/px$/i, ""));
     if (!Number.isNaN(n)) return n;
   }

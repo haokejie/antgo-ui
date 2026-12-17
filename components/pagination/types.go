@@ -40,6 +40,8 @@ const (
 type Change struct {
 	Current  float64 `json:"current"`
 	PageSize float64 `json:"pageSize"`
+	// RecommendPage preserves the first visible item when the page size changes.
+	RecommendPage *float64 `json:"recommendPage,omitempty"`
 }
 type SimpleConfig struct{ ReadOnly option.Value[bool] }
 type QuickJumperConfig struct{ GoButton content.Node }
@@ -48,7 +50,7 @@ type ItemRenderInfo struct {
 	Page     float64
 	Type     ItemType
 	Original content.Node
-	// Attributes carries native prev/next disabled projection. A custom Go root
+	// Attributes carries the native control semantics. A custom Go root
 	// forwards it explicitly; an adopted Original already includes it.
 	Attributes templ.Attributes
 }

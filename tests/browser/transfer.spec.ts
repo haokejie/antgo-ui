@@ -47,7 +47,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -383,7 +383,7 @@ async function inspect(page: Page, ids: string[]) {
 function comparable(actual: View, expected: View) {
   if (actual.classes?.includes("ant-input-clear-icon") && actual.tag === "BUTTON") {
     expect(actual.attrs?.["aria-label"]).toBe("清除");
-    if (actual.attrs) delete actual.attrs["aria-label"];
+    expect(expected.attrs?.["aria-label"]).toBe("清除");
   }
   for (const node of [actual, expected])
     if (node.input) node.classes = node.classes?.filter((name) => name !== "ant-input-css-var");

@@ -6,7 +6,7 @@ type ContentPart struct {
 	AutoSpace                             bool
 }
 
-// SpaceLabel uses Ant Design 6.6.7's exact two-character range.
+// SpaceLabel uses Ant Design 6.7.4's exact two-character range.
 func SpaceLabel(s string) (string, bool) {
 	if len(s) != 6 {
 		return s, false

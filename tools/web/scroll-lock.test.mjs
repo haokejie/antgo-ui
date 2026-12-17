@@ -7,9 +7,9 @@ import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 assert.equal(require("@rc-component/portal/package.json").version, "2.2.1");
-assert.equal(require("@rc-component/util/package.json").version, "1.14.0");
+assert.equal(require("@rc-component/util/package.json").version, "1.14.1");
 const directory = path.dirname(fileURLToPath(import.meta.url)),
   root = path.resolve(directory, "../..");
 async function bundle(contents) {

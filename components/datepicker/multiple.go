@@ -92,6 +92,7 @@ type MultipleProps struct {
 	DisabledWhen     state.Condition
 	Size             config.Size
 	Status           string
+	HasStatus        bool // An explicit empty Status suppresses the Form.Item status.
 	Variant          config.Variant
 	Bordered         option.Value[bool]
 	AutoFocus        bool
@@ -99,27 +100,27 @@ type MultipleProps struct {
 	// PreviewValue defaults to hover preview. Explicit false keeps the typed value.
 	PreviewValue option.Value[bool]
 	// ShowWeek controls the week number column independently of the selection mode.
-	ShowWeek                                         option.Value[bool]
-	PrevIcon, NextIcon, SuperPrevIcon, SuperNextIcon content.Node
-	ShowNow                                          option.Value[bool]
-	Placeholder                                      string
-	AllowClear                                       any
-	Prefix, SuffixIcon, ExtraFooter                  content.Node
-	Placement, PopupContainer                        string
-	PopupClassName, DropdownClassName                string
-	PopupStyle                                       semantic.Style
-	Locale                                           locale.Locale
-	Cells                                            []Cell
-	Style                                            semantic.Style
-	ClassNames                                       semantic.ClassNames
-	Styles                                           semantic.Styles
-	ResolveSemantic                                  semantic.Resolver
-	OnPanelChange                                    event.Binding[PanelChange]
-	OnPickerValueChange                              event.Binding[PickerValueChange]
-	OnOpenChange                                     event.Binding[OpenChange]
-	OnClear                                          event.Binding[Clear]
-	OnFocus                                          event.Binding[Focus]
-	OnBlur                                           event.Binding[Blur]
+	ShowWeek                                           option.Value[bool]
+	PrevIcon, NextIcon, SuperPrevIcon, SuperNextIcon   content.Node
+	ShowNow                                            option.Value[bool]
+	Placeholder                                        string
+	AllowClear                                         any
+	Prefix, Suffix, SuffixIcon, ClearIcon, ExtraFooter content.Node
+	Placement, PopupContainer                          string
+	PopupClassName, DropdownClassName                  string
+	PopupStyle                                         semantic.Style
+	Locale                                             locale.Locale
+	Cells                                              []Cell
+	Style                                              semantic.Style
+	ClassNames                                         semantic.ClassNames
+	Styles                                             semantic.Styles
+	ResolveSemantic                                    semantic.Resolver
+	OnPanelChange                                      event.Binding[PanelChange]
+	OnPickerValueChange                                event.Binding[PickerValueChange]
+	OnOpenChange                                       event.Binding[OpenChange]
+	OnClear                                            event.Binding[Clear]
+	OnFocus                                            event.Binding[Focus]
+	OnBlur                                             event.Binding[Blur]
 }
 type multipleState struct {
 	props  MultipleProps
@@ -147,35 +148,35 @@ func cloneMultiple(p MultipleProps) MultipleProps {
 func multipleProps(p MultipleProps) Props {
 	p = cloneMultiple(p)
 	out := Props{
-		ID:                  p.ID,
-		PrefixCls:           p.PrefixCls,
-		Class:               p.Class,
-		RootClass:           p.RootClass,
-		Key:                 p.Key,
-		ValueKind:           p.ValueKind,
-		ValueZone:           p.ValueZone,
-		ValueOffsetSeconds:  p.ValueOffsetSeconds,
-		PickerValue:         p.PickerValue,
-		DefaultPickerValue:  p.DefaultPickerValue,
-		BindPickerValue:     p.BindPickerValue,
-		Picker:              p.Picker,
-		Mode:                p.Mode,
-		BindMode:            p.BindMode,
-		Open:                p.Open,
-		DefaultOpen:         p.DefaultOpen,
-		BindOpen:            p.BindOpen,
-		Now:                 p.Now,
-		Clock:               p.Clock,
-		Format:              p.Format,
-		Components:          p.Components,
-		Presets:             p.Presets,
-		MinDate:             p.MinDate,
-		MaxDate:             p.MaxDate,
-		DisabledDate:        p.DisabledDate,
-		Disabled:            p.Disabled,
-		DisabledWhen:        p.DisabledWhen,
-		Size:                p.Size,
-		Status:              p.Status,
+		ID:                 p.ID,
+		PrefixCls:          p.PrefixCls,
+		Class:              p.Class,
+		RootClass:          p.RootClass,
+		Key:                p.Key,
+		ValueKind:          p.ValueKind,
+		ValueZone:          p.ValueZone,
+		ValueOffsetSeconds: p.ValueOffsetSeconds,
+		PickerValue:        p.PickerValue,
+		DefaultPickerValue: p.DefaultPickerValue,
+		BindPickerValue:    p.BindPickerValue,
+		Picker:             p.Picker,
+		Mode:               p.Mode,
+		BindMode:           p.BindMode,
+		Open:               p.Open,
+		DefaultOpen:        p.DefaultOpen,
+		BindOpen:           p.BindOpen,
+		Now:                p.Now,
+		Clock:              p.Clock,
+		Format:             p.Format,
+		Components:         p.Components,
+		Presets:            p.Presets,
+		MinDate:            p.MinDate,
+		MaxDate:            p.MaxDate,
+		DisabledDate:       p.DisabledDate,
+		Disabled:           p.Disabled,
+		DisabledWhen:       p.DisabledWhen,
+		Size:               p.Size,
+		Status:             p.Status, HasStatus: p.HasStatus,
 		Variant:             p.Variant,
 		Bordered:            p.Bordered,
 		AutoFocus:           p.AutoFocus,
@@ -190,7 +191,9 @@ func multipleProps(p MultipleProps) Props {
 		Placeholder:         p.Placeholder,
 		AllowClear:          p.AllowClear,
 		Prefix:              p.Prefix,
+		Suffix:              p.Suffix,
 		SuffixIcon:          p.SuffixIcon,
+		ClearIcon:           p.ClearIcon,
 		ExtraFooter:         p.ExtraFooter,
 		Placement:           p.Placement,
 		PopupContainer:      p.PopupContainer,

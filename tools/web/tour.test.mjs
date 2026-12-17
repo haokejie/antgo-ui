@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url),
   tourDir = path.dirname(require.resolve("@rc-component/tour/package.json")),
   utilDir = path.dirname(require.resolve("@rc-component/util/package.json")),
   antdDir = path.dirname(require.resolve("antd/package.json"));
-assert.equal(require("@rc-component/tour/package.json").version, "2.4.0");
+assert.equal(require("@rc-component/tour/package.json").version, "2.4.1");
 const clean = (value) => JSON.parse(JSON.stringify(value));
 function load(filename, overrides = {}, change = (source) => source) {
   const nativeRequire = createRequire(filename),
@@ -102,9 +102,12 @@ function tourOracle(target) {
     {
       react: h.react,
       "@rc-component/trigger": Trigger,
-      "@rc-component/util/lib/hooks/useLayoutEffect": h.effect,
-      "@rc-component/util/lib/hooks/useEvent": (fn) => fn,
-      "@rc-component/util/lib/hooks/useControlledState": controlled,
+      "@rc-component/util": {
+        ...require("@rc-component/util"),
+        useLayoutEffect: h.effect,
+        useEvent: (fn) => fn,
+        useControlledState: controlled,
+      },
       "./hooks/useClosable": closable,
       "./hooks/useTarget": () => [null, env.target],
       "./Mask": Mask,
@@ -255,8 +258,11 @@ test("target rect, inline parent, gap, viewport and placement use the actual use
       },
       native = load(path.join(tourDir, "lib/hooks/useTarget.js"), {
         react: h.react,
-        "@rc-component/util/lib/hooks/useEvent": (fn) => fn,
-        "@rc-component/util/lib/hooks/useLayoutEffect": h.effect,
+        "@rc-component/util": {
+          ...require("@rc-component/util"),
+          useEvent: (fn) => fn,
+          useLayoutEffect: h.effect,
+        },
       }).default;
     let actual;
     for (let i = 0; i < 3; i++) {
@@ -278,8 +284,11 @@ test("target rect, inline parent, gap, viewport and placement use the actual use
         },
         native = load(path.join(tourDir, "lib/hooks/useTarget.js"), {
           react: h.react,
-          "@rc-component/util/lib/hooks/useEvent": (fn) => fn,
-          "@rc-component/util/lib/hooks/useLayoutEffect": h.effect,
+          "@rc-component/util": {
+            ...require("@rc-component/util"),
+            useEvent: (fn) => fn,
+            useLayoutEffect: h.effect,
+          },
         }).default;
       for (let i = 0; i < 3; i++) {
         h.render(native, target, open, undefined, false, inline, { current: null });
@@ -511,7 +520,7 @@ test("keyboard and panel event order execute real RcTour closures and Antd click
 test("mask cover geometry uses original SVG render; module runs without React or DOM imports", () => {
   const nativeMask = load(path.join(tourDir, "lib/Mask.js"), {
     "@rc-component/portal": () => {},
-    "@rc-component/util/lib/hooks/useId": () => "oracle",
+    "@rc-component/util": { ...require("@rc-component/util"), useId: () => "oracle" },
   }).default;
   for (const pos of [
     { left: 10, top: 20, width: 100, height: 60, radius: 2 },

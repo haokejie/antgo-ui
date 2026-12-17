@@ -1,6 +1,6 @@
 # DatePicker
 
-`datepicker.New(Props)` 提供单日期输入、严格格式解析、真实浮层面板、确认、清除、Form 和本地模型绑定。输入的草稿、面板暂存值、待提交值与已提交值分别由固定 picker 1.12.2 的同源规则管理；有效输入不会直接把草稿字符串或 `invalid` 写进模型。
+`datepicker.New(Props)` 提供单日期输入、严格格式解析、真实浮层面板、确认、清除、Form 和本地模型绑定。输入的草稿、面板暂存值、待提交值与已提交值分别由固定 picker 1.17.0 的同源规则管理；有效输入不会直接把草稿字符串或 `invalid` 写进模型。
 
 ```go
 selected := state.New("selected-date", date.Null())
@@ -109,3 +109,11 @@ Format 也接受纯 `expr.Expression` 和混合 `[]any`。表达式读取当前 
 `Presets` 支持固定 `date.Value`、基于选择时钟的 `PresetDays` 和返回日期值的表达式。范围使用 `[]RangePreset`，每项提供固定的两个端点。快捷项沿原 Picker 的提交路径更新值。
 
 `Components.Input` 使用 `element.Renderer` 输出原生 input。`Components.Panels` 按 Date、Month、Quarter、Year、Week、Decade 或 Time 选择面板根，保留原属性和子内容。面板工厂在显式 Renderer 的当前层级执行。日期输入和面板的例子见文档站「自定义日期输入、面板与预设」。
+
+### 后缀、清除与底部按钮
+
+单值、多选和范围通过 `Suffix` 设置后缀。取值按当前组件的 `Suffix`、`SuffixIcon`、对应 Provider 的 `Suffix`、`SuffixIcon` 顺序选择。未指定时显示默认图标，`content.Bool(false)` 或 `content.Null()` 隐藏后缀。
+
+`AllowClear` 接受布尔值或 `config.InputClearOptions`。对象中的 `ClearIcon`、`Disabled`、`TabIndex` 和 `Label` 逐项继承，`Disabled: option.Some(true)` 隐藏清除按钮。设置 `TabIndex: option.Some(-1)` 可从 Tab 顺序移除按钮。已有的 `ClearIcon` 在本地 `AllowClear` 对象未指定图标时仍然生效。
+
+`Components.NowButton` 和 `Components.OKButton` 用 `element.Renderer` 分别自定义今天或此刻按钮和确认按钮。工厂应向单个原生 button 转发全部属性和子内容，保留禁用、键盘和非提交行为。旧的 `Components.Button` 仅在没有指定 `OKButton` 时使用。默认确认按钮保持小号主按钮样式。

@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url),
   react = require("react"),
   base = path.dirname(require.resolve("antd/package.json")),
   root = path.resolve(import.meta.dirname, "../..");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 function original(props = {}, context = {}) {
   const module = { exports: {} },
     warnings = [],

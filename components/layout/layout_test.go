@@ -94,7 +94,7 @@ func TestNativeTagsHasSiderDeclarationAndOpaqueBoundary(t *testing.T) {
 }
 func TestPartAliasesRootClassAndProviderAreNativeRootOnly(t *testing.T) {
 	settings := config.Props{Layout: &config.LayoutConfig{Class: "provider-root", Style: semantic.Style{"padding": "9px"}}, Direction: config.RTL}
-	body, head, err := prepare(t, settings, antgo.Group(layout.New(layout.Props{ID: "root", Style: semantic.Style{"padding": "3px"}}, layout.Header(layout.PartProps{ID: "header"})), layout.Header(layout.PartProps{ID: "alias", PrefixCls: "alias", RootClass: "not-a-class"}), config.Provider(config.Props{ID: "reset", Layout: &config.LayoutConfig{}}, layout.New(layout.Props{ID: "reset-root"}))))
+	body, head, err := prepare(t, settings, antgo.Group(layout.New(layout.Props{ID: "root", Style: semantic.Style{"padding": "3px"}}, layout.Header(layout.PartProps{ID: "header"})), layout.Header(layout.PartProps{ID: "alias", PrefixCls: "alias", RootClass: "custom-part"}), config.Provider(config.Props{ID: "reset", Layout: &config.LayoutConfig{}}, layout.New(layout.Props{ID: "reset-root"}))))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -102,7 +102,7 @@ func TestPartAliasesRootClassAndProviderAreNativeRootOnly(t *testing.T) {
 	if !strings.Contains(classes(t, body, "root"), "provider-root") || !strings.Contains(classes(t, body, "root"), "ant-layout-rtl") || strings.Contains(classes(t, body, "header"), "provider-root") || strings.Contains(classes(t, body, "reset-root"), "provider-root") {
 		t.Fatal(body)
 	}
-	if classes(t, body, "alias") == "" || strings.Contains(classes(t, body, "alias"), "alias-header") || strings.Contains(classes(t, body, "alias"), "not-a-class") || !strings.Contains(body, `rootclassname="not-a-class"`) {
+	if classes(t, body, "alias") == "" || !strings.Contains(classes(t, body, "alias"), "alias-header") || !strings.Contains(classes(t, body, "alias"), "custom-part") || strings.Contains(body, `rootclassname=`) {
 		t.Fatal(body)
 	}
 	if props(c["root"], "static", "root")["padding"] != "3px" || !strings.Contains(head, ".alias{") {

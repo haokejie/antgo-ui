@@ -750,6 +750,17 @@ export const mount: Mount = (root, context) => {
         const type = provider?.status ?? statusType(own) ?? "";
         field.root.dataset.antgoFieldStatus = type;
         const errors = field.config.noStyle ? own.errors : (bucket?.errors ?? own.errors);
+        if (field.control.hasAttribute("data-antgo-input-otp")) {
+          if (field.control.dataset.antgoOtpAutoInvalid === "true") {
+            for (const cell of field.control.querySelectorAll<HTMLInputElement>(
+              `[data-antgo-otp-wrapper="${CSS.escape(field.control.id)}"] input`,
+            )) {
+              if (type === "error" || errors.length) cell.setAttribute("aria-invalid", "true");
+              else cell.removeAttribute("aria-invalid");
+            }
+          }
+          continue;
+        }
         if (errors.length) field.control.setAttribute("aria-invalid", "true");
         else field.control.removeAttribute("aria-invalid");
       }
@@ -1960,7 +1971,7 @@ export const mount: Mount = (root, context) => {
         };
       },
       afterMount: (tree) => {
-        styles.update(true);
+        styles.update();
         for (const node of inactive) {
           if (!formContains(root, node)) {
             inactive.delete(node);

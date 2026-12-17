@@ -76,6 +76,9 @@ type Edit struct {
 type Scroll struct {
 	Direction string `json:"direction"`
 }
+type OpenChange struct {
+	Open bool `json:"open"`
+}
 type VisibleChange struct {
 	Visible bool `json:"visible"`
 }
@@ -84,10 +87,16 @@ type More struct {
 	Icon, Overlay content.Node
 	PopupRender   func(content.Node) content.Node
 	// PopupRenderWithInfo can replace the default menu or use its live hidden items and close action.
-	PopupRenderWithInfo                                                               func(PopupRenderInfo) content.Node
-	Trigger, ShowAction, HideAction                                                   []string
-	Visible                                                                           option.Value[bool]
-	BindVisible                                                                       state.Binding[bool]
+	PopupRenderWithInfo             func(PopupRenderInfo) content.Node
+	Trigger, ShowAction, HideAction []string
+	Open                            option.Value[bool]
+	BindOpen                        state.Binding[bool]
+	OnOpenChange                    event.Binding[OpenChange]
+	// Deprecated: use Open.
+	Visible option.Value[bool]
+	// Deprecated: use BindOpen.
+	BindVisible state.Binding[bool]
+	// Deprecated: use OnOpenChange.
 	OnVisibleChange                                                                   event.Binding[VisibleChange]
 	OnOverlayClick                                                                    event.Binding[event.DOMEvent]
 	PrefixCls, Class, OpenClass, PopupContainer, Placement, TransitionName, Animation string

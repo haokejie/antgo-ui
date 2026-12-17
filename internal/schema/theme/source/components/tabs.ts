@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/tabs/style/index.ts, MIT.
+// Ant Design 6.7.4 components/tabs/style/index.ts, MIT.
 export const prepareComponentToken = token => {
  const cardHeight=token.cardHeight || token.controlHeightLG;
  const cardHeightSM=token.cardHeightSM || token.controlHeight;

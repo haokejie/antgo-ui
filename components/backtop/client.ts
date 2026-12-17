@@ -235,7 +235,9 @@ export const mount: Mount = (root, context) =>
     );
     owner.cleanup(throttle.cancel);
     function begin(container: ScrollTarget, state?: ScrollRunState) {
-      const duration = state?.duration ?? config.duration;
+      const duration =
+        state?.duration ??
+        (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : config.duration);
       if (duration <= 0) {
         createScrollRun({ target: container, to: 0, duration });
         return;

@@ -24,7 +24,7 @@ func TestPreparedSourcesAndDeclaredArraySnapshot(t *testing.T) {
 		_, err := io.WriteString(w, `<b>live mark</b>`)
 		return err
 	}))
-	component := New(Props[[]float64]{ID: "range", Range: true, DefaultValue: option.Some(values), Marks: []Mark{{Value: 20, Label: mark}}, Styles: semantic.Styles{"handle": {"left": ""}}})
+	component := New(Props[[]float64]{ID: "range", Range: true, AriaDescribedByForHandle: []string{"min-hint", "max-hint"}, DefaultValue: option.Some(values), Marks: []Mark{{Value: 20, Label: mark}}, Styles: semantic.Styles{"handle": {"left": ""}}})
 	values[0] = 55
 	app, err := antgo.New(antgo.Options{})
 	if err != nil {
@@ -46,6 +46,9 @@ func TestPreparedSourcesAndDeclaredArraySnapshot(t *testing.T) {
 	}
 	if !strings.Contains(body.String(), `data-antgo-semantic-part="track-0"`) || !strings.Contains(head.String(), "width:60%") {
 		t.Fatal("SSR lost its actual track or numeric layout CSS")
+	}
+	if !strings.Contains(body.String(), `aria-describedby="min-hint"`) || !strings.Contains(body.String(), `aria-describedby="max-hint"`) {
+		t.Fatal("per-handle descriptions lost")
 	}
 	if calls != 1 || strings.Count(body.String(), "live mark") != 1 {
 		t.Fatalf("Go mark rendered %d times", calls)

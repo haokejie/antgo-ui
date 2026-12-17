@@ -82,13 +82,16 @@ func TypographyAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 			small := block("typography-small-title", content.Text("Small heading"))
 			small.Type = typography.Danger
 			link := block("typography-disabled-link", content.Text("Disabled style link"))
-			link.Disabled = true
+			link.Disabled, link.Shimmer = true, true
 			click, err := typographyAuditEndpoint[event.DOMEvent](mux, app, "disabled-link/click")
 			if err != nil {
 				return nil, err
 			}
 			link.Events = event.DOMEvents{{Type: "click", Binding: click}}
 			children = append(children, frame(article.ID, typography.New(article)), frame("typography-title", typography.Title(typography.TitleProps{BlockProps: block("typography-title", content.Text("Native heading")), Level: option.Some(2.0)})), frame(small.ID, typography.Title(typography.TitleProps{BlockProps: small, Level: option.Some(5.0)})), frame(decorated.ID, typography.Text(decorated)), frame(paragraph.ID, typography.Paragraph(paragraph)), frame(link.ID, typography.Link(typography.LinkProps{BlockProps: link, Href: option.Some("#typography-target")})), frame("typography-blank-link", typography.Link(typography.LinkProps{BlockProps: block("typography-blank-link", content.Text("New context link")), Href: option.Some("#typography-target"), Target: option.Some("_blank")})), frame("typography-go-content", typography.Paragraph(block("typography-go-content", content.View(element.HTML("span")(templ.Attributes{"id": "typography-go-child"}, antgo.Text("Go content")))))))
+			shimmer := block("typography-shimmer", content.Text("Processing"))
+			shimmer.Shimmer = typography.ShimmerConfig{Duration: [2]float64{1.5, 0.75}}
+			children = append(children, frame(shimmer.ID, typography.Text(shimmer)))
 		case "edit-copy":
 			for _, name := range []string{"edit", "controlled", "bound"} {
 				q, err := typographyAuditEdit(mux, app, name)

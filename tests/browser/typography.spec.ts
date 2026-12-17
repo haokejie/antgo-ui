@@ -68,6 +68,7 @@ const ids: Record<Profile, string[]> = {
     "typography-disabled-link",
     "typography-blank-link",
     "typography-go-content",
+    "typography-shimmer",
   ],
   "edit-copy": [
     "typography-edit",
@@ -83,7 +84,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -843,6 +844,24 @@ test("Typography native title text paragraph link decorations and semantic style
 }) => {
   const run = await open(page, "presentation"),
     oracle = await native(page, "presentation", run);
+  for (const side of [page, oracle]) {
+    const shimmer = side.locator("#typography-shimmer");
+    await expect(shimmer).toHaveAttribute("aria-busy", "true");
+    await expect(shimmer).toHaveCSS("animation-duration", "2.25s");
+    await shimmer.evaluate(async (node) => {
+      const animations = node.getAnimations();
+      if (animations.length !== 1) throw Error("missing Typography shimmer animation");
+      const [animation] = animations;
+      await animation.ready;
+      animation.pause();
+      animation.currentTime = 450;
+      await animation.ready;
+    });
+    const disabled = side.locator("#typography-disabled-link");
+    await expect(disabled).toHaveAttribute("aria-busy", "false");
+    await expect(disabled).toHaveAttribute("aria-disabled", "true");
+    await expect(disabled).not.toHaveClass(/ant-typography-shimmer/);
+  }
   await compare(page, oracle, ids.presentation, "presentation", run);
   for (const side of [page, oracle]) {
     await expect(side.locator("#typography-title")).toHaveJSProperty("tagName", "H2");
@@ -883,6 +902,9 @@ test("Typography real TextArea keys IME cancel blur controlled Bind and actual c
     ).toEqual([4, 4]);
   }
   await compare(page, oracle, ["typography-edit"], "editing", run);
+  await expect
+    .poll(() => actualEvents(run).filter(({ name }) => name === "edit/start"))
+    .toHaveLength(1);
   await remember(page, run, ["typography-edit"]);
   for (const side of [page, oracle]) {
     await side.bringToFront();

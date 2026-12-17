@@ -71,8 +71,6 @@ templ moreButton(v view){
 templ label(p pane,prefix string){
  if p.Wire.HasIcon {
   @labelIcon(p,prefix)
- } else if p.Item.Icon.Kind()=="number" && p.Item.Icon.NumberValue()==0 {
-  @contents.Render(p.Item.Icon,nil)
  }
  if p.Wire.HasIcon && p.Wire.TextLabel {
   @textLabel(p)

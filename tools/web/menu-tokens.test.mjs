@@ -10,7 +10,7 @@ import ts from "typescript-ast";
 import { resolve, tokenWarningCatalog } from "../../internal/browser/generated/theme.mjs";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const { ConfigProvider, theme } = require("antd");
 const useToken = require("antd/lib/theme/useToken").default;
 const prepare = require("antd/lib/menu/style").prepareComponentToken;

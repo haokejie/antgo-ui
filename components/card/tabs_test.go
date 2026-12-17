@@ -89,12 +89,12 @@ func TestCardTabsActiveAndDefaultPrecedence(t *testing.T) {
 }
 
 func TestCardTabsLastPropsAndExtraPrecedence(t *testing.T) {
-	ignored := state.New("ignored-onchange", false)
-	click := event.Do[tabs.TabClick](state.Set(ignored, true))
-	p := card.Props{ID: "last", TabList: cardTabItems(), TabProps: &tabs.Props{ID: "explicit-tabs", Class: "must-not-leak", RootClass: "retained-root", Items: []tabs.Item{{Key: "override", Label: content.Text("overridden item")}}, OnChange: event.Do[tabs.Change](state.Set(ignored, true)), OnTabClick: click, Extra: tabs.Extra{Left: content.Text("ignored left")}, ExtraContent: content.Text("ignored extra")}}
+	changed := state.New("inner-onchange", false)
+	click := event.Do[tabs.TabClick](state.Set(changed, true))
+	p := card.Props{ID: "last", TabList: cardTabItems(), TabProps: &tabs.Props{ID: "explicit-tabs", Class: "must-not-leak", RootClass: "retained-root", Items: []tabs.Item{{Key: "override", Label: content.Text("overridden item")}}, OnChange: event.Do[tabs.Change](state.Set(changed, true)), OnTabClick: click, Extra: tabs.Extra{Left: content.Text("ignored left")}, ExtraContent: content.Text("ignored extra")}}
 	s := must(t, card.New(p))
 	c := cardTabsState(t, s)
-	if len(c.Items) != 2 || c.Items[0].Key != "a" || c.OnChange != nil || c.OnTabClick == nil {
+	if len(c.Items) != 2 || c.Items[0].Key != "a" || c.OnChange == nil || c.CardTabChange != nil || c.OnTabClick == nil {
 		t.Fatal(c)
 	}
 	for _, absent := range []string{"must-not-leak", "overridden item", "ignored left", "ignored extra"} {
@@ -107,11 +107,11 @@ func TestCardTabsLastPropsAndExtraPrecedence(t *testing.T) {
 			t.Fatal(present)
 		}
 	}
-	p.OnTabChange = event.Do[card.TabChange](state.Set(ignored, false))
+	p.OnTabChange = event.Do[card.TabChange](state.Set(changed, false))
 	p.TabBarExtraContent = tabs.Extra{Left: content.Text("card left"), Right: content.Text("card right")}
 	s = must(t, card.New(p))
 	c = cardTabsState(t, s)
-	if c.OnChange == nil || !strings.Contains(s, "card left") || !strings.Contains(s, "card right") {
+	if c.OnChange == nil || c.CardTabChange == nil || !strings.Contains(s, "card left") || !strings.Contains(s, "card right") {
 		t.Fatal(c, s)
 	}
 }
@@ -370,5 +370,25 @@ func TestCardTabsLazyPanelQuery(t *testing.T) {
 	items[1].BodySource, items[1].Body = source, content.Text("conflicting body")
 	if _, err = prepare(t, card.New(card.Props{TabList: items})); err == nil || !strings.Contains(err.Error(), "Body and BodySource are exclusive") {
 		t.Fatalf("expected Tabs to reject conflicting panel sources, got %v", err)
+	}
+}
+
+func TestCardTabChangeDoesNotLeakIntoNestedTabs(t *testing.T) {
+	model := state.New("nested-card-tab-change", false)
+	nested := tabs.New(tabs.Props{ID: "nested-tabs", Items: []tabs.Item{{Key: "child", Label: content.Text("child")}}})
+	markup := must(t, card.New(card.Props{ID: "outer", TabList: []card.TabItem{{Key: "a", Label: content.Text("outer"), Body: content.View(nested)}}, OnTabChange: event.Do[card.TabChange](state.Set(model, true))}))
+	matches := regexp.MustCompile(`<div\b[^>]*data-antgo-component="tabs"[^>]*data-antgo-props="([^"]*)"`).FindAllStringSubmatch(markup, -1)
+	// The active panel and its reusable template both contain the nested Tabs.
+	if len(matches) != 3 {
+		t.Fatal("expected outer, active and prepared nested tabs", len(matches))
+	}
+	for i, match := range matches {
+		var wire protocol.TabsConfig
+		if err := json.Unmarshal([]byte(html.UnescapeString(match[1])), &wire); err != nil {
+			t.Fatal(err)
+		}
+		if (wire.CardTabChange != nil) != (i == 0) || wire.OnChange != nil {
+			t.Fatal("unexpected callback owner", i, wire)
+		}
 	}
 }

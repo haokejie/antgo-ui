@@ -1,23 +1,23 @@
 {
   "upstream": {
     "package": "antd",
-    "version": "6.6.7",
-    "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+    "version": "6.7.4",
+    "commit": "f7d669e065e0d1a4cc0f36c9afbb37a98a699812",
     "pinnedFileSHA256": {
       "components/radio/index.tsx": "e99bd8145617e5d068c7727a770186949004732336c47ef9e2aad66910cdf1d0",
-      "components/radio/radio.tsx": "86bda1c33f4f9876690285e2603ce28998ec9f77dd9169a644444feb66f98caa",
+      "components/radio/radio.tsx": "512099cafe1669dcacb5c92837951d67a09f9d45709a2925925f25bdc8ef0b39",
       "components/radio/radioButton.tsx": "791e3aecf440dbab1c3597306ac1a0b99f5dc8db77893c6becd709ca66e83fe8",
-      "components/radio/group.tsx": "695a2e0714c740dfbdb880ebdb79cfadbfd98b8f30bbb7543d266a19fbf0f860",
+      "components/radio/group.tsx": "4281829f595e98eb4b45c6b328317957e9a2abb5a040806bca9d11b53b24e4f7",
       "components/radio/context.ts": "50bf7cfab7b127b8eaee6e1937366f9e72f8c18173ac1dc821eef88a476126c8",
-      "components/radio/interface.ts": "0443f3654a3c6a788ad83301141bbc4a5ad84a2e704c8b16ab10b1b67711ee08",
+      "components/radio/interface.ts": "9588f5e372f55f6b8789ba77f6a3a8d1976823af70d2d05afe11c5bc4f0cd1d1",
       "components/radio/style/index.ts": "dd32e2f318e0a9c8dc55faf04386619b6eccaec9691d813f2d175d7872e93cb6",
-      "components/radio/__tests__/radio.test.tsx": "39d233e0e3a86cbe3c5531d7699f96750c1dc37d04d7d0dcf5b44c10444344f7",
-      "components/radio/__tests__/group.test.tsx": "403b77d45ac3178bbddd140378c0b55d5eb900e67ca0bd3fac21316ace84e6f0",
-      "components/radio/__tests__/semantic.test.tsx": "1e49b33803cd5f0344de9983d9240163e2ec8510e25fe7ade0db739c133f2808",
+      "components/radio/__tests__/radio.test.tsx": "69d1d0599d82be755f15162f8a80e3bf265b7b2757b78e0532e4f6177cdf3408",
+      "components/radio/__tests__/group.test.tsx": "d13f13981521085b86b0e2623619aedf55732bbdd62a743de764fb147dbbe4fc",
+      "components/radio/__tests__/semantic.test.tsx": "d94476502624740ee1e1d6e61c835b1550903c6806f68f25039479928b2a9b13",
       "components/radio/__tests__/radio-button.test.tsx": "2d9c9b8bd479dbf5ae83885b0a80698d2ffee15b84d1f874997a8b6cb8221a61",
-      "components/radio/index.en-US.md": "b9590fe678196cb72e19d25f47d6768772420516b96c48f10404a61db474cdd7",
+      "components/radio/index.en-US.md": "4f32b9278230d2ddd7acab635bc70a373285e07d07a02d2a86f41a2658d0ee63",
       "components/checkbox/useBubbleLock.ts": "1802ba1e1e42d90fed52681eb143ac5bb3512d82b9d78cab77b1c4c14f72d71f",
-      "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667",
+      "components/config-provider/context.ts": "29daa3f30cd008db481f61c3740e580fcd01c6d0bef6278160f46ec9d97d3af7",
       "components/config-provider/hooks/useSize.ts": "ca1f918801126cc9e285829caa6f90d0fcdc544eb8a3e71dad123a07f83a4718",
       "components/config-provider/DisabledContext.tsx": "390fe559a110dccec8055a29ba6320f5876d53a855c3b1d17ef8e90a3b1d60dc",
       "components/_util/hooks/useOrientation.ts": "319eaf242ed54353bb4775ad263c94024c36dfae98f32b6b6db3f1cf23fd3d1f",
@@ -31,8 +31,8 @@
   },
   "runtimePackages": {
     "antd": {
-      "version": "6.6.7",
-      "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+      "version": "6.7.4",
+      "packageJSONSHA256": "6caedb512d95fd315c13c72955cd474adaba3e73a1fef954805d18fe9b8589a5"
     },
     "react": {
       "version": "19.2.5",
@@ -43,16 +43,16 @@
       "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
     },
     "@rc-component/util": {
-      "version": "1.14.0",
-      "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+      "version": "1.14.1",
+      "packageJSONSHA256": "e1158a2f8d09b902c7c5af1d61a58e5fe60e01cc40340dd5cab354ad407fc12f"
     },
     "@rc-component/checkbox": {
       "version": "2.0.0",
       "packageJSONSHA256": "c12cc51c748bf1cc77cb2c7517739dea090013867a1bdb7f114521aff5e1eed9"
     },
     "@ant-design/cssinjs-utils": {
-      "version": "2.1.2",
-      "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470"
+      "version": "2.1.3",
+      "packageJSONSHA256": "e76d2ebfbf89092e4e13274b588d158f9fa8fcdae95cbea4acd73a31a58a572b"
     },
     "@ant-design/cssinjs": {
       "version": "2.1.2",
@@ -31664,10 +31664,10 @@
       ]
     },
     {
-      "id": "default-group-own-semantics-ignored",
+      "id": "default-group-own-semantics",
       "theme": "default",
       "input": {
-        "id": "group-own-semantics-ignored",
+        "id": "group-own-semantics",
         "kind": "group",
         "props": {
           "name": "native-group-name",
@@ -31676,8 +31676,10 @@
             "b"
           ],
           "classNames": {
-            "root": "ignored-root",
-            "item": "ignored-item"
+            "root": "group-root",
+            "item": "group-item",
+            "itemIcon": "group-icon",
+            "itemLabel": "group-label"
           },
           "styles": {
             "root": {
@@ -31686,6 +31688,12 @@
             },
             "item": {
               "color": "blue"
+            },
+            "itemIcon": {
+              "borderRadius": "7px"
+            },
+            "itemLabel": {
+              "fontWeight": 700
             }
           },
           "style": {
@@ -31731,6 +31739,7 @@
             "ant-radio-css-var",
             "ant-radio-group",
             "ant-radio-group-outline",
+            "group-root",
             "native-radio"
           ],
           "attributes": {
@@ -31752,7 +31761,7 @@
             "display": "inline-block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "94.75px",
+            "width": "95.0781px",
             "height": "28px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "0px",
@@ -31809,6 +31818,7 @@
           "classTokens": [
             "ant-radio-css-var",
             "ant-radio-wrapper",
+            "group-item",
             "native-radio",
             "provider-radio",
             "provider-radio-root"
@@ -31832,20 +31842,20 @@
             "display": "inline-flex",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "39.9375px",
+            "width": "40.1094px",
             "height": "22px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "14px",
             "font-weight": "400",
             "line-height": "22px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "0px",
@@ -31867,7 +31877,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -31888,7 +31898,8 @@
           "tag": "span",
           "classTokens": [
             "ant-radio",
-            "ant-wave-target"
+            "ant-wave-target",
+            "group-icon"
           ],
           "attributes": {
             "role": null,
@@ -31923,7 +31934,7 @@
             "border-left-width": "1px",
             "border-top-style": "solid",
             "border-top-color": "rgb(217, 217, 217)",
-            "border-radius": "50%",
+            "border-radius": "7px",
             "padding-top": "0px",
             "padding-right": "0px",
             "padding-bottom": "0px",
@@ -32040,7 +32051,8 @@
           "target": "item-0-label",
           "tag": "span",
           "classTokens": [
-            "ant-radio-label"
+            "ant-radio-label",
+            "group-label"
           ],
           "attributes": {
             "role": null,
@@ -32061,20 +32073,20 @@
             "display": "block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "23.9375px",
+            "width": "24.1094px",
             "height": "22px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "14px",
-            "font-weight": "600",
+            "font-weight": "700",
             "line-height": "22px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "8px",
@@ -32096,7 +32108,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -32118,6 +32130,7 @@
           "classTokens": [
             "ant-radio-css-var",
             "ant-radio-wrapper",
+            "group-item",
             "native-radio",
             "provider-radio",
             "provider-radio-root"
@@ -32141,20 +32154,20 @@
             "display": "inline-flex",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "40.8125px",
+            "width": "40.9688px",
             "height": "22px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "14px",
             "font-weight": "400",
             "line-height": "22px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "0px",
@@ -32176,7 +32189,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -32197,7 +32210,8 @@
           "tag": "span",
           "classTokens": [
             "ant-radio",
-            "ant-wave-target"
+            "ant-wave-target",
+            "group-icon"
           ],
           "attributes": {
             "role": null,
@@ -32232,7 +32246,7 @@
             "border-left-width": "1px",
             "border-top-style": "solid",
             "border-top-color": "rgb(217, 217, 217)",
-            "border-radius": "50%",
+            "border-radius": "7px",
             "padding-top": "0px",
             "padding-right": "0px",
             "padding-bottom": "0px",
@@ -32349,7 +32363,8 @@
           "target": "item-1-label",
           "tag": "span",
           "classTokens": [
-            "ant-radio-label"
+            "ant-radio-label",
+            "group-label"
           ],
           "attributes": {
             "role": null,
@@ -32370,20 +32385,20 @@
             "display": "block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "24.8125px",
+            "width": "24.9688px",
             "height": "22px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "14px",
-            "font-weight": "600",
+            "font-weight": "700",
             "line-height": "22px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "8px",
@@ -32405,7 +32420,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -32443,6 +32458,7 @@
         "ant-radio-css-var",
         "ant-radio-group",
         "ant-radio-group-outline",
+        "group-root",
         "native-radio"
       ]
     },
@@ -76838,10 +76854,10 @@
       ]
     },
     {
-      "id": "dark-group-own-semantics-ignored",
+      "id": "dark-group-own-semantics",
       "theme": "dark",
       "input": {
-        "id": "group-own-semantics-ignored",
+        "id": "group-own-semantics",
         "kind": "group",
         "props": {
           "name": "native-group-name",
@@ -76850,8 +76866,10 @@
             "b"
           ],
           "classNames": {
-            "root": "ignored-root",
-            "item": "ignored-item"
+            "root": "group-root",
+            "item": "group-item",
+            "itemIcon": "group-icon",
+            "itemLabel": "group-label"
           },
           "styles": {
             "root": {
@@ -76860,6 +76878,12 @@
             },
             "item": {
               "color": "blue"
+            },
+            "itemIcon": {
+              "borderRadius": "7px"
+            },
+            "itemLabel": {
+              "fontWeight": 700
             }
           },
           "style": {
@@ -76905,6 +76929,7 @@
             "ant-radio-css-var",
             "ant-radio-group",
             "ant-radio-group-outline",
+            "group-root",
             "native-radio"
           ],
           "attributes": {
@@ -76926,7 +76951,7 @@
             "display": "inline-block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "94.75px",
+            "width": "95.0781px",
             "height": "28px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "0px",
@@ -76983,6 +77008,7 @@
           "classTokens": [
             "ant-radio-css-var",
             "ant-radio-wrapper",
+            "group-item",
             "native-radio",
             "provider-radio",
             "provider-radio-root"
@@ -77006,20 +77032,20 @@
             "display": "inline-flex",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "39.9375px",
+            "width": "40.1094px",
             "height": "22px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "14px",
             "font-weight": "400",
             "line-height": "22px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "0px",
@@ -77041,7 +77067,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -77062,7 +77088,8 @@
           "tag": "span",
           "classTokens": [
             "ant-radio",
-            "ant-wave-target"
+            "ant-wave-target",
+            "group-icon"
           ],
           "attributes": {
             "role": null,
@@ -77097,7 +77124,7 @@
             "border-left-width": "1px",
             "border-top-style": "solid",
             "border-top-color": "rgb(66, 66, 66)",
-            "border-radius": "50%",
+            "border-radius": "7px",
             "padding-top": "0px",
             "padding-right": "0px",
             "padding-bottom": "0px",
@@ -77214,7 +77241,8 @@
           "target": "item-0-label",
           "tag": "span",
           "classTokens": [
-            "ant-radio-label"
+            "ant-radio-label",
+            "group-label"
           ],
           "attributes": {
             "role": null,
@@ -77235,20 +77263,20 @@
             "display": "block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "23.9375px",
+            "width": "24.1094px",
             "height": "22px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "14px",
-            "font-weight": "600",
+            "font-weight": "700",
             "line-height": "22px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "8px",
@@ -77270,7 +77298,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -77292,6 +77320,7 @@
           "classTokens": [
             "ant-radio-css-var",
             "ant-radio-wrapper",
+            "group-item",
             "native-radio",
             "provider-radio",
             "provider-radio-root"
@@ -77315,20 +77344,20 @@
             "display": "inline-flex",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "40.8125px",
+            "width": "40.9688px",
             "height": "22px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "14px",
             "font-weight": "400",
             "line-height": "22px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "0px",
@@ -77350,7 +77379,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -77371,7 +77400,8 @@
           "tag": "span",
           "classTokens": [
             "ant-radio",
-            "ant-wave-target"
+            "ant-wave-target",
+            "group-icon"
           ],
           "attributes": {
             "role": null,
@@ -77406,7 +77436,7 @@
             "border-left-width": "1px",
             "border-top-style": "solid",
             "border-top-color": "rgb(66, 66, 66)",
-            "border-radius": "50%",
+            "border-radius": "7px",
             "padding-top": "0px",
             "padding-right": "0px",
             "padding-bottom": "0px",
@@ -77523,7 +77553,8 @@
           "target": "item-1-label",
           "tag": "span",
           "classTokens": [
-            "ant-radio-label"
+            "ant-radio-label",
+            "group-label"
           ],
           "attributes": {
             "role": null,
@@ -77544,20 +77575,20 @@
             "display": "block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "24.8125px",
+            "width": "24.9688px",
             "height": "22px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "14px",
-            "font-weight": "600",
+            "font-weight": "700",
             "line-height": "22px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "8px",
@@ -77579,7 +77610,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -77617,6 +77648,7 @@
         "ant-radio-css-var",
         "ant-radio-group",
         "ant-radio-group-outline",
+        "group-root",
         "native-radio"
       ]
     },
@@ -122012,10 +122044,10 @@
       ]
     },
     {
-      "id": "compact-group-own-semantics-ignored",
+      "id": "compact-group-own-semantics",
       "theme": "compact",
       "input": {
-        "id": "group-own-semantics-ignored",
+        "id": "group-own-semantics",
         "kind": "group",
         "props": {
           "name": "native-group-name",
@@ -122024,8 +122056,10 @@
             "b"
           ],
           "classNames": {
-            "root": "ignored-root",
-            "item": "ignored-item"
+            "root": "group-root",
+            "item": "group-item",
+            "itemIcon": "group-icon",
+            "itemLabel": "group-label"
           },
           "styles": {
             "root": {
@@ -122034,6 +122068,12 @@
             },
             "item": {
               "color": "blue"
+            },
+            "itemIcon": {
+              "borderRadius": "7px"
+            },
+            "itemLabel": {
+              "fontWeight": 700
             }
           },
           "style": {
@@ -122079,6 +122119,7 @@
             "ant-radio-css-var",
             "ant-radio-group",
             "ant-radio-group-outline",
+            "group-root",
             "native-radio"
           ],
           "attributes": {
@@ -122100,7 +122141,7 @@
             "display": "inline-block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "68.6094px",
+            "width": "68.9062px",
             "height": "26px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "0px",
@@ -122157,6 +122198,7 @@
           "classTokens": [
             "ant-radio-css-var",
             "ant-radio-wrapper",
+            "group-item",
             "native-radio",
             "provider-radio",
             "provider-radio-root"
@@ -122180,20 +122222,20 @@
             "display": "inline-flex",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "28.9375px",
+            "width": "29.0781px",
             "height": "20px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "12px",
             "font-weight": "400",
             "line-height": "20px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "0px",
@@ -122215,7 +122257,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -122236,7 +122278,8 @@
           "tag": "span",
           "classTokens": [
             "ant-radio",
-            "ant-wave-target"
+            "ant-wave-target",
+            "group-icon"
           ],
           "attributes": {
             "role": null,
@@ -122271,7 +122314,7 @@
             "border-left-width": "1px",
             "border-top-style": "solid",
             "border-top-color": "rgb(217, 217, 217)",
-            "border-radius": "50%",
+            "border-radius": "7px",
             "padding-top": "0px",
             "padding-right": "0px",
             "padding-bottom": "0px",
@@ -122388,7 +122431,8 @@
           "target": "item-0-label",
           "tag": "span",
           "classTokens": [
-            "ant-radio-label"
+            "ant-radio-label",
+            "group-label"
           ],
           "attributes": {
             "role": null,
@@ -122409,20 +122453,20 @@
             "display": "block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "14.9375px",
+            "width": "15.0781px",
             "height": "20px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "12px",
-            "font-weight": "600",
+            "font-weight": "700",
             "line-height": "20px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "4px",
@@ -122444,7 +122488,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -122466,6 +122510,7 @@
           "classTokens": [
             "ant-radio-css-var",
             "ant-radio-wrapper",
+            "group-item",
             "native-radio",
             "provider-radio",
             "provider-radio-root"
@@ -122489,20 +122534,20 @@
             "display": "inline-flex",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "29.6719px",
+            "width": "29.8281px",
             "height": "20px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "12px",
             "font-weight": "400",
             "line-height": "20px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "0px",
@@ -122524,7 +122569,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -122545,7 +122590,8 @@
           "tag": "span",
           "classTokens": [
             "ant-radio",
-            "ant-wave-target"
+            "ant-wave-target",
+            "group-icon"
           ],
           "attributes": {
             "role": null,
@@ -122580,7 +122626,7 @@
             "border-left-width": "1px",
             "border-top-style": "solid",
             "border-top-color": "rgb(217, 217, 217)",
-            "border-radius": "50%",
+            "border-radius": "7px",
             "padding-top": "0px",
             "padding-right": "0px",
             "padding-bottom": "0px",
@@ -122697,7 +122743,8 @@
           "target": "item-1-label",
           "tag": "span",
           "classTokens": [
-            "ant-radio-label"
+            "ant-radio-label",
+            "group-label"
           ],
           "attributes": {
             "role": null,
@@ -122718,20 +122765,20 @@
             "display": "block",
             "position": "static",
             "box-sizing": "border-box",
-            "width": "15.6719px",
+            "width": "15.8281px",
             "height": "20px",
             "font-family": "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
             "font-size": "12px",
-            "font-weight": "600",
+            "font-weight": "700",
             "line-height": "20px",
-            "color": "rgb(7, 8, 9)",
+            "color": "rgb(0, 0, 255)",
             "background-color": "rgba(0, 0, 0, 0)",
             "border-top-width": "0px",
             "border-right-width": "0px",
             "border-bottom-width": "0px",
             "border-left-width": "0px",
             "border-top-style": "none",
-            "border-top-color": "rgb(7, 8, 9)",
+            "border-top-color": "rgb(0, 0, 255)",
             "border-radius": "0px",
             "padding-top": "0px",
             "padding-right": "4px",
@@ -122753,7 +122800,7 @@
             "white-space": "normal",
             "vertical-align": "baseline",
             "outline-width": "3px",
-            "outline-color": "rgb(7, 8, 9)",
+            "outline-color": "rgb(0, 0, 255)",
             "outline-offset": "0px",
             "z-index": "auto"
           },
@@ -122791,6 +122838,7 @@
         "ant-radio-css-var",
         "ant-radio-group",
         "ant-radio-group-outline",
+        "group-root",
         "native-radio"
       ]
     },
@@ -135611,7 +135659,7 @@
             "children": "Radio"
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135624,7 +135672,7 @@
             "defaultChecked": true
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135637,7 +135685,7 @@
             "checked": true
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135651,7 +135699,7 @@
             "defaultChecked": true
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135665,7 +135713,7 @@
             "defaultChecked": true
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135678,7 +135726,7 @@
             "disabled": true
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135692,7 +135740,7 @@
             "disabled": true
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked ant-radio-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked ant-radio-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135712,7 +135760,7 @@
             "data-test": "input"
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\" title=\"Radio title\"><span class=\"ant-radio ant-wave-target\"><input id=\"native-input\" required=\"\" tabindex=\"3\" aria-label=\"radio label\" data-test=\"input\" class=\"ant-radio-input\" type=\"radio\" name=\"choice\" value=\"0\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\" title=\"Radio title\"><span class=\"ant-radio ant-wave-target\"><input id=\"native-input\" required=\"\" tabindex=\"3\" aria-label=\"radio label\" data-test=\"input\" class=\"ant-radio-input\" type=\"radio\" name=\"choice\" value=\"0\"/></span><span class=\"ant-radio-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135724,7 +135772,7 @@
             "children": "Radio"
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135737,7 +135785,7 @@
             "defaultChecked": true
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135750,7 +135798,7 @@
             "checked": true
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135764,7 +135812,7 @@
             "defaultChecked": true
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135778,7 +135826,7 @@
             "defaultChecked": true
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135791,7 +135839,7 @@
             "disabled": true
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-disabled\"><input class=\"ant-radio-button-input\" disabled=\"\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-disabled\"><input class=\"ant-radio-button-input\" disabled=\"\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135805,7 +135853,7 @@
             "disabled": true
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked ant-radio-button-disabled\"><input class=\"ant-radio-button-input\" disabled=\"\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked ant-radio-button-disabled\"><input class=\"ant-radio-button-input\" disabled=\"\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135825,7 +135873,7 @@
             "data-test": "input"
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\" title=\"Radio title\"><span class=\"ant-radio-button\"><input id=\"native-input\" required=\"\" tabindex=\"3\" aria-label=\"radio label\" data-test=\"input\" class=\"ant-radio-button-input\" type=\"radio\" name=\"choice\" value=\"0\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\" title=\"Radio title\"><span class=\"ant-radio-button\"><input id=\"native-input\" required=\"\" tabindex=\"3\" aria-label=\"radio label\" data-test=\"input\" class=\"ant-radio-button-input\" type=\"radio\" name=\"choice\" value=\"0\"/></span><span class=\"ant-radio-button-label\">Radio</span></label>",
         "warnings": []
       },
       {
@@ -135835,7 +135883,7 @@
           "kind": "radio",
           "props": {}
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span></label>",
         "warnings": []
       },
       {
@@ -135847,7 +135895,7 @@
             "children": null
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span></label>",
         "warnings": []
       },
       {
@@ -135859,7 +135907,7 @@
             "children": false
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span></label>",
         "warnings": []
       },
       {
@@ -135871,7 +135919,7 @@
             "children": true
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\"></span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\"></span></label>",
         "warnings": []
       },
       {
@@ -135883,7 +135931,7 @@
             "children": 0
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">0</span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">0</span></label>",
         "warnings": []
       },
       {
@@ -135895,7 +135943,7 @@
             "children": ""
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span></label>",
         "warnings": []
       },
       {
@@ -135909,7 +135957,7 @@
             }
           }
         },
-        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\"></span></label>",
+        "html": "<label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\"></span></label>",
         "warnings": []
       },
       {
@@ -135930,7 +135978,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-small css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-small css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -135951,7 +135999,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -135972,7 +136020,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-large css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-large css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -135993,7 +136041,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid ant-radio-group-small css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid ant-radio-group-small css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136014,7 +136062,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136035,7 +136083,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid ant-radio-group-large css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid ant-radio-group-large css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136056,7 +136104,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-small css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-small css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136077,7 +136125,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136098,7 +136146,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-large css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-large css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136119,7 +136167,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid ant-radio-group-small css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid ant-radio-group-small css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136140,7 +136188,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136161,7 +136209,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid ant-radio-group-large css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-solid ant-radio-group-large css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136179,7 +136227,7 @@
             "block": true
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-block css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-block css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-block css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-block css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-block css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-block css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-block css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-block css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136197,7 +136245,7 @@
             "vertical": true
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var ant-radio-group-vertical\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var ant-radio-group-vertical\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136216,7 +136264,7 @@
             "optionType": "button"
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var ant-radio-group-vertical\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var ant-radio-group-vertical\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136235,7 +136283,7 @@
             "vertical": true
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136254,7 +136302,7 @@
             "vertical": false
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var ant-radio-group-vertical\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var ant-radio-group-vertical\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136277,7 +136325,7 @@
             "direction": "rtl"
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-rtl css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var ant-radio-group-vertical\"><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-rtl css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-rtl css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-rtl css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline ant-radio-group-rtl css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var ant-radio-group-vertical\"><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-rtl css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-rtl css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-rtl css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"c\"/></span><span class=\"ant-radio-button-label\">c</span></label></div>",
         "warnings": []
       },
       {
@@ -136300,7 +136348,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"1\"/></span><span class=\"ant-radio-label\">Number1</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"1\"/></span><span class=\"ant-radio-label\">String1</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"1\"/></span><span class=\"ant-radio-label\">Number1</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"1\"/></span><span class=\"ant-radio-label\">String1</span></label></div>",
         "warnings": []
       },
       {
@@ -136323,7 +136371,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"a\"/></span><span class=\"ant-radio-label\">First</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"a\"/></span><span class=\"ant-radio-label\">Second</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"a\"/></span><span class=\"ant-radio-label\">First</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"a\"/></span><span class=\"ant-radio-label\">Second</span></label></div>",
         "warnings": []
       },
       {
@@ -136340,7 +136388,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
         "warnings": []
       },
       {
@@ -136357,7 +136405,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
         "warnings": []
       },
       {
@@ -136373,7 +136421,7 @@
           },
           "generatedName": true
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"_R_7_\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"_R_7_\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"_R_7_\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"_R_7_\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
         "warnings": []
       },
       {
@@ -136389,7 +136437,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
         "warnings": []
       },
       {
@@ -136413,7 +136461,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">A</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">B</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">A</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">B</span></label></div>",
         "warnings": []
       },
       {
@@ -136444,14 +136492,8 @@
             }
           ]
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
-        "warnings": [
-          [
-            "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.",
-            "\n\nCheck the render method of `ForwardRef`.",
-            ""
-          ]
-        ]
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
+        "warnings": []
       },
       {
         "id": "global-disabled-options-false",
@@ -136476,7 +136518,7 @@
             "componentDisabled": true
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">A</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">B</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">A</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">B</span></label></div>",
         "warnings": []
       },
       {
@@ -136508,14 +136550,8 @@
             "componentDisabled": true
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
-        "warnings": [
-          [
-            "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.",
-            "\n\nCheck the render method of `ForwardRef`.",
-            ""
-          ]
-        ]
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-disabled css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-disabled\"><input class=\"ant-radio-input\" disabled=\"\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
+        "warnings": []
       },
       {
         "id": "group-button-context-default",
@@ -136544,14 +136580,8 @@
             }
           ]
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
-        "warnings": [
-          [
-            "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.",
-            "\n\nCheck the render method of `ForwardRef`.",
-            ""
-          ]
-        ]
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
+        "warnings": []
       },
       {
         "id": "group-button-context-fallback",
@@ -136579,14 +136609,8 @@
             }
           ]
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label></div>",
-        "warnings": [
-          [
-            "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.",
-            "\n\nCheck the render method of `ForwardRef`.",
-            ""
-          ]
-        ]
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label></div>",
+        "warnings": []
       },
       {
         "id": "group-radio-context-button",
@@ -136615,14 +136639,8 @@
             }
           ]
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label></div>",
-        "warnings": [
-          [
-            "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.",
-            "\n\nCheck the render method of `ForwardRef`.",
-            ""
-          ]
-        ]
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label></div>",
+        "warnings": []
       },
       {
         "id": "group-options-over-children",
@@ -136646,7 +136664,7 @@
             }
           ]
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"x\"/></span><span class=\"ant-radio-label\">x</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"y\"/></span><span class=\"ant-radio-label\">y</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"x\"/></span><span class=\"ant-radio-label\">x</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"y\"/></span><span class=\"ant-radio-label\">y</span></label></div>",
         "warnings": []
       },
       {
@@ -136675,14 +136693,8 @@
             }
           ]
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
-        "warnings": [
-          [
-            "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.",
-            "\n\nCheck the render method of `ForwardRef`.",
-            ""
-          ]
-        ]
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\">a</span></label><label class=\"ant-radio-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\">b</span></label></div>",
+        "warnings": []
       },
       {
         "id": "rtl-single",
@@ -136697,7 +136709,7 @@
             "direction": "rtl"
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked ant-radio-wrapper-rtl css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">RTL</span></label>",
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked ant-radio-wrapper-rtl css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">RTL</span></label>",
         "warnings": []
       },
       {
@@ -136713,7 +136725,7 @@
             "direction": "rtl"
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-rtl css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-button-label\">RTL</span></label>",
+        "html": "<label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked ant-radio-button-wrapper-rtl css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-button-label\">RTL</span></label>",
         "warnings": []
       },
       {
@@ -136767,13 +136779,13 @@
             }
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked provider caller caller-root local-root css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\" style=\"padding:3px;color:rgb(7,8,9)\"><span class=\"ant-radio local-icon ant-wave-target ant-radio-checked\" style=\"border-color:rgb(8,9,10)\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label local-label\" style=\"padding-inline-start:13px\">Style</span></label>",
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked provider caller caller-root local-root css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\" style=\"padding:3px;color:rgb(7,8,9)\"><span class=\"ant-radio local-icon ant-wave-target ant-radio-checked\" style=\"border-color:rgb(8,9,10)\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label local-label\" style=\"padding-inline-start:13px\">Style</span></label>",
         "warnings": []
       },
       {
-        "id": "group-own-semantics-ignored",
+        "id": "group-own-semantics",
         "input": {
-          "id": "group-own-semantics-ignored",
+          "id": "group-own-semantics",
           "kind": "group",
           "props": {
             "name": "native-group-name",
@@ -136782,8 +136794,10 @@
               "b"
             ],
             "classNames": {
-              "root": "ignored-root",
-              "item": "ignored-item"
+              "root": "group-root",
+              "item": "group-item",
+              "itemIcon": "group-icon",
+              "itemLabel": "group-label"
             },
             "styles": {
               "root": {
@@ -136792,6 +136806,12 @@
               },
               "item": {
                 "color": "blue"
+              },
+              "itemIcon": {
+                "borderRadius": "7px"
+              },
+              "itemLabel": {
+                "fontWeight": 700
               }
             },
             "style": {
@@ -136816,7 +136836,7 @@
             }
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\" style=\"color:rgb(1,2,3);padding:3px\"><label class=\"ant-radio-wrapper provider-radio provider-radio-root css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\" style=\"color:rgb(7,8,9)\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label\" style=\"font-weight:600\">a</span></label><label class=\"ant-radio-wrapper provider-radio provider-radio-root css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\" style=\"color:rgb(7,8,9)\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label\" style=\"font-weight:600\">b</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline group-root css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\" style=\"color:rgb(1,2,3);padding:3px\"><label class=\"ant-radio-wrapper provider-radio provider-radio-root group-item css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\" style=\"color:blue\"><span class=\"ant-radio group-icon ant-wave-target\" style=\"border-radius:7px\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-label group-label\" style=\"font-weight:700\">a</span></label><label class=\"ant-radio-wrapper provider-radio provider-radio-root group-item css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\" style=\"color:blue\"><span class=\"ant-radio group-icon ant-wave-target\" style=\"border-radius:7px\"><input class=\"ant-radio-input\" type=\"radio\" name=\"native-group-name\" value=\"b\"/></span><span class=\"ant-radio-label group-label\" style=\"font-weight:700\">b</span></label></div>",
         "warnings": []
       },
       {
@@ -136846,7 +136866,7 @@
             }
           }
         },
-        "html": "<label class=\"ant-radio-wrapper inner css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">Replace</span></label>",
+        "html": "<label class=\"ant-radio-wrapper inner css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target\"><input class=\"ant-radio-input\" type=\"radio\"/></span><span class=\"ant-radio-label\">Replace</span></label>",
         "warnings": []
       },
       {
@@ -136860,7 +136880,7 @@
             "checked": true
           }
         },
-        "html": "<label class=\"custom-radio-wrapper custom-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio custom-radio-css-var\"><span class=\"custom-radio ant-wave-target custom-radio-checked\"><input class=\"custom-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"custom-radio-label\">Alias</span></label>",
+        "html": "<label class=\"custom-radio-wrapper custom-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio custom-radio-css-var\"><span class=\"custom-radio ant-wave-target custom-radio-checked\"><input class=\"custom-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"custom-radio-label\">Alias</span></label>",
         "warnings": []
       },
       {
@@ -136879,7 +136899,7 @@
             ]
           }
         },
-        "html": "<div role=\"radiogroup\" class=\"custom-radio-group custom-radio-group-outline css-dev-only-do-not-override-eofgey native-radio custom-radio-css-var\"><label class=\"custom-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio custom-radio-css-var\"><span class=\"custom-radio-button\"><input class=\"custom-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"custom-radio-button-label\">a</span></label><label class=\"custom-radio-button-wrapper custom-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio custom-radio-css-var\"><span class=\"custom-radio-button custom-radio-button-checked\"><input class=\"custom-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"custom-radio-button-label\">b</span></label></div>",
+        "html": "<div role=\"radiogroup\" class=\"custom-radio-group custom-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio custom-radio-css-var\"><label class=\"custom-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio custom-radio-css-var\"><span class=\"custom-radio-button\"><input class=\"custom-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"custom-radio-button-label\">a</span></label><label class=\"custom-radio-button-wrapper custom-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio custom-radio-css-var\"><span class=\"custom-radio-button custom-radio-button-checked\"><input class=\"custom-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"custom-radio-button-label\">b</span></label></div>",
         "warnings": []
       },
       {
@@ -136909,14 +136929,8 @@
             }
           ]
         },
-        "html": "<div role=\"radiogroup\" class=\"custom-radio-group custom-radio-group-outline css-dev-only-do-not-override-eofgey native-radio custom-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label></div>",
-        "warnings": [
-          [
-            "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.",
-            "\n\nCheck the render method of `ForwardRef`.",
-            ""
-          ]
-        ]
+        "html": "<div role=\"radiogroup\" class=\"custom-radio-group custom-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio custom-radio-css-var\"><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label></div>",
+        "warnings": []
       },
       {
         "id": "button-wrapped-vertical",
@@ -136957,14 +136971,8 @@
             }
           ]
         },
-        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var ant-radio-group-vertical\"><div><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label></div><div><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label></div></div>",
-        "warnings": [
-          [
-            "Each child in a list should have a unique \"key\" prop.%s%s See https://react.dev/link/warning-keys for more information.",
-            "\n\nCheck the render method of `ForwardRef`.",
-            ""
-          ]
-        ]
+        "html": "<div role=\"radiogroup\" class=\"ant-radio-group ant-radio-group-outline css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var ant-radio-group-vertical\"><div><label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" value=\"a\"/></span><span class=\"ant-radio-button-label\">a</span></label></div><div><label class=\"ant-radio-button-wrapper ant-radio-button-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button ant-radio-button-checked\"><input class=\"ant-radio-button-input\" type=\"radio\" name=\"native-group-name\" checked=\"\" value=\"b\"/></span><span class=\"ant-radio-button-label\">b</span></label></div></div>",
+        "warnings": []
       },
       {
         "id": "wireframe",
@@ -136981,7 +136989,7 @@
             }
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Wireframe</span></label>",
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Wireframe</span></label>",
         "warnings": []
       },
       {
@@ -137002,7 +137010,7 @@
             }
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Zero</span></label>",
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Zero</span></label>",
         "warnings": []
       },
       {
@@ -137026,7 +137034,7 @@
             }
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Token</span></label>",
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Token</span></label>",
         "warnings": []
       },
       {
@@ -137051,7 +137059,8 @@
             }
           }
         },
-        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\" style=\"--ant-radio-radio-size:24;--ant-radio-dot-size:10\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Public var</span></label>"
+        "html": "<label class=\"ant-radio-wrapper ant-radio-wrapper-checked css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\" style=\"--ant-radio-radio-size:24;--ant-radio-dot-size:10\"><span class=\"ant-radio ant-wave-target ant-radio-checked\"><input class=\"ant-radio-input\" type=\"radio\" checked=\"\"/></span><span class=\"ant-radio-label\">Public var</span></label>",
+        "warnings": []
       },
       {
         "id": "standalone-size-small",
@@ -137065,7 +137074,8 @@
             "componentSize": "small"
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Small context</span></label>"
+        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Small context</span></label>",
+        "warnings": []
       },
       {
         "id": "standalone-size-large",
@@ -137079,7 +137089,8 @@
             "componentSize": "large"
           }
         },
-        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-eofgey native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Large context</span></label>"
+        "html": "<label class=\"ant-radio-button-wrapper css-dev-only-do-not-override-13xtzji native-radio ant-radio-css-var\"><span class=\"ant-radio-button\"><input class=\"ant-radio-button-input\" type=\"radio\"/></span><span class=\"ant-radio-button-label\">Large context</span></label>",
+        "warnings": []
       }
     ],
     "semantic": [
@@ -152160,22 +152171,99 @@
     "parts": "Single root(label)/icon(holder span)/input/optional label. Group group(div)+item-i-root/icon/input/optional label. No obsolete inner span.",
     "generatedName": "Only group-generated-name case canonicalizes a nonempty actual generated input name to __GENERATED__; every explicit name including empty is exact.",
     "checked": "Radio outer wrapper/raw semantic checked comes from explicit controlled props or group equality; uncontrolled default/current only changes holder/input state.",
-    "disabled": "Options object uses option.disabled || group.disabled; explicit children Radio uses nullish override. Provider.radio styles apply members; Group classNames/styles ignored.",
+    "disabled": "Options combine option.disabled and group.disabled with logical OR. Explicit child Radio uses a nullish override. Members merge Provider.Radio, Group item parts and local styles in that order.",
     "types": "Member value preserves JS strict scalar identity. Object-reference examples are independent native references outside core scalar vectors; Go unsupported domain must remain a gap, never structural equality substitution.",
     "size": "Standalone Radio.Button ignores ConfigProvider componentSize. Group owns size classes. Radio radioSize/dotSize public variables are unitless.",
     "reactTracker": "Synthetic Radio onChange is not raw native change. Duplicate first input and reset-reclick may have native change but no Synthetic callback; prevented click may emit Synthetic callback with no native change. See trackerEvidence.",
     "nativeSameNameRestoration": "A defaulttrue/B false sameName clickB emitsB.change(true), both internal holders checked but final DOM Atrue/Bfalse due React controlled cousin restoration. Models/state are not a shared name store.",
     "countBoundary": "All native references are independent expectations, not product browser test counts."
   },
-  "rawEvidenceSHA256": {
-    "native-radio-source.json": "6f53d790fa174c927fa4adc1c0d02e33a9bf9bfbf081e0d5e3779b962435cb8c",
-    "radio-computed.json": "04d27fd1520459860be067ee876572d38faa9eae7214cd724c31665bd568656c",
-    "radio-computed-extras.json": "a162db24f5e5357839d537c713c1ea9318f2d8999fa22ded4674160cc17c1534",
-    "radio-ssr.json": "20c423378cf54a1ab0f3bef057a22d5347754d4827c2e020339a6088b615b58c",
-    "radio-ssr-extras.json": "7bf184965209c811eb3aa2013febb30ac3fe3f34a4748af6fc7644415b70ef27",
-    "radio-states.json": "40353da073a85a9b462372ce343a14d6ebb8d371eeeb7ba39067a907708c1fdd",
-    "radio-interactions.json": "18d33274dcf2ea8e898ee51fe918577ebb7e1b130e807e417de3f55d299c0535",
-    "radio-tracker-edges.json": "f599388341ea81da3723bae21e696d157210fafbed2f98594a39f3034ef618c4",
-    "radio-prepare-reference.json": "0ac34d0561c6fe114dbd1ab8b8e5ae62a76b1973dd738dd7ef19279df23000ef"
+  "priorEvidence": {
+    "upstream": {
+      "package": "antd",
+      "version": "6.6.7",
+      "commit": "dc3a92dcf2fd4d707418c2288901ecc86f26f647",
+      "pinnedFileSHA256": {
+        "components/radio/index.tsx": "e99bd8145617e5d068c7727a770186949004732336c47ef9e2aad66910cdf1d0",
+        "components/radio/radio.tsx": "86bda1c33f4f9876690285e2603ce28998ec9f77dd9169a644444feb66f98caa",
+        "components/radio/radioButton.tsx": "791e3aecf440dbab1c3597306ac1a0b99f5dc8db77893c6becd709ca66e83fe8",
+        "components/radio/group.tsx": "695a2e0714c740dfbdb880ebdb79cfadbfd98b8f30bbb7543d266a19fbf0f860",
+        "components/radio/context.ts": "50bf7cfab7b127b8eaee6e1937366f9e72f8c18173ac1dc821eef88a476126c8",
+        "components/radio/interface.ts": "0443f3654a3c6a788ad83301141bbc4a5ad84a2e704c8b16ab10b1b67711ee08",
+        "components/radio/style/index.ts": "dd32e2f318e0a9c8dc55faf04386619b6eccaec9691d813f2d175d7872e93cb6",
+        "components/radio/__tests__/radio.test.tsx": "39d233e0e3a86cbe3c5531d7699f96750c1dc37d04d7d0dcf5b44c10444344f7",
+        "components/radio/__tests__/group.test.tsx": "403b77d45ac3178bbddd140378c0b55d5eb900e67ca0bd3fac21316ace84e6f0",
+        "components/radio/__tests__/semantic.test.tsx": "1e49b33803cd5f0344de9983d9240163e2ec8510e25fe7ade0db739c133f2808",
+        "components/radio/__tests__/radio-button.test.tsx": "2d9c9b8bd479dbf5ae83885b0a80698d2ffee15b84d1f874997a8b6cb8221a61",
+        "components/radio/index.en-US.md": "b9590fe678196cb72e19d25f47d6768772420516b96c48f10404a61db474cdd7",
+        "components/checkbox/useBubbleLock.ts": "1802ba1e1e42d90fed52681eb143ac5bb3512d82b9d78cab77b1c4c14f72d71f",
+        "components/config-provider/context.ts": "e715b7aced2e2f6cb4525f3f6753fc93e4a0b02c3ac75f966b6528d1eab46667",
+        "components/config-provider/hooks/useSize.ts": "ca1f918801126cc9e285829caa6f90d0fcdc544eb8a3e71dad123a07f83a4718",
+        "components/config-provider/DisabledContext.tsx": "390fe559a110dccec8055a29ba6320f5876d53a855c3b1d17ef8e90a3b1d60dc",
+        "components/_util/hooks/useOrientation.ts": "319eaf242ed54353bb4775ad263c94024c36dfae98f32b6b6db3f1cf23fd3d1f",
+        "components/_util/hooks/useMergeSemantic/index.ts": "f7104ca04ae094c721a418e65959a0e168ffd2d65cc55186e45f858a876e160b",
+        "components/_util/hooks/useMergeSemantic/utils.ts": "e15b25454b2cbd40695fe608fb5b4e046d480579082772d918af07dd60d27656",
+        "components/style/index.tsx": "01787d0b5ef07dc98e18f89fa25113c6c2eef7d99bc591e76808de91dc594180",
+        "components/_util/wave/index.ts": "61aa672e33161ab18bdcbdf18cb41549fe6687212630393088b68f62c04df8b3",
+        "components/_util/wave/useWave.ts": "b516b1976fd6d88042e5bce368301e39e0c0fa947ac675273b409538401c7258",
+        "components/_util/wave/interface.ts": "4ca17091890ffe9d76ea3529df7b348dd9490163666e5c3ddc4454873720bd89"
+      }
+    },
+    "runtimePackages": {
+      "antd": {
+        "version": "6.6.7",
+        "packageJSONSHA256": "320878348e129e7ebba8e82a60912b08311819e4fa608c881e7c3baf348bd870"
+      },
+      "react": {
+        "version": "19.2.5",
+        "packageJSONSHA256": "ce01a280a6109d1a837e88ce99784f318785079dbffda086a870aad61adc94e1"
+      },
+      "react-dom": {
+        "version": "19.2.5",
+        "packageJSONSHA256": "92aa96480eaab724565c5bb8a4b1dd355114506e5babd36c48c783407ff9937d"
+      },
+      "@rc-component/util": {
+        "version": "1.14.0",
+        "packageJSONSHA256": "a812f34b63cb39a239cba30e162904a10675def2ddfa8bb858bfc1813332b084"
+      },
+      "@rc-component/checkbox": {
+        "version": "2.0.0",
+        "packageJSONSHA256": "c12cc51c748bf1cc77cb2c7517739dea090013867a1bdb7f114521aff5e1eed9"
+      },
+      "@ant-design/cssinjs-utils": {
+        "version": "2.1.2",
+        "packageJSONSHA256": "27582857a40b13e3b2bd21529347c7260db62d48e2ab45ebd34857eca9390470"
+      },
+      "@ant-design/cssinjs": {
+        "version": "2.1.2",
+        "packageJSONSHA256": "2b047e5831445ea9944beac00703589c3c26f7f3c51626894394835671744095"
+      },
+      "@playwright/test": {
+        "version": "1.64.1",
+        "packageJSONSHA256": "6b1c8bb530059f2555530e8dcc1b3803565237e17598683b3766c0fa313b3fd6"
+      },
+      "esbuild": {
+        "version": "0.28.2",
+        "packageJSONSHA256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+      }
+    },
+    "rawEvidenceSHA256": {
+      "native-radio-source.json": "6f53d790fa174c927fa4adc1c0d02e33a9bf9bfbf081e0d5e3779b962435cb8c",
+      "radio-computed.json": "04d27fd1520459860be067ee876572d38faa9eae7214cd724c31665bd568656c",
+      "radio-computed-extras.json": "a162db24f5e5357839d537c713c1ea9318f2d8999fa22ded4674160cc17c1534",
+      "radio-ssr.json": "20c423378cf54a1ab0f3bef057a22d5347754d4827c2e020339a6088b615b58c",
+      "radio-ssr-extras.json": "7bf184965209c811eb3aa2013febb30ac3fe3f34a4748af6fc7644415b70ef27",
+      "radio-states.json": "40353da073a85a9b462372ce343a14d6ebb8d371eeeb7ba39067a907708c1fdd",
+      "radio-interactions.json": "18d33274dcf2ea8e898ee51fe918577ebb7e1b130e807e417de3f55d299c0535",
+      "radio-tracker-edges.json": "f599388341ea81da3723bae21e696d157210fafbed2f98594a39f3034ef618c4",
+      "radio-prepare-reference.json": "0ac34d0561c6fe114dbd1ab8b8e5ae62a76b1973dd738dd7ef19279df23000ef"
+    },
+    "sections": [
+      "ssr.semantic",
+      "ssr.childrenPriority",
+      "interactionEvidence",
+      "trackerEvidence",
+      "prepareReference"
+    ]
   }
 }

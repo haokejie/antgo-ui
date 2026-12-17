@@ -48,6 +48,7 @@ type TextAreaProps struct {
 	Variant                                            config.Variant
 	Bordered                                           option.Value[bool]
 	Status                                             string
+	HasStatus                                          bool // An explicit empty Status suppresses the Form.Item status.
 	ReadOnly, AutoFocus                                bool
 	AllowClear                                         any
 	AutoComplete                                       option.Value[string]
@@ -68,7 +69,7 @@ type TextAreaProps struct {
 }
 
 func (p TextAreaProps) common() Props {
-	return Props{Ref: p.Ref, Events: p.Events, OnPressEnter: p.OnPressEnter, PressEnterOptions: p.PressEnterOptions, Key: p.Key, ID: p.ID, Class: p.Class, RootClass: p.RootClass, Name: p.Name, Placeholder: p.Placeholder, PrefixCls: p.PrefixCls, Attrs: p.Attrs, Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, Disabled: p.Disabled, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, ReadOnly: p.ReadOnly, AutoFocus: p.AutoFocus, AllowClear: p.AllowClear, AutoComplete: p.AutoComplete, ShowCount: p.ShowCount, Count: p.Count, DisabledWhen: p.DisabledWhen, Size: p.Size, MaxLength: p.MaxLength, ClassNames: p.ClassNames, Styles: p.Styles, Style: p.Style, ResolveSemantic: p.ResolveSemantic, OnChange: p.OnChange, OnClear: p.OnClear}
+	return Props{Ref: p.Ref, Events: p.Events, OnPressEnter: p.OnPressEnter, PressEnterOptions: p.PressEnterOptions, Key: p.Key, ID: p.ID, Class: p.Class, RootClass: p.RootClass, Name: p.Name, Placeholder: p.Placeholder, PrefixCls: p.PrefixCls, Attrs: p.Attrs, Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, Disabled: p.Disabled, Variant: p.Variant, Bordered: p.Bordered, Status: p.Status, HasStatus: p.HasStatus, ReadOnly: p.ReadOnly, AutoFocus: p.AutoFocus, AllowClear: p.AllowClear, AutoComplete: p.AutoComplete, ShowCount: p.ShowCount, Count: p.Count, DisabledWhen: p.DisabledWhen, Size: p.Size, MaxLength: p.MaxLength, ClassNames: p.ClassNames, Styles: p.Styles, Style: p.Style, ResolveSemantic: p.ResolveSemantic, OnChange: p.OnChange, OnClear: p.OnClear}
 }
 func cloneTextAreaProps(p TextAreaProps) TextAreaProps {
 	c := cloneProps(p.common())

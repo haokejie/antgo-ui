@@ -1,10 +1,10 @@
 import type { JSONValue, PopconfirmConfig } from "../../internal/browser/generated/protocol";
 import type { ComponentContext } from "../../internal/browser/runtime/lifecycle";
+import { registerButtonParent } from "../../internal/browser/shared/button-parent";
 import { validPrefix } from "../../internal/browser/shared/configuration";
 import { domSnapshot } from "../../internal/browser/shared/dom-events";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { activateStructuralStyle } from "../../internal/browser/shared/structural-style";
-import { acceptsTriggerClick } from "../../internal/browser/shared/trigger-control";
 import { styleHashClass } from "../../internal/browser/theme/style-mode";
 import rules from "../../internal/schema/popconfirmstyles/rules.json";
 import { type ConfirmState, createConfirmAction } from "./action";
@@ -128,16 +128,11 @@ export function attachPopconfirm(root: HTMLElement, context: ComponentContext, o
     }
     const events = new AbortController();
     listeners = events;
-    for (const button of buttons)
-      button.addEventListener(
-        "click",
-        (event) => {
-          if (
-            !current() ||
-            !acceptsTriggerClick(button, event) ||
-            (button === confirm ? config.confirmOverride : config.cancelOverride)
-          )
-            return;
+    for (const button of buttons) {
+      const unregister = registerButtonParent(button, {
+        owner: root,
+        click(event) {
+          if (!current()) return;
           const data = domSnapshot(button, event);
           try {
             let result: Promise<void> | undefined;
@@ -156,8 +151,9 @@ export function attachPopconfirm(root: HTMLElement, context: ComponentContext, o
             report(error);
           }
         },
-        { signal: events.signal },
-      );
+      });
+      events.signal.addEventListener("abort", unregister, { once: true });
+    }
     if (!config.loadingOverride && action.snapshot().loading) options.setLoading(confirm, true);
   };
   document.addEventListener("antgo:theme-change", theme, { signal: options.signal });

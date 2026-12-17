@@ -41,7 +41,7 @@ function hook(fn, ...args) {
 
 before(async () => {
   for (const [name, version] of [
-    ["@rc-component/select", "1.10.1"],
+    ["@rc-component/select", "1.12.1"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -314,4 +314,77 @@ test("invalid synchronous comparator output and malformed expression fail explic
     () => candidate.resolveSearchOptions(choices(), "x", true, [], { op: "not-an-operation" }),
     /expression|operation|operator/i,
   );
+});
+
+test("dynamic suffix evaluates local and Provider rules with the pinned useIcons precedence", async () => {
+  const { outputFiles } = await build({
+    entryPoints: [path.join(root, "components/selectbox/suffix.ts")],
+    bundle: true,
+    platform: "node",
+    format: "esm",
+    write: false,
+  });
+  const { suffixKey, suffixSSR } = await import(
+    `data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`
+  );
+  const useIcons = require("antd/lib/select/useIcons").default;
+  const conditions = [
+    input("loading"),
+    call("equal", input("searchValue"), literal("hide")),
+    call("boolean", input("searchValue")),
+    input("open"),
+    input("focused"),
+    input("showSearch"),
+  ];
+  const slots = {
+    "suffix-case-0": "wait",
+    "suffix-case-1": null,
+    "suffix-case-2": 0,
+    "suffix-case-3": "open",
+    "suffix-case-4": "focus",
+    "suffix-case-5": "ready",
+    loading: "loading",
+    search: "search",
+    down: null,
+    suffix: null,
+  };
+  function dynamic({ loading, searchValue, open, focused, showSearch }) {
+    if (loading) return "wait";
+    if (searchValue === "hide") return null;
+    if (searchValue) return 0;
+    if (open) return "open";
+    if (focused) return "focus";
+    if (showSearch) return "ready";
+    return null;
+  }
+  for (const provider of [false, true])
+    for (const loading of [true, false]) {
+      const native = hook(useIcons, {
+        [provider ? "contextSuffix" : "suffix"]: dynamic,
+        loading,
+        loadingIcon: "loading",
+        searchIcon: "search",
+        showSuffix: true,
+      });
+      for (const open of [false, true])
+        for (const focused of [false, true])
+          for (const showSearch of [false, true])
+            for (const searchValue of ["", "hide", "上海", "😄"]) {
+              const props = { loading, searchValue, open, focused, showSearch };
+              const expected =
+                typeof native.suffix === "function" ? native.suffix(props) : native.suffix;
+              const key = suffixKey(conditions, provider, props);
+              assert.ok(Object.hasOwn(slots, key));
+              assert.equal(
+                renderToString(slots[key]),
+                renderToString(expected),
+                JSON.stringify({ provider, ...props }),
+              );
+              if (!focused && !open)
+                assert.equal(
+                  suffixSSR({ conditions, provider, loading, showSearch, searchValue }),
+                  key,
+                );
+            }
+    }
 });

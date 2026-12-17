@@ -1,4 +1,4 @@
-// Code generated from antd 6.6.7 es/list/index.js. DO NOT EDIT.
+// Code generated from antd 6.7.4 es/list/index.js. DO NOT EDIT.
 /* MIT LICENSE
 
 Copyright (c) 2015-present Ant UED, https://xtech.antfin.com/
@@ -22,8 +22,6 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-
-import _toConsumableArray from "@babel/runtime/helpers/esm/toConsumableArray";
 import mergeProps from "@rc-component/util/es/mergeProps";
 export function prepareList({
   length,
@@ -33,7 +31,19 @@ export function prepareList({
   grid,
   currentBreakpoint,
 }) {
-  const dataSource = Array.from({ length }, (_, i) => i);
+  // Only the source indices for the visible page cross the Go/JS boundary.
+  // Normalize slice offsets with the same truncation and negative-index rules as Array.slice.
+  const index = (n) => {
+    const i = Math.trunc(n) || 0;
+    return i < 0 ? Math.max(length + i, 0) : Math.min(i, length);
+  };
+  const dataSource = {
+    length,
+    slice(start = 0, end = length) {
+      const first = index(start);
+      return Array.from({ length: index(end) - first }, (_, i) => first + i);
+    },
+  };
   const defaultPaginationProps = {
     current: 1,
     total: 0,
@@ -50,15 +60,11 @@ export function prepareList({
   );
   const largestPage = Math.ceil(paginationProps.total / paginationProps.pageSize);
   paginationProps.current = Math.min(paginationProps.current, largestPage);
-  let splitDataSource = _toConsumableArray(dataSource);
-  if (pagination) {
-    if (dataSource.length > (paginationProps.current - 1) * paginationProps.pageSize) {
-      splitDataSource = _toConsumableArray(dataSource).splice(
-        (paginationProps.current - 1) * paginationProps.pageSize,
-        paginationProps.pageSize,
-      );
-    }
-  }
+  const pageStart = (paginationProps.current - 1) * paginationProps.pageSize;
+  const splitDataSource =
+    pagination && dataSource.length > pageStart
+      ? dataSource.slice(pageStart, pageStart + paginationProps.pageSize)
+      : dataSource;
   const colStyle = (() => {
     if (!grid) {
       return undefined;
@@ -77,7 +83,7 @@ export function prepareList({
     pageSize: paginationProps.pageSize,
     total: paginationProps.total,
     position: paginationProps.position,
-    indices: splitDataSource,
+    indices: splitDataSource === dataSource ? dataSource.slice() : splitDataSource,
     colStyle: colStyle ?? null,
   };
 }

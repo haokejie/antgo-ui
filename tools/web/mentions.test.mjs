@@ -24,10 +24,10 @@ let candidate, createNative, nativeEnabled, nativeInputKeyDown;
 
 before(async () => {
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/mentions", "1.12.0"],
-    ["@rc-component/input", "1.3.1"],
-    ["@rc-component/util", "1.14.0"],
+    ["antd", "6.7.4"],
+    ["@rc-component/mentions", "1.14.1"],
+    ["@rc-component/input", "1.4.2"],
+    ["@rc-component/util", "1.14.1"],
     ["react", "19.2.5"],
   ])
     assert.equal(require(`${name}/package.json`).version, version);

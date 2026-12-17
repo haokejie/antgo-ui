@@ -1,5 +1,7 @@
 package mentions
 
+import "strconv"
+
 templ template(v view) {
  if v.AllowClear || v.Feedback {
   <span {v.rootAttrs()...}>@native(v)@suffix(v)</span>
@@ -27,7 +29,7 @@ templ suffix(v view) {
 
 templ clear(v view) {
  if v.AllowClear {
-  <button type="button" data-antgo-part="mentions-clear" class={v.Prefix+"-clear-icon",templ.KV(v.Prefix+"-clear-icon-has-suffix",v.Feedback),templ.KV(v.Prefix+"-clear-icon-hidden",v.Disabled || v.ClearDisabled || v.Value=="")} >@v.ClearIcon</button>
+  <button type="button" aria-label={v.ClearLabel} if v.ClearTabIndex!=nil {tabindex={strconv.Itoa(*v.ClearTabIndex)}} data-antgo-part="mentions-clear" class={v.Prefix+"-clear-icon",templ.KV(v.Prefix+"-clear-icon-has-suffix",v.Feedback),templ.KV(v.Prefix+"-clear-icon-hidden",v.Disabled || v.Value=="")} >@v.ClearIcon</button>
  }
 }
 

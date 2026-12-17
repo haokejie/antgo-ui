@@ -6,9 +6,11 @@ import (
 	"encoding/json"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
+	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/codec"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/value"
 	"io"
 	"regexp"
@@ -121,5 +123,45 @@ func TestPreparedPageLoadsInputNumberAndPublishesItsTheme(t *testing.T) {
 	}
 	if calls != 1 {
 		t.Fatalf("Go prefix rendered %d times", calls)
+	}
+}
+
+func TestClearOptionsAndProviderSemantics(t *testing.T) {
+	app, e := antgo.New(antgo.Options{})
+	if e != nil {
+		t.Fatal(e)
+	}
+	base := antgo.PageProps{Config: config.Props{InputNumber: &config.InputNumberConfig{
+		AllowClear: ClearOptions{TabIndex: option.Some(-1), Label: option.Some("Reset number"), ClearIcon: content.Number(0)},
+		Config:     semantic.Config{ClassNames: semantic.ClassNames{"clear": "my-clear"}},
+	}}}
+	n := 3.0
+	for _, tc := range []struct {
+		local            any
+		readOnly, button bool
+	}{{true, false, true}, {nil, true, true}, {false, false, false}, {ClearOptions{Disabled: option.Some(true)}, false, false}} {
+		page, e := app.Prepare(t.Context(), base, New(Props[*float64]{ID: "number", AllowClear: tc.local, ReadOnly: tc.readOnly, DefaultValue: option.Some(&n)}))
+		if e != nil {
+			t.Fatal(e)
+		}
+		var body bytes.Buffer
+		if e = page.Body().Render(t.Context(), &body); e != nil {
+			t.Fatal(e)
+		}
+		button := regexp.MustCompile(`<button[^>]*data-antgo-inputnumber-clear=[^>]*>.*?</button>`).FindString(body.String())
+		if (button != "") != tc.button {
+			t.Fatalf("wrong clear presence for %v", tc)
+		}
+		if !tc.button {
+			continue
+		}
+		for _, want := range []string{`tabindex="-1"`, `aria-label="Reset number"`, "my-clear", ">0</button>"} {
+			if !strings.Contains(button, want) {
+				t.Errorf("missing %s in %s", want, button)
+			}
+		}
+		if strings.Contains(button, " disabled") != tc.readOnly {
+			t.Fatalf("wrong clear disabled state: %s", button)
+		}
 	}
 }

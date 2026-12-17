@@ -99,7 +99,7 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		states, e := semanticStates(ctx, p, &defaults.Config)
+		states, legacy, e := semanticStates(ctx, p, &defaults.Config)
 		if e != nil {
 			return e
 		}
@@ -171,6 +171,12 @@ func New(props Props) templ.Component {
 			return fmt.Errorf("colorpicker: missing ColorPicker locale")
 		}
 		wire := map[string]any{"prefix": prefix, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "callerClass": strings.TrimSpace(p.Class), "rootClass": p.RootClass, "value": valueWire, "defaultValue": defaultWire, "valueCodec": map[string]any{"kind": "value"}, "controlled": controlled, "format": formatWire, "defaultFormat": defaultFormatWire, "formatControlled": p.Format.IsSet(), "mode": mode, "open": open, "openControlled": openControlled, "allowClear": p.AllowClear, "disabled": disabled, "disabledAlpha": p.DisabledAlpha, "destroyOnHidden": p.DestroyOnHidden.Or(p.DestroyTooltipOnHide.Or(false)), "disabledFormat": p.DisabledFormat, "showText": p.ShowText || p.TextRender != nil, "size": size, "rtl": settings.Direction == config.RTL, "zeroRuntime": zero, "semantics": states, "popoverId": id + "-popover", "triggerId": id, "background": background, "locale": language}
+		if legacy {
+			strict := settings.Warning == nil || settings.Warning.Strict.Or(true)
+			if warnings := devwarning.Add(ctx, "ColorPicker", "deprecated", "`styles.popupOverlayInner` is deprecated. Please use `styles.popup.container` instead.", strict); len(warnings) != 0 {
+				wire["warnings"] = warnings
+			}
+		}
 		if condition != nil {
 			wire["disabledWhen"] = condition
 		}
@@ -316,7 +322,7 @@ func New(props Props) templ.Component {
 		}
 		arrow = option.Some(arrow.Or(true))
 		center = option.Some(center.Or(false))
-		pp := popover.Props{ID: v.PopupID, TriggerID: v.TriggerID, Content: content.View(panel), Disabled: option.Some(false), Open: option.Some(initial.UI.Open), Trigger: []string{"click"}, Placement: popover.BottomLeft, Arrow: arrow, PointAtCenter: center, AutoAdjustOverflow: option.Some(p.AutoAdjustOverflow.Or(true)), DestroyOnHidden: option.Some(p.DestroyOnHidden.Or(p.DestroyTooltipOnHide.Or(false))), PopupContainer: p.PopupContainer, RootClass: p.RootClass, ClassNames: semantic.ClassNames{"root": templ.Classes(prefix, p.RootClass, v.CSSVar, prefix+"-css-var", templ.KV(prefix+"-rtl", v.RTL)).String()}, Styles: semantic.Styles{"container": p.Styles["popupOverlayInner"]}}
+		pp := popover.Props{ID: v.PopupID, TriggerID: v.TriggerID, Content: content.View(panel), Disabled: option.Some(false), Open: option.Some(initial.UI.Open), Trigger: []string{"click"}, Placement: popover.BottomLeft, Arrow: arrow, PointAtCenter: center, AutoAdjustOverflow: option.Some(p.AutoAdjustOverflow.Or(true)), DestroyOnHidden: option.Some(p.DestroyOnHidden.Or(p.DestroyTooltipOnHide.Or(false))), PopupContainer: p.PopupContainer, RootClass: p.RootClass, ClassNames: semantic.ClassNames{"root": templ.Classes(prefix, p.RootClass, v.CSSVar, prefix+"-css-var", templ.KV(prefix+"-rtl", v.RTL)).String()}}
 		if p.Trigger != "" {
 			if p.Trigger != "click" && p.Trigger != "hover" {
 				return fmt.Errorf("colorpicker: invalid trigger")

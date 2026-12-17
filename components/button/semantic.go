@@ -56,10 +56,17 @@ func resolveAppearanceWithDefaults(p Props, defaults *config.ButtonConfig) (stri
 		}
 	} else if p.Variant == Solid {
 		color, variant = "primary", Solid
-	} else if defaults != nil && defaults.Color != "" && defaults.Variant != "" {
-		color, variant = defaults.Color, defaults.Variant
-	} else if defaults != nil && defaults.Variant == Solid {
-		color, variant = "primary", Solid
+	} else {
+		if p.Variant != "" {
+			variant = p.Variant
+		} else if defaults != nil && defaults.Variant != "" {
+			variant = defaults.Variant
+		}
+		if defaults != nil && defaults.Color != "" && (p.Variant != "" || defaults.Variant != "") {
+			color = defaults.Color
+		} else if variant == Solid {
+			color = "primary"
+		}
 	}
 	if p.Ghost && variant == Solid {
 		variant = Outlined

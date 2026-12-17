@@ -140,7 +140,7 @@ func resolvePresentation[T any](ctx context.Context, p Props[T], settings config
 	if a.align == "" {
 		a.align = d.LabelAlign
 	}
-	if a.align != "" && a.align != "left" && a.align != "right" {
+	if a.align != "" && a.align != "left" && a.align != "right" && a.align != "start" && a.align != "end" {
 		return a, fmt.Errorf("form: invalid LabelAlign %q", a.align)
 	}
 	if p.Colon.IsNull() || p.LabelWrap.IsNull() {
@@ -280,7 +280,7 @@ func (v *itemView) resolveLayout(ctx context.Context, parent formPresentation, p
 	if align == "" {
 		align = parent.align
 	}
-	if align != "" && align != "left" && align != "right" {
+	if align != "" && align != "left" && align != "right" && align != "start" && align != "end" {
 		return fmt.Errorf("form: invalid Item label alignment")
 	}
 	v.names = parent.state.ClassNames
@@ -316,7 +316,7 @@ func (v *itemView) resolveLayout(ctx context.Context, parent formPresentation, p
 		offsetForLabel(&v.wrapperCol, parent.label)
 	}
 	base := v.Prefix + "-item-label"
-	v.labelCol.Class = templ.Classes(base, templ.KV(base+"-left", align == "left"), v.labelCol.Class, templ.KV(base+"-wrap", parent.wrap)).String()
+	v.labelCol.Class = templ.Classes(base, templ.KV(base+"-start "+base+"-left", align == "left" || align == "start"), v.labelCol.Class, templ.KV(base+"-wrap", parent.wrap)).String()
 	v.wrapperCol.Class = templ.Classes(v.Prefix+"-item-control", v.wrapperCol.Class).String()
 	if v.styles {
 		scope, err := render.FromContext(ctx)

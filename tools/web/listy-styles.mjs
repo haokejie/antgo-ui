@@ -6,14 +6,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const rc = JSON.parse(
   await readFile(
     path.resolve(path.dirname(require.resolve("@rc-component/listy")), "../package.json"),
     "utf8",
   ),
 );
-assert.equal(rc.version, "1.2.3");
+assert.equal(rc.version, "1.5.0");
 const React = require("react"),
   { renderToString } = require("react-dom/server"),
   { createCache, extractStyle, StyleProvider } = require("@ant-design/cssinjs"),
@@ -111,12 +111,13 @@ function extract(prefix, rootPrefix, iconPrefix, variablePrefix, hashed, props =
     "group-header-holder",
     "group-section",
     "scrollbar",
+    "hoverable",
     "rtl",
   ])
     assert.ok(component.includes(`__PREFIX__-${part}`), part);
   assert.ok(
-    !component.includes("--rc-virtual-list-scrollbar-bg:"),
-    "later upstream scrollbar overrides are outside the pinned hook",
+    component.includes("--rc-virtual-list-scrollbar-bg:var(--ant-color-split)"),
+    "Listy scrollbar must follow colorSplit",
   );
   assert.ok(
     component.includes("var(--ant-listy-item-padding-block)") &&
@@ -144,6 +145,7 @@ same(
     "sample-vars",
     true,
     { height: 160, group: { key: (item) => item.group, title: (key) => key }, sticky: true },
+    "hoverable",
     "rtl",
   ),
   component,
@@ -167,7 +169,7 @@ same(
 const target = fileURLToPath(
     new URL("../../internal/schema/listystyles/rules.json", import.meta.url),
   ),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647 components/listy/style/index.ts; @rc-component/listy@1.2.3", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/listy/style/index.ts; @rc-component/listy@1.5.0", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

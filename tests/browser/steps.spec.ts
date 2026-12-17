@@ -52,8 +52,8 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/steps", "1.2.3"],
+    ["antd", "6.7.4"],
+    ["@rc-component/steps", "1.2.5"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -503,9 +503,7 @@ test("Steps model, new Region inputs, same-root theme and rejected resources sta
   ).toEqual([]);
 });
 
-test("Steps item-only click retains the native item callback followed by TypeError", async ({
-  page,
-}) => {
+test("Steps item-only click emits once without a group callback", async ({ page }) => {
   const { errors, sent } = await open(page, "item-only"),
     oracle = await native(page, "item-only");
   for (const side of [page, oracle]) await side.locator("#steps-item-only-item-1").click();
@@ -519,13 +517,9 @@ test("Steps item-only click retains the native item callback followed by TypeErr
   ]);
   const actual = await page.evaluate(() => (window as unknown as AuditWindow).stepsAudit.errors),
     expected = await oracle.evaluate(() => (window as unknown as AuditWindow).stepsOracle.errors);
-  expect(actual).toHaveLength(1);
-  expect(expected).toHaveLength(1);
-  expect(actual[0]?.name).toBe("TypeError");
-  expect(expected[0]?.name).toBe("TypeError");
-  expect(expected[0]?.events).toEqual(sent.entries);
+  expect(expected).toEqual([]);
+  expect(actual).toEqual(expected);
   expect(sent.statuses).toEqual([200]);
   expect(sent.failed).toEqual([]);
-  expect(errors).toHaveLength(1);
-  expect(errors[0]).toContain("TypeError");
+  expect(errors).toEqual([]);
 });

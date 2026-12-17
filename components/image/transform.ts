@@ -240,7 +240,7 @@ export function createImageTransform(options: {
   window.addEventListener(
     "touchmove",
     (event) => {
-      if (options.open() && options.movable()) event.preventDefault();
+      if (options.open() && options.movable() && event.cancelable) event.preventDefault();
     },
     { signal, passive: false },
   );

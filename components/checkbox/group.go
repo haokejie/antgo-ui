@@ -15,12 +15,14 @@ import (
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/checkboxstyles"
+	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
 	"io"
+	"maps"
 	"math"
 	"slices"
 	"strings"
@@ -65,12 +67,19 @@ type GroupProps[T GroupValue] struct {
 	Bind                       state.Binding[[]T]
 	Disabled                   option.Value[bool]
 	OnChange                   event.Binding[GroupChange[T]]
+	// Group parts are root, item, itemIcon and itemLabel. ResolveSemantic
+	// receives the selection and effective disabled value at render time.
+	ClassNames      semantic.ClassNames
+	Styles          semantic.Styles
+	Style           semantic.Style
+	ResolveSemantic semantic.Resolver
 }
 type groupKey struct{}
 type renderGroup struct {
 	id, prefix, name, theme, direction, lang string
 	disabled                                 bool
 	item                                     protocol.Codec
+	itemSemantics                            *protocol.SemanticState
 	selected                                 map[string]bool
 	seen                                     map[string]bool
 }
@@ -90,8 +99,11 @@ type choiceView struct {
 	Label                                                 templ.Component
 }
 
-// Group manages one array value. Options take precedence over children when nonempty.
-func Group[T GroupValue](props GroupProps[T], children ...templ.Component) templ.Component {
+func cloneGroup[T GroupValue](props GroupProps[T]) GroupProps[T] {
+	props.Attrs = maps.Clone(props.Attrs)
+	props.Style = maps.Clone(props.Style)
+	slots := semantic.Clone(semantic.Slots{ClassNames: props.ClassNames, Styles: props.Styles})
+	props.ClassNames, props.Styles = slots.ClassNames, slots.Styles
 	props.Options = slices.Clone(props.Options)
 	for i, member := range props.Options {
 		props.Options[i] = cloneChoice(member)
@@ -102,6 +114,12 @@ func Group[T GroupValue](props GroupProps[T], children ...templ.Component) templ
 	if value, ok := props.DefaultValue.Get(); ok {
 		props.DefaultValue = option.Some(slices.Clone(value))
 	}
+	return props
+}
+
+// Group manages one array value. Options take precedence over children when nonempty.
+func Group[T GroupValue](props GroupProps[T], children ...templ.Component) templ.Component {
+	props = cloneGroup(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		if selected, ok := props.Value.Get(); ok && selected == nil {
 			return fmt.Errorf("checkbox: use an explicit empty Group value instead of nil")
@@ -207,11 +225,34 @@ func Group[T GroupValue](props GroupProps[T], children ...templ.Component) templ
 			return err
 		}
 		wire := protocol.CheckboxGroupConfig{Value: values, Controlled: controlled, Disabled: props.Disabled.Or(settings.ComponentDisabled), Item: item, Binding: binding, OnChange: change}
+		root, member, err := semanticstyles.ResolveChoiceGroup(ctx, semantic.Slots{ClassNames: props.ClassNames, Styles: props.Styles}, props.Style, props.ResolveSemantic, func() semantic.Info {
+			current := cloneGroup(props)
+			current.Disabled = option.Some(wire.Disabled)
+			current.Value = option.Some(slices.Clone(value))
+			return semantic.Info{Props: current}
+		})
+		if err != nil {
+			return err
+		}
+		if len(root.ClassNames) > 0 || len(root.Styles) > 0 {
+			wire.Semantics = []protocol.SemanticState{root}
+			css, err := semanticstyles.OwnedCSSPriority(id, wire.Semantics, 6)
+			if err != nil {
+				return err
+			}
+			if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
+				return err
+			}
+		}
 		raw, err := protocol.Marshal("CheckboxGroupConfig", wire)
 		if err != nil {
 			return err
 		}
 		attrs := templ.Attributes{}
+		if wire.Semantics != nil {
+			attrs["data-antgo-semantic-owner"] = id
+			attrs["data-antgo-semantic-state"] = "static"
+		}
 		for name, value := range props.Attrs {
 			attrs[name] = value
 		}
@@ -220,7 +261,7 @@ func Group[T GroupValue](props GroupProps[T], children ...templ.Component) templ
 		}
 		fieldRoot := control.FieldRoot(ctx)
 		ctx = control.WithoutField(ctx)
-		group := &renderGroup{id: id, prefix: prefix, name: props.Name, theme: theme, direction: string(settings.Direction), lang: strings.ReplaceAll(settings.Locale.Name(), "_", "-"), disabled: wire.Disabled, item: item, selected: selectedKeys, seen: map[string]bool{}}
+		group := &renderGroup{id: id, prefix: prefix, name: props.Name, theme: theme, direction: string(settings.Direction), lang: strings.ReplaceAll(settings.Locale.Name(), "_", "-"), disabled: wire.Disabled, item: item, itemSemantics: member, selected: selectedKeys, seen: map[string]bool{}}
 		ctx = context.WithValue(ctx, groupKey{}, group)
 		ctx, content := render.Children(ctx, children)
 		if len(props.Options) > 0 {
@@ -242,7 +283,7 @@ func Group[T GroupValue](props GroupProps[T], children ...templ.Component) templ
 		if err != nil {
 			return err
 		}
-		return groupTemplate(groupView{Hash: hash, CSSVar: settings.CSSVar.Key, ID: id, Class: props.Class, Prefix: prefix, Direction: group.direction, Lang: group.lang, Theme: theme, Config: string(raw), StateKey: stateKey, Attrs: attrs, FieldRoot: fieldRoot, Content: render.Group(content...)}).Render(ctx, w)
+		return groupTemplate(groupView{Hash: hash, CSSVar: settings.CSSVar.Key, ID: id, Class: templ.Classes(props.Class, root.ClassNames["root"]).String(), Prefix: prefix, Direction: group.direction, Lang: group.lang, Theme: theme, Config: string(raw), StateKey: stateKey, Attrs: attrs, FieldRoot: fieldRoot, Content: render.Group(content...)}).Render(ctx, w)
 	})
 }
 

@@ -26,7 +26,7 @@ test("Pagination custom size changer updates the model, clamps page and forwards
   await expect.poll(() => changes.length).toBe(2);
   expect(changes).toEqual([
     { path: "size", value: { current: 8, pageSize: 25 } },
-    { path: "page", value: { current: 4, pageSize: 25 } },
+    { path: "page", value: { current: 4, pageSize: 25, recommendPage: 3 } },
   ]);
   await page.locator("#pages-quick-size").click();
   await expect(native).toHaveValue("50");

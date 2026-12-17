@@ -35,6 +35,7 @@ import {
   createSizeGetter,
   getHeightCorrection,
   getPageXY,
+  keepInHorizontalRange,
   keepInRange,
   mountVirtualInput,
   rawScroll,
@@ -70,14 +71,9 @@ export const mount: Mount = (root, context) =>
       sticky: Row | undefined,
       stickyHolder: HTMLElement | undefined,
       scrollTarget: ScrollToState | null = null;
-    let input: ReturnType<typeof mountVirtualInput> | undefined,
-      bar = root.querySelector<HTMLElement>(":scope > [data-antgo-listy-bar]") ?? undefined,
-      thumb = bar?.querySelector<HTMLElement>("[data-antgo-listy-thumb]") ?? undefined,
-      barBound: HTMLElement | undefined,
-      barSignals: AbortController | undefined,
-      drag: { point: number; startTop: number } | undefined,
-      dragSignals: AbortController | undefined,
-      dragFrame = 0;
+    let input: ReturnType<typeof mountVirtualInput> | undefined;
+    const yBar = makeBar(false),
+      xBar = makeBar(true);
     const scope = () => context.themes.graph.require(root.dataset.antgoTheme ?? "");
     const current = () => {
       const theme = scope();
@@ -86,6 +82,7 @@ export const mount: Mount = (root, context) =>
         top,
         heights,
         tokenInput(theme.result.token, theme.result.components.Listy ?? {}),
+        holder.clientWidth,
       );
     };
     for (const node of inner.querySelectorAll<HTMLElement>("[data-antgo-listy-row]")) {
@@ -181,6 +178,7 @@ export const mount: Mount = (root, context) =>
           c.callerClass,
           semantic(c).classNames.root,
           c.rootClass,
+          c.rowHoverable !== false ? `${c.prefix}-hoverable` : "",
           c.hashClass,
           root.dataset.antgoCssVar,
           `${c.prefix}-css-var`,
@@ -200,6 +198,7 @@ export const mount: Mount = (root, context) =>
           );
         let p = current();
         if (p.options.virtual) {
+          if (c.scrollWidth) left = keepInHorizontalRange(left, c.scrollWidth, holder.clientWidth);
           const visible = p.rows.slice(p.range.start, p.range.end + 1),
             wanted = new Set(visible.map((row) => row.taggedKey));
           for (const [tagged, row] of rows)
@@ -248,6 +247,7 @@ export const mount: Mount = (root, context) =>
             prefixCls: c.prefix,
             getSize,
             scrollTop: top,
+            ...(c.scrollWidth ? { scrollWidth: c.scrollWidth, offsetX: left, rtl: c.rtl } : {}),
             virtual: !!p.range.inVirtual,
             containerAvailable: root.isConnected,
           });
@@ -277,9 +277,20 @@ export const mount: Mount = (root, context) =>
           stickyHolder?.remove();
           stickyHolder = undefined;
         }
-        const barPlan = paintBar(p);
+        const barPlan = yBar.paint(p),
+          horizontal = xBar.paint(p);
         geometry.write(
-          geometryStyle(root.id, c, p, header?.style, barPlan?.style, barPlan?.thumbStyle, !!drag),
+          geometryStyle(
+            root.id,
+            c,
+            p,
+            header?.style,
+            barPlan?.style,
+            barPlan?.thumbStyle,
+            yBar.dragging() || xBar.dragging(),
+            c.scrollWidth ? left : 0,
+            horizontal,
+          ),
         );
         input?.update();
         if (scrollTarget) {
@@ -332,7 +343,7 @@ export const mount: Mount = (root, context) =>
       left = saved.left;
       paint();
       holder.scrollTop = top;
-      holder.scrollLeft = left;
+      if (!initial.options.virtual || !c.scrollWidth) holder.scrollLeft = left;
     }
     function restoreOwned(snapshots: Map<string, InstanceSnapshot>) {
       for (const row of rows.values()) context.restoreTree(row.node, snapshots);
@@ -422,7 +433,7 @@ export const mount: Mount = (root, context) =>
       }
       if (next.left !== undefined) {
         left = next.left;
-        holder.scrollLeft = left;
+        if (!c.scrollWidth) holder.scrollLeft = left;
       }
       if (next.top !== undefined) {
         top = keepInRange(next.top, p.range.maxScrollHeight);
@@ -452,25 +463,6 @@ export const mount: Mount = (root, context) =>
       }, 3000);
       schedule();
     }
-    function currentBar(p = current()) {
-      return scrollbar({
-        prefixCls: c.prefix,
-        rtl: c.rtl,
-        scrollOffset: top,
-        scrollRange: p.range.scrollHeight ?? 0,
-        containerSize: holder.offsetHeight,
-        visible: barVisible,
-        dragging: !!drag,
-      });
-    }
-    function stopDrag() {
-      drag = undefined;
-      dragSignals?.abort();
-      dragSignals = undefined;
-      if (dragFrame) cancelAnimationFrame(dragFrame);
-      dragFrame = 0;
-      schedule();
-    }
     function syncTop(next: number) {
       const p = current();
       top = keepInRange(next, p.range.maxScrollHeight);
@@ -478,116 +470,164 @@ export const mount: Mount = (root, context) =>
       showBar();
       paint();
     }
-    function startDrag(event: MouseEvent | TouchEvent) {
-      event.preventDefault();
-      event.stopPropagation();
-      const current = currentBar();
-      drag = { point: getPageXY(event), startTop: current.top };
-      dragSignals?.abort();
-      dragSignals = new AbortController();
-      const signal = dragSignals.signal;
-      const move = (event: MouseEvent | TouchEvent) => {
-        if (!drag || !bar) return;
-        const plan = currentBar(),
-          next = scrollByThumb({
-            point: getPageXY(event),
-            pageXY: drag.point,
-            startTop: drag.startTop,
-            rect: bar.getBoundingClientRect(),
-            containerSize: holder.offsetHeight,
-            dragging: true,
-            enableScrollRange: plan.enableScrollRange,
-            enableOffsetRange: plan.enableOffsetRange,
-          });
-        if (next !== undefined) {
-          if (dragFrame) cancelAnimationFrame(dragFrame);
-          dragFrame = requestAnimationFrame(() => {
-            dragFrame = 0;
-            attempt(() => syncTop(next));
-          });
-        }
-      };
-      window.addEventListener("mousemove", move, { passive: true, signal });
-      window.addEventListener("touchmove", move, { passive: true, signal });
-      window.addEventListener("mouseup", stopDrag, { passive: true, signal });
-      window.addEventListener("touchend", stopDrag, { passive: true, signal });
+    function syncLeft(next: number) {
+      left = keepInHorizontalRange(next, c.scrollWidth, holder.clientWidth);
       showBar();
       paint();
     }
-    function paintBar(p: Plan) {
-      if (!p.options.virtual || !p.range.verticalScrollbar) {
-        if (bar) {
-          stopDrag();
-          bar.remove();
-          barSignals?.abort();
-          barSignals = undefined;
-          bar = undefined;
-          thumb = undefined;
-          barBound = undefined;
+    function makeBar(horizontal: boolean) {
+      const barAttr = horizontal ? "data-antgo-listy-bar-x" : "data-antgo-listy-bar",
+        thumbAttr = horizontal ? "data-antgo-listy-thumb-x" : "data-antgo-listy-thumb";
+      let bar = root.querySelector<HTMLElement>(`:scope > [${barAttr}]`) ?? undefined,
+        thumb = bar?.querySelector<HTMLElement>(`[${thumbAttr}]`) ?? undefined,
+        barBound: HTMLElement | undefined,
+        barSignals: AbortController | undefined,
+        drag: { point: number; startTop: number } | undefined,
+        dragSignals: AbortController | undefined,
+        dragFrame = 0;
+      function currentBar(p = current()) {
+        return scrollbar({
+          prefixCls: c.prefix,
+          rtl: c.rtl,
+          scrollOffset: horizontal ? left : top,
+          horizontal,
+          scrollRange: horizontal ? (c.scrollWidth ?? 0) : (p.range.scrollHeight ?? 0),
+          containerSize: horizontal ? holder.offsetWidth : holder.offsetHeight,
+          visible: barVisible,
+          dragging: !!drag,
+        });
+      }
+      function stopDrag() {
+        drag = undefined;
+        dragSignals?.abort();
+        dragSignals = undefined;
+        if (dragFrame) cancelAnimationFrame(dragFrame);
+        dragFrame = 0;
+        schedule();
+      }
+      function startDrag(event: MouseEvent | TouchEvent) {
+        event.preventDefault();
+        event.stopPropagation();
+        const current = currentBar();
+        drag = { point: getPageXY(event, horizontal), startTop: current.top };
+        dragSignals?.abort();
+        dragSignals = new AbortController();
+        const signal = dragSignals.signal;
+        const move = (event: MouseEvent | TouchEvent) => {
+          if (!drag || !bar) return;
+          const plan = currentBar(),
+            next = scrollByThumb({
+              horizontal,
+              rtl: c.rtl,
+              point: getPageXY(event, horizontal),
+              pageXY: drag.point,
+              startTop: drag.startTop,
+              rect: bar.getBoundingClientRect(),
+              containerSize: horizontal ? holder.offsetWidth : holder.offsetHeight,
+              dragging: true,
+              enableScrollRange: plan.enableScrollRange,
+              enableOffsetRange: plan.enableOffsetRange,
+            });
+          if (next !== undefined) {
+            if (dragFrame) cancelAnimationFrame(dragFrame);
+            dragFrame = requestAnimationFrame(() => {
+              dragFrame = 0;
+              attempt(() => (horizontal ? syncLeft(next) : syncTop(next)));
+            });
+          }
+        };
+        window.addEventListener("mousemove", move, { passive: true, signal });
+        window.addEventListener("touchmove", move, { passive: true, signal });
+        window.addEventListener("mouseup", stopDrag, { passive: true, signal });
+        window.addEventListener("touchend", stopDrag, { passive: true, signal });
+        showBar();
+        paint();
+      }
+      function paintBar(p: Plan) {
+        if (
+          !p.options.virtual ||
+          !(horizontal ? p.range.horizontalScrollbar : p.range.verticalScrollbar)
+        ) {
+          if (bar) {
+            stopDrag();
+            bar.remove();
+            barSignals?.abort();
+            barSignals = undefined;
+            bar = undefined;
+            thumb = undefined;
+            barBound = undefined;
+          }
+          return;
         }
-        return;
+        if (!bar) {
+          bar = document.createElement("div");
+          bar.setAttribute(barAttr, "");
+          bar.dataset.antgoListyOwner = root.id;
+          thumb = document.createElement("div");
+          thumb.setAttribute(thumbAttr, "");
+          thumb.dataset.antgoListyOwner = root.id;
+          bar.append(thumb);
+          root.append(bar);
+        }
+        if (!thumb) throw Error("listy: missing scrollbar thumb");
+        if (barBound !== bar) {
+          const currentBarNode = bar,
+            currentThumb = thumb;
+          barBound = bar;
+          barSignals?.abort();
+          barSignals = new AbortController();
+          const signal = barSignals.signal;
+          bar.addEventListener("touchstart", (event) => event.preventDefault(), {
+            passive: false,
+            signal,
+          });
+          bar.addEventListener("mousemove", showBar, { signal });
+          bar.addEventListener(
+            "mousedown",
+            (event) => {
+              event.stopPropagation();
+              event.preventDefault();
+              if (event.button !== 0 || currentThumb.contains(event.target as Node)) return;
+              const p = currentBar(),
+                next = scrollToTrack({
+                  horizontal,
+                  point: getPageXY(event, horizontal),
+                  rect: currentBarNode.getBoundingClientRect(),
+                  rtl: c.rtl,
+                  spinSize: p.spinSize,
+                  enableScrollRange: p.enableScrollRange,
+                  enableOffsetRange: p.enableOffsetRange,
+                });
+              if (next !== undefined) attempt(() => (horizontal ? syncLeft(next) : syncTop(next)));
+            },
+            { signal },
+          );
+          thumb.addEventListener("mousedown", (event) => attempt(() => startDrag(event)), {
+            signal,
+          });
+          thumb.addEventListener("touchstart", (event) => attempt(() => startDrag(event)), {
+            passive: false,
+            signal,
+          });
+        }
+        const result = currentBar(p);
+        bar.className = result.className;
+        thumb.className = result.thumbClassName;
+        return result;
       }
-      if (!bar) {
-        bar = document.createElement("div");
-        bar.dataset.antgoListyBar = "";
-        bar.dataset.antgoListyOwner = root.id;
-        thumb = document.createElement("div");
-        thumb.dataset.antgoListyThumb = "";
-        thumb.dataset.antgoListyOwner = root.id;
-        bar.append(thumb);
-        root.append(bar);
-      }
-      if (!thumb) throw Error("listy: missing scrollbar thumb");
-      if (barBound !== bar) {
-        const currentBarNode = bar,
-          currentThumb = thumb;
-        barBound = bar;
+      owner.cleanup(() => {
+        dragSignals?.abort();
         barSignals?.abort();
-        barSignals = new AbortController();
-        const signal = barSignals.signal;
-        bar.addEventListener("touchstart", (event) => event.preventDefault(), {
-          passive: false,
-          signal,
-        });
-        bar.addEventListener("mousemove", showBar, { signal });
-        bar.addEventListener(
-          "mousedown",
-          (event) => {
-            event.stopPropagation();
-            event.preventDefault();
-            if (event.button !== 0 || currentThumb.contains(event.target as Node)) return;
-            const p = currentBar(),
-              next = scrollToTrack({
-                point: getPageXY(event),
-                rect: currentBarNode.getBoundingClientRect(),
-                rtl: c.rtl,
-                spinSize: p.spinSize,
-                enableScrollRange: p.enableScrollRange,
-                enableOffsetRange: p.enableOffsetRange,
-              });
-            if (next !== undefined) attempt(() => syncTop(next));
-          },
-          { signal },
-        );
-        thumb.addEventListener("mousedown", (event) => attempt(() => startDrag(event)), {
-          signal,
-        });
-        thumb.addEventListener("touchstart", (event) => attempt(() => startDrag(event)), {
-          passive: false,
-          signal,
-        });
-      }
-      const result = currentBar(p);
-      bar.className = result.className;
-      thumb.className = result.thumbClassName;
-      return result;
+        if (dragFrame) cancelAnimationFrame(dragFrame);
+      });
+      return { paint: paintBar, dragging: () => !!drag };
     }
     holder.addEventListener(
       "scroll",
       (event) => {
         if (disposed) return;
         top = holder.scrollTop;
-        left = holder.scrollLeft;
+        if (!initial.options.virtual || !c.scrollWidth) left = holder.scrollLeft;
         showBar();
         if (initial.options.virtual) attempt(paint);
         if (c.onScroll)
@@ -598,6 +638,16 @@ export const mount: Mount = (root, context) =>
     holder.addEventListener("mouseenter", showBar, { signal: owner.signal });
     if (initial.options.virtual) {
       input = mountVirtualInput(holder, {
+        ...(c.scrollWidth
+          ? {
+              x: {
+                left: () => left,
+                width: c.scrollWidth,
+                rtl: c.rtl,
+                scroll: (next: number) => attempt(() => syncLeft(next)),
+              },
+            }
+          : {}),
         enabled: () => current().range.useVirtual,
         inVirtual: () => !!current().range.inVirtual,
         top: () => top,
@@ -616,11 +666,8 @@ export const mount: Mount = (root, context) =>
       disposed = true;
       if (frame) cancelAnimationFrame(frame);
       if (barTimer !== undefined) clearTimeout(barTimer);
-      dragSignals?.abort();
-      barSignals?.abort();
-      if (dragFrame) cancelAnimationFrame(dragFrame);
     });
-    if (initial.range.verticalScrollbar) showBar();
+    if (initial.range.verticalScrollbar || initial.range.horizontalScrollbar) showBar();
     paint();
     return {
       update: () => attempt(paint),

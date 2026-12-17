@@ -16,8 +16,8 @@ type NativeWindow = Window & {
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
-  expect(require("@rc-component/select/package.json").version).toBe("1.10.1");
+  expect(require("antd/package.json").version).toBe("6.7.4");
+  expect(require("@rc-component/select/package.json").version).toBe("1.12.1");
   expect(require("@rc-component/virtual-list/package.json").version).toBe("1.6.0");
   expect(require("react/package.json").version).toBe("19.2.5");
   bundle ??= build({
@@ -25,7 +25,7 @@ function nativeBundle() {
       resolveDir: path.resolve(__dirname, "../../tools/web"),
       loader: "js",
       contents: `
-import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {Select,ConfigProvider} from 'antd';
+import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {Select,ConfigProvider} from 'antd';import zhCN from 'antd/locale/zh_CN';
 const h=React.createElement;
 const cities=[{label:'常用城市',options:[{value:'beijing',label:'北京'},{value:'shanghai',label:'上海'},{value:'hangzhou',label:'杭州',disabled:true}]},{value:'shenzhen',label:'深圳'}];
 const large=Array.from({length:10000},(_,i)=>({value:'option-'+i,label:'选项 '+i}));
@@ -40,7 +40,7 @@ function Demo({kind}){
  return h(Select,props);
 }
 let root;
-globalThis.select83Oracle={mount(kind,env){document.documentElement.lang=env.lang;const holder=document.getElementById('holder');Object.assign(holder.style,env.css,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});root??=createRoot(holder);flushSync(()=>root.render(h(ConfigProvider,{theme:{hashed:false,cssVar:{prefix:'ant',key:'select83-native'}}},h(Demo,{kind}))));}};`,
+globalThis.select83Oracle={mount(kind,env){document.documentElement.lang=env.lang;const holder=document.getElementById('holder');Object.assign(holder.style,env.css,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});root??=createRoot(holder);flushSync(()=>root.render(h(ConfigProvider,{locale:zhCN,theme:{hashed:false,cssVar:{prefix:'ant',key:'select83-native'}}},h(Demo,{kind}))));}};`,
     },
     bundle: true,
     format: "iife",
@@ -259,7 +259,7 @@ test("Select chooses and clears the same single value as pinned React", { tag: "
   await compare(page, oracle, "basic");
   expect((await state(oracle, "basic")).selection).toEqual(["上海"]);
   for (const target of [page, oracle])
-    await selectRoot(target, "basic").getByRole("button", { name: "Clear", exact: true }).click();
+    await selectRoot(target, "basic").getByRole("button", { name: "清除", exact: true }).click();
   await compare(page, oracle, "basic");
   expect((await state(oracle, "basic")).selection).toEqual([]);
   await healthy(page, errors, oracle, nativeErrors, "basic");
@@ -451,9 +451,7 @@ test("Select bound multiple choice, remove, Backspace and clear follow native se
   for (const target of [page, oracle]) {
     await choose(target, "北京");
     await choose(target, "深圳");
-    await selectRoot(target, "multiple")
-      .getByRole("button", { name: "Clear", exact: true })
-      .click();
+    await selectRoot(target, "multiple").getByRole("button", { name: "清除", exact: true }).click();
   }
   await compare(page, oracle, "multiple");
   await healthy(page, errors, oracle, nativeErrors, "multiple");
@@ -702,7 +700,7 @@ test("Select mobile touch selects and clears using actual taps", { tag: "@chromi
       .tap();
   await compare(page, oracle, "basic");
   for (const target of [page, oracle])
-    await selectRoot(target, "basic").getByRole("button", { name: "Clear", exact: true }).tap();
+    await selectRoot(target, "basic").getByRole("button", { name: "清除", exact: true }).tap();
   await compare(page, oracle, "basic");
   await healthy(page, errors, oracle, nativeErrors, "basic");
   await context.close();
@@ -853,7 +851,7 @@ for (const kind of ["basic", "multiple"] as const)
       await choose(target, "上海");
       if (kind === "multiple") await input.press("Escape");
       await expect(live).toHaveText(kind === "basic" ? "上海" : "北京, 上海");
-      await selectRoot(target, kind).getByRole("button", { name: "Clear", exact: true }).click();
+      await selectRoot(target, kind).getByRole("button", { name: "清除", exact: true }).click();
       await expect(live).toHaveText("");
       // The standalone React root has only one tab stop. Move focus outside
       // both controls explicitly, including Firefox's single-stop cycle.

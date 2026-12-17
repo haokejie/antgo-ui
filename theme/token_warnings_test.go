@@ -15,7 +15,7 @@ func TestTokenDiagnosticFactsFollowCustomNotComponentDefaults(t *testing.T) {
 		oldSet, nextSet, warn bool
 		expected              any
 	}{
-		{nil, nil, false, false, false, "#f5f5f5"}, {"#123456", nil, true, false, true, "#123456"}, {"#123456", "#654321", true, true, true, "#654321"}, {"", nil, true, false, false, "#f5f5f5"}, {"", "#654321", true, true, false, "#654321"},
+		{nil, nil, false, false, false, "#f5f5f5"}, {"#123456", nil, true, false, true, "#123456"}, {"#123456", "#654321", true, true, true, "#654321"}, {"", nil, true, false, true, ""}, {"", "#654321", true, true, true, "#654321"},
 	} {
 		token := theme.Token{}
 		if row.oldSet {

@@ -6,7 +6,7 @@ import (
 )
 
 // Hash is the UTF-16/low-byte MurmurHash2 primitive used by @emotion/hash 0.8.0
-// and Ant Design 6.6.7's CSS-variable style salt. See THIRD_PARTY_NOTICES.md.
+// and Ant Design 6.7.4's CSS-variable style salt. See THIRD_PARTY_NOTICES.md.
 func Hash(text string) string {
 	s := utf16.Encode([]rune(text))
 	var h uint32
@@ -41,5 +41,5 @@ func HashClass(prefix string, enabled, development bool) string {
 	if development {
 		name = "css-dev-only-do-not-override-"
 	}
-	return name + Hash("6.6.7-true_"+prefix)
+	return name + Hash("6.7.4-true_"+prefix)
 }

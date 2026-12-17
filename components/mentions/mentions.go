@@ -35,7 +35,8 @@ type view struct {
 	ID, Root, Prefix, Theme, CSSVar, Config, StateKey, Classes, Value, ClearLabel string
 	Attrs, RootAttrs                                                              templ.Attributes
 	State                                                                         protocol.SemanticState
-	Disabled, AllowClear, ClearDisabled, Feedback                                 bool
+	ClearTabIndex                                                                 *int
+	Disabled, AllowClear, Feedback                                                bool
 	ClearIcon, FeedbackNode, Sources                                              templ.Component
 }
 
@@ -137,7 +138,7 @@ func New(props Props) templ.Component {
 			p.Size = settings.ComponentSize
 		}
 		status := p.Status
-		if s := control.CurrentStatus(ctx); s != nil && status == "" {
+		if s := control.CurrentStatus(ctx); s != nil && status == "" && !p.HasStatus {
 			status = s.Initial
 		}
 		semanticProps := cloneProps(p)
@@ -175,11 +176,11 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		allowClear, clearIcon, clearDisabled, e := resolveClear(p.AllowClear, defaults.AllowClear)
+		label, e := settings.Locale.Text("global", "clear")
 		if e != nil {
 			return e
 		}
-		clearLabel, e := settings.Locale.Text("DatePicker", "lang", "clear")
+		allowClear, clearIcon, clearLabel, clearTabIndex, e := resolveClear(p.AllowClear, defaults.AllowClear, label)
 		if e != nil {
 			return e
 		}
@@ -201,8 +202,8 @@ func New(props Props) templ.Component {
 		var feedback templ.Component = templ.NopComponent
 		hasFeedback := false
 		if s := control.CurrentStatus(ctx); s != nil {
-			if status == "" {
-				status = s.Initial
+			if p.HasStatus {
+				fieldRoot = mergeAttrs(fieldRoot, templ.Attributes{"data-antgo-status-explicit": "true"})
 			}
 			hasFeedback = s.HasFeedback
 			if s.RenderFeedback != nil && s.HasFeedback {
@@ -225,7 +226,7 @@ func New(props Props) templ.Component {
 				}
 			}
 		}
-		wire := map[string]any{"value": value, "controlled": controlled, "prefixes": prefixes, "split": p.Split.Or(" "), "options": records, "filter": filterEnabled, "loading": p.Loading, "disabled": baseDisabled, "readOnly": p.ReadOnly, "placement": p.Placement, "popupContainer": p.PopupContainer, "callerClass": templ.Classes(defaults.Class, p.Class).String(), "rootClass": p.RootClass, "popupClass": p.PopupClass, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "zeroRuntime": zero, "rtl": settings.Direction == config.RTL, "size": p.Size, "variant": p.Variant, "variantSource": variantSource, "status": p.Status, "semantics": states, "allowClear": allowClear, "clearDisabled": clearDisabled, "clearLabel": clearLabel, "textArea": area, "events": events}
+		wire := map[string]any{"value": value, "controlled": controlled, "prefixes": prefixes, "split": p.Split.Or(" "), "options": records, "filter": filterEnabled, "loading": p.Loading, "disabled": baseDisabled, "readOnly": p.ReadOnly, "placement": p.Placement, "popupContainer": p.PopupContainer, "callerClass": templ.Classes(defaults.Class, p.Class).String(), "rootClass": p.RootClass, "popupClass": p.PopupClass, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "zeroRuntime": zero, "rtl": settings.Direction == config.RTL, "size": p.Size, "variant": p.Variant, "variantSource": variantSource, "status": p.Status, "semantics": states, "allowClear": allowClear, "clearLabel": clearLabel, "textArea": area, "events": events}
 		var count protocol.InputCount
 		var showCount bool
 		if p.Count != nil {
@@ -353,7 +354,7 @@ func New(props Props) templ.Component {
 			rootAttrs["data-antgo-token-consumer"] = "Mentions"
 		}
 		scope.Require("mentions")
-		return template(view{P: p, ShowCount: showCount, CountView: countView, ID: id, Root: root, Prefix: prefix, Theme: theme, CSSVar: settings.CSSVar.Key, Config: string(encoded), StateKey: render.StateKey(id, p.Key), Classes: initial.Classes, Value: value, ClearLabel: clearLabel, Attrs: attrs, RootAttrs: rootAttrs, State: initial.State, Disabled: disabled, AllowClear: allowClear, ClearDisabled: clearDisabled, Feedback: hasFeedback, ClearIcon: clearIcon, FeedbackNode: feedback, Sources: sources}).Render(control.WithoutField(ctx), w)
+		return template(view{P: p, ShowCount: showCount, CountView: countView, ID: id, Root: root, Prefix: prefix, Theme: theme, CSSVar: settings.CSSVar.Key, Config: string(encoded), StateKey: render.StateKey(id, p.Key), Classes: initial.Classes, Value: value, ClearLabel: clearLabel, Attrs: attrs, RootAttrs: rootAttrs, State: initial.State, Disabled: disabled, AllowClear: allowClear, ClearTabIndex: clearTabIndex, Feedback: hasFeedback, ClearIcon: clearIcon, FeedbackNode: feedback, Sources: sources}).Render(control.WithoutField(ctx), w)
 	})
 }
 func mergeAttrs(values ...templ.Attributes) templ.Attributes {

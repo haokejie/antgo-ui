@@ -13,7 +13,7 @@ export function popupPlacement(
   }
   return "";
 }
-// @rc-component/dropdown 1.0.3的contextMenu仅改变未声明hideAction；
+// @rc-component/dropdown 2.0.2的contextMenu仅改变未声明hideAction；
 // @rc-component/trigger 3.10.1为纯hover添加touch，不改变显式空触发集合。
 export function dropdownActions(trigger: string[], disabled: boolean): Actions {
   const show = new Set(disabled ? [] : trigger),

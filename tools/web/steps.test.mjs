@@ -20,8 +20,8 @@ let candidate, temporary;
 
 before(async () => {
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/steps", "1.2.3"],
+    ["antd", "6.7.4"],
+    ["@rc-component/steps", "1.2.5"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -357,7 +357,7 @@ test("Steps locked rc statuses use current/initial and explicit per-item status"
   assert.deepEqual(nativeStatusList([{}, {}, {}], 1.5, 0), ["finish", "finish", "wait"]);
 });
 
-test("Steps locked click order includes item-only TypeError after the item handler", () => {
+test("Steps item click is independent of the group callback", () => {
   const order = [],
     event = { marker: "native event" };
   nativeClick(
@@ -370,14 +370,16 @@ test("Steps locked click order includes item-only TypeError after the item handl
   )(event);
   assert.deepEqual(order, ["item", 4]);
   const itemOnly = [];
-  assert.throws(() => nativeClick(() => itemOnly.push("item"), undefined, 2)(event), TypeError);
+  nativeClick(() => itemOnly.push("item"), undefined, 2)(event);
   assert.deepEqual(itemOnly, ["item"]);
   for (const key of ["Enter", " ", "Escape", "Spacebar"]) {
     const actions = [];
+    const target = { click: () => actions.push("click") };
     nativeKeyDown({
       key,
+      target,
       preventDefault: () => actions.push("prevent"),
-      currentTarget: { click: () => actions.push("click") },
+      currentTarget: target,
     });
     assert.deepEqual(actions, key === "Enter" || key === " " ? ["prevent", "click"] : []);
   }
@@ -459,7 +461,10 @@ test("Steps real SSR percent is raw, process-only and omitted for inline", () =>
     assert.doesNotMatch(html, /role="progressbar"/);
     assert.equal(html.includes("ant-steps-with-progress"), props.type !== "inline");
   }
-  assert.match(render({ items: [{ icon: 0, title: "zero" }], percent: 0 }), /role="progressbar"/);
+  assert.doesNotMatch(
+    render({ items: [{ icon: 0, title: "zero" }], percent: 0 }),
+    /role="progressbar"/,
+  );
   assert.doesNotMatch(
     render({ items: [{ icon: h("b", null, "I"), title: "custom" }], percent: 25 }),
     /role="progressbar"/,

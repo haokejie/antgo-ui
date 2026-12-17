@@ -124,3 +124,23 @@ func TestTooltipHasStableControllerAndSeparateActualRoles(t *testing.T) {
 		}
 	}
 }
+
+func TestDisabledSubmenuPropagatesAndNumericIconsRemainRenderable(t *testing.T) {
+	output, wire, err := renderMenu(t, New(Props{
+		ID: "menu-merged", Mode: Inline, ItemIcon: content.Text("root-icon"), ForceSubMenuRender: true,
+		Items: []Item{{Key: key.String("parent"), Label: content.Text("Parent"), Disabled: true, ItemIcon: content.Text("sub-icon"), ExpandIcon: content.Number(0),
+			Children: []Item{{Key: key.String("nested"), Label: content.Text("Nested"), ItemIcon: content.Bool(false)}, {Key: key.String("zero"), Label: content.Text("Zero"), ItemIcon: content.Number(0)}}}},
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(wire.Items) != 3 || !wire.Items[1].Disabled || !wire.Items[2].Disabled {
+		t.Fatal("disabled ancestor did not reach descendants")
+	}
+	if _, declared := wire.Items[1].ItemData.Object.Fields["disabled"]; declared {
+		t.Fatal("inherited disabled changed the raw item")
+	}
+	if strings.Count(output, `aria-disabled="true"`) != 3 || !strings.Contains(output, `>Nested</span>sub-icon</li>`) || !strings.Contains(output, `>Zero</span>0</li>`) || !strings.Contains(output, `>Parent</span>0</div>`) {
+		t.Fatal("disabled state or inherited and zero icons were lost")
+	}
+}

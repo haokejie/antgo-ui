@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/message/style/index.ts; fixed useZIndex constants.
+// Ant Design 6.7.4 components/message/style/index.ts; fixed useZIndex constants.
 const CONTAINER_OFFSET = 100;
 const CONTAINER_OFFSET_MAX_COUNT = 10;
 const CONTAINER_MAX_OFFSET = CONTAINER_OFFSET * CONTAINER_OFFSET_MAX_COUNT;

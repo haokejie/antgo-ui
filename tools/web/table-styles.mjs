@@ -6,14 +6,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const rc = JSON.parse(
   await readFile(
     path.resolve(path.dirname(require.resolve("@rc-component/table")), "../package.json"),
     "utf8",
   ),
 );
-assert.equal(rc.version, "1.11.1");
+assert.equal(rc.version, "1.12.1");
 const React = require("react"),
   { renderToString } = require("react-dom/server"),
   { createCache, extractStyle, StyleProvider } = require("@ant-design/cssinjs"),
@@ -211,7 +211,7 @@ same(
 const target = fileURLToPath(
     new URL("../../internal/schema/tablestyles/rules.json", import.meta.url),
   ),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647 components/table/style/index.ts + all fifteen imported style generators", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/table/style/index.ts + all fifteen imported style generators", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

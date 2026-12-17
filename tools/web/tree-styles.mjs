@@ -9,8 +9,8 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/tree/package.json").version, "1.4.0");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/tree/package.json").version, "1.5.3");
 const { ConfigProvider, Tree } = require("antd");
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -169,7 +169,7 @@ assert.equal(
 );
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   target = path.join(root, "internal/schema/treestyles/rules.json"),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dc components/tree/style/{index,directory}.ts + checkbox/style + style/motion/collapse, rc-tree@1.4.0", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e0 components/tree/style/{index,directory}.ts + checkbox/style + style/motion/collapse, rc-tree@1.5.3", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

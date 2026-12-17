@@ -7,33 +7,31 @@ import {
   type Panel as TimePanel,
   type UnitValue,
 } from "../../internal/pickertime/native_gen.mjs";
-import { signature, timeCellKey } from "./logic";
+import { language, signature, timeCellKey } from "./logic";
 export type TimeColumns = Map<
   string,
   { node: HTMLElement; control: ReturnType<typeof mountTimeColumn>; signature: string }
 >;
 
 function mountColumn(node: HTMLElement, props: ScrollProps) {
-  const control = mountTimeColumn(node, props);
-  // Only classic scrollbars reduce the space available to a time cell.
-  // The separator between columns also contributes to offsetWidth.
-  const observer = new ResizeObserver(() => {
-    const style = getComputedStyle(node);
-    const borders =
-      Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
-    node.toggleAttribute(
-      "data-antgo-time-gutter",
-      node.offsetWidth - node.clientWidth > Math.ceil(borders),
-    );
-  });
-  observer.observe(node);
-  return {
-    ...control,
-    dispose() {
-      observer.disconnect();
-      control.dispose();
+  return mountTimeColumn(node, props, {
+    render(view) {
+      node.setAttribute("role", view.role);
+      const label = view["aria-label"];
+      if (label === undefined) node.removeAttribute("aria-label");
+      else node.setAttribute("aria-label", label);
+      view.children.forEach(({ props: cell }, index) => {
+        const li = node.children[index];
+        if (!(li instanceof HTMLLIElement)) throw Error("datepicker: missing time unit");
+        cell.ref?.(li);
+        li.tabIndex = cell.tabIndex;
+        li.setAttribute("role", cell.role);
+        li.setAttribute("aria-label", cell["aria-label"]());
+        li.setAttribute("aria-disabled", String(cell["aria-disabled"]));
+        li.setAttribute("aria-selected", String(cell["aria-selected"]));
+      });
     },
-  };
+  });
 }
 
 // The popup keeps its DOM while hidden. Pending scroll selections and frame
@@ -177,6 +175,7 @@ export function paintTimeView(view: TimeView, plan: TimePanel | null) {
     for (const node of existing.values()) retire(node);
     for (const node of added) context.mountOwned(node);
     const props: ScrollProps = {
+      locale: language(c),
       units: column.units,
       value: column.value,
       type,

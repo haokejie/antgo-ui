@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"io"
 	"maps"
 	"net/url"
@@ -203,6 +204,19 @@ func renderButton(props Props, children ...templ.Component) templ.Component {
 			if state := compact.Current(ctx); state != nil {
 				props.Size = Size(state.Size)
 			}
+		}
+		var providerVariant string
+		if settings.Button != nil {
+			providerVariant = string(settings.Button.Variant)
+		}
+		inherited, configured := variantcontext.Supported(ctx, providerVariant, settings.Variant, "outlined", "solid", "dashed", "filled", "text", "link")
+		if configured {
+			var defaults config.ButtonConfig
+			if settings.Button != nil {
+				defaults = *settings.Button
+			}
+			defaults.Variant = Variant(inherited)
+			settings.Button = &defaults
 		}
 		props.Color, props.Variant = resolveAppearanceWithDefaults(props, settings.Button)
 		props.Danger = props.Color == "danger"
@@ -504,7 +518,12 @@ func renderButton(props Props, children ...templ.Component) templ.Component {
 		}
 		if props.Href != "" {
 			attrs["aria-disabled"] = fmt.Sprint(disabled)
-			attrs["tabindex"] = "0"
+			tab, ok := attrs["tabindex"]
+			if !ok || tab == nil {
+				tab = "0"
+			}
+			attrs["tabindex"] = tab
+			attrs["data-antgo-link-tabindex"] = fmt.Sprint(tab)
 			if disabled {
 				attrs["tabindex"] = "-1"
 			}

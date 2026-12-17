@@ -536,6 +536,17 @@ func (m *Manager) add(ctx context.Context, id, parent, owner string, config them
 		if err := semanticstyles.ValidateReference(ctx, &preferences.InputNumber.Semantic, "InputNumber"); err != nil {
 			return err
 		}
+		if clear := preferences.InputNumber.AllowClear; clear != nil && clear.Icon != nil {
+			n, err := contents.Decode(clear.Icon)
+			if err != nil {
+				return err
+			}
+			if n.Kind() == "ref" {
+				if err = contents.Registry(ctx).Validate(n.Reference()); err != nil {
+					return err
+				}
+			}
+		}
 	}
 	if preferences.Card != nil {
 		if err := semanticstyles.ValidateReference(ctx, &preferences.Card.Semantic, "Card"); err != nil {

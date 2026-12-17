@@ -39,6 +39,7 @@ const fieldAttrs = [
   "data-antgo-field-item",
   "data-antgo-field-control",
   "data-antgo-input-status",
+  "data-antgo-status-explicit",
   "data-antgo-field-status",
   "data-antgo-has-feedback",
   "data-antgo-status-owner",
@@ -682,8 +683,7 @@ export const mount: Mount = (root, context) =>
         if (!actual.result.effective.zeroRuntime)
           activateStructuralStyle(
             "treeselect",
-            links.component +
-              rules.component.replaceAll("__TREE_PREFIX__", quote(c.hookTreePrefix)),
+            links.component + rules.component.replaceAll("__TREE_PREFIX__", quote(c.treePrefix)),
             c.prefix,
             c.hashClass,
             actual.namespace.prefix,

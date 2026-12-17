@@ -95,7 +95,7 @@ test("TimePicker single and range do not write hovered times into the inputs", a
   await expect(single).toHaveValue("14:30:40");
   await hour.click();
   await expect(single).toHaveValue("16:30:40");
-  await popup(page, "time-preview").locator(".ant-picker-ok button").click();
+  await popup(page, "time-preview").locator("button.ant-picker-ok").click();
   const start = page.locator("#time-range-preview-start");
   await start.click();
   await popup(page, "time-range-preview")

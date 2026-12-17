@@ -117,3 +117,17 @@ func TestFeedbackRejectsInvalidConfiguration(t *testing.T) {
 		t.Fatal("unowned feedback text accepted")
 	}
 }
+
+func TestExplicitEmptyControlStatusKeepsFeedback(t *testing.T) {
+	markup := feedbackHTML(t, form.New(form.Props[profile]{}, form.Item(form.ItemProps{
+		Name: form.Path("name"), HasFeedback: option.Some(true), ValidateStatus: option.Some(form.StatusError),
+	}, input.New(input.Props{ID: "no-status", HasStatus: true}))))
+	for _, attr := range []string{`data-antgo-field-status=""`, `data-antgo-status-explicit="true"`, `data-antgo-has-feedback="true"`, `data-antgo-feedback-slot="error"`} {
+		if !strings.Contains(markup, attr) {
+			t.Fatalf("missing %s", attr)
+		}
+	}
+	if strings.Contains(markup, "ant-input-status-error") {
+		t.Fatal("empty status must override the inherited validation class")
+	}
+}

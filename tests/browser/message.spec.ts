@@ -91,6 +91,15 @@ test("Message six semantic parts, five type icons, plain content and actual clic
     const coordinates: { x: number; y: number }[] = [];
     for (const side of [page, oracle]) {
       await stable(side);
+      const content = side.locator(".ant-message-list-content");
+      await expect(content).toHaveCSS("pointer-events", "none");
+      await expect(keyed(side, "basic-info")).toHaveCSS("pointer-events", "auto");
+      const outside = await content.evaluate((list) => {
+        const box = list.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.left + 2, box.top + 4);
+        return !!hit && !list.contains(hit);
+      });
+      expect(outside).toBe(true);
       const box = await keyed(side, "basic-info").boundingBox();
       if (!box) throw Error("missing native Message row bounds");
       const point = { x: Math.floor(box.x + 4), y: Math.floor(box.y + 4) };

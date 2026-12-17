@@ -1089,7 +1089,7 @@ function isRecord(value) {
 
 // internal/browser/generated/protocol.ts
 var definitions = {
-  version: 151,
+  version: 152,
   types: {
     Transport: {
       headers: {
@@ -1442,9 +1442,6 @@ var definitions = {
       hasSuffix: {
         type: "boolean",
       },
-      clearDisabled: {
-        type: "boolean",
-      },
       showCount: {
         type: "boolean",
       },
@@ -1500,6 +1497,22 @@ var definitions = {
       },
     },
     InputNumberConfig: {
+      allowClear: {
+        type: "boolean",
+        optional: true,
+      },
+      clearTabIndex: {
+        type: "integer",
+        optional: true,
+      },
+      clearLabel: {
+        type: "string",
+        optional: true,
+      },
+      onClear: {
+        type: "Binding",
+        optional: true,
+      },
       valueCodec: {
         type: "Codec",
       },
@@ -1964,7 +1977,7 @@ var definitions = {
       semantic: { type: "SemanticDefaults" },
       colon: { type: "boolean", optional: true },
       labelWrap: { type: "boolean", optional: true },
-      labelAlign: { type: "string", enum: ["left", "right"], optional: true },
+      labelAlign: { type: "string", enum: ["left", "right", "start", "end"], optional: true },
       requiredMark: { type: "string", enum: ["required", "hidden", "optional"], optional: true },
       tooltipTitle: { type: "ContentNode", optional: true },
       tooltipIcon: { type: "ContentNode", optional: true },
@@ -1978,6 +1991,21 @@ var definitions = {
       binding: { type: "Binding" },
     },
     ConfigSpec: {
+      dividerVariant: {
+        type: "string",
+        enum: ["solid", "dashed", "dotted"],
+        optional: true,
+      },
+      stepsVariant: {
+        type: "string",
+        enum: ["filled", "outlined"],
+        optional: true,
+      },
+      timelineVariant: {
+        type: "string",
+        enum: ["filled", "outlined"],
+        optional: true,
+      },
       checkbox: { type: "SemanticDefaults", optional: true },
       formPresentation: { type: "FormPresentationDefaults", optional: true },
       popupOverflow: { type: "string", enum: ["viewport", "scroll"], optional: true },
@@ -2155,6 +2183,10 @@ var definitions = {
       },
       targetContainer: {
         type: "ContainerTarget",
+        optional: true,
+      },
+      autoComplete: {
+        type: "AutoCompleteDefaults",
         optional: true,
       },
       select: {
@@ -2347,6 +2379,21 @@ var definitions = {
       },
     },
     ConfigResolved: {
+      dividerVariant: {
+        type: "string",
+        enum: ["solid", "dashed", "dotted"],
+        optional: true,
+      },
+      stepsVariant: {
+        type: "string",
+        enum: ["filled", "outlined"],
+        optional: true,
+      },
+      timelineVariant: {
+        type: "string",
+        enum: ["filled", "outlined"],
+        optional: true,
+      },
       checkbox: { type: "SemanticDefaults", optional: true },
       formPresentation: { type: "FormPresentationDefaults", optional: true },
       popupOverflow: { type: "string", enum: ["viewport", "scroll"], optional: true },
@@ -2518,6 +2565,10 @@ var definitions = {
       },
       targetContainer: {
         type: "ContainerTarget",
+        optional: true,
+      },
+      autoComplete: {
+        type: "AutoCompleteDefaults",
         optional: true,
       },
       select: {
@@ -3256,6 +3307,10 @@ var definitions = {
       },
     },
     CheckboxGroupConfig: {
+      semantics: {
+        type: "[]SemanticState",
+        optional: true,
+      },
       value: {
         type: "[]json",
       },
@@ -4574,6 +4629,10 @@ var definitions = {
       },
     },
     RadioContext: {
+      itemSemantics: {
+        type: "SemanticState",
+        optional: true,
+      },
       owner: {
         type: "string",
       },
@@ -5534,6 +5593,10 @@ var definitions = {
       },
     },
     TabsMore: {
+      onOpenChange: {
+        type: "Binding",
+        optional: true,
+      },
       prefix: {
         type: "string",
       },
@@ -5609,6 +5672,10 @@ var definitions = {
       },
     },
     TabsConfig: {
+      cardTabChange: {
+        type: "Binding",
+        optional: true,
+      },
       kind: {
         type: "string",
         enum: ["line", "card", "editable-card"],
@@ -5727,6 +5794,10 @@ var definitions = {
       },
     },
     InputNumberDefaults: {
+      allowClear: {
+        type: "InputClearSpec",
+        optional: true,
+      },
       semantic: {
         type: "SemanticDefaults",
       },
@@ -5764,6 +5835,14 @@ var definitions = {
       },
     },
     InputClearSpec: {
+      tabIndex: {
+        type: "integer",
+        optional: true,
+      },
+      label: {
+        type: "string",
+        optional: true,
+      },
       enabled: {
         type: "boolean",
       },
@@ -6192,6 +6271,26 @@ var definitions = {
       binding: { type: "Binding" },
     },
     SelectBoxConfig: {
+      suffixConditions: {
+        type: "[]Expression",
+        optional: true,
+      },
+      providerSuffixConditions: {
+        type: "[]Expression",
+        optional: true,
+      },
+      forceArrow: {
+        type: "boolean",
+        optional: true,
+      },
+      autoComplete: {
+        type: "string",
+        optional: true,
+      },
+      clearTabIndex: {
+        type: "integer",
+        optional: true,
+      },
       popupTemplate: { type: "string", enum: ["wrap", "replace"], optional: true },
       popupOverflow: { type: "string", enum: ["viewport", "scroll"], optional: true },
       optionsSource: { type: "SelectOptionsSource", optional: true },
@@ -6492,7 +6591,30 @@ var definitions = {
         optional: true,
       },
     },
+    AutoCompleteDefaults: {
+      allowClear: {
+        type: "SelectClearSpec",
+        optional: true,
+      },
+    },
+    SelectSuffixRule: {
+      when: {
+        type: "Expression",
+      },
+      content: {
+        type: "ContentNode",
+        optional: true,
+      },
+    },
     SelectDefaults: {
+      suffixRender: {
+        type: "[]SelectSuffixRule",
+        optional: true,
+      },
+      autoComplete: {
+        type: "string",
+        optional: true,
+      },
       semantic: {
         type: "SemanticDefaults",
       },
@@ -6534,6 +6656,14 @@ var definitions = {
       },
     },
     SelectClearSpec: {
+      tabIndex: {
+        type: "integer",
+        optional: true,
+      },
+      disabled: {
+        type: "boolean",
+        optional: true,
+      },
       enabled: {
         type: "boolean",
       },
@@ -6895,7 +7025,7 @@ var definitions = {
       disabled: {
         type: "boolean",
       },
-      iconTruthy: {
+      iconRenderable: {
         type: "boolean",
       },
       contentTruthy: {
@@ -7448,6 +7578,14 @@ var definitions = {
       },
     },
     BorderBeamConfig: {
+      fixedInsets: {
+        type: "[]integer",
+        optional: true,
+      },
+      warnings: {
+        type: "[]DevWarning",
+        optional: true,
+      },
       prefix: {
         type: "string",
       },
@@ -8247,12 +8385,6 @@ var definitions = {
       disabled: {
         type: "boolean",
       },
-      confirmOverride: {
-        type: "boolean",
-      },
-      cancelOverride: {
-        type: "boolean",
-      },
       loadingOverride: {
         type: "boolean",
       },
@@ -8874,9 +9006,6 @@ var definitions = {
       confirmLoading: {
         type: "boolean",
       },
-      okOverride: {
-        type: "boolean",
-      },
       centered: {
         type: "boolean",
       },
@@ -8987,6 +9116,10 @@ var definitions = {
       },
     },
     SliderConfig: {
+      ariaDescribedBy: {
+        type: "json",
+        optional: true,
+      },
       rootPrefix: {
         type: "string",
       },
@@ -10834,9 +10967,6 @@ var definitions = {
       allowClear: {
         type: "boolean",
       },
-      clearDisabled: {
-        type: "boolean",
-      },
       clearLabel: {
         type: "string",
       },
@@ -11560,6 +11690,10 @@ var definitions = {
       },
     },
     DatePickerDefaults: {
+      suffix: {
+        type: "ContentNode",
+        optional: true,
+      },
       semantic: {
         type: "SemanticDefaults",
       },
@@ -12790,6 +12924,14 @@ var definitions = {
       },
     },
     TableExpandable: {
+      showExpandAll: {
+        type: "boolean",
+        optional: true,
+      },
+      onExpandAll: {
+        type: "Binding",
+        optional: true,
+      },
       keys: {
         type: "json",
       },
@@ -12904,6 +13046,10 @@ var definitions = {
       },
     },
     ColorPickerConfig: {
+      warnings: {
+        type: "[]DevWarning",
+        optional: true,
+      },
       value: {
         type: "ComputedValue",
       },
@@ -13069,6 +13215,14 @@ var definitions = {
       },
     },
     ListyConfig: {
+      scrollWidth: {
+        type: "number",
+        optional: true,
+      },
+      rowHoverable: {
+        type: "boolean",
+        optional: true,
+      },
       items: {
         type: "[]ListyItem",
       },
@@ -13196,6 +13350,10 @@ var definitions = {
       },
     },
     CascaderConfig: {
+      checkStrictly: {
+        type: "boolean",
+        optional: true,
+      },
       renderRest: {
         type: "boolean",
         optional: true,
@@ -13359,6 +13517,10 @@ var definitions = {
       },
     },
     CascaderDefaults: {
+      allowClear: {
+        type: "SelectClearSpec",
+        optional: true,
+      },
       semantic: {
         type: "SemanticDefaults",
       },
@@ -13392,6 +13554,10 @@ var definitions = {
       },
     },
     TreeSelectDefaults: {
+      allowClear: {
+        type: "SelectClearSpec",
+        optional: true,
+      },
       semantic: {
         type: "SemanticDefaults",
       },
@@ -13663,9 +13829,6 @@ var definitions = {
         type: "string",
       },
       treePrefix: {
-        type: "string",
-      },
-      hookTreePrefix: {
         type: "string",
       },
       rootPrefix: {
@@ -13951,10 +14114,6 @@ var definitions = {
       },
       key: {
         type: "ComputedValue",
-      },
-      cancelOverride: {
-        type: "boolean",
-        optional: true,
       },
       okLoadingOverride: {
         type: "boolean",

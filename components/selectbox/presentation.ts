@@ -125,7 +125,7 @@ export function optionSemanticRules(
   return rules;
 }
 
-// @rc-component/select 1.10.1 SelectInput/Content/MultipleContent.renderItem.
+// @rc-component/select 1.12.1 SelectInput/Content/MultipleContent.renderItem.
 // Truncation is presentation only; title and callback labels retain the source.
 export function tagLabel(label: unknown, maxTagTextLength: number | undefined): unknown {
   if (

@@ -91,6 +91,8 @@ function original(info = {}, clock = scheduler()) {
   let cursor = 0,
     pending = [];
   const React = {
+    useState: (value) => [value, () => {}],
+    useEffect() {},
     useMemo: (fn) => fn(),
     useCallback: (fn) => fn,
     useContext: (context) => context,
@@ -157,6 +159,7 @@ function original(info = {}, clock = scheduler()) {
     )(localRequire, module, module.exports, clock.setDelay, clock.clearDelay);
     return module.exports;
   }
+  util.useAllowClear = load(require.resolve("@rc-component/util/lib/hooks/useAllowClear")).default;
   const entry = (file) => load(path.join(pickerRoot, "lib", file)).default;
   return {
     entry,
@@ -358,13 +361,17 @@ test("original TimeColumn and useScrollTo own RAF, 300ms scroll selection and cl
     expectedEvents = [];
   const make = (events) => ({
     type: "hour",
+    locale,
     value: 3,
     units: [0, 1, 2, 3].map((n) => ({ value: n, label: String(n), disabled: n === 1 })),
     changeOnScroll: true,
     onChange: (value) => events.push(value),
   });
   const actual = time.mountTimeColumn(actualElement, make(actualEvents), actualClock),
-    oracle = original({ prefixCls: "ant-picker", classNames: {}, styles: {} }, expectedClock);
+    oracle = original(
+      { prefixCls: "ant-picker", classNames: {}, styles: {}, locale },
+      expectedClock,
+    );
   let expectedTree = oracle.renderColumn(make(expectedEvents), expectedElement);
   const equal = () => {
     assert.equal(actualElement.scrollTop, expectedElement.scrollTop);
@@ -412,6 +419,7 @@ test("settling popup scale preserves the scroll direction, wheel choice and opti
       chosen = [];
     const props = {
       type: "hour",
+      locale,
       value,
       units: [0, 1, 2, 3].map((n) => ({ value: n, label: String(n) })),
       changeOnScroll: true,
@@ -459,6 +467,7 @@ test("settling does not turn a user's fractional scroll into a tie across enable
       element,
       {
         type: "hour",
+        locale,
         value,
         optionalValue: 1,
         units: [0, 1, 2, 3].map((n) => ({
@@ -513,4 +522,74 @@ test("time panel program executes identically in Goja", async () => {
   } finally {
     await rm(temporary, { recursive: true, force: true });
   }
+});
+
+test("keyboard focus skips disabled units and resets on blur or external selection", () => {
+  const el = columnElement();
+  const selections = [];
+  const events = [];
+  const props = {
+    type: "hour",
+    locale,
+    value: 0,
+    units: [0, 1, 2, 3].map((n) => ({ value: n, label: String(n), disabled: n === 1 })),
+    onChange(value) {
+      selections.push(value);
+    },
+  };
+  const oracle = original({ prefixCls: "ant-picker", locale, classNames: {}, styles: {} });
+  const originalTree = oracle.renderColumn(props, columnElement());
+  const names = originalTree.props.children.map(({ props: p }) => p["aria-label"]);
+  const display = [];
+  let current = 0;
+  el.contains = (target) => target?.parentElement === el;
+  const mount = time.mountTimeColumn(el, props, {
+    ...scheduler(),
+    render(view) {
+      assert.equal(view.role, "listbox");
+      assert.equal(view["aria-label"], originalTree.props["aria-label"]);
+      assert.deepEqual(
+        view.children.map(({ props: p }) => p["aria-label"]()),
+        names,
+      );
+      for (const { props: p } of view.children) {
+        const value = p["data-value"];
+        p.ref?.({
+          focus() {
+            current = value;
+            events.push(value);
+          },
+        });
+        display[value] = p.tabIndex;
+      }
+    },
+  });
+  function key(name) {
+    let prevented = false;
+    el.listeners.get("keydown")({
+      type: "keydown",
+      target: { dataset: { value: String(current) }, parentElement: el },
+      key: name,
+      preventDefault() {
+        prevented = true;
+      },
+    });
+    assert.equal(prevented, true);
+  }
+  key("ArrowDown");
+  assert.equal(current, 2);
+  assert.deepEqual(display, [-1, -1, 0, -1]);
+  key("ArrowDown");
+  key("ArrowDown");
+  key("ArrowUp");
+  key("Enter");
+  assert.deepEqual(events, [2, 3, 0, 3]);
+  assert.deepEqual(selections, [3]);
+  el.listeners.get("focusout")({ type: "focusout", relatedTarget: null });
+  assert.deepEqual(display, [0, -1, -1, -1]);
+  mount.update({ ...props, value: 2 });
+  assert.deepEqual(display, [-1, -1, 0, -1]);
+  mount.dispose();
+  oracle.dispose();
+  assert.equal(el.listeners.size, 0);
 });

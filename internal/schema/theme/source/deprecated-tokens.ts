@@ -1,4 +1,4 @@
-// Pinned Ant Design 6.6.7 component deprecatedTokens and cssinjs-utils mapping.
+// Pinned Ant Design 6.7.4 component deprecatedTokens and cssinjs-utils mapping.
 export const deprecatedTokens: Record<string, [string, string][]> = {
   Carousel: [['dotWidthActive', 'dotActiveWidth']],
   Menu: [
@@ -42,15 +42,15 @@ export function tokenWarningCatalog() {
   return result;
 }
 
-// Same truthiness gate/nullish precedence as pinned getComponentToken.
+// Only null and undefined are absent in getComponentToken.
 export function applyDeprecatedTokens(component: string, values: Record<string, unknown>) {
   const token = { ...values };
   const warnings: string[] = [];
   (deprecatedTokens[component] ?? []).forEach((pair) => {
     const old = pair[0];
     const next = pair[1];
-    if (token[old]) warnings.push(tokenWarning(component, old, next));
-    if (token[old] || token[next]) token[next] = token[next] ?? token[old];
+    if (token[old] != null) warnings.push(tokenWarning(component, old, next));
+    if (token[old] != null || token[next] != null) token[next] = token[next] ?? token[old];
   });
   return { token, warnings };
 }

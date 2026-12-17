@@ -85,16 +85,20 @@ type Props[T any] struct {
 	// Each option's display role has its own content identity. Changing the
 	// selected source mounts that source; use Bind for shared persistent state.
 	// Newly appearing virtual/remote Go content requires an explicit renderer endpoint.
-	PrepareContent          bool
-	Mode                    Mode
-	Value, DefaultValue     option.Value[T]
-	Bind                    state.Binding[T]
-	LabelInValue            bool
-	Disabled                option.Value[bool]
-	DisabledWhen            state.Condition
-	AllowClear              any
-	ClearIcon               content.Node
-	Prefix, SuffixIcon      content.Node
+	PrepareContent             bool
+	Mode                       Mode
+	Value, DefaultValue        option.Value[T]
+	Bind                       state.Binding[T]
+	LabelInValue               bool
+	Disabled                   option.Value[bool]
+	DisabledWhen               state.Condition
+	AllowClear                 any
+	AutoComplete               option.Value[string]
+	ClearIcon                  content.Node
+	Prefix, Suffix, SuffixIcon content.Node
+	// SuffixRender selects the first matching case. With no match the suffix
+	// is empty. It replaces SuffixIcon and cannot be combined with Suffix.
+	SuffixRender            []SuffixCase
 	LoadingIcon, SearchIcon content.Node
 	RemoveIcon              content.Node
 	MenuItemSelectedIcon    content.Node
@@ -139,6 +143,7 @@ type Props[T any] struct {
 	Size                            config.Size
 	Variant                         config.Variant
 	Status                          string
+	HasStatus                       bool
 	AutoFocus                       bool
 	OnChange                        event.Binding[Change[T]]
 	OnSelect                        event.Binding[Selection]
@@ -194,6 +199,7 @@ type view struct {
 	Prepared                                                                                  []preparedLabel
 	Presentation                                                                              presentationValue
 	PrefixVisible, SuffixVisible, SuffixContent, Loading, ShowRest, ResponsiveRest, RestEmpty bool
+	ClearTabIndex                                                                             *int
 	SuffixKey, ClearLabel, RestText, RestTitle                                                string
 	RestTitleSet                                                                              bool
 	RendererBanks, RendererRest                                                               templ.Component
@@ -208,6 +214,7 @@ func cloneSelectProps[T any](props Props[T]) Props[T] {
 	props.Attrs = maps.Clone(props.Attrs)
 	props.Events = slices.Clone(props.Events)
 	props.Style = maps.Clone(props.Style)
+	props.SuffixRender = slices.Clone(props.SuffixRender)
 	props.PopupStyle = maps.Clone(props.PopupStyle)
 	if clear, ok := props.AllowClear.(*ClearOptions); ok && clear != nil {
 		copy := *clear
@@ -280,6 +287,17 @@ func New[T any](props Props[T]) templ.Component {
 			}
 			p.ID = p.Ref.ID()
 		}
+		if len(p.SuffixRender) > 0 {
+			if p.Suffix.IsSet() {
+				return fmt.Errorf("selectbox: Suffix and SuffixRender are exclusive")
+			}
+			p.SuffixIcon = content.Node{}
+		} else if p.Suffix.IsSet() {
+			p.SuffixIcon = p.Suffix
+		}
+		if p.AutoComplete.IsNull() {
+			return fmt.Errorf("selectbox: AutoComplete cannot be null")
+		}
 		defaults := settings.Select
 		if baseFrame != nil {
 			defaults = nil
@@ -288,14 +306,14 @@ func New[T any](props Props[T]) templ.Component {
 			if !configuration.SelectSearchProvided(p.ShowSearch) {
 				p.ShowSearch = defaults.ShowSearch
 			}
-			if p.AllowClear == nil || func() bool { v, ok := p.AllowClear.(*ClearOptions); return ok && v == nil }() {
-				p.AllowClear = defaults.AllowClear
+			if !p.AutoComplete.IsSet() {
+				p.AutoComplete = defaults.AutoComplete
 			}
 			for _, slot := range []struct {
 				dest  *content.Node
 				value content.Node
 			}{
-				{&p.ClearIcon, defaults.ClearIcon}, {&p.LoadingIcon, defaults.LoadingIcon}, {&p.RemoveIcon, defaults.RemoveIcon}, {&p.MenuItemSelectedIcon, defaults.MenuItemSelectedIcon},
+				{&p.LoadingIcon, defaults.LoadingIcon}, {&p.RemoveIcon, defaults.RemoveIcon}, {&p.MenuItemSelectedIcon, defaults.MenuItemSelectedIcon},
 			} {
 				if !slot.dest.IsSet() {
 					*slot.dest = slot.value
@@ -338,7 +356,37 @@ func New[T any](props Props[T]) templ.Component {
 				return err
 			}
 		}
-		clear, err := normalizeClear(p.AllowClear, p.ClearIcon)
+		clearLabel, err := settings.Locale.Text("global", "clear")
+		if err != nil {
+			return err
+		}
+		var providerClear any
+		var providerIcon content.Node
+		switch {
+		case baseFrame != nil && baseFrame.Component == "cascader":
+			providerClear = true
+			if cfg := settings.Cascader; cfg != nil {
+				if cfg.AllowClear != nil {
+					providerClear = cfg.AllowClear
+				}
+				providerIcon = cfg.ClearIcon
+			}
+		case baseFrame != nil && baseFrame.Component == "treeSelect":
+			if cfg := settings.TreeSelect; cfg != nil {
+				providerClear = cfg.AllowClear
+			}
+		case p.combobox:
+			if cfg := settings.AutoComplete; cfg != nil {
+				providerClear = cfg.AllowClear
+			}
+			if defaults != nil {
+				providerIcon = defaults.ClearIcon
+			}
+		case defaults != nil:
+			providerClear = defaults.AllowClear
+			providerIcon = defaults.ClearIcon
+		}
+		clear, err := normalizeClear(p.AllowClear, providerClear, p.ClearIcon, providerIcon, clearLabel)
 		if err != nil {
 			return err
 		}
@@ -522,7 +570,7 @@ func New[T any](props Props[T]) templ.Component {
 		if status != "" && status != "error" && status != "warning" && status != "success" && status != "validating" {
 			return fmt.Errorf("selectbox: invalid status")
 		}
-		if status == "" {
+		if status == "" && !p.HasStatus {
 			if current := control.CurrentStatus(ctx); current != nil {
 				status = current.Initial
 			}
@@ -580,7 +628,7 @@ func New[T any](props Props[T]) templ.Component {
 			variants = []config.Variant{config.Outlined, config.Borderless, config.Filled, config.Underlined}
 		}
 		statuses := []string{status}
-		if control.CurrentStatus(ctx) != nil && p.Status == "" {
+		if control.CurrentStatus(ctx) != nil && p.Status == "" && !p.HasStatus {
 			statuses = []string{"", "success", "warning", "error", "validating"}
 		}
 		callbackProps := props
@@ -627,6 +675,10 @@ func New[T any](props Props[T]) templ.Component {
 			}
 			return ""
 		}(), p.Class).String(), RootClass: p.RootClass, CompactClass: compact.Classes(prefix, compact.Current(ctx), settings.Direction == config.RTL), HashClass: hash, Semantics: semantics, PopupContainer: settings.PopupContainer, OnChange: change, OnSearch: search, OnOpenChange: opened, Loading: p.Loading, ShowArrow: p.ShowArrow.Or(p.SuffixIcon.Kind() != "null"), ClearLabel: clear.label, PopupClassName: p.PopupClassName, PopupStyle: maps.Clone(p.PopupStyle), MaxTagCount: tagCount}
+		wire.ClearTabIndex = clear.tabIndex
+		if completion, ok := p.AutoComplete.Get(); ok {
+			wire.AutoComplete = &completion
+		}
 		if settings.PopupOverflow == "scroll" && p.BuiltinPlacements == nil {
 			wire.PopupOverflow = &settings.PopupOverflow
 		}
@@ -729,13 +781,6 @@ func New[T any](props Props[T]) templ.Component {
 			feedbackInitial = st.IconInitial
 		}
 
-		hasSuffix := p.SuffixIcon.Kind() != "null" || p.ShowArrow.Or(false) || wire.HasFeedback
-		suffixKey := "down"
-		if p.SuffixIcon.IsSet() {
-			suffixKey = "suffix"
-		} else if p.Loading {
-			suffixKey = "loading"
-		}
 		inputValue := wire.SearchValue
 		if p.combobox {
 			inputValue = ""
@@ -743,6 +788,15 @@ func New[T any](props Props[T]) templ.Component {
 				inputValue = selection[0].InputValue
 			}
 		}
+		suffixKey, extraSlots, err := prepareSuffix(ctx, &wire, nodes, p.SuffixRender, defaults, inputValue)
+		if err != nil {
+			return err
+		}
+		if arrow := p.ShowArrow.Or(false); arrow {
+			wire.ForceArrow = &arrow
+		}
+		suffix := nodes[suffixKey]
+		hasSuffix := !suffix.IsSet() || suffix.Renderable() || p.ShowArrow.Or(false) || wire.HasFeedback
 		if !searchEnabled || p.Mode == Multiple && !wire.Open && wire.AutoClearSearchValue {
 			inputValue = ""
 		}
@@ -750,7 +804,7 @@ func New[T any](props Props[T]) templ.Component {
 		if len(selection) == 0 && (!multiple || inputValue == "") {
 			active["placeholder"] = 1
 		}
-		if nodes["prefix"].Truthy() {
+		if nodes["prefix"].Renderable() {
 			active["prefix"] = 1
 		}
 		if hasSuffix && wire.ShowArrow {
@@ -770,7 +824,7 @@ func New[T any](props Props[T]) templ.Component {
 		if showRest && len(selection) > 0 {
 			active["rest"] = 1
 		}
-		presentation, err := preparePresentation(control.WithoutField(ctx), scope, id, nodes, active)
+		presentation, err := preparePresentation(control.WithoutField(ctx), scope, id, nodes, active, extraSlots)
 		if err != nil {
 			return err
 		}
@@ -826,6 +880,11 @@ func New[T any](props Props[T]) templ.Component {
 		if attrs == nil {
 			attrs = templ.Attributes{}
 		}
+		if wire.AutoComplete != nil {
+			if _, ok := attrs["autocomplete"]; !ok {
+				attrs["autocomplete"] = *wire.AutoComplete
+			}
+		}
 		for k, v := range control.FieldAttrs(ctx, attrs) {
 			attrs[k] = v
 		}
@@ -869,6 +928,9 @@ func New[T any](props Props[T]) templ.Component {
 			}
 		}
 		field["data-antgo-input-status"] = p.Status
+		if p.HasStatus {
+			field["data-antgo-status-explicit"] = "true"
+		}
 		if p.combobox {
 			field["data-antgo-select-combobox"] = "true"
 		}
@@ -902,6 +964,6 @@ func New[T any](props Props[T]) templ.Component {
 				rendererRest = presentation.Bodies["rest"]
 			}
 		}
-		return template(view{Components: p.Components, Role: p.Role, BasePopup: basePopup, CustomInput: customInput, RendererTag: rendererTag, RendererBanks: rendererBanks, RendererRest: rendererRest, Feedback: feedback, HasFeedback: wire.HasFeedback, FeedbackOwner: feedbackOwner, FeedbackInitial: feedbackInitial, ID: id, InputID: inputID, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(p.ID, p.Key), Config: string(encoded), Classes: classes, Direction: string(settings.Direction), Search: wire.SearchValue, InputValue: inputValue, Disabled: wire.Disabled || conditionValue, SearchEnabled: searchEnabled, Multiple: multiple, AllowClear: canClear, Selection: shown, Attributes: attrs, FieldRoot: field, Semantics: selectedSemantics, Prepared: prepared, Presentation: presentation, PrefixVisible: nodes["prefix"].Truthy(), SuffixVisible: hasSuffix, SuffixContent: wire.ShowArrow, SuffixKey: suffixKey, Loading: p.Loading, ShowRest: showRest, ResponsiveRest: responsiveRest, RestEmpty: len(selection) == 0, RestText: restText, RestTitle: restTitle, RestTitleSet: restTitleSet, ClearLabel: clear.label}).Render(control.WithoutField(ctx), w)
+		return template(view{Components: p.Components, Role: p.Role, BasePopup: basePopup, CustomInput: customInput, RendererTag: rendererTag, RendererBanks: rendererBanks, RendererRest: rendererRest, Feedback: feedback, HasFeedback: wire.HasFeedback, FeedbackOwner: feedbackOwner, FeedbackInitial: feedbackInitial, ID: id, InputID: inputID, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(p.ID, p.Key), Config: string(encoded), Classes: classes, Direction: string(settings.Direction), Search: wire.SearchValue, InputValue: inputValue, Disabled: wire.Disabled || conditionValue, SearchEnabled: searchEnabled, Multiple: multiple, AllowClear: canClear, Selection: shown, Attributes: attrs, FieldRoot: field, Semantics: selectedSemantics, Prepared: prepared, Presentation: presentation, PrefixVisible: nodes["prefix"].Renderable(), SuffixVisible: hasSuffix, SuffixContent: wire.ShowArrow, SuffixKey: suffixKey, Loading: p.Loading, ShowRest: showRest, ResponsiveRest: responsiveRest, RestEmpty: len(selection) == 0, RestText: restText, RestTitle: restTitle, RestTitleSet: restTitleSet, ClearLabel: clear.label, ClearTabIndex: clear.tabIndex}).Render(control.WithoutField(ctx), w)
 	})
 }

@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url),
   { renderToStaticMarkup } = require("react-dom/server");
 const { useQRCode } = require("@rc-component/qrcode/lib/hooks/useQRCode"),
   { QRCodeSVG } = require("@rc-component/qrcode");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 assert.equal(require("@rc-component/qrcode/package.json").version, "2.0.0");
 let directory, plan;
 before(async () => {

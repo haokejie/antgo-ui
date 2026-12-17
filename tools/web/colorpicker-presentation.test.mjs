@@ -53,10 +53,15 @@ function colorConfig() {
     presets: [{ key: "colors", colors: [api.constructEncoded("red")] }],
     semantics: ["normal", "disabled"].map((key) => ({
       key,
-      classNames: { root: "custom-root", "popup.root": "custom-popup" },
+      classNames: {
+        root: "custom-root",
+        "popup.root": "custom-popup",
+        "popup.container": "custom-container",
+      },
       styles: [
         { part: "root", properties: { padding: "4px" } },
         { part: "popup.root", properties: { color: "rgb(1, 2, 3)" } },
+        { part: "popup.container", properties: { width: "459px" } },
       ],
     })),
   };
@@ -89,7 +94,7 @@ test("ColorPicker adopts the SSR semantic and mutable presentation sheets withou
   assert.equal(prepared.styleCSS, api.stylePlan(owner.id, c));
   assert.equal(prepared.geometryCSS, api.geometryStyle(c.triggerId, prepared.ui));
   assert.match(prepared.styleCSS, /padding:4px/);
-  assert.doesNotMatch(prepared.styleCSS, /popup|rgb\(1, 2, 3\)|colorpicker-owner/);
+  assert.doesNotMatch(prepared.styleCSS, /popup|459px|rgb\(1, 2, 3\)|colorpicker-owner/);
   assert.match(prepared.geometryCSS, /colorpicker-preset-color="0:0"/);
 
   const nodes = new Map();

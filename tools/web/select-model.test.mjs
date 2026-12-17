@@ -50,8 +50,8 @@ function hook(fn, ...args) {
 }
 before(async () => {
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/select", "1.10.1"],
+    ["antd", "6.7.4"],
+    ["@rc-component/select", "1.12.1"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -117,6 +117,7 @@ before(async () => {
     "mode",
     "mergedValues",
     "labelRender",
+    "_util",
     `return (${closure("displayValues", "useMemo")})();`,
   );
 });
@@ -270,7 +271,12 @@ function nativeSelection(options, value, multiple) {
     { env: { NODE_ENV: "production" } },
   );
   const [cached] = hook(nativeUseCache, converted, valueOptions);
-  return displayNative(multiple ? "multiple" : undefined, cached, undefined);
+  return displayNative(
+    multiple ? "multiple" : undefined,
+    cached,
+    undefined,
+    require("@rc-component/util"),
+  );
 }
 function nativeText(label) {
   return renderToStaticMarkup(React.createElement("span", null, label))

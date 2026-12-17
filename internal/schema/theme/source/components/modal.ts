@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/modal/style/index.ts (dc3a92dc), MIT.
+// Ant Design 6.7.4 components/modal/style/index.ts (f7d669e0), MIT.
 import { unit } from './primitives';
 
 export const prepareComponentToken = (token) => ({

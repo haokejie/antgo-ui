@@ -118,7 +118,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 			templ_7745c5c3_Var3 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<header class=\"site-header\"><a class=\"brand\" href=\"/\" aria-label=\"AntGo UI 首页\"><span class=\"brand-mark\">A</span><strong>AntGo UI</strong></a><nav aria-label=\"主导航\"><a href=\"/getting-started\">开发文档</a><a href=\"/components/button\">组件</a><a href=\"/conformance\">兼容性</a></nav><span class=\"version\">Ant Design 6.6.7</span></header><div class=\"site-shell\"><aside class=\"sidebar\" aria-label=\"文档目录\"><p class=\"sidebar-label\">开始使用</p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<header class=\"site-header\"><a class=\"brand\" href=\"/\" aria-label=\"AntGo UI 首页\"><span class=\"brand-mark\">A</span><strong>AntGo UI</strong></a><nav aria-label=\"主导航\"><a href=\"/getting-started\">开发文档</a><a href=\"/components/button\">组件</a><a href=\"/conformance\">兼容性</a></nav><span class=\"version\">Ant Design 6.7.4</span></header><div class=\"site-shell\"><aside class=\"sidebar\" aria-label=\"文档目录\"><p class=\"sidebar-label\">开始使用</p>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -414,7 +414,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 			return templ_7745c5c3_Err
 		}
 		if route == "/" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<span class=\"eyebrow\">ANT DESIGN FOR GO</span><h1>熟悉的设计。<br><span>原生的 Go 体验。</span></h1><p class=\"lead\">通过 Go 和 templ 组合界面，在服务端直接输出 HTML。组件资源随 Go module 分发，普通使用无需 Node。</p><div class=\"hero-actions\"><a class=\"docs-primary\" href=\"/getting-started\">开始使用 →</a><a class=\"docs-secondary\" href=\"/components/button\">查看组件</a></div><div class=\"notice\">以 Ant Design React 6.6.7 的 75 项公开组件及基础能力为基准。查看<a href=\"/conformance\">兼容性覆盖</a>了解各项的 API 范围和验证依据。</div><div class=\"features\"><section><span>01</span><h2>HTML 首屏</h2><p>请求内收集资源与内容，直接输出可见界面。</p></section><section><span>02</span><h2>一个组件 API</h2><p>普通 Go 与 templ 共用同一个组件实现。</p></section><section><span>03</span><h2>可追溯基准</h2><p>固定上游版本，以 API 与行为证据记录覆盖。</p></section></div><h2>组件演示</h2><p>已接入 ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<span class=\"eyebrow\">ANT DESIGN FOR GO</span><h1>熟悉的设计。<br><span>原生的 Go 体验。</span></h1><p class=\"lead\">通过 Go 和 templ 组合界面，在服务端直接输出 HTML。组件资源随 Go module 分发，普通使用无需 Node。</p><div class=\"hero-actions\"><a class=\"docs-primary\" href=\"/getting-started\">开始使用 →</a><a class=\"docs-secondary\" href=\"/components/button\">查看组件</a></div><div class=\"notice\">以 Ant Design React 6.7.4 的 75 项公开组件及基础能力为基准。查看<a href=\"/conformance\">兼容性覆盖</a>了解各项的 API 范围和验证依据。</div><div class=\"features\"><section><span>01</span><h2>HTML 首屏</h2><p>请求内收集资源与内容，直接输出可见界面。</p></section><section><span>02</span><h2>一个组件 API</h2><p>普通 Go 与 templ 共用同一个组件实现。</p></section><section><span>03</span><h2>可追溯基准</h2><p>固定上游版本，以 API 与行为证据记录覆盖。</p></section></div><h2>组件演示</h2><p>已接入 ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1145,7 +1145,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 146, "</code></pre><p>DataSource 与 RenderItem 声明当前数据，回调 index 从当前页的 0 开始。RowKey 接受字段名或返回 key.Value 的函数；普通内容也可通过 Item、Meta、Value 与 Fragment 组合。</p><p>ItemLayout 支持 horizontal / vertical，Size 支持 small / default / large。Header、Footer、LoadMore、Extra 与 Locale.EmptyText 接受真实 content.Node；Item.Actions 和 Item.Extra 分别提供操作与附加内容。Loading 接受 bool 或 Spin Props。</p><p>GridConfig 复用 Grid 的间距和 xs 至 xxxl 断点。PaginationConfig 复用 Pagination Props，Position 设置 top / bottom / both；上下分页器共享 List 的页码和每页数量，回调仍由真实 Pagination 触发。</p><p>分页后需要重新执行 Go RenderItem 时，使用 NewRenderer：声明稳定 Ref、版本和显式端点，通过 App.EventHandler 注册，页面渲染 Renderer.List()。固定 Current 与 PageSize 也可由调用方 Region 更新；浏览器不执行 Go 函数。</p><p>Provider.List 配置根 Class / Style 和 Item 的 actions / extra 语义默认值。固定 6.6.7 中 List 与 Listy 是两个组件，本页对应 List；完整实现状态和未验范围见兼容性清单。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 146, "</code></pre><p>DataSource 与 RenderItem 声明当前数据，回调 index 从当前页的 0 开始。RowKey 接受字段名或返回 key.Value 的函数；普通内容也可通过 Item、Meta、Value 与 Fragment 组合。</p><p>ItemLayout 支持 horizontal / vertical，Size 支持 small / default / large。Header、Footer、LoadMore、Extra 与 Locale.EmptyText 接受真实 content.Node；Item.Actions 和 Item.Extra 分别提供操作与附加内容。Loading 接受 bool 或 Spin Props。</p><p>GridConfig 复用 Grid 的间距和 xs 至 xxxl 断点。PaginationConfig 复用 Pagination Props，Position 设置 top / bottom / both；上下分页器共享 List 的页码和每页数量，回调仍由真实 Pagination 触发。</p><p>分页后需要重新执行 Go RenderItem 时，使用 NewRenderer：声明稳定 Ref、版本和显式端点，通过 App.EventHandler 注册，页面渲染 Renderer.List()。固定 Current 与 PageSize 也可由调用方 Region 更新；浏览器不执行 Go 函数。</p><p>Provider.List 配置根 Class / Style 和 Item 的 actions / extra 语义默认值。固定 6.7.4 中 List 与 Listy 是两个组件，本页对应 List；完整实现状态和未验范围见兼容性清单。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1212,7 +1212,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 153, "</code></pre><p>New 声明图片，PreviewGroup 将实际子 Image 组成透明分组；Items 未指定时使用子图片注册，显式空 Items 保留空集合。Src、Alt、Width / Height 与图片原生属性分别声明，不需要页面脚本。</p><p>Preview 默认启用，false 关闭单图预览。Preview.Open 与 Bind 分别接入外部受控状态和布尔模型；GroupPreview.Current 与 BindCurrent 控制分组位置。BindCurrent 与 Go 语义函数配合使用时需要非空的 Items。OnOpenChange 对单图发送布尔值，对分组发送 Open 与 Current；OnChange 在导航切换时发送 Current 与 Previous。</p><p>预览复用真实图片尺寸处理缩放、旋转、翻转与拖动；Wheel、Movable、FocusTrap、Mask、GetContainer 和 ZIndex 声明对应行为。OnTransform 提供 Transform 与 Action；关闭后的内容生命周期遵循原生离场行为。</p><p>Fallback 在真实加载失败后提供替代地址。Placeholder 可使用 Go 内容或 Image 专属 Progress 配置；进度占位分支不创建 img 或分组注册。Percent 未指定时显示不定进度，指定后按原生规则取整并限制在 0 至 100。</p><p>普通 Class / Style 作用于图片，根容器样式使用 Styles.root。语义支持 root、image、cover、placeholder.progress.* 与 popup.*；固定 6.6.7 的公开 Image 入口忽略四个 progress 语义类名，四部位 Styles 仍生效。Provider.Image 提供语义、Fallback、预览关闭图标与遮罩默认值。</p><p>静态 ImageRender / ActionsRender 使用一次准备的 Go Origin 包装；连续变换或页码相关的 Go 渲染函数仍需显式动态来源，当前不将初始内容当成实时结果。BindCurrent 与 Go 语义 resolver 的组合会明确报错。完整能力和未验项见兼容性清单。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 153, "</code></pre><p>New 声明图片，PreviewGroup 将实际子 Image 组成透明分组；Items 未指定时使用子图片注册，显式空 Items 保留空集合。Src、Alt、Width / Height 与图片原生属性分别声明，不需要页面脚本。</p><p>Preview 默认启用，false 关闭单图预览。Preview.Open 与 Bind 分别接入外部受控状态和布尔模型；GroupPreview.Current 与 BindCurrent 控制分组位置。BindCurrent 与 Go 语义函数配合使用时需要非空的 Items。OnOpenChange 对单图发送布尔值，对分组发送 Open 与 Current；OnChange 在导航切换时发送 Current 与 Previous。</p><p>预览复用真实图片尺寸处理缩放、旋转、翻转与拖动；Wheel、Movable、FocusTrap、Mask、GetContainer 和 ZIndex 声明对应行为。OnTransform 提供 Transform 与 Action；关闭后的内容生命周期遵循原生离场行为。</p><p>Fallback 在真实加载失败后提供替代地址。Placeholder 可使用 Go 内容或 Image 专属 Progress 配置；进度占位分支不创建 img 或分组注册。Percent 未指定时显示不定进度，指定后按原生规则取整并限制在 0 至 100。</p><p>普通 Class / Style 作用于图片，根容器样式使用 Styles.root。语义支持 root、image、cover、placeholder.progress.* 与 popup.*；固定 6.7.4 的公开 Image 入口忽略四个 progress 语义类名，四部位 Styles 仍生效。Provider.Image 提供语义、Fallback、预览关闭图标与遮罩默认值。</p><p>静态 ImageRender / ActionsRender 使用一次准备的 Go Origin 包装；连续变换或页码相关的 Go 渲染函数仍需显式动态来源，当前不将初始内容当成实时结果。BindCurrent 与 Go 语义 resolver 的组合会明确报错。完整能力和未验项见兼容性清单。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1302,7 +1302,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 163, "</code></pre><h3>颜色值与状态</h3><p>Color 是不可变颜色值。Parse 接受颜色字符串，FromRGB、FromHSB 和 FromHSL 创建通道颜色，Gradient 使用颜色与百分比声明渐变。转换由固定上游颜色引擎执行，保留原通道精度和缓存；ToCSS 返回可用的 CSS 颜色或渐变。</p><p>Value、DefaultValue 与 Bind 管理同一个 Color；未指定、null 和已清除的颜色分别保留。Form 使用同一颜色值，无需手写客户端脚本。Open / BindOpen 控制浮层，Format / DefaultFormat 选择 hex、rgb 或 hsb 显示格式。</p><h3>面板、内容与配置</h3><p>Mode 可指定 single、gradient 或包含两者的数组。AllowClear、DisabledAlpha 和 DisabledFormat 分别控制清除、透明度与格式切换；Presets 提供真实 Go 标题和单色或渐变预设。ShowText 展示当前颜色文本，OnChange 提供 Color 与 CSS，OnChangeComplete 提供完成后的颜色。</p><p>浮层使用真实 Popover，滑条、数字输入、模式和预设分组复用公共组件。TextRender、PanelRender 和 RenderTrigger 支持 Go 内容，持续变化的 Go 内容通过显式版本 Renderer 更新。PanelParts 提供实际 Picker 与 Presets 声明。</p><p>Provider.ColorPicker 提供语义样式与箭头设置。公开语义路径为 root、body、content、description 和 popup.root，popup 是 popup.root 的别名。旧 popupOverlayInner 样式只从本组件的直接 Styles 对象传给 Popover 容器。完整实现和验证状态见<a href=\"/conformance\">兼容性清单</a>。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 163, "</code></pre><h3>颜色值与状态</h3><p>Color 是不可变颜色值。Parse 接受颜色字符串，FromRGB、FromHSB 和 FromHSL 创建通道颜色，Gradient 使用颜色与百分比声明渐变。转换由固定上游颜色引擎执行，保留原通道精度和缓存；ToCSS 返回可用的 CSS 颜色或渐变。</p><p>Value、DefaultValue 与 Bind 管理同一个 Color；未指定、null 和已清除的颜色分别保留。Form 使用同一颜色值，无需手写客户端脚本。Open / BindOpen 控制浮层，Format / DefaultFormat 选择 hex、rgb 或 hsb 显示格式。</p><h3>面板、内容与配置</h3><p>Mode 可指定 single、gradient 或包含两者的数组。AllowClear、DisabledAlpha 和 DisabledFormat 分别控制清除、透明度与格式切换；Presets 提供真实 Go 标题和单色或渐变预设。ShowText 展示当前颜色文本，OnChange 提供 Color 与 CSS，OnChangeComplete 提供完成后的颜色。</p><p>浮层使用真实 Popover，滑条、数字输入、模式和预设分组复用公共组件。TextRender、PanelRender 和 RenderTrigger 支持 Go 内容，持续变化的 Go 内容通过显式版本 Renderer 更新。PanelParts 提供实际 Picker 与 Presets 声明。</p><p>Provider.ColorPicker 提供语义样式与箭头设置。公开语义路径为 root、body、content、description 和 popup.root，popup 是 popup.root 的别名。弹出层容器使用 popup.container。旧 popupOverlayInner 样式在组件和 Provider 中仍可用，新字段优先。完整实现和验证状态见<a href=\"/conformance\">兼容性清单</a>。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1827,7 +1827,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 212, "</code></pre><p>Open 与 Bind 互斥。OK、Cancel、关闭按钮、遮罩和 Escape 发送回调；调用方在本地动作或服务端校验通过后显式修改打开模型。Title、Body、Footer、OkText、CancelText 与 CloseIcon 接受 content.Node，普通 Go 和 templ 共用同一入口。</p><p>默认页脚使用真实 Button。Footer 为 content.Null() 时隐藏页脚；FooterRender 可采用一次 Origin，或调用 OkBtn / CancelBtn 组合自定义按钮。OkButtonProps.OnClick 覆盖 OnOk；取消按钮先执行 OnCancel，再执行用户 Button 回调。ConfirmLoading 控制确定按钮 loading，并阻止内建 Cancel。</p><p>Width 默认 520，支持数字、CSS 字符串与七个断点的宽度 map。Centered 控制垂直居中，Loading 显示 Skeleton，ForceRender 预挂载内容，DestroyOnHidden 在关闭动画结束后卸载。GetContainer 支持 selector、container.Ref 或 false；焦点与页面滚动由真实 portal 生命周期管理。</p><p>ClassNames / Styles / ResolveSemantic 支持 root、header、body、footer、container、title、wrapper、mask、close。普通 Style 对应 dialog panel；RootStyle 对应外层根。Provider.Modal 支持语义、居中、遮罩、关闭按钮与焦点配置。主题提供 Modal 组件 token，样式随主题作用域加载。</p><h2>实例与静态方法</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 212, "</code></pre><p>Open 与 Bind 互斥。OK、Cancel、关闭按钮、遮罩和 Escape 发送回调；调用方在本地动作或服务端校验通过后显式修改打开模型。Title、Body、Footer、OkText、CancelText 与 CloseIcon 接受 content.Node，普通 Go 和 templ 共用同一入口。</p><p>默认页脚使用真实 Button。Footer 为 content.Null() 时隐藏页脚；FooterRender 可采用一次 Origin，或调用 OkBtn / CancelBtn 组合自定义按钮。确定按钮先执行 OnOk，再执行 OkButtonProps.OnClick；取消按钮先执行 OnCancel，再执行用户 Button 回调。ConfirmLoading 控制确定按钮 loading，并阻止内建 Cancel。</p><p>Width 默认 520，支持数字、CSS 字符串与七个断点的宽度 map。Centered 控制垂直居中，Loading 显示 Skeleton，ForceRender 预挂载内容，DestroyOnHidden 在关闭动画结束后卸载。GetContainer 支持 selector、container.Ref 或 false；焦点与页面滚动由真实 portal 生命周期管理。</p><p>ClassNames / Styles / ResolveSemantic 支持 root、header、body、footer、container、title、wrapper、mask、close。普通 Style 对应 dialog panel；RootStyle 对应外层根。Provider.Modal 支持语义、居中、遮罩、关闭按钮与焦点配置。主题提供 Modal 组件 token，样式随主题作用域加载。</p><h2>实例与静态方法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1894,7 +1894,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 219, "</code></pre><p>Title、Description 和 Icon 接受 content.Node；RenderTitle / RenderDescription 在 SSR 或 Region 渲染时执行。OkText / CancelText 设置文案，ShowCancel 控制取消按钮，OkButtonProps / CancelButtonProps 复用 Button。</p><p>Open 为受控声明，Bind 连接布尔模型。Disabled 只阻止用户触发打开；外部模型仍可打开。OnConfirm 的本地动作立即关闭，HTTP endpoint 等待请求及响应事务成功后关闭，期间使用真实 Button 加载状态；失败保留浮层并报告错误。</p><p>OkButtonLoading 指针可明确覆盖异步加载，包括 Active=false；未指定时使用内建加载。按钮自身的 OnClick 会覆盖默认确认或取消动作。Provider 支持 root/container/arrow/title/content/icon 六个语义部位；zeroRuntime 使用 popconfirm.Styles()。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 219, "</code></pre><p>Title、Description 和 Icon 接受 content.Node；RenderTitle / RenderDescription 在 SSR 或 Region 渲染时执行。OkText / CancelText 设置文案，ShowCancel 控制取消按钮，OkButtonProps / CancelButtonProps 复用 Button。</p><p>Open 为受控声明，Bind 连接布尔模型。Disabled 只阻止用户触发打开；外部模型仍可打开。OnConfirm 的本地动作立即关闭，HTTP endpoint 等待请求及响应事务成功后关闭，期间使用真实 Button 加载状态；失败保留浮层并报告错误。</p><p>OkButtonLoading 指针可明确覆盖异步加载，包括 Active=false；未指定时使用内建加载。自定义 Button.OnClick 在对应确认或取消动作后执行。Provider 支持 root/container/arrow/title/content/icon 六个语义部位；zeroRuntime 使用 popconfirm.Styles()。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2363,7 +2363,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 270, "</code></pre><div class=\"table-scroll\"><table id=\"card-tabs-api\" aria-label=\"Card 标签页参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>TabList</td><td>[]card.TabItem；nil 不渲染，非 nil 空切片保留导航头。Label 显式值优先于旧 Tab，Body 为标签面板内容。</td></tr><tr><td>ActiveTabKey / DefaultActiveTabKey</td><td>显式受控值优先；未指定时保留 TabProps.ActiveKey，默认值回落 TabProps.DefaultActiveKey。</td></tr><tr><td>TabBarExtraContent</td><td>content.Node 或 tabs.Extra 左右插槽，未指定也清除 TabProps 同字段。</td></tr><tr><td>TabItem.BodySource</td><td>复用 Tabs 的按需面板。首次激活时加载，不能与静态面板内容同时指定。</td></tr><tr><td>TabProps</td><td>复用 tabs.Props；Card 最后覆盖 Items / Class / OnChange 与额外内容。OnTabClick 等继续透传。</td></tr><tr><td>OnTabChange</td><td>event.Binding[card.TabChange]，收到实际 key。模型可用 TabProps.BindActiveKey 连接。</td></tr></tbody></table></div><p>内部使用唯一公开 Tabs，默认尺寸为 large，Card small 时为 small；TabProps.Size 优先。未指定内层 ID / Ref 时由 Card ID 加 -tabs，Region 同身份保留选择和草稿；loading 仅替换卡片正文，导航继续挂载。Go 面板内容沿 Tabs 有限预备与真实 HTTP Region 契约。</p><p>六项 Tabs API 和旧 Tab 入口已接入。TabItem.BodySource 在面板首次激活时加载。保留面板时复用已加载内容，销毁后重开会重新请求。<a href=\"/conformance\">查看兼容进度</a>。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 270, "</code></pre><div class=\"table-scroll\"><table id=\"card-tabs-api\" aria-label=\"Card 标签页参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>TabList</td><td>[]card.TabItem；nil 不渲染，非 nil 空切片保留导航头。Label 显式值优先于旧 Tab，Body 为标签面板内容。</td></tr><tr><td>ActiveTabKey / DefaultActiveTabKey</td><td>显式受控值优先；未指定时保留 TabProps.ActiveKey，默认值回落 TabProps.DefaultActiveKey。</td></tr><tr><td>TabBarExtraContent</td><td>content.Node 或 tabs.Extra 左右插槽，未指定也清除 TabProps 同字段。</td></tr><tr><td>TabItem.BodySource</td><td>复用 Tabs 的按需面板。首次激活时加载，不能与静态面板内容同时指定。</td></tr><tr><td>TabProps</td><td>复用 tabs.Props；Card 最后覆盖 Items / Class 与额外内容。切换时依次调用 TabProps.OnChange 和 Card.OnTabChange，两者都收到实际 key。OnTabClick 等继续透传。</td></tr><tr><td>OnTabChange</td><td>event.Binding[card.TabChange]，收到实际 key。模型可用 TabProps.BindActiveKey 连接。</td></tr></tbody></table></div><p>内部使用唯一公开 Tabs，默认尺寸为 large，Card small 时为 small；TabProps.Size 优先。未指定内层 ID / Ref 时由 Card ID 加 -tabs，Region 同身份保留选择和草稿；loading 仅替换卡片正文，导航继续挂载。Go 面板内容沿 Tabs 有限预备与真实 HTTP Region 契约。</p><p>六项 Tabs API 和旧 Tab 入口已接入。TabItem.BodySource 在面板首次激活时加载。保留面板时复用已加载内容，销毁后重开会重新请求。<a href=\"/conformance\">查看兼容进度</a>。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2479,7 +2479,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 282, "</code></pre><h2>值、状态与内容</h2><p>New / Button 使用同一实现。Checked / DefaultChecked / Bind 支持受控、非受控与 bool 模型；受控值优先于默认值。Group 通过 GroupProps[T] / Choice[T] 传递类型化选项，Value / DefaultValue 为 option.Value[*T]，Bind 为 state.Binding[*T]。T 支持 string / number / boolean 或异质 value.Value。省略初值保留 undefined，显式 null 表示空选择；重复值保持独立原生 input。对象引用身份与非有限值仍列为缺口，不以 JSON 结构相等替代引用相等。</p><p>非空 Options 覆盖 children，空 Options 保留；Label 与 Go / templ 内容单次渲染，HasLabel 可声明 opaque 空内容。Provider.Radio 整体替换，只作用成员的 root / icon / label；固定基准的 Group 忽略 classNames / styles / resolver，组外观使用 Class / Style。显式子项 Disabled=false 可覆盖 Group，Options 中则按 option.disabled || group.disabled。</p><h2>原生交互与 Ref</h2><p>原生键盘和同 name 互斥保持浏览器行为；Group 自己只有一个选择值，成员先通知，组值变化后才通知 Group。未受控单项的 wrapper-checked 不跟随内部状态更新。普通 HTML form.reset 只重置 DOM input；Form.Reset 通过已有字段事务重新建立状态。异步 Go 回调接收快照，不能同步执行 React SyntheticEvent 方法；同步选项用 Events 声明。</p><p>Ref.ID() / InputID() 指实际 input，NativeElementID() 指原生内部 span，WrapperID() 指外层 label；这是明确的 Go ID 映射。Focus / Blur 使用既有事件 publication。组件资源按需加载，结构规则由共享前缀样式维护，语义样式使用 nonce，16 个组件 token 与全局作用域一致。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 282, "</code></pre><h2>值、状态与内容</h2><p>New / Button 使用同一实现。Checked / DefaultChecked / Bind 支持受控、非受控与 bool 模型；受控值优先于默认值。Group 通过 GroupProps[T] / Choice[T] 传递类型化选项，Value / DefaultValue 为 option.Value[*T]，Bind 为 state.Binding[*T]。T 支持 string / number / boolean 或异质 value.Value。省略初值保留 undefined，显式 null 表示空选择；重复值保持独立原生 input。对象引用身份与非有限值仍列为缺口，不以 JSON 结构相等替代引用相等。</p><p>非空 Options 覆盖 children，空 Options 保留；Label 与 Go / templ 内容单次渲染，HasLabel 可声明 opaque 空内容。Provider.Radio 整体替换，只作用成员的 root / icon / label；Radio.Group 与 Checkbox.Group 支持 root、item、itemIcon 和 itemLabel。成员样式依次合并 Provider、Group 和成员声明。ResolveSemantic 在 Go 渲染时读取当前组值和生效配置。显式子项 Disabled=false 可覆盖 Group，Options 中则按 option.disabled || group.disabled。</p><h2>原生交互与 Ref</h2><p>原生键盘和同 name 互斥保持浏览器行为；Group 自己只有一个选择值，成员先通知，组值变化后才通知 Group。未受控单项的 wrapper-checked 不跟随内部状态更新。普通 HTML form.reset 只重置 DOM input；Form.Reset 通过已有字段事务重新建立状态。异步 Go 回调接收快照，不能同步执行 React SyntheticEvent 方法；同步选项用 Events 声明。</p><p>Ref.ID() / InputID() 指实际 input，NativeElementID() 指原生内部 span，WrapperID() 指外层 label；这是明确的 Go ID 映射。Focus / Blur 使用既有事件 publication。组件资源按需加载，结构规则由共享前缀样式维护，语义样式使用 nonce，16 个组件 token 与全局作用域一致。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2551,7 +2551,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 290, "</code></pre><h2>状态与断点</h2><p>Collapsed 使用 option.Value[bool]，受控参数优先于 DefaultCollapsed；Bind 绑定 bool 模型，不占用 Form 字段。断点固定为 XS 479.98、SM 575.98、MD 767.98、LG 991.98、XL 1199.98、XXL 1599.98、XXXL 1839.98px，与 Grid token 独立。先 OnBreakpoint，再按需 OnCollapse；清空断点不重置状态。</p><h2>SSR 与内容</h2><p>New 可直接识别 variadic Sider；不透明 Go/templ children 用 HasSider 显式声明 SSR 布局，挂载后登记最近 Layout。内容只渲染一次。Header/Footer/Content 不消费 Provider.Layout；自定义 PrefixCls 是最终类名。</p><h2>有限预备与主题</h2><p>隐藏但未来可显示的自定义 Go trigger 必须显式 PrepareTrigger；SSR 预声明一次内容、ID、模型与资源，CSS 和控件挂载等待显示。隐藏后再显示使用初值；Region 同身份恢复保留快照。真正按需生成新内容使用 HTTP Region。Layout 的组件 token 同时供 Sider 使用，默认部分依赖父 Layout 变量。启用 ZeroRuntime 时，在页面头部加入 layout.Styles()。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 290, "</code></pre><h2>状态与断点</h2><p>Collapsed 使用 option.Value[bool]，受控参数优先于 DefaultCollapsed；Bind 绑定 bool 模型，不占用 Form 字段。断点固定为 XS 479.98、SM 575.98、MD 767.98、LG 991.98、XL 1199.98、XXL 1599.98、XXXL 1919.98px，与 Grid token 独立。先 OnBreakpoint，再按需 OnCollapse；清空断点不重置状态。</p><h2>SSR 与内容</h2><p>New 可直接识别 variadic Sider；不透明 Go/templ children 用 HasSider 显式声明 SSR 布局，挂载后登记最近 Layout。内容只渲染一次。Header/Footer/Content 不消费 Provider.Layout；自定义 PrefixCls 是最终类名。</p><h2>有限预备与主题</h2><p>隐藏但未来可显示的自定义 Go trigger 必须显式 PrepareTrigger；SSR 预声明一次内容、ID、模型与资源，CSS 和控件挂载等待显示。隐藏后再显示使用初值；Region 同身份恢复保留快照。真正按需生成新内容使用 HTTP Region。Layout 的组件 token 同时供 Sider 使用，默认部分依赖父 Layout 变量。启用 ZeroRuntime 时，在页面头部加入 layout.Styles()。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2950,7 +2950,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				}
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 331, "<h1>兼容性覆盖</h1><p class=\"lead\">基准来自 Ant Design 6.6.7，commit dc3a92dc。实现、验证和完整兼容分别记录。</p><div class=\"notice\">清单包含 ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 331, "<h1>兼容性覆盖</h1><p class=\"lead\">基准来自 Ant Design 6.7.4，commit f7d669e0。实现、验证和完整兼容分别记录。</p><div class=\"notice\">清单包含 ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -3164,7 +3164,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var169 templ.SafeURL
-				templ_7745c5c3_Var169, templ_7745c5c3_Err = templ.JoinURLErrs("https://github.com/ant-design/ant-design/tree/dc3a92dcf2fd4d707418c2288901ecc86f26f647/" + component.Source)
+				templ_7745c5c3_Var169, templ_7745c5c3_Err = templ.JoinURLErrs("https://github.com/ant-design/ant-design/tree/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/" + component.Source)
 				if templ_7745c5c3_Err != nil {
 					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1053, Col: 158}
 				}
@@ -3172,7 +3172,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 353, "\" target=\"_blank\" rel=\"noopener noreferrer\">React 6.6.7 · ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 353, "\" target=\"_blank\" rel=\"noopener noreferrer\">React 6.7.4 · ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -3228,7 +3228,7 @@ func layoutContent(route string, title string, catalog catalog, scenarios []demo
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 361, "<footer class=\"site-footer\">AntGo UI · MIT · 基于 Ant Design 6.6.7 的独立 Go 实现</footer></main></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 361, "<footer class=\"site-footer\">AntGo UI · MIT · 基于 Ant Design 6.7.4 的独立 Go 实现</footer></main></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

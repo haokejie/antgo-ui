@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/date"
+	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/internal/buttonfamily"
 	"github.com/haokejie/antgo-ui/internal/compact"
 	"github.com/haokejie/antgo-ui/internal/configuration"
@@ -353,7 +354,9 @@ func New(props Props) templ.Component {
 		hasFeedback := false
 		var feedback templ.Component = templ.NopComponent
 		if s := control.CurrentStatus(ctx); s != nil {
-			if status == "" {
+			if p.HasStatus {
+				rootAttrs["data-antgo-status-explicit"] = "true"
+			} else if status == "" {
 				status = s.Initial
 			}
 			hasFeedback = s.HasFeedback
@@ -366,9 +369,12 @@ func New(props Props) templ.Component {
 				feedback = feedbackTemplate(s.ID, s.IconInitial, s.RenderFeedback(ctx))
 			}
 		}
-		suffix := p.SuffixIcon
-		if !suffix.IsSet() {
-			suffix = defaults.SuffixIcon
+		suffix := p.Suffix
+		for _, alternative := range []content.Node{p.SuffixIcon, defaults.Suffix, defaults.SuffixIcon} {
+			if suffix.IsSet() {
+				break
+			}
+			suffix = alternative
 		}
 		var suffixNode templ.Component
 		if !suffix.IsSet() || suffix.Kind() == "bool" && suffix.BoolValue() {
@@ -380,11 +386,17 @@ func New(props Props) templ.Component {
 			}(), templ.Attributes{"aria-hidden": "true"})
 		} else {
 			suffixNode = contents.Render(suffix, nil)
+			feedback = templ.NopComponent
 		}
-		hasSuffix := !suffix.IsSet() || suffix.Renderable() || suffix.Kind() == "bool" && suffix.BoolValue() || hasFeedback
-		clear, clearIcon, e := resolveClear(p.AllowClear, defaults.AllowClear, defaults.ClearIcon)
+		hasSuffix := !suffix.IsSet() || suffix.Renderable() || suffix.Kind() == "bool" && suffix.BoolValue()
+		clearConfig, clearIcon, e := resolveClear(p.AllowClear, defaults.AllowClear, p.ClearIcon, defaults.ClearIcon)
 		if e != nil {
 			return e
+		}
+		clear := clearConfig.Enabled
+		var clearTabIndex *int
+		if index, ok := clearConfig.TabIndex.Get(); ok {
+			clearTabIndex = &index
 		}
 		placement := p.Placement
 		if placement == "" {
@@ -919,19 +931,34 @@ func New(props Props) templ.Component {
 				return e
 			}
 		}
-		var okButton templ.Component
-		if needConfirm {
-			child := button.New(button.Props{ID: root + "-ok", Size: "small", Type: button.Primary}, templ.Raw(templ.EscapeString(text("ok", "OK"))))
-			okButton = templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-				return child.Render(buttonfamily.With(ctx, buttonfamily.Frame{Component: "button", TransientDisabled: true}), w)
-			})
-		}
-		panelModel := panelView{Navigation: navigation[0], Time: timeView, TimeOnly: p.timePicker, ShowTime: show != nil, Owner: root, Prefix: prefix, Type: initial.Panel.Type, ClassName: initial.Panel.ClassName, State: initial.State, Actions: initial.Panel.Header.Actions, Views: initial.Panel.Header.Views, HeaderCells: allHeaders[0], Rows: rows, Footer: footerNode, OK: okButton, ShowNow: initial.ShowNow, NeedConfirm: needConfirm, RTL: settings.Direction == config.RTL, Today: func() string {
+		var nowButton, okButton templ.Component
+		if initial.ShowNow {
+			label := text("today", "Today")
 			if p.timePicker || show != nil {
-				return text("now", "Now")
+				label = text("now", "Now")
 			}
-			return text("today", "Today")
-		}()}
+			factory := p.Components.NowButton
+			if factory == nil {
+				factory = element.HTML("button")
+			}
+			nowButton = footerButton("NowButton", factory, prefix+"-now", "datepicker-now", label, initial.NowDisabled)
+		}
+		if needConfirm {
+			label := text("ok", "OK")
+			factory := p.Components.OKButton
+			if factory == nil {
+				factory = p.Components.Button
+			}
+			if factory != nil {
+				okButton = footerButton("OKButton", factory, prefix+"-ok", "datepicker-ok", label, initial.OKDisabled)
+			} else {
+				child := button.New(button.Props{ID: root + "-ok", Class: prefix + "-ok", Size: "small", Type: button.Primary}, templ.Raw(templ.EscapeString(label)))
+				okButton = templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+					return child.Render(buttonfamily.With(ctx, buttonfamily.Frame{Component: "button", TransientDisabled: true}), w)
+				})
+			}
+		}
+		panelModel := panelView{Navigation: navigation[0], Time: timeView, TimeOnly: p.timePicker, ShowTime: show != nil, Owner: root, Prefix: prefix, Type: initial.Panel.Type, ClassName: initial.Panel.ClassName, State: initial.State, Actions: initial.Panel.Header.Actions, Views: initial.Panel.Header.Views, HeaderCells: allHeaders[0], Rows: rows, Footer: footerNode, OK: okButton, ShowNow: initial.ShowNow, NeedConfirm: needConfirm, RTL: settings.Direction == config.RTL, NowButton: nowButton}
 		panelMode := PanelMode(panelModel.Type)
 		if p.timePicker {
 			panelMode = Time
@@ -1029,7 +1056,7 @@ func New(props Props) templ.Component {
 		for k, v := range compact.Attributes(compact.Current(ctx)) {
 			rootAttrs[k] = v
 		}
-		v := view{RemoveIcon: removeIcon, Multiple: p.multiple != nil, Tags: tagViews, TagRest: initial.TagRest, TagRestHidden: initial.TagRestHidden, Placeholder: wire["placeholder"].(string), ID: id, Root: root, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Caller: templ.Classes(caller, p.RootClass, initial.State.ClassNames["root"]).String(), Classes: initial.Classes, StateKey: render.StateKey(stable, p.Key), Config: string(encoded), Text: initial.Text, ClearLabel: text("clear", "Clear"), State: initial.State, Disabled: disabled || initialDisabled, ReadOnly: p.InputReadOnly, AutoFocus: p.AutoFocus, Required: p.Required, HasPrefix: p.Prefix.Renderable(), HasSuffix: hasSuffix, AllowClear: clear, ClearVisible: initial.ClearVisible, Size: initial.Size, PrefixNode: contents.Render(p.Prefix, nil), SuffixNode: suffixNode, ClearIcon: clearIcon, Feedback: feedback, Attrs: attrs, RootAttrs: rootAttrs, Sources: sources}
+		v := view{RemoveIcon: removeIcon, Multiple: p.multiple != nil, Tags: tagViews, TagRest: initial.TagRest, TagRestHidden: initial.TagRestHidden, Placeholder: wire["placeholder"].(string), ID: id, Root: root, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Caller: templ.Classes(caller, p.RootClass, initial.State.ClassNames["root"]).String(), Classes: initial.Classes, StateKey: render.StateKey(stable, p.Key), Config: string(encoded), Text: initial.Text, ClearLabel: clearConfig.Label.Or(text("clear", "Clear")), ClearTabIndex: clearTabIndex, State: initial.State, Disabled: disabled || initialDisabled, ReadOnly: p.InputReadOnly, AutoFocus: p.AutoFocus, Required: p.Required, HasPrefix: p.Prefix.Renderable(), HasSuffix: hasSuffix, AllowClear: clear, ClearVisible: initial.ClearVisible, Size: initial.Size, PrefixNode: contents.Render(p.Prefix, nil), SuffixNode: suffixNode, ClearIcon: clearIcon, Feedback: feedback, Attrs: attrs, RootAttrs: rootAttrs, Sources: sources}
 		v.InputComponent = p.Components.Input
 		clearNode, e := capture("clear", Role{Owner: root, Part: "clear"}, clearTemplate(v))
 		_ = clearNode
@@ -1083,31 +1110,43 @@ func languageLocale(l locale.Locale) string {
 	v, _ := lang["locale"].(string)
 	return v
 }
-func resolveClear(local, provider any, legacy content.Node) (bool, templ.Component, error) {
-	own, e := configuration.InputClear(local)
-	if e != nil {
-		return false, nil, e
+func resolveClear(local, provider any, legacy, providerLegacy content.Node) (*configuration.InputClearValue, templ.Component, error) {
+	clear, err := configuration.MergeInputClear(local, provider)
+	if err != nil {
+		return nil, nil, err
 	}
-	base, e := configuration.InputClear(provider)
-	if e != nil {
-		return false, nil, e
+	if clear == nil {
+		clear = &configuration.InputClearValue{Enabled: true}
 	}
-	chosen := own
-	if chosen == nil {
-		chosen = base
+	if !clear.Enabled {
+		return clear, templ.NopComponent, nil
 	}
-	if chosen != nil && !chosen.Enabled {
-		return false, templ.NopComponent, nil
+	if legacy.IsSet() {
+		own, err := configuration.InputClear(local)
+		if err != nil {
+			return nil, nil, err
+		}
+		if own == nil || !own.Icon.IsSet() {
+			clear.Icon = legacy
+		}
 	}
-	icon := legacy
-	if base != nil && base.Object {
-		icon = base.Icon
+	if !clear.Icon.IsSet() {
+		clear.Icon = providerLegacy
 	}
-	if own != nil && own.Object && own.Icon.IsSet() {
-		icon = own.Icon
+	if !clear.Icon.IsSet() {
+		return clear, icons.Builtin("close-circle", nil), nil
 	}
-	if !icon.IsSet() {
-		return true, icons.Builtin("close-circle", nil), nil
+	if !clear.Icon.Renderable() {
+		clear.Enabled = false
+		return clear, templ.NopComponent, nil
 	}
-	return true, contents.Render(icon, nil), nil
+	return clear, contents.Render(clear.Icon, nil), nil
+}
+
+func footerButton(name string, factory element.Renderer, class, part, label string, disabled bool) templ.Component {
+	attrs := templ.Attributes{"type": "button", "class": class, "data-antgo-part": part}
+	if disabled {
+		attrs["disabled"] = true
+	}
+	return contents.NativeSlot("datepicker: Components."+name, "div", []string{"button"}, factory, attrs, templ.Raw(templ.EscapeString(label)))
 }

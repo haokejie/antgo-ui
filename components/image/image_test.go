@@ -489,3 +489,21 @@ func TestPreviewGroupPreparesCurrentDependentSemantics(t *testing.T) {
 		}
 	}
 }
+
+func TestImageRenderableZeroPlaceholder(t *testing.T) {
+	for _, tc := range []struct {
+		placeholder                content.Node
+		custom, defaultPlaceholder bool
+	}{
+		{content.Number(0), true, false},
+		{content.Text(""), false, false},
+		{content.Bool(false), false, false},
+		{content.Bool(true), false, true},
+	} {
+		_, body, _, _ := prepareImageSSR(t, image.New(image.Props{ID: "image-zero-placeholder", Src: "pending.svg", Placeholder: tc.placeholder}))
+		_, _, wire := imageController(t, body, "image-zero-placeholder")
+		if wire.CustomPlaceholder != tc.custom || wire.Placeholder != tc.defaultPlaceholder || strings.Contains(body, `data-antgo-image-placeholder="image-zero-placeholder">0</div>`) != tc.custom {
+			t.Fatalf("placeholder %v: custom %v, default %v", tc.placeholder, wire.CustomPlaceholder, wire.Placeholder)
+		}
+	}
+}

@@ -121,10 +121,10 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
-    ["@rc-component/select", "1.10.1"],
+    ["@rc-component/select", "1.12.1"],
   ])
     expect(require(`${name}/package.json`).version).toBe(version);
   bundle ??= build({
@@ -346,6 +346,12 @@ async function logical(page: Page, profile: Profile) {
         role: item.getAttribute("role"),
         id: item.id,
         label: item.getAttribute("aria-label"),
+        size: item.getAttribute("aria-setsize"),
+        position: item.getAttribute("aria-posinset"),
+        group:
+          item.parentElement?.getAttribute("role") === "group"
+            ? item.parentElement.getAttribute("aria-label")
+            : null,
         selected: item.getAttribute("aria-selected"),
         disabled: item.getAttribute("aria-disabled"),
         text: item.textContent,

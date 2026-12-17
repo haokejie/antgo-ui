@@ -1,4 +1,4 @@
-// Generated interface for @rc-component/mentions 1.12.0 and antd 6.6.7.
+// Generated interface for @rc-component/mentions 1.14.1 and antd 6.7.4.
 export type MentionOption = {
   key?: unknown;
   value?: string;

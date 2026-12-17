@@ -1,4 +1,4 @@
-// Generated interface for the locked antd 6.6.7 Transfer mathematics.
+// Generated interface for the locked antd 6.7.4 Transfer mathematics.
 export type Key = string | number;
 export type Direction = "left" | "right";
 export type DataRecord = { key: Key; title?: unknown; disabled?: boolean; [name: string]: unknown };
@@ -46,4 +46,3 @@ export function filterItems<T extends DataRecord>(data: T[], query: string, text
 export function checkStatus(filtered: DataRecord[], checked: Key[]): { status: "none" | "all" | "part"; selectedCount: number; totalCount: number; enabledKeys: Key[] };
 export function pagination(config: boolean | PaginationConfig | undefined, current: number, innerPageSize: number, count: number): { config: PaginationConfig | null; current: number; clampedCurrent: number; pageSize: number; start: number; end: number };
 export function invertKeys(checkedKeys: Key[], availablePageItemKeys: Key[]): Key[];
-export function sectionDirection(rtl: boolean, side: Direction): Direction;

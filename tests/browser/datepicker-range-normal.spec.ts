@@ -182,11 +182,11 @@ for (const viewport of [
             );
             await openPicker("confirmed", 0);
             await activate(cell("confirmed", "2026-11-13"));
-            await activate(popup(page, "confirmed").locator(".ant-picker-ok button"));
+            await activate(popup(page, "confirmed").locator("button.ant-picker-ok"));
             await expect(popup(page, "confirmed")).toBeVisible();
             await expect(input(page, "confirmed", 1)).toBeFocused();
             await activate(cell("confirmed", "2026-11-18"));
-            await activate(popup(page, "confirmed").locator(".ant-picker-ok button"));
+            await activate(popup(page, "confirmed").locator("button.ant-picker-ok"));
             await expect(popup(page, "confirmed")).toHaveCount(0);
             await pairIs("confirmed", "2026-11-13", "2026-11-18");
             completed.push(
@@ -207,10 +207,10 @@ for (const viewport of [
             await expect(minute).toHaveClass(/ant-picker-time-panel-cell-selected/);
             await input(page, "datetime", 1).hover();
             await expect(input(page, "datetime", 1)).toHaveValue("2026-11-14 16:15");
-            await activate(popup(page, "datetime").locator(".ant-picker-ok button"));
+            await activate(popup(page, "datetime").locator("button.ant-picker-ok"));
             await expect(popup(page, "datetime")).toBeVisible();
             await expect(input(page, "datetime", 0)).toBeFocused();
-            await activate(popup(page, "datetime").locator(".ant-picker-ok button"));
+            await activate(popup(page, "datetime").locator("button.ant-picker-ok"));
             await expect(popup(page, "datetime")).toHaveCount(0);
             await pairIs("datetime", "2026-11-12 14:30", "2026-11-14 16:15");
             await expect(page.locator("#datepicker-normal-range-datetime-result")).toHaveValue(
@@ -247,10 +247,10 @@ for (const viewport of [
             await activate(hour);
             await expect(hour).toHaveClass(/ant-picker-time-panel-cell-selected/);
             await input(page, "clock", 1).hover();
-            await activate(popup(page, "clock").locator(".ant-picker-ok button"));
+            await activate(popup(page, "clock").locator("button.ant-picker-ok"));
             await expect(popup(page, "clock")).toBeVisible();
             await expect(input(page, "clock", 0)).toBeFocused();
-            await activate(popup(page, "clock").locator(".ant-picker-ok button"));
+            await activate(popup(page, "clock").locator("button.ant-picker-ok"));
             await expect(popup(page, "clock")).toHaveCount(0);
             await pairIs("clock", "14:30", "17:45");
             await expect(page.locator("#datepicker-normal-range-clock-result")).toHaveValue(

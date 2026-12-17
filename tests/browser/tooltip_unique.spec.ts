@@ -66,7 +66,7 @@ test("pending Unique options preserve the independently captured request-time ti
   const vector = native.supplemental.cases.find(
     (v: { id: string }) => v.id === "pending-options-retains-request-time-title",
   );
-  expect(native.upstream.antdVersion).toBe("6.6.7");
+  expect(native.upstream.antdVersion).toBe("6.7.4");
   expect(vector.states.at(-1).roleText).toBe("Owner B");
   const errors = await open(page);
   await holdMotion(page);

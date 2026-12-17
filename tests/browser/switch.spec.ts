@@ -37,7 +37,7 @@ test("Switch SSR shows aliases, Loading, slots, inherited config and nonce style
   await context.close();
 });
 
-test("Switch arrows notify on the same value; clicks report proposed value while controlled UI stays owned", async ({
+test("Switch arrows skip unchanged values; clicks report proposed value while controlled UI stays owned", async ({
   page,
 }) => {
   const log = errors(page);
@@ -60,18 +60,16 @@ test("Switch arrows notify on the same value; clicks report proposed value while
   const root = page.locator("#switch-static");
   await root.focus();
   await root.press("ArrowLeft");
+  await root.press("ArrowRight");
   await expect.poll(() => calls.length).toBe(1);
   await root.press("ArrowRight");
   await expect.poll(() => calls.length).toBe(2);
-  await root.press("ArrowRight");
-  await expect.poll(() => calls.length).toBe(3);
   await checked(page, "switch-static", false);
   await root.click();
-  await expect.poll(() => calls.length).toBe(5);
+  await expect.poll(() => calls.length).toBe(4);
   expect(
     calls.map((c) => [c.path.endsWith("change") ? "change" : "click", c.checked, c.type, c.key]),
   ).toEqual([
-    ["change", false, "keydown", "ArrowLeft"],
     ["change", true, "keydown", "ArrowRight"],
     ["change", true, "keydown", "ArrowRight"],
     ["change", true, "click", ""],
@@ -239,7 +237,7 @@ test("Switch geometry and static colors match pinned AntD across default, dark a
   context,
 }) => {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   const result = await build({
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),

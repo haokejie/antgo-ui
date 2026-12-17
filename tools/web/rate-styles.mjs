@@ -7,7 +7,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const cache = createCache();
 renderToString(
   React.createElement(
@@ -40,7 +40,7 @@ const mapped = component.replace(
     '__HASH__[class~="__PREFIX__"]:where(:not([data-antgo-rate-default-stars="true"])) [class~="__PREFIX__-star"]:not(:last-child)',
 );
 const target = new URL("../../internal/schema/ratestyles/rules.json", import.meta.url);
-const text = `${JSON.stringify({ source: "antd@6.6.7 components/rate/style", component: mapped }, null, 2)}\n`;
+const text = `${JSON.stringify({ source: "antd@6.7.4 components/rate/style", component: mapped }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(new URL(".", target), { recursive: true });
   await writeFile(target, text);

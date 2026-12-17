@@ -13,7 +13,9 @@ import (
 
 type DatePickerConfig struct {
 	semantic.Config
-	Variant    variantcontext.Variant
+	Variant variantcontext.Variant
+	Suffix  content.Node
+	// Deprecated: use Suffix.
 	SuffixIcon content.Node
 	AllowClear any
 	ClearIcon  content.Node
@@ -56,7 +58,11 @@ func encodePicker(value *DatePickerConfig, name string) (*protocol.DatePickerDef
 	if err != nil {
 		return nil, err
 	}
-	suffix, err := contents.Encode(value.SuffixIcon)
+	suffix, err := contents.Encode(value.Suffix)
+	if err != nil {
+		return nil, err
+	}
+	suffixIcon, err := contents.Encode(value.SuffixIcon)
 	if err != nil {
 		return nil, err
 	}
@@ -64,7 +70,7 @@ func encodePicker(value *DatePickerConfig, name string) (*protocol.DatePickerDef
 	if err != nil {
 		return nil, err
 	}
-	return &protocol.DatePickerDefaults{Semantic: base.Semantic, Variant: base.Variant, AllowClear: base.AllowClear, SuffixIcon: suffix, ClearIcon: icon}, nil
+	return &protocol.DatePickerDefaults{Semantic: base.Semantic, Variant: base.Variant, AllowClear: base.AllowClear, Suffix: suffix, SuffixIcon: suffixIcon, ClearIcon: icon}, nil
 }
 
 func DecodeDatePicker(value *protocol.DatePickerDefaults) (*DatePickerConfig, error) {
@@ -75,7 +81,11 @@ func DecodeDatePicker(value *protocol.DatePickerDefaults) (*DatePickerConfig, er
 	if err != nil {
 		return nil, err
 	}
-	suffix, err := contents.Decode(value.SuffixIcon)
+	suffix, err := contents.Decode(value.Suffix)
+	if err != nil {
+		return nil, err
+	}
+	suffixIcon, err := contents.Decode(value.SuffixIcon)
 	if err != nil {
 		return nil, err
 	}
@@ -83,7 +93,7 @@ func DecodeDatePicker(value *protocol.DatePickerDefaults) (*DatePickerConfig, er
 	if err != nil {
 		return nil, err
 	}
-	return &DatePickerConfig{Config: base.Config, Variant: base.Variant, AllowClear: base.AllowClear, SuffixIcon: suffix, ClearIcon: icon}, nil
+	return &DatePickerConfig{Config: base.Config, Variant: base.Variant, AllowClear: base.AllowClear, Suffix: suffix, SuffixIcon: suffixIcon, ClearIcon: icon}, nil
 }
 
 func DecodeTimePicker(value *protocol.DatePickerDefaults) (*DatePickerConfig, error) {
@@ -127,7 +137,7 @@ func validatePickerReferences(ctx context.Context, value *protocol.DatePickerDef
 	if err := semanticstyles.ValidateReference(ctx, &value.Semantic, name); err != nil {
 		return err
 	}
-	icons := []*protocol.ContentNode{value.SuffixIcon, value.ClearIcon}
+	icons := []*protocol.ContentNode{value.Suffix, value.SuffixIcon, value.ClearIcon}
 	if value.AllowClear != nil {
 		icons = append(icons, value.AllowClear.Icon)
 	}

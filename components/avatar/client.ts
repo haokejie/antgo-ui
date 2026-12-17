@@ -24,14 +24,10 @@ import {
 } from "../../internal/browser/shared/dom-events";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
 import { imageURL } from "../../internal/browser/shared/image-url";
+import { mountedScreens } from "../../internal/browser/shared/mounted-screens";
 import { projectOwnedStyle, styledLifecycle } from "../../internal/browser/shared/owned-styles";
 import { validatePreparedContent } from "../../internal/browser/shared/prepared-content";
-import {
-  observeScreens,
-  points,
-  validateBreakpoints,
-  validateQueries,
-} from "../../internal/browser/shared/responsive";
+import { points, validateBreakpoints } from "../../internal/browser/shared/responsive";
 import { isRecord } from "../../internal/browser/shared/schema";
 import {
   ownMutableStyle,
@@ -201,8 +197,7 @@ export const mount: Mount = (root, context) =>
       srcSet = c.srcSet,
       mode = root.dataset.antgoAvatarMode as Mode;
     let sourceKind = c.srcKind,
-      previousText: string | undefined,
-      queries: Record<string, string> = {};
+      previousText: string | undefined;
     let mounted = false,
       skipMeasure = false,
       previousWidth = 0,
@@ -468,21 +463,21 @@ export const mount: Mount = (root, context) =>
       },
       { capture: true, signal: owner.signal },
     );
-    const token = context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token;
-    validateBreakpoints(token);
-    for (const point of points)
-      queries[point] =
-        `(${point === "xs" ? "max" : "min"}-width: ${token[point === "xs" ? "screenXSMax" : `screen${point.toUpperCase()}`]}px)`;
-    let unsubscribe: () => void = () => {};
-    const subscribe = () => {
-      unsubscribe();
-      unsubscribe = observeScreens(context.themes, queries, (next) => {
+    const responsive =
+      c.size?.kind === "responsive" &&
+      Object.keys(c.size.values ?? {}).some((key) => points.includes(key));
+    const media = mountedScreens(
+      context.themes,
+      () => context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token,
+      responsive,
+      (next) => {
         screens = next;
-        if (c.size?.kind === "responsive") draw();
-      });
-    };
-    owner.cleanup(() => unsubscribe());
-    subscribe();
+        draw();
+      },
+    );
+    owner.cleanup(media.dispose);
+    document.addEventListener("antgo:theme-change", media.start, { signal: owner.signal });
+    media.start();
     mounted = true;
     update();
     watch();
@@ -500,13 +495,10 @@ export const mount: Mount = (root, context) =>
         sourceKind,
         exists,
         scale,
-        queries,
+        queries: media.snapshot(),
         width: letter()?.offsetWidth ?? previousWidth,
         gap: c.gap,
         srcIdentity: c.srcIdentity,
-        responsive:
-          c.size?.kind === "responsive" &&
-          Object.keys(c.size.values ?? {}).some((k) => points.includes(k)),
         mode,
       }),
       restore: (saved: JSONValue) => {
@@ -517,7 +509,6 @@ export const mount: Mount = (root, context) =>
           typeof saved.exists !== "boolean" ||
           typeof saved.scale !== "number" ||
           !Number.isFinite(saved.scale) ||
-          !isRecord(saved.queries) ||
           typeof saved.width !== "number" ||
           typeof saved.gap !== "number"
         )
@@ -532,19 +523,7 @@ export const mount: Mount = (root, context) =>
         previousWidth = saved.width;
         previousGap = saved.gap;
         skipMeasure = true;
-        const next: Record<string, string> = {};
-        for (const [k, v] of Object.entries(saved.queries)) {
-          if (typeof v !== "string") throw Error("avatar: invalid saved query");
-          next[k] = v;
-        }
-        validateQueries(next);
-        if (
-          saved.responsive ===
-          (c.size?.kind === "responsive" &&
-            Object.keys(c.size.values ?? {}).some((k) => points.includes(k)))
-        )
-          queries = next;
-        subscribe();
+        media.restore(saved.queries);
         transact(() => {
           switchMode(select());
           updateBody();

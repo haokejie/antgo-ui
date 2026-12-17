@@ -297,6 +297,9 @@ func New(props Props, children ...templ.Component) templ.Component {
 			}
 			itemWire := protocol.CollapseItem{Key: key, Collapsible: string(item.Collapsible), ShowArrow: item.ShowArrow.Or(true), ForceRender: item.ForceRender, Destroy: item.DestroyOnHidden.Or(p.DestroyOnHidden.Or(p.DestroyInactivePanel.Or(false))), Legacy: entry.legacy, HasExtra: !item.Extra.IsNullish() && item.Extra.Kind() != "bool", CustomIcon: p.ExpandIcon != nil || defaults.ExpandIcon.Name != "", OnItemClick: clickable, Events: events}
 			index := len(panels)
+			if err := scope.ClaimID(panelID(id, index)); err != nil {
+				return err
+			}
 			wire.Items = append(wire.Items, itemWire)
 			panel := panelView{Item: item, Wire: itemWire, Index: index, Active: active(keys, key, p.Accordion), Legacy: entry.legacy, Extra: itemWire.HasExtra, Attrs: attrs}
 			panel.Header = contents.Render(item.Label, nil)

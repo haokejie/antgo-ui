@@ -137,6 +137,7 @@ function oracle(initialSpec) {
         return { BaseSelect: "base-select", useBaseProps: () => ({}) };
       if (name === "@rc-component/util")
         return {
+          isReactRenderable: require("@rc-component/util").isReactRenderable,
           useControlledState: load(path.join(util, "lib/hooks/useControlledState.js")).default,
           useMemo: load(path.join(util, "lib/hooks/useMemo.js")).default,
           useEvent: (fn) => fn,
@@ -480,8 +481,8 @@ test("original CJS custom search filter/sort/limit and raw display presence keep
 });
 
 test("locked source graph reuses Tree conduction without a React runtime", () => {
-  assert.equal(require("antd/package.json").version, "6.6.7");
-  assert.equal(require("@rc-component/cascader/package.json").version, "1.22.0");
+  assert.equal(require("antd/package.json").version, "6.7.4");
+  assert.equal(require("@rc-component/cascader/package.json").version, "1.26.0");
   assert.ok(
     Object.keys(result.metafile.inputs).some((file) =>
       file.endsWith("components/tree/native_gen.mjs"),
@@ -671,4 +672,25 @@ test("closing a search keeps the chosen result in the retained list until the ne
   );
   const reopened = native.presentation(selected.state, spec);
   assert.equal(reopened.columns[0].rows.length, options.length);
+});
+
+test("checkStrictly keeps parent and child selections independent on panels and popups", () => {
+  for (const panel of [true, false]) {
+    const spec = {
+      id: "independent",
+      options,
+      open: true,
+      callbacks,
+      multiple: true,
+      panel,
+      checkStrictly: true,
+    };
+    const selectParent = { type: "row", column: 0, index: 0, event: "checkbox" };
+    const child = { type: "row", column: 1, index: 0, event: "checkbox" };
+    const actions = [selectParent, { type: "row", column: 0, index: 0, event: "click" }, child];
+    const together = sequence(spec, actions);
+    assert.deepEqual(native.presentation(together.state, spec).checkedValues, [["a"], ["a", 1]]);
+    const removed = sequence(spec, [...actions, selectParent]);
+    assert.deepEqual(native.presentation(removed.state, spec).checkedValues, [["a", 1]]);
+  }
 });

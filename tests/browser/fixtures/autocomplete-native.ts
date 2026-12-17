@@ -15,7 +15,7 @@ function Scene({profile}){
  const base=id=>({id,ref:r=>{refs.current[id]=r},options:choices(),placeholder:'Type or choose',virtual:false,style:{width:'320px',maxWidth:'100%'},onChange:(value,option)=>{log(id+'/change',{value:value===undefined?null:value,option:computedValue(option)});if(id==='ac-free')setValue(value)},onSelect:(value,option)=>log(id+'/select',{value:computedValue(value),option:computedValue(option)}),onSearch:search=>log(id+'/search',{search}),onClear:()=>log(id+'/clear',{})});
  let children=[];
  if(profile==='free'){
-  children=['ac-free','ac-filtered','ac-controlled','ac-isolated','ac-object','ac-empty','ac-empty-content'].map(id=>{
+  children=['ac-free','ac-filtered','ac-controlled','ac-isolated','ac-object','ac-empty','ac-empty-content','ac-provider-clear'].map(id=>{
    const p=base(id);
    if(id==='ac-free')Object.assign(p,{value,allowClear:true});
    if(id==='ac-filtered')p.showSearch={filterOption:(input,option)=>String(option.label).toLowerCase().includes(input.toLowerCase())};
@@ -23,6 +23,7 @@ function Scene({profile}){
    if(id==='ac-isolated')p.defaultValue='Alpha';
    if(id==='ac-object')Object.assign(p,{defaultValue:'Alpha',allowClear:{}});
    if(id==='ac-empty'||id==='ac-empty-content'){p.options=[];p.open=true;if(id==='ac-empty-content')p.notFoundContent='Nothing found';}
+   if(id==='ac-provider-clear')return wrap(id,h(ConfigProvider,{autoComplete:{allowClear:{clearIcon:'CLR',label:'Reset entry',tabIndex:-1}}},h(AutoComplete,{...p,defaultValue:'Alpha'})));
    return wrap(id,h(AutoComplete,p));
   });
  }else if(profile==='keyboard'){

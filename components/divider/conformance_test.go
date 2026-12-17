@@ -64,9 +64,9 @@ func TestNumericMarginAndNativeAttributes(t *testing.T) {
 func TestHashModesAndExplicitZeroRuntimeStyles(t *testing.T) {
 	for _, development := range []bool{false, true} {
 		body, head, err := prepare(t, antgo.Options{Development: development}, antgo.PageProps{}, divider.New(divider.Props{}))
-		wanted := "css-eofgey"
+		wanted := "css-13xtzji"
 		if development {
-			wanted = "css-dev-only-do-not-override-eofgey"
+			wanted = "css-dev-only-do-not-override-13xtzji"
 		}
 		if err != nil || !strings.Contains(body, wanted) || !strings.Contains(head, `data-antgo-shared-style="antgo-divider-style-`) {
 			t.Fatal(body, head, err)
@@ -74,7 +74,7 @@ func TestHashModesAndExplicitZeroRuntimeStyles(t *testing.T) {
 	}
 	settings := &theme.Config{Hashed: option.Some(false), ZeroRuntime: option.Some(true)}
 	body, head, err := prepare(t, antgo.Options{}, antgo.PageProps{Config: config.Props{Theme: settings}}, divider.New(divider.Props{}))
-	if err != nil || strings.Contains(body, "css-eofgey") || strings.Contains(head, `data-antgo-shared-style="antgo-divider-style-`) || strings.Contains(head, "divider-static-") {
+	if err != nil || strings.Contains(body, "css-13xtzji") || strings.Contains(head, `data-antgo-shared-style="antgo-divider-style-`) || strings.Contains(head, "divider-static-") {
 		t.Fatal(body, head, err)
 	}
 	_, head, err = prepare(t, antgo.Options{}, antgo.PageProps{Config: config.Props{Theme: settings}, Head: divider.Styles()}, divider.New(divider.Props{}))
@@ -92,10 +92,10 @@ func TestClassNonASCIIWhitespaceIsLiteral(t *testing.T) {
 }
 
 func TestBareRailCallerClassesRemainExplicit(t *testing.T) {
-	body, _, err := prepare(t, antgo.Options{}, antgo.PageProps{}, divider.New(divider.Props{ClassNames: semantic.ClassNames{"rail": "css-eofgey"}}))
+	body, _, err := prepare(t, antgo.Options{}, antgo.PageProps{}, divider.New(divider.Props{ClassNames: semantic.ClassNames{"rail": "css-13xtzji"}}))
 	_, caller, _ := strings.Cut(body, `data-antgo-css-var-caller="`)
 	caller, _, _ = strings.Cut(caller, `"`)
-	if err != nil || !slices.Contains(strings.Fields(caller), "css-eofgey") {
+	if err != nil || !slices.Contains(strings.Fields(caller), "css-13xtzji") {
 		t.Fatal(body, err)
 	}
 }

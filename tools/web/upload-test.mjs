@@ -16,7 +16,7 @@ const require = createRequire(import.meta.url),
   RcUpload = require("@rc-component/upload").default,
   AjaxUploader = require("@rc-component/upload/lib/AjaxUploader").default,
   locale = require("antd/lib/locale/en_US").default.Upload;
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 assert.equal(require("@rc-component/upload/package.json").version, "1.1.1");
 
 function original(props = {}, context = {}) {
@@ -3455,4 +3455,37 @@ test("UID and lossless SSR share native clock, preserve default-file presence an
   );
   assert.equal(generate(), module.exports.default());
   assert.equal(generate(), module.exports.default());
+});
+
+test("manual directory upload preserves path and timestamp on the actual change file", () => {
+  const file = Object.assign(new File(["report"], "report.txt", { lastModified: 1234567890000 }), {
+    uid: "dir-1",
+  });
+  Object.defineProperty(file, "webkitRelativePath", { value: "project/docs/report.txt" });
+  const batch = [{ file, parsedFile: null }],
+    originalUpload = original({});
+  originalUpload.ref.current.onBatchStart(batch);
+  const actual = native.nativeBatch([], batch).changes[0].file;
+  for (const result of [actual, originalUpload.changes[0].file]) {
+    assert.equal(result.webkitRelativePath, file.webkitRelativePath);
+    assert.equal(result.lastModified, file.lastModified);
+  }
+  for (const [url, want] of [
+    ["/a.png?redirect=/b.txt", true],
+    ["/a.txt#/b.png", false],
+  ]) {
+    assert.equal(originalUtils.isImageUrl({ url }), want);
+    assert.equal(native.isImageUrl({ url }), want);
+  }
+});
+
+test("invalid linkProps JSON leaves the file link usable", () => {
+  const input = {
+    children: "Upload",
+    fileList: [{ ...file("safe"), url: "/asset.txt", status: "done", linkProps: "{invalid" }],
+  };
+  const item = native.nativePrepare(input).items[0];
+  assert.equal(item.nameProps.tag, "a");
+  assert.equal(item.nameProps.href, "/asset.txt");
+  assert.equal(item.displayName, input.fileList[0].name);
 });

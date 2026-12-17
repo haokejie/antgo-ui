@@ -44,7 +44,7 @@ func semanticStates[K, T any](ctx context.Context, p props[K, T], defaults *conf
 		ds = []bool{false, true}
 	}
 	statuses := []string{status}
-	if p.Status == "" && control.CurrentStatus(ctx) != nil {
+	if p.Status == "" && !p.HasStatus && control.CurrentStatus(ctx) != nil {
 		statuses = []string{"", "success", "warning", "error", "validating"}
 	}
 	for _, off := range ds {

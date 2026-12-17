@@ -25,7 +25,7 @@ const properties = [
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   bundle ??= build({
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),

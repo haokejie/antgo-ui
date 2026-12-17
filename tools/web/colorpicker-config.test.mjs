@@ -16,15 +16,18 @@ const { configuration, resolveConfiguration } = await import(
 );
 const semantic = { class: "", style: {}, classNames: {}, styles: [] };
 
-test("ColorPicker Provider validates five canonical parts and replaces parent arrow and styles together", () => {
-  const parts = ["root", "body", "content", "description", "popup.root"],
+test("ColorPicker Provider validates canonical parts and legacy styles and replaces parent arrow and styles together", () => {
+  const parts = ["root", "body", "content", "description", "popup.root", "popup.container"],
     defaults = {
       arrow: false,
       pointAtCenter: true,
       semantic: {
         ...semantic,
         classNames: Object.fromEntries(parts.map((part) => [part, `custom-${part}`])),
-        styles: parts.map((part) => ({ part, properties: { opacity: "0.7" } })),
+        styles: [...parts, "popupOverlayInner"].map((part) => ({
+          part,
+          properties: { opacity: "0.7" },
+        })),
       },
     };
   assert.doesNotThrow(() => configuration({ colorPicker: defaults }));

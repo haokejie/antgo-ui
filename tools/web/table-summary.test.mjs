@@ -8,8 +8,8 @@ import { native as table } from "./table-native.mjs";
 const require = createRequire(import.meta.url),
   ts = require("typescript-ast"),
   rc = path.dirname(require.resolve("@rc-component/table/package.json"));
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/table/package.json").version, "1.11.1");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/table/package.json").version, "1.12.1");
 
 function originalVariable(file, name) {
   const matches = [];

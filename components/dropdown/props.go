@@ -17,7 +17,7 @@ import (
 	"strings"
 )
 
-var parts = []string{"root", "item", "itemTitle", "itemIcon", "itemContent"}
+var parts = []string{"root", "menu", "item", "itemTitle", "itemIcon", "itemContent"}
 var placements = []Placement{Top, TopLeft, TopRight, Bottom, BottomLeft, BottomRight, Left, LeftTop, LeftBottom, Right, RightTop, RightBottom, TopCenter, BottomCenter}
 
 func hasChild(node templ.Component) bool {

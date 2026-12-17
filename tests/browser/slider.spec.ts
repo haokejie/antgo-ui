@@ -48,8 +48,8 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/slider", "1.1.1"],
+    ["antd", "6.7.4"],
+    ["@rc-component/slider", "1.2.2"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])

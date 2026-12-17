@@ -633,11 +633,10 @@ export const mount: Mount = (source, context) =>
         (event) => {
           report(() => {
             const iconClick = !!editButton && event.composedPath().includes(editButton);
-            if (c.edit && iconClick && c.edit.triggers.includes("icon")) {
-              event.preventDefault();
-              setEditing(true);
-            }
-            if (c.edit?.triggers.includes("text")) {
+            if (
+              c.edit &&
+              ((iconClick && c.edit.triggers.includes("icon")) || c.edit.triggers.includes("text"))
+            ) {
               event.preventDefault();
               setEditing(true);
             }

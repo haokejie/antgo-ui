@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 dc3a92dc components/tree/style/index.ts, MIT.
+// Ant Design 6.7.4 f7d669e0 components/tree/style/index.ts, MIT.
 export const initComponentToken = (token) => {
   const titleHeight = token.controlHeightSM;
   return {

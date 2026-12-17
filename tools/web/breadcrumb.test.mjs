@@ -6,7 +6,7 @@ import vm from "node:vm";
 import ts from "typescript-ast";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const source = await readFile(
   new URL("../../components/breadcrumb/logic.js", import.meta.url),
   "utf8",

@@ -67,7 +67,7 @@ export function createComponentAudit(options: ComponentAuditOptions) {
   function nativeBundle() {
     const require = createRequire(path.resolve(__dirname, "../../../tools/web/package.json"));
     for (const [name, version] of [
-      ["antd", "6.6.7"],
+      ["antd", "6.7.4"],
       ["react", "19.2.5"],
       ["react-dom", "19.2.5"],
       ["dayjs", "1.11.23"],
@@ -77,7 +77,7 @@ export function createComponentAudit(options: ComponentAuditOptions) {
       require(
         path.resolve(path.dirname(require.resolve("@rc-component/picker")), "../package.json"),
       ).version,
-    ).toBe("1.12.2");
+    ).toBe("1.17.0");
     bundle ??= build({
       stdin: {
         resolveDir: path.resolve(__dirname, "../../../tools/web"),

@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const React = require("react"),
   { renderToString } = require("react-dom/server"),
   { createCache, extractStyle, StyleProvider } = require("@ant-design/cssinjs"),
@@ -151,9 +151,20 @@ function extract(prefix, rootPrefix, iconPrefix, variablePrefix, direction, hash
   );
   assert.ok(
     !css.includes("@keyframes") && !css.includes("@media"),
-    "Typography owns no keyframe or media rule",
+    "the structural block excludes the separately registered shimmer keyframe",
   );
-  let component = hash ? css.replaceAll(`:where(.${hash})`, "__HASH__") : css;
+  const animation = `${hash ? `${hash}-` : ""}antTypographyShimmer`;
+  const frames = blocks.filter(([, , text]) => text.startsWith(`@keyframes ${animation}{`));
+  assert.equal(frames.length, 1, "Typography owns one shimmer keyframe block");
+  let component = css + frames[0][2];
+  if (hash)
+    component = component
+      .replaceAll(`:where(.${hash})`, "__HASH__")
+      .replaceAll(animation, "__KEYFRAME_PREFIX__antTypographyShimmer");
+  component = component.replaceAll(
+    `--${rootPrefix}-typography-shimmer-`,
+    "--__ROOT_VARIABLE_PREFIX__-typography-shimmer-",
+  );
   component = component
     .replaceAll(`--${variablePrefix}-`, "--ant-")
     .replace(
@@ -175,6 +186,7 @@ function extract(prefix, rootPrefix, iconPrefix, variablePrefix, direction, hash
     "warning",
     "danger",
     "disabled",
+    "shimmer",
     "link",
     "actions",
     "actions-start",
@@ -224,12 +236,12 @@ assert.equal(
 );
 assert.equal(
   extract("ant-typography", "ant", "anticon", "ant", "ltr", false),
-  component.replaceAll("__HASH__", ""),
+  component.replaceAll("__HASH__", "").replaceAll("__KEYFRAME_PREFIX__", ""),
   "unhashed Typography retains the same complete structure",
 );
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   target = path.join(root, "internal/schema/typographystyles/rules.json"),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647 components/typography/style/{index,mixins}.ts (complete common reset, text, title, link, rich text, editable, copy and ellipsis rules)", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/typography/style/{index,mixins}.ts (complete common reset, text, title, link, rich text, editable, copy and ellipsis rules)", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

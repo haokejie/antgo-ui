@@ -83,8 +83,8 @@ type GroupProps[T any] struct {
 	OnChange                        event.Binding[GroupChange[T]]
 	Events                          event.DOMEvents
 	Style                           semantic.Style
-	// The pinned native Group ignores these inherited semantic options. Radio members
-	// consume Provider.Radio and their own semantic declarations instead.
+	// Group parts are root, item, itemIcon and itemLabel. ResolveSemantic
+	// receives the effective group settings and selection at render time.
 	ClassNames      semantic.ClassNames
 	Styles          semantic.Styles
 	ResolveSemantic semantic.Resolver
@@ -97,12 +97,30 @@ type groupView struct {
 	Content                                              templ.Component
 }
 
+func cloneGroup[T any](props GroupProps[T]) GroupProps[T] {
+	props.Attrs = maps.Clone(props.Attrs)
+	props.Events = slices.Clone(props.Events)
+	props.Style = maps.Clone(props.Style)
+	slots := semantic.Clone(semantic.Slots{ClassNames: props.ClassNames, Styles: props.Styles})
+	props.ClassNames, props.Styles = slots.ClassNames, slots.Styles
+	props.Options = slices.Clone(props.Options)
+	for i, o := range props.Options {
+		props.Options[i].Style = maps.Clone(o.Style)
+		props.Options[i].Attrs = maps.Clone(o.Attrs)
+	}
+	for _, value := range []*option.Value[*T]{&props.Value, &props.DefaultValue} {
+		if source, ok := value.Get(); ok && source != nil {
+			item := *source
+			*value = option.Some(&item)
+		}
+	}
+	return props
+}
+
 func Group[T any](props GroupProps[T], children ...templ.Component) templ.Component {
+	props = cloneGroup(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		p := props
-		p.Options = slices.Clone(props.Options)
-		p.Attrs = maps.Clone(props.Attrs)
-		p.Style = maps.Clone(props.Style)
 		if p.Disabled.IsNull() {
 			return fmt.Errorf("radio: Group disabled cannot be null")
 		}
@@ -247,6 +265,7 @@ func Group[T any](props GroupProps[T], children ...templ.Component) templ.Compon
 			selectedValue = protocol.ComputedValue{Kind: "undefined"}
 		}
 		if fallback, ok := formDefault.Get(); ok && selectedValue.Kind == "undefined" {
+			selected = fallback
 			selectedValue = protocol.ComputedValue{Kind: "null"}
 			if fallback != nil {
 				selectedValue, err = encodeValue(option.Some[any](*fallback))
@@ -279,7 +298,37 @@ func Group[T any](props GroupProps[T], children ...templ.Component) templ.Compon
 		if err != nil {
 			return err
 		}
-		styles := []protocol.SemanticState{{Key: "static", ClassNames: map[string]string{}, Styles: semanticstyles.EncodeStyles(semantic.Styles{"root": p.Style})}}
+		frame := protocol.RadioContext{Owner: id, Prefix: prefix, Disabled: p.Disabled.Or(settings.ComponentDisabled), Block: p.Block, OptionType: string(p.OptionType), Item: item, Value: selectedValue, InForm: control.FieldRoot(ctx) != nil}
+		if n, ok := p.Name.Get(); ok {
+			frame.Name = &n
+		} else if !p.Name.IsSet() {
+			n := id + "-name"
+			frame.Name = &n
+		}
+		root, member, err := semanticstyles.ResolveChoiceGroup(ctx, semantic.Slots{ClassNames: p.ClassNames, Styles: p.Styles}, p.Style, p.ResolveSemantic, func() semantic.Info {
+			current := p
+			current.Disabled = option.Some(frame.Disabled)
+			current.Size = size
+			current.Vertical = vertical
+			current.Orientation = Horizontal
+			if vertical {
+				current.Orientation = Vertical
+			}
+			if p.OptionType == "" {
+				current.OptionType = DefaultOption
+			}
+			current.Name = groupName(&frame)
+			current.Value = option.Value[*T]{}
+			if selectedValue.Kind != "undefined" {
+				current.Value = option.Some(selected)
+			}
+			return semantic.Info{Props: cloneGroup(current)}
+		})
+		if err != nil {
+			return err
+		}
+		frame.ItemSemantics = member
+		styles := []protocol.SemanticState{root}
 		css, err := radiostyles.SemanticCSS(id, styles)
 		if err != nil {
 			return err
@@ -290,13 +339,6 @@ func Group[T any](props GroupProps[T], children ...templ.Component) templ.Compon
 		}
 		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
 			return err
-		}
-		frame := protocol.RadioContext{Owner: id, Prefix: prefix, Disabled: p.Disabled.Or(settings.ComponentDisabled), Block: p.Block, OptionType: string(p.OptionType), Item: item, Value: selectedValue, InForm: control.FieldRoot(ctx) != nil}
-		if n, ok := p.Name.Get(); ok {
-			frame.Name = &n
-		} else if !p.Name.IsSet() {
-			n := id + "-name"
-			frame.Name = &n
 		}
 		if err := radiocontext.Validate(&frame); err != nil {
 			return err
@@ -322,7 +364,7 @@ func Group[T any](props GroupProps[T], children ...templ.Component) templ.Compon
 				nodes[i] = choice(o, true)
 			}
 		}
-		classes := templ.Classes(prefix+"-group", prefix+"-group-"+string(p.ButtonStyle), templ.KV(prefix+"-group-large", size == config.Large), templ.KV(prefix+"-group-small", size == config.Small), templ.KV(prefix+"-group-vertical", vertical), templ.KV(prefix+"-group-rtl", settings.Direction == config.RTL), templ.KV(prefix+"-group-block", p.Block), p.Class, p.RootClass).String()
+		classes := templ.Classes(prefix+"-group", prefix+"-group-"+string(p.ButtonStyle), templ.KV(prefix+"-group-large", size == config.Large), templ.KV(prefix+"-group-small", size == config.Small), templ.KV(prefix+"-group-vertical", vertical), templ.KV(prefix+"-group-rtl", settings.Direction == config.RTL), templ.KV(prefix+"-group-block", p.Block), p.Class, p.RootClass, root.ClassNames["root"]).String()
 		stateKey := render.StateKey(p.ID, p.Key)
 		if stateKey != "" {
 			identity, err := protocol.Marshal("Codec", item)

@@ -9,8 +9,8 @@ const require = createRequire(import.meta.url),
   rc = path.dirname(require.resolve("@rc-component/table/package.json")),
   util = path.dirname(require.resolve("@rc-component/util/package.json")),
   ts = require("typescript-ast");
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/table/package.json").version, "1.11.1");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/table/package.json").version, "1.12.1");
 
 function platform() {
   const frames = new Map();

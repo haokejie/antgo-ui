@@ -77,8 +77,10 @@ func ColorPickerAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 		children := []templ.Component{button.New(button.Props{ID: id + "-outside"}, antgo.Text("Outside color picker"))}
 		switch profile {
 		case "basic":
-			provider.ColorPicker = &config.ColorPickerConfig{Config: semantic.Config{Class: "provider-color", Style: semantic.Style{"letter-spacing": "0.15px"}, ClassNames: semantic.ClassNames{"root": "provider-root", "body": "provider-body", "content": "provider-content", "description": "provider-description", "popup.root": "provider-popup"}, Styles: semantic.Styles{"description": {"color": "rgb(30, 60, 90)"}}}, Arrow: option.Some(false)}
-			p.ClassNames, p.Styles = semantic.ClassNames{"root": "local-root"}, semantic.Styles{"description": {"color": "rgb(90, 60, 30)"}, "popupOverlayInner": {"padding": "10px"}}
+			provider.ColorPicker = &config.ColorPickerConfig{Config: semantic.Config{Class: "provider-color", Style: semantic.Style{"letter-spacing": "0.15px"}, ClassNames: semantic.ClassNames{"root": "provider-root", "body": "provider-body", "content": "provider-content", "description": "provider-description", "popup.root": "provider-popup", "popup.container": "provider-container"}, Styles: semantic.Styles{"description": {"color": "rgb(30, 60, 90)"}, "popupOverlayInner": {"padding": "10px", "width": "326px"}, "popup.container": {"width": "340px"}}}, Arrow: option.Some(false)}
+			p.ResolveSemantic = func(semantic.Info) semantic.Slots {
+				return semantic.Slots{ClassNames: semantic.ClassNames{"root": "local-root", "popup.container": "local-container"}, Styles: semantic.Styles{"description": {"color": "rgb(90, 60, 30)"}, "popupOverlayInner": {"width": "330px"}, "popup.container": {"width": "360px"}}}
+			}
 			controlled, err := colorpickerAuditProps(mux, app, profile, id+"-controlled", colors["blue"])
 			if err != nil {
 				return nil, err

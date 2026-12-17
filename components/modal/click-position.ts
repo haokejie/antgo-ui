@@ -1,4 +1,4 @@
-// antd 6.6.7 Modal.tsx owns this document-level listener for the module's
+// antd 6.7.4 Modal.tsx owns this document-level listener for the module's
 // lifetime. It survives Modal destruction and retains no component node.
 const services = new WeakMap<Document, { value: { x: number; y: number } | null }>();
 export function observeMousePosition(document: Document) {

@@ -34,7 +34,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -53,7 +53,7 @@ const trigger=(id,text)=>h('button',{id:id+'-trigger',type:'button',className:'p
 function View({profile}){const[enabled,setEnabled]=React.useState(false),[updated,setUpdated]=React.useState(false),[opened,setOpened]=React.useState(false);enable=()=>setEnabled(true);refresh=()=>{setEnabled(true);setUpdated(true);};const provider={theme:{hashed:false,cssVar:{prefix:'ant',key:'popconfirm-audit'}},popconfirm:{className:'popconfirm-provider',classNames:{root:'provider-root',title:'provider-title',icon:'provider-icon'},styles:{container:{padding:'14px'},content:{color:'rgb(75, 65, 95)'}}}};let body;
 if(profile==='basic'){provider.direction='rtl';const p=props('popconfirm-basic');p.classNames={root:'local-root',container:'local-container',arrow:'local-arrow',title:'local-title',content:'local-content',icon:'local-icon'};p.styles={root:{border:'1px solid rgb(217, 217, 217)'},container:{padding:'18px'},arrow:{opacity:0.75},title:{fontWeight:500},content:{lineHeight:'24px'},icon:{color:'rgb(200, 45, 65)'}};body=h(Popconfirm,p,trigger('popconfirm-basic','Basic trigger'));}
 else if(profile==='model'){const p=props('popconfirm-bound');p.open=opened;p.disabled=!enabled;p.onOpenChange=value=>{open(value);setOpened(value);};p.title=()=>updated?'Revised confirmation':'Bound confirmation';p.description=h(Input,{id:'popconfirm-draft',defaultValue:'draft',style:{width:'140px'}});body=[h(Popconfirm,{key:'locked',...props('popconfirm-locked'),open:false},trigger('popconfirm-locked','Locked trigger')),h('div',{key:'region',id:'popconfirm-audit-region'},h(Popconfirm,p,trigger('popconfirm-bound','Bound trigger')))];}
-else{const action=e=>{log('confirm',dom(e));return new Promise((yes,no)=>{resolve=yes;reject=no;});};const p=props('popconfirm-async');p.onConfirm=action;const q=props('popconfirm-quiet');q.onConfirm=action;q.okButtonProps.loading=false;const r=props('popconfirm-overrides');r.okButtonProps={id:'popconfirm-overrides-ok',type:'dashed',size:'large',danger:true,'data-action':'ok',onClick:e=>log('override-ok',button(e))};r.cancelButtonProps={id:'popconfirm-overrides-cancel',type:'text',danger:true,'data-action':'cancel',onClick:e=>log('override-cancel',button(e))};body=[h(Popconfirm,{key:'normal',...p},trigger('popconfirm-async','Async trigger')),h(Popconfirm,{key:'quiet',...q},trigger('popconfirm-quiet','No loading override')),h(Popconfirm,{key:'overrides',...r},trigger('popconfirm-overrides','Button overrides'))];}
+else{const action=e=>{log('confirm',dom(e));return new Promise((yes,no)=>{resolve=yes;reject=no;});};const p=props('popconfirm-async');p.onConfirm=action;const q=props('popconfirm-quiet');q.onConfirm=action;q.okButtonProps.loading=false;const r=props('popconfirm-overrides');r.onConfirm=action;r.okButtonProps={id:'popconfirm-overrides-ok',type:'dashed',size:'large',danger:true,'data-action':'ok',onClick:e=>log('override-ok',button(e))};r.cancelButtonProps={id:'popconfirm-overrides-cancel',type:'text',danger:true,'data-action':'cancel',onClick:e=>log('override-cancel',button(e))};body=[h(Popconfirm,{key:'normal',...p},trigger('popconfirm-async','Async trigger')),h(Popconfirm,{key:'quiet',...q},trigger('popconfirm-quiet','No loading override')),h(Popconfirm,{key:'overrides',...r},trigger('popconfirm-overrides','Button overrides'))];}
 return h(ConfigProvider,provider,...(Array.isArray(body)?body:[body]),h(Button,{id:'popconfirm-outside'},'Outside'));}
 window.popconfirmOracle={events,mount(profile,env){document.documentElement.lang=env.lang;const host=document.getElementById('holder');for(const[name,value]of Object.entries(env.css))host.style.setProperty(name,value);host.style.width=env.width+'px';host.style.position='absolute';host.style.left=env.x+'px';host.style.top=env.y+'px';flushSync(()=>createRoot(host).render(h(View,{profile})));},enable(){flushSync(enable);},refresh(){flushSync(refresh);},hold(){resolve=undefined;reject=undefined;},finish(success){if(typeof resolve!=='function'||typeof reject!=='function')throw Error('no native pending promise');if(success)resolve();else reject(Error('popconfirm audit rejection'));}};
 `,
@@ -598,8 +598,27 @@ async function compare(page: Page, oracle: Page, label: string, full = true) {
       ["expected", oracle],
     ] as const)
       sampled.push({ side, page: target, values: await sampleLoading(target) });
-    const actual = await inspect(page, full),
+    const actual = await inspect(page, full);
+    const native = await inspect(oracle, full, true);
+    let expected = native;
+    if (native.nativeLoadingResidue.length) {
+      // A cached React popup can miss transitionend when it hides. Even a
+      // zero-size flex item changes the inline baseline on the next open.
+      // Complete only the verified, fully collapsed native exit, then compare
+      // the entire settled layout. The SDK must remove its icon on its own.
+      expect(native.nativeLoadingResidue).toHaveLength(1);
+      const selector = "#popconfirm-async-ok > .ant-btn-loading-icon";
+      await expect(page.locator(selector)).toHaveCount(0);
+      await oracle.locator(selector).evaluate((node) => {
+        node.dispatchEvent(
+          new TransitionEvent("transitionend", { propertyName: "width", bubbles: true }),
+        );
+      });
+      await expect(oracle.locator(selector)).toHaveCount(0);
+      await stable(oracle);
       expected = await inspect(oracle, full, true);
+      expect(expected.nativeLoadingResidue).toHaveLength(0);
+    }
     await writeFile(
       file,
       JSON.stringify(
@@ -607,7 +626,7 @@ async function compare(page: Page, oracle: Page, label: string, full = true) {
           actual: actual.frames,
           expected: expected.frames,
           endedWaves: { actual: actual.endedWaves, expected: expected.endedWaves },
-          nativeLoadingResidue: expected.nativeLoadingResidue,
+          nativeLoadingResidue: native.nativeLoadingResidue,
         },
         null,
         2,
@@ -655,42 +674,6 @@ async function hidden(page: Page, oracle: Page) {
     await stable(side);
     await expect(popup(side)).toHaveCount(0);
   }
-}
-async function clickBlankOutside(page: Page) {
-  const point = await page.evaluate(() => {
-    const width = Math.min(innerWidth, document.documentElement.clientWidth),
-      height = innerHeight;
-    const candidates = [
-      [width - 16, height - 16],
-      [width - 16, height / 2],
-      [width / 2, height - 16],
-      [16, height - 16],
-      [width - 16, 16],
-    ];
-    const interactive =
-      'a,button,input,select,textarea,label,summary,iframe,video,audio,[href],[tabindex],[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="checkbox"],[role="radio"],[role="switch"],[role="combobox"],[role="listbox"],[role="option"],[role="menuitem"],[role="menu"],[role="tooltip"],.ant-popover,.ant-tooltip';
-    for (const [x, y] of candidates) {
-      const target = document.elementFromPoint(x, y);
-      if (!target || target.closest(interactive)) continue;
-      const inPopup = [...document.querySelectorAll(".ant-popover.ant-popconfirm")].some((node) => {
-        const style = getComputedStyle(node),
-          rect = node.getBoundingClientRect();
-        return (
-          style.display !== "none" &&
-          style.visibility !== "hidden" &&
-          rect.width > 0 &&
-          rect.height > 0 &&
-          x >= rect.left &&
-          x < rect.right &&
-          y >= rect.top &&
-          y < rect.bottom
-        );
-      });
-      if (!inPopup) return { x, y, target: { tag: target.tagName, id: target.id } };
-    }
-    throw Error("no noninteractive blank point outside Popconfirm");
-  });
-  await page.mouse.click(point.x, point.y);
 }
 async function healthy(
   page: Page,
@@ -934,22 +917,18 @@ test("Popconfirm actual HTTP promises handle success, rejection, reentry and But
   await begin("popconfirm-quiet", false);
   await finish(true);
   await hidden(page, oracle);
-  await show(page, oracle, "popconfirm-overrides");
-  await compare(page, oracle, "Button props and explicit handlers");
-  for (const side of [page, oracle]) {
-    await side.locator("#popconfirm-overrides-ok").click();
-    await expect(popup(side)).toHaveCount(1);
-    await side.locator("#popconfirm-overrides-cancel").click();
-    await expect(popup(side)).toHaveCount(1);
-    await clickBlankOutside(side);
-  }
+  await begin("popconfirm-overrides", true);
+  await finish(true);
   await hidden(page, oracle);
-  expect(await control(page)).toEqual({ calls: 4, active: 0, finished: 4, canceled: 0 });
+  await show(page, oracle, "popconfirm-overrides");
+  for (const side of [page, oracle]) await side.locator("#popconfirm-overrides-cancel").click();
+  await hidden(page, oracle);
+  expect(await control(page)).toEqual({ calls: 5, active: 0, finished: 5, canceled: 0 });
   await healthy(page, oracle, audit, true);
-  expect(audit.events.filter((e) => e.name === "confirm")).toHaveLength(4);
+  expect(audit.events.filter((e) => e.name === "confirm")).toHaveLength(5);
   expect(audit.events.filter((e) => e.name === "override-ok")).toHaveLength(1);
   expect(audit.events.filter((e) => e.name === "override-cancel")).toHaveLength(1);
-  expect(audit.events.filter((e) => e.name === "cancel")).toHaveLength(0);
+  expect(audit.events.filter((e) => e.name === "cancel")).toHaveLength(1);
   await oracle.close();
 });
 

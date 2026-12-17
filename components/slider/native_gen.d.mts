@@ -18,7 +18,7 @@ export function getIndex<T>(value:T|T[],index:number):T|undefined;
 export function trackPosition(direction:Direction,start:number,end:number,min:number,max:number):Record<string,string>;
 export function keyOffset(direction:Direction,code:number):Offset|"delete"|undefined;
 export function completionKey(code:number):boolean;
-export function chooseValue(value:number,disabled:boolean,raw:number[],min:number,max:number,pushable:number|false|null,isDisabled:(index:number)=>boolean,editable:boolean,maxCount:number|undefined,range:boolean,count:number|undefined):{values:number[];focusIndex:number;nextValue:number|number[]}|null|undefined;
+export function chooseValue(value:number,disabled:boolean,raw:number[],min:number,max:number,pushable:number|false|null,isDisabled:(index:number)=>boolean,editable:boolean,maxCount:number|undefined,range:boolean,count:number|undefined,offsetValues:OffsetValues):{values:number[];focusIndex:number;nextValue:number|number[]}|null|undefined;
 export function dragValues(index:number,percent:number,remove:boolean,origin:number[],cache:number[],min:number,max:number,format:(value:number)=>number,offset:OffsetValues,isDisabled:(index:number)=>boolean):{cache:number[];value:number|undefined;values:number[]}|null;
 export function dragCache(raw:number[],cache:number[],editable:boolean):number[];
 export function dragMetrics(direction:Direction,x:number,y:number,width:number,height:number,editable:boolean,minCount:number,cache:number[]):{percent:number;remove:boolean};

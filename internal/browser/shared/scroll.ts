@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 getScroll/useScroll/scrollTo/easeInOutCubic, MIT.
+// Ant Design 6.7.4 getScroll/useScroll/scrollTo/easeInOutCubic, MIT.
 export type ScrollTarget = Window | Document | HTMLElement | null;
 
 // A same-origin frame has its own Document constructor.
@@ -36,7 +36,7 @@ export function easeInOutCubic(time: number, begin: number, end: number, duratio
 }
 
 export function setScroll(target: ScrollTarget, top: number): void {
-  if (target instanceof Window) target.scrollTo(window.pageXOffset, top);
+  if (target instanceof Window) target.scrollTo(target.pageXOffset, top);
   else if (isScrollDocument(target)) target.documentElement.scrollTop = top;
   else (target as HTMLElement).scrollTop = top;
 }

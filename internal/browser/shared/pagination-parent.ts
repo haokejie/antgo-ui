@@ -3,7 +3,7 @@ export type PaginationParent = {
   current: () => number | undefined;
   pageSize: () => number | undefined;
   total?: () => number | undefined;
-  change: (current: number, pageSize: number) => void;
+  change: (current: number, pageSize: number, recommendPage?: number) => void;
   showSizeChange: (current: number, pageSize: number) => void;
 };
 type ParentRegistration = { parent: PaginationParent };
@@ -146,20 +146,25 @@ function notify(
   name: "change" | "showSizeChange",
   current: number,
   pageSize: number,
+  recommendPage?: number,
 ): void {
   validateSource(source);
   const registration = entries.get(source)?.parent;
   if (!registration) return;
   if (!finite(current) || !finite(pageSize))
     throw Error("pagination: parent callback values must be finite numbers");
-  registration.parent[name](current, pageSize);
+  if (name === "change" && recommendPage !== undefined) {
+    if (!finite(recommendPage)) throw Error("pagination: invalid recommended page");
+    registration.parent.change(current, pageSize, recommendPage);
+  } else registration.parent[name](current, pageSize);
 }
 export function notifyPaginationParentChange(
   source: HTMLElement,
   current: number,
   pageSize: number,
+  recommendPage?: number,
 ): void {
-  notify(source, "change", current, pageSize);
+  notify(source, "change", current, pageSize, recommendPage);
 }
 export function notifyPaginationParentShowSizeChange(
   source: HTMLElement,

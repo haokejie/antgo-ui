@@ -53,7 +53,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
     ["dayjs", "1.11.23"],
@@ -62,7 +62,7 @@ function nativeBundle() {
   expect(
     require(path.resolve(path.dirname(require.resolve("@rc-component/picker")), "../package.json"))
       .version,
-  ).toBe("1.12.2");
+  ).toBe("1.17.0");
   bundle ??= build({
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),
@@ -503,7 +503,7 @@ async function pickUnit(
 
 async function confirm(page: Page, oracle: Page, id: string) {
   for (const side of [page, oracle]) {
-    await popup(side, id).locator(".ant-picker-ok button").click();
+    await popup(side, id).locator("button.ant-picker-ok").click();
     await expect(popup(side, id)).toHaveCount(0);
   }
 }
@@ -581,7 +581,7 @@ test("TimePicker @smoke empty clock, input formats, composition, Now, clear and 
       await expect(
         popup(side, id).locator(".ant-picker-time-panel .ant-picker-header"),
       ).toHaveCount(0);
-      await expect(popup(side, id).locator(".ant-picker-ok button")).toBeVisible();
+      await expect(popup(side, id).locator("button.ant-picker-ok")).toBeVisible();
       await nativeInput(side, id).fill("14:20");
       await expect(unit(side, id, "hour", 14)).toHaveClass(/ant-picker-time-panel-cell-selected/);
       await nativeInput(side, id).press("Enter");
@@ -600,7 +600,8 @@ test("TimePicker @smoke empty clock, input formats, composition, Now, clear and 
     }
     await valueIs(page, oracle, id, "15:25:35");
     await openPicker(page, oracle, id);
-    for (const side of [page, oracle]) await popup(side, id).locator(".ant-picker-now-btn").click();
+    for (const side of [page, oracle])
+      await popup(side, id).locator("button.ant-picker-now").click();
     await valueIs(page, oracle, id, "12:34:56");
     await click(page, oracle, `${id}-blur`);
     for (const side of [page, oracle]) await expect(nativeInput(side, id)).not.toBeFocused();

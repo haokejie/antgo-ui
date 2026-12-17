@@ -97,10 +97,10 @@ func TestTagSSRMatchesIndependentNativeCases(t *testing.T) {
 			expected = slices.DeleteFunc(expected, func(v string) bool {
 				return strings.HasPrefix(v, "css-dev-only-do-not-override-") || strings.HasPrefix(v, "css-") && v != "native-tag"
 			})
-			if got["data-antgo-structural-hash"] != "css-eofgey" {
+			if got["data-antgo-structural-hash"] != "css-13xtzji" {
 				t.Fatal("missing Tag production hash")
 			}
-			expected = append(expected, "css-eofgey")
+			expected = append(expected, "css-13xtzji")
 			actual := strings.Fields(got["class"])
 			slices.Sort(expected)
 			slices.Sort(actual)

@@ -523,7 +523,7 @@ function oracle(spec) {
       } else if (action.type === "selectAll") {
         if (!api.header.props.disabled) api.header.props.onChange({});
       } else if (action.type === "selection")
-        node(api.sc.title, (n) => n.type === "dropdown")
+        node(api.sc.title, (n) => n.type?.name === "SelectionMenu")
           .props.menu.items.find((item) => item.key === action.key)
           .onClick();
       else if (action.type !== "sync") throw Error("unsupported oracle action");
@@ -1051,7 +1051,7 @@ test("original CJS fixed holder, cell styles and scroll measurements match SSR a
       flattenColumns: leaves,
       tableLayout: undefined,
       isSticky: false,
-      _valueUtil: native.source("utils/valueUtil.js"),
+      _util: require("@rc-component/util"),
     };
     context.fixHeader = evaluate("fixHeader", context);
     context.horizonScroll = evaluate("horizonScroll", context);
@@ -1376,4 +1376,37 @@ test("original CJS selection ColGroup className is one clsx string for Go and DO
   assert.equal(typeof out.bodyColGroup[0].className, "string");
   assert.equal(out.bodyColGroup[0].className, original.props.children[0].props.className);
   assert.equal(p.leafColumns[0].internal.className, original.props.children[0].props.className);
+});
+
+test("showExpandAll changes only expandable records on this page and preserves other keys", () => {
+  const spec = {
+    rows: ["a", "b", "c", "d"].map((key) => ({ key, record: { key } })),
+    columns: [{ key: "name", dataIndex: "key" }],
+    pagination: { pageSize: 3 },
+    locale: { expandAll: "Expand all", collapseAll: "Collapse all" },
+    expandable: {
+      showExpandAll: true,
+      expandedRowRender: true,
+      defaultExpandedRowKeys: ["d"],
+      rowExpandable: (r) => r.key !== "b",
+    },
+  };
+  const state = table.initial(spec);
+  assert.equal(table.plan(state, spec).expansion.all.ariaLabel, "Expand all");
+  const expanded = table.transition(state, { type: "expandAll" }, spec);
+  assert.deepEqual(expanded.events, [
+    { type: "expandAll", expanded: true },
+    { type: "expandedRowsChange", keys: ["d", "a", "c"] },
+  ]);
+  assert.equal(expanded.plan.expansion.all.ariaLabel, "Collapse all");
+  const collapsed = table.transition(expanded.state, { type: "expandAll" }, spec);
+  assert.deepEqual(collapsed.events, [
+    { type: "expandAll", expanded: false },
+    { type: "expandedRowsChange", keys: ["d"] },
+  ]);
+  const disabled = { ...spec, expandable: { ...spec.expandable, rowExpandable: () => false } };
+  assert.deepEqual(
+    table.transition(table.initial(disabled), { type: "expandAll" }, disabled).events,
+    [],
+  );
 });

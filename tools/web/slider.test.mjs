@@ -9,7 +9,7 @@ import { build } from "esbuild";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const require = createRequire(import.meta.url);
-assert.equal(require("@rc-component/slider/package.json").version, "1.1.1");
+assert.equal(require("@rc-component/slider/package.json").version, "1.2.2");
 const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const Native = require("@rc-component/slider").default;

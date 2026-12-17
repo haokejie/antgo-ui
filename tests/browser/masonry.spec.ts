@@ -42,7 +42,7 @@ const rootSelector = (profile: Profile) => `.masonry-audit-${profile}.ant-masonr
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -568,6 +568,11 @@ test("Masonry RTL responsive columns and two gutters use actual viewport geometr
   await compare(page, oracle, "responsive", "responsive-wide");
   await events(page, oracle, "responsive", run);
   expect(new Set(await columns(oracle)).size).toBe(4);
+  for (const side of [page, oracle])
+    await side.locator("#masonry-screen-xl").dispatchEvent("click");
+  await expect.poll(async () => new Set(await columns(oracle)).size).toBe(3);
+  await compare(page, oracle, "responsive", "responsive-theme");
+  await events(page, oracle, "responsive", run);
   await resize(page, oracle, 390);
   await expect.poll(() => columns(oracle)).toEqual([0, 0, 0, 0, 0, 0]);
   await compare(page, oracle, "responsive", "responsive-narrow");

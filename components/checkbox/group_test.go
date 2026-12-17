@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/checkbox"
 	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
 	"io"
@@ -182,5 +183,41 @@ func TestMixedGroupValuesKeepTypeIdentity(t *testing.T) {
 		if _, err = renderGroup(t, checkbox.Group(p)); err == nil {
 			t.Fatalf("accepted invalid or duplicate %s", invalid.Kind())
 		}
+	}
+}
+
+func TestGroupSemanticInheritanceAndSkipGroup(t *testing.T) {
+	calls := 0
+	props := checkbox.GroupProps[string]{
+		ID: "features", ClassNames: semantic.ClassNames{"root": "outer", "item": "member", "itemIcon": "box", "itemLabel": "text"},
+		Styles: semantic.Styles{"item": {"color": "red"}, "itemIcon": {"color": "orange"}}, Style: semantic.Style{"padding": "3px"},
+		DefaultValue: option.Some([]string{"a"}),
+		ResolveSemantic: func(info semantic.Info) semantic.Slots {
+			calls++
+			p := info.Props.(checkbox.GroupProps[string])
+			if !p.Disabled.IsSet() || len(p.Value.Or(nil)) != 1 || p.Value.Or(nil)[0] != "a" {
+				t.Fatalf("resolved Group props %+v", p)
+			}
+			p.Value.Or(nil)[0] = "b"
+			return semantic.Slots{ClassNames: semantic.ClassNames{"itemLabel": "resolved"}}
+		}}
+	s, err := renderGroup(t, checkbox.Group(props, checkbox.New(checkbox.Props{ID: "first", Value: option.Some("a"), ClassNames: semantic.ClassNames{"label": "local"}, Style: semantic.Style{"color": "green"}}), checkbox.New(checkbox.Props{ID: "independent", SkipGroup: true})))
+	if err != nil || calls != 1 {
+		t.Fatal(calls, err)
+	}
+	grouped, standalone, found := strings.Cut(s, `id="independent-root"`)
+	if !found || strings.Contains(standalone, "resolved") {
+		t.Fatal("standalone checkbox inherited group styles")
+	}
+	for _, part := range []string{"outer", "member", "box", "text resolved local", "green", "orange", `value="a" checked`} {
+		if !strings.Contains(grouped, part) {
+			t.Fatalf("missing %q", part)
+		}
+	}
+	if props.DefaultValue.Or(nil)[0] != "a" {
+		t.Fatal("resolver mutated original selection")
+	}
+	if _, err = renderGroup(t, checkbox.Group(checkbox.GroupProps[string]{ClassNames: semantic.ClassNames{"label": "invalid"}})); err == nil {
+		t.Fatal("accepted invalid Group part")
 	}
 }

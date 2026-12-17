@@ -75,7 +75,7 @@ templ group(v *view,index int){
 }
 templ sub(v *view,index int){
  @queue(v,index)
- <li role="none" class={v.subClass(index)} data-antgo-menu-index={strconv.Itoa(index)} data-antgo-menu-key={v.Items[index].Prepared.Key} data-antgo-menu-popup-class={v.Items[index].Prepared.Item.PopupClass} {v.part(index,"root")...} {v.Items[index].Attrs...}><div role="menuitem" class={v.Prefix+"-submenu-title"} if !v.Disabled&&!v.Items[index].Prepared.Item.Disabled {tabindex="-1"} if v.Disabled||v.Items[index].Prepared.Item.Disabled {aria-disabled="true"} if title,ok:=v.Items[index].Prepared.Item.Title.Get();ok {title={title}} data-menu-id={v.ID+"-"+v.Items[index].Prepared.Key} aria-expanded={strconv.FormatBool(slices.Contains(v.Open,v.Items[index].Prepared.Key))} aria-haspopup="true" aria-controls={v.popupID(index)} data-antgo-menu-title={strconv.Itoa(index)} data-antgo-menu-key={v.Items[index].Prepared.Key} {v.part(index,"title")...}>@v.iconBody(index,v.Items[index].Icon,false)@subLabel(v,index)@expand(v,index)</div>
+ <li role="none" class={v.subClass(index)} data-antgo-menu-index={strconv.Itoa(index)} data-antgo-menu-key={v.Items[index].Prepared.Key} data-antgo-menu-popup-class={v.Items[index].Prepared.Item.PopupClass} {v.part(index,"root")...} {v.Items[index].Attrs...}><div role="menuitem" class={v.Prefix+"-submenu-title"} if !v.Disabled&&!v.Items[index].Disabled {tabindex="-1"} if v.Disabled||v.Items[index].Disabled {aria-disabled="true"} if title,ok:=v.Items[index].Prepared.Item.Title.Get();ok {title={title}} data-menu-id={v.ID+"-"+v.Items[index].Prepared.Key} aria-expanded={strconv.FormatBool(slices.Contains(v.Open,v.Items[index].Prepared.Key))} aria-haspopup="true" aria-controls={v.popupID(index)} data-antgo-menu-title={strconv.Itoa(index)} data-antgo-menu-key={v.Items[index].Prepared.Key} {v.part(index,"title")...}>@v.iconBody(index,v.Items[index].Icon,false)@subLabel(v,index)@expand(v,index)</div>
  if v.listVisible(index) {
 @list(v,index)
  }
@@ -93,10 +93,8 @@ templ expand(v *view,index int){
 <i class={v.Prefix+"-submenu-arrow"}></i>
  } else if state := v.Items[index].ExpandVariant; state != nil {
   @variantIcon(v,index,true,v.Items[index].Expand,state)
- } else if !v.Items[index].Expand.IsSet()||((v.Items[index].Expand.Kind()=="text"||v.Items[index].Expand.Kind()=="number"||v.Items[index].Expand.Kind()=="bool")&&!v.Items[index].Expand.Truthy()) {
-  if v.Items[index].Expand.Kind()!="bool" {
+ } else if icon:=v.Items[index].Expand; !icon.IsSet()||icon.Kind()=="text"&&icon.TextValue()==""||icon.Kind()=="bool"&&icon.BoolValue() {
 <i class={v.Prefix+"-submenu-arrow"}></i>
-  }
  } else {
 @v.iconBody(index,v.Items[index].Expand,true)
  }

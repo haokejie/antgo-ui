@@ -131,6 +131,8 @@ func defaultIcon(v view, panel panelView) templ.Component {
 	}
 	return icons.Icon("right", attrs, icons.Glyph("right", templ.Attributes{"data-icon": "right", "data-antgo-collapse-arrow": strconv.Itoa(panel.Index), "data-antgo-collapse-owner": v.ID}))
 }
+func panelID(id string, index int) string { return id + "-panel-" + strconv.Itoa(index) }
+
 func triggerAttrs(v view, panel panelView) templ.Attributes {
 	role := "button"
 	if v.Props.Accordion {
@@ -140,7 +142,11 @@ func triggerAttrs(v view, panel panelView) templ.Attributes {
 	if panel.Item.Collapsible == Disabled {
 		tabindex = -1
 	}
-	return templ.Attributes{"role": role, "aria-expanded": strconv.FormatBool(panel.Active), "aria-disabled": strconv.FormatBool(panel.Item.Collapsible == Disabled), "tabindex": strconv.Itoa(tabindex), "data-antgo-collapse-trigger": strconv.Itoa(panel.Index), "data-antgo-collapse-trigger-owner": v.ID}
+	attrs := templ.Attributes{"role": role, "aria-expanded": strconv.FormatBool(panel.Active), "aria-disabled": strconv.FormatBool(panel.Item.Collapsible == Disabled), "tabindex": strconv.Itoa(tabindex), "data-antgo-collapse-trigger": strconv.Itoa(panel.Index), "data-antgo-collapse-trigger-owner": v.ID}
+	if panel.Active {
+		attrs["aria-controls"] = panelID(v.ID, panel.Index)
+	}
+	return attrs
 }
 func headerAttrs(v view, panel panelView) templ.Attributes {
 	if panel.Item.Collapsible == Header || panel.Item.Collapsible == Icon {

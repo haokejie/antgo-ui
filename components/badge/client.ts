@@ -188,8 +188,6 @@ export const validate = (root: HTMLElement, context: ComponentContext): void => 
   read(root, context);
 };
 type Digit = {
-  fallbackValue: number;
-  fallbackCount: number;
   node: HTMLElement;
   value: number;
   count: number;
@@ -318,13 +316,16 @@ export const mount: Mount = (root, context) =>
       }
       return n;
     };
-    const drawDigit = (d: Digit, char: string) => {
-      if (d.value === d.next || Number.isNaN(d.value) || Number.isNaN(d.next)) {
-        d.node.dataset.antgoBadgeStatic = "true";
-        d.node.dataset.antgoBadgeShift = "0";
-        d.node.replaceChildren(unit(char));
-        return;
-      }
+    // A stationary digit still follows the latest count for its next direction.
+    const settle = (d: Digit, char: string) => {
+      clearDigit(d);
+      d.value = d.next;
+      d.count = d.nextCount;
+      d.node.dataset.antgoBadgeStatic = "true";
+      d.node.dataset.antgoBadgeShift = "0";
+      d.node.replaceChildren(unit(char));
+    };
+    const drawDigit = (d: Digit) => {
       const direction = d.count < d.nextCount ? 1 : -1;
       const list = Array.from({ length: 11 }, (_, i) => d.next + i),
         prevIndex = list.findIndex((n) => n % 10 === d.value);
@@ -343,29 +344,15 @@ export const mount: Mount = (root, context) =>
       }
       d.node.dataset.antgoBadgeShift = String(offset);
     };
-    // Mirrors the native settled state. Its independent effect timer remains pending.
-    const settle = (d: Digit, char: string) => {
-      d.value = d.next;
-      d.count = d.nextCount;
-      drawDigit(d, char);
-    };
-    const scheduleFallback = (d: Digit, wait = 1000, capture = true) => {
+    const scheduleFallback = (d: Digit, wait = 1000) => {
       clearDigit(d);
-      if (capture) {
-        d.fallbackValue = d.next;
-        d.fallbackCount = d.nextCount;
-      }
       d.deadline = performance.now() + wait;
       d.timer = setTimeout(() => {
         d.timer = undefined;
         d.deadline = 0;
         if (owner.signal.aborted) return;
         try {
-          transact(() => {
-            d.value = d.fallbackValue;
-            d.count = d.fallbackCount;
-            drawDigit(d, d.node.dataset.antgoBadgeChar ?? "");
-          });
+          transact(() => settle(d, d.node.dataset.antgoBadgeChar ?? ""));
         } catch (error) {
           context.report(error);
         }
@@ -407,7 +394,6 @@ export const mount: Mount = (root, context) =>
           abs = Math.abs(number);
         used.add(key);
         let d = digits.get(key);
-        let created = false;
         if (!d) {
           const node = document.createElement("span");
           node.className = `${c.scrollPrefix}-only`;
@@ -419,20 +405,20 @@ export const mount: Mount = (root, context) =>
             count: abs,
             next,
             nextCount: abs,
-            fallbackValue: next,
-            fallbackCount: abs,
             deadline: 0,
           };
           digits.set(key, d);
           digitEvents(d);
-          created = true;
         }
-        const changed = !Object.is(d.next, next);
+        const changed = !Object.is(d.next, next) || d.nextCount !== abs;
         d.next = next;
         d.nextCount = abs;
         d.node.dataset.antgoBadgeChar = char;
-        drawDigit(d, char);
-        if (created || changed) scheduleFallback(d);
+        if (d.value === next || Number.isNaN(d.value) || Number.isNaN(next)) settle(d, char);
+        else if (changed) {
+          drawDigit(d);
+          scheduleFallback(d);
+        }
         bdi.append(d.node);
       });
       for (const [key, d] of digits)
@@ -629,8 +615,6 @@ export const mount: Mount = (root, context) =>
           count: String(d.count),
           next: String(d.next),
           nextCount: String(d.nextCount),
-          fallbackValue: String(d.fallbackValue),
-          fallbackCount: String(d.fallbackCount),
           char: d.node.dataset.antgoBadgeChar ?? "",
           html: d.node.innerHTML,
           shift: d.node.dataset.antgoBadgeShift ?? "0",
@@ -654,8 +638,6 @@ export const mount: Mount = (root, context) =>
           typeof item.next !== "string" ||
           typeof item.count !== "string" ||
           typeof item.nextCount !== "string" ||
-          typeof item.fallbackValue !== "string" ||
-          typeof item.fallbackCount !== "string" ||
           typeof item.html !== "string" ||
           typeof item.char !== "string" ||
           typeof item.shift !== "string" ||
@@ -679,17 +661,14 @@ export const mount: Mount = (root, context) =>
           count: Number(item.count),
           next: Number(item.next),
           nextCount: Number(item.nextCount),
-          fallbackValue: Number(item.fallbackValue),
-          fallbackCount: Number(item.fallbackCount),
           deadline: 0,
         };
         if (
-          [d.value, d.next, d.fallbackValue].some(
+          [d.value, d.next].some(
             (n) => !Number.isNaN(n) && (!Number.isInteger(n) || n < 0 || n > 9),
           ) ||
           !Number.isFinite(d.count) ||
-          !Number.isFinite(d.nextCount) ||
-          !Number.isFinite(d.fallbackCount)
+          !Number.isFinite(d.nextCount)
         )
           throw Error("badge: invalid digit values");
         digitEvents(d);
@@ -701,7 +680,7 @@ export const mount: Mount = (root, context) =>
             item.remaining > 1000
           )
             throw Error("badge: invalid digit deadline");
-          scheduleFallback(d, item.remaining, false);
+          scheduleFallback(d, item.remaining);
         }
         if (digits.has(item.key)) throw Error("badge: duplicate digit key");
         digits.set(item.key, d);
@@ -832,8 +811,6 @@ export const mount: Mount = (root, context) =>
             count: d.count,
             next: d.next,
             nextCount: d.nextCount,
-            fallbackValue: d.fallbackValue,
-            fallbackCount: d.fallbackCount,
             remaining: d.timer === undefined ? null : Math.max(0, d.deadline - performance.now()),
           })),
         oldCountSignature = countSignature,
@@ -870,10 +847,8 @@ export const mount: Mount = (root, context) =>
             count: item.count,
             next: item.next,
             nextCount: item.nextCount,
-            fallbackValue: item.fallbackValue,
-            fallbackCount: item.fallbackCount,
           });
-          if (item.remaining !== null) scheduleFallback(d, item.remaining, false);
+          if (item.remaining !== null) scheduleFallback(d, item.remaining);
           digits.set(item.key, d);
         }
         countSignature = oldCountSignature;
@@ -955,14 +930,11 @@ export const mount: Mount = (root, context) =>
           count,
           next: n,
           nextCount: count,
-          fallbackValue: n,
-          fallbackCount: count,
           deadline: 0,
         };
         digits.set(chars.length - i, d);
         node.dataset.antgoBadgeChar = char;
         digitEvents(d);
-        scheduleFallback(d);
       });
     }
     countSignature = JSON.stringify(cache.display);

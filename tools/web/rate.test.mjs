@@ -11,8 +11,8 @@ const require = createRequire(import.meta.url),
   ts = require("typescript-ast"),
   React = require("react"),
   { renderToStaticMarkup } = require("react-dom/server");
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/rate/package.json").version, "1.0.1");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/rate/package.json").version, "1.0.2");
 const NativeStar = require("@rc-component/rate/lib/Star").default;
 const { getOffsetLeft } = require("@rc-component/rate/lib/util");
 const source = await readFile(require.resolve("@rc-component/rate/es/Rate.js"), "utf8"),

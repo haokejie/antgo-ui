@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/timeline/style/index.ts, MIT.
+// Ant Design 6.7.4 components/timeline/style/index.ts, MIT.
 export const prepareComponentToken = token => ({
   tailColor: token.colorSplit,
   tailWidth: token.lineWidthBold,

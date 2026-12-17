@@ -136,7 +136,6 @@ function read(root: HTMLElement, context: ComponentContext) {
     throw Error("input: invalid structure or finite semantics");
   if (
     input.readOnly !== config.readOnly ||
-    (config.clearDisabled && !config.allowClear) ||
     config.semantics.some(
       (state) =>
         state.styles.length !== parts.length ||
@@ -568,7 +567,7 @@ export const mount: Mount = (root, context) => {
       const display = countView(config.count, config.showCount, value, config.maxLength);
       const nativeValue = config.textArea ? value.replace(/\r\n?/g, "\n") : value;
       const nativeValueChanged = input.value !== nativeValue;
-      if ((!composing || config.otpCell) && nativeValueChanged) input.value = value;
+      if (!composing && nativeValueChanged) input.value = value;
       input.disabled =
         (readInputParentDisabled(root) ?? config.disabled) ||
         (config.disabledWhen !== undefined && context.models.condition(config.disabledWhen));
@@ -692,7 +691,6 @@ export const mount: Mount = (root, context) => {
           !value ||
           input.disabled ||
           config.readOnly ||
-          config.clearDisabled ||
           words(state.classNames.clear).includes(`${prefix}-clear-icon-hidden`);
         clear.dataset.antgoClearHasSuffix = String(
           config.hasSuffix ||

@@ -173,3 +173,27 @@ func TestAutoCompletePopupWrapsOneOriginalListOrReplacesIt(t *testing.T) {
 		}
 	}
 }
+
+func TestAutoCompleteClearProviderIndependentlyMergesLocalFields(t *testing.T) {
+	settings := config.Props{Select: &config.SelectConfig{AllowClear: false}, AutoComplete: &config.AutoCompleteConfig{AllowClear: config.SelectClearOptions{ClearIcon: content.Text("CLR"), Label: option.Some("Reset entry"), TabIndex: option.Some(-1)}}}
+	for _, tc := range []struct {
+		local   any
+		enabled bool
+		label   string
+	}{
+		{nil, true, "Reset entry"}, {(*autocomplete.ClearOptions)(nil), true, "Reset entry"}, {false, false, ""},
+		{autocomplete.ClearOptions{Disabled: option.Some(true)}, false, ""},
+		{autocomplete.ClearOptions{Label: option.Some("Local reset")}, true, "Local reset"},
+	} {
+		wire, body, err := renderAutoComplete(t, autocomplete.New(autocomplete.Props[string]{ID: "ac-provider", DefaultValue: option.Some("Alpha"), AllowClear: tc.local}), settings)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if wire["allowClear"] != tc.enabled || strings.Contains(body, `data-antgo-part="select-clear"`) != tc.enabled {
+			t.Fatalf("wrong allowClear state for %v", tc.local)
+		}
+		if tc.enabled && (wire["clearTabIndex"] != float64(-1) || wire["clearLabel"] != tc.label || !strings.Contains(body, ">CLR</button>")) {
+			t.Fatalf("clear fields did not merge for %v", tc.local)
+		}
+	}
+}

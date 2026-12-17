@@ -9,8 +9,8 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
-assert.equal(require("@rc-component/drawer/package.json").version, "1.4.2");
+assert.equal(require("antd/package.json").version, "6.7.4");
+assert.equal(require("@rc-component/drawer/package.json").version, "1.4.4");
 // Change only SSR portal transport; Drawer, RcDrawer and CSSMotion stay native.
 const portal = require("@rc-component/portal/lib/Portal");
 const nativePortal = portal.default;
@@ -189,7 +189,7 @@ try {
 }
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const target = path.join(root, "internal/schema/drawerstyles/rules.json");
-const data = `${JSON.stringify({ source: "antd@6.6.7 components/drawer/style (dc3a92dc), @rc-component/drawer@1.4.2", component }, null, 2)}\n`;
+const data = `${JSON.stringify({ source: "antd@6.7.4 components/drawer/style (f7d669e0), @rc-component/drawer@1.4.4", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

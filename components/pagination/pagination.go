@@ -40,7 +40,7 @@ type sourceView struct {
 }
 type view struct {
 	ID, Prefix, RootPrefix, IconPrefix, Theme, CSSVar, Hash, Config, StateKey, Class, Caller, CurrentText string
-	Consumer, Disabled, Simple, ReadOnly, HasTotal, GoBoolean, HasGo, RTL, ShowTitle                      bool
+	Consumer, Disabled, Simple, ReadOnly, ShowLessItems, HasTotal, GoBoolean, HasGo, RTL, ShowTitle       bool
 	Go, Total, Select                                                                                     templ.Component
 	Plan                                                                                                  pagePlan
 	State                                                                                                 protocol.SemanticState
@@ -266,7 +266,7 @@ func New(props Props) templ.Component {
 		if (hasItem || hasTotal) && p.renderer == nil && (p.Bind.IsSet() || p.PageSizeBind.IsSet() || !controlled || initial.Changer && !sizeControlled) {
 			return fmt.Errorf("pagination: local Go render callbacks require an explicitly registered NewRenderer; controlled content can be refreshed with Region")
 		}
-		v := view{ID: id, Prefix: prefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(stable, p.Key), Class: base, Caller: templ.Classes(defaults.Class, p.Class, p.RootClass).String(), Disabled: p.Disabled, Simple: isSimple, ReadOnly: readOnly, Plan: initial, State: state, Locale: locale, Attrs: attrs, HasTotal: hasTotal, GoBoolean: goButton.Kind() == "bool" && goButton.Truthy(), HasGo: goButton.Truthy(), RTL: settings.Direction == config.RTL, ShowTitle: p.ShowTitle.Or(true)}
+		v := view{ID: id, Prefix: prefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(stable, p.Key), Class: base, Caller: templ.Classes(defaults.Class, p.Class, p.RootClass).String(), Disabled: p.Disabled, ShowLessItems: p.ShowLessItems, Simple: isSimple, ReadOnly: readOnly, Plan: initial, State: state, Locale: locale, Attrs: attrs, HasTotal: hasTotal, GoBoolean: goButton.Kind() == "bool" && goButton.Truthy(), HasGo: goButton.Truthy(), RTL: settings.Direction == config.RTL, ShowTitle: p.ShowTitle.Or(true)}
 		v.CurrentText = e.vm.ToValue(initial.Current).String()
 		if hasTotal {
 			var node content.Node
@@ -294,7 +294,7 @@ func New(props Props) templ.Component {
 				return err
 			}
 		}
-		bodies, hidden := map[string]templ.Component{}, map[string]bool{}
+		bodies, hidden := map[string]itemBody{}, map[string]bool{}
 		for _, call := range initial.Calls {
 			if call.Type != "jump-prev" && call.Type != "jump-next" {
 				continue
@@ -325,7 +325,7 @@ func New(props Props) templ.Component {
 			if hidden[item.Key] {
 				continue
 			}
-			v.Items = append(v.Items, itemView{Plan: item, Class: itemClass(prefix, state, item), Attrs: itemAttributes(p, v, item), Body: bodies[item.Key]})
+			v.Items = append(v.Items, itemView{Plan: item, Class: itemClass(prefix, state, item), Attrs: itemAttributes(p, v, item, bodies[item.Key].delegated), Body: bodies[item.Key]})
 		}
 		for _, kind := range []ItemType{Prev, Next, JumpPrev, JumpNext} {
 			page := "0"
@@ -341,7 +341,8 @@ func New(props Props) templ.Component {
 				}
 			}
 			if body == nil {
-				body, _, err = prepareItem(ctx, Props{PrevIcon: p.PrevIcon, NextIcon: p.NextIcon, JumpPrevIcon: p.JumpPrevIcon, JumpNextIcon: p.JumpNextIcon}, v, itemPlan{Type: string(kind), Page: page, Key: key})
+				prepared, _, prepareErr := prepareItem(ctx, Props{PrevIcon: p.PrevIcon, NextIcon: p.NextIcon, JumpPrevIcon: p.JumpPrevIcon, JumpNextIcon: p.JumpNextIcon}, v, itemPlan{Type: string(kind), Page: page, Key: key})
+				body, err = prepared, prepareErr
 				if err != nil {
 					return err
 				}

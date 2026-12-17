@@ -186,3 +186,27 @@ func TestLegacyCellRenderersFollowPanelAndPrecedence(t *testing.T) {
 	check("date", "modern-date", true)
 	check("month", "modern-month", true)
 }
+
+func TestValidRangeIncludesBothCalendarDaysRegardlessOfTime(t *testing.T) {
+	at := func(day, hour int) date.Value {
+		t.Helper()
+		v, err := date.Local(date.Civil{Year: 2026, Month: 12, Day: day, Hour: hour})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+	for _, hour := range []int{0, 23} {
+		now := at(16, hour)
+		body, _, err := direct(t, Props{ID: "range", Now: now, Value: now, ValidRange: &[2]date.Value{at(10, 12), at(25, 12)}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, d := range []int{9, 10, 11, 24, 25, 26} {
+			cell := regexp.MustCompile(fmt.Sprintf(`<td [^>]*data-antgo-calendar-cell="date:2026-12-%02d"[^>]*>`, d)).FindString(body)
+			if cell == "" || strings.Contains(cell, "ant-picker-cell-disabled") != (d < 10 || d > 25) {
+				t.Fatalf("calendar hour %d day %d: %s", hour, d, cell)
+			}
+		}
+	}
+}

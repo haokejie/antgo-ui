@@ -16,7 +16,7 @@ const call = (op, ...args) => ({ op, args });
 let temporary, splitSearchTokens, nativeSplit;
 
 before(async () => {
-  assert.equal(require("@rc-component/select/package.json").version, "1.10.1");
+  assert.equal(require("@rc-component/select/package.json").version, "1.12.1");
   const nativePath = require.resolve("@rc-component/select/lib/BaseSelect/index");
   const source = ts.createSourceFile(
     nativePath,

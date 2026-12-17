@@ -118,6 +118,7 @@ func ListAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 			const region = "list-breakpoints-region"
 			group := func() templ.Component {
 				return antgo.Group(
+					pagination.New(pagination.Props{ID: "list-screen-pagination", Key: key.String("pagination"), Responsive: true, Total: 40}),
 					steps.New(steps.Props{ID: "list-screen-steps", Key: key.String("steps"), Items: []steps.Item{{Title: content.Text("First")}, {Title: content.Text("Second")}}}),
 					timeline.New(timeline.Props{ID: "list-screen-timeline", Key: key.String("timeline"), Orientation: timeline.Horizontal, Items: []timeline.Item{{Content: content.Text("First")}, {Content: content.Text("Second")}}}),
 					list.New(list.Props[string]{ID: "list-screen-grid", Key: key.String("list"), DataSource: []string{"A", "B"}, Grid: &list.GridConfig{Column: 3, XS: option.Some(1.0), SM: option.Some(2.0)}, RenderItem: func(value string, _ int) templ.Component {

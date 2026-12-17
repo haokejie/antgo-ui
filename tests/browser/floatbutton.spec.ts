@@ -17,7 +17,7 @@ type FloatWindow = Window & {
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   bundle ??= build({
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),
@@ -341,6 +341,10 @@ test("FloatButton BackTop follows the real element target and releases scroll li
   for (const side of [page, oracle]) {
     await expect(side.locator("#float-back")).toHaveCount(0);
     await side.locator("#float-scroll").evaluate((node) => {
+      const content = node.firstElementChild;
+      if (!content) throw Error("missing BackTop scroll content");
+      content.textContent = "Scrollable".repeat(120);
+      node.scrollLeft = 110;
       node.scrollTop = 400;
     });
     await expect(side.locator("#float-back")).toBeVisible();
@@ -354,11 +358,19 @@ test("FloatButton BackTop follows the real element target and releases scroll li
       );
   expect(await progress(page)).toBe(await progress(oracle));
   for (const side of [page, oracle]) {
-    await side.locator("#float-back").click();
+    const button = side.locator("#float-back");
+    const ring = () => button.evaluate((node) => getComputedStyle(node).borderTopWidth);
+    expect(await ring()).toBe("2px");
+    await button.hover();
+    await settle(side);
+    expect(await ring()).toBe("2px");
+    expect(await side.locator("#float-scroll").evaluate((node) => node.scrollLeft)).toBe(110);
+    await button.click();
     await expect
       .poll(() => side.locator("#float-scroll").evaluate((node) => node.scrollTop))
       .toBe(0);
     await expect(side.locator("#float-back")).toHaveCount(0);
+    expect(await side.locator("#float-scroll").evaluate((node) => node.scrollLeft)).toBe(110);
   }
   await comparedEvents(page, oracle, sent);
   for (const side of [page, oracle]) {

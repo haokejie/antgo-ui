@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/semantic"
 	"html"
 	"io"
 	"regexp"
@@ -261,6 +262,62 @@ func TestCopyTooltipRolesAndDeclaredEnterIcon(t *testing.T) {
 	for _, part := range []string{"<em>before</em>", "<em>after</em>", `class="ant-typography-edit-content-confirm"`, `class="initial-class"`, `data-antgo-typography-source="copy-copied-tooltip"`} {
 		if strings.Count(body, part) != 1 {
 			t.Fatalf("expected one %q in %s", part, body)
+		}
+	}
+}
+
+func TestShimmerDurationsDisabledAndEditing(t *testing.T) {
+	cfg := &ty.ShimmerConfig{Duration: [2]float64{1.75, 0.25}}
+	title := ty.Title(ty.TitleProps{BlockProps: ty.BlockProps{Props: ty.Props{ID: "sh-title"}, Shimmer: cfg}})
+	cfg.Duration = 50
+	group := antgo.Group(
+		title,
+		ty.Text(ty.TextProps{Props: ty.Props{ID: "sh-text"}, Shimmer: true}),
+		ty.Paragraph(ty.ParagraphProps{Props: ty.Props{ID: "sh-paragraph"}, Shimmer: ty.ShimmerConfig{Duration: 2}}),
+		ty.Link(ty.LinkProps{BlockProps: ty.BlockProps{Props: ty.Props{ID: "sh-link"}, Shimmer: true, Disabled: true}}),
+		ty.Text(ty.TextProps{Props: ty.Props{ID: "sh-off"}, Shimmer: false}),
+		ty.Text(ty.TextProps{Props: ty.Props{ID: "sh-custom", PrefixCls: "custom-text", Style: semantic.Style{"--ant-typography-shimmer-motion-time": "7"}, Attrs: templ.Attributes{"aria-busy": "false"}}, Shimmer: true}),
+		ty.Text(ty.TextProps{Props: ty.Props{ID: "sh-edit"}, Shimmer: true, Editable: ty.EditConfig{Editing: option.Some(true)}}),
+	)
+	_, body, head, _ := renderTypographySSR(t, group, nil)
+	for _, check := range []struct{ id, motion, wait string }{{"sh-text", "1", "1"}, {"sh-title", "1.75", "0.25"}, {"sh-paragraph", "2", "1"}, {"sh-link", "1", "1"}} {
+		_, attrs := typographyVisibleRoot(t, body, check.id)
+		disabled := check.id == "sh-link"
+		if _, leak := attrs["shimmer"]; leak || strings.Contains(attrs["class"], "ant-typography-shimmer") == disabled || (attrs["aria-busy"] == "false") != disabled || (attrs["aria-disabled"] == "true") != disabled {
+			t.Fatal(check.id, attrs)
+		}
+		wire := typographyPayload(t, body, check.id)
+		if len(wire.Semantics) != 2 || wire.Semantics[1].Key != "shimmer" {
+			t.Fatal(wire.Semantics)
+		}
+		style := wire.Semantics[1].Styles[0].Properties
+		if style["--ant-typography-shimmer-motion-time"] != check.motion || style["--ant-typography-shimmer-wait-time"] != check.wait {
+			t.Fatal(check.id, style)
+		}
+	}
+	_, attrs := typographyVisibleRoot(t, body, "sh-custom")
+	if !strings.Contains(attrs["class"], "custom-text-shimmer") || attrs["aria-busy"] != "false" || !strings.Contains(head, "--ant-typography-shimmer-motion-time:7;") {
+		t.Fatal(attrs)
+	}
+	for _, id := range []string{"sh-off", "sh-edit"} {
+		_, attrs := typographyVisibleRoot(t, body, id)
+		if strings.Contains(attrs["class"], "ant-typography-shimmer") || attrs["aria-busy"] != "" {
+			t.Fatal(id, attrs)
+		}
+	}
+	if strings.Contains(body, ` style="`) || !strings.Contains(head, "--ant-typography-shimmer-motion-time:1.75;") || !strings.Contains(head, "--ant-typography-shimmer-wait-time:0.25;") {
+		t.Fatal("missing CSP-safe timing properties")
+	}
+}
+
+func TestShimmerRejectsInvalidConfiguration(t *testing.T) {
+	app, err := antgo.New(antgo.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, invalid := range []any{"true", ty.ShimmerConfig{Duration: "2s"}, ty.ShimmerConfig{Duration: [3]float64{1, 2, 3}}} {
+		if _, err := app.Prepare(t.Context(), antgo.PageProps{}, ty.Text(ty.TextProps{Shimmer: invalid})); err == nil {
+			t.Fatal("accepted invalid shimmer", invalid)
 		}
 	}
 }

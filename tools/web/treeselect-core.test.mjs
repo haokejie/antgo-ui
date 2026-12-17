@@ -54,7 +54,6 @@ const config = (props = {}) => ({
   selectPrefix: "ant-select",
   prefix: "ant-tree-select",
   treePrefix: "ant-select-tree",
-  hookTreePrefix: "ant-select-tree",
   rootPrefix: "ant",
   iconPrefix: "anticon",
   hashClass: "",

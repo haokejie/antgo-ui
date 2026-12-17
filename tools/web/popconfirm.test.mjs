@@ -9,7 +9,7 @@ import { build } from "esbuild";
 
 const require = createRequire(import.meta.url),
   ts = require("typescript-ast");
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const temporary = await mkdtemp(path.join(os.tmpdir(), "antgo-popconfirm-")),
   output = path.join(temporary, "action.mjs");
 after(() => rm(temporary, { recursive: true, force: true }));
@@ -164,12 +164,12 @@ test("Popconfirm Promise等待、成功关闭、失败保留且允许再次确�
   }
 });
 
-test("ButtonProps真实覆盖ActionButton的点击与loading，未声明保留内建值", () => {
+test("ButtonProps 点击与确认动作依序执行，loading 可显式覆盖", () => {
   const log = [],
     override = () => log.push(["override"]),
     declared = native(log, () => log.push(["confirm"]), { onClick: override, loading: false });
   declared.click();
-  assert.deepEqual(log, [["override"]]);
+  assert.deepEqual(log, [["confirm"], ["close"], ["override"]]);
   assert.equal(declared.props.loading, false);
   assert.equal(declared.clicked(), false);
   const internal = native([], () => undefined, {});

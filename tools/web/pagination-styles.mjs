@@ -10,12 +10,12 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 
 const require = createRequire(import.meta.url);
-assert.equal(require("antd/package.json").version, "6.6.7");
+assert.equal(require("antd/package.json").version, "6.7.4");
 const paginationPackage = path.resolve(
   path.dirname(require.resolve("@rc-component/pagination")),
   "../package.json",
 );
-assert.equal(JSON.parse(await readFile(paginationPackage, "utf8")).version, "1.4.0");
+assert.equal(JSON.parse(await readFile(paginationPackage, "utf8")).version, "1.7.0");
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function extract(
   prefix,
@@ -166,7 +166,7 @@ for (const marker of [
   assert.ok(component.includes(marker), marker);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."),
   target = path.join(root, "internal/schema/paginationstyles/rules.json"),
-  data = `${JSON.stringify({ source: "antd@6.6.7 components/pagination/style/{index,bordered}.ts (dc3a92dc), @rc-component/pagination@1.4.0", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 components/pagination/style/{index,bordered}.ts (f7d669e0), @rc-component/pagination@1.7.0", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

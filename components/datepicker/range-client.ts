@@ -453,8 +453,10 @@ export const mountRange: Mount = (root, context) =>
                 event,
               );
             }
-          } else if (target?.closest('[data-antgo-part="datepicker-now"]'))
+          } else if (target?.closest('button[data-antgo-part="datepicker-now"]:enabled'))
             run(() => perform({ type: "now" }), event);
+          else if (target?.closest('button[data-antgo-part="datepicker-ok"]:enabled'))
+            run(() => perform({ type: "confirm" }), event);
         },
         { signal: popupEvents.signal },
       );
@@ -663,10 +665,11 @@ export const mountRange: Mount = (root, context) =>
       );
       for (const node of newPanels) context.mountOwned(node);
       const ui = rangePresentation(state, sp),
-        today = popup.querySelector<HTMLElement>('[data-antgo-part="datepicker-now"]');
+        today = popup.querySelector<HTMLButtonElement>('[data-antgo-part="datepicker-now"]'),
+        customOK = popup.querySelector<HTMLButtonElement>('[data-antgo-part="datepicker-ok"]');
+      if (customOK) customOK.disabled = ui.okDisabled;
       if (today) {
-        today.classList.toggle(`${prefix}-now-btn-disabled`, ui.nowDisabled);
-        today.setAttribute("aria-disabled", String(ui.nowDisabled));
+        today.disabled = ui.nowDisabled;
       }
       stopButton?.sync();
     }

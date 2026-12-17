@@ -52,12 +52,14 @@ type groupView struct {
 	Rows              []rowView
 }
 type initialView struct {
-	Rows                           []rowView
-	Groups                         []groupView
-	Virtual                        bool
-	StyleCSS, GeometryCSS, Classes string
-	Bar                            bool
-	BarClass, ThumbClass           string
+	Rows                                     []rowView
+	Groups                                   []groupView
+	Virtual                                  bool
+	StyleCSS, GeometryCSS, Classes           string
+	Bar                                      bool
+	HorizontalBar                            bool
+	HorizontalBarClass, HorizontalThumbClass string
+	BarClass, ThumbClass                     string
 }
 type view struct {
 	ID, Prefix, Theme, CSSVar, Config, StateKey, Classes string
@@ -69,6 +71,8 @@ type view struct {
 	BySource                                             map[string]string
 	ClassNames                                           semantic.ClassNames
 	Bar                                                  bool
+	HorizontalBar                                        bool
+	HorizontalBarClass, HorizontalThumbClass             string
 	BarClass, ThumbClass                                 string
 }
 
@@ -147,11 +151,14 @@ func New[T any](props Props[T]) templ.Component {
 		if p.RowKey == nil {
 			return fmt.Errorf("listy: RowKey is required")
 		}
-		if p.Virtual.IsNull() || p.Height.IsNull() {
-			return fmt.Errorf("listy: Virtual and Height cannot be null")
+		if p.Virtual.IsNull() || p.Height.IsNull() || p.ScrollWidth.IsNull() || p.RowHoverable.IsNull() {
+			return fmt.Errorf("listy: Virtual, Height, ScrollWidth and RowHoverable cannot be null")
 		}
 		if h, ok := p.Height.Get(); ok && (math.IsNaN(h) || math.IsInf(h, 0)) {
 			return fmt.Errorf("listy: Height must be finite")
+		}
+		if w, ok := p.ScrollWidth.Get(); ok && (math.IsNaN(w) || math.IsInf(w, 0) || w < 0) {
+			return fmt.Errorf("listy: ScrollWidth must be a non-negative finite width")
 		}
 		if p.Ref.id != "" {
 			if p.ID != "" && p.ID != p.Ref.id {
@@ -201,14 +208,26 @@ func New[T any](props Props[T]) templ.Component {
 		switch key := p.RowKey.(type) {
 		case string:
 			input["rowKey"] = key
-		case func(T) any:
-			keys := []any{}
-			for _, item := range p.Items {
-				keys = append(keys, key(item))
+		case func(T) any, func(T, int) any:
+			var getKey func(T, int) any
+			switch callback := key.(type) {
+			case func(T) any:
+				if callback != nil {
+					getKey = func(item T, _ int) any { return callback(item) }
+				}
+			case func(T, int) any:
+				getKey = callback
+			}
+			if getKey == nil {
+				return fmt.Errorf("listy: RowKey callback cannot be nil")
+			}
+			keys := make([]any, len(p.Items))
+			for i, item := range p.Items {
+				keys[i] = getKey(item, i)
 			}
 			input["keys"] = keys
 		default:
-			return fmt.Errorf("listy: RowKey requires a field or func(T) any")
+			return fmt.Errorf("listy: RowKey requires a field, func(T) any or func(T,int) any")
 		}
 		if p.Group != nil {
 			if p.Group.Key == nil || p.Group.Title == nil {
@@ -344,6 +363,12 @@ func New[T any](props Props[T]) templ.Component {
 		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
 		zero := resolved.Effective.ZeroRuntime.Or(false)
 		wire := map[string]any{"items": items, "groups": groups, "grouped": p.Group != nil, "sticky": p.Sticky, "token": token, "semantics": []protocol.SemanticState{state}, "prefix": prefix, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "callerClass": defaults.Class, "rootClass": templ.Classes(p.RootClass, p.Class).String(), "rtl": v.RTL, "zeroRuntime": zero, "events": listeners}
+		if width, ok := p.ScrollWidth.Get(); ok {
+			wire["scrollWidth"] = width
+		}
+		if hover, ok := p.RowHoverable.Get(); ok {
+			wire["rowHoverable"] = hover
+		}
 		if h, ok := p.Height.Get(); ok {
 			wire["height"] = h
 		}
@@ -372,6 +397,9 @@ func New[T any](props Props[T]) templ.Component {
 		v.Bar = initial.Bar
 		v.BarClass = initial.BarClass
 		v.ThumbClass = initial.ThumbClass
+		v.HorizontalBar = initial.HorizontalBar
+		v.HorizontalBarClass = initial.HorizontalBarClass
+		v.HorizontalThumbClass = initial.HorizontalThumbClass
 		if e = scope.RegisterStyle(semanticstyles.ID(id), id, initial.StyleCSS); e != nil {
 			return e
 		}

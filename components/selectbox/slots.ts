@@ -22,8 +22,9 @@ export function slotValue(slot: SelectSlot | undefined): unknown {
     }
   }
 }
-export function slotTruthy(slot: SelectSlot | undefined): boolean {
-  return Boolean(slotValue(slot));
+export function slotRenderable(slot: SelectSlot | undefined): boolean {
+  const value = slotValue(slot);
+  return value !== undefined && value !== null && value !== false && value !== "";
 }
 export function slotDefined(slot: SelectSlot | undefined): boolean {
   return slot?.kind !== undefined && slot.kind !== "undefined";

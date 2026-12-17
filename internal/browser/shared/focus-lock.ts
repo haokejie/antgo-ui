@@ -1,6 +1,6 @@
 import { focusedElement } from "./roots";
 
-// Focus candidate selection and lock behavior follow @rc-component/util 1.14.0
+// Focus candidate selection and lock behavior follow @rc-component/util 1.14.1
 // lib/Dom/{focus,isVisible}.js (MIT). Lifecycle and rollback keep real nodes.
 type Registration = {
   root: HTMLElement;

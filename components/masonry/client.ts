@@ -15,15 +15,9 @@ import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { mountDOMEvents, validateDOMEvents } from "../../internal/browser/shared/dom-events";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
 import { equalJSON } from "../../internal/browser/shared/json";
+import { mountedScreens } from "../../internal/browser/shared/mounted-screens";
 import { validatePreparedContent } from "../../internal/browser/shared/prepared-content";
-import {
-  observeScreens,
-  pointKeys,
-  screenPoint,
-  screenQueries,
-  validateBreakpoints,
-  validateQueries,
-} from "../../internal/browser/shared/responsive";
+import { pointKeys, screenPoint } from "../../internal/browser/shared/responsive";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { activateStructuralStyle } from "../../internal/browser/shared/structural-style";
 import { createTargetResize } from "../../internal/browser/shared/target-resize";
@@ -107,10 +101,11 @@ export const mount: Mount = (root, context) =>
     const sheet = view().prepared.own(root);
     owner.cleanup(sheet.dispose);
     const scope = () => context.themes.graph.require(root.dataset.antgoTheme ?? "");
-    let stopMedia = () => {};
-    let queries = screenQueries(scope().result.token);
-    const subscribeMedia = () => {
-      const next = observeScreens(context.themes, queries, (screens) => {
+    const media = mountedScreens(
+      context.themes,
+      () => scope().result.token,
+      true,
+      (screens) => {
         const next = screenPoint(screens);
         if (next !== point)
           report(() => {
@@ -120,11 +115,8 @@ export const mount: Mount = (root, context) =>
             renderRequest();
             schedule();
           });
-      });
-      const previous = stopMedia;
-      stopMedia = next;
-      previous();
-    };
+      },
+    );
     const theme = () => {
       const theme = scope(),
         next = styleHashClass(
@@ -309,7 +301,7 @@ export const mount: Mount = (root, context) =>
     };
     const snapshot = (): JSONValue => ({
       version: 1,
-      queries,
+      queries: media.snapshot(),
       shown,
       heights: computedValue(heights),
       lastLayout,
@@ -326,7 +318,6 @@ export const mount: Mount = (root, context) =>
         !isRecord(raw) ||
         Object.keys(raw).sort().join() !==
           "heights,lastLayout,point,queries,rootResize,rows,shown,version" ||
-        !isRecord(raw.queries) ||
         raw.version !== 1 ||
         typeof raw.shown !== "boolean" ||
         typeof raw.point !== "string" ||
@@ -334,12 +325,6 @@ export const mount: Mount = (root, context) =>
         !Array.isArray(raw.rows)
       )
         throw Error("masonry: invalid snapshot");
-      const savedQueries: Record<string, string> = {};
-      for (const [name, value] of Object.entries(raw.queries)) {
-        if (typeof value !== "string") throw Error("masonry: invalid media query");
-        savedQueries[name] = value;
-      }
-      validateQueries(savedQueries);
       const values = readComputed(raw.heights);
       if (!Array.isArray(values)) throw Error("masonry: invalid height snapshot");
       const next: ItemHeight[] = [];
@@ -368,10 +353,7 @@ export const mount: Mount = (root, context) =>
       }
       restoring = true;
       try {
-        if (!equalJSON(queries, savedQueries)) {
-          queries = savedQueries;
-          subscribeMedia();
-        }
+        media.restore(raw.queries);
         shown = raw.shown;
         heights = next;
         lastLayout = raw.lastLayout === null ? null : computedValue(readComputed(raw.lastLayout));
@@ -496,7 +478,7 @@ export const mount: Mount = (root, context) =>
       () => {
         if (ready && !restoring)
           report(() => {
-            validateBreakpoints(scope().result.token);
+            media.start();
             paint();
             schedule();
           });
@@ -504,7 +486,7 @@ export const mount: Mount = (root, context) =>
       { signal: owner.signal },
     );
     owner.cleanup(() => {
-      stopMedia();
+      media.dispose();
       request++;
       if (frame) cancelAnimationFrame(frame);
       for (const row of rows.values()) {
@@ -520,7 +502,7 @@ export const mount: Mount = (root, context) =>
       afterMount() {
         if (ready) return;
         ready = true;
-        subscribeMedia();
+        media.start();
         rootResize.sync(true);
         report(() => {
           shown = true;

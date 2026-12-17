@@ -4,7 +4,7 @@
 
 单值、多选和范围可用 `PreviewValue: option.Some(false)` 在悬停时间列时保留输入文字。`Clock: date.ClockPolicy{Domain: date.ClockBrowser}` 跟随浏览器当地时间，`Clock: date.ClockPolicy{Domain: date.ClockZone, Zone: "America/New_York"}` 按 IANA 时区计算当前时间和夏令时。两者都保留已选值的日期和偏移。
 
-空值首次选择默认产生 local-datetime，保留日期锚点和毫秒。已有有效 local-datetime、整分钟 offset-datetime 和 zoned-instant 保留其表示；date-only 明确拒绝。默认 Clock 为公开的 UTC calendar 域，与 Native 浏览器当地时区默认不同；显式 Now 未给 Clock 时是 snapshot。Clock、解析、计算、TimePanel 与滚动行为分别复用 dateclock、dateengine 和固定 picker 1.12.2 源码。
+空值首次选择默认产生 local-datetime，保留日期锚点和毫秒。已有有效 local-datetime、整分钟 offset-datetime 和 zoned-instant 保留其表示；date-only 明确拒绝。默认 Clock 为公开的 UTC calendar 域，与 Native 浏览器当地时区默认不同；显式 Now 未给 Clock 时是 snapshot。Clock、解析、计算、TimePanel 与滚动行为分别复用 dateclock、dateengine 和固定 picker 1.17.0 源码。
 
 `Format` 接受 string 或非空 []string；`ShowHour/ShowMinute/ShowSecond/ShowMillisecond/Use12Hours` 用 option.Value[bool] 保留未指定与 false。各 Step 为正安全整数。`DisabledTime` 表达式的 Value 为 `{date,hour?,minute?,second?}`，返回禁用单位的整数数组；`HideDisabledOptions` 与 `ChangeOnScroll` 沿源生效。
 
@@ -26,3 +26,7 @@ RangeProps 直接提供各时间列选项和两端 DefaultOpenValue；DisabledTi
 空值选择命名时区时间时，同时指定 `ValueKind: date.KindZonedInstant` 和 `ValueZone: "America/New_York"`。已有值可直接用 `date.Zoned`。编辑夏令时结束时重复的小时，会保留已选瞬时的偏移。
 
 单值的旧 `OnSelect` 在 `OnCalendarChange` 之后接收同一个草稿时间。新代码可直接使用 `OnCalendarChange`，同时获得格式化文本。页脚优先使用 `ExtraFooter` 或 `RendererConfig.RenderExtraFooter`，并兼容旧 `Addon`。
+
+时间列使用带本地化名称的 listbox 与 option。Tab 键可进入时间列，用上下方向键循环移动焦点并跳过禁用项，用 Enter 或空格选择。需要确认时，再按确认按钮提交。日期时间与范围面板也使用该行为。
+
+`Suffix`、清除按钮的 `TabIndex` 和 `Label`、`Components.NowButton` 与 `Components.OKButton` 的用法见 [DatePicker](../datepicker/README.md#后缀清除与底部按钮)。TimePicker 从自己的 Provider 读取默认值。

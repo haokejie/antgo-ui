@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
 for (const [name, version] of [
-  ["antd", "6.6.7"],
-  ["@rc-component/tour", "2.4.0"],
+  ["antd", "6.7.4"],
+  ["@rc-component/tour", "2.4.1"],
 ])
   assert.equal(require(`${name}/package.json`).version, version);
 const React = require("react"),
@@ -127,7 +127,7 @@ assert.equal(
 const target = fileURLToPath(
     new URL("../../internal/schema/tourstyles/rules.json", import.meta.url),
   ),
-  data = `${JSON.stringify({ source: "antd@6.6.7 dc3a92dcf2fd4d707418c2288901ecc86f26f647 components/tour/style/index.ts (full panel, primary, rounded arrows and mask placeholder transitions)", component }, null, 2)}\n`;
+  data = `${JSON.stringify({ source: "antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/tour/style/index.ts (full panel, primary, rounded arrows and mask placeholder transitions)", component }, null, 2)}\n`;
 if (process.argv.includes("--write")) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, data);

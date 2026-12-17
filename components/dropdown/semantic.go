@@ -44,6 +44,10 @@ func semantics(ctx context.Context, p Props, defaults *semantic.Config) (protoco
 		style := semanticstyles.OrderedStyle(part, layers...)
 		if part == "root" {
 			state.Styles = append(state.Styles, style)
+		} else if part == "menu" {
+			menuSlots.Classes["root"] = classes[part]
+			style.Part = "root"
+			menuSlots.Styles = append(menuSlots.Styles, style)
 		} else {
 			menuSlots.Classes[part] = classes[part]
 			menuSlots.Classes["subMenu."+part] = classes[part]

@@ -6,10 +6,13 @@ import (
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
+	"github.com/haokejie/antgo-ui/components/alert"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/checkbox"
+	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/input"
 	"github.com/haokejie/antgo-ui/config"
+	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/theme"
@@ -33,7 +36,7 @@ func TestCommonSettingsInheritanceExplicitOverridesAndThemeReset(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	custom, err := locale.ZhCN().With(map[string]any{"DatePicker": map[string]any{"lang": map[string]any{"clear": "清空文本"}}})
+	custom, err := locale.ZhCN().With(map[string]any{"global": map[string]any{"clear": "清空文本"}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +114,7 @@ func TestInvalidSettingsFailBeforeWritingDocument(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cases := []config.Props{{PrefixCls: "bad space"}, {ComponentSize: "giant"}, {Direction: "up"}, {ComponentDisabled: option.Null[bool]()}}
+	cases := []config.Props{{DividerVariant: "filled"}, {StepsVariant: config.Borderless}, {TimelineVariant: config.Underlined}, {PrefixCls: "bad space"}, {ComponentSize: "giant"}, {Direction: "up"}, {ComponentDisabled: option.Null[bool]()}}
 	for _, props := range cases {
 		var out bytes.Buffer
 		err = app.Document(antgo.PageProps{}, config.Provider(props, antgo.Text("must not render"))).Render(context.Background(), &out)
@@ -144,6 +147,42 @@ func TestClassTokenPrefixesSupportUnicodeAndRejectInvalidEncoding(t *testing.T) 
 		err = app.Document(antgo.PageProps{Config: config.Props{PrefixCls: prefix}}, antgo.Text("body")).Render(context.Background(), &out)
 		if err == nil || out.Len() != 0 {
 			t.Fatalf("invalid prefix accepted %q", prefix)
+		}
+	}
+}
+
+func TestComponentVariantFallbackAndAnchorTabIndex(t *testing.T) {
+	app, err := antgo.New(antgo.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	root := config.Props{Variant: config.Filled, DividerVariant: "dotted"}
+	body := antgo.Group(
+		button.New(button.Props{ID: "link", Href: "/next", Attrs: templ.Attributes{"tabindex": -1}}, antgo.Text("next")),
+		alert.New(alert.Props{ID: "notice", Title: content.Text("saved")}),
+		divider.New(divider.Props{ID: "line"}),
+		config.Provider(config.Props{Button: &config.ButtonConfig{Variant: button.DashedVariant}},
+			button.New(button.Props{ID: "dashed"}, antgo.Text("save")),
+			button.New(button.Props{ID: "local", Variant: button.Outlined}, antgo.Text("cancel"))),
+	)
+	page, err := app.Prepare(context.Background(), antgo.PageProps{Config: root}, body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err = page.Body().Render(context.Background(), &out); err != nil {
+		t.Fatal(err)
+	}
+	for id, parts := range map[string][]string{
+		"link":   {`tabindex="-1"`, `data-antgo-link-tabindex="-1"`, "ant-btn-variant-filled"},
+		"notice": {"ant-alert-filled"}, "line": {"ant-divider-dotted"},
+		"dashed": {"ant-btn-variant-dashed"}, "local": {"ant-btn-variant-outlined"},
+	} {
+		actual := tag(t, out.String(), id)
+		for _, part := range parts {
+			if !strings.Contains(actual, part) {
+				t.Errorf("%s missing %q: %s", id, part, actual)
+			}
 		}
 	}
 }

@@ -116,61 +116,63 @@ type SearchConfig struct {
 }
 
 type props[K, T any] struct {
-	Ref                                                                                             Ref
-	ID, Class, RootClass, PrefixCls                                                                 string
-	Key                                                                                             key.Value
-	Attrs                                                                                           templ.Attributes
-	Options                                                                                         []Option
-	FieldNames                                                                                      FieldNames
-	Value, DefaultValue                                                                             option.Value[T]
-	Bind                                                                                            state.Binding[T]
-	Disabled                                                                                        option.Value[bool]
-	DisabledWhen                                                                                    state.Condition
-	AllowClear                                                                                      any
-	ClearIcon, Prefix, SuffixIcon, LoadingIcon, SearchIcon, RemoveIcon, ExpandIcon, NotFoundContent content.Node
-	ShowSearch                                                                                      any
-	SearchValue                                                                                     option.Value[string]
-	BindSearch                                                                                      state.Binding[string]
-	Open, DefaultOpen                                                                               option.Value[bool]
-	BindOpen                                                                                        state.Binding[bool]
-	ChangeOnSelect                                                                                  bool
-	ShowCheckedStrategy                                                                             CheckedStrategy
-	ExpandTrigger                                                                                   ExpandTrigger
-	PopupMatchSelectWidth                                                                           any
-	PopupClassName                                                                                  string
-	PopupStyle, DropdownStyle, PopupMenuColumnStyle                                                 semantic.Style
-	Placement                                                                                       string
-	MaxTagCount                                                                                     any
-	MaxTagTextLength                                                                                option.Value[float64]
-	MaxTagPlaceholder                                                                               content.Node
-	RenderMaxTagPlaceholder                                                                         func(context.Context, []OmittedTag) (content.Node, error)
-	Components                                                                                      selectbox.Components
-	PopupContainer                                                                                  string
-	Placeholder                                                                                     any
-	Size                                                                                            config.Size
-	Variant                                                                                         config.Variant
-	Bordered                                                                                        option.Value[bool]
-	Status                                                                                          string
-	AutoFocus                                                                                       bool
-	OptionRender                                                                                    func(context.Context, OptionRenderInfo) (content.Node, error)
-	DisplayRender                                                                                   func(context.Context, DisplayRenderInfo) (content.Node, error)
-	TagRender                                                                                       func(context.Context, TagRenderInfo) (content.Node, error)
-	PopupRender                                                                                     func(context.Context, PopupRenderInfo) (templ.Component, error)
-	LoadData                                                                                        event.Binding[LoadData]
-	OnChange                                                                                        event.Binding[Change[K]]
-	OnSearch                                                                                        event.Binding[SearchChange]
-	OnOpenChange                                                                                    event.Binding[OpenChange]
-	OnClear                                                                                         event.Binding[Clear]
-	OnFocus                                                                                         event.Binding[Focus]
-	OnBlur                                                                                          event.Binding[Blur]
-	OnInputKeyDown                                                                                  event.Binding[InputKeyDown]
-	OnPopupScroll                                                                                   event.Binding[PopupScroll]
-	Events                                                                                          event.DOMEvents
-	Style                                                                                           semantic.Style
-	ClassNames                                                                                      semantic.ClassNames
-	Styles                                                                                          semantic.Styles
-	ResolveSemantic                                                                                 semantic.Resolver
-	renderer                                                                                        *rendererState[K, T]
+	Ref                                                                                                     Ref
+	ID, Class, RootClass, PrefixCls                                                                         string
+	Key                                                                                                     key.Value
+	Attrs                                                                                                   templ.Attributes
+	Options                                                                                                 []Option
+	FieldNames                                                                                              FieldNames
+	Value, DefaultValue                                                                                     option.Value[T]
+	Bind                                                                                                    state.Binding[T]
+	Disabled                                                                                                option.Value[bool]
+	DisabledWhen                                                                                            state.Condition
+	AllowClear                                                                                              any
+	ClearIcon, Prefix, Suffix, SuffixIcon, LoadingIcon, SearchIcon, RemoveIcon, ExpandIcon, NotFoundContent content.Node
+	ShowSearch                                                                                              any
+	SearchValue                                                                                             option.Value[string]
+	BindSearch                                                                                              state.Binding[string]
+	Open, DefaultOpen                                                                                       option.Value[bool]
+	BindOpen                                                                                                state.Binding[bool]
+	CheckStrictly                                                                                           bool
+	ChangeOnSelect                                                                                          bool
+	ShowCheckedStrategy                                                                                     CheckedStrategy
+	ExpandTrigger                                                                                           ExpandTrigger
+	PopupMatchSelectWidth                                                                                   any
+	PopupClassName                                                                                          string
+	PopupStyle, DropdownStyle, PopupMenuColumnStyle                                                         semantic.Style
+	Placement                                                                                               string
+	MaxTagCount                                                                                             any
+	MaxTagTextLength                                                                                        option.Value[float64]
+	MaxTagPlaceholder                                                                                       content.Node
+	RenderMaxTagPlaceholder                                                                                 func(context.Context, []OmittedTag) (content.Node, error)
+	Components                                                                                              selectbox.Components
+	PopupContainer                                                                                          string
+	Placeholder                                                                                             any
+	Size                                                                                                    config.Size
+	Variant                                                                                                 config.Variant
+	Bordered                                                                                                option.Value[bool]
+	Status                                                                                                  string
+	HasStatus                                                                                               bool
+	AutoFocus                                                                                               bool
+	OptionRender                                                                                            func(context.Context, OptionRenderInfo) (content.Node, error)
+	DisplayRender                                                                                           func(context.Context, DisplayRenderInfo) (content.Node, error)
+	TagRender                                                                                               func(context.Context, TagRenderInfo) (content.Node, error)
+	PopupRender                                                                                             func(context.Context, PopupRenderInfo) (templ.Component, error)
+	LoadData                                                                                                event.Binding[LoadData]
+	OnChange                                                                                                event.Binding[Change[K]]
+	OnSearch                                                                                                event.Binding[SearchChange]
+	OnOpenChange                                                                                            event.Binding[OpenChange]
+	OnClear                                                                                                 event.Binding[Clear]
+	OnFocus                                                                                                 event.Binding[Focus]
+	OnBlur                                                                                                  event.Binding[Blur]
+	OnInputKeyDown                                                                                          event.Binding[InputKeyDown]
+	OnPopupScroll                                                                                           event.Binding[PopupScroll]
+	Events                                                                                                  event.DOMEvents
+	Style                                                                                                   semantic.Style
+	ClassNames                                                                                              semantic.ClassNames
+	Styles                                                                                                  semantic.Styles
+	ResolveSemantic                                                                                         semantic.Resolver
+	renderer                                                                                                *rendererState[K, T]
 }
 type Props[K any] = props[K, []K]
 type MultipleProps[K any] = props[K, [][]K]
@@ -187,6 +189,7 @@ type panelProps[K, T any] struct {
 	Disabled                                 option.Value[bool]
 	DisabledWhen                             state.Condition
 	ExpandIcon, LoadingIcon, NotFoundContent content.Node
+	CheckStrictly                            bool
 	ChangeOnSelect                           bool
 	ShowCheckedStrategy                      CheckedStrategy
 	ExpandTrigger                            ExpandTrigger

@@ -29,11 +29,11 @@ view := table.New(table.Props[Record]{
 
 `Sorter` 使用同步表达式，Value 为 `{record1, record2, sortOrder}`，返回有限 number。`OnFilter` 的 Value 为 `{value, record}`。过滤值支持 string、number、boolean；`FilteredValue` 和 `SortOrder` 保留显式受控声明，清空与未指定分别表达。`OnChange` 的 `Extra.CurrentDataSource` 使用 `value.Value` 保留递归树记录，调用 `Extra.Rows()` 解码为 `[]T`；Pagination、Sorter、Filters 中的动态对象使用 `value.Value` 保留字段 presence，可 Decode 到便利类型或 Lookup 检查某字段是否存在。
 
-`Pagination=nil` 启用默认分页，`false` 关闭，`PaginationConfig` 保留 Current/PageSize 的默认、受控和 Bind 来源。`Placement` 接受位置数组，顶部和底部各取第一个匹配项。例如 `[]string{"topStart", "bottomEnd"}` 在表格上下各显示一个同步分页器。空数组或仅含 none 时隐藏控件并保留数据分页。未提供 Placement 时沿用 Position，默认在底部末端显示。表内使用真实 Pagination。Filter 重置页码和分页回调次序由原 hooks 决定。`Selection[K]` 的 SelectedRowKeys/DefaultSelectedRowKeys/Bind 互斥，Disabled 表达式接收 `{record}`。SelectedRows 使用 `value.Value`，未知已选键对应的 undefined 记录不会伪造为业务零值。
+`Pagination=nil` 启用默认分页，`false` 关闭，`PaginationConfig` 保留 Current/PageSize 的默认、受控和 Bind 来源。`Placement` 接受位置数组，顶部和底部各取第一个匹配项。例如 `[]string{"topStart", "bottomEnd"}` 在表格上下各显示一个同步分页器。空数组或仅含 none 时隐藏控件并保留数据分页。未提供 Placement 时沿用 Position，默认在底部末端显示。表内使用真实 Pagination。改变每页条数时，`PaginationConfig.OnChange` 的 `RecommendPage` 指出包含原页首条记录的建议页码。Filter 重置页码和分页回调次序由原 hooks 决定。`Selection[K]` 的 SelectedRowKeys/DefaultSelectedRowKeys/Bind 互斥，Disabled 表达式接收 `{record}`。SelectedRows 使用 `value.Value`，未知已选键对应的 undefined 记录不会伪造为业务零值。
 
 Table 与已有 Table Provider 合并 13 个语义部位，header/body/pagination 别名沿统一规则转到各自 wrapper/root。实际 wrapper 和 inner table 都承载 Table 主题变量；内部 Spin、Pagination、Checkbox、Dropdown、Button 使用真实公共原语。
 
-`Column.FilterMode` 支持 FilterMenu 与 FilterTree。默认面板使用真实 Menu、Tree、Input、Checkbox/Radio、Button 与 Empty；FilterMultiple=false 使用 Radio 或树形严格勾选。FilterSearch 可为 bool 或纯 expr.Expression，表达式 Value 为 `{input, record}`；菜单传 trim 后的小写 input，树函数传原输入。搜索沿同一个原 FilterDropdown 计划执行，不逐键请求 Go。 筛选浮层和子菜单使用当前主题的 Table 变量。nil Filters 省略默认入口，显式空数组保留入口与 Empty。
+`Column.FilterMode` 支持 FilterMenu 与 FilterTree。默认面板使用真实 Menu、Tree、Input、Checkbox/Radio、Button 与 Empty；FilterMultiple=false 使用 Radio 或树形严格勾选。FilterSearch 可为 bool 或纯 expr.Expression，表达式 Value 为 `{input, record}`；自定义菜单和树搜索均收到原始输入，保留大小写和首尾空格。搜索沿同一个原 FilterDropdown 计划执行，不逐键请求 Go。 筛选浮层和子菜单使用当前主题的 Table 变量。nil Filters 省略默认入口，显式空数组保留入口与 Empty。
 
 `FilterOnClose` 默认 true；显式 false 只在确认后应用草稿。`Filtered` 只控制活动图标。`FilterDropdown`/`FilterIcon` 接受静态 content.Node，`RenderFilterDropdown(ctx, FilterDropdownProps)`/`RenderFilterIcon(ctx, filtered)` 在显式 NewRenderer 中读取实时状态。面板 Props 提供 PrefixCls、SelectedKeys（value.Value）、Filters、Visible 与 FilterRef，回调不提供 Origin。Go 内容只在原面板/图标位置采用，不创建另一份筛选 store。
 
@@ -44,6 +44,8 @@ Table 与已有 Table Provider 合并 13 个语义部位，header/body/paginatio
 `Column.Width` / `Selection.ColumnWidth` / `Expandable.ColumnWidth` 接受 number（px）或 CSS 长度 string；`Fixed` 接受 bool 或 `FixStart`、`FixEnd`、`FixLeft`、`FixRight`。`Scroll: &table.ScrollConfig{X: 1000, Y: 220}` 启用横向和固定表头纵向滚动。局部 Scroll 对象整体替换 Provider，空对象也会覆盖；表头和正文同步使用源滚动规则，实际列宽在浏览器按原测量更新。
 
 `Expandable[T,K]` 的 `ExpandedRowKeys`、`DefaultExpandedRowKeys` 与 `Bind` 保留未指定、null 与空数组，`DefaultExpandAllRows` 沿源默认规则。`RowExpandable` 表达式接收 `{record}`。`ExpandedRowRender(ctx, record, index, indent, expanded)` 仅为源计划已经挂载的展开行执行；连续请求需要 Renderer。收起后真实详情行保持挂载并隐藏，重开保留子 Input 草稿；离页卸载后不建立离页内容缓存。`OnExpand` 的 `Record` 是无损 `value.Value`，调用 `Row()` 获取 T；随后才发布 `OnExpandedRowsChange`。
+
+在详情行模式下用 `ShowExpandAll: true` 显示表头的全部展开按钮。点击时只切换本页允许展开的行，并保留其它页已有的展开键。先触发 `OnExpandAll`，参数为展开后的布尔状态，再触发 `OnExpandedRowsChange`。静态 `ColumnTitle` 会取代该按钮。需要保留按钮并添加标题时，使用 `RenderColumnTitle(ctx, icon)`，其 `icon` 可采用一次。
 
 树数据使用 `ChildrenColumnName`（默认 `children`）递归读取，父级分页后只展开相应子行。显式空 children 数组保留其上游 truthy 语义，叶节点通常使用 `json:",omitempty"` 省略该字段。所有层级行键须唯一；Go 回调可直接使用含递归 Children 的 T，事件投影通过 `value.Value` 编码，避免递归类型的事件 schema 限制。
 
@@ -107,6 +109,6 @@ RenderCell 的 Origin 是原 Checkbox/Radio 的单次 Go 来源，可用 `origin
 
 顶层列的 `Responsive` 使用共享 Grid 断点，声明后用 `NewRenderer` 渲染当前可见列。`MinWidth` 在 auto 表格布局中生效。`Ellipsis` 接受布尔值或 `EllipsisOptions{ShowTitle: option.Some(false)}`。
 
-`Components` 接收原生表格、表头、正文、行和单元格的 Go 渲染器。普通正文使用 tbody、tr、td 或 th，虚拟正文对应 div；工厂保留传入属性并渲染子内容一次。`Expandable.ExpandIcon` 接收当前行及展开状态，`ExpandedRowClassName` 返回展开内容所属行的类。上述 Go 工厂用 `NewRenderer`。
+`Components` 接收原生表格、表头、正文、行和单元格的 Go 渲染器。普通正文使用 tbody、tr、td 或 th，虚拟正文对应 div；工厂保留传入属性并渲染子内容一次。`Components.ExpandIcon` 定制按钮内容，`Type` 为 `"row"` 时 `Record` 是当前行，为 `"all"` 时 `Record` 为 nil。未提供时可沿用 `Expandable.ExpandIcon` 定制行图标。`ExpandedRowClassName` 返回展开内容所属行的类。上述 Go 工厂用 `NewRenderer`。
 
 `ShowSorterTooltip` 是布尔值或 `SorterTooltipOptions`，可设于表格或单列。目标可选 `full-header` 或 `sorter-icon`。`Locale` 覆盖当前表格的语言文本，`Filter.Label` 提供 Go 富内容，`Filter.Text` 参与搜索。`PopupContainer` 指向筛选、选择与排序提示的容器元素 ID。`RowHoverable` 控制行悬浮样式。

@@ -30,7 +30,7 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const name of ["antd", "react", "react-dom"])
-    expect(require(`${name}/package.json`).version).toBe(name === "antd" ? "6.6.7" : "19.2.5");
+    expect(require(`${name}/package.json`).version).toBe(name === "antd" ? "6.7.4" : "19.2.5");
   bundle ??= build({
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),

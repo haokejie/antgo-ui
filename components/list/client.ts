@@ -281,7 +281,6 @@ export const mount: Mount = (root, context) =>
         }
       }),
     );
-    document.addEventListener("antgo:theme-change", refresh, { signal: owner.signal });
     owner.cleanup(() => {
       request++;
       for (const parent of parents.values()) parent.dispose();
@@ -300,6 +299,14 @@ export const mount: Mount = (root, context) =>
       },
     );
     owner.cleanup(media.dispose);
+    document.addEventListener(
+      "antgo:theme-change",
+      () => {
+        media.start();
+        refresh();
+      },
+      { signal: owner.signal },
+    );
     return {
       beforeMount() {
         if (!ready) {

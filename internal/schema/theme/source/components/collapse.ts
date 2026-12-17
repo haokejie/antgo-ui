@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/collapse/style/index.ts, MIT.
+// Ant Design 6.7.4 components/collapse/style/index.ts, MIT.
 const unit=value=>typeof value==="number"?`${value}px`:value;
 export const prepareComponentToken=token=>({
  headerPadding:`${unit(token.paddingSM)} ${unit(token.padding)}`,

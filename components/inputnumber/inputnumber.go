@@ -37,7 +37,7 @@ import (
 	"github.com/a-h/templ"
 )
 
-var parts = []string{"root", "prefix", "suffix", "input", "actions"}
+var parts = []string{"root", "prefix", "suffix", "input", "actions", "clear"}
 
 type view struct {
 	ID, RootID, Prefix, Theme, Hash, CSSVar, Base, Class, Config, StateKey string
@@ -66,6 +66,9 @@ func clone[T any](p Props[T]) Props[T] {
 	p.Styles = semantic.Clone(semantic.Slots{Styles: p.Styles}).Styles
 	p.Events = slices.Clone(p.Events)
 	p.RootEvents = slices.Clone(p.RootEvents)
+	if v, ok := p.AllowClear.(*ClearOptions); ok && v != nil {
+		p.AllowClear = *v
+	}
 	if v, ok := p.Controls.(*ControlsConfig); ok && v != nil {
 		q := *v
 		p.Controls = &q
@@ -319,7 +322,7 @@ func New[T any](props Props[T]) templ.Component {
 		var feedback templ.Component = templ.NopComponent
 		hasFeedback := false
 		if field := control.CurrentStatus(ctx); field != nil {
-			if status == "" {
+			if status == "" && !p.HasStatus {
 				status = field.Initial
 			}
 			hasFeedback = field.HasFeedback
@@ -406,6 +409,31 @@ func New[T any](props Props[T]) templ.Component {
 			return e
 		} else if callback != nil {
 			wire["onChange"] = callback
+		}
+		clear, err := configuration.MergeInputClear(p.AllowClear, defaults.AllowClear)
+		if err != nil {
+			return err
+		}
+		clearEnabled := clear != nil && clear.Enabled
+		var clearLabel string
+		var clearTab *int
+		if clearEnabled {
+			label, err := settings.Locale.Text("global", "clear")
+			if err != nil {
+				return err
+			}
+			clearLabel = clear.Label.Or(label)
+			wire["allowClear"] = true
+			wire["clearLabel"] = clearLabel
+			if tab, ok := clear.TabIndex.Get(); ok {
+				clearTab = &tab
+				wire["clearTabIndex"] = tab
+			}
+		}
+		if callback, e := control.Event(ctx, p.OnClear); e != nil {
+			return e
+		} else if callback != nil {
+			wire["onClear"] = callback
 		}
 		if callback, e := control.Event(ctx, p.OnInput); e != nil {
 			return e
@@ -526,6 +554,9 @@ func New[T any](props Props[T]) templ.Component {
 			fieldRoot = templ.Attributes{}
 		}
 		if field := control.CurrentStatus(ctx); field != nil {
+			if p.HasStatus {
+				fieldRoot["data-antgo-status-explicit"] = "true"
+			}
 			fieldRoot["data-antgo-field-status"] = status
 			fieldRoot["data-antgo-has-feedback"] = fmt.Sprint(hasFeedback)
 			if field.ID != "" {
@@ -546,12 +577,26 @@ func New[T any](props Props[T]) templ.Component {
 		if p.Mode == Spinner && enabled && !disabled && !p.ReadOnly {
 			children = append(children, action(v, "down", custom.DownIcon, number.DownDisabled))
 		}
-		if p.Prefix.IsSet() {
+		if p.Prefix.Renderable() {
 			children = append(children, partTemplate(v, "prefix", renderNode(rootID, "prefix", p.Prefix)))
 		}
 		children = append(children, inputTemplate(v))
-		if p.Suffix.IsSet() || hasFeedback {
-			children = append(children, partTemplate(v, "suffix", render.Group(renderNode(rootID, "suffix", p.Suffix), feedback)))
+		hasSuffix := p.Suffix.Renderable() || hasFeedback
+		if clearEnabled || hasSuffix {
+			suffix := []templ.Component{}
+			if clearEnabled {
+				icon := clear.Icon
+				if !icon.IsSet() {
+					icon = content.View(icons.Builtin("close-circle", nil))
+				} else if icon.Kind() == "null" {
+					icon = content.Text("✖")
+				}
+				suffix = append(suffix, clearTemplate(v, clearLabel, clearTab, disabled || p.ReadOnly || number.Input == "", hasSuffix, renderNode(rootID, "clear", icon)))
+			}
+			if hasSuffix {
+				suffix = append(suffix, renderNode(rootID, "suffix", p.Suffix), feedback)
+			}
+			children = append(children, partTemplate(v, "suffix", render.Group(suffix...)))
 		}
 		if p.Mode == Spinner && enabled && !disabled && !p.ReadOnly {
 			children = append(children, action(v, "up", custom.UpIcon, number.UpDisabled))

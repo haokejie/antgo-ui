@@ -299,7 +299,9 @@ export const mount: Mount = (root, context) =>
           } else {
             if (config.href === undefined) throw Error("button: missing link target");
             root.setAttribute("href", config.href);
-            root.tabIndex = 0;
+            const tabIndex = root.dataset.antgoLinkTabindex;
+            if (tabIndex === undefined) throw Error("button: missing link tab index");
+            root.setAttribute("tabindex", tabIndex);
           }
         }
         semanticUpdate();

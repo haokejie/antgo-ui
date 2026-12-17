@@ -238,6 +238,20 @@ func makeComponent(kind string, raw BlockProps, level option.Value[float64], lin
 		if err != nil {
 			return err
 		}
+		states := []protocol.SemanticState{state}
+		shimmer, err := shimmerStyle(ctx, p.Shimmer, settings.PrefixCls, p.Style)
+		if err != nil {
+			return err
+		}
+		if shimmer != nil {
+			if _, explicit := attrs["aria-busy"]; !explicit {
+				attrs["aria-busy"] = fmt.Sprint(!p.Disabled)
+			}
+			if _, explicit := attrs["aria-disabled"]; p.Disabled && !explicit {
+				attrs["aria-disabled"] = "true"
+			}
+			states = append(states, protocol.SemanticState{Key: "shimmer", ClassNames: map[string]string{}, Styles: []protocol.SemanticStyle{semanticstyles.OrderedStyle("root", shimmer)}})
+		}
 		events, err := control.DOMEvents(ctx, p.Events)
 		if err != nil {
 			return err
@@ -276,7 +290,7 @@ func makeComponent(kind string, raw BlockProps, level option.Value[float64], lin
 
 		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
 		zero := resolved.Effective.ZeroRuntime.Or(false)
-		wire := map[string]any{"rootId": id, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "zeroRuntime": zero, "kind": kind, "tag": tag, "direction": string(direction), "type": string(p.Type), "disabled": p.Disabled, "decorations": []string{}, "children": childWire, "nodes": display, "semantics": []protocol.SemanticState{state}, "events": events, "warnings": warnings, "placement": "end"}
+		wire := map[string]any{"rootId": id, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "zeroRuntime": zero, "kind": kind, "tag": tag, "direction": string(direction), "type": string(p.Type), "disabled": p.Disabled, "decorations": []string{}, "children": childWire, "nodes": display, "semantics": states, "events": events, "warnings": warnings, "placement": "end"}
 		if text, ok := attrs["title"].(string); ok {
 			wire["title"] = text
 		}
@@ -291,7 +305,7 @@ func makeComponent(kind string, raw BlockProps, level option.Value[float64], lin
 			return err
 		}
 		wire["decorations"] = tags
-		normalClass := templ.Classes(prefix, p.Class, p.RootClass, templ.KV(prefix+"-rtl", direction == config.RTL), templ.KV(prefix+"-"+string(p.Type), p.Type != ""), templ.KV(prefix+"-disabled", p.Disabled), templ.KV(prefix+"-link", kind == "link")).String()
+		normalClass := templ.Classes(prefix, p.Class, p.RootClass, templ.KV(prefix+"-rtl", direction == config.RTL), templ.KV(prefix+"-"+string(p.Type), p.Type != ""), templ.KV(prefix+"-disabled", p.Disabled), templ.KV(prefix+"-shimmer", shimmer != nil && !p.Disabled), templ.KV(prefix+"-link", kind == "link")).String()
 		editClass := templ.Classes(prefix, p.Class, prefix+"-edit-content", prefix+"-"+tag, templ.KV(prefix+"-rtl", direction == config.RTL)).String()
 		v := prepared{id: id, owner: owner, prefix: prefix, theme: theme, cssVar: settings.CSSVar.Key, hash: hash, normalClass: normalClass, editClass: editClass, tag: tag, kind: kind, props: p, state: state, attrs: attrs, nodes: nodes, copy: copyCfg, edit: editCfg, ellipsis: ellCfg, locale: locale, wire: wire}
 		if err = v.prepareInteractive(ctx); err != nil {

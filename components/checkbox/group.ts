@@ -13,6 +13,7 @@ import { fieldChange, fieldValidate, normalize } from "../../internal/browser/sh
 import { equalJSON } from "../../internal/browser/shared/json";
 import { styledLifecycle } from "../../internal/browser/shared/owned-styles";
 import { isRecord } from "../../internal/browser/shared/schema";
+import { ownSemanticStyle, semanticCSS } from "../../internal/browser/shared/semantic-styles";
 import { mountWave } from "../../internal/browser/shared/wave";
 import rules from "../../internal/schema/checkboxstyles/rules.json";
 import { bindBubbleLock } from "./bubble-lock";
@@ -72,7 +73,19 @@ function read(root: HTMLElement, context: ComponentContext, inactive = new Set<H
       throw new Error("checkbox: invalid Group option DOM");
     choices.push({ key, node, input, box, config: option, css: readAppearance(node, option) });
   }
-  return { prefix, config, choices };
+  if (
+    config.semantics &&
+    (config.semantics.length !== 1 ||
+      config.semantics[0]?.key !== "static" ||
+      root.dataset.antgoSemanticOwner !== root.id ||
+      root.dataset.antgoSemanticState !== "static")
+  )
+    throw Error("checkbox: invalid Group style state");
+  const css = semanticCSS(root.id, config.semantics ?? [], ["root"], {
+    ownedParts: true,
+    ownerWeight: 6,
+  });
+  return { prefix, config, choices, css };
 }
 export function validateGroup(root: HTMLElement, context: ComponentContext): void {
   read(root, context);
@@ -80,7 +93,9 @@ export function validateGroup(root: HTMLElement, context: ComponentContext): voi
 export const mountGroup: Mount = (root, context) =>
   styledLifecycle(root, context, (owner, register) => {
     const inactive = new Set<HTMLElement>();
-    let { prefix, config, choices } = read(root, context);
+    const initial = read(root, context);
+    let { prefix, config, choices } = initial;
+    owner.cleanup(ownSemanticStyle(root, initial.css));
     register({ component: "checkbox", rules: rules.component });
     let value = config.value;
     const members = new Map<HTMLElement, { update: () => void; dispose: () => void }>();

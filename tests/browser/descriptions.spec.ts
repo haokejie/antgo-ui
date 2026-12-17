@@ -26,6 +26,7 @@ type OracleWindow = Window & {
     mount(profile: Profile, environment: Environment): void;
     host(environment: Environment): void;
     refresh(): void;
+    changeXL(): void;
     layouts(keys: string[]): unknown;
   };
 };
@@ -36,7 +37,7 @@ const h=React.createElement;
 function item(key,span){return {key,label:'Label '+key,children:h('strong',{'data-description-item':key},'Value '+key),span};}
 function Editor({name}){const [value,setValue]=React.useState('bound');return h('span',{'data-description-editor':'true'},h(Input,{id:name+'-draft',defaultValue:'draft',style:{width:'92px'},'aria-label':'Description draft'}),h(Input,{id:name+'-bound',value,onChange:e=>setValue(e.target.value),style:{width:'92px'},'aria-label':'Description model'}));}
 let latestProps;
-function View({profile,version}){
+function View({profile,version,screenXL}){
  const p={id:'descriptions-'+profile,title:'Account details',extra:h('a',{href:'#description-details','data-description-extra':'true'},'Details'),'aria-label':'Account details','data-description-owner':version,items:['a','b','c','d'].map(key=>item(key))};
  const provider={theme:{hashed:false,cssVar:{prefix:'ant',key:'descriptions-audit'}}};
  switch(profile){
@@ -48,18 +49,19 @@ function View({profile,version}){
  case 'semantic':provider.componentSize='medium';provider.descriptions={className:'provider-root',classNames:{header:'provider-header'},styles:{label:{color:'rgb(255, 165, 0)'}}};Object.assign(p,{bordered:true,column:{xs:1,md:3},classNames:({props})=>({root:'resolved-column-'+props.column,label:'resolved-size-'+props.size,title:'local-title'}),styles:{title:{letterSpacing:'1px'},label:{color:'rgb(0, 0, 255)'},content:{paddingInlineStart:'7px'}},labelStyle:{color:'rgb(255, 0, 0)'},contentStyle:{fontWeight:'500'}});Object.assign(p.items[0],{className:'item-class',style:{backgroundColor:'rgb(245, 245, 245)'},labelStyle:{color:'rgb(128, 0, 128)'},contentStyle:{fontWeight:'600'},classNames:{label:'item-label',content:'item-content'},styles:{label:{color:'rgb(0, 128, 0)'},content:{fontWeight:'700'}}});break;
  default:if(!profile.startsWith('region-'))throw Error('unknown Descriptions profile');Object.assign(p,{column:3,bordered:true,items:[{key:'a',label:'Editor',children:h(Editor,{key:'editor',name:p.id})},item('b'),item('c')]});if(version!=='initial'){p.title='Updated details';[p.items[1],p.items[2]]=[p.items[2],p.items[1]];}break;
  }
+ if(screenXL)provider.theme.token={screenXL};
  latestProps=p;return h(ConfigProvider,provider,h(Descriptions,p));
 }
 let current,root;
 function host(environment){const holder=document.getElementById('holder');document.documentElement.lang=environment.lang;Object.assign(holder.style,environment.css,{position:'absolute',left:environment.x+'px',top:environment.y+'px',width:environment.width+'px'});}
 function layouts(keys){return keys.map(key=>{const order=['xs','sm','md','lg','xl','xxl','xxxl'],screens={};if(key!=='ssr'&&key!=='none'){const point=key.endsWith('-xs')?key.slice(0,-3):key,index=order.indexOf(point);if(index<0||point==='xs'&&key!=='xs')throw Error('unknown native responsive point '+key);order.forEach((name,i)=>screens[name]=name==='xs'?key==='xs'||key.endsWith('-xs'):i<=index);}let captured;function Probe(){const items=useItems(screens,latestProps.items),column=typeof latestProps.column==='number'?latestProps.column:matchScreen(screens,latestProps.column)??matchScreen(screens,defaultColumns)??3;const rows=useRow(column,items);captured={key,column,rows:rows.map(row=>({items:row.map(item=>({index:latestProps.items.findIndex(source=>source.key===item.key),span:item.span===undefined?1:item.span}))}))};return null;}renderToStaticMarkup(h(Probe));return captured;});}
-globalThis.descriptionsOracle={host,layouts,mount(profile,environment){current=profile;host(environment);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile,version:'initial'})));},refresh(){flushSync(()=>root.render(h(View,{profile:current,version:'refresh'})));}};
+globalThis.descriptionsOracle={host,layouts,changeXL(){flushSync(()=>root.render(h(View,{profile:current,version:'initial',screenXL:1500})));},mount(profile,environment){current=profile;host(environment);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile,version:'initial'})));},refresh(){flushSync(()=>root.render(h(View,{profile:current,version:'refresh'})));}};
 `;
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
+    ["antd", "6.7.4"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -362,6 +364,14 @@ test("Descriptions responsive screens move the same Go children and preserve nat
     ).toBe(true);
     await expect(page.locator(`#${id("responsive")}-renders`)).toHaveText("1");
   }
+  await page.locator("#descriptions-screen-xl").dispatchEvent("click");
+  await oracle.evaluate(() => (window as unknown as OracleWindow).descriptionsOracle.changeXL());
+  await expect(page.locator("#descriptions-responsive")).toHaveAttribute(
+    "data-antgo-semantic-state",
+    "lg",
+  );
+  await compare(page, oracle, "responsive");
+  await expect(page.locator("#descriptions-responsive-renders")).toHaveText("1");
   await healthy(page, health);
 });
 

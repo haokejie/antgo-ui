@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"io"
 	"math"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -63,7 +64,7 @@ func TestSSRContentExecutesOnceAndKeepsSizeOmission(t *testing.T) {
 	if strings.Contains(out.String(), "ant-pagination-middle") {
 		t.Fatal("omitted native size became middle")
 	}
-	if !strings.Contains(out.String(), `rel="nofollow">2</a>`) {
+	if !regexp.MustCompile(`<a [^>]*aria-current="page"[^>]*rel="nofollow"[^>]*>2</a>`).MatchString(out.String()) {
 		t.Fatal("default page label was not rendered")
 	}
 	if !strings.Contains(out.String(), `data-antgo-pagination-root="pagination-once"`) {

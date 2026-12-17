@@ -72,16 +72,16 @@ func (e *evaluator) export(name string, out any, args ...any) error {
 }
 
 type itemPlan struct {
-	Key            string `json:"key"`
-	Type           string `json:"type"`
-	Page           string `json:"page"`
-	Disabled       bool   `json:"disabled"`
-	ButtonDisabled bool   `json:"buttonDisabled"`
-	DisabledClass  bool   `json:"disabledClass"`
-	AfterJump      bool   `json:"afterJump"`
-	BeforeJump     bool   `json:"beforeJump"`
-	Active         bool   `json:"active"`
-	TabIndex       *int   `json:"tabIndex"`
+	Key             string `json:"key"`
+	Type            string `json:"type"`
+	Page            string `json:"page"`
+	Disabled        bool   `json:"disabled"`
+	ControlDisabled bool   `json:"controlDisabled"`
+	DisabledClass   bool   `json:"disabledClass"`
+	AfterJump       bool   `json:"afterJump"`
+	BeforeJump      bool   `json:"beforeJump"`
+	Active          bool   `json:"active"`
+	TabIndex        int    `json:"tabIndex"`
 }
 
 type pagePlan struct {

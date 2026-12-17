@@ -823,7 +823,7 @@ for (const theme of ["default", "dark", "compact"])
       expect(actual, row.id).toEqual({
         parts: parts[index]?.map((part) => {
           if (part.target === "root" || part.target.startsWith("item-"))
-            return { ...part, classTokens: [...part.classTokens, "css-eofgey"].sort() };
+            return { ...part, classTokens: [...part.classTokens, "css-13xtzji"].sort() };
           return part;
         }),
         childTags: row.childTags,

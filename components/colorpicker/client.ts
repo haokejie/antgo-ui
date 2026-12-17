@@ -110,6 +110,7 @@ export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
     const { c, prefix, source, trigger, sources } = read(root),
       id = c.triggerId;
+    if (c.warnings) context.events.devWarning(root, c.warnings);
     owner.cleanup(ownSemanticStyle(root, stylePlan(root.id, c)));
     const theme = () => context.themes.graph.require(root.dataset.antgoTheme ?? "");
     const sp = () => {
@@ -528,6 +529,7 @@ export const mount: Mount = (root, context) =>
           for (const child of children.values()) child.sync();
         }
         if (popup) clearPopupView(popup);
+        if (content) clearPopupView(content);
         popover.sync();
         paintPresentation();
         if (sources.has("text") && signature(ui.encodedColor) !== preparedFrame && c.renderer) {

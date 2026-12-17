@@ -37,9 +37,9 @@ type NativeWindow = Window & {
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
-  expect(require("antd/package.json").version).toBe("6.6.7");
+  expect(require("antd/package.json").version).toBe("6.7.4");
   expect(require("react/package.json").version).toBe("19.2.5");
-  expect(require("@rc-component/select/package.json").version).toBe("1.10.1");
+  expect(require("@rc-component/select/package.json").version).toBe("1.12.1");
   bundle ??= build({
     stdin: {
       resolveDir: path.resolve(__dirname, "../../tools/web"),

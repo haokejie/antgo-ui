@@ -8,6 +8,8 @@ import (
 	"github.com/haokejie/antgo-ui/internal/codec"
 	"github.com/haokejie/antgo-ui/internal/computed"
 	"github.com/haokejie/antgo-ui/internal/protocol"
+	"github.com/haokejie/antgo-ui/internal/semanticstyles"
+	"maps"
 	"math"
 	"slices"
 )
@@ -19,6 +21,17 @@ func clone(v *protocol.RadioContext) *protocol.RadioContext {
 		return nil
 	}
 	c := *v
+	if v.ItemSemantics != nil {
+		item := *v.ItemSemantics
+		item.ClassNames = maps.Clone(item.ClassNames)
+		item.Styles = slices.Clone(item.Styles)
+		for i, s := range item.Styles {
+			item.Styles[i].Properties = maps.Clone(s.Properties)
+			item.Styles[i].Order = slices.Clone(s.Order)
+			item.Styles[i].NumberProperties = slices.Clone(s.NumberProperties)
+		}
+		c.ItemSemantics = &item
+	}
 	c.Value.Scalar = slices.Clone(v.Value.Scalar)
 	if v.Value.Number != nil {
 		n := *v.Value.Number
@@ -113,6 +126,14 @@ func Validate(value *protocol.RadioContext) error {
 	}
 	if value.OptionType != "" && value.OptionType != "default" && value.OptionType != "button" {
 		return fmt.Errorf("radio: invalid Group optionType context")
+	}
+	if item := value.ItemSemantics; item != nil {
+		if item.Key != "static" {
+			return fmt.Errorf("radio: invalid Group item semantic state")
+		}
+		if err := semanticstyles.Validate([]protocol.SemanticState{*item}, "root", "icon", "label"); err != nil {
+			return err
+		}
 	}
 	if err := ValidateItem(value.Item); err != nil {
 		return err

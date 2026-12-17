@@ -1,5 +1,5 @@
 // Select's local search pipeline, shared by browser interaction and Go SSR.
-// Order follows @rc-component/select 1.10.1 Select.tsx: tag fill, group-first
+// Order follows @rc-component/select 1.12.1 Select.tsx: tag fill, group-first
 // filtering, search tag insertion, recursive stable sorting, then flattening.
 import type { Expression } from "../../internal/browser/generated/protocol";
 import { evaluateExpression, validateExpression } from "../../internal/browser/shared/expression";

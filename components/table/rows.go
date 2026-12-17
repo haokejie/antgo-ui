@@ -95,10 +95,10 @@ func prepareRows[T any](ctx context.Context, p Props[T], id string, initial init
 			}
 			rv.Cells = append(rv.Cells, cell)
 		}
-		if expansion != nil && rv.Icon != nil {
+		if (expansion != nil || p.Components.ExpandIcon != nil) && rv.Icon != nil {
 			for _, cell := range rv.Cells {
 				if cell.Icon != nil && cell.Native.Visible {
-					if err := prepareExpandIcon(ctx, id, expansion, &rv, record, row); err != nil {
+					if err := prepareExpandIcon(ctx, id, p.Components, expansion, &rv, record, row); err != nil {
 						return nil, nil, nil, err
 					}
 					break
@@ -128,10 +128,16 @@ func prepareRows[T any](ctx context.Context, p Props[T], id string, initial init
 	return rows, cells, expanded, nil
 }
 
-func prepareExpandIcon[T any](ctx context.Context, id string, source expandableSource[T], out *rowView, record T, row nativeFlatRow) error {
+func prepareExpandIcon[T any](ctx context.Context, id string, components Components, source expandableSource[T], out *rowView, record T, row nativeFlatRow) error {
 	role := Role{Owner: id, RowKey: out.Key, Part: "expand-icon", RowIndex: row.Index, Indent: row.Indent}
 	ctx = context.WithValue(control.WithoutField(ctx), roleKey{}, role)
-	node, err := source.tableExpandIcon(ctx, ExpandIconInfo[T]{Record: record, Expanded: row.Expanded, Expandable: row.Expandable, Index: row.Index, Indent: row.Indent})
+	var node content.Node
+	var err error
+	if components.ExpandIcon != nil {
+		node, err = components.ExpandIcon(ctx, ExpandIconInfo[any]{Type: "row", Record: record, Expanded: row.Expanded, Expandable: row.Expandable, Index: row.Index, Indent: row.Indent})
+	} else {
+		node, err = source.tableExpandIcon(ctx, ExpandIconInfo[T]{Type: "row", Record: record, Expanded: row.Expanded, Expandable: row.Expandable, Index: row.Index, Indent: row.Indent})
+	}
 	if err != nil {
 		return err
 	}

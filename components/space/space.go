@@ -159,7 +159,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if p.Align == "" && p.Orientation == Horizontal {
 			p.Align = "center"
 		}
-		if p.Align != "" && !slices.Contains([]string{"start", "end", "center", "baseline"}, p.Align) {
+		if p.Align != "" && !slices.Contains([]string{"start", "end", "center", "baseline", "stretch"}, p.Align) {
 			return fmt.Errorf("space: invalid align")
 		}
 		defaults := settings.Space

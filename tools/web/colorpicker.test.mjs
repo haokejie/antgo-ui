@@ -239,7 +239,9 @@ function cjsOracle(initialProps) {
         "lib/_util/ContextIsolator.js": "isolator",
         "lib/_util/PurePanel.js": () => "pure",
         "lib/_util/statusUtils.js": { getStatusClassNames: () => "" },
-        "lib/_util/warning.js": { devUseWarning: () => () => {} },
+        "lib/_util/warning.js": {
+          devUseWarning: () => Object.assign(() => {}, { deprecated: () => {} }),
+        },
         "lib/_util/hooks/useMergeSemantic/index.js": {
           useMergeSemantic: () => [{}, {}],
           useSemanticRootStyle: () => ({}),
@@ -716,5 +718,59 @@ test("original CJS useColorDrag owns mouse/touch listeners and exact measured of
     else globalThis.document = beforeDocument;
     if (beforeWindow === undefined) delete globalThis.window;
     else globalThis.window = beforeWindow;
+  }
+});
+
+test("gradient keyboard deletion preserves two stops in controlled and uncontrolled mode", () => {
+  const colors = [
+    { color: "#ff0000", percent: 0 },
+    { color: "#0000ff", percent: 100 },
+  ];
+  for (const source of ["value", "defaultValue"]) {
+    const spec = { [source]: engine.construct(colors), open: true, mode: "gradient", callbacks };
+    const oracle = cjsOracle({ [source]: colors, open: true, mode: "gradient" });
+    let state = native.initial(spec);
+    for (const index of [0, 1]) {
+      const result = native.transition(state, { type: "gradientDelete", index }, spec);
+      const expected = oracle.run((view) => view.gradient.props.onKeyDelete(index));
+      assert.deepEqual(expected, []);
+      assert.deepEqual(result.effects, expected);
+      assert.deepEqual(result.presentation.panel.gradient.values, [0, 100]);
+      sameColor(result.presentation.color, oracle.view.panelProps.value);
+      state = result.state;
+    }
+  }
+});
+test("deleting the active last gradient stop keeps the new last stop editable", () => {
+  const colors = [
+    { color: "#ff0000", percent: 0 },
+    { color: "#00ff00", percent: 50 },
+    { color: "#0000ff", percent: 100 },
+  ];
+  const spec = { defaultValue: engine.construct(colors), open: true, mode: "gradient", callbacks };
+  const oracle = cjsOracle({ defaultValue: colors, open: true, mode: "gradient" });
+  let state = native.initial(spec);
+  for (const [action, run] of [
+    [{ type: "active", index: 2 }, (view) => view.gradient.props.onActive(2)],
+    [{ type: "gradientDelete", index: 2 }, (view) => view.gradient.props.onKeyDelete(2)],
+    [
+      { type: "hex", text: "ffffff" },
+      (view) => view.hex.props.onChange({ target: { value: "ffffff" } }),
+    ],
+  ]) {
+    const result = native.transition(state, action, spec);
+    state = result.state;
+    assert.deepEqual(result.effects, oracle.run(run));
+    sameColor(result.presentation.color, oracle.view.panelProps.value);
+    assert.equal(result.presentation.activeIndex, oracle.view.gradient.props.activeIndex);
+    if (action.type !== "active") {
+      assert.equal(result.presentation.activeIndex, 1);
+      assert.deepEqual(result.presentation.panel.gradient.values, [0, 50]);
+    }
+    if (action.type === "hex")
+      assert.equal(
+        result.effects.find((event) => event.type === "change")?.css,
+        "linear-gradient(90deg, rgb(255,0,0) 0%, rgb(255,255,255) 50%)",
+      );
   }
 });

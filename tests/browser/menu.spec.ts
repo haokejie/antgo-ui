@@ -30,8 +30,8 @@ let bundle: Promise<string> | undefined;
 function nativeBundle() {
   const require = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
   for (const [name, version] of [
-    ["antd", "6.6.7"],
-    ["@rc-component/menu", "1.5.0"],
+    ["antd", "6.7.4"],
+    ["@rc-component/menu", "1.6.3"],
     ["react", "19.2.5"],
     ["react-dom", "19.2.5"],
   ])
@@ -755,4 +755,58 @@ test.describe("Menu touch overflow and nested portals", () => {
     await expect(root).toHaveCount(1);
     await health();
   });
+});
+
+test("Menu Escape closes the focused submenu locally and the root closes all open branches", async ({
+  page,
+}) => {
+  const audit = await open(page, "popup"),
+    oracle = await native(page, "popup");
+  for (const side of [page, oracle]) {
+    await side.evaluate(() => {
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") document.documentElement.dataset.menuEscape = "bubbled";
+      });
+    });
+    const trigger = title(side, "menu-click", "tools");
+    const popup = side.locator(".ant-menu-submenu-popup:visible");
+    await trigger.click();
+    const child = popup.locator("[data-audit-key='download']");
+    await expect(child).toBeVisible();
+    await child.press("Escape");
+    await expect(popup).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    await expect(side.locator("html")).not.toHaveAttribute("data-menu-escape");
+    await trigger.click();
+    await expect(child).toBeVisible();
+    await side.locator("#menu-click").press("Escape");
+    await expect(popup).toHaveCount(0);
+    await expect(side.locator("html")).toHaveAttribute("data-menu-escape", "bubbled");
+  }
+  await compare(page, oracle, "popup", "Escape callback sequences");
+  await healthy(page, oracle, audit);
+  await oracle.close();
+});
+
+test("Menu disabled entries cannot activate through a dispatched Enter", async ({ page }) => {
+  const audit = await open(page, "inline"),
+    oracle = await native(page, "inline");
+  for (const side of [page, oracle]) {
+    const disabled = item(side, "menu-inline", "disabled");
+    await expect(disabled).toHaveAttribute("aria-disabled", "true");
+    await disabled.evaluate((node) => {
+      const event = new KeyboardEvent("keydown", {
+        key: "Enter",
+        keyCode: 13,
+        bubbles: true,
+        cancelable: true,
+      });
+      if (event.which !== 13) throw Error("Enter did not supply a legacy key code");
+      node.dispatchEvent(event);
+    });
+  }
+  await compare(page, oracle, "inline", "disabled Enter ignored");
+  await healthy(page, oracle, audit);
+  expect(audit.events.map((event) => event.name)).toEqual(["key"]);
+  await oracle.close();
 });

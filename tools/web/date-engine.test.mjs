@@ -202,3 +202,21 @@ test("IANA values cross DST gaps, repeated hours and half-hour transitions", () 
   assert.equal(engine.isAfter(later, earlier), true);
   assert.deepEqual(engine.set(later, "minute", 30), later);
 });
+
+test("strict localized month parsing uses the picker locale independently of the global locale", () => {
+  const dayjs = require("dayjs");
+  require("dayjs/locale/fr");
+  const globalLocale = dayjs.locale();
+  const formatter = require("@rc-component/picker/generate/dayjs").default;
+  const engine = api.createDateEngine({ now, locale: "fr_FR" });
+  const input = "15 février 2024";
+  const formats = ["DD MMMM YYYY"];
+  const expected = formatter.locale.parse("fr_FR", input, formats);
+  assert.equal(expected.format("YYYY-MM-DD"), "2024-02-15");
+  assert.deepEqual(engine.parse(input, formats, "date-only"), {
+    kind: "date-only",
+    civil: { year: 2024, month: 2, day: 15 },
+  });
+  assert.equal(engine.parse("15 February 2024", formats, "date-only"), null);
+  assert.equal(dayjs.locale(), globalLocale);
+});

@@ -1,4 +1,4 @@
-/*! AntGo UI; adapted from Ant Design 6.6.7 Input style/index.ts and variants.ts. MIT; see THIRD_PARTY_NOTICES.md. */
+/*! AntGo UI; adapted from Ant Design 6.7.4 Input style/index.ts and variants.ts. MIT; see THIRD_PARTY_NOTICES.md. */
 :where([data-antgo-component="input"]:not([data-antgo-input-otp="true"])),:where([data-antgo-component="input"]:not([data-antgo-input-otp="true"]))::before,:where([data-antgo-component="input"]:not([data-antgo-input-otp="true"]))::after{box-sizing:border-box}
 :where([data-antgo-component="input"]:not([data-antgo-input-otp="true"])){display:inline-block;position:relative;width:100%;min-width:0;padding:var(--ant-input-padding-block) var(--ant-input-padding-inline);color:var(--ant-color-text);border-radius:var(--ant-border-radius);font-size:var(--ant-input-input-font-size);line-height:var(--ant-line-height);transition:all var(--ant-motion-duration-mid)}
 :where([data-antgo-component="input"]:not([data-antgo-input-otp="true"]))[data-antgo-input-affix="true"]::before{display:inline-block;width:0;visibility:hidden;content:"\a0"}

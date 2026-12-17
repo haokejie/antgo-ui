@@ -1,4 +1,4 @@
-// Ant Design 6.6.7 components/skeleton/style/index.ts prepareComponentToken.
+// Ant Design 6.7.4 components/skeleton/style/index.ts prepareComponentToken.
 export const prepareComponentToken = (token) => ({
   color: token.colorFillContent, colorGradientEnd: token.colorFill,
   gradientFromColor: token.colorFillContent, gradientToColor: token.colorFill,

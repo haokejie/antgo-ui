@@ -198,7 +198,7 @@ test("Avatar late fallback mount failure restores old image and suppresses error
     true,
   );
 });
-test("Avatar themes and responsive selection retain zero and mounted media profile", async ({
+test("Avatar preserves zero sizes and updates responsive selection when theme breakpoints change", async ({
   page,
 }) => {
   const errors = await open(page);
@@ -220,6 +220,13 @@ test("Avatar themes and responsive selection retain zero and mounted media profi
   await page.setViewportSize({ width: 1000, height: 900 });
   await expect(node(page, "avatar-responsive")).toHaveCSS("width", "64px");
   await expect(node(page, "avatar-responsive-zero")).toHaveCSS("width", "32px");
+  const responsive = node(page, "avatar-theme-responsive");
+  await expect(responsive).toHaveCSS("width", "64px");
+  await node(page, "avatar-theme-breakpoint").click();
+  await expect(responsive).toHaveCSS("width", "40px");
+  await expect(node(page, "avatar-responsive")).toHaveCSS("width", "64px");
+  await node(page, "avatar-theme-default").click();
+  await expect(responsive).toHaveCSS("width", "64px");
   expect(errors).toEqual([]);
 });
 
