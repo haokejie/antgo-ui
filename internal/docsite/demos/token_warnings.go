@@ -52,7 +52,7 @@ func TokenWarningTheme(mode string) theme.Config {
 		l = theme.Token{"colorBgBody": "", "colorBgHeader": "", "colorBgTrigger": ""}
 		s = theme.Token{"color": "", "colorGradientEnd": ""}
 	}
-	return theme.Config{Components: map[string]theme.Component{"Layout": {Token: l}, "Skeleton": {Token: s}}}
+	return theme.Config{Algorithm: []theme.Algorithm{theme.DefaultAlgorithm}, Components: map[string]theme.Component{"Layout": {Token: l}, "Skeleton": {Token: s}}}
 }
 func TokenWarningRegion(mode string) templ.Component {
 	switch mode {

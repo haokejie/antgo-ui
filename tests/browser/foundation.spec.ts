@@ -190,7 +190,8 @@ test("component catalog links, local filtering and dark mode preserve the select
   expect(href).toBe("/components/slider?example=slider-basic");
   if (!href) throw Error("missing preview URL");
   await page.goto(href);
-  await page.getByRole("link", { name: "切换到深色模式" }).click();
+  await page.getByRole("button", { name: "切换到深色模式" }).click();
+  await expect(page).toHaveURL(href);
   await expect(page.locator(".docsite")).toHaveClass(/dark/);
   await expect(page.locator(".demo-stage")).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("color", "rgb(240, 245, 255)");
@@ -227,4 +228,43 @@ test("mobile navigation and conformance filters use the same coverage catalog", 
   await expect(rows).toHaveCount(0);
   await expect(page.locator(".no-results")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("site theme follows the system until a manual choice, including on new pages", async ({
+  page,
+  context,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/?csp=strict");
+  await expect(page.locator(".home")).toHaveClass(/dark/);
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  await expect(page.locator("body")).toHaveCSS("--ant-color-bg-container", "#141414");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator(".home")).toHaveClass("home");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  expect((await context.cookies()).find((cookie) => cookie.name === "antgo_theme")).toBeUndefined();
+
+  await page.getByRole("button", { name: "切换到深色模式" }).click();
+  await expect(page.locator(".home")).toHaveClass(/dark/);
+  await expect(page).toHaveURL("/?csp=strict");
+  const saved = (await context.cookies()).find((cookie) => cookie.name === "antgo_theme");
+  expect(saved).toMatchObject({ value: "dark", path: "/", sameSite: "Lax" });
+  expect(saved?.expires).toBeGreaterThan(Date.now() / 1000);
+  await expect(page.locator('a[href*="theme="]')).toHaveCount(0);
+
+  const tab = await context.newPage();
+  await tab.emulateMedia({ colorScheme: "light" });
+  await tab.goto("/themes/css-vars?theme=light&csp=strict#examples");
+  await expect(tab).toHaveURL("/themes/css-vars?csp=strict#examples");
+  await expect(tab.locator(".docsite")).toHaveClass(/dark/);
+  await expect(tab.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  await expect(tab.locator('a[href*="theme="]')).toHaveCount(0);
+  await tab.getByRole("button", { name: "切换到浅色模式" }).click();
+  await expect(tab.locator(".docsite")).toHaveClass("docsite");
+  await expect(tab).toHaveURL("/themes/css-vars?csp=strict#examples");
+  await tab.emulateMedia({ colorScheme: "dark" });
+  await tab.reload();
+  await expect(tab.locator(".docsite")).toHaveClass("docsite");
+  await expect(tab.locator("body")).toHaveCSS("--ant-color-bg-container", "#ffffff");
+  await tab.close();
 });

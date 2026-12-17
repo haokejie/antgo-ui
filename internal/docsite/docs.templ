@@ -2,9 +2,14 @@ package docsite
 
 import "fmt"
 import "github.com/haokejie/antgo-ui/internal/docsite/demos"
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/button"
+import "github.com/haokejie/antgo-ui/config"
+import "github.com/haokejie/antgo-ui/event"
+import "github.com/haokejie/antgo-ui/theme"
 
-templ docsHead(nonce string) {
-	@siteHead(nonce)
+templ docsHead(nonce string, nav siteNav) {
+	@siteHead(nonce, nav)
 	<link rel="stylesheet" href="/static/docs.css"/>
 	<link rel="stylesheet" href="/static/docs/layout.css"/>
 	<script defer src="/static/docs/layout.js" if nonce != "" {
@@ -194,6 +199,22 @@ templ gallery(d documentNav, scenarios []demos.Scenario) {
 					}
 				</div>
 			</section>
+		}
+	</div>
+}
+
+templ previewThemes() {
+	<div class="theme-preview" role="group" aria-label="预览示例主题">
+		<span>示例主题</span>
+		for _, choice := range []struct {
+			Label string
+			Algorithm theme.Algorithm
+		}{{"默认", theme.DefaultAlgorithm}, {"暗色", theme.DarkAlgorithm}, {"紧凑", theme.CompactAlgorithm}} {
+			@button.New(button.Props{
+				Type: button.Link,
+				Size: button.Small,
+				OnClick: event.Do[button.Click](config.SetTheme(config.RootScope, theme.Config{Algorithm: []theme.Algorithm{choice.Algorithm}})),
+			}, antgo.Text(choice.Label))
 		}
 	</div>
 }

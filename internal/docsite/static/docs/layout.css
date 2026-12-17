@@ -115,6 +115,20 @@
 .demo-index:not([open]) + a { margin-top: 4px; }
 #docs-outline .demo-index a { padding-left: 26px; font-size: 12.5px; }
 #docs-outline .demo-index a:hover { color: var(--accent); }
+.theme-preview { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.root-config-docs { background: var(--ant-color-bg-container); }
+.root-config-docs .content {
+  --ink: var(--ant-color-text);
+  --secondary: var(--ant-color-text-secondary);
+  --accent: var(--ant-color-link);
+  --muted: var(--ant-color-text-secondary);
+  --content-ink: var(--ant-color-text);
+  --surface: var(--ant-color-bg-container);
+  --doc-border: var(--ant-color-border-secondary);
+  --code: var(--ant-color-fill-alter);
+  color: var(--ink);
+  background: var(--surface);
+}
 .content { min-width: 0; padding: 36px var(--gutter) 0; }
 .doc-trail, .breadcrumb, .package-tools, .site-footer, .site-footer a {
   display: flex;
@@ -228,6 +242,10 @@
   gap: 12px;
   padding: 32px 24px;
   min-height: 142px;
+}
+.demo-stage :where(form, [data-antgo-region]), .demo-stage > [data-antgo-component="element"] {
+  min-width: 0;
+  max-width: 100%;
 }
 .demo-description { border-top: 1px solid var(--doc-border); padding: 0 22px 18px; }
 .demo-description h3 {
@@ -350,12 +368,12 @@
   .sidebar a { padding-inline: 12px; }
   .catalog-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
   .catalog-grid a div { padding-inline: 12px; }
+  .demo-grid { grid-template-columns: minmax(0,1fr); }
   .demo-stage { padding: 28px 18px; }
 }
 @media (max-width: 1090px) {
   .site-shell { grid-template-columns: 216px minmax(0,1fr); }
   #docs-outline { display: none; }
-  .demo-grid { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 1000px) {
   .catalog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

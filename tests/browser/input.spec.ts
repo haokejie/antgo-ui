@@ -1,10 +1,10 @@
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
 
-async function open(page: Page, query = "") {
+async function open(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => recordConsoleError(message, errors));
-  const response = await page.goto(`/components/input?csp=strict${query}`);
+  const response = await page.goto("/components/input?csp=strict");
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await expect(page.locator("h1")).toHaveText("Input 输入框");
@@ -369,7 +369,9 @@ for (const mutation of [
 test.describe("Input mobile touch", { tag: "@chromium-only" }, () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   test("dark documentation fits the viewport and real tap clears count input", async ({ page }) => {
-    const errors = await open(page, "&theme=dark");
+    await page.emulateMedia({ colorScheme: "dark" });
+    const errors = await open(page);
+    await expect(page.locator(".docsite")).toHaveClass(/dark/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       390,
     );

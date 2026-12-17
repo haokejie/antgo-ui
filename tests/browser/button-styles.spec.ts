@@ -269,6 +269,21 @@ for (const mode of ["dark", "compact", "dark-compact", "custom", "rtl"]) {
   });
 }
 
+test("custom Button palette keeps its light surface inside a dark document", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  const errors = await open(page);
+  await expect(page.locator(".docsite")).toHaveClass(/dark/);
+  await expect(page.locator("#button-appearance-panel-custom")).toHaveCSS(
+    "background-color",
+    "rgb(255, 255, 255)",
+  );
+  await expect(page.locator("#theme77-custom-default-filled")).toHaveCSS(
+    "color",
+    "rgb(74, 54, 16)",
+  );
+  expect(errors).toEqual([]);
+});
+
 test("Button reduced-motion rules apply equally to root and its pseudo elements", async ({
   page,
   context,

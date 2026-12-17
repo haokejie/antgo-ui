@@ -48,7 +48,7 @@ func ButtonAppearance() []Scenario {
 		case "dark-compact":
 			settings.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm, theme.CompactAlgorithm}}
 		case "custom":
-			settings.Theme = &theme.Config{Token: theme.Token{"colorPrimary": "#8752b8", "controlHeight": 36}, Components: map[string]theme.Component{"Button": {Token: theme.Token{"defaultBg": "#fff9e6", "defaultColor": "#4a3610", "defaultHoverBg": "#fff1bd", "borderColorDisabled": "#93866c", "onlyIconSize": 20, "onlyIconSizeSM": 18, "onlyIconSizeLG": 24, "paddingInline": 20, "iconGap": 12}}}}
+			settings.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.DefaultAlgorithm}, Token: theme.Token{"colorPrimary": "#8752b8", "controlHeight": 36}, Components: map[string]theme.Component{"Button": {Token: theme.Token{"defaultBg": "#fff9e6", "defaultColor": "#4a3610", "defaultHoverBg": "#fff1bd", "borderColorDisabled": "#93866c", "onlyIconSize": 20, "onlyIconSizeSM": 18, "onlyIconSizeLG": 24, "paddingInline": 20, "iconGap": 12}}}}
 		case "rtl":
 			settings.Direction = config.RTL
 		}

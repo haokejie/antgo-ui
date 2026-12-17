@@ -1964,6 +1964,20 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				http.NotFound(w, r)
 				return
 			}
+			query := r.URL.Query()
+			if query.Has("theme") {
+				// Keep bookmarks and shared demo links usable without changing the visitor's preference.
+				query.Del("theme")
+				target := route
+				if len(query) != 0 {
+					target += "?" + query.Encode()
+				}
+				http.Redirect(w, r, target, http.StatusFound)
+				return
+			}
+			w.Header().Set("Accept-CH", colorSchemeHint)
+			w.Header().Set("Vary", "Cookie, "+colorSchemeHint)
+			w.Header().Set("Cache-Control", "private, no-cache")
 			title := map[string]string{"/": "概览", overviewRoute: "组件总览", "/getting-started": "快速开始", "/components/button": "Button 按钮", "/runtime": "状态与事件", "/regions": "局部更新", "/themes": "主题与配置", "/themes/region": "主题与区域更新", "/conformance": "兼容性覆盖"}[route]
 			var scenarios []demos.Scenario
 			if route == "/components/button" {
@@ -3326,31 +3340,14 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				scenarios = append(scenarios, demos.InputEvents(domInput.Binding(), enterInput.Binding(), methodsRefresh.Binding()), demos.InputCounts(countChanged.Binding(), countRefresh.Binding()), demos.InputSearches(searchInput.Binding(), searchChanged.Binding(), searchCleared.Binding(), searchEntered.Binding(), searchRefresh.Binding()), demos.InputSearchConfiguration(searchInput.Binding()), demos.InputSearchClones(searchClones), demos.InputPasswords(passwords), demos.InputTextAreas(textAreas), demos.InputOTPs(otps))
 			}
 			pageConfig := config.Props{Locale: locale.ZhCN()}
-			if route == "/configuration/variants" || route == "/components/input" {
-				switch r.URL.Query().Get("theme") {
-				case "dark":
-					pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}}
-				case "compact":
-					pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.CompactAlgorithm}}
-				}
-			}
-
 			if route == "/configuration/components" {
 				title = "根组件配置"
 				scenarios = demos.RootConfiguration(rootConfigUpdate.Binding())
 				pageConfig = demos.RootComponentConfig()
 				pageConfig.Locale = locale.ZhCN()
-				switch r.URL.Query().Get("theme") {
-				case "dark":
-					pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}}
-				case "compact":
-					pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.CompactAlgorithm}}
-				}
 			}
-			query := r.URL.Query()
 			selected := query.Get("example")
-			// Changing the documentation theme must not change the examples on the page.
-			ordinary := len(query) == 0 || (len(query) == 1 && query.Has("theme"))
+			ordinary := len(query) == 0
 			if scene, ok := capabilityScenarios[route]; ok {
 				if r.URL.Query().Get("capabilities") == "1" {
 					scenarios = []demos.Scenario{scene}
@@ -3383,14 +3380,14 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 				w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'nonce-"+nonce+"' 'strict-dynamic'; style-src 'self' 'nonce-"+nonce+"'; style-src-attr 'none'; connect-src 'self'; img-src "+imageSources+"; base-uri 'self'")
 			}
-			nav := navigation(r.URL)
+			nav := navigation(r)
 			if nav.Dark && pageConfig.Theme == nil {
 				pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}}
 			}
-			pageProps := antgo.PageProps{Title: title + " · AntGo UI", Lang: "zh-CN", Head: docsHead(nonce), Nonce: nonce, Config: pageConfig}
+			pageProps := antgo.PageProps{Title: title + " · AntGo UI", Lang: "zh-CN", Head: docsHead(nonce, nav), Nonce: nonce, Config: pageConfig}
 			var pageBody templ.Component
 			if route == "/" {
-				pageProps.Head = homeHead(nonce)
+				pageProps.Head = homeHead(nonce, nav)
 				pageBody = homePage(nav)
 			} else {
 				pageBody = layout(documentation(nav), title, c, scenarios)
@@ -3496,6 +3493,11 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				pageProps.Config = config.Props{}
 			}
 			// Independent audit geometry has no documentation layout/scroll ancestors.
+			if route == "/components/transfer" && query.Get("audit") == "transfer" {
+				pageBody = scenarios[0].Content
+				pageProps.Head = nil
+				pageProps.Config.Theme = nil
+			}
 			if route == "/components/tabs" && r.URL.Query().Get("audit") != "" {
 				pageBody = demos.TabsNativeAudit(r.URL.Query().Get("audit"))
 				pageProps.Head = nil

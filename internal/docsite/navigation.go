@@ -1,6 +1,7 @@
 package docsite
 
 import (
+	"net/http"
 	"net/url"
 	"strings"
 )
@@ -9,30 +10,41 @@ const repositoryURL = "https://github.com/haokejie/antgo-ui"
 
 var releases = []string{"v0.0.4", "v0.0.3", "v0.0.2", "v0.0.1"}
 
+const colorSchemeHint = "Sec-CH-Prefers-Color-Scheme"
+
 type siteNav struct {
-	Route, Section, ThemeURL string
-	Dark                     bool
+	Route, Section string
+	Dark           bool
 }
 
-func navigation(location *url.URL) siteNav {
-	q := location.Query()
-	nav := siteNav{Route: location.Path, Dark: q.Get("theme") == "dark"}
+// A manual choice wins. Browsers without client hints report their system
+// preference in a session cookie when it differs from the rendered page.
+func siteDark(r *http.Request) bool {
+	if c, err := r.Cookie("antgo_theme"); err == nil && (c.Value == "dark" || c.Value == "light") {
+		return c.Value == "dark"
+	}
+	switch r.Header.Get(colorSchemeHint) {
+	case "dark", `"dark"`:
+		return true
+	case "light", `"light"`:
+		return false
+	}
+	c, err := r.Cookie("antgo_system_theme")
+	return err == nil && c.Value == "dark"
+}
+
+func navigation(r *http.Request) siteNav {
+	nav := siteNav{Route: r.URL.Path, Dark: siteDark(r)}
 	switch {
-	case location.Path == "/":
+	case nav.Route == "/":
 		nav.Section = "首页"
-	case location.Path == "/conformance":
+	case nav.Route == "/conformance":
 		nav.Section = "兼容性"
-	case strings.HasPrefix(location.Path, "/components/"):
+	case strings.HasPrefix(nav.Route, "/components/"):
 		nav.Section = "组件"
 	default:
 		nav.Section = "开发文档"
 	}
-	if nav.Dark {
-		q.Del("theme")
-	} else {
-		q.Set("theme", "dark")
-	}
-	nav.ThemeURL = (&url.URL{Path: location.Path, RawQuery: q.Encode()}).String()
 	return nav
 }
 
@@ -88,9 +100,5 @@ func documentation(nav siteNav) documentNav {
 }
 
 func (d documentNav) exampleURL(id string) string {
-	values := url.Values{"example": {id}}
-	if d.Dark {
-		values.Set("theme", "dark")
-	}
-	return d.Route + "?" + values.Encode()
+	return d.Route + "?example=" + url.QueryEscape(id)
 }

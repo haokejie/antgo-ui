@@ -135,7 +135,7 @@ func QueryAndEdit(mux *http.ServeMux, app *antgo.App) (Scenario, error) {
 		return Scenario{}, err
 	}
 	mux.Handle(refresh.Path(), app.EventHandler(refresh))
-	dayField := datepicker.Props{ID: "cap-project-date", Now: now, Format: []any{"YYYY-MM-DD", "YYYY/M/D"}, Components: datepicker.Components{Input: demoNative("input", "date-input")}, Presets: []datepicker.Preset{{Label: content.Text("今天"), Value: datepicker.PresetDays(0)}, {Label: content.Text("明天"), Value: datepicker.PresetDays(1)}}}
+	dayField := datepicker.Props{ID: "cap-project-date", Now: now, ShowNow: option.Some(false), Format: []any{"YYYY-MM-DD", "YYYY/M/D"}, Components: datepicker.Components{Input: demoNative("input", "date-input")}, Presets: []datepicker.Preset{{Label: content.Text("今天"), Value: datepicker.PresetDays(0)}, {Label: content.Text("明天"), Value: datepicker.PresetDays(1)}}}
 	return Scenario{ID: "capability-query-edit", Title: "查询并编辑项目", Description: "用状态与日期查询项目，调整窗口宽度查看负责人列。展开项目后可编辑备注。", Wide: true, Content: antgo.Group(
 		element.HTML("div")(templ.Attributes{"id": "cap-list-popups"}, nil),
 		form.New(form.Props[projectQuery]{ID: "cap-project-query", Layout: "inline", OnFinish: query.Binding()},
@@ -197,7 +197,7 @@ func BookingCapabilities(mux *http.ServeMux, app *antgo.App) (Scenario, error) {
 	makeForm := func(extended bool) templ.Component {
 		fields := []form.FieldData{{Name: form.Path("code"), Value: option.Some[any]("BK-01")}}
 		children := []templ.Component{
-			form.Item(form.ItemProps{Name: form.Path("code"), LabelContent: label, ExtraContent: content.View(element.HTML("small")(nil, antgo.Text("填写班次对应的编号"))), Rules: []form.Rule{{Required: option.Some(true)}, {Validator: validate.Binding()}}}, form.CustomControl[string](form.CustomControlProps{ID: "cap-booking-code", Attrs: templ.Attributes{"class": "ant-input", "type": "text"}, GetValueFromEvent: expr.Call("upper", expr.Get(expr.Value(), expr.Literal("value"))), GetValueProps: expr.Object(map[string]expr.Expression{"value": expr.Value()})})),
+			form.Item(form.ItemProps{Name: form.Path("code"), LabelContent: label, ExtraContent: content.View(element.HTML("small")(nil, antgo.Text("填写班次对应的编号"))), Rules: []form.Rule{{Required: option.Some(true)}, {Validator: validate.Binding()}}}, form.CustomControl[string](form.CustomControlProps{ID: "cap-booking-code", Attrs: templ.Attributes{"class": "demo-native-control", "type": "text"}, GetValueFromEvent: expr.Call("upper", expr.Get(expr.Value(), expr.Literal("value"))), GetValueProps: expr.Object(map[string]expr.Expression{"value": expr.Value()})})),
 			form.Item(form.ItemProps{Name: form.Path("times"), Label: "时段", HelpContent: content.View(element.HTML("strong")(templ.Attributes{"data-demo-native": "time-help"}, antgo.Text("可以添加多个时段")))}, timepicker.Multiple(timepicker.MultipleProps{MultipleProps: datepicker.MultipleProps{ID: "cap-booking-time", Now: clock, Format: "HH:mm", NeedConfirm: option.Some(true)}, Time: timepicker.TimeOptions{MinuteStep: option.Some(15)}})),
 		}
 		if extended {
@@ -210,7 +210,7 @@ func BookingCapabilities(mux *http.ServeMux, app *antgo.App) (Scenario, error) {
 			button.New(button.Props{ID: "cap-booking-submit", HTMLType: button.Submit}, antgo.Text("提交预约")),
 			button.New(button.Props{ID: "cap-booking-reset", HTMLType: button.Reset}, antgo.Text("重置预约")),
 		)
-		return form.New(form.Props[booking]{Ref: ref, Layout: "vertical", Fields: fields, OnFinish: submit.Binding()}, children...)
+		return form.New(form.Props[booking]{Ref: ref, Class: "docs-form", Layout: "vertical", Fields: fields, OnFinish: submit.Binding()}, children...)
 	}
 	const region = "cap-booking-region"
 	load, err := event.NewEndpoint("/events/capabilities/booking/template", func(context.Context, button.Click) (event.Result, error) {
@@ -258,14 +258,14 @@ func TransferCapabilities(mux *http.ServeMux, app *antgo.App) (Scenario, error) 
 				parts = append(parts, button.New(button.Props{ID: "cap-custom-" + string(info.Side) + "-" + key, OnClick: event.Do[button.Click](info.Select(key, true))}, antgo.Text(item.Title)))
 			}
 			parts = append(parts, element.HTML("output")(nil, antgo.Text(fmt.Sprintf("选择了 %d 项", len(info.SelectedKeys)))))
-			return content.View(antgo.Group(parts...)), nil
+			return content.View(element.HTML("div")(templ.Attributes{"class": "transfer-demo-actions"}, antgo.Group(parts...))), nil
 		},
 	})
 	if err != nil {
 		return Scenario{}, err
 	}
 	mux.Handle(list.Path(), app.EventHandler(list))
-	return Scenario{ID: "capability-transfer", Title: "实时 Go 页脚与自定义列表", Description: "翻页、搜索或选择项目时，页脚、全选标签和自定义列表会读取当前数据。", Wide: true, Content: antgo.Group(r.Transfer(), list.Transfer())}, nil
+	return Scenario{ID: "capability-transfer", Title: "实时 Go 页脚与自定义列表", Description: "翻页、搜索或选择项目时，页脚、全选标签和自定义列表会读取当前数据。窄屏可在双栏区域横向滚动。", Wide: true, Content: antgo.Group(transferViewport("cap-transfer", r.Transfer()), transferViewport("cap-transfer-list", list.Transfer()))}, nil
 }
 
 func ImageCapabilities(mux *http.ServeMux, app *antgo.App) (Scenario, error) {
@@ -303,7 +303,7 @@ func PopupCapabilities() Scenario {
 	return Scenario{ID: "capability-popups", Title: "局部主题与统一弹层容器", Description: "Select、Tooltip、Modal、Drawer 和 Notification 使用同一作用域，空结果由 ConfigProvider 提供。", Wide: true, Content: antgo.Group(
 		element.HTML("div")(templ.Attributes{"id": hostID}, nil),
 		config.Provider(config.Props{ID: "cap-popup-theme", PopupContainer: hostID, Virtual: option.Some(false), RenderEmpty: map[string]content.Node{"Select": content.Text("这个范围没有选项")}, Theme: &theme.Config{Hashed: option.Some(false), ZeroRuntime: option.Some(true), Token: theme.Token{"colorPrimary": "#7053c2", "motion": false}}},
-			selectbox.Styles(), tooltip.Styles(), modal.Styles(), drawer.Styles(), notification.Styles(),
+			button.Styles(), selectbox.Styles(), tooltip.Styles(), modal.Styles(), drawer.Styles(), notification.Styles(),
 			controls("cap-popup-runtime", "启用运行时主题样式", config.SetTheme("cap-popup-theme", theme.Config{Hashed: option.Some(true), ZeroRuntime: option.Some(false), Token: theme.Token{"colorPrimary": "#26765e", "motion": false}})),
 			selectbox.New(selectbox.Props[string]{ID: "cap-overlay-select", Placeholder: "查看空选项"}),
 			tooltip.New(tooltip.Props{ID: "cap-overlay-tooltip", Title: content.Text("此提示使用局部主题")}, antgo.Text("查看提示")),

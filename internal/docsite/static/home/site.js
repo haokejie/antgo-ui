@@ -9,16 +9,6 @@
   const menu = document.querySelector(".mobile-menu");
   const nav = document.querySelector("#home-nav");
 
-  if (document.querySelector(".home.dark, .docsite.dark")) {
-    for (const link of document.querySelectorAll(
-      ".masthead nav a,.actions a,.section-heading a,.caption,.brand,.sidebar a,.breadcrumb a,.doc-pager a,.site-footer a,.catalog-grid a,.mobile-bar a,.guide-next a,#directory a",
-    )) {
-      const target = new URL(link.href);
-      if (target.origin !== location.origin) continue;
-      target.searchParams.set("theme", "dark");
-      link.href = target.href;
-    }
-  }
   function toggleMenu(open) {
     menu.setAttribute("aria-expanded", String(open));
     nav.classList.toggle("expanded", open);

@@ -70,7 +70,7 @@
 #space-compact-demo .demo-stage,#space-addon-demo .demo-stage,#space-region-demo .demo-stage{align-items:flex-start;gap:20px;flex-wrap:wrap}
 #compact-regions{gap:8px;flex-wrap:wrap}#space-region-editor,#space-theme-panel{width:100%}
 .space-host{width:100%;font-family:"Courier New",monospace;font-size:27px;line-height:45px;color:#234;box-sizing:content-box}.space-presence{display:flex;flex-wrap:wrap;gap:28px;width:100%}
-#space-addon-audit{width:100%}#space-addon-audit summary{cursor:pointer;color:#0958d9;padding:8px 0}.space-audit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.space-audit-cell{min-width:0}.space-audit-cell>p{font-size:11px;overflow-wrap:anywhere}.space-audit-cell [data-antgo-space-kind="compact"]{width:100%}.space-audit-cell [data-antgo-component="input"]{min-width:0;flex:1}
+#space-addon-audit{width:100%}#space-addon-audit summary{cursor:pointer;color:var(--ant-color-link);padding:8px 0}.space-audit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.space-audit-cell{min-width:0}.space-audit-cell>p{font-size:11px;overflow-wrap:anywhere}.space-audit-cell [data-antgo-space-kind="compact"]{width:100%}.space-audit-cell [data-antgo-component="input"]{min-width:0;flex:1}
 #space-theme-panel [data-antgo-space-kind="compact"]{width:100%}#space-themed-controls [data-antgo-component="input"]{flex:1}
 
 .skeleton-host{width:100%;line-height:normal}.skeleton-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:24px}.skeleton-element-list{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.skeleton-blocks{display:grid;gap:16px;width:min(320px,100%)}.skeleton-typography-host{width:100%;font-family:Courier New,monospace;font-size:27px;line-height:2;color:rgb(1,2,3)}.skeleton-audit-grid{display:grid;gap:20px;margin-top:20px;overflow:auto;max-height:600px}.skeleton-audit-cell{width:400px;line-height:normal;color:#000}.skeleton-audit-label{display:block;font:11px monospace;color:#8c8c8c;margin-bottom:8px}
@@ -101,7 +101,7 @@
 .radio-demo-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;min-width:0}.radio-demo-row>[data-antgo-radio-kind="group"]{max-width:100%}
 .radio-audit-scroll{max-width:100%;overflow:auto}.radio-audit-host{width:600px;font:27px/2 "Courier New",monospace;color:rgb(1,2,3)}
 
-.spin-demo-list{display:flex;flex-wrap:wrap;gap:20px;align-items:center;width:100%}.spin-demo-list>[data-antgo-component="spin"]:has(>[data-antgo-spin-container]){width:100%}.spin-demo-card{padding:24px;min-height:96px;box-sizing:border-box;border:1px solid #d9d9d9;border-radius:6px;background:#fafafa}.spin-demo-list>[data-antgo-region]{width:100%}
+.spin-demo-list{display:flex;flex-wrap:wrap;gap:20px;align-items:center;width:100%}.spin-demo-list>[data-antgo-component="spin"]:has(>[data-antgo-spin-container]){width:100%}.spin-demo-card{padding:24px;min-height:96px;box-sizing:border-box;border:1px solid var(--ant-color-border);border-radius:6px;background:var(--ant-color-fill-alter);color:var(--ant-color-text)}.spin-demo-list>[data-antgo-region]{width:100%}
 
 #spin-audit-host{width:600px;font-family:Courier New;font-size:27px;line-height:2;color:rgb(1,2,3)}#spin-audit-host #child{width:240px;height:72px}
 
@@ -183,7 +183,7 @@ body:has(#tooltip-audit-demo){--native-color:#246810}
 
 #table-sticky-window,#table-sticky-content{overflow:clip}
 
-#pagination-size select[data-antgo-pagination-size-input] {
+.demo-stage select[data-antgo-pagination-size-input] {
   height:var(--ant-control-height);
   padding-inline:var(--ant-padding-xs);
   color:var(--ant-color-text);
@@ -192,7 +192,7 @@ body:has(#tooltip-audit-demo){--native-color:#246810}
   border-radius:var(--ant-border-radius);
   font:inherit;
 }
-#pagination-size select:disabled { color:var(--ant-color-text-disabled);background-color:var(--ant-color-bg-container-disabled); }
+.demo-stage select[data-antgo-pagination-size-input]:disabled { color:var(--ant-color-text-disabled);background-color:var(--ant-color-bg-container-disabled); }
 @media (max-width: 575px) {
   #pagination-size .ant-pagination {flex-wrap:wrap;row-gap:8px}
   #pagination-size .ant-pagination-options {display:block;flex:0 0 100%;min-width:0;max-width:100%;margin:0;text-align:start;white-space:normal}
@@ -212,3 +212,38 @@ body:has(#tooltip-audit-demo){--native-color:#246810}
 }
 #carousel-grid [data-antgo-carousel-custom-arrow][aria-disabled=true] { opacity:.4; }
 #carousel-grid [data-antgo-carousel-custom-arrow]:focus-visible { outline:2px solid var(--ant-color-text-light-solid); }
+
+/* Native controls keep the DOM and value mappings demonstrated by Form. */
+.demo-native-control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ant-control-height);
+  color: var(--ant-color-text);
+  background: var(--ant-color-bg-container);
+  border: var(--ant-line-width) solid var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  padding: var(--ant-padding-xxs) var(--ant-padding-sm);
+  font: inherit;
+}
+.demo-native-control:hover { border-color: var(--ant-color-primary-hover); }
+.demo-native-control:focus { outline: 2px solid var(--ant-color-primary-border); border-color: var(--ant-color-primary); }
+.demo-native-control[aria-invalid=true] { border-color: var(--ant-color-error); }
+#cap-booking-region, #cap-project-table-region { width: 100%; }
+.transfer-demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ant-margin-xs); padding: var(--ant-padding-xs); }
+@media (max-width: 390px) {
+  :is(#space-compact-nested-demo, #space-addon-demo, #select-integration-compact, #table-content) .demo-stage,
+  .demo-stage:has(> [data-antgo-component="pagination"]) { overflow-x: auto; }
+}
+:is(#workflow-form,#cap-booking) > button + button { margin-inline-start: var(--ant-margin-xs); }
+
+.demo-local-surface {
+  box-sizing: border-box;
+  padding: var(--ant-padding);
+  background: var(--ant-color-bg-container);
+  color: var(--ant-color-text);
+  border-radius: var(--ant-border-radius-lg);
+}
+.dark :is(.flex-inheritance-host,.space-host,.grid-typography,.grid-audit-cell,.skeleton-typography-host) {
+  color: var(--ant-color-text);
+}

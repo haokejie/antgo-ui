@@ -129,9 +129,9 @@ func gridPortalStyles(updateA, updateNone event.Binding[input.Change]) templ.Com
 		if cell == "none" {
 			update = updateNone
 		}
-		return popover.New(popover.Props{ID: "grid-portal-" + cell, Trigger: []string{"click"}, PopupContainer: "grid-portal-host", RenderTrigger: element.HTML("button"), TriggerAttrs: templ.Attributes{"type": "button"}, Title: content.Text("逻辑 Row 上下文"), Content: content.View(antgo.Group(input.New(input.Props{ID: "grid-portal-editor-" + cell, DefaultValue: option.Some("initial"), OnChange: update, Attrs: templ.Attributes{"aria-label": "portal mode " + cell}}), antgo.Region("grid-portal-region-"+cell, GridPortalRegion("initial", cell))))}, antgo.Text("打开 "+cell))
+		return popoverTrigger("grid-portal-"+cell, "打开 "+cell, popover.Props{Trigger: []string{"click"}, PopupContainer: "grid-portal-host", Styles: semantic.Styles{"content": {"width": "min(320px, 80vw)"}}, Title: content.Text("逻辑 Row 上下文"), Content: content.View(antgo.Group(input.New(input.Props{ID: "grid-portal-editor-" + cell, DefaultValue: option.Some("initial"), OnChange: update, Attrs: templ.Attributes{"aria-label": "portal mode " + cell}}), antgo.Region("grid-portal-region-"+cell, GridPortalRegion("initial", cell))))})
 	}
-	return gridStack(grid.Row(grid.RowProps{ID: "grid-portal-row-a", Gutter: 16}, popup("a")), popup("none"), grid.Row(grid.RowProps{ID: "grid-portal-row-b", Gutter: 40}, element.HTML("div")(templ.Attributes{"id": "grid-portal-host", "class": "grid-portal-host"}, templ.NopComponent)))
+	return gridSurface(gridStack(grid.Row(grid.RowProps{ID: "grid-portal-row-a", Gutter: 16}, popup("a")), popup("none"), grid.Row(grid.RowProps{ID: "grid-portal-row-b", Gutter: 40}, element.HTML("div")(templ.Attributes{"id": "grid-portal-host", "class": "grid-portal-host"}, templ.NopComponent))))
 }
 func gridEqualQueries() templ.Component {
 	return config.Provider(config.Props{ID: "grid-equal-scope", Theme: &theme.Config{Token: theme.Token{"screenSMMin": 575, "screenSM": 575, "screenSMMax": 575, "screenMDMin": 575, "screenMD": 575}}}, gridSurface(grid.Row(grid.RowProps{ID: "grid-equal-row", Gutter: grid.Responsive[any]{grid.XS: 8, grid.SM: 24}}, gridCell("grid-equal-col", "相等断点与 XS 同时匹配", grid.ColProps{PrefixCls: "equal-col", Span: 12}))))

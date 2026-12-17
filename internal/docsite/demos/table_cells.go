@@ -180,7 +180,7 @@ func TableCellScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) 
 		id := table.ContentRole(ctx).Owner + "-note-" + row.Key
 		return content.View(input.New(input.Props{ID: id, Key: key.String(id), Bind: state.Bind(state.New(id+"-model", row.Note)), Attrs: templ.Attributes{"aria-label": "成员备注 " + row.Key}, Style: semantic.Style{"width": "200px", "max-width": "100%"}})), nil
 	}
-	contentProps := table.Props[tableDemoRow]{ID: "table-cells-content-table", Key: key.String("table-cells-content-table"), RowKey: "key", DataSource: tableDemoRows()[:3], Columns: columns, Pagination: false, Bordered: true, Size: config.Small, OnRow: func(_ context.Context, row tableDemoRow, index int) (table.RowProps, error) {
+	contentProps := table.Props[tableDemoRow]{ID: "table-cells-content-table", Key: key.String("table-cells-content-table"), Scroll: &table.ScrollConfig{X: "max-content"}, RowKey: "key", DataSource: tableDemoRows()[:3], Columns: columns, Pagination: false, Bordered: true, Size: config.Small, OnRow: func(_ context.Context, row tableDemoRow, index int) (table.RowProps, error) {
 		return table.RowProps{Class: "table-cells-interactive-row", Attrs: templ.Attributes{"id": "table-cells-content-row-" + row.Key, "data-business-index": fmt.Sprint(index)}, OnClick: rowClick}, nil
 	}, Expandable: table.Expandable[tableDemoRow, string]{ExpandRowByClick: true, OnExpand: expanded.Binding(), ExpandedRowRender: func(_ context.Context, row tableDemoRow, _, _ int, _ bool) (content.Node, error) {
 		return content.Text(row.Name + " 的核对详情"), nil

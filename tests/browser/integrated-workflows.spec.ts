@@ -58,6 +58,7 @@ test("remote options keep the latest search and native fields submit through a F
   const tags = page.locator("#workflow-tags");
   await expect(notes).toHaveValue("第一行\n第二行");
   await expect(tags).toHaveValues(["release"]);
+  for (const field of [notes, tags]) await expect(field).toHaveCSS("border-radius", "6px");
   await expect(page.locator("#workflow-owner-root")).toContainText("Ada");
 
   const sent = pending(),
@@ -295,6 +296,17 @@ test("custom prefix ZeroRuntime styles follow token changes and live Hashed", as
   const flex = page.locator("#workflow-flex"),
     empty = page.locator("#workflow-empty"),
     skeleton = page.locator("#workflow-skeleton");
+  const panel = page.locator("#workflow-theme-panel");
+  const checkPanel = async (background: string) => {
+    await expect(panel).toHaveCSS("background-color", background);
+    for (const id of ["workflow-light", "workflow-dark"]) {
+      const button = panel.locator(`#${id}`);
+      await expect(button).toHaveClass(/work-btn/);
+      await expect(button).toHaveCSS("height", "32px");
+      await expect(button).toHaveCSS("border-radius", "6px");
+    }
+  };
+  await checkPanel("rgb(20, 20, 20)");
   await expect(flex).toHaveClass(/work-flex/);
   await expect(empty).toHaveClass(/work-empty/);
   await expect(skeleton).toHaveClass(/work-skeleton/);
@@ -309,9 +321,11 @@ test("custom prefix ZeroRuntime styles follow token changes and live Hashed", as
     await expect(component).toHaveAttribute("data-antgo-structural-hash", "");
   await page.locator("#workflow-light").click();
   await expect(flex).toHaveCSS("gap", "20px");
+  await checkPanel("rgb(255, 255, 255)");
   for (const component of [flex, empty, skeleton])
     await expect(component).toHaveAttribute("data-antgo-structural-hash", /^css-/);
   await page.locator("#workflow-dark").click();
+  await checkPanel("rgb(20, 20, 20)");
   await expect(flex).toHaveCSS("gap", "12px");
   expect(errors).toEqual([]);
 });

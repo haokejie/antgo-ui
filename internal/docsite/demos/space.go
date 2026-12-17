@@ -80,7 +80,8 @@ func spaceAddonAudit() templ.Component {
 			}
 		}
 		value := theme.Config{Algorithm: []theme.Algorithm{algorithm}, CSSVar: &theme.CSSVar{Prefix: option.Some("audit-" + string(algorithm)), Key: "addon-audit-" + string(algorithm)}}
-		panels = append(panels, config.Provider(config.Props{ID: "addon-audit-scope-" + string(algorithm), Theme: &value}, spaceAuditGrid(string(algorithm), antgo.Group(cells...))))
+		scope := "addon-audit-scope-" + string(algorithm)
+		panels = append(panels, config.Provider(config.Props{ID: scope, Theme: &value}, spaceAuditGrid(scope, string(algorithm), antgo.Group(cells...))))
 	}
 	return spaceAuditDetails(antgo.Group(panels...))
 }

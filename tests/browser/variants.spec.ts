@@ -23,13 +23,13 @@ const dynamic = JSON.parse(
     }[];
   }[];
 };
-async function open(page: Page, search = "") {
+async function open(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
-  const response = await page.goto(`/configuration/variants?csp=strict${search}`);
+  const response = await page.goto("/configuration/variants?csp=strict");
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await expect(page.locator("h1")).toHaveText("Variant 外观与继承");
@@ -473,10 +473,16 @@ test("native theme sequence keeps the local variant and the same focused Input d
 });
 
 test("Variant docs root dark surface keeps headings readable", async ({ page }) => {
-  const errors = await open(page, "&theme=dark");
+  await page.emulateMedia({ colorScheme: "dark" });
+  const errors = await open(page);
+  await expect(page.locator(".docsite")).toHaveClass(/dark/);
   await expect(page.locator(".variant-docs")).toHaveCSS("background-color", "rgb(20, 20, 20)");
   await expect(page.locator("h1")).toHaveCSS("color", "rgba(255, 255, 255, 0.85)");
-  await expect(page.locator("h2").first()).toHaveCSS("color", "rgba(255, 255, 255, 0.85)");
+  const headings = page.getByRole("main").getByRole("heading", { level: 2 });
+  await expect(headings).toHaveCount(3);
+  for (const heading of await headings.all()) {
+    await expect(heading).toHaveCSS("color", "rgba(255, 255, 255, 0.85)");
+  }
   await expect(page.locator("h1")).toBeInViewport();
   expect(errors).toEqual([]);
 });

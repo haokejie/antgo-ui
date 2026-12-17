@@ -319,7 +319,9 @@ test("Count actions remain usable with a real 390px touch viewport and dark styl
   try {
     const page = await context.newPage(),
       health = errors(page);
-    await open(page, "&theme=dark");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await open(page);
+    await expect(page.locator(".docsite")).toHaveClass(/dark/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
     await page.locator("#input-count-clip").tap();
     await page.locator("#input-count-clip").fill("ABCDEZ");

@@ -20,15 +20,12 @@ function healthy(log: Health) {
   expect(log.errors).toEqual([]);
   expect(log.pageErrors).toEqual([]);
 }
-async function navigate(page: Page, suffix = "") {
-  const response = await page.goto(url + suffix);
+async function open(page: Page) {
+  const log = watch(page);
+  const response = await page.goto(url);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
-}
-async function open(page: Page, suffix = "") {
-  const log = watch(page);
-  await navigate(page, suffix);
   return log;
 }
 async function wire(page: Page) {
@@ -352,10 +349,19 @@ function contrastOnOpaqueSurface(foreground: string, background: string) {
 }
 
 for (const theme of ["dark", "compact"] as const) {
-  test(`whole-page ${theme} query preserves root and local replacement contracts`, async ({
+  test(`page-local ${theme} preview preserves root and local replacement contracts`, async ({
     page,
   }) => {
-    const log = await open(page, `&theme=${theme}`);
+    const log = await open(page);
+    const choice = theme === "dark" ? "暗色" : "紧凑";
+    await page
+      .getByRole("group", { name: "预览示例主题" })
+      .getByRole("button", { name: choice })
+      .click();
+    await expect(page).toHaveURL(url);
+    expect(
+      (await page.context().cookies()).find((cookie) => cookie.name === "antgo_theme"),
+    ).toBeUndefined();
     const background = theme === "dark" ? "rgb(20, 20, 20)" : "rgb(255, 255, 255)";
     const foreground = theme === "dark" ? "rgba(255, 255, 255, 0.85)" : "rgba(0, 0, 0, 0.88)";
     await expect(page.locator(".root-config-docs")).toHaveCount(1);

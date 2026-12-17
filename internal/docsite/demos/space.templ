@@ -43,8 +43,8 @@ templ spacePresence(){
 templ spaceAuditCell(label string,body templ.Component){
  <div class="space-audit-cell"><p>{label}</p>@body</div>
 }
-templ spaceAuditGrid(title string,body templ.Component){
- <div class="space-audit"><h4>{title}</h4><div class="space-audit-grid">@body</div></div>
+templ spaceAuditGrid(scope, title string, body templ.Component) {
+ <div class="space-audit demo-local-surface" data-antgo-theme={ scope }><h4>{title}</h4><div class="space-audit-grid">@body</div></div>
 }
 templ spaceAuditDetails(body templ.Component){
  <details id="space-addon-audit"><summary>展开全部 144 个附加单元状态</summary>@body</details>

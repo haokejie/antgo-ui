@@ -84,6 +84,8 @@ test("custom input mappings and rich Form items work with asynchronous validatio
   await expect(page.locator('[data-demo-native="cascader-trigger"]')).toContainText("已折叠 2 项");
   const code = page.locator("#cap-booking-code");
   await expect(code).toHaveValue("BK-01");
+  await expect(code).toHaveCSS("height", "32px");
+  await expect(code).toHaveCSS("border-radius", "6px");
   await code.fill("reserved");
   await expect(code).toHaveValue("RESERVED");
   await expect(page.getByText("此编号已保留", { exact: true })).toBeVisible();
@@ -106,9 +108,31 @@ test("custom input mappings and rich Form items work with asynchronous validatio
   await page.locator("#cap-booking-load").click();
   await expect(code).toHaveValue("BK-02");
   await expect(page.locator("#cap-booking-note")).toHaveValue("预留讨论时间");
+  await expect(code).toHaveCSS("height", "32px");
   await expect(page.getByText("已载入预约模板", { exact: true })).toBeVisible();
   expect(collapsedQueries).toBeLessThanOrEqual(3);
   expect(errors).toEqual([]);
+});
+
+test("wide examples keep both sides reachable on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const component of ["transfer", "table"]) {
+    const errors = await open(page, `/components/${component}`);
+    const stage = page.locator(".demo-stage");
+    await expect(stage).toHaveCount(1);
+    expect(await stage.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+    if (component === "transfer") {
+      const viewport = page.locator("#cap-transfer-viewport");
+      await expect(viewport).toHaveCSS("overflow-x", "auto");
+      await viewport.evaluate((node) => {
+        node.scrollLeft = node.scrollWidth;
+      });
+      await expect(
+        page.locator('#cap-transfer [data-antgo-transfer-section="target"]'),
+      ).toBeInViewport();
+    }
+    expect(errors).toEqual([]);
+  }
 });
 
 test("Transfer re-renders Go content after page, search and selection changes", async ({
@@ -200,6 +224,17 @@ test("Provider shares popup placement and styles across an open ShadowRoot", asy
   });
   const host = page.locator("#cap-popup-shadow #cap-popup-host");
   const select = page.locator("#cap-overlay-select");
+  const expectButtonStyles = async () => {
+    const buttons = page.locator(
+      '#capability-popups .demo-stage > [data-antgo-component="button"]',
+    );
+    await expect(buttons).toHaveCount(4);
+    for (const button of await buttons.all()) {
+      await expect(button).toHaveCSS("height", "32px");
+      await expect(button).toHaveCSS("border-radius", "6px");
+    }
+  };
+  await expectButtonStyles();
   await select.click();
   const popup = host.locator("[data-antgo-select-popup]");
   await expect(popup).toContainText("这个范围没有选项");
@@ -208,6 +243,7 @@ test("Provider shares popup placement and styles across an open ShadowRoot", asy
   await expect(popup).not.toHaveClass(hashClass);
   await select.press("Escape");
   await page.locator("#cap-popup-runtime").click();
+  await expectButtonStyles();
   await select.click();
   await expect(popup).toHaveClass(hashClass);
   await select.press("Escape");

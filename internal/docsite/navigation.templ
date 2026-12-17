@@ -1,6 +1,11 @@
 package docsite
 
-templ siteHead(nonce string) {
+import "fmt"
+
+templ siteHead(nonce string, nav siteNav) {
+	<script src="/static/home/theme.js" data-dark={ fmt.Sprint(nav.Dark) } if nonce != "" {
+	nonce={ nonce }
+}></script>
 	<link rel="icon" type="image/webp" href="/static/home/mark.webp"/>
 	<link rel="stylesheet" href="/static/home/site.css"/>
 	<script defer src="/static/home/site.js" if nonce != "" {
@@ -63,13 +68,13 @@ templ siteHeader(nav siteNav) {
 			</details>
 			<div class="tools">
 				if nav.Dark {
-					<a href={ templ.SafeURL(nav.ThemeURL) } aria-label="切换到浅色模式">
+					<button type="button" data-theme-choice="light" aria-label="切换到浅色模式">
 						@siteGlyph("moon")
-					</a>
+					</button>
 				} else {
-					<a href={ templ.SafeURL(nav.ThemeURL) } aria-label="切换到深色模式">
+					<button type="button" data-theme-choice="dark" aria-label="切换到深色模式">
 						@siteGlyph("sun")
-					</a>
+					</button>
 				}
 				<a href={ repositoryURL } target="_blank" rel="noopener noreferrer" aria-label="GitHub">
 					@siteGlyph("github")

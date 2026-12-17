@@ -224,7 +224,9 @@ test.describe("Input methods touch", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   test("dark methods use native focus with a visible selected input", async ({ page }) => {
     const errors = health(page);
-    await open(page, "&theme=dark");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await open(page);
+    await expect(page.locator(".docsite")).toHaveClass(/dark/);
     await page.locator("#input-focus-all").tap();
     const value = await page.locator("#input-methods").inputValue();
     await expect

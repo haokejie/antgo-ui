@@ -23,7 +23,7 @@ func backTopScroll(id string) templ.Component {
 	for range 18 {
 		rows = append(rows, element.HTML("p")(nil, antgo.Text("向下滚动，再点击返回顶部。")))
 	}
-	return element.New("div", element.Props{ID: id, Style: semantic.Style{"height": "220px", "width": "100%", "overflow-y": "auto", "padding": "16px", "border": "1px solid var(--ant-color-border-secondary)", "border-radius": "6px"}}, rows...)
+	return element.New("div", element.Props{ID: id, Style: semantic.Style{"height": "220px", "box-sizing": "border-box", "width": "100%", "overflow-y": "auto", "padding": "16px", "border": "1px solid var(--ant-color-border-secondary)", "border-radius": "6px"}}, rows...)
 }
 
 func backTopStage(scroll templ.Component, control templ.Component) templ.Component {

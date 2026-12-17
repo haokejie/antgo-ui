@@ -163,6 +163,17 @@ test("SSR discovers direct and Fragment Siders but leaves opaque registration to
   await context.close();
 });
 
+test("standalone Layout examples register the model used by Sider callbacks", async ({ page }) => {
+  const { errors, posts } = await open(page, "&example=layout-model-demo");
+  await expect(page.locator("#layout-event-reply")).toHaveCount(0);
+  const reply = page.waitForResponse("**/actions/layout-collapse");
+  await trigger(page, "layout-model-sider").click();
+  expect((await reply).ok()).toBe(true);
+  await expect(page.locator("#layout-model-sider")).toHaveCSS("flex-basis", "80px");
+  expect(eventsFor(posts, "layout-model-sider")).toHaveLength(1);
+  expect(errors).toEqual([]);
+});
+
 test("bound collapse and outside model actions retain the same Sider body @smoke", async ({
   page,
 }) => {

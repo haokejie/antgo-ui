@@ -96,7 +96,7 @@ func WorkflowFields(mux *http.ServeMux, app *antgo.App) (Scenario, error) {
 	field := func(name, label string, children ...templ.Component) templ.Component {
 		return form.Item(form.ItemProps{Name: form.Path(name), Label: label}, children...)
 	}
-	renderer, err := form.NewListFieldsRenderer("/events/workflows/fields", "workflow-fields", form.Props[workflowDraft]{Ref: ref, Layout: "vertical", OnFinish: save.Binding()}, func() templ.Component {
+	renderer, err := form.NewListFieldsRenderer("/events/workflows/fields", "workflow-fields", form.Props[workflowDraft]{Ref: ref, Class: "docs-form", Layout: "vertical", OnFinish: save.Binding()}, func() templ.Component {
 		return form.List(form.ListProps{Name: form.Path("Rows")}, func(rows []form.ListField, ops form.ListOperations) templ.Component {
 			children := make([]templ.Component, 0, len(rows)+1)
 			for _, row := range rows {
@@ -116,8 +116,8 @@ func WorkflowFields(mux *http.ServeMux, app *antgo.App) (Scenario, error) {
 		renderer.Form(
 			field("Owner", "负责人", selectbox.New(selectbox.Props[string]{ID: "workflow-owner", OptionsSource: owners, Options: []selectbox.Option{{Value: "ada", Label: content.Text("Ada")}}})),
 			field("Search", "搜索建议", autocomplete.New(autocomplete.Props[string]{ID: "workflow-search", OptionsSource: suggestions})),
-			field("Notes", "备注", form.CustomControl[string](form.CustomControlProps{ID: "workflow-notes", Tag: "textarea", Attrs: templ.Attributes{"class": "ant-input", "rows": 2}})),
-			field("Tags", "标签", form.CustomControl[[]string](form.CustomControlProps{ID: "workflow-tags", Tag: "select", Multiple: true, Options: []form.ControlOption{{Value: "release", Label: "发布"}, {Value: "review", Label: "评审"}}})),
+			field("Notes", "备注", form.CustomControl[string](form.CustomControlProps{ID: "workflow-notes", Tag: "textarea", Attrs: templ.Attributes{"class": "demo-native-control", "rows": 2}})),
+			field("Tags", "标签", form.CustomControl[[]string](form.CustomControlProps{ID: "workflow-tags", Tag: "select", Multiple: true, Attrs: templ.Attributes{"class": "demo-native-control", "size": 2}, Options: []form.ControlOption{{Value: "release", Label: "发布"}, {Value: "review", Label: "评审"}}})),
 			button.New(button.Props{ID: "workflow-save", HTMLType: button.Submit}, antgo.Text("提交调整")),
 			button.New(button.Props{ID: "workflow-reset", HTMLType: button.Reset}, antgo.Text("重置表单")),
 		),
@@ -253,13 +253,18 @@ func WorkflowThemes() Scenario {
 	const scope, prefix = "workflow-basic-theme", "work"
 	dark := theme.Config{Hashed: option.Some(false), ZeroRuntime: option.Some(true), Algorithm: []theme.Algorithm{theme.DarkAlgorithm}, CSSVar: &theme.CSSVar{Prefix: option.Some("workflow")}, Token: theme.Token{"padding": 12}}
 	light := theme.Config{Hashed: option.Some(true), ZeroRuntime: option.Some(false), CSSVar: &theme.CSSVar{Prefix: option.Some("workflow-light")}, Token: theme.Token{"padding": 20}}
-	return Scenario{ID: "workflow-theme-demo", Title: "独立主题下的布局和占位", Description: "ZeroRuntime 范围为自定义前缀预载样式。切换主题后，布局间距、空状态和骨架占位随变量更新。", Content: config.Provider(config.Props{ID: scope, PrefixCls: prefix, Theme: &dark},
-		flex.Styles(prefix+"-flex"), empty.Styles(prefix+"-empty"), skeleton.Styles(prefix+"-skeleton"),
-		workflowButton("workflow-light", "使用浅色样式", config.SetTheme(scope, light)),
-		workflowButton("workflow-dark", "使用暗色样式", config.SetTheme(scope, dark)),
-		flex.New(flex.Props{ID: "workflow-flex", Gap: "middle", Wrap: true},
-			empty.New(empty.Props{ID: "workflow-empty", Image: empty.PresentedImageSimple(), Description: content.Text("暂无发布记录")}),
-			skeleton.Button(skeleton.ElementProps{ID: "workflow-skeleton", Active: true}),
+	return Scenario{ID: "workflow-theme-demo", Title: "独立主题下的布局和占位", Description: "ZeroRuntime 范围为自定义前缀预载样式。切换主题后，布局间距、空状态和骨架占位随变量更新。", Content: antgo.Group(
+		// Register once against the root aliases shared by both variable prefixes.
+		button.Styles(prefix+"-btn"), flex.Styles(prefix+"-flex"), empty.Styles(prefix+"-empty"), skeleton.Styles(prefix+"-skeleton"),
+		config.Provider(config.Props{ID: scope, PrefixCls: prefix, Theme: &dark},
+			themePanel("workflow-theme-panel", "局部主题",
+				workflowButton("workflow-light", "使用浅色样式", config.SetTheme(scope, light)),
+				workflowButton("workflow-dark", "使用暗色样式", config.SetTheme(scope, dark)),
+				flex.New(flex.Props{ID: "workflow-flex", Gap: "middle", Wrap: true},
+					empty.New(empty.Props{ID: "workflow-empty", Image: empty.PresentedImageSimple(), Description: content.Text("暂无发布记录")}),
+					skeleton.Button(skeleton.ElementProps{ID: "workflow-skeleton", Active: true}),
+				),
+			),
 		),
 	)}
 }
