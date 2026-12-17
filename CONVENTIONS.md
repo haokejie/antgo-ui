@@ -10,7 +10,7 @@
 | --- | --- |
 | 看已有组件和示例 | `go run ./cmd/docs`，打开 <http://127.0.0.1:8080>。仓库自带生成物，只需要 Go。 |
 | 修一个 Go 组件 | 先复用或补充能复现问题的测试。改 Button 可从 `go test ./components/button` 开始。改完按[生成文件](#生成文件)判断是否需要重新生成。 |
-| 边改边看页面 | `go run ./tools/dev` 会生成、检查、编译并在保存后刷新。与 `cmd/docs` 二选一，默认使用 8080，内部服务使用 8091。 |
+| 边改边看页面 | `go run ./tools/dev` 使用未压缩的 JS 和 CSS，浏览器可以通过 source map 调试 TS。保存后自动刷新。与 `cmd/docs` 二选一，默认使用 8080，内部服务使用 8091。 |
 | 排查浏览器交互 | 先用 `npm --prefix tools/web run qa:quick -- Button --plan` 查看将运行的文件。已知问题所在时，直接做[单文件检查](#浏览器检查)。 |
 | 只改 Markdown | 检查链接、命令、示例和 `git diff --check`。修改分发许可时还要更新资源。 |
 
@@ -115,7 +115,11 @@
 
 ## 生成文件
 
-一般改动用 `go run ./tools/generate`。它生成语言、主题、协议、组件计算代码、站点清单和 templ，再执行 TS 类型检查、Biome 检查及 esbuild 打包。`tools/dev` 已为相同输入成功完成这一步时，直接复用结果。
+交付前用 `go run ./tools/generate`。它生成语言、主题、协议、组件计算代码、站点清单和 templ，再执行 TS 类型检查、Biome 检查及 esbuild 打包。发布用的 JS 和 CSS 会压缩到 [分发目录](internal/assets/dist/)，由 Go 嵌入。浏览器按页面和局部更新所需的组件动态加载资源。
+
+`go run ./tools/dev` 首次启动时执行生成和检查，将开发资源写入 `.tmp/antgo-assets/`。开发期间 templ 用 `-lazy` 跳过未更新的模板。只改组件 `client.ts`、`*-client.ts`、`style.css` 或基础样式时，保存后仅重新打包浏览器资源并重启已有文档服务。共享逻辑可能参与 Go 端渲染，改动后仍执行完整开发构建。开发服务不会更新分发目录。
+
+已有最新生成代码，只需单独打包浏览器资源时，开发用 `npm --prefix tools/web run build:dev`，发布用 `npm --prefix tools/web run build`。两者使用不同的构建指纹。
 
 | 修改了什么 | 需要做什么 |
 | --- | --- |

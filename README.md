@@ -6,7 +6,7 @@ Go + templ 服务端渲染组件库，以 Ant Design **6.7.4**（`f7d669e065e0d1
 
 ## 安装
 
-在使用 Go 1.26.0 或更高版本的业务项目中运行以下命令。组件库已包含生成代码和浏览器资源，接入时只需 Go。
+在使用 Go 1.26.0 或更高版本的业务项目中运行以下命令。组件库已内嵌压缩后的 JS 和 CSS，浏览器按页面及局部更新所需的组件加载资源。业务项目只需 Go，无需安装 Node 或单独打包。
 
 ```sh
 go get github.com/haokejie/antgo-ui@latest
@@ -42,6 +42,8 @@ React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/
 ```sh
 go run ./cmd/docs
 ```
+
+这个命令使用内嵌的发布资源。修改组件库源码时，用 `go run ./tools/dev` 启动[开发服务](CONVENTIONS.md#日常开发)，保存后自动刷新。开发服务提供未压缩的 JS、CSS 和用于调试 TypeScript 的 source map。`antgo.Options.Development` 控制运行时诊断，不切换资源版本。
 
 也可以按接入方式选择一个示例。文档站和 net/http 示例共用 8080 端口，请分开运行。
 

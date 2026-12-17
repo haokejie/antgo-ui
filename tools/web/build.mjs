@@ -2,15 +2,20 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 import { build, transform } from "esbuild";
 
+const {
+  values: { dev },
+} = parseArgs({ options: { dev: { type: "boolean", default: false } } });
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const dist = path.join(root, "internal/assets/dist");
+const dist = path.join(root, dev ? ".tmp/antgo-assets" : "internal/assets/dist");
+const scriptOptions = { minify: !dev, sourcemap: dev ? "inline" : false, legalComments: "inline" };
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const inputs = [];
 for (const base of ["internal/browser", "components"]) {
   for (const file of await readdir(path.join(root, base), { recursive: true })) {
-    if (/\.(ts|mts|mjs|css)$/.test(file) && !/\.test\.(ts|mts|mjs)$/.test(file))
+    if (/\.(ts|mts|js|mjs|css)$/.test(file) && !/\.test\.(ts|mts|js|mjs)$/.test(file))
       inputs.push(`${base}/${file}`);
   }
 }
@@ -127,6 +132,7 @@ const staticComponents = [
   "tooltip",
 ].filter((id) => components.some((component) => component.id === id));
 const hash = createHash("sha256");
+hash.update(dev ? "development" : "production");
 for (const name of [
   ...inputs,
   "tools/web/build.mjs",
@@ -159,19 +165,38 @@ const result = await build({
   splitting: true,
   format: "esm",
   target: ["es2022"],
-  minify: true,
-  legalComments: "inline",
+  ...scriptOptions,
   metafile: true,
   write: false,
 });
 const outputs = new Map(result.outputFiles.map((f) => [path.basename(f.path), f.contents]));
 // The development listener must run before the parser encounters the first stylesheet.
-const diagnostics = await transform(
-  await readFile(path.join(root, "internal/browser/runtime/csp-diagnostics.ts"), "utf8"),
-  { loader: "ts", format: "iife", target: "es2022", minify: true },
-);
+const diagnosticsSource = "internal/browser/runtime/csp-diagnostics.ts";
+const diagnostics = await transform(await readFile(path.join(root, diagnosticsSource), "utf8"), {
+  loader: "ts",
+  sourcefile: diagnosticsSource,
+  format: "iife",
+  target: "es2022",
+  ...scriptOptions,
+});
 const cspDiagnostics = `csp-diagnostics-${sha(diagnostics.code).slice(0, 12)}.js`;
 outputs.set(cspDiagnostics, diagnostics.code);
+async function emitStyle(id, source, css) {
+  // Some components declare a stylesheet slot with only a comment. Keep that
+  // resource on the same load and rollback path as styles containing rules.
+  if (!/^\/\*[^*]*\*\/\s*$/.test(css)) {
+    const result = await transform(css.replace(/^\/\* /, "/*! "), {
+      loader: "css",
+      sourcefile: source,
+      minify: !dev,
+      legalComments: "inline",
+    });
+    css = result.code;
+  }
+  const name = `${id}-${sha(css).slice(0, 12)}.css`;
+  outputs.set(name, css);
+  return name;
+}
 const resources = {};
 function staticImports(file, seen = new Set()) {
   if (seen.has(file)) return [];
@@ -190,10 +215,7 @@ for (const c of [{ id: "base", style: true }, ...components]) {
   const css = [];
   if (c.style) {
     const source = c.id === "base" ? "internal/browser/base.css" : `components/${c.id}/style.css`;
-    const data = await readFile(path.join(root, source));
-    const name = `${c.id}-${sha(data).slice(0, 12)}.css`;
-    outputs.set(name, data);
-    css.push(name);
+    css.push(await emitStyle(c.id, source, await readFile(path.join(root, source), "utf8")));
   }
   const js = [];
   if (c.client) {
@@ -265,20 +287,17 @@ for (const id of staticComponents) {
     );
     structural = sharedLinks.component + structural;
   }
-  const css = Buffer.from(
-    structural
-      .replaceAll("__HASH__", "")
-      .replaceAll("__PREFIX__", defaultPrefixes[id] ?? `ant-${id}`)
-      .replaceAll("__TREE_PREFIX__", "ant-select-tree")
-      .replaceAll("__COMPONENT_PREFIX__", defaultPrefixes[id] ?? `ant-${id}`)
-      .replaceAll("__ROOT_VARIABLE_PREFIX__", "ant")
-      .replaceAll("__ROOT_PREFIX__", "ant")
-      .replaceAll("__ANT__", "ant")
-      .replaceAll("__ICON_PREFIX__", "anticon")
-      .replaceAll("__KEYFRAME_PREFIX__", ""),
-  );
-  const name = `${id}-static-${sha(css).slice(0, 12)}.css`;
-  outputs.set(name, css);
+  const css = structural
+    .replaceAll("__HASH__", "")
+    .replaceAll("__PREFIX__", defaultPrefixes[id] ?? `ant-${id}`)
+    .replaceAll("__TREE_PREFIX__", "ant-select-tree")
+    .replaceAll("__COMPONENT_PREFIX__", defaultPrefixes[id] ?? `ant-${id}`)
+    .replaceAll("__ROOT_VARIABLE_PREFIX__", "ant")
+    .replaceAll("__ROOT_PREFIX__", "ant")
+    .replaceAll("__ANT__", "ant")
+    .replaceAll("__ICON_PREFIX__", "anticon")
+    .replaceAll("__KEYFRAME_PREFIX__", "");
+  const name = await emitStyle(`${id}-static`, source, css);
   resources[`${id}-static`] = { js: [], css: [name], imports: ["base"] };
   if (id === "floatbutton") resources["floatbutton-static"].imports.push("button-static");
   if (id === "form") {
@@ -306,4 +325,6 @@ await mkdir(dist, { recursive: true });
 for (const name of await readdir(dist)) await rm(path.join(dist, name));
 for (const [name, data] of outputs) await writeFile(path.join(dist, name), data);
 await writeFile(path.join(dist, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`AntGo assets: build ${buildID}, ${outputs.size} files`);
+console.log(
+  `AntGo assets (${dev ? "development" : "production"}): build ${buildID}, ${outputs.size} files`,
+);

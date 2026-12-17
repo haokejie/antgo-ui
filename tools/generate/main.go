@@ -16,8 +16,12 @@ import (
 
 func main() {
 	check := flag.Bool("check", false, "fail if generation changes checked-in artifacts")
+	dev := flag.Bool("dev", false, "build unminified browser assets for tools/dev")
 	protocolOnly := flag.Bool("protocol-only", false, "generate only Go and TypeScript protocol types")
 	flag.Parse()
+	if *dev && (*check || *protocolOnly) {
+		log.Fatal("-dev cannot be combined with -check or -protocol-only")
+	}
 	if _, err := os.Stat("go.mod"); err != nil {
 		log.Fatal("run from repository root")
 	}
@@ -101,7 +105,18 @@ func main() {
 	if err = os.WriteFile("internal/docsite/content/catalog.json", catalog, 0644); err != nil {
 		log.Fatal(err)
 	}
-	for _, args := range [][]string{{"go", "run", "github.com/a-h/templ/cmd/templ@v0.3.1070", "generate"}, {"npm", "--prefix", "tools/web", "run", "typecheck"}, {"npm", "--prefix", "tools/web", "run", "lint"}, {"npm", "--prefix", "tools/web", "run", "build"}} {
+	templ := []string{"go", "run", "github.com/a-h/templ/cmd/templ@v0.3.1070", "generate"}
+	build := "build"
+	if *dev {
+		templ = append(templ, "-lazy")
+		build = "build:dev"
+	}
+	for _, args := range [][]string{
+		templ,
+		{"npm", "--prefix", "tools/web", "run", "typecheck"},
+		{"npm", "--prefix", "tools/web", "run", "lint"},
+		{"npm", "--prefix", "tools/web", "run", build},
+	} {
 		cmd := exec.Command(args[0], args[1:]...)
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr

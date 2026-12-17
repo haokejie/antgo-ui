@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "build:dev": "node build.mjs --dev",
     "typecheck": "tsc -p tsconfig.browser.json && tsc -p tsconfig.tools.json",
     "lint": "biome check ../../internal/browser ../../components ../../tests/browser *.json *.mjs ../../biome.json",
     "format": "biome check --write ../../internal/browser ../../components ../../tests/browser *.json *.mjs ../../biome.json",

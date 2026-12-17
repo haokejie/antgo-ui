@@ -77,10 +77,15 @@ func (d *dev) documentation(proxy http.Handler) http.HandlerFunc {
 	}
 }
 
+type sourceDigest struct {
+	backend [sha256.Size]byte
+	browser [sha256.Size]byte
+}
+
 // Invalidate the last successful scan after a read error. An editor can remove
 // its temporary file without changing the hash of the original sources.
-func (d *dev) sourceWatcher(read func() ([32]byte, error), rebuild func()) func() {
-	var last *[32]byte
+func (d *dev) sourceWatcher(read func() (sourceDigest, error), rebuild func(browserOnly bool)) func() {
+	var last *sourceDigest
 	var failure string
 	return func() {
 		next, err := read()
@@ -94,8 +99,12 @@ func (d *dev) sourceWatcher(read func() ([32]byte, error), rebuild func()) func(
 		}
 		failure = ""
 		if last == nil || next != *last {
+			d.mu.Lock()
+			browserOnly := last != nil && last.backend == next.backend && d.failure == ""
+			d.failure = rebuilding
+			d.mu.Unlock()
 			last = &next
-			rebuild()
+			rebuild(browserOnly)
 		}
 	}
 }
@@ -186,14 +195,18 @@ events.onmessage = e => {
 			stop()
 		}
 	}()
-	rebuild := func() {
-		d.mu.Lock()
-		d.failure = rebuilding
-		d.mu.Unlock()
+	rebuild := func(browserOnly bool) {
 		if !d.stopBackend() {
 			return
 		}
-		for _, args := range [][]string{{"go", "run", "./tools/generate"}, {"go", "build", "-o", ".tmp/antgo-docs", "./cmd/docs"}} {
+		commands := [][]string{
+			{"go", "run", "./tools/generate", "-dev"},
+			{"go", "build", "-tags=antgo_dev", "-o", ".tmp/antgo-docs", "./cmd/docs"},
+		}
+		if browserOnly {
+			commands = [][]string{{"npm", "--prefix", "tools/web", "run", "build:dev"}}
+		}
+		for _, args := range commands {
 			cmd := buildCommand(ctx, args[0], args[1:]...)
 			cmd.Stdout = os.Stdout
 			cmd.Stderr = os.Stderr
@@ -266,34 +279,54 @@ events.onmessage = e => {
 	}
 }
 
-func sourceHash() ([32]byte, error) {
-	h := sha256.New()
+// Shared TypeScript (including some runtime modules) also feeds Go SSR bundles.
+// Only skip generation for dedicated browser entries and styles.
+func browserOnlySource(name string) bool {
+	switch name {
+	case "internal/browser/base.css", "internal/browser/runtime/index.ts", "internal/browser/runtime/csp-diagnostics.ts":
+		return true
+	}
+	return strings.HasPrefix(name, "components/") && (strings.HasSuffix(name, "/client.ts") ||
+		strings.HasSuffix(name, "-client.ts") || strings.HasSuffix(name, "/style.css"))
+}
+
+func sourceHash() (sourceDigest, error) {
+	backend, browser := sha256.New(), sha256.New()
 	err := filepath.WalkDir(".", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
+		name := filepath.ToSlash(path)
 		if d.IsDir() {
-			if d.Name() == "node_modules" || d.Name() == "test-results" || d.Name() == "playwright-report" || strings.HasPrefix(d.Name(), ".") && path != "." || path == "internal/assets/dist" || path == "internal/browser/generated" {
+			if d.Name() == "node_modules" || d.Name() == "test-results" || d.Name() == "playwright-report" || strings.HasPrefix(d.Name(), ".") && path != "." || name == "internal/assets/dist" || name == "internal/browser/generated" {
 				return filepath.SkipDir
 			}
 			return nil
 		}
-		name := filepath.ToSlash(path)
-		if strings.HasSuffix(name, "_templ.go") || strings.HasSuffix(name, "_gen.go") || name == "internal/docsite/content/catalog.json" {
+		if strings.HasSuffix(name, "_templ.go") || strings.HasSuffix(name, "_gen.go") || strings.HasSuffix(name, "_gen.mjs") || strings.HasSuffix(name, "_gen.d.mts") || name == "internal/docsite/content/catalog.json" {
 			return nil
 		}
 		switch filepath.Ext(name) {
-		case ".go", ".templ", ".ts", ".mts", ".js", ".css", ".json", ".mjs", ".mod":
-			data, err := os.ReadFile(name)
-			if err != nil {
-				return err
+		case ".go", ".templ", ".ts", ".mts", ".js", ".css", ".json", ".mjs", ".mod", ".sum":
+		default:
+			if name != "THIRD_PARTY_NOTICES.md" {
+				return nil
 			}
-			fmt.Fprintln(h, name)
-			_, _ = h.Write(data)
 		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		h := backend
+		if browserOnlySource(name) {
+			h = browser
+		}
+		fmt.Fprintln(h, name)
+		_, _ = h.Write(data)
 		return nil
 	})
-	var sum [32]byte
-	copy(sum[:], h.Sum(nil))
+	var sum sourceDigest
+	copy(sum.backend[:], backend.Sum(nil))
+	copy(sum.browser[:], browser.Sum(nil))
 	return sum, err
 }

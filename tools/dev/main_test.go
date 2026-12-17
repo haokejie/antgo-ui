@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 	"testing/iotest"
@@ -46,10 +47,13 @@ func TestDevelopmentPageDoesNotProxyBeforeReadyOrAfterFailure(t *testing.T) {
 
 func TestSourceWatcherRecoversWhenFailedScanLeavesOriginalFiles(t *testing.T) {
 	d := newDev()
-	var hash [32]byte
+	var hash sourceDigest
 	var failure error
 	builds := 0
-	check := d.sourceWatcher(func() ([32]byte, error) { return hash, failure }, func() {
+	check := d.sourceWatcher(func() (sourceDigest, error) { return hash, failure }, func(browserOnly bool) {
+		if browserOnly {
+			t.Fatal("initial, recovery and backend builds must compile the server")
+		}
 		builds++
 		d.notify("")
 	})
@@ -70,11 +74,46 @@ func TestSourceWatcherRecoversWhenFailedScanLeavesOriginalFiles(t *testing.T) {
 	if builds != 2 || d.failure != "" {
 		t.Fatalf("recovery: builds=%d failure=%q", builds, d.failure)
 	}
-	hash[0]++
+	hash.backend[0]++
 	check()
 	if builds != 3 {
 		t.Fatalf("changed source builds: %d", builds)
 	}
+}
+
+func TestBrowserEditsReuseOnlyACurrentDocsBinary(t *testing.T) {
+	t.Chdir(t.TempDir())
+	d := newDev()
+	var builds []bool
+	check := d.sourceWatcher(sourceHash, func(browserOnly bool) {
+		builds = append(builds, browserOnly)
+		d.notify("")
+	})
+	edit := func(name string, browserOnly bool) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(name), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(name, []byte(fmt.Sprint(len(builds))), 0644); err != nil {
+			t.Fatal(err)
+		}
+		before := len(builds)
+		check()
+		if len(builds) != before+1 || builds[before] != browserOnly {
+			t.Fatalf("edit %s: builds %v, want browserOnly=%t", name, builds, browserOnly)
+		}
+	}
+	edit("components/button/client.ts", false)
+	edit("components/button/client.ts", true)
+	edit("components/button/style.css", true)
+	edit("internal/browser/base.css", true)
+	edit("internal/browser/runtime/csp-diagnostics.ts", true)
+	edit("internal/browser/runtime/models.ts", false)
+	edit("components/table/logic.ts", false)
+	edit("components/pagination/logic.js", false)
+	edit("components/button/button.templ", false)
+	d.notify("compile failed")
+	edit("components/button/style.css", false)
 }
 
 func TestOnlyCurrentDocsProcessCanBecomeReady(t *testing.T) {

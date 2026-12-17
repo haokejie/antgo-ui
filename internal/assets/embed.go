@@ -4,7 +4,6 @@ package assets
 import (
 	"bytes"
 	"crypto/sha256"
-	"embed"
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
@@ -16,9 +15,6 @@ import (
 	"strings"
 	"time"
 )
-
-//go:embed dist/*
-var files embed.FS
 
 type Resource struct {
 	JS      []string `json:"js"`
@@ -39,7 +35,7 @@ type Bundle struct {
 }
 
 func Load() (*Bundle, error) {
-	raw, err := files.ReadFile("dist/manifest.json")
+	raw, err := readAsset("manifest.json")
 	if err != nil {
 		return nil, fmt.Errorf("antgo manifest: %w", err)
 	}
@@ -57,7 +53,7 @@ func Load() (*Bundle, error) {
 		if !fs.ValidPath(name) || path.Base(name) != name {
 			return nil, fmt.Errorf("antgo: invalid manifest path %q", name)
 		}
-		data, err := files.ReadFile("dist/" + name)
+		data, err := readAsset(name)
 		if err != nil {
 			return nil, err
 		}

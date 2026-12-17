@@ -34,7 +34,8 @@ test("asset names and bytes track production inputs independently of workspace l
       "go.mod": "module fixture\n\ngo 1.26.0\n",
       "THIRD_PARTY_NOTICES.md": "Fixture license.\n",
       "internal/schema/protocol.json": '{"version": 1}\n',
-      "internal/schema/modalstyles/rules.json": '{"component": ".__PREFIX__{}"}\n',
+      "internal/schema/modalstyles/rules.json":
+        '{"component": ".__PREFIX__ { display: block; }"}\n',
       "internal/schema/sharedlinkstyles/rules.json": '{"component": ""}\n',
       "internal/browser/base.css": "body { margin: 0; }\n",
       "internal/browser/runtime/csp-diagnostics.ts": 'console.log("diagnostics");',
@@ -42,6 +43,8 @@ test("asset names and bytes track production inputs independently of workspace l
         "export function boot(build, registry) { globalThis.fixture = { build, registry }; } export function mount() {} export function destroy() {}",
       "components/widget/client.ts":
         'import { text } from "fixture-dependency"; export const mount = () => text();',
+      "components/widget/style.css": ".widget { display: flex; }\n",
+      "components/widget/logic.js": "export const value = 1;\n",
       "components/modal/service-client.ts": "export const mount = () => {};\n",
       ...overrides,
     };
@@ -52,7 +55,10 @@ test("asset names and bytes track production inputs independently of workspace l
     }
     await symlink(dependencies, path.join(root, "tools/web/node_modules"), "dir");
     await exec(process.execPath, ["tools/web/build.mjs"], { cwd: root });
-    const dist = path.join(root, "internal/assets/dist");
+    return readOutput(path.join(root, "internal/assets/dist"));
+  }
+
+  async function readOutput(dist) {
     const output = {};
     for (const name of (await readdir(dist)).sort()) {
       output[name] = await readFile(path.join(dist, name), "utf8");
@@ -61,6 +67,9 @@ test("asset names and bytes track production inputs independently of workspace l
     assert.equal(manifest.resources.widget.js.length, 1);
     assert.ok(output[manifest.runtime]);
     assert.match(output[manifest.cspDiagnostics], /diagnostics/);
+    const [widget] = manifest.resources.widget.js;
+    assert.ok(output[manifest.runtime].includes(`import("./${widget}")`));
+    assert.doesNotMatch(output[manifest.runtime], /fixture-dependency/);
     return output;
   }
 
@@ -85,6 +94,37 @@ test("asset names and bytes track production inputs independently of workspace l
     first,
   );
   const originalManifest = JSON.parse(first["manifest.json"]);
+  await t.test("development keeps TS sources separate from the minified release", async () => {
+    const root = path.join(temp, "workspace");
+    await exec(process.execPath, ["tools/web/build.mjs", "--dev"], { cwd: root });
+    const dev = await readOutput(path.join(root, ".tmp/antgo-assets"));
+    const manifest = JSON.parse(dev["manifest.json"]);
+    assert.notEqual(manifest.build, originalManifest.build);
+    assert.deepEqual(await readOutput(path.join(root, "internal/assets/dist")), first);
+    for (const [name, contents] of Object.entries(first)) {
+      assert.ok(!name.endsWith(".map"));
+      assert.doesNotMatch(contents, /sourceMappingURL/);
+    }
+    for (const name of [
+      manifest.runtime,
+      manifest.cspDiagnostics,
+      ...manifest.resources.widget.js,
+    ]) {
+      assert.match(dev[name], /sourceMappingURL=data:application\/json/);
+    }
+    assert.match(dev[manifest.runtime], /function boot\(build, registry\)/);
+    assert.doesNotMatch(first[originalManifest.runtime], /function boot\(build, registry\)/);
+    for (const id of ["base", "widget", "modal-static"]) {
+      const [releaseCSS] = originalManifest.resources[id].css;
+      const [devCSS] = manifest.resources[id].css;
+      assert.match(dev[devCSS], /\{\n {2}\w+: /);
+      assert.doesNotMatch(first[releaseCSS].trim(), /\s/);
+    }
+  });
+  const changedJS = await buildFixture("changed-js", {
+    "components/widget/logic.js": "export const value = 2;\n",
+  });
+  assert.notEqual(JSON.parse(changedJS["manifest.json"]).build, originalManifest.build);
   const changedClient = await buildFixture("changed-client", {
     "components/widget/client.ts": 'export const mount = () => "changed behavior";',
   });
