@@ -45,17 +45,24 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 		return part
 	}
 	home := get("/")
+	for _, ref := range regexp.MustCompile(`<use href="#(site-icon-[a-z-]+)"`).FindAllStringSubmatch(home, -1) {
+		if !strings.Contains(home, `<symbol id="`+ref[1]+`"`) {
+			t.Fatalf("missing navigation icon %s", ref[1])
+		}
+	}
 	for _, path := range []string{"/themes", "/themes/region", "/themes/go", "/themes/css-vars"} {
 		page := get(path)
 		nav := section(page, `aria-label="文档目录"`, "</aside>")
-		if strings.Count(nav, `class="active"`) != 1 || !strings.Contains(nav, `class="active" href="/themes"`) {
-			t.Fatalf("%s did not select the theme section", path)
+		if strings.Count(nav, `class="active"`) != 1 || !strings.Contains(nav, `class="active" href="`+path+`"`) {
+			t.Fatalf("%s did not select its theme guide", path)
 		}
 		if !strings.Contains(section(page, `id="main"`, "</main>"), `href="/themes/css-vars"`) {
 			t.Fatalf("%s is missing the CSS variable guide", path)
 		}
 	}
-	sidebar := section(home, `aria-label="文档目录"`, "</aside>")
+	overview := get(overviewRoute)
+	sidebar := section(overview, `aria-label="文档目录"`, "</aside>")
+	gallery := section(overview, `id="main"`, "</main>")
 	cards := section(home, `class="component-links"`, "</div>")
 	for path, id := range map[string]string{
 		"/components/button?example=types":                           "button-types",
@@ -79,8 +86,12 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 		}
 		seen[page.Path] = true
 		link := `href="` + page.Path + `">` + html.EscapeString(page.Label) + "</a>"
-		if !strings.Contains(sidebar, link) || !strings.Contains(cards, link) {
-			t.Fatalf("%s missing from sidebar or homepage", page.Label)
+		sideLink := `href="` + page.Path + `">` + page.Name() + ` <span>` + page.Subtitle() + `</span></a>`
+		if !strings.Contains(sidebar, sideLink) || !strings.Contains(cards, link) || !strings.Contains(gallery, `href="`+page.Path+`"`) {
+			t.Fatalf("%s missing from sidebar, catalog or homepage", page.Label)
+		}
+		if !strings.Contains(gallery, `src="`+page.Cover()+`"`) || !strings.Contains(get(page.Cover()), "<svg") {
+			t.Fatalf("%s missing its catalog illustration", page.Label)
 		}
 		body := get(page.Path)
 		if !strings.Contains(body, "<pre") || !strings.Contains(body, "<code>") {

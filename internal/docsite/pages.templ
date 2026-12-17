@@ -3,168 +3,105 @@ package docsite
 import "github.com/haokejie/antgo-ui/internal/docsite/demos"
 import "fmt"
 
-templ head() {
-	<link rel="stylesheet" href="/static/docs.css"/>
-}
-
-templ layout(route string, title string, catalog catalog, scenarios []demos.Scenario) {
- if route == "/configuration/components" {
-  <div class="root-config-docs">@layoutContent(route,title,catalog,scenarios)</div>
- } else if route == "/configuration/variants" || route == "/components/input" {
-  <div class="root-config-docs variant-docs">@layoutContent(route,title,catalog,scenarios)</div>
- } else {
-  @layoutContent(route,title,catalog,scenarios)
- }
-}
-
-templ layoutContent(route string, title string, catalog catalog, scenarios []demos.Scenario) {
-	<header class="site-header">
-		<a class="brand" href="/" aria-label="AntGo UI 首页"><span class="brand-mark">A</span><strong>AntGo UI</strong></a>
-		<nav aria-label="主导航"><a href="/getting-started">开发文档</a><a href="/components/button">组件</a><a href="/conformance">兼容性</a></nav>
-		<span class="version">Ant Design 6.7.4</span>
-	</header>
-	<div class="site-shell">
-		<aside class="sidebar" aria-label="文档目录">
-			<p class="sidebar-label">开始使用</p>
-			<a class={ templ.KV("active", route == "/") } href="/">概览<span>Overview</span></a>
-			<a class={ templ.KV("active", route == "/getting-started") } href="/getting-started">快速开始</a>
-			<a class={ templ.KV("active", route == "/configuration/csp") } href="/configuration/csp">CSP 接入</a>
-			<a class={ templ.KV("active", route == "/runtime") } href="/runtime">状态与事件<span>Runtime</span></a>
-			<a class={ templ.KV("active", route == "/regions") } href="/regions">局部更新<span>Region</span></a>
-			<a class={ templ.KV("active", route == "/themes" || route == "/themes/region" || route == "/themes/go" || route == "/themes/css-vars") } href="/themes">主题与配置<span>Theme</span></a>
-			<a class={ templ.KV("active", route == "/configuration" || route == "/configuration/variants" || route == "/configuration/components" || route == "/configuration/warnings") } href="/configuration">通用配置<span>Config</span></a>
-            <a class={templ.KV("active",route=="/configuration/token-warnings")} href="/configuration/token-warnings">主题 token 诊断</a>
-			<a class={ templ.KV("active", route == "/conformance") } href="/conformance">兼容性覆盖<span>{ fmt.Sprint(len(catalog.Components)) } 项</span></a>
-            <p class="sidebar-label">组件 · {fmt.Sprint(len(componentPages))}</p>
-            for _, page := range componentPages {
-                <a class={templ.KV("active",page.active(route))} href={templ.SafeURL(page.Path)}>{page.Label}</a>
-            }
-			<div class="sidebar-note">Go + templ<br/>服务端渲染 · 框架无关</div>
-		</aside>
-		<main class="content" id="main">
-			<div class="breadcrumb">开发文档 / { title }</div>
-			if route == "/" {
-				<span class="eyebrow">ANT DESIGN FOR GO</span>
-				<h1>熟悉的设计。<br/><span>原生的 Go 体验。</span></h1>
-				<p class="lead">通过 Go 和 templ 组合界面，在服务端直接输出 HTML。组件资源随 Go module 分发，普通使用无需 Node。</p>
-				<div class="hero-actions"><a class="docs-primary" href="/getting-started">开始使用 →</a><a class="docs-secondary" href="/components/button">查看组件</a></div>
-				<div class="notice">以 Ant Design React 6.7.4 的 75 项公开组件及基础能力为基准。查看<a href="/conformance">兼容性覆盖</a>了解各项的 API 范围和验证依据。</div>
-				<div class="features"><section><span>01</span><h2>HTML 首屏</h2><p>请求内收集资源与内容，直接输出可见界面。</p></section><section><span>02</span><h2>一个组件 API</h2><p>普通 Go 与 templ 共用同一个组件实现。</p></section><section><span>03</span><h2>可追溯基准</h2><p>固定上游版本，以 API 与行为证据记录覆盖。</p></section></div>
-                <h2>组件演示</h2>
-                <p>已接入 {fmt.Sprint(len(componentPages))} 个组件文档入口。实现与完整兼容状态见<a href="/conformance">兼容性覆盖</a>。</p>
-                <div class="component-links">
-                    for _, page := range componentPages {
-                        <a href={templ.SafeURL(page.Path)}>{page.Label}</a>
-                    }
-                </div>
-			} else if route == "/getting-started" {
-				<h1>快速开始</h1>
-				<p class="lead">标准 net/http 接入，显式挂载资源，由 Document 输出完整页面。</p>
-				<h2>安装</h2>
-				<p>使用 Go 1.26.0 或更高版本，在你的 Go 模块中执行以下命令。</p>
-				<pre><code>go get github.com/haokejie/antgo-ui@latest</code></pre>
-				<h2>在仓库根目录运行普通 Go 示例</h2>
-				<pre><code>go run ./examples/nethttp</code></pre>
-				<h2>组合组件</h2>
-				<pre><code>{ goExample }</code></pre>
-				<h2>使用 templ</h2>
-				<p>组件库自带生成代码。只有自己的 .templ 页面需要运行 templ 生成工具。</p>
-				<pre><code>go run ./examples/templ</code></pre>
-				<h2>使用内容安全策略</h2>
-				<p>查看<a href="/configuration/csp">严格 CSP 接入指南</a>，运行独立示例并验证资源加载。</p>
-			} else if route == "/configuration/csp" {
+templ article(d documentNav, catalog catalog, scenarios []demos.Scenario) {
+	{{ route := d.Route }}
+	if route == overviewRoute {
+		@overview()
+	} else if route == "/getting-started" {
+		@gettingStarted()
+	} else if route == "/configuration/csp" {
 				@cspGuide()
 			} else if isComponentPage(route) || route == "/runtime" || route == "/regions" || route == "/themes" || route == "/themes/region" || route == "/themes/go" || route=="/themes/css-vars" || route == "/configuration" || route == "/configuration/variants" || route == "/configuration/components" || route=="/configuration/warnings" || route=="/configuration/token-warnings" {
                 if route == "/components/pagination" {
-<h1>Pagination 分页</h1><p class="lead">按页浏览数据，支持页码与每页条数模型、快速跳转、简洁和响应式模式。</p>
+<h1>Pagination <span class="title-cn">分页</span></h1><p class="lead">按页浏览数据，支持页码与每页条数模型、快速跳转、简洁和响应式模式。</p>
 } else if route == "/components/slider" {
-<h1>Slider 滑动输入条</h1><p class="lead">通过拖动或键盘选择数值和范围，支持刻度、垂直布局与实时提示。</p>
+<h1>Slider <span class="title-cn">滑动输入条</span></h1><p class="lead">通过拖动或键盘选择数值和范围，支持刻度、垂直布局与实时提示。</p>
 } else if route == "/components/tree" {
-<h1>Tree 树形控件</h1><p class="lead">按层级展示数据，支持展开、选择、级联勾选、键盘导航与虚拟滚动。</p>
+<h1>Tree <span class="title-cn">树形控件</span></h1><p class="lead">按层级展示数据，支持展开、选择、级联勾选、键盘导航与虚拟滚动。</p>
 } else if route == "/components/list" {
-<h1>List 列表</h1><p class="lead">展示文字、操作与 Go 内容，支持横向或竖向布局、响应式网格和分页。</p>
+<h1>List <span class="title-cn">列表</span></h1><p class="lead">展示文字、操作与 Go 内容，支持横向或竖向布局、响应式网格和分页。</p>
 } else if route == "/components/masonry" {
-<h1>Masonry 瀑布流</h1><p class="lead">测量条目实际高度，按列排列内容，支持响应式间距与动态尺寸。</p>
+<h1>Masonry <span class="title-cn">瀑布流</span></h1><p class="lead">测量条目实际高度，按列排列内容，支持响应式间距与动态尺寸。</p>
 } else if route == "/components/typography" {
-<h1>Typography 排版</h1><p class="lead">组织标题、段落、文本和链接，支持复制、编辑及文字省略。</p>
+<h1>Typography <span class="title-cn">排版</span></h1><p class="lead">组织标题、段落、文本和链接，支持复制、编辑及文字省略。</p>
 } else if route == "/components/image" {
-<h1>Image 图片</h1><p class="lead">展示图片与加载占位，支持失败回退、单图和分组预览、缩放、旋转及翻转。</p>
+<h1>Image <span class="title-cn">图片</span></h1><p class="lead">展示图片与加载占位，支持失败回退、单图和分组预览、缩放、旋转及翻转。</p>
 } else if route == "/components/notification" {
-<h1>Notification 通知提醒框</h1><p class="lead">在页面边缘展示通知，支持六种位置、更新、堆叠、自动关闭进度和 Go 内容。</p>
+<h1>Notification <span class="title-cn">通知提醒框</span></h1><p class="lead">在页面边缘展示通知，支持六种位置、更新、堆叠、自动关闭进度和 Go 内容。</p>
 } else if route == "/components/table" {
-<h1>Table 表格</h1><p class="lead">展示结构化记录，支持分组列、排序筛选、分页勾选、固定滚动、展开详情和树形数据。</p>
+<h1>Table <span class="title-cn">表格</span></h1><p class="lead">展示结构化记录，支持分组列、排序筛选、分页勾选、固定滚动、展开详情和树形数据。</p>
 } else if route == "/components/message" {
-<h1>Message 全局提示</h1><p class="lead">轻量反馈操作结果，支持五种类型、同 key 更新、自动关闭、堆叠及真实 Go 内容。</p>
+<h1>Message <span class="title-cn">全局提示</span></h1><p class="lead">轻量反馈操作结果，支持五种类型、同 key 更新、自动关闭、堆叠及真实 Go 内容。</p>
 } else if route == "/components/tree-select" {
-<h1>TreeSelect 树选择</h1><p class="lead">在下拉树中选择节点，支持单选、多选、级联勾选、搜索、虚拟滚动和 Go 内容。</p>
+<h1>TreeSelect <span class="title-cn">树选择</span></h1><p class="lead">在下拉树中选择节点，支持单选、多选、级联勾选、搜索、虚拟滚动和 Go 内容。</p>
 } else if route == "/components/cascader" {
-<h1>Cascader 级联选择</h1><p class="lead">按层级选择单条或多条路径，支持搜索、独立面板、表单绑定和真实 Go 内容。</p>
+<h1>Cascader <span class="title-cn">级联选择</span></h1><p class="lead">按层级选择单条或多条路径，支持搜索、独立面板、表单绑定和真实 Go 内容。</p>
 } else if route == "/components/listy" {
-<h1>Listy 长列表</h1><p class="lead">展示普通或分组列表，支持虚拟滚动、吸顶标题、定位滚动和真实 Go 内容。</p>
+<h1>Listy <span class="title-cn">长列表</span></h1><p class="lead">展示普通或分组列表，支持虚拟滚动、吸顶标题、定位滚动和真实 Go 内容。</p>
 } else if route == "/components/color-picker" {
-<h1>ColorPicker 颜色选择器</h1><p class="lead">选择单色或渐变，支持色板拖动、透明度、颜色格式、预设色和模型绑定。</p>
+<h1>ColorPicker <span class="title-cn">颜色选择器</span></h1><p class="lead">选择单色或渐变，支持色板拖动、透明度、颜色格式、预设色和模型绑定。</p>
 } else if route == "/components/date-picker" {
-<h1>DatePicker 日期选择框</h1><p class="lead">选择单个、多个日期或日期范围，也可结合时间选择；支持模型与表单，以及真实 Go 单元格、标签和页脚内容。</p>
+<h1>DatePicker <span class="title-cn">日期选择框</span></h1><p class="lead">选择单个、多个日期或日期范围，也可结合时间选择；支持模型与表单，以及真实 Go 单元格、标签和页脚内容。</p>
 } else if route == "/components/time-picker" {
-<h1>TimePicker 时间选择框</h1><p class="lead">选择单个时间或时间范围，支持小时制、步长、禁用规则、确认与滚动选择。</p>
+<h1>TimePicker <span class="title-cn">时间选择框</span></h1><p class="lead">选择单个时间或时间范围，支持小时制、步长、禁用规则、确认与滚动选择。</p>
 } else if route == "/components/calendar" {
-<h1>Calendar 日历</h1><p class="lead">按月或按年浏览日期，支持周数、日期限制、模型绑定和真实 Go 单元格与头部内容。</p>
+<h1>Calendar <span class="title-cn">日历</span></h1><p class="lead">按月或按年浏览日期，支持周数、日期限制、模型绑定和真实 Go 单元格与头部内容。</p>
 } else if route == "/components/tour" {
-<h1>Tour 漫游式引导</h1><p class="lead">通过真实目标高亮与分步说明，引导用户了解界面功能。</p>
+<h1>Tour <span class="title-cn">漫游式引导</span></h1><p class="lead">通过真实目标高亮与分步说明，引导用户了解界面功能。</p>
 } else if route == "/components/carousel" {
-<h1>Carousel 走马灯</h1><p class="lead">循环展示多组内容，支持指示点、箭头、自动播放、方向和真实 Go 内容。</p>
+<h1>Carousel <span class="title-cn">走马灯</span></h1><p class="lead">循环展示多组内容，支持指示点、箭头、自动播放、方向和真实 Go 内容。</p>
 } else if route == "/components/mentions" {
-<h1>Mentions 提及</h1><p class="lead">在多行文本的光标位置输入前缀，从建议中选择并插入提及内容。</p>
+<h1>Mentions <span class="title-cn">提及</span></h1><p class="lead">在多行文本的光标位置输入前缀，从建议中选择并插入提及内容。</p>
 } else if route == "/components/autocomplete" {
-<h1>AutoComplete 自动完成</h1><p class="lead">输入任意文字，或从建议中选择内容；支持键盘、模型绑定和真实 Go 输入框。</p>
+<h1>AutoComplete <span class="title-cn">自动完成</span></h1><p class="lead">输入任意文字，或从建议中选择内容；支持键盘、模型绑定和真实 Go 输入框。</p>
 } else if route == "/components/transfer" {
-<h1>Transfer 穿梭框</h1><p class="lead">在两栏间选择并移动项目，支持搜索、分页、单向移除及真实 Go 内容。</p>
+<h1>Transfer <span class="title-cn">穿梭框</span></h1><p class="lead">在两栏间选择并移动项目，支持搜索、分页、单向移除及真实 Go 内容。</p>
 } else if route == "/components/input-number" {
-<h1>InputNumber 数字输入框</h1><p class="lead">精确输入和调整数值，支持十进制字符串、步进、模型绑定与多种外观。</p>
+<h1>InputNumber <span class="title-cn">数字输入框</span></h1><p class="lead">精确输入和调整数值，支持十进制字符串、步进、模型绑定与多种外观。</p>
  } else if route == "/components/app" {
-<h1>App 包裹组件</h1><p class="lead">为当前位置提供 Message、Notification 和 Modal 实例，支持嵌套配置、主题和局部更新。</p>
+<h1>App <span class="title-cn">包裹组件</span></h1><p class="lead">为当前位置提供 Message、Notification 和 Modal 实例，支持嵌套配置、主题和局部更新。</p>
 } else if route == "/components/upload" {
-<h1>Upload 上传</h1><p class="lead">选择或拖入文件，通过标准 multipart 端点上传，支持文件列表、进度、筛选、模型绑定和 Go 内容。</p>
+<h1>Upload <span class="title-cn">上传</span></h1><p class="lead">选择或拖入文件，通过标准 multipart 端点上传，支持文件列表、进度、筛选、模型绑定和 Go 内容。</p>
 } else if route == "/components/modal" {
-<h1>Modal 对话框</h1><p class="lead">在当前页面打开对话框，支持真实 Go 内容、受控操作、焦点管理和响应式宽度。Info、Success、Error、Warning 和 Confirm 也可通过实例或静态方法调用。</p><p><a href="/components/modal">普通对话框演示</a> · <a href="/components/modal?method=normal">实例方法演示</a></p>
+<h1>Modal <span class="title-cn">对话框</span></h1><p class="lead">在当前页面打开对话框，支持真实 Go 内容、受控操作、焦点管理和响应式宽度。Info、Success、Error、Warning 和 Confirm 也可通过实例或静态方法调用。</p><p><a href="/components/modal">普通对话框演示</a> · <a href="/components/modal?method=normal">实例方法演示</a></p>
 } else if route == "/components/drawer" {
-<h1>Drawer 抽屉</h1><p class="lead">从页面边缘滑出的面板，支持四个方向、嵌套、真实 Go 内容和尺寸调整。</p>
+<h1>Drawer <span class="title-cn">抽屉</span></h1><p class="lead">从页面边缘滑出的面板，支持四个方向、嵌套、真实 Go 内容和尺寸调整。</p>
 } else if route == "/components/splitter" {
-<h1>Splitter 分隔面板</h1><p class="lead">拖动或折叠面板，支持横向、纵向、多面板和真实 Go 内容。</p>
+<h1>Splitter <span class="title-cn">分隔面板</span></h1><p class="lead">拖动或折叠面板，支持横向、纵向、多面板和真实 Go 内容。</p>
 } else if route == "/components/popconfirm" {
-<h1>Popconfirm 气泡确认框</h1><p class="lead">在操作附近确认或取消，支持真实 Go 内容和异步确认。</p>
+<h1>Popconfirm <span class="title-cn">气泡确认框</span></h1><p class="lead">在操作附近确认或取消，支持真实 Go 内容和异步确认。</p>
 } else if route == "/components/breadcrumb" {
-<h1>Breadcrumb 面包屑</h1><p class="lead">展示当前页面的层级路径，支持路由参数、下拉入口和真实 Go 内容。</p>
+<h1>Breadcrumb <span class="title-cn">面包屑</span></h1><p class="lead">展示当前页面的层级路径，支持路由参数、下拉入口和真实 Go 内容。</p>
 } else if route == "/components/dropdown" {
-<h1>Dropdown 下拉菜单</h1><p class="lead">通过点击、悬停或右键展开操作菜单，也可以组合真实 Go 内容。</p>
+<h1>Dropdown <span class="title-cn">下拉菜单</span></h1><p class="lead">通过点击、悬停或右键展开操作菜单，也可以组合真实 Go 内容。</p>
 } else if route == "/components/back-top" {
-<h1>BackTop 返回顶部</h1><p class="lead">在指定滚动容器中快速返回顶部。新项目可使用 <a href="/components/float-button">FloatButton.BackTop</a>。</p>
+<h1>BackTop <span class="title-cn">返回顶部</span></h1><p class="lead">在指定滚动容器中快速返回顶部。新项目可使用 <a href="/components/float-button">FloatButton.BackTop</a>。</p>
 } else if route == "/components/menu" {
-<h1>Menu 导航菜单</h1><p class="lead">组织页面导航，支持内嵌展开、水平收纳和弹出子菜单。</p>
+<h1>Menu <span class="title-cn">导航菜单</span></h1><p class="lead">组织页面导航，支持内嵌展开、水平收纳和弹出子菜单。</p>
 } else if route == "/components/rate" {
-<h1>Rate 评分</h1><p class="lead">使用星形或自定义字符进行评分，支持半星、键盘操作和只读展示。</p>
+<h1>Rate <span class="title-cn">评分</span></h1><p class="lead">使用星形或自定义字符进行评分，支持半星、键盘操作和只读展示。</p>
 } else if route == "/components/anchor" {
-<h1>Anchor 锚点</h1><p class="lead">使用目录导航定位到页面章节，支持指定滚动容器和横向导航。</p>
+<h1>Anchor <span class="title-cn">锚点</span></h1><p class="lead">使用目录导航定位到页面章节，支持指定滚动容器和横向导航。</p>
 } else if route == "/components/collapse" {
-<h1>Collapse 折叠面板</h1><p class="lead">将内容组织为可以展开和收起的面板，支持手风琴和真实 Go 内容。</p>
+<h1>Collapse <span class="title-cn">折叠面板</span></h1><p class="lead">将内容组织为可以展开和收起的面板，支持手风琴和真实 Go 内容。</p>
 } else if route == "/components/border-beam" {
-<h1>BorderBeam 边框光束</h1><p class="lead">沿容器边框展示流动光束，支持渐变、多束光和动画时长。</p>
+<h1>BorderBeam <span class="title-cn">边框光束</span></h1><p class="lead">沿容器边框展示流动光束，支持渐变、多束光和动画时长。</p>
 } else if route == "/components/qr-code" {
-<h1>QRCode 二维码</h1><p class="lead">将文本或链接生成二维码，支持 Canvas、SVG、状态展示和刷新。</p>
+<h1>QRCode <span class="title-cn">二维码</span></h1><p class="lead">将文本或链接生成二维码，支持 Canvas、SVG、状态展示和刷新。</p>
 } else if route == "/components/float-button" {
-<h1>FloatButton 悬浮按钮</h1><p class="lead">提供便捷的辅助操作，支持按钮组、展开菜单和返回顶部。</p>
+<h1>FloatButton <span class="title-cn">悬浮按钮</span></h1><p class="lead">提供便捷的辅助操作，支持按钮组、展开菜单和返回顶部。</p>
 } else if route == "/components/watermark" {
-<h1>Watermark 水印</h1><p class="lead">在内容上添加平铺水印，支持文字、图片、字体和渐变颜色。</p>
+<h1>Watermark <span class="title-cn">水印</span></h1><p class="lead">在内容上添加平铺水印，支持文字、图片、字体和渐变颜色。</p>
 } else if route == "/components/statistic" {
-<h1>Statistic 统计数值</h1><p class="lead">展示业务数值、金额和计时结果，支持数字格式、加载状态及自定义内容。</p>
+<h1>Statistic <span class="title-cn">统计数值</span></h1><p class="lead">展示业务数值、金额和计时结果，支持数字格式、加载状态及自定义内容。</p>
 } else if route == "/components/timeline" {
-<h1>Timeline 时间轴</h1><p class="lead">按时间顺序展示事件，支持交替排列、横向布局、加载状态和倒序。</p>
+<h1>Timeline <span class="title-cn">时间轴</span></h1><p class="lead">按时间顺序展示事件，支持交替排列、横向布局、加载状态和倒序。</p>
 } else if route == "/components/steps" {
-<h1>Steps 步骤条</h1><p class="lead">展示流程进度，支持步骤切换、点状节点、内联提示和面板布局。</p>
+<h1>Steps <span class="title-cn">步骤条</span></h1><p class="lead">展示流程进度，支持步骤切换、点状节点、内联提示和面板布局。</p>
 } else if route == "/components/segmented" {
-<h1>Segmented 分段选择器</h1><p class="lead">在几个互斥选项之间切换，支持键盘、图标、提示和纵向布局。</p>
+<h1>Segmented <span class="title-cn">分段选择器</span></h1><p class="lead">在几个互斥选项之间切换，支持键盘、图标、提示和纵向布局。</p>
 } else if route == "/components/descriptions" {
-<h1>Descriptions</h1><p class="lead">展示标签和值，支持边框、纵向布局、跨列及响应式。</p>
+<h1>Descriptions <span class="title-cn">描述列表</span></h1><p class="lead">展示标签和值，支持边框、纵向布局、跨列及响应式。</p>
 } else if route == "/components/select" {
 <h1>Select <span class="title-cn">选择器</span></h1><p class="lead">选择单个或多个选项，支持搜索、分组、自定义标签与虚拟滚动。</p>
 } else if route == "/components/affix" {
@@ -223,20 +160,20 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
  <h1>Divider <span class="title-cn">分割线</span></h1>
  <p class="lead">分隔内容与行内操作，使用标题、线型与语义样式表达层次。</p>
  } else if route == "/components/form" {
-                    <h1>Form 表单</h1>
+                    <h1>Form <span class="title-cn">表单</span></h1>
                     <p class="lead">类型化对象模型管理字段值，本地规则、依赖与同步规范化由浏览器执行，提交连接显式 Go 端点。</p>
                     <div class="notice">Form 支持自定义根元素、嵌套独立表单、动态列表、校验与实例操作。数组可以按位置设置规则，也可以为所有元素设置通用规则。</div>
                  } else if route=="/components/switch" {
- <h1>Switch 开关</h1>
+ <h1>Switch <span class="title-cn">开关</span></h1>
  <p class="lead">布尔输入支持受控、非受控、模型和 Form 字段；尺寸、方向、主题与语义节点样式随配置作用域继承。</p>
  <div class="notice">Provider 可配置语义样式。原生 DOM 事件以快照传给 Go，挂载后可通过 Ref 管理焦点。</div>
 
 } else if route == "/components/checkbox" {
-                    <h1>Checkbox 多选框</h1>
+                    <h1>Checkbox <span class="title-cn">多选框</span></h1>
                     <p class="lead">单项布尔值与数组选择组支持普通 Go、templ、类型化模型和显式 Go 事件。</p>
                     <div class="notice">Group 已支持同类型标量值、Options、自定义子项、禁用覆盖、模型与区域恢复。可在 ConfigProvider 和单项设置 root、icon、label 三个部位的样式。</div>
                 } else if route == "/themes/css-vars" {
- <h1>CSS 变量命名空间</h1>
+ <h1>CSS <span class="title-cn">变量命名空间</span></h1>
  <p class="lead">自定义变量前缀和稳定主题 key，支持嵌套、动态更新和区域恢复。</p>
  <p><a href="/themes">主题与配置</a> · <a href="/themes/css-vars">变量命名空间</a></p>
  } else if route == "/configuration/variants" {
@@ -274,12 +211,7 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 					<p class="lead">按钮用于开始一个即时操作。支持 Go 和 templ 内容组合。</p>
 					<div class="notice">通过 Provider 设置默认颜色、外观、尺寸与形状，或为单个按钮设置语义样式和加载状态。</div>
 				}
-				<h2>代码演示</h2>
-				<div class="demo-grid">
-					for _, scenario := range scenarios {
-						<section class={"demo",templ.KV("demo-wide",scenario.Wide)} id={ scenario.ID }><div class="demo-stage">@scenario.Content</div><div class="demo-description"><h3>{ scenario.Title }</h3><p>{ scenario.Description }</p></div></section>
-					}
-				</div>
+				@gallery(d, scenarios)
                 if route == "/components/select" {
 <h2>Go 接入</h2><pre id="select-example"><code>{demos.SelectExample}</code></pre>
 <p>单选使用可空的 Go 值，例如 <code>*string</code>；多选和 tags 使用切片，例如 <code>[]string</code>。Value、DefaultValue 与 Bind 只选择一种值来源，绑定沿用同一份模型。</p>
@@ -974,6 +906,7 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
                     <p>GroupProps[T] 的 T 为同类型字符串、布尔或数值。Value、DefaultValue、Bind 互斥；命名 Form.Item 独占值。GroupChange[T].Values 为按当前注册顺序排列的选择，ChoiceChange[T] 提供单项事件。Options 非空时优先，否则通过 Choice 或字符串 Checkbox 子项组合 Go 内容。未注册值保留在非受控内部值中，事件仅输出当前注册项；显式空数组清空。</p>
                 } else if route == "/themes/css-vars" {
  <h2>Go 用法</h2><pre><code>{ cssvarExample }</code></pre>
+ <p>Switch 的轨道高度和滑块直径可分别设置。示例保留默认的 2px 内边距，将轨道高度设为 28px，滑块直径设为 24px，使滑块上下居中。</p>
  <p>CSSVar.Prefix 使用 option.Value[string]，省略继承，显式空字符串保留。Key 为空时生成稳定 scope key；Theme=nil 继承父 key，显式空 Theme 创建新 key。theme.inherit=false 重置 token，同时保留父级变量前缀。根主题未具体指定前缀时沿当前组件 PrefixCls 解析。</p>
  <p>公开变量与现有静态资源之间使用受管别名，修改公开变量会直接改变显示；无需修改内部变量。相同 key 应配合同一前缀使用，不同前缀请指定不同 key。hashed 样式隔离与 zeroRuntime 仍待实现，当前页面不代表完整兼容。</p>
                 } else if route == "/configuration/warnings" {
@@ -1026,15 +959,29 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 				}
 			} else {
 				<h1>兼容性覆盖</h1>
-				<p class="lead">基准来自 Ant Design 6.7.4，commit f7d669e0。实现、验证和完整兼容分别记录。</p>
-				<div class="notice">清单包含 { fmt.Sprint(len(catalog.Components)) } 项公开组件与基础能力。部分实现（partial）表示功能尚有差异，或缺少完整验收证据。展开各项可查看 React 源码、对应实现和待验证范围。</div>
+				<p class="lead">对照 Ant Design 6.7.4 的公开接口，查看每个组件的 Go 包、测试依据和已知差异。</p>
+				<div class="notice">清单包含 { fmt.Sprint(len(catalog.Components)) } 项公开组件和基础能力。标为 <code>partial</code> 的项目仍有功能差异，或缺少完整验证。展开详情可查看依据。</div>
 				@coverageStatistics(catalog.Coverage, catalog.QuickBuild)
-				<div class="table-scroll">
+				<h2 id="compatibility">兼容性清单</h2>
+				<div class="coverage-filters">
+					<label class="doc-filter">
+						<span class="icon search-icon" aria-hidden="true"></span>
+						<input type="search" aria-label="筛选兼容性清单" placeholder="组件名称或 Go 包名"/>
+					</label>
+					<select aria-label="覆盖状态">
+						<option value="">全部状态</option>
+						for _, item := range catalog.Coverage.statuses() {
+							<option value={ item.Status }>{ item.Label }</option>
+						}
+					</select>
+					<output aria-live="polite"></output>
+				</div>
+				<div class="table-scroll coverage-table">
 					<table aria-label="兼容性覆盖清单">
 						<thead><tr><th>上游导出</th><th>Go 包</th><th>覆盖状态</th><th>上游 API 行数</th><th>当前范围与缺口</th></tr></thead>
 						<tbody>
 							for _, component := range catalog.Components {
-								<tr><td>{ component.Upstream }</td><td><code>{ component.Package }</code></td><td><span class={ "status", "status-" + component.Status }>{ component.Status }</span></td><td>{ fmt.Sprint(len(component.APIRows)) }</td><td>
+								<tr data-status={ component.Status }><td>{ component.Upstream }</td><td><code>{ component.Package }</code></td><td><span class={ "status", "status-" + component.Status }>{ component.Status }</span></td><td>{ fmt.Sprint(len(component.APIRows)) }</td><td>
                                     <details class="coverage-details" data-coverage-component={component.Upstream}>
                                         <summary aria-label={component.Upstream+" 兼容性详情"}>
                                             if component.Status == "verified" {
@@ -1065,24 +1012,13 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 						</tbody>
 					</table>
 				</div>
+				<p class="no-results" hidden>没有匹配的记录，请调整关键词或覆盖状态。</p>
 			}
-			<footer class="site-footer">AntGo UI · MIT · 基于 Ant Design 6.7.4 的独立 Go 实现</footer>
-		</main>
-	</div>
 }
 
 templ developmentScript(url, nonce string) {
 	<script type="module" src={ templ.SafeURL(url) } if nonce != "" { nonce={ nonce } }></script>
 }
-
-const goExample = `app, err := antgo.New(antgo.Options{})
-if err != nil { log.Fatal(err) }
-mux := http.NewServeMux()
-mux.Handle(app.AssetPrefix(), app.Assets())
-mux.Handle("/", templ.Handler(app.Document(
-    antgo.PageProps{Title: "AntGo UI"},
-    button.New(button.Props{Type: button.Primary}, antgo.Text("保存")),
-)))`
 
 const runtimeExample = `enabled := state.New("enabled", false)
 checkbox.New(checkbox.Props{Bind: state.Bind(enabled)}, antgo.Text("允许继续"))
@@ -1187,6 +1123,9 @@ page := app.Document(antgo.PageProps{},
 const cssvarExample = `config.Provider(config.Props{ID: "brand", Theme: &theme.Config{
     CSSVar: &theme.CSSVar{Prefix: option.Some("MyBrand"), Key: "brand-theme"},
     Token: theme.Token{"colorPrimary": "#722ed1"},
+    Components: map[string]theme.Component{
+        "Switch": {Token: theme.Token{"trackHeight": 28, "handleSize": 24, "trackMinWidth": 56}},
+    },
 }}, switcher.New(switcher.Props{DefaultChecked: option.Some(true)}))
 // Public variables: --my-brand-color-primary and --my-brand-switch-track-height.
 // Empty prefix: option.Some(""). Empty key: automatic stable css-var-<scope ID>.`

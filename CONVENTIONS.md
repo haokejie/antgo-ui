@@ -27,7 +27,8 @@
 | 页面、事件和局部更新 | [App](antgo.go)、[event](event/)、[Region](region.go) | [请求作用域](internal/render/)、[浏览器运行时](internal/browser/runtime/) |
 | 通用配置、主题和语言 | [config](config/)、[theme](theme/)、[locale](locale/) | [配置编解码](internal/configuration/)、[主题规则](internal/schema/theme/)、[语言源](internal/schema/locales.json) |
 | 数据结构和跨端字段 | [协议定义](internal/schema/protocol.json)、[应用数据编码](internal/codec/) | [Go 校验](internal/protocol/validate.go)、[浏览器校验](internal/browser/shared/schema.ts) |
-| 组件演示和测试场景 | [页面登记](internal/docsite/component_pages.go)、[路由](internal/docsite/routes.go)、[演示](internal/docsite/demos/) | [站点模板](internal/docsite/pages.templ)、[覆盖清单](tests/conformance/coverage.json)、[浏览器测试](tests/browser/) |
+| 文档站与导航 | [首页](internal/docsite/home.templ)、[全站导航](internal/docsite/navigation.templ)、[文档布局与组件总览](internal/docsite/docs.templ) | [快速开始](internal/docsite/start.templ)、[正文](internal/docsite/pages.templ)、[站点样式与交互](internal/docsite/static/) |
+| 组件演示和测试场景 | [页面登记](internal/docsite/component_pages.go)、[路由](internal/docsite/routes.go)、[演示](internal/docsite/demos/) | [覆盖清单](tests/conformance/coverage.json)、[浏览器测试](tests/browser/) |
 
 组件包在 `components/` 下。Select 对应 `selectbox`，Switch 对应 `switcher`。其余映射可在覆盖清单中按 `upstream` 查 `package`、`demos`、`goTests` 和 `browserTests`。
 
@@ -48,7 +49,7 @@
 1. 先核对[固定上游](tests/conformance/upstream.json)中实际的参数、默认值、DOM 和交互。沿用同类组件的 Props、事件和内容类型。只供一个组件使用的逻辑就近维护，有共同语义时复用共享实现。
 2. 在 Go 端输出可直接阅读的 HTML。需要脚本或样式时，通过 `scope.Require` 声明资源。[构建器](tools/web/build.mjs)按组件目录发现 `client.ts` 和 `style.css`。另有静态样式、特殊前缀或独立入口时，再核对相应登记。
 3. 有交互的组件在真实根节点登记，通过现有 `mount` 和 `lifecycle` 管理订阅和清理。包装已有组件时保留真实控件和事件来源，不重复实现值、焦点、键盘或浮层控制。
-4. 新增公开组件页面时登记路由，确保能从文档站访问。正常演示使用公共 API。压力测试和故障注入场景与正常演示隔离。新增浏览器用例要登记测试归属。
+4. 在 [componentGroups](internal/docsite/component_pages.go) 的对应分类登记组件页，路由、搜索、侧栏和总览共用这份清单。总览配图放在 [covers](internal/docsite/static/covers/)，按路由末段命名并记录来源。正常演示使用公共 API，压力测试和故障注入场景与正常演示隔离。新增浏览器用例要登记测试归属。
 
 ### 文档放在哪里
 

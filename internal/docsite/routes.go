@@ -723,6 +723,9 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 	mux.Handle(arrayFinish.Path(), app.EventHandler(arrayFinish))
 	mux.Handle(arrayRegion.Path(), app.EventHandler(arrayRegion))
 
+	for _, dir := range []string{"home", "docs", "covers"} {
+		mux.Handle("GET /static/"+dir+"/", http.FileServerFS(content))
+	}
 	mux.HandleFunc("GET /static/card-cover.svg", func(w http.ResponseWriter, r *http.Request) {
 		data, err := content.ReadFile("static/card-cover.svg")
 		if err != nil {
@@ -1961,9 +1964,10 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				http.NotFound(w, r)
 				return
 			}
-			title := map[string]string{"/": "概览", "/getting-started": "快速开始", "/components/button": "Button 按钮", "/runtime": "状态与事件", "/regions": "局部更新", "/themes": "主题与配置", "/themes/region": "主题与区域更新", "/conformance": "兼容性覆盖"}[route]
-			scenarios := demos.Button()
+			title := map[string]string{"/": "概览", overviewRoute: "组件总览", "/getting-started": "快速开始", "/components/button": "Button 按钮", "/runtime": "状态与事件", "/regions": "局部更新", "/themes": "主题与配置", "/themes/region": "主题与区域更新", "/conformance": "兼容性覆盖"}[route]
+			var scenarios []demos.Scenario
 			if route == "/components/button" {
+				scenarios = demos.Button()
 				scenarios = append(scenarios, demos.ButtonAppearance()...)
 				providerScenarios, err := demos.ButtonProvider(buttonProviderRefresh.Binding())
 				if err != nil {
@@ -3343,18 +3347,21 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 					pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.CompactAlgorithm}}
 				}
 			}
-			selected := r.URL.Query().Get("example")
+			query := r.URL.Query()
+			selected := query.Get("example")
+			// Changing the documentation theme must not change the examples on the page.
+			ordinary := len(query) == 0 || (len(query) == 1 && query.Has("theme"))
 			if scene, ok := capabilityScenarios[route]; ok {
 				if r.URL.Query().Get("capabilities") == "1" {
 					scenarios = []demos.Scenario{scene}
-				} else if len(r.URL.Query()) == 0 || selected == scene.ID {
+				} else if ordinary || selected == scene.ID {
 					scenarios = append(scenarios[:len(scenarios):len(scenarios)], scene)
 				}
 			}
 			if scene, ok := workflowScenarios[route]; ok {
 				if r.URL.Query().Get("workflow") == "1" {
 					scenarios = []demos.Scenario{scene}
-				} else if len(r.URL.Query()) == 0 || selected == scene.ID {
+				} else if ordinary || selected == scene.ID {
 					scenarios = append(scenarios[:len(scenarios):len(scenarios)], scene)
 				}
 			}
@@ -3376,8 +3383,18 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 				w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'nonce-"+nonce+"' 'strict-dynamic'; style-src 'self' 'nonce-"+nonce+"'; style-src-attr 'none'; connect-src 'self'; img-src "+imageSources+"; base-uri 'self'")
 			}
-			pageProps := antgo.PageProps{Title: title + " · AntGo UI", Lang: "zh-CN", Head: head(), Nonce: nonce, Config: pageConfig}
-			var pageBody templ.Component = layout(route, title, c, scenarios)
+			nav := navigation(r.URL)
+			if nav.Dark && pageConfig.Theme == nil {
+				pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}}
+			}
+			pageProps := antgo.PageProps{Title: title + " · AntGo UI", Lang: "zh-CN", Head: docsHead(nonce), Nonce: nonce, Config: pageConfig}
+			var pageBody templ.Component
+			if route == "/" {
+				pageProps.Head = homeHead(nonce)
+				pageBody = homePage(nav)
+			} else {
+				pageBody = layout(documentation(nav), title, c, scenarios)
+			}
 			if route == "/components/affix" && r.URL.Query().Get("frame") != "" {
 				kind := r.URL.Query().Get("frame")
 				if kind != "container" && kind != "bottom" {

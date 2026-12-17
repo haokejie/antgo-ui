@@ -1,0 +1,199 @@
+package docsite
+
+import "fmt"
+import "github.com/haokejie/antgo-ui/internal/docsite/demos"
+
+templ docsHead(nonce string) {
+	@siteHead(nonce)
+	<link rel="stylesheet" href="/static/docs.css"/>
+	<link rel="stylesheet" href="/static/docs/layout.css"/>
+	<script defer src="/static/docs/layout.js" if nonce != "" {
+	nonce={ nonce }
+}></script>
+}
+
+templ layout(d documentNav, title string, catalog catalog, scenarios []demos.Scenario) {
+	if d.Route == "/configuration/components" {
+		<div class="root-config-docs">@documentationPage(d, title, catalog, scenarios)</div>
+	} else if d.Route == "/configuration/variants" || d.Route == "/components/input" {
+		<div class="root-config-docs variant-docs">@documentationPage(d, title, catalog, scenarios)</div>
+	} else {
+		@documentationPage(d, title, catalog, scenarios)
+	}
+}
+
+templ documentationPage(d documentNav, title string, catalog catalog, scenarios []demos.Scenario) {
+	<div class={ "docsite", templ.KV("dark", d.Dark) }>
+		@siteHeader(d.siteNav)
+		<div class="mobile-bar">
+			<button class="doc-tool" type="button" aria-controls="docs-side" aria-expanded="false">
+				@siteGlyph("side")
+				目录
+			</button>
+			if d.Section == "组件" {
+				<a href="/getting-started">开发文档</a>
+			} else {
+				<a href={ overviewRoute }>组件总览</a>
+			}
+			<button class="doc-tool" type="button" aria-controls="docs-outline" aria-expanded="false">
+				@siteGlyph("list")
+				本页
+			</button>
+		</div>
+		<div class="site-shell">
+			@docSidebar(d)
+			<main class="content" id="main">
+				<div class="doc-trail">
+					<div class="breadcrumb">
+						if d.Section == "组件" {
+							<a href={ overviewRoute }>组件</a>
+						} else {
+							<a href="/getting-started">开发文档</a>
+						}
+						@siteGlyph("right")
+						if d.Category != "" {
+							<span>{ d.Category }</span>
+						} else {
+							<span>{ title }</span>
+						}
+					</div>
+					if d.Package != "" {
+						<div class="package-tools">
+							<button type="button" class="doc-tool" data-copy={ "github.com/haokejie/antgo-ui/components/" + d.Package } title="复制 Go 包路径">
+								@siteGlyph("copy")
+								复制包路径
+							</button>
+							<a class="doc-tool" href={ repositoryURL + "/tree/main/components/" + d.Package } target="_blank" rel="noopener noreferrer">
+								@siteGlyph("github")
+								源码
+							</a>
+						</div>
+					}
+				</div>
+				@article(d, catalog, scenarios)
+				if d.Previous.Path != "" || d.Next.Path != "" {
+					<nav class="doc-pager" aria-label="相邻页面">
+						if d.Previous.Path != "" {
+							<a href={ templ.SafeURL(d.Previous.Path) } rel="prev">
+								@siteGlyph("prev")
+								<span><small>上一篇</small>{ d.Previous.Label }</span>
+							</a>
+						}
+						if d.Next.Path != "" {
+							<a href={ templ.SafeURL(d.Next.Path) } rel="next">
+								<span><small>下一篇</small>{ d.Next.Label }</span>
+								@siteGlyph("arrow")
+							</a>
+						}
+					</nav>
+				}
+				<footer class="site-footer">
+					<span>AntGo UI · MIT</span>
+					<a href="/conformance">
+						对照 Ant Design 6.7.4
+						@siteGlyph("right")
+					</a>
+				</footer>
+			</main>
+			<aside id="docs-outline" aria-label="本页目录">
+				<strong>
+					@siteGlyph("list")
+					本页目录
+				</strong>
+				<nav></nav>
+			</aside>
+		</div>
+		@siteDirectory()
+		<button class="doc-tool back-top" type="button" aria-label="回到页首" hidden>
+			@siteGlyph("top")
+		</button>
+		<output class="doc-feedback" aria-live="polite"></output>
+	</div>
+}
+
+templ docSidebar(d documentNav) {
+	<aside class="sidebar" id="docs-side" aria-label="文档目录">
+		if d.Section == "组件" {
+			<a class={ "overview-link", templ.KV("active", d.Route == overviewRoute) } href={ overviewRoute }>
+				@siteGlyph("grid")
+				组件总览<span>{ fmt.Sprint(len(componentPages)) }</span>
+			</a>
+		}
+		for _, group := range d.Groups {
+			<section>
+				<h2>{ group.Title }</h2>
+				for _, page := range group.Pages {
+					<a class={ templ.KV("active", page == d.Current) } href={ templ.SafeURL(page.Path) }>
+						if d.Section == "组件" {
+							{ page.Name() } <span>{ page.Subtitle() }</span>
+						} else {
+							{ page.Label }
+						}
+					</a>
+				}
+			</section>
+		}
+		if d.Section != "组件" {
+			<section>
+				<h2>参考</h2>
+				<a href={ overviewRoute }>组件总览</a>
+				<a class={ templ.KV("active", d.Route == "/conformance") } href="/conformance">兼容性覆盖</a>
+				<a href={ repositoryURL + "/releases" } target="_blank" rel="noopener noreferrer">
+					更新日志
+					@siteGlyph("arrow")
+				</a>
+			</section>
+		}
+	</aside>
+}
+
+templ overview() {
+	<h1>组件总览</h1>
+	<p class="lead">按用途浏览 { fmt.Sprint(len(componentPages)) } 个组件，查看交互演示、Go 用法和参数说明。</p>
+	<div class="catalog-bar">
+		<label class="doc-filter">
+			@siteGlyph("search")
+			<input type="search" placeholder="搜索组件名称" aria-label="筛选组件"/>
+		</label>
+		<output aria-live="polite"></output>
+	</div>
+	for _, group := range componentGroups {
+		<section class="catalog-group">
+			<h2>{ group.Title }<small>{ fmt.Sprint(len(group.Pages)) }</small></h2>
+			<div class="catalog-grid">
+				for _, page := range group.Pages {
+					<a href={ templ.SafeURL(page.Path) }>
+						<div><strong>{ page.Name() }</strong> <span>{ page.Subtitle() }</span></div>
+						<img loading="lazy" src={ page.Cover() } alt=""/>
+					</a>
+				}
+			</div>
+		</section>
+	}
+	<p class="no-results" hidden>没有找到匹配的组件，请尝试其他名称。</p>
+}
+
+templ gallery(d documentNav, scenarios []demos.Scenario) {
+	<h2 id="examples">代码演示</h2>
+	<div class="demo-grid">
+		for _, scenario := range scenarios {
+			<section class={ "demo", templ.KV("demo-wide", scenario.Wide) } id={ scenario.ID }>
+				<div class="demo-stage">@scenario.Content</div>
+				<div class="demo-description">
+					<h3>{ scenario.Title }</h3>
+					<p>{ scenario.Description }</p>
+				</div>
+				<div class="demo-tools">
+					<button type="button" class="doc-tool" data-copy-anchor={ scenario.ID } title="复制示例链接" aria-label={ "复制示例链接 · " + scenario.Title }>
+						@siteGlyph("link")
+					</button>
+					if d.Section == "组件" {
+						<a class="doc-tool" href={ templ.SafeURL(d.exampleURL(scenario.ID)) } target="_blank" rel="noopener noreferrer" title="单独查看示例" aria-label={ "单独查看 · " + scenario.Title }>
+							@siteGlyph("export")
+						</a>
+					}
+				</div>
+			</section>
+		}
+	</div>
+}

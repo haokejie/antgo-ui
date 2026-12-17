@@ -1,0 +1,64 @@
+package docsite
+
+templ homeHead(nonce string) {
+	@siteHead(nonce)
+	<link rel="stylesheet" href="/static/home/home.css"/>
+}
+
+templ homePage(nav siteNav) {
+	<div class={ "home", templ.KV("dark", nav.Dark) }>
+		@siteHeader(nav)
+		<main id="main">
+			<section class="hero" aria-labelledby="product-name">
+				<img class="hero-art" src="/static/home/hero.webp" width="1511" height="1041" fetchpriority="high" alt=""/>
+				<div class="intro">
+					<h1 id="product-name">Ant<span>Go</span> UI</h1>
+					<h2>用 Go 构建 Ant Design 界面</h2>
+					<p>基于 Go 和 templ，服务端渲染，组件按需加载。</p>
+					<div class="actions">
+						<a href="/getting-started">
+							快速开始
+							@siteGlyph("arrow")
+						</a>
+						<button type="button" data-search="components" aria-haspopup="dialog">
+							@siteGlyph("grid")
+							浏览组件
+						</button>
+					</div>
+					<div class="install">
+						<span aria-hidden="true">$</span>
+						<code>{ installCommand }</code>
+						<button type="button" aria-label="复制安装命令">
+							@siteGlyph("copy")
+						</button>
+						<output aria-live="polite"></output>
+					</div>
+				</div>
+			</section>
+			<section class="showcase" aria-labelledby="showcase-title">
+				<div class="section-heading">
+					<h2 id="showcase-title">组件速览</h2>
+					<a href={ overviewRoute }>
+						全部组件
+						@siteGlyph("arrow")
+					</a>
+				</div>
+				<div class="samples">
+					for _, sample := range homeSamples() {
+						<article class="sample" aria-label={ sample.name + " 示例" }>
+							<div class="stage">
+								@sample.control
+							</div>
+							<a class="caption" href={ templ.SafeURL(sample.path) }>
+								<strong>{ sample.name }</strong>
+								{ sample.label }
+								@siteGlyph("arrow")
+							</a>
+						</article>
+					}
+				</div>
+			</section>
+		</main>
+		@siteDirectory()
+	</div>
+}

@@ -20,6 +20,7 @@ test("strict CSP guide loads from quick start and both theme changes reuse the r
     if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
   });
   await page.goto("/getting-started");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const link = page.getByRole("link", { name: "严格 CSP 接入指南" });
   await expect(link).toHaveAttribute("href", guide);
   const response = await page.goto(guide);

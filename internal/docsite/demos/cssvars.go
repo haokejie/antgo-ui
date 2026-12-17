@@ -17,8 +17,16 @@ import (
 )
 
 func cssvarConfig(prefix, key string, algorithms ...theme.Algorithm) theme.Config {
-	return theme.Config{CSSVar: &theme.CSSVar{Prefix: option.Some(prefix), Key: key}, Algorithm: algorithms, Token: theme.Token{"colorPrimary": "#722ed1"}, Components: map[string]theme.Component{"Switch": {Token: theme.Token{"trackHeight": 28}}}}
+	return theme.Config{
+		CSSVar:    &theme.CSSVar{Prefix: option.Some(prefix), Key: key},
+		Algorithm: algorithms,
+		Token:     theme.Token{"colorPrimary": "#722ed1"},
+		Components: map[string]theme.Component{
+			"Switch": {Token: theme.Token{"trackHeight": 28, "handleSize": 24, "trackMinWidth": 56}},
+		},
+	}
 }
+
 func CSSVarRegion(mode string) templ.Component {
 	child := switcher.New(switcher.Props{ID: "cssvar-region-switch", Attrs: templ.Attributes{"aria-label": "区域命名空间", "title": mode}})
 	if mode == "local" {
@@ -51,7 +59,7 @@ func CSSVars(update event.Binding[input.Change]) []Scenario {
 		input.New(input.Props{ID: "cssvar-update", OnChange: update, Placeholder: "local / inherited", Attrs: templ.Attributes{"aria-label": "更新命名空间区域"}}),
 		antgo.Region("cssvar-editor", CSSVarRegion("initial")),
 	))}
-	sibling := Scenario{ID: "cssvar-second", Title: "空前缀与组件覆盖", Description: "空前缀会生成 --color-primary；组件全局 token 仍使用全局变量名，组件专属 token 使用组件名。", Content: config.Provider(config.Props{ID: "cssvar-b", Theme: &theme.Config{CSSVar: &theme.CSSVar{Prefix: option.Some(""), Key: "empty-prefix"}, Token: theme.Token{"colorPrimary": "#138752"}, Components: map[string]theme.Component{"Switch": {Token: theme.Token{"trackHeight": 30, "colorPrimary": "#d4380d"}}}}}, themePanel("cssvar-second-panel", "空前缀 · 局部覆盖", switcher.New(switcher.Props{ID: "cssvar-sibling", DefaultChecked: option.Some(true), Attrs: templ.Attributes{"aria-label": "空前缀局部开关"}}), button.New(button.Props{ID: "cssvar-sibling-button", Type: button.Primary}, antgo.Text("全局绿色"))))}
+	sibling := Scenario{ID: "cssvar-second", Title: "空前缀与组件覆盖", Description: "空前缀会生成 --color-primary；组件全局 token 仍使用全局变量名，组件专属 token 使用组件名。", Content: config.Provider(config.Props{ID: "cssvar-b", Theme: &theme.Config{CSSVar: &theme.CSSVar{Prefix: option.Some(""), Key: "empty-prefix"}, Token: theme.Token{"colorPrimary": "#138752"}, Components: map[string]theme.Component{"Switch": {Token: theme.Token{"trackHeight": 30, "handleSize": 26, "trackMinWidth": 60, "colorPrimary": "#d4380d"}}}}}, themePanel("cssvar-second-panel", "空前缀 · 局部覆盖", switcher.New(switcher.Props{ID: "cssvar-sibling", DefaultChecked: option.Some(true), Attrs: templ.Attributes{"aria-label": "空前缀局部开关"}}), button.New(button.Props{ID: "cssvar-sibling-button", Type: button.Primary}, antgo.Text("全局绿色"))))}
 	duplicate := Scenario{ID: "cssvar-shared", Title: "共享 key 的变量覆盖", Description: "相同 key 共享变量，后写入的主题会影响两侧。需要独立主题时使用不同 key。", Wide: true, Content: antgo.Group(
 		config.Provider(config.Props{ID: "cssvar-dup-a", Theme: &theme.Config{CSSVar: &theme.CSSVar{Key: "shared-theme"}, Token: theme.Token{"colorPrimary": "#ff0000"}}}, themePanel("cssvar-dup-panel-a", "共享主题 A", switcher.New(switcher.Props{ID: "cssvar-dup-switch-a", DefaultChecked: option.Some(true), Attrs: templ.Attributes{"aria-label": "共享主题 A"}}), themeButton("cssvar-dup-change", "A 写入紫色", config.SetToken(config.TokenTarget{Scope: "cssvar-dup-a", Name: "colorPrimary"}, "#722ed1")))),
 		config.Provider(config.Props{ID: "cssvar-dup-b", Theme: &theme.Config{CSSVar: &theme.CSSVar{Key: "shared-theme"}, Token: theme.Token{"colorPrimary": "#00ff00"}}}, themePanel("cssvar-dup-panel-b", "共享主题 B", switcher.New(switcher.Props{ID: "cssvar-dup-switch-b", DefaultChecked: option.Some(true), Attrs: templ.Attributes{"aria-label": "共享主题 B"}}))),

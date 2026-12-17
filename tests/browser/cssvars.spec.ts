@@ -11,6 +11,21 @@ async function open(page: Page) {
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   return errors;
 }
+
+async function expectCenteredHandle(page: Page, id: string) {
+  await expect
+    .poll(() =>
+      page.locator(`#${id}`).evaluate((track) => {
+        const handle = track.querySelector('[data-antgo-semantic-part="indicator"]');
+        if (!handle) throw new Error("Missing switch indicator");
+        const outer = track.getBoundingClientRect();
+        const inner = handle.getBoundingClientRect();
+        return [inner.top - outer.top, outer.bottom - inner.bottom];
+      }),
+    )
+    .toEqual([2, 2]);
+}
+
 test("CSSVar SSR exposes actual namespaces and its own documentation before JavaScript", async ({
   browser,
 }) => {
@@ -24,6 +39,8 @@ test("CSSVar SSR exposes actual namespaces and its own documentation before Java
   for (const id of ["cssvar-switch", "cssvar-input", "cssvar-check-root"])
     await expect(page.locator(`#${id}`)).toHaveAttribute("data-antgo-css-var", "brand-theme");
   await expect(page.locator("#cssvar-switch")).toHaveCSS("height", "28px");
+  await expectCenteredHandle(page, "cssvar-switch");
+  await expectCenteredHandle(page, "cssvar-sibling");
   await expect(page.locator("#cssvar-switch")).toHaveCSS("background-color", "rgb(114, 46, 209)");
   const css = await page.locator("#antgo-theme-style-cssvar-a").textContent();
   expect(css).toContain(
@@ -125,6 +142,7 @@ test("dynamic prefix/key and algorithms preserve node, input and local state wit
   await expect(page.locator("#cssvar-switch")).toHaveAttribute("data-antgo-css-var", "night-theme");
   await expect(page.locator("#cssvar-panel")).toHaveCSS("background-color", "rgb(20, 20, 20)");
   await expect(page.locator("#cssvar-switch")).toHaveAttribute("aria-checked", "false");
+  await expectCenteredHandle(page, "cssvar-switch");
   await expect(page.locator("#cssvar-input")).toHaveValue("edited");
   expect(
     await page.evaluate(
@@ -375,6 +393,7 @@ test("real touch and strict CSP keep public namespace interaction responsive in 
   const errors = await open(page);
   await page.locator("#cssvar-switch").tap();
   await page.locator("#cssvar-compact").tap();
+  await expectCenteredHandle(page, "cssvar-switch");
   await expect(page.locator("#cssvar-switch")).toHaveAttribute("aria-checked", "false");
   expect(await page.evaluate(() => document.querySelectorAll("[style]").length)).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
