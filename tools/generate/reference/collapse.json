@@ -1,0 +1,147 @@
+{
+  "Slug": "collapse",
+  "Name": "Collapse",
+  "Package": "collapse",
+  "Upstream": "collapse",
+  "Description": "可以折叠/展开的内容区域。",
+  "When": "对复杂区域进行分组和隐藏，保持页面的整洁。手风琴 是一种特殊的折叠面板，只允许单个内容区域展开。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "折叠面板",
+      "Description": "可以同时展开多个面板，这个例子默认展开了第一个。"
+    },
+    {
+      "Key": "size",
+      "Title": "面板尺寸",
+      "Description": "折叠面板有大、中、小三种尺寸。"
+    },
+    {
+      "Key": "accordion",
+      "Title": "手风琴",
+      "Description": "手风琴模式，始终只有一个面板处在激活状态。"
+    },
+    {
+      "Key": "mix",
+      "Title": "面板嵌套",
+      "Description": "嵌套折叠面板。"
+    },
+    {
+      "Key": "borderless",
+      "Title": "简洁风格",
+      "Description": "一套没有边框的简洁样式。"
+    },
+    {
+      "Key": "custom",
+      "Title": "自定义面板",
+      "Description": "自定义各个面板的背景色、圆角、边距和图标。"
+    },
+    {
+      "Key": "icon",
+      "Title": "面板图标",
+      "Description": "在面板标题中加入图标。"
+    },
+    {
+      "Key": "noarrow",
+      "Title": "隐藏箭头",
+      "Description": "你可以通过 ShowArrow={false} 隐藏 CollapsePanel 组件的箭头图标。"
+    },
+    {
+      "Key": "extra",
+      "Title": "额外节点",
+      "Description": "自定义渲染每个面板右上角的内容。"
+    },
+    {
+      "Key": "ghost",
+      "Title": "幽灵折叠面板",
+      "Description": "将折叠面板的背景变成透明。"
+    },
+    {
+      "Key": "collapsible",
+      "Title": "可折叠触发区域",
+      "Description": "通过 Collapsible 属性，可以设置面板的可折叠触发区域。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含折叠面板的边框、圆角、背景色等容器样式，控制面板的整体布局和外观。"
+    },
+    {
+      "Name": "header",
+      "Description": "头部元素，包含flex布局、内边距、颜色、行高、光标样式、过渡动画等面板头部的交互和样式。"
+    },
+    {
+      "Name": "icon",
+      "Description": "图标元素，包含字体大小、过渡动画、旋转变换等展开收起箭头的样式和动效。"
+    },
+    {
+      "Name": "title",
+      "Description": "标题元素，包含flex自适应布局、右边距等标题文字的布局和排版样式。"
+    },
+    {
+      "Name": "body",
+      "Description": "内容元素，包含内边距、颜色、背景色等面板内容区域的展示样式。"
+    }
+  ],
+  "Fields": {
+    "Header": "面板标题。",
+    "ShowArrow": "是否展示当前面板上的箭头（为 false 时，collapsible 不能设为 icon）。",
+    "Collapsible": "所有子面板是否可折叠或指定可折叠触发区域。",
+    "Key": "对应 activeKey。",
+    "Label": "面板标题。",
+    "Extra": "自定义渲染每个面板右上角的内容。",
+    "DestroyOnHidden": "销毁折叠隐藏的面板。",
+    "ForceRender": "被隐藏时是否渲染 body 区域 DOM 结构。",
+    "Children": "body 区域内容。",
+    "Items": "折叠项目内容。",
+    "ActiveKey": "当前激活 tab 面板的 key。",
+    "DefaultActiveKey": "初始化选中面板的 key。",
+    "Accordion": "手风琴模式。",
+    "Ghost": "使折叠面板透明且无边框。",
+    "Bordered": "带边框风格的折叠面板。",
+    "DestroyInactivePanel": "销毁折叠隐藏的面板。",
+    "ExpandIconPlacement": "设置图标位置。",
+    "ExpandIconPosition": "设置图标位置，请使用 expandIconPlacement 替换。",
+    "ExpandIcon": "自定义切换图标。",
+    "Size": "设置折叠面板大小。",
+    "OnChange": "切换面板的回调。"
+  },
+  "Defaults": {
+    "Item.ShowArrow": "true",
+    "Item.DestroyOnHidden": "false",
+    "Item.ForceRender": "false",
+    "Props.ActiveKey": "手风琴模式下默认第一个元素",
+    "Props.Accordion": "false",
+    "Props.Ghost": "false",
+    "Props.Bordered": "true",
+    "Props.DestroyOnHidden": "false",
+    "Props.DestroyInactivePanel": "false",
+    "Props.ExpandIconPlacement": "start",
+    "Props.Size": "medium"
+  },
+  "Tokens": {
+    "borderlessContentBg": "简约风格折叠面板的内容背景",
+    "borderlessContentPadding": "简约风格折叠面板的内容内边距",
+    "contentBg": "折叠面板内容背景",
+    "contentPadding": "折叠面板内容内边距",
+    "contentPaddingLG": "大号折叠面板内容内边距",
+    "contentPaddingSM": "小号折叠面板内容内边距",
+    "headerBg": "折叠面板头部背景",
+    "headerPadding": "折叠面板头部内边距",
+    "headerPaddingLG": "大号折叠面板头部内边距",
+    "headerPaddingSM": "小号折叠面板头部内边距"
+  },
+  "FAQ": [
+    {
+      "Question": "怎样只允许展开一个面板？",
+      "Answer": "启用手风琴模式，并让活动键指向当前面板。动态增删面板时使用稳定的键。"
+    }
+  ]
+}

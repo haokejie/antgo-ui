@@ -1,0 +1,157 @@
+{
+  "Slug": "progress",
+  "Name": "Progress",
+  "Package": "progress",
+  "Upstream": "progress",
+  "Description": "展示操作的当前进度。",
+  "When": "在操作需要较长时间才能完成时，为用户显示该操作的当前进度和状态。当一个操作会打断当前界面，或者需要在后台运行，且耗时可能超过 2 秒时。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "line",
+      "Title": "进度条",
+      "Description": "标准的进度条。"
+    },
+    {
+      "Key": "circle",
+      "Title": "进度圈",
+      "Description": "圈形的进度。"
+    },
+    {
+      "Key": "line-mini",
+      "Title": "小型进度条",
+      "Description": "适合放在较狭窄的区域内。"
+    },
+    {
+      "Key": "circle-micro",
+      "Title": "响应式进度圈",
+      "Description": "响应式的圈形进度，当 Width 小于等于 20 的时候，进度信息将不会显示在进度圈里面，而是以 Tooltip 的形式显示。"
+    },
+    {
+      "Key": "circle-mini",
+      "Title": "小型进度圈",
+      "Description": "小一号的圈形进度。"
+    },
+    {
+      "Key": "dynamic",
+      "Title": "动态展示",
+      "Description": "会动的进度条才是好进度条。"
+    },
+    {
+      "Key": "format",
+      "Title": "自定义文字格式",
+      "Description": "Format 属性指定格式。"
+    },
+    {
+      "Key": "dashboard",
+      "Title": "仪表盘",
+      "Description": "通过设置 Type=dashboard，可以很方便地实现仪表盘样式的进度条。"
+    },
+    {
+      "Key": "segment",
+      "Title": "分段进度条",
+      "Description": "分段展示进度，可以用于细化进度语义。"
+    },
+    {
+      "Key": "linecap",
+      "Title": "边缘形状",
+      "Description": "通过设定 StrokeLinecap=\"butt\" 可以将进度条边缘的形状从闭合的圆形的圆弧调整为断口，详见 stroke-linecap。"
+    },
+    {
+      "Key": "gradient-line",
+      "Title": "自定义进度条渐变色",
+      "Description": "渐变色封装，circle 与 dashboard 设置渐变时 StrokeLinecap 会被忽略。"
+    },
+    {
+      "Key": "steps",
+      "Title": "步骤进度条",
+      "Description": "带步骤的进度条。"
+    },
+    {
+      "Key": "circle-steps",
+      "Title": "步骤进度圈",
+      "Description": "步骤进度圈，支持颜色分段展示，默认间隔为 2px。"
+    },
+    {
+      "Key": "size",
+      "Title": "尺寸",
+      "Description": "进度条尺寸。"
+    },
+    {
+      "Key": "info-position",
+      "Title": "改变进度数值位置",
+      "Description": "改变进度数值位置，可使用 PercentPosition 调整，使进度条数值在进度条内部、外部或底部。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置相对定位和基础容器样式。"
+    },
+    {
+      "Name": "body",
+      "Description": "主体元素，设置进度条的布局和尺寸样式。"
+    },
+    {
+      "Name": "rail",
+      "Description": "导轨元素，设置背景轨道的颜色和圆角样式，steps 模式下没有该元素。"
+    },
+    {
+      "Name": "track",
+      "Description": "轨迹元素，设置进度填充部分的颜色和过渡动画样式。"
+    },
+    {
+      "Name": "indicator",
+      "Description": "指示器元素，设置百分比文本或图标的位置和字体样式。"
+    }
+  ],
+  "Fields": {
+    "Type": "类型，可选 line circle dashboard。",
+    "Status": "状态，可选：success exception normal active(仅限 line)。",
+    "ShowInfo": "是否显示进度数值或状态图标。",
+    "Size": "进度条的尺寸。",
+    "StrokeWidth": "圆形进度条线的宽度，单位是进度条画布宽度的百分比。",
+    "StrokeLinecap": "进度条的样式。",
+    "StrokeColor": "进度条的色彩。",
+    "RailColor": "未完成的分段的颜色。",
+    "TrailColor": "未完成的分段的颜色。已废弃，请使用 railColor。",
+    "GapDegree": "仪表盘进度条缺口角度，可取值 0 ~ 295。",
+    "GapPlacement": "仪表盘进度条缺口位置。",
+    "GapPosition": "仪表盘进度条缺口位置，请使用 gapPlacement 替换。",
+    "Steps": "进度条总共步数。",
+    "Success": "成功进度条相关配置。",
+    "PercentPosition": "进度数值位置，传入对象，align 表示数值的水平位置，type 表示数值在进度条内部还是外部。",
+    "Format": "内容的模板函数。",
+    "Rounding": "用于四舍五入数值的函数。"
+  },
+  "Defaults": {
+    "Props.Type": "line",
+    "Props.Percent": "0",
+    "Props.ShowInfo": "true",
+    "Props.Size": "medium",
+    "Props.StrokeWidth": "6",
+    "Props.StrokeLinecap": "round",
+    "Props.GapDegree": "75",
+    "Props.GapPlacement": "bottom",
+    "Props.GapPosition": "bottom"
+  },
+  "Tokens": {
+    "circleIconFontSize": "圆形进度条图标大小",
+    "circleTextColor": "圆形进度条文字颜色",
+    "circleTextFontSize": "圆形进度条文本大小",
+    "defaultColor": "进度条默认颜色",
+    "lineBorderRadius": "条状进度条圆角",
+    "remainingColor": "进度条剩余部分颜色"
+  },
+  "FAQ": [
+    {
+      "Question": "圆形进度与仪表盘如何区分？",
+      "Answer": "圆形进度显示完整圆环。仪表盘保留缺口，可以通过缺口角度和位置控制显示范围。"
+    }
+  ]
+}

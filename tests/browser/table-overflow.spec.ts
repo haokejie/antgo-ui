@@ -12,7 +12,7 @@ for (const viewport of [
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => recordConsoleError(message, errors));
-    const response = await page.goto("/components/table?csp=strict");
+    const response = await page.goto("/components/table?csp=strict&fixtures=1");
     expect(response?.status()).toBe(200);
     await expect(page.locator('html[data-antgo-ready="true"]')).toHaveCount(1);
     const frames = await page

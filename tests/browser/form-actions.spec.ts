@@ -11,7 +11,7 @@ function captureErrors(page: Page): string[] {
   return errors;
 }
 async function open(page: Page) {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 const item = (page: Page) => page.locator("[data-antgo-form-item]:has(#actions-name)");

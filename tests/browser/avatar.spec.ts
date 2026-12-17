@@ -8,7 +8,7 @@ async function open(page: Page) {
   page.on("console", (m) => {
     recordConsoleError(m, errors);
   });
-  const r = await page.goto("/components/avatar?csp=strict");
+  const r = await page.goto("/components/avatar?csp=strict&fixtures=1");
   expect(r?.status()).toBe(200);
   expect(r?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

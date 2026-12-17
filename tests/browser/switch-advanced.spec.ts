@@ -17,7 +17,7 @@ function errors(page: Page) {
   return log;
 }
 async function open(page: Page, query = "") {
-  await page.goto(`/components/switch?csp=strict${query}`);
+  await page.goto(`/components/switch?csp=strict&fixtures=1${query}`);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 function events(page: Page) {

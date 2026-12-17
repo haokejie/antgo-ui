@@ -79,7 +79,7 @@ async function open(page: Page, audit?: string) {
     recordConsoleError(message, errors);
   });
   const response = await page.goto(
-    `/components/tabs?csp=strict${audit ? `&audit=${encodeURIComponent(audit)}` : ""}`,
+    `/components/tabs?csp=strict&fixtures=1${audit ? `&audit=${encodeURIComponent(audit)}` : ""}`,
   );
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
@@ -921,7 +921,7 @@ test("Tabs missing default key preserves SSR absence then falls back without onC
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const noJS = await context.newPage();
-    await noJS.goto("/components/tabs?csp=strict");
+    await noJS.goto("/components/tabs?csp=strict&fixtures=1");
     await expect(noJS.locator('#tabs-fallback [role="tabpanel"]')).toHaveCount(0);
   } finally {
     await context.close();

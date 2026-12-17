@@ -86,7 +86,7 @@ for (const bound of [false, true]) {
     });
     await page.goto(
       bound
-        ? "/components/input?csp=strict"
+        ? "/components/input?csp=strict&fixtures=1"
         : "/components/input?csp=strict&events-audit=bare-keyboard-order",
     );
     await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

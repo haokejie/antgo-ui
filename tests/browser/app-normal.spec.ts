@@ -55,7 +55,7 @@ for (const width of [1440, 390])
           health.csp.push(event.violatedDirective),
         );
       });
-      const response = await page.goto("/components/app?csp=strict");
+      const response = await page.goto("/components/app?csp=strict&fixtures=1");
       expect(response?.status()).toBe(200);
       expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
       await expect(page).toHaveTitle(/App/);

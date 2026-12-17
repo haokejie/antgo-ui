@@ -24,7 +24,7 @@ for (const width of [1440, 390]) {
           health.csp.push(event.violatedDirective),
         );
       });
-      const response = await page.goto("/components/message?csp=strict");
+      const response = await page.goto("/components/message?csp=strict&fixtures=1");
       expect(response?.status()).toBe(200);
       expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
       await expect(page).toHaveTitle(/Message/);
@@ -225,7 +225,7 @@ test("Message restores the live Input if a same-key Renderer replacement fails",
 }) => {
   const errors: string[] = [];
   page.on("console", (message) => recordConsoleError(message, errors));
-  await page.goto("/components/message?csp=strict");
+  await page.goto("/components/message?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const next = page.locator("#message-normal-render-second"),
     draft = page.getByLabel("动态提示备注", { exact: true });
@@ -265,7 +265,7 @@ test("Message immediately destroying the first static message leaves the service
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => recordConsoleError(message, errors));
-  await page.goto("/components/message?csp=strict");
+  await page.goto("/components/message?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const appeared = await page.evaluate(() => {
     const open = document.getElementById("message-normal-success");

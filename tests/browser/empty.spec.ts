@@ -8,7 +8,7 @@ async function open(page: Page) {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  const response = await page.goto("/components/empty?csp=strict");
+  const response = await page.goto("/components/empty?csp=strict&fixtures=1");
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   return errors;
@@ -20,7 +20,7 @@ test("Empty SSR renders both exact illustrations and actionable documentation wi
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/empty?csp=strict");
+  await page.goto("/components/empty?csp=strict&fixtures=1");
   await expect(page.getByRole("heading", { name: "Empty 空状态", exact: true })).toHaveCount(1);
   await expect(page.locator("pre code")).toContainText("empty.New");
   await expect(part(page, "empty-default", "image")).toHaveCSS("height", "100px");

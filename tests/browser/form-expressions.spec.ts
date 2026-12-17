@@ -6,7 +6,7 @@ const current = { op: "value" };
 const item = (page: Page, id: string) =>
   page.locator(`[data-antgo-form-item]:has(#expression-${id})`);
 async function open(page: Page) {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 async function configure(page: Page, id: string, changes: object) {

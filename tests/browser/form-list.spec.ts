@@ -8,7 +8,7 @@ test("List reruns Go content and keeps stable keys, nested paths and complete va
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const demo = page.locator("#form-list");
   const rows = demo.locator("[data-list-key]");
@@ -50,7 +50,7 @@ test("List reruns Go content and keeps stable keys, nested paths and complete va
 test("List errors, touched metadata and focus follow the row rather than its index", async ({
   page,
 }) => {
-  await page.goto("/components/form");
+  await page.goto("/components/form?fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const demo = page.locator("#form-list"),
     rows = demo.locator("[data-list-key]");
@@ -83,7 +83,7 @@ test("a callback from a different Form cannot invalidate a pending List change",
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   let release!: () => void;
   const blocked = new Promise<void>((resolve) => {
@@ -113,7 +113,7 @@ test("a callback from a different Form cannot invalidate a pending List change",
 test("a delayed List response cannot overwrite a newer edit or commit an obsolete structure", async ({
   page,
 }) => {
-  await page.goto("/components/form");
+  await page.goto("/components/form?fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   let release!: () => void;
   const blocked = new Promise<void>((resolve) => {
@@ -141,7 +141,7 @@ test("failed List mounting restores keys, model, errors and active controls", as
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.goto("/components/form");
+  await page.goto("/components/form?fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const demo = page.locator("#form-list"),
     rows = demo.locator("[data-list-key]");
@@ -177,7 +177,7 @@ test("failed List mounting restores keys, model, errors and active controls", as
 test("external array assignment and a preserved DOM remount refresh the Go list structure", async ({
   page,
 }) => {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const demo = page.locator("#form-list"),
     rows = demo.locator("[data-list-key]");
@@ -222,7 +222,7 @@ for (const viewport of [
       page.on("console", (m) => {
         if (m.type() === "error") errors.push(m.text());
       });
-      await page.goto("/components/form?csp=1");
+      await page.goto("/components/form?csp=1&fixtures=1");
       await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
       await expect(page).toHaveTitle("Form 表单 · AntGo UI");
       const demo = page.locator("#form-list"),
@@ -287,7 +287,7 @@ test("List key and index operations agree with pinned rc-form", async ({ page })
   await page.route("**/_list-oracle.js", (route) =>
     route.fulfill({ body: code, contentType: "text/javascript" }),
   );
-  await page.goto("/components/form");
+  await page.goto("/components/form?fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const oracle = await page.evaluate(async () => {
     const url = "/_list-oracle.js";
@@ -325,7 +325,7 @@ test("List custom validation blocks empty submission, refreshes after structure 
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const demo = page.locator("#form-list"),
     rows = demo.locator("[data-list-key]"),

@@ -1,0 +1,10 @@
+.button-gradient.ant-btn-primary::before {
+  content: "";
+  background: linear-gradient(135deg, #6253e1, #04befe);
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  transition: opacity var(--ant-motion-duration-slow);
+}
+.button-gradient.ant-btn-primary > span { position: relative; }
+.button-gradient.ant-btn-primary:hover::before { opacity: 0; }

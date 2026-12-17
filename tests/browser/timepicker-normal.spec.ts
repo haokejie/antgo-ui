@@ -98,7 +98,7 @@ async function observe(page: Page) {
   return run;
 }
 async function openPage(page: Page, route: string, anchor: string, run: Run) {
-  const response = await page.goto(`${route}?csp=strict#${anchor}`);
+  const response = await page.goto(`${route}?csp=strict&fixtures=1#${anchor}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

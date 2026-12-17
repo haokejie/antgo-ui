@@ -1,0 +1,401 @@
+{
+  "Slug": "table",
+  "Name": "Table",
+  "Package": "table",
+  "Upstream": "table",
+  "Description": "展示行列数据。",
+  "When": "当有大量结构化的数据需要展现时。当需要对数据进行排序、搜索、分页、自定义操作等复杂行为时。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本用法",
+      "Description": "简单的表格，最后一列是各种操作。"
+    },
+    {
+      "Key": "jsx",
+      "Title": "组合列定义",
+      "Description": "通过 Go 列定义组合表头与单元格内容。"
+    },
+    {
+      "Key": "row-selection",
+      "Title": "可选择",
+      "Description": "第一列是联动的选择框。可以通过 RowSelection.Type 属性指定选择类型，默认为 checkbox。"
+    },
+    {
+      "Key": "row-selection-and-operation",
+      "Title": "选择和操作",
+      "Description": "选择后进行操作，完成后清空选择，通过 RowSelection.SelectedRowKeys 来控制选中项。"
+    },
+    {
+      "Key": "row-selection-custom",
+      "Title": "自定义选择项",
+      "Description": "通过 RowSelection.Selections 自定义选择项，默认不显示下拉选项，设为 true 时显示默认选择项。"
+    },
+    {
+      "Key": "head",
+      "Title": "筛选和排序",
+      "Description": "对某一列数据进行筛选，使用列的 Filters 属性来指定需要筛选菜单的列，OnFilter 用于筛选当前数据，FilterMultiple 用于指定多选和单选，FilterOnClose 用于指定是否在筛选菜单关闭时触发筛选。"
+    },
+    {
+      "Key": "filter-in-tree",
+      "Title": "树型筛选菜单",
+      "Description": "可以使用 FilterMode 来修改筛选菜单的 UI，可选值有 Menu（默认）和 tree。"
+    },
+    {
+      "Key": "filter-search",
+      "Title": "自定义筛选的搜索",
+      "Description": "FilterSearch 用于开启筛选项的搜索，通过 FilterSearch:(input, Record) => boolean 设置自定义筛选方法。"
+    },
+    {
+      "Key": "multiple-sorter",
+      "Title": "多列排序",
+      "Description": "Column.Sorter 支持 multiple 字段以配置多列排序优先级。通过 Sorter.compare 配置排序逻辑，你可以通过不设置该函数只启动多列排序的交互形式。"
+    },
+    {
+      "Key": "reset-filter",
+      "Title": "可控的筛选和排序",
+      "Description": "使用受控属性对筛选和排序状态进行控制。"
+    },
+    {
+      "Key": "custom-filter-panel",
+      "Title": "自定义筛选菜单",
+      "Description": "通过 FilterDropdown 自定义的列筛选功能，并实现一个搜索列的示例。"
+    },
+    {
+      "Key": "ajax",
+      "Title": "远程加载数据",
+      "Description": "请求本地示例数据，体验服务端分页与排序。"
+    },
+    {
+      "Key": "size",
+      "Title": "紧凑型",
+      "Description": "两种紧凑型的列表，小型列表只用于对话框内。"
+    },
+    {
+      "Key": "bordered",
+      "Title": "带边框",
+      "Description": "添加表格边框线，页头和页脚。"
+    },
+    {
+      "Key": "expand",
+      "Title": "可展开",
+      "Description": "当表格内容较多不能一次性完全展示时。"
+    },
+    {
+      "Key": "expand-all",
+      "Title": "展开全部行",
+      "Description": "使用 ExpandedRowRender 时，可以通过 ShowExpandAll 在展开列的表头中显示全部展开控件。该控件只影响当前页中允许展开的行。"
+    },
+    {
+      "Key": "order-column",
+      "Title": "特殊列排序",
+      "Description": "通过示例样式调整展开列与选择列的显示顺序，表格内部仍保留原有的节点顺序。"
+    },
+    {
+      "Key": "colspan-rowspan",
+      "Title": "表格行/列合并",
+      "Description": "表头只支持列合并，使用 Column 里的 ColSpan 进行设置。"
+    },
+    {
+      "Key": "tree-data",
+      "Title": "树形数据展示",
+      "Description": "表格支持树形数据的展示，当数据中有 Children 字段时会自动展示为树形表格，如果不需要或配置为其他字段可以用 ChildrenColumnName 进行配置。"
+    },
+    {
+      "Key": "fixed-header",
+      "Title": "固定表头",
+      "Description": "方便一页内展示大量数据。"
+    },
+    {
+      "Key": "auto-height",
+      "Title": "自动高度",
+      "Description": "通过封装，实现 Table 始终自动填充容器高度。"
+    },
+    {
+      "Key": "fixed-columns",
+      "Title": "固定列",
+      "Description": "对于列数很多的数据，可以固定前后的列，横向滚动查看其它数据，需要和 Scroll.x 配合使用。"
+    },
+    {
+      "Key": "fixed-gapped-columns",
+      "Title": "堆叠固定列",
+      "Description": "混合固定列，滚动到一定距离进行堆叠，推荐配合 Bordered 使用。"
+    },
+    {
+      "Key": "fixed-columns-header",
+      "Title": "固定头和列",
+      "Description": "适合同时展示有大量数据和数据列。"
+    },
+    {
+      "Key": "hidden-columns",
+      "Title": "隐藏列",
+      "Description": "使用 Hidden 隐藏列。"
+    },
+    {
+      "Key": "grouping-columns",
+      "Title": "表头分组",
+      "Description": "Columns[n] 可以内嵌 Children，以渲染分组表头。"
+    },
+    {
+      "Key": "edit-cell",
+      "Title": "可编辑单元格",
+      "Description": "带单元格编辑功能的表格。当配合 ShouldCellUpdate 使用时请注意闭包问题。"
+    },
+    {
+      "Key": "edit-row",
+      "Title": "可编辑行",
+      "Description": "带行编辑功能的表格。"
+    },
+    {
+      "Key": "nested-table",
+      "Title": "嵌套子表格",
+      "Description": "展示每行数据更详细的信息。"
+    },
+    {
+      "Key": "drag-sorting",
+      "Title": "拖拽排序",
+      "Description": "拖动条目调整排列顺序。"
+    },
+    {
+      "Key": "drag-column-sorting",
+      "Title": "列拖拽排序",
+      "Description": "通过拖拽调整列顺序。"
+    },
+    {
+      "Key": "drag-sorting-handler",
+      "Title": "拖拽手柄列",
+      "Description": "拖动手柄调整排列顺序。"
+    },
+    {
+      "Key": "ellipsis",
+      "Title": "单元格自动省略",
+      "Description": "设置 Column.Ellipsis 可以让单元格内容根据宽度自动省略。"
+    },
+    {
+      "Key": "column-defaults",
+      "Title": "统一列配置",
+      "Description": "通过 Column 在 Table 上统一设置列属性，并按需在单列上覆盖。"
+    },
+    {
+      "Key": "ellipsis-custom-tooltip",
+      "Title": "自定义单元格省略提示",
+      "Description": "设置 Column.Ellipsis.ShowTitle 关闭单元格内容自动省略后默认的 Title 提示, 使用 Tooltip 替代。"
+    },
+    {
+      "Key": "custom-empty",
+      "Title": "自定义空状态",
+      "Description": "自定义空状态。"
+    },
+    {
+      "Key": "summary",
+      "Title": "总结栏",
+      "Description": "通过 Summary 设置总结栏。"
+    },
+    {
+      "Key": "virtual-list",
+      "Title": "虚拟列表",
+      "Description": "通过 Virtual 开启虚拟滚动，此时 Scroll.x 与 Scroll.y 必须设置且为 number 类型。"
+    },
+    {
+      "Key": "responsive",
+      "Title": "响应式",
+      "Description": "响应式配置列的展示。"
+    },
+    {
+      "Key": "pagination",
+      "Title": "分页设置",
+      "Description": "表格的分页设置。"
+    },
+    {
+      "Key": "sticky",
+      "Title": "随页面滚动的固定表头和滚动条",
+      "Description": "对于长表格，需要滚动才能查看表头和滚动条，那么现在可以设置跟随页面固定表头和滚动条。"
+    },
+    {
+      "Key": "dynamic-settings",
+      "Title": "动态控制表格属性",
+      "Description": "选择不同配置组合查看效果。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含字体大小、背景色、圆角、滚动条颜色等表格容器的基础样式。"
+    },
+    {
+      "Name": "title",
+      "Description": "标题元素，包含表格标题的样式和布局。"
+    },
+    {
+      "Name": "content",
+      "Description": "内容元素，包含表格内容区域的样式和布局。"
+    },
+    {
+      "Name": "section",
+      "Description": "容器元素，包含清除浮动、最大宽度、滚动条背景等表格包装容器样式。"
+    },
+    {
+      "Name": "footer",
+      "Description": "底部元素，包含表格底部的背景色、文字颜色等样式。"
+    }
+  ],
+  "Fields": {
+    "ColSpan": "表头列合并，设置为 0 时，不渲染。",
+    "Pagination": "配置分页器。关闭分页时直接显示当前数据。",
+    "Filters": "表头的筛选菜单项。",
+    "Sorter": "排序函数，本地排序使用一个函数(参考 Array.sort 的 compareFunction)。需要服务端排序可设为 true（单列排序） 或 { multiple: number }（多列排序）。",
+    "DataIndex": "列数据在数据项中对应的路径，支持通过数组查询嵌套路径。",
+    "Title": "列头显示文字（函数用法。",
+    "Hidden": "隐藏列。",
+    "RowScope": "设置列范围。",
+    "OnCell": "设置单元格属性。",
+    "OnHeaderCell": "设置头部单元格属性。",
+    "Width": "列宽度（指定了也不生效？）。",
+    "MinWidth": "最小列宽度，只在 tableLayout=\"auto\" 时有效。",
+    "Responsive": "响应式 breakpoint 配置列表。未设置则始终可见。",
+    "Fixed": "（IE 下无效）列是否固定，可选 true (等效于 'start') 'start' 'end'。",
+    "Align": "设置列的对齐方式。",
+    "SortIcon": "自定义 sort 图标。",
+    "SortOrder": "指定当前列的排序方向。",
+    "DefaultSortOrder": "默认排序顺序。",
+    "SortDirections": "支持的排序方式，覆盖 Table 中 sortDirections， 取值为 ascend descend。",
+    "ShowSorterTooltip": "表头显示下一次排序的 tooltip 提示, 覆盖 table 中 showSorterTooltip。",
+    "FilteredValue": "筛选的受控属性，外界可用此控制列的筛选状态，值为已筛选的 value 数组。",
+    "DefaultFilteredValue": "默认筛选值。",
+    "OnFilter": "本地模式下，确定筛选的运行函数。",
+    "FilterMultiple": "是否多选。",
+    "FilterMode": "指定筛选菜单的用户界面。",
+    "FilterSearch": "筛选菜单项是否可搜索。",
+    "FilterOnClose": "是否在筛选菜单关闭时触发筛选。",
+    "Filtered": "标识数据是否经过过滤，筛选图标会高亮。",
+    "FilterDropdown": "可以自定义筛选菜单，此函数只负责渲染图层，需要自行编写各种交互。",
+    "FilterIcon": "自定义 filter 图标。",
+    "FilterDropdownProps": "筛选下拉菜单的配置。",
+    "FilterResetToDefaultFilteredValue": "点击重置按钮的时候，是否恢复默认筛选值。",
+    "Render": "生成复杂数据的渲染函数，参数分别为当前单元格的值，当前行数据，行索引。",
+    "ShouldCellUpdate": "自定义单元格渲染时机。",
+    "ExpandIcon": "已废弃，请使用 components.ExpandIcon。此配置仅作为行展开图标的后备方案保留。",
+    "Expandable": "配置展开属性。",
+    "ExpandedRowKeys": "展开的行，控制属性。",
+    "DefaultExpandedRowKeys": "默认展开的行。",
+    "DefaultExpandAllRows": "初始时，是否展开所有行。",
+    "ShowExpandAll": "是否显示当前页可展开行的全部展开控件，仅在使用 expandedRowRender 时可用。",
+    "OnExpandAll": "点击全部展开图标时触发。",
+    "ChildrenColumnName": "指定树形结构的列名。",
+    "RowExpandable": "设置是否允许行展开（dataSource 若存在 children 字段将不生效）。",
+    "ExpandedRowRender": "额外的展开行。",
+    "ExpandedRowClassName": "展开行的 className。",
+    "ExpandRowByClick": "通过点击行来展开子行。",
+    "IndentSize": "展示树形数据时，每层缩进的宽度，以 px 为单位。",
+    "ShowExpandColumn": "是否显示展开图标列。",
+    "ColumnTitle": "自定义展开列表头。",
+    "ColumnWidth": "自定义展开列宽度。",
+    "OnExpand": "点击展开图标时触发。",
+    "OnExpandedRowsChange": "展开的行变化时触发。",
+    "OnChange": "分页、排序、筛选变化时触发。",
+    "Placement": "指定分页显示的位置， 取值为topStart | topCenter | topEnd |bottomStart | bottomCenter | bottomEnd| none。",
+    "Position": "指定分页显示的位置， 取值为topLeft | topCenter | topRight |bottomLeft | bottomCenter | bottomRight | none，请使用 placement 替换。",
+    "Components": "覆盖默认的 table 元素，包括通过 ExpandIcon 自定义行展开和全部展开图标。",
+    "DataSource": "表格行数据。记录类型由 Props 的类型参数决定。",
+    "Columns": "列配置。通过 DataIndex 指向行数据的字段，或自定义单元格渲染。",
+    "Column": "统一列配置，仅在单列未声明同名属性时生效。",
+    "RowKey": "行的唯一标识。排序和分页时使用同一个键来保留选中状态。",
+    "RowSelection": "设置行选择方式、受控的行键和选择事件。",
+    "OnRow": "设置行属性。",
+    "OnHeaderRow": "设置头部行属性。",
+    "RowClassName": "表格行的类名。",
+    "Scroll": "表格是否可滚动，也可以指定滚动区域的宽、高，配置项。",
+    "Sticky": "设置粘性头部和滚动条。",
+    "TableLayout": "表格元素的 table-layout 属性，设为 fixed 表示内容不会影响列的布局。",
+    "Bordered": "是否展示外边框和列边框。",
+    "Size": "表格大小。",
+    "ShowHeader": "是否显示表头。",
+    "Loading": "页面是否加载中。",
+    "Virtual": "支持虚拟列表。",
+    "Locale": "默认文案设置，目前包括排序、过滤、空数据文案。",
+    "RowHoverable": "表格行是否开启 hover 交互。",
+    "Props.SortDirections": "支持的排序方式，取值为 ascend descend。",
+    "Props.ShowSorterTooltip": "表头是否显示下一次排序的 tooltip 提示。当参数类型为对象时，将被设置为 Tooltip 的属性。",
+    "Props.Title": "表格标题。",
+    "Footer": "表格尾部。",
+    "Summary": "总结栏。",
+    "OnScroll": "表单内容滚动时触发（虚拟滚动下只有垂直滚动会触发事件）。",
+    "RenderCell": "渲染勾选框，用法与 Column 的 render 相同。",
+    "Selections": "自定义选择项 配置项, 设为 true 时使用默认选择项。",
+    "GetCheckboxProps": "选择框的默认属性配置。",
+    "SelectedRowKeys": "指定选中项的 key 数组，需要和 onChange 进行配合。",
+    "DefaultSelectedRowKeys": "默认选中项的 key 数组。",
+    "PreserveSelectedRowKeys": "当数据被删除时仍然保留选项的 key。",
+    "HideSelectAll": "隐藏全选勾选框与自定义选择项。"
+  },
+  "Defaults": {
+    "Column.Hidden": "false",
+    "Column.Ellipsis": "false",
+    "Column.Fixed": "false",
+    "Column.Align": "left",
+    "Column.FilterMultiple": "true",
+    "Column.FilterMode": "menu",
+    "Column.FilterSearch": "false",
+    "Column.FilterOnClose": "true",
+    "Column.Filtered": "false",
+    "Column.FilterResetToDefaultFilteredValue": "false",
+    "Props.RowKey": "key",
+    "Props.Bordered": "false",
+    "Props.Size": "large",
+    "Props.ShowHeader": "true",
+    "Props.Loading": "false",
+    "Props.Locale": "默认值",
+    "Props.RowHoverable": "true"
+  },
+  "Tokens": {
+    "bodySortBg": "表格排序列背景色",
+    "borderColor": "表格边框/分割线颜色",
+    "cellFontSize": "单元格文字大小（默认大尺寸）",
+    "cellFontSizeMD": "单元格文字大小（中等尺寸）",
+    "cellFontSizeSM": "单元格文字大小（小尺寸）",
+    "cellPaddingBlock": "单元格纵向内间距",
+    "cellPaddingBlockMD": "单元格纵向内间距（中等尺寸）",
+    "cellPaddingBlockSM": "单元格纵向内间距（小尺寸）",
+    "cellPaddingInline": "单元格横向内间距（默认大尺寸）",
+    "cellPaddingInlineMD": "单元格横向内间距（中等尺寸）",
+    "cellPaddingInlineSM": "单元格横向内间距（小尺寸）",
+    "expandIconBg": "展开按钮背景色",
+    "expandIconHalfInner": "展开图标内部半径",
+    "expandIconMarginTop": "展开图标上外边距",
+    "expandIconScale": "展开图标缩放比例",
+    "expandIconSize": "展开图标尺寸",
+    "filterDropdownBg": "过滤下拉菜单颜色",
+    "filterDropdownMenuBg": "过滤下拉菜单选项背景",
+    "fixedHeaderSortActiveBg": "固定表头排序激活态背景色",
+    "footerBg": "表格底部背景色",
+    "footerColor": "表格底部文字颜色",
+    "headerBg": "表头背景",
+    "headerBorderRadius": "表头圆角",
+    "headerColor": "表头文字颜色",
+    "headerFilterHoverBg": "表头过滤按钮悬浮背景色",
+    "headerIconColor": "头部图标颜色",
+    "headerIconHoverColor": "头部图标悬停颜色",
+    "headerSortActiveBg": "表头排序激活态背景色",
+    "headerSortHoverBg": "表头排序激活态悬浮背景色",
+    "headerSplitColor": "表头分割线颜色",
+    "rowExpandedBg": "表格行展开背景色",
+    "rowHoverBg": "表格行悬浮背景色",
+    "rowSelectedBg": "表格行选中背景色",
+    "rowSelectedHoverBg": "表格行选中悬浮背景色",
+    "selectionColumnWidth": "选择列宽度",
+    "stickyScrollBarBg": "Sticky 模式下滚动条背景色",
+    "stickyScrollBarBorderRadius": "Sticky 模式下滚动条圆角"
+  },
+  "FAQ": [
+    {
+      "Question": "勾选后排序，怎样保持选中同一行？",
+      "Answer": "给每行提供稳定且唯一的行键，按键保存已选项。行号会随排序和分页变化。"
+    }
+  ]
+}

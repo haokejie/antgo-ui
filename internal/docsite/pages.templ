@@ -211,8 +211,9 @@ templ article(d documentNav, catalog catalog, scenarios []demos.Scenario) {
 					<div class="notice">用模型绑定受控字段，用类型化 POST 发送事件。查询可按通道取消过期请求。</div>
 				} else {
 					<h1>Button <span class="title-cn">按钮</span></h1>
-					<p class="lead">按钮用于开始一个即时操作。支持 Go 和 templ 内容组合。</p>
-					<div class="notice">通过 Provider 设置默认颜色、外观、尺寸与形状，或为单个按钮设置语义样式和加载状态。</div>
+					<p class="lead">按钮用于开始一个即时操作。</p>
+                    <h2 id="when-to-use">何时使用</h2>
+                    <p>当用户需要触发一项操作时，使用按钮。一个操作区通常只放一个主按钮，其他操作可以使用默认、虚线、文本或链接按钮。</p>
 				}
 				@gallery(d, scenarios)
                 if route == "/components/select" {
@@ -610,12 +611,7 @@ templ article(d documentNav, catalog catalog, scenarios []demos.Scenario) {
 <p>Class / Provider.Affix.Class 与 Style 在外层占位根，RootClass / prefix / hash / CSSVar 类只在固定后的内部根。OnChange 接收 affix.Change.Affixed，按创建测量任务时的渲染状态判断；两个独立 RAF 可分别通知相同的 true，与原生一致。Ref.UpdatePosition 返回本地命令。Provider.Affix 是整体替换的静态 class/style 对象。</p>
 <p>theme.Components["Affix"].Token 支持 zIndexPopup，默认为 zIndexBase+10。hash 随当前主题更新，zeroRuntime 保留实例首次挂载模式；零运行时结构样式需显式包含 affix.Styles()。动态几何继续使用 nonce CSS。外层 padding 会形成原生同样的占位尺寸反馈，内容间距应放在 children 内层。</p>
 } else if route == "/components/button" {
-<h2>Go 与 templ 用法</h2><pre><code>{buttonExample}</code></pre>
-<h2>颜色、外观与状态</h2><p>Color 与 Variant 同时指定时优先，支持默认、主要、危险及全部预设色；否则先解析 Type / Danger，单独 Variant=solid 使用主要色。Ghost 将 solid 转为 outlined，文本和链接忽略 Ghost。</p>
-<p>Size 为 small、medium、large，middle 保留兼容。Shape 为 default、square、circle、round；圆角随高度变化。Block 使用全宽。没有内容且有图标或可见 loading 时使用仅图标布局；HasContent 明确保留不透明空片段，false 不执行隐藏内容，省略时以单次渲染输出是否为空决定。</p>
-<p>Disabled 显式覆盖 Provider，DisabledWhen 和 Form pending 参与最终状态；链接禁用时移除 href 并退出 Tab 顺序。按钮沿宿主继承方向与语言，RTL 配置只附加原生类；调用方可通过 Attrs 设置 dir / lang。</p>
-<h2>样式与主题</h2><p>ClassNames / Styles / ResolveSemantic 对应 root、icon、content。普通 Style 最后覆盖 root，预设色和六种 variant 共享一份样式模板；组件 token 与全局色板保持作用域和 CSSVar 命名空间。paddingBlock / contentLineHeight 保留公开 token，但固定上游没有将其用于按钮几何。</p>
-<p>config.ButtonConfig 支持 Color / Variant / Shape / AutoInsertSpace / LoadingIcon 及注册 Resolve，省略继承，非 nil 空对象整体重置。Provider 与局部回调接收独立的合并 Props，SSR 预备禁用、实际 loading 与 Search 外观有限状态；Region 恢复后重新求值。样式按 Provider 语义、Provider Style、局部语义、局部 Style 覆盖，浏览器 CSSOM 清除 shorthand/longhand 空值，SSR 保留原始有效声明。任意动态内容、loading 出入动画以及全库 CSS-in-JS 模式仍在兼容清单中。</p>
+@buttonDocumentation(catalog.ButtonTokens)
                 } else if route == "/components/input" {
 <h2>Go 与 templ 用法</h2><pre><code>{inputExample}</code></pre>
 <p>input.Search 的 AddonAfter 在按钮之后放置额外内容。EnterButton 可用 content.Number(0)、文本或自定义元素。原生按钮和 button.New 会保留自身的无障碍属性。</p>

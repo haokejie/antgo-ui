@@ -23,7 +23,7 @@ async function open(page: Page) {
   page.on("console", (message) => {
     recordConsoleError(message, errors);
   });
-  const response = await page.goto("/components/tabs?csp=strict");
+  const response = await page.goto("/components/tabs?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page).toHaveTitle("Tabs 标签页 · AntGo UI");

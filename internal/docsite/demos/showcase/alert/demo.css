@@ -1,0 +1,22 @@
+.ant-alert:has(.showcase-marquee) .ant-alert-section {
+  overflow: hidden;
+}
+.showcase-marquee {
+  width: max-content;
+  white-space: nowrap;
+  animation: showcase-marquee 14s linear infinite;
+}
+.showcase-marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes showcase-marquee {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-marquee {
+    width: auto;
+    white-space: normal;
+    animation: none;
+  }
+}

@@ -28,7 +28,7 @@ type Entry = {
   };
 };
 async function open(page: Page) {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 function monitor(page: Page) {

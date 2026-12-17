@@ -474,7 +474,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "<h1>Button <span class=\"title-cn\">按钮</span></h1><p class=\"lead\">按钮用于开始一个即时操作。支持 Go 和 templ 内容组合。</p><div class=\"notice\">通过 Provider 设置默认颜色、外观、尺寸与形状，或为单个按钮设置语义样式和加载状态。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "<h1>Button <span class=\"title-cn\">按钮</span></h1><p class=\"lead\">按钮用于开始一个即时操作。</p><h2 id=\"when-to-use\">何时使用</h2><p>当用户需要触发一项操作时，使用按钮。一个操作区通常只放一个主按钮，其他操作可以使用默认、虚线、文本或链接按钮。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -495,7 +495,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var2 string
 				templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(demos.SelectExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 219, Col: 69}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 220, Col: 69}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 				if templ_7745c5c3_Err != nil {
@@ -508,7 +508,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var3 string
 				templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(demos.SelectSearchExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 248, Col: 64}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 249, Col: 64}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 				if templ_7745c5c3_Err != nil {
@@ -521,7 +521,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var4 string
 				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(demos.SelectDataExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 248, Col: 253}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 249, Col: 253}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 				if templ_7745c5c3_Err != nil {
@@ -534,7 +534,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var5 string
 				templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(demos.SelectPlaceholderExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 249, Col: 63}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 250, Col: 63}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 				if templ_7745c5c3_Err != nil {
@@ -547,7 +547,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(demos.SelectRendererExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 250, Col: 93}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 251, Col: 93}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 				if templ_7745c5c3_Err != nil {
@@ -565,7 +565,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var7 string
 				templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(demos.StepsExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 252, Col: 49}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 253, Col: 49}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 				if templ_7745c5c3_Err != nil {
@@ -583,7 +583,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var8 string
 				templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(demos.PaginationExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 255, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 256, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 				if templ_7745c5c3_Err != nil {
@@ -596,7 +596,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var9 string
 				templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(demos.PaginationRendererExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 256, Col: 74}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 257, Col: 74}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 				if templ_7745c5c3_Err != nil {
@@ -614,7 +614,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var10 string
 				templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(demos.SliderExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 263, Col: 57}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 264, Col: 57}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 				if templ_7745c5c3_Err != nil {
@@ -632,7 +632,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var11 string
 				templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TreeExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 270, Col: 55}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 271, Col: 55}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 				if templ_7745c5c3_Err != nil {
@@ -650,7 +650,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var12 string
 				templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(demos.ListExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 277, Col: 55}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 278, Col: 55}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 				if templ_7745c5c3_Err != nil {
@@ -668,7 +668,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var13 string
 				templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(demos.MasonryExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 284, Col: 58}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 285, Col: 58}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
 				if templ_7745c5c3_Err != nil {
@@ -686,7 +686,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var14 string
 				templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TypographyExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 291, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 292, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
 				if templ_7745c5c3_Err != nil {
@@ -699,7 +699,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var15 string
 				templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TypographyCopyExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 292, Col: 72}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 293, Col: 72}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
 				if templ_7745c5c3_Err != nil {
@@ -717,7 +717,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var16 string
 				templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(demos.ImageExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 301, Col: 56}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 302, Col: 56}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
 				if templ_7745c5c3_Err != nil {
@@ -735,7 +735,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var17 string
 				templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(demos.MessageExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 309, Col: 58}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 310, Col: 58}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
 				if templ_7745c5c3_Err != nil {
@@ -753,7 +753,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var18 string
 				templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TreeSelectExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 315, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 316, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
 				if templ_7745c5c3_Err != nil {
@@ -771,7 +771,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var19 string
 				templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(demos.CascaderExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 323, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 324, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
 				if templ_7745c5c3_Err != nil {
@@ -789,7 +789,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var20 string
 				templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinStringErrs(demos.ListyExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 331, Col: 56}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 332, Col: 56}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
 				if templ_7745c5c3_Err != nil {
@@ -807,7 +807,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var21 string
 				templ_7745c5c3_Var21, templ_7745c5c3_Err = templ.JoinStringErrs(demos.ColorPickerExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 340, Col: 62}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 341, Col: 62}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var21))
 				if templ_7745c5c3_Err != nil {
@@ -825,7 +825,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var22 string
 				templ_7745c5c3_Var22, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TableExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 349, Col: 56}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 350, Col: 56}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var22))
 				if templ_7745c5c3_Err != nil {
@@ -838,7 +838,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var23 string
 				templ_7745c5c3_Var23, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TableSummaryExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 353, Col: 73}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 354, Col: 73}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var23))
 				if templ_7745c5c3_Err != nil {
@@ -851,7 +851,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var24 string
 				templ_7745c5c3_Var24, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TableStickyExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 354, Col: 75}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 355, Col: 75}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var24))
 				if templ_7745c5c3_Err != nil {
@@ -864,7 +864,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var25 string
 				templ_7745c5c3_Var25, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TableCellExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 355, Col: 70}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 356, Col: 70}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var25))
 				if templ_7745c5c3_Err != nil {
@@ -877,7 +877,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var26 string
 				templ_7745c5c3_Var26, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TableVirtualExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 356, Col: 83}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 357, Col: 83}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var26))
 				if templ_7745c5c3_Err != nil {
@@ -890,7 +890,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var27 string
 				templ_7745c5c3_Var27, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TableSelectionContentExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 359, Col: 95}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 360, Col: 95}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var27))
 				if templ_7745c5c3_Err != nil {
@@ -903,7 +903,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var28 string
 				templ_7745c5c3_Var28, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TableFiltersExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 364, Col: 77}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 365, Col: 77}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var28))
 				if templ_7745c5c3_Err != nil {
@@ -916,7 +916,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var29 string
 				templ_7745c5c3_Var29, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TableSelectionExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 368, Col: 75}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 369, Col: 75}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var29))
 				if templ_7745c5c3_Err != nil {
@@ -934,7 +934,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var30 string
 				templ_7745c5c3_Var30, templ_7745c5c3_Err = templ.JoinStringErrs(demos.DatePickerExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 388, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 389, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var30))
 				if templ_7745c5c3_Err != nil {
@@ -947,7 +947,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var31 string
 				templ_7745c5c3_Var31, templ_7745c5c3_Err = templ.JoinStringErrs(demos.DatePickerModesExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 389, Col: 76}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 390, Col: 76}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var31))
 				if templ_7745c5c3_Err != nil {
@@ -960,7 +960,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var32 string
 				templ_7745c5c3_Var32, templ_7745c5c3_Err = templ.JoinStringErrs(demos.DatePickerPeriodExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 390, Col: 71}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 391, Col: 71}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var32))
 				if templ_7745c5c3_Err != nil {
@@ -973,7 +973,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var33 string
 				templ_7745c5c3_Var33, templ_7745c5c3_Err = templ.JoinStringErrs(demos.DatePickerMaskExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 397, Col: 66}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 398, Col: 66}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var33))
 				if templ_7745c5c3_Err != nil {
@@ -991,7 +991,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var34 string
 				templ_7745c5c3_Var34, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TimePickerExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 414, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 415, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var34))
 				if templ_7745c5c3_Err != nil {
@@ -1009,7 +1009,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var35 string
 				templ_7745c5c3_Var35, templ_7745c5c3_Err = templ.JoinStringErrs(demos.CalendarExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 424, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 425, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var35))
 				if templ_7745c5c3_Err != nil {
@@ -1027,7 +1027,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var36 string
 				templ_7745c5c3_Var36, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TourExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 434, Col: 55}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 435, Col: 55}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var36))
 				if templ_7745c5c3_Err != nil {
@@ -1045,7 +1045,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var37 string
 				templ_7745c5c3_Var37, templ_7745c5c3_Err = templ.JoinStringErrs(demos.CarouselExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 442, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 443, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var37))
 				if templ_7745c5c3_Err != nil {
@@ -1063,7 +1063,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var38 string
 				templ_7745c5c3_Var38, templ_7745c5c3_Err = templ.JoinStringErrs(demos.MentionsExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 451, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 452, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var38))
 				if templ_7745c5c3_Err != nil {
@@ -1081,7 +1081,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var39 string
 				templ_7745c5c3_Var39, templ_7745c5c3_Err = templ.JoinStringErrs(demos.AutoCompleteExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 459, Col: 63}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 460, Col: 63}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var39))
 				if templ_7745c5c3_Err != nil {
@@ -1099,7 +1099,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var40 string
 				templ_7745c5c3_Var40, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TransferExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 467, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 468, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var40))
 				if templ_7745c5c3_Err != nil {
@@ -1117,7 +1117,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var41 string
 				templ_7745c5c3_Var41, templ_7745c5c3_Err = templ.JoinStringErrs(demos.NotificationExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 477, Col: 63}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 478, Col: 63}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var41))
 				if templ_7745c5c3_Err != nil {
@@ -1135,7 +1135,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var42 string
 				templ_7745c5c3_Var42, templ_7745c5c3_Err = templ.JoinStringErrs(demos.InputNumberExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 487, Col: 62}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 488, Col: 62}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var42))
 				if templ_7745c5c3_Err != nil {
@@ -1153,7 +1153,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var43 string
 				templ_7745c5c3_Var43, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 495, Col: 57}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 496, Col: 57}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var43))
 				if templ_7745c5c3_Err != nil {
@@ -1166,7 +1166,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var44 string
 				templ_7745c5c3_Var44, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadInputExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 496, Col: 84}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 497, Col: 84}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var44))
 				if templ_7745c5c3_Err != nil {
@@ -1179,7 +1179,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var45 string
 				templ_7745c5c3_Var45, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadPictureExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 497, Col: 77}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 498, Col: 77}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var45))
 				if templ_7745c5c3_Err != nil {
@@ -1192,7 +1192,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var46 string
 				templ_7745c5c3_Var46, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadContentExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 498, Col: 68}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 499, Col: 68}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var46))
 				if templ_7745c5c3_Err != nil {
@@ -1205,7 +1205,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var47 string
 				templ_7745c5c3_Var47, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadAsyncExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 499, Col: 75}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 500, Col: 75}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var47))
 				if templ_7745c5c3_Err != nil {
@@ -1218,7 +1218,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var48 string
 				templ_7745c5c3_Var48, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadRequestExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 500, Col: 74}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 501, Col: 74}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var48))
 				if templ_7745c5c3_Err != nil {
@@ -1231,7 +1231,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var49 string
 				templ_7745c5c3_Var49, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadTransformExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 501, Col: 67}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 502, Col: 67}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var49))
 				if templ_7745c5c3_Err != nil {
@@ -1244,7 +1244,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var50 string
 				templ_7745c5c3_Var50, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadCustomRequestExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 502, Col: 87}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 503, Col: 87}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var50))
 				if templ_7745c5c3_Err != nil {
@@ -1257,7 +1257,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var51 string
 				templ_7745c5c3_Var51, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadPreviewExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 503, Col: 80}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 504, Col: 80}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var51))
 				if templ_7745c5c3_Err != nil {
@@ -1270,7 +1270,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var52 string
 				templ_7745c5c3_Var52, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadRefExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 504, Col: 68}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 505, Col: 68}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var52))
 				if templ_7745c5c3_Err != nil {
@@ -1283,7 +1283,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var53 string
 				templ_7745c5c3_Var53, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadProgressExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 505, Col: 73}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 506, Col: 73}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var53))
 				if templ_7745c5c3_Err != nil {
@@ -1296,7 +1296,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var54 string
 				templ_7745c5c3_Var54, templ_7745c5c3_Err = templ.JoinStringErrs(demos.UploadDefaultOptionsExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 506, Col: 86}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 507, Col: 86}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var54))
 				if templ_7745c5c3_Err != nil {
@@ -1314,7 +1314,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var55 string
 				templ_7745c5c3_Var55, templ_7745c5c3_Err = templ.JoinStringErrs(demos.AppExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 529, Col: 54}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 530, Col: 54}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var55))
 				if templ_7745c5c3_Err != nil {
@@ -1332,7 +1332,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var56 string
 				templ_7745c5c3_Var56, templ_7745c5c3_Err = templ.JoinStringErrs(demos.ModalExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 535, Col: 56}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 536, Col: 56}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var56))
 				if templ_7745c5c3_Err != nil {
@@ -1345,7 +1345,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var57 string
 				templ_7745c5c3_Var57, templ_7745c5c3_Err = templ.JoinStringErrs(demos.ModalMethodExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 540, Col: 66}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 541, Col: 66}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var57))
 				if templ_7745c5c3_Err != nil {
@@ -1363,7 +1363,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var58 string
 				templ_7745c5c3_Var58, templ_7745c5c3_Err = templ.JoinStringErrs(demos.DrawerExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 545, Col: 57}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 546, Col: 57}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var58))
 				if templ_7745c5c3_Err != nil {
@@ -1381,7 +1381,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var59 string
 				templ_7745c5c3_Var59, templ_7745c5c3_Err = templ.JoinStringErrs(demos.SplitterExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 551, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 552, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var59))
 				if templ_7745c5c3_Err != nil {
@@ -1399,7 +1399,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var60 string
 				templ_7745c5c3_Var60, templ_7745c5c3_Err = templ.JoinStringErrs(demos.PopconfirmExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 557, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 558, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var60))
 				if templ_7745c5c3_Err != nil {
@@ -1417,7 +1417,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var61 string
 				templ_7745c5c3_Var61, templ_7745c5c3_Err = templ.JoinStringErrs(demos.BreadcrumbExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 562, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 563, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var61))
 				if templ_7745c5c3_Err != nil {
@@ -1435,7 +1435,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var62 string
 				templ_7745c5c3_Var62, templ_7745c5c3_Err = templ.JoinStringErrs(demos.DropdownExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 567, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 568, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var62))
 				if templ_7745c5c3_Err != nil {
@@ -1453,7 +1453,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var63 string
 				templ_7745c5c3_Var63, templ_7745c5c3_Err = templ.JoinStringErrs(demos.BackTopExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 572, Col: 58}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 573, Col: 58}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var63))
 				if templ_7745c5c3_Err != nil {
@@ -1471,7 +1471,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var64 string
 				templ_7745c5c3_Var64, templ_7745c5c3_Err = templ.JoinStringErrs(demos.MenuExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 577, Col: 55}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 578, Col: 55}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var64))
 				if templ_7745c5c3_Err != nil {
@@ -1489,7 +1489,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var65 string
 				templ_7745c5c3_Var65, templ_7745c5c3_Err = templ.JoinStringErrs(demos.RateExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 582, Col: 55}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 583, Col: 55}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var65))
 				if templ_7745c5c3_Err != nil {
@@ -1507,7 +1507,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var66 string
 				templ_7745c5c3_Var66, templ_7745c5c3_Err = templ.JoinStringErrs(demos.AnchorExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 586, Col: 57}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 587, Col: 57}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var66))
 				if templ_7745c5c3_Err != nil {
@@ -1525,7 +1525,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var67 string
 				templ_7745c5c3_Var67, templ_7745c5c3_Err = templ.JoinStringErrs(demos.CollapseExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 590, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 591, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var67))
 				if templ_7745c5c3_Err != nil {
@@ -1543,7 +1543,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var68 string
 				templ_7745c5c3_Var68, templ_7745c5c3_Err = templ.JoinStringErrs(demos.BorderBeamExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 592, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 593, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var68))
 				if templ_7745c5c3_Err != nil {
@@ -1561,7 +1561,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var69 string
 				templ_7745c5c3_Var69, templ_7745c5c3_Err = templ.JoinStringErrs(demos.QRCodeExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 594, Col: 57}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 595, Col: 57}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var69))
 				if templ_7745c5c3_Err != nil {
@@ -1579,7 +1579,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var70 string
 				templ_7745c5c3_Var70, templ_7745c5c3_Err = templ.JoinStringErrs(demos.FloatButtonExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 596, Col: 62}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 597, Col: 62}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var70))
 				if templ_7745c5c3_Err != nil {
@@ -1597,7 +1597,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var71 string
 				templ_7745c5c3_Var71, templ_7745c5c3_Err = templ.JoinStringErrs(demos.WatermarkExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 598, Col: 60}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 599, Col: 60}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var71))
 				if templ_7745c5c3_Err != nil {
@@ -1615,7 +1615,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var72 string
 				templ_7745c5c3_Var72, templ_7745c5c3_Err = templ.JoinStringErrs(demos.StatisticExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 600, Col: 60}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 601, Col: 60}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var72))
 				if templ_7745c5c3_Err != nil {
@@ -1633,7 +1633,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var73 string
 				templ_7745c5c3_Var73, templ_7745c5c3_Err = templ.JoinStringErrs(demos.TimelineExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 602, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 603, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var73))
 				if templ_7745c5c3_Err != nil {
@@ -1651,7 +1651,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var74 string
 				templ_7745c5c3_Var74, templ_7745c5c3_Err = templ.JoinStringErrs(demos.SegmentedExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 604, Col: 60}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 605, Col: 60}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var74))
 				if templ_7745c5c3_Err != nil {
@@ -1669,7 +1669,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var75 string
 				templ_7745c5c3_Var75, templ_7745c5c3_Err = templ.JoinStringErrs(demos.DescriptionsExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 606, Col: 63}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 607, Col: 63}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var75))
 				if templ_7745c5c3_Err != nil {
@@ -1687,7 +1687,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				var templ_7745c5c3_Var76 string
 				templ_7745c5c3_Var76, templ_7745c5c3_Err = templ.JoinStringErrs(affixExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 608, Col: 52}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 609, Col: 52}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var76))
 				if templ_7745c5c3_Err != nil {
@@ -1698,84 +1698,71 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/button" {
+				templ_7745c5c3_Err = buttonDocumentation(catalog.ButtonTokens).Render(ctx, templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else if route == "/components/input" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 208, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var77 string
-				templ_7745c5c3_Var77, templ_7745c5c3_Err = templ.JoinStringErrs(buttonExample)
+				templ_7745c5c3_Var77, templ_7745c5c3_Err = templ.JoinStringErrs(inputExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 613, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 616, Col: 52}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var77))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 209, "</code></pre><h2>颜色、外观与状态</h2><p>Color 与 Variant 同时指定时优先，支持默认、主要、危险及全部预设色；否则先解析 Type / Danger，单独 Variant=solid 使用主要色。Ghost 将 solid 转为 outlined，文本和链接忽略 Ghost。</p><p>Size 为 small、medium、large，middle 保留兼容。Shape 为 default、square、circle、round；圆角随高度变化。Block 使用全宽。没有内容且有图标或可见 loading 时使用仅图标布局；HasContent 明确保留不透明空片段，false 不执行隐藏内容，省略时以单次渲染输出是否为空决定。</p><p>Disabled 显式覆盖 Provider，DisabledWhen 和 Form pending 参与最终状态；链接禁用时移除 href 并退出 Tab 顺序。按钮沿宿主继承方向与语言，RTL 配置只附加原生类；调用方可通过 Attrs 设置 dir / lang。</p><h2>样式与主题</h2><p>ClassNames / Styles / ResolveSemantic 对应 root、icon、content。普通 Style 最后覆盖 root，预设色和六种 variant 共享一份样式模板；组件 token 与全局色板保持作用域和 CSSVar 命名空间。paddingBlock / contentLineHeight 保留公开 token，但固定上游没有将其用于按钮几何。</p><p>config.ButtonConfig 支持 Color / Variant / Shape / AutoInsertSpace / LoadingIcon 及注册 Resolve，省略继承，非 nil 空对象整体重置。Provider 与局部回调接收独立的合并 Props，SSR 预备禁用、实际 loading 与 Search 外观有限状态；Region 恢复后重新求值。样式按 Provider 语义、Provider Style、局部语义、局部 Style 覆盖，浏览器 CSSOM 清除 shorthand/longhand 空值，SSR 保留原始有效声明。任意动态内容、loading 出入动画以及全库 CSS-in-JS 模式仍在兼容清单中。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 209, "</code></pre><p>input.Search 的 AddonAfter 在按钮之后放置额外内容。EnterButton 可用 content.Number(0)、文本或自定义元素。原生按钮和 button.New 会保留自身的无障碍属性。</p><h2>参数与语义部位</h2><div class=\"table-scroll\" role=\"region\" aria-label=\"Input 参数\" tabindex=\"0\"><table class=\"api\"><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td>Class / RootClass / Style</td><td>普通类和样式作用于实际最外层。无 affix 时 root 和 input 是同一元素，root 样式在 input 样式之后覆盖。</td></tr><tr><td>ClassNames / Styles / ResolveSemantic</td><td>root、input、prefix、suffix、clear、count 六个部位；纯 Go 函数只归一有效 size/disabled，其他 Props 保留原始声明。</td></tr><tr><td>Prefix / Suffix</td><td>使用 content.Node 保留 null、false、0、空串与空片段身份；原 templ.Component 接入沿同一内容入口兼容。</td></tr><tr><td>AllowClear / ClearOptions</td><td>bool 或 ClearOptions 对象；对象可配置 ClearIcon、Disabled。隐藏按钮保留节点并由 visibility 隐藏，真实 Tab 跳过。</td></tr><tr><td>ShowCount / MaxLength</td><td>基础计数使用 UTF-16 长度；正数上限显示 count / max，0 和负数仅显示 count。该参数不覆盖浏览器原生 maxlength 行为。</td></tr><tr><td>Count / ShowCountOptions</td><td>Max 独立告警；Strategy、formatter、ExceedFormatter 用 expr 组合描述。count.Show 覆盖旧 ShowCount，空输出保留计数槽；CountElement 提供安全行内内容。graphemes 采用同一 Unicode 17 数据。初值、模型/HTTP 配置更新与清除不执行裁剪，compositionEnd 只在实际裁剪时补发 Change。</td></tr><tr><td>AutoComplete / OnClear</td><td>自动完成可从 Provider 默认继承，显式空串保留；清除后发送类型化通知。</td></tr><tr><td>Events / OnPressEnter</td><td>原生 DOMEvent 快照与同步选项沿通用事件入口；PressEnter 先于 KeyDown，Enter 锁在 keyup、blur 或 disabled 改变时释放，isComposing 的 Enter 不触发 PressEnter。</td></tr><tr><td>Ref</td><td>NewRef 绑定实际 input ID；Focus 支持 cursor:start/end/all 与 PreventScroll，另有 Blur、Select、SetSelectionRange。方法沿事务执行，失败恢复焦点/选区/滚动；Go 接收快照而非 DOM 对象。</td></tr><tr><td>config.InputConfig</td><td>包含 semantic.Config、Variant、AutoComplete、AllowClear；非 nil 对象整体替换父默认对象。样式按 Provider 语义→Provider 普通 Style→局部语义→局部普通 Style 合并。</td></tr></tbody></table></div><p>本地外观与禁用状态切换保留当前节点；结构更换沿 Region 的稳定输入身份与同一模型恢复。纯 Go resolver 预备有限状态，不表示在浏览器持续执行任意 Go 函数。Count 的同步表达式及安全行内内容已接入；任意持续 Go/templ 回调、附加单元和 Input 家族其他能力见兼容性清单。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/input" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 210, "<h2>Go 与 templ 用法</h2><pre><code>")
+			} else if route == "/configuration/variants" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 210, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var78 string
-				templ_7745c5c3_Var78, templ_7745c5c3_Err = templ.JoinStringErrs(inputExample)
+				templ_7745c5c3_Var78, templ_7745c5c3_Err = templ.JoinStringErrs(variantExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 620, Col: 52}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 631, Col: 44}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var78))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 211, "</code></pre><p>input.Search 的 AddonAfter 在按钮之后放置额外内容。EnterButton 可用 content.Number(0)、文本或自定义元素。原生按钮和 button.New 会保留自身的无障碍属性。</p><h2>参数与语义部位</h2><div class=\"table-scroll\" role=\"region\" aria-label=\"Input 参数\" tabindex=\"0\"><table class=\"api\"><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td>Class / RootClass / Style</td><td>普通类和样式作用于实际最外层。无 affix 时 root 和 input 是同一元素，root 样式在 input 样式之后覆盖。</td></tr><tr><td>ClassNames / Styles / ResolveSemantic</td><td>root、input、prefix、suffix、clear、count 六个部位；纯 Go 函数只归一有效 size/disabled，其他 Props 保留原始声明。</td></tr><tr><td>Prefix / Suffix</td><td>使用 content.Node 保留 null、false、0、空串与空片段身份；原 templ.Component 接入沿同一内容入口兼容。</td></tr><tr><td>AllowClear / ClearOptions</td><td>bool 或 ClearOptions 对象；对象可配置 ClearIcon、Disabled。隐藏按钮保留节点并由 visibility 隐藏，真实 Tab 跳过。</td></tr><tr><td>ShowCount / MaxLength</td><td>基础计数使用 UTF-16 长度；正数上限显示 count / max，0 和负数仅显示 count。该参数不覆盖浏览器原生 maxlength 行为。</td></tr><tr><td>Count / ShowCountOptions</td><td>Max 独立告警；Strategy、formatter、ExceedFormatter 用 expr 组合描述。count.Show 覆盖旧 ShowCount，空输出保留计数槽；CountElement 提供安全行内内容。graphemes 采用同一 Unicode 17 数据。初值、模型/HTTP 配置更新与清除不执行裁剪，compositionEnd 只在实际裁剪时补发 Change。</td></tr><tr><td>AutoComplete / OnClear</td><td>自动完成可从 Provider 默认继承，显式空串保留；清除后发送类型化通知。</td></tr><tr><td>Events / OnPressEnter</td><td>原生 DOMEvent 快照与同步选项沿通用事件入口；PressEnter 先于 KeyDown，Enter 锁在 keyup、blur 或 disabled 改变时释放，isComposing 的 Enter 不触发 PressEnter。</td></tr><tr><td>Ref</td><td>NewRef 绑定实际 input ID；Focus 支持 cursor:start/end/all 与 PreventScroll，另有 Blur、Select、SetSelectionRange。方法沿事务执行，失败恢复焦点/选区/滚动；Go 接收快照而非 DOM 对象。</td></tr><tr><td>config.InputConfig</td><td>包含 semantic.Config、Variant、AutoComplete、AllowClear；非 nil 对象整体替换父默认对象。样式按 Provider 语义→Provider 普通 Style→局部语义→局部普通 Style 合并。</td></tr></tbody></table></div><p>本地外观与禁用状态切换保留当前节点；结构更换沿 Region 的稳定输入身份与同一模型恢复。纯 Go resolver 预备有限状态，不表示在浏览器持续执行任意 Go 函数。Count 的同步表达式及安全行内内容已接入；任意持续 Go/templ 回调、附加单元和 Input 家族其他能力见兼容性清单。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 211, "</code></pre><h2>外观参数与本地动作</h2><div class=\"table-scroll\" role=\"region\" aria-label=\"外观参数\" tabindex=\"0\"><table class=\"api\"><thead><tr><th>入口</th><th>值与行为</th></tr></thead><tbody><tr><td>config.Props.Variant / InputConfig.Variant</td><td>outlined、borderless、filled、underlined；Input 默认对象整体替换。</td></tr><tr><td>form.Props.Variant</td><td>当前 Form 的原始覆盖；空值继续读取组件和全局默认。Card 和非命名输入同样继承。</td></tr><tr><td>input.Props.Variant / Status</td><td>四种外观；Status 为空、error 或 warning，显式值先于 Form 视觉状态。</td></tr><tr><td>card.Props.Variant / Bordered</td><td>显式仅 outlined 或 borderless；Bordered=false 强制无边框，true 继续继承。全局/Form filled 和 underlined 保留 Card 边框。</td></tr><tr><td>config.SetVariant(scope, value)</td><td>更新当前 scope 的局部配置；空值恢复父继承。</td></tr><tr><td>form.Ref.SetVariant(value)</td><td>更新原 Form 声明；空值清除覆盖，保留模型、字段和 DOM。</td></tr></tbody></table></div><p>优先级：显式 Variant → Bordered=false → 最近 Form 原始 Variant → 组件默认 Variant → 全局 Variant → outlined。Card 的纯 Go 语义 resolver 预备有限四态；运行时只选择已准备结果。Input 主体的 bare/affix 与六部位语义已接入。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/configuration/variants" {
+			} else if route == "/configuration/token-warnings" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 212, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var79 string
-				templ_7745c5c3_Var79, templ_7745c5c3_Err = templ.JoinStringErrs(variantExample)
+				templ_7745c5c3_Var79, templ_7745c5c3_Err = templ.JoinStringErrs(tokenWarningExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 635, Col: 44}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 643, Col: 49}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var79))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 213, "</code></pre><h2>外观参数与本地动作</h2><div class=\"table-scroll\" role=\"region\" aria-label=\"外观参数\" tabindex=\"0\"><table class=\"api\"><thead><tr><th>入口</th><th>值与行为</th></tr></thead><tbody><tr><td>config.Props.Variant / InputConfig.Variant</td><td>outlined、borderless、filled、underlined；Input 默认对象整体替换。</td></tr><tr><td>form.Props.Variant</td><td>当前 Form 的原始覆盖；空值继续读取组件和全局默认。Card 和非命名输入同样继承。</td></tr><tr><td>input.Props.Variant / Status</td><td>四种外观；Status 为空、error 或 warning，显式值先于 Form 视觉状态。</td></tr><tr><td>card.Props.Variant / Bordered</td><td>显式仅 outlined 或 borderless；Bordered=false 强制无边框，true 继续继承。全局/Form filled 和 underlined 保留 Card 边框。</td></tr><tr><td>config.SetVariant(scope, value)</td><td>更新当前 scope 的局部配置；空值恢复父继承。</td></tr><tr><td>form.Ref.SetVariant(value)</td><td>更新原 Form 声明；空值清除覆盖，保留模型、字段和 DOM。</td></tr></tbody></table></div><p>优先级：显式 Variant → Bordered=false → 最近 Form 原始 Variant → 组件默认 Variant → 全局 Variant → outlined。Card 的纯 Go 语义 resolver 预备有限四态；运行时只选择已准备结果。Input 主体的 bare/affix 与六部位语义已接入。</p>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			} else if route == "/configuration/token-warnings" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 214, "<h2>Go 用法</h2><pre><code>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var80 string
-				templ_7745c5c3_Var80, templ_7745c5c3_Err = templ.JoinStringErrs(tokenWarningExample)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 647, Col: 49}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var80))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 215, "</code></pre><h2>迁移对照</h2><div class=\"token-warning-table\"><table aria-label=\"主题 token 迁移\"><thead><tr><th>组件</th><th>旧字段</th><th>现代字段</th></tr></thead><tbody><tr><td>Layout</td><td>colorBgBody</td><td>bodyBg</td></tr><tr><td>Layout</td><td>colorBgHeader</td><td>headerBg</td></tr><tr><td>Layout</td><td>colorBgTrigger</td><td>triggerBg</td></tr><tr><td>Skeleton</td><td>color</td><td>gradientFromColor</td></tr><tr><td>Skeleton</td><td>colorGradientEnd</td><td>gradientToColor</td></tr></tbody></table></div><h2>消费与发布</h2><p>纯 theme.Resolve / Compute、主题端点及仅 Provider 配置都不发消费警告。算法执行后、默认值合并前产生纯诊断事实，实际 Layout 各区域或 Skeleton 家族消费时才使用；透明加载完成内容与动态主题同样适用。每个 Go 成功请求独立去重；浏览器按当前页面完整消息去重。</p><p>生产模式省略诊断标记与 wire 文案，保留相同 token 映射。Warning.Strict=false 只聚合 prop 弃用，token 诊断始终逐条 error。Go 失败渲染和浏览器失败事务不发布、不占用去重缓存；原生 React/cssinjs 在 render 时即可输出且 SSR 模块全局缓存，AntGo 按请求隔离和成功提交发布，这是明确的运行时映射。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 213, "</code></pre><h2>迁移对照</h2><div class=\"token-warning-table\"><table aria-label=\"主题 token 迁移\"><thead><tr><th>组件</th><th>旧字段</th><th>现代字段</th></tr></thead><tbody><tr><td>Layout</td><td>colorBgBody</td><td>bodyBg</td></tr><tr><td>Layout</td><td>colorBgHeader</td><td>headerBg</td></tr><tr><td>Layout</td><td>colorBgTrigger</td><td>triggerBg</td></tr><tr><td>Skeleton</td><td>color</td><td>gradientFromColor</td></tr><tr><td>Skeleton</td><td>colorGradientEnd</td><td>gradientToColor</td></tr></tbody></table></div><h2>消费与发布</h2><p>纯 theme.Resolve / Compute、主题端点及仅 Provider 配置都不发消费警告。算法执行后、默认值合并前产生纯诊断事实，实际 Layout 各区域或 Skeleton 家族消费时才使用；透明加载完成内容与动态主题同样适用。每个 Go 成功请求独立去重；浏览器按当前页面完整消息去重。</p><p>生产模式省略诊断标记与 wire 文案，保留相同 token 映射。Warning.Strict=false 只聚合 prop 弃用，token 诊断始终逐条 error。Go 失败渲染和浏览器失败事务不发布、不占用去重缓存；原生 React/cssinjs 在 render 时即可输出且 SSR 模块全局缓存，AntGo 按请求隔离和成功提交发布，这是明确的运行时映射。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/tooltip" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 216, "<h2>Go 与 templ 用法</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 214, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var81 string
-				templ_7745c5c3_Var81, templ_7745c5c3_Err = templ.JoinStringErrs(`tooltip.New(tooltip.Props{
+				var templ_7745c5c3_Var80 string
+				templ_7745c5c3_Var80, templ_7745c5c3_Err = templ.JoinStringErrs(`tooltip.New(tooltip.Props{
     ID: "help-tip",
     Title: content.Text("按 Escape 关闭提示"),
     Trigger: []string{"hover", "focus"},
@@ -1783,452 +1770,452 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
     TriggerAttrs: templ.Attributes{"type": "button"},
 }, antgo.Text("帮助"))`)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 656, Col: 25}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 652, Col: 25}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var80))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 215, "</code></pre><h2>Go API 与内容所有权</h2><p>tooltip.New(tooltip.Props, ...templ.Component) 默认用 span 包装不透明 Go/templ 子内容。RenderTrigger 显式接收原生属性并转发到一个原生根；触发根支持既有 aria-describedby。Title 与 Overlay 使用 content.Node；Title 为数字 0 时优先于 Overlay。</p><p>Open / DefaultOpen / Bind 管理显示，Trigger 指定 hover、focus、click、contextMenu 或 touch。Arrow 与 PointAtCenter 独立保留 Provider 合并语义。Styles / ClassNames 有 root、container、arrow 三个语义部位；Style 与 Class 按固定基准不进入 popup，Provider 的普通样式会进入 popup。PopupContainer 指向容器 ID，inline 在触发器的父级插入。</p><p>Go View 与 PrepareTitle 在 SSR 准备一次；打开时挂载准备好的有限内容。PrepareTitle 不表示浏览器可以执行 Go 闭包。BindTitle 支持连续字符串模型。Fresh 控制关闭时的内容更新，DestroyOnHidden 控制离场后销毁。Portal 保留主题、Provider 和实际 Form / Radio 上下文，同时隔离 Compact 与 Form.Item 状态。</p><p>Ref 的 TriggerID、PopupID、ContentID 暴露原生节点标识，ForceAlign 返回本地 event.Command。UniqueProvider 的 ID 指定一组提示的共享显示所有权。演示与协议不替代全部组件及最终整体验收。</p>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else if route == "/components/badge" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 216, "<h2>Go 与 templ 用法</h2><pre id=\"badge-example\"><code>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var81 string
+				templ_7745c5c3_Var81, templ_7745c5c3_Err = templ.JoinStringErrs(badgeExample)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 658, Col: 71}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var81))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 217, "</code></pre><h2>Go API 与内容所有权</h2><p>tooltip.New(tooltip.Props, ...templ.Component) 默认用 span 包装不透明 Go/templ 子内容。RenderTrigger 显式接收原生属性并转发到一个原生根；触发根支持既有 aria-describedby。Title 与 Overlay 使用 content.Node；Title 为数字 0 时优先于 Overlay。</p><p>Open / DefaultOpen / Bind 管理显示，Trigger 指定 hover、focus、click、contextMenu 或 touch。Arrow 与 PointAtCenter 独立保留 Provider 合并语义。Styles / ClassNames 有 root、container、arrow 三个语义部位；Style 与 Class 按固定基准不进入 popup，Provider 的普通样式会进入 popup。PopupContainer 指向容器 ID，inline 在触发器的父级插入。</p><p>Go View 与 PrepareTitle 在 SSR 准备一次；打开时挂载准备好的有限内容。PrepareTitle 不表示浏览器可以执行 Go 闭包。BindTitle 支持连续字符串模型。Fresh 控制关闭时的内容更新，DestroyOnHidden 控制离场后销毁。Portal 保留主题、Provider 和实际 Form / Radio 上下文，同时隔离 Compact 与 Form.Item 状态。</p><p>Ref 的 TriggerID、PopupID、ContentID 暴露原生节点标识，ForceAlign 返回本地 event.Command。UniqueProvider 的 ID 指定一组提示的共享显示所有权。演示与协议不替代全部组件及最终整体验收。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 217, "</code></pre><h2>计数与状态</h2><p>Count、Text、Body 使用 content.Node，保留省略、null、false、0 和空串。OverflowCount 默认 99；Dot 在严格零值时关闭，ShowZero 控制零值显示。Size 为 medium / small，default 为弃用别名。Status 支持 success / processing / default / error / warning，Color 支持预设色及安全 CSS 值。Offset 的 X 按 parseFloat 换算像素，Y 保留 CSS 单位。Title 为 null 或 false 时取消自动标题。</p><h2>配置、内容和生命周期</h2><p>config.Props.Badge / Ribbon 使用 semantic.Config；非 nil 空对象整体清除继承。Badge 的语义部位为 root / indicator，独立状态的普通 Style 作用于 root，其余路径作用于计数。RenderCount 转发原生根，CountStyle 为原元素样式，不自动接收 indicator 语义样式。Count 的 content.View 支持有限 SSR 内容；可交互内容用 RenderCount 提供单根。HasChildren 可声明不透明空内容的存在性。</p><p>BindCount / BindText 使用 badge.Bind(state.Bind(model))，接受 string / bool / number 及 nullable / optional 标量。BindDot / BindShowZero 使用 bool 绑定；静态值与同一属性绑定互斥。连续标量绑定不执行 Go 语义 callback，可使用声明样式。数字滚动和显隐缓存属于展示状态；正文节点保持身份，隐藏的自定义计数释放子控件。</p><h2>Ribbon 与主题</h2><p>badge.Ribbon 使用 RibbonProps：Text、Color、Placement=start/end、Class、RootClass、PrefixCls、Style、ClassNames、Styles、ResolveSemantic。root / content / indicator 对应包装层、文本和缎带；Class 与普通 Style 作用于 indicator。Ref 指向包装 div；Go 的 ID / Attrs / Events 为显式扩展。Ribbon 共用 Badge 的 9 个组件 token，不另建 Ribbon token 域。局部主题、RTL 和严格 CSP 均经共享运行时处理。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/badge" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 218, "<h2>Go 与 templ 用法</h2><pre id=\"badge-example\"><code>")
+			} else if route == "/components/spin/defaults" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 218, "<h2>Go 与 templ 用法</h2><pre id=\"spin-default-example\"><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var82 string
-				templ_7745c5c3_Var82, templ_7745c5c3_Err = templ.JoinStringErrs(badgeExample)
+				templ_7745c5c3_Var82, templ_7745c5c3_Err = templ.JoinStringErrs(spinDefaultsExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 662, Col: 71}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 663, Col: 85}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var82))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 219, "</code></pre><h2>计数与状态</h2><p>Count、Text、Body 使用 content.Node，保留省略、null、false、0 和空串。OverflowCount 默认 99；Dot 在严格零值时关闭，ShowZero 控制零值显示。Size 为 medium / small，default 为弃用别名。Status 支持 success / processing / default / error / warning，Color 支持预设色及安全 CSS 值。Offset 的 X 按 parseFloat 换算像素，Y 保留 CSS 单位。Title 为 null 或 false 时取消自动标题。</p><h2>配置、内容和生命周期</h2><p>config.Props.Badge / Ribbon 使用 semantic.Config；非 nil 空对象整体清除继承。Badge 的语义部位为 root / indicator，独立状态的普通 Style 作用于 root，其余路径作用于计数。RenderCount 转发原生根，CountStyle 为原元素样式，不自动接收 indicator 语义样式。Count 的 content.View 支持有限 SSR 内容；可交互内容用 RenderCount 提供单根。HasChildren 可声明不透明空内容的存在性。</p><p>BindCount / BindText 使用 badge.Bind(state.Bind(model))，接受 string / bool / number 及 nullable / optional 标量。BindDot / BindShowZero 使用 bool 绑定；静态值与同一属性绑定互斥。连续标量绑定不执行 Go 语义 callback，可使用声明样式。数字滚动和显隐缓存属于展示状态；正文节点保持身份，隐藏的自定义计数释放子控件。</p><h2>Ribbon 与主题</h2><p>badge.Ribbon 使用 RibbonProps：Text、Color、Placement=start/end、Class、RootClass、PrefixCls、Style、ClassNames、Styles、ResolveSemantic。root / content / indicator 对应包装层、文本和缎带；Class 与普通 Style 作用于 indicator。Ref 指向包装 div；Go 的 ID / Attrs / Events 为显式扩展。Ribbon 共用 Badge 的 9 个组件 token，不另建 Ribbon token 域。局部主题、RTL 和严格 CSP 均经共享运行时处理。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 219, "</code></pre><h2>指示器优先级</h2><div class=\"table-scroll\"><table id=\"spin-default-api\" aria-label=\"Spin 默认指示器参数\"><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td>Props.Indicator / RenderIndicator / EmptyIndicator</td><td>局部有效元素或合法空元素优先；null / 省略继续查找，其他标量直接显示内置加载点。</td></tr><tr><td>SpinConfig.IndicatorNode / EmptyIndicator</td><td>Provider 支持有限 Node / 空元素；非 nil 空对象清除父 Provider 对象后，仍回落 App。</td></tr><tr><td>SpinConfig.Indicator</td><td>原 Ref-only 写法保持兼容，与 IndicatorNode / EmptyIndicator 互斥，经同一选择入口处理。</td></tr><tr><td>Options.SpinIndicator / EmptySpinIndicator</td><td>当前 App 的独立默认值；Ref 须登记 native Root。非元素标量显示内置加载点，两入口互斥。</td></tr></tbody></table></div><p>App 默认不进入 Provider 配置或客户端展示上下文。局部 / Provider / App 选择后，复用相同指示器与受管内容生命周期，百分比原样转交自定义根。根或局部纯 Go semantic resolver 仍接收原调用方 Indicator，不能把 App 默认伪装成局部 props。</p><p>App 创建后默认值保持不可变，替代进程级可变 setter；它不模拟原生模块全局 setter 在其他 React render 后生效。Go 有限内容在 SSR 准备一次，隐藏后只保留惰性挂载源，真正 HTTP 懒生成和任意 Go 内容随每次进度变化重执行仍待实现。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/spin/defaults" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 220, "<h2>Go 与 templ 用法</h2><pre id=\"spin-default-example\"><code>")
+			} else if route == "/components/tabs" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 220, "<h2>Go 接入</h2><pre id=\"tabs-example\"><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var83 string
-				templ_7745c5c3_Var83, templ_7745c5c3_Err = templ.JoinStringErrs(spinDefaultsExample)
+				templ_7745c5c3_Var83, templ_7745c5c3_Err = templ.JoinStringErrs(tabsExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 667, Col: 85}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 673, Col: 59}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var83))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 221, "</code></pre><h2>指示器优先级</h2><div class=\"table-scroll\"><table id=\"spin-default-api\" aria-label=\"Spin 默认指示器参数\"><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td>Props.Indicator / RenderIndicator / EmptyIndicator</td><td>局部有效元素或合法空元素优先；null / 省略继续查找，其他标量直接显示内置加载点。</td></tr><tr><td>SpinConfig.IndicatorNode / EmptyIndicator</td><td>Provider 支持有限 Node / 空元素；非 nil 空对象清除父 Provider 对象后，仍回落 App。</td></tr><tr><td>SpinConfig.Indicator</td><td>原 Ref-only 写法保持兼容，与 IndicatorNode / EmptyIndicator 互斥，经同一选择入口处理。</td></tr><tr><td>Options.SpinIndicator / EmptySpinIndicator</td><td>当前 App 的独立默认值；Ref 须登记 native Root。非元素标量显示内置加载点，两入口互斥。</td></tr></tbody></table></div><p>App 默认不进入 Provider 配置或客户端展示上下文。局部 / Provider / App 选择后，复用相同指示器与受管内容生命周期，百分比原样转交自定义根。根或局部纯 Go semantic resolver 仍接收原调用方 Indicator，不能把 App 默认伪装成局部 props。</p><p>App 创建后默认值保持不可变，替代进程级可变 setter；它不模拟原生模块全局 setter 在其他 React render 后生效。Go 有限内容在 SSR 准备一次，隐藏后只保留惰性挂载源，真正 HTTP 懒生成和任意 Go 内容随每次进度变化重执行仍待实现。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 221, "</code></pre><h2>已接入参数</h2><div class=\"table-scroll\"><table id=\"tabs-api\" aria-label=\"Tabs 参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Items</td><td>唯一 key、Label、Body、Disabled、ForceRender、DestroyOnHidden、Closable、CloseIcon；空字符串 key 有效。</td></tr><tr><td>ActiveKey / DefaultActiveKey / BindActiveKey</td><td>受控值 / 初始值 / 字符串模型绑定，同一属性的所有权互斥。</td></tr><tr><td>Type / Size / Placement / Centered</td><td>line / card / editable-card；尺寸继承 Provider；top / bottom / start / end 与 RTL。</td></tr><tr><td>Extra.Left / Extra.Right / Indicator / RenderTabBar</td><td>导航两侧内容、指示线尺寸与对齐、保留默认导航的 Go 包装。</td></tr><tr><td>Item.BodySource</td><td>首次激活时查询面板内容。与 Body 互斥，面板销毁后打开会重新加载。</td></tr><tr><td>More.PopupRenderWithInfo</td><td>Origin 或 RestTabs 可挂载一次溢出菜单。Count 显示筛选前的数量，Search、Empty 与 OnClose 分别控制搜索、空态与关闭。与 PopupRender 和 Overlay 互斥。</td></tr><tr><td>More / AddIcon / RemoveIcon / HideAdd</td><td>溢出菜单与编辑按钮；编辑事件只通知调用方，Items 由调用方更新。</td></tr><tr><td>OnChange / OnTabClick / OnEdit / OnTabScroll</td><td>本地动作或显式 Go HTTP 端点。</td></tr><tr><td>Style / ClassNames / Styles / ResolveSemantic</td><td>沿共享语义样式入口配置，透明根的背景由调用方提供。</td></tr></tbody></table></div><p>面板首次访问后默认保留。DestroyOnHidden 在离场结束后卸载内容，ForceRender 使面板始终挂载。滑动标签栏后松手可惯性滚动，再次触摸会停止滚动。</p><p>语义节点支持 root / item / remove / indicator / body / content / header / popup.root。26 个主题 token 随局部配置与动态主题更新。Indicator.Size 接受数值或声明式 IndicatorScale。RenderTabBar 在 Go 页面渲染或 Region 更新时执行。</p><p>具有组件身份的 Label 需要独立 MenuLabel，避免导航与溢出菜单共享受管理 ID。Card 的标签栏也复用 Tabs。<a href=\"/conformance\">查看兼容进度</a>。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/tabs" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 222, "<h2>Go 接入</h2><pre id=\"tabs-example\"><code>")
+			} else if route == "/components/card" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 222, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var84 string
-				templ_7745c5c3_Var84, templ_7745c5c3_Err = templ.JoinStringErrs(tabsExample)
+				templ_7745c5c3_Var84, templ_7745c5c3_Err = templ.JoinStringErrs(cardExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 677, Col: 59}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 689, Col: 51}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var84))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 223, "</code></pre><h2>已接入参数</h2><div class=\"table-scroll\"><table id=\"tabs-api\" aria-label=\"Tabs 参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Items</td><td>唯一 key、Label、Body、Disabled、ForceRender、DestroyOnHidden、Closable、CloseIcon；空字符串 key 有效。</td></tr><tr><td>ActiveKey / DefaultActiveKey / BindActiveKey</td><td>受控值 / 初始值 / 字符串模型绑定，同一属性的所有权互斥。</td></tr><tr><td>Type / Size / Placement / Centered</td><td>line / card / editable-card；尺寸继承 Provider；top / bottom / start / end 与 RTL。</td></tr><tr><td>Extra.Left / Extra.Right / Indicator / RenderTabBar</td><td>导航两侧内容、指示线尺寸与对齐、保留默认导航的 Go 包装。</td></tr><tr><td>Item.BodySource</td><td>首次激活时查询面板内容。与 Body 互斥，面板销毁后打开会重新加载。</td></tr><tr><td>More.PopupRenderWithInfo</td><td>Origin 或 RestTabs 可挂载一次溢出菜单。Count 显示筛选前的数量，Search、Empty 与 OnClose 分别控制搜索、空态与关闭。与 PopupRender 和 Overlay 互斥。</td></tr><tr><td>More / AddIcon / RemoveIcon / HideAdd</td><td>溢出菜单与编辑按钮；编辑事件只通知调用方，Items 由调用方更新。</td></tr><tr><td>OnChange / OnTabClick / OnEdit / OnTabScroll</td><td>本地动作或显式 Go HTTP 端点。</td></tr><tr><td>Style / ClassNames / Styles / ResolveSemantic</td><td>沿共享语义样式入口配置，透明根的背景由调用方提供。</td></tr></tbody></table></div><p>面板首次访问后默认保留。DestroyOnHidden 在离场结束后卸载内容，ForceRender 使面板始终挂载。滑动标签栏后松手可惯性滚动，再次触摸会停止滚动。</p><p>语义节点支持 root / item / remove / indicator / body / content / header / popup.root。26 个主题 token 随局部配置与动态主题更新。Indicator.Size 接受数值或声明式 IndicatorScale。RenderTabBar 在 Go 页面渲染或 Region 更新时执行。</p><p>具有组件身份的 Label 需要独立 MenuLabel，避免导航与溢出菜单共享受管理 ID。Card 的标签栏也复用 Tabs。<a href=\"/conformance\">查看兼容进度</a>。</p>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			} else if route == "/components/card" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 224, "<h2>Go 与 templ 用法</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 223, "</code></pre><p>New、Grid、Meta 返回 templ.Component；Ref.ID 指实际 div。Grid 与 Meta 的 Go Ref 对应 nativeElement。templ children 用 card.Child 声明不透明内容、card.Value 声明标量、card.Fragment 展开逻辑项；New / Grid / Meta 可直接声明。所有业务内容只执行一次，loading 时正文内容不执行。</p><h2>内容和状态</h2><p>Title、Extra、Cover、Meta 三槽使用逻辑 Renderable：0、true 和空 View 保留包装，null、false 与空文本省略。正文按逻辑项计数，0、空文本和不透明空组件保留正文；bool、null 与空 Fragment 不生成正文。Actions 按切片长度均分，空内容也占一项。Grid 默认 hoverable=true。</p><h2>尺寸、变体与语义</h2><p>尺寸支持 medium / small，省略时继承 ComponentSize。variant 支持 outlined / borderless；显式 variant 优先，Bordered=false 其次，再取 Provider.Card。Card 有 root / header / body / extra / title / actions / cover；Meta 有 root / section / avatar / title / description。普通 Style 最后覆盖 root，HeadStyle / BodyStyle 低于对应语义样式。</p><h2>主题与接入边界</h2><p>Card 主题提供 13 个 token，支持局部继承、暗色、紧凑及动态更新；Grid / Meta 本身不安装 Card 结构样式，作为卡片后代时沿祖先规则呈现。</p><h2>标签页</h2><pre id=\"card-tabs-example\"><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var85 string
-				templ_7745c5c3_Var85, templ_7745c5c3_Err = templ.JoinStringErrs(cardExample)
+				templ_7745c5c3_Var85, templ_7745c5c3_Err = templ.JoinStringErrs(cardTabsExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 693, Col: 51}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 694, Col: 68}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var85))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 225, "</code></pre><p>New、Grid、Meta 返回 templ.Component；Ref.ID 指实际 div。Grid 与 Meta 的 Go Ref 对应 nativeElement。templ children 用 card.Child 声明不透明内容、card.Value 声明标量、card.Fragment 展开逻辑项；New / Grid / Meta 可直接声明。所有业务内容只执行一次，loading 时正文内容不执行。</p><h2>内容和状态</h2><p>Title、Extra、Cover、Meta 三槽使用逻辑 Renderable：0、true 和空 View 保留包装，null、false 与空文本省略。正文按逻辑项计数，0、空文本和不透明空组件保留正文；bool、null 与空 Fragment 不生成正文。Actions 按切片长度均分，空内容也占一项。Grid 默认 hoverable=true。</p><h2>尺寸、变体与语义</h2><p>尺寸支持 medium / small，省略时继承 ComponentSize。variant 支持 outlined / borderless；显式 variant 优先，Bordered=false 其次，再取 Provider.Card。Card 有 root / header / body / extra / title / actions / cover；Meta 有 root / section / avatar / title / description。普通 Style 最后覆盖 root，HeadStyle / BodyStyle 低于对应语义样式。</p><h2>主题与接入边界</h2><p>Card 主题提供 13 个 token，支持局部继承、暗色、紧凑及动态更新；Grid / Meta 本身不安装 Card 结构样式，作为卡片后代时沿祖先规则呈现。</p><h2>标签页</h2><pre id=\"card-tabs-example\"><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 224, "</code></pre><div class=\"table-scroll\"><table id=\"card-tabs-api\" aria-label=\"Card 标签页参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>TabList</td><td>[]card.TabItem；nil 不渲染，非 nil 空切片保留导航头。Label 显式值优先于旧 Tab，Body 为标签面板内容。</td></tr><tr><td>ActiveTabKey / DefaultActiveTabKey</td><td>显式受控值优先；未指定时保留 TabProps.ActiveKey，默认值回落 TabProps.DefaultActiveKey。</td></tr><tr><td>TabBarExtraContent</td><td>content.Node 或 tabs.Extra 左右插槽，未指定也清除 TabProps 同字段。</td></tr><tr><td>TabItem.BodySource</td><td>复用 Tabs 的按需面板。首次激活时加载，不能与静态面板内容同时指定。</td></tr><tr><td>TabProps</td><td>复用 tabs.Props；Card 最后覆盖 Items / Class 与额外内容。切换时依次调用 TabProps.OnChange 和 Card.OnTabChange，两者都收到实际 key。OnTabClick 等继续透传。</td></tr><tr><td>OnTabChange</td><td>event.Binding[card.TabChange]，收到实际 key。模型可用 TabProps.BindActiveKey 连接。</td></tr></tbody></table></div><p>内部使用唯一公开 Tabs，默认尺寸为 large，Card small 时为 small；TabProps.Size 优先。未指定内层 ID / Ref 时由 Card ID 加 -tabs，Region 同身份保留选择和草稿；loading 仅替换卡片正文，导航继续挂载。Go 面板内容沿 Tabs 有限预备与真实 HTTP Region 契约。</p><p>六项 Tabs API 和旧 Tab 入口已接入。TabItem.BodySource 在面板首次激活时加载。保留面板时复用已加载内容，销毁后重开会重新请求。<a href=\"/conformance\">查看兼容进度</a>。</p>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else if route == "/components/avatar" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 225, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var86 string
-				templ_7745c5c3_Var86, templ_7745c5c3_Err = templ.JoinStringErrs(cardTabsExample)
+				templ_7745c5c3_Var86, templ_7745c5c3_Err = templ.JoinStringErrs(avatarExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 698, Col: 68}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 706, Col: 53}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var86))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 226, "</code></pre><div class=\"table-scroll\"><table id=\"card-tabs-api\" aria-label=\"Card 标签页参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>TabList</td><td>[]card.TabItem；nil 不渲染，非 nil 空切片保留导航头。Label 显式值优先于旧 Tab，Body 为标签面板内容。</td></tr><tr><td>ActiveTabKey / DefaultActiveTabKey</td><td>显式受控值优先；未指定时保留 TabProps.ActiveKey，默认值回落 TabProps.DefaultActiveKey。</td></tr><tr><td>TabBarExtraContent</td><td>content.Node 或 tabs.Extra 左右插槽，未指定也清除 TabProps 同字段。</td></tr><tr><td>TabItem.BodySource</td><td>复用 Tabs 的按需面板。首次激活时加载，不能与静态面板内容同时指定。</td></tr><tr><td>TabProps</td><td>复用 tabs.Props；Card 最后覆盖 Items / Class 与额外内容。切换时依次调用 TabProps.OnChange 和 Card.OnTabChange，两者都收到实际 key。OnTabClick 等继续透传。</td></tr><tr><td>OnTabChange</td><td>event.Binding[card.TabChange]，收到实际 key。模型可用 TabProps.BindActiveKey 连接。</td></tr></tbody></table></div><p>内部使用唯一公开 Tabs，默认尺寸为 large，Card small 时为 small；TabProps.Size 优先。未指定内层 ID / Ref 时由 Card ID 加 -tabs，Region 同身份保留选择和草稿；loading 仅替换卡片正文，导航继续挂载。Go 面板内容沿 Tabs 有限预备与真实 HTTP Region 契约。</p><p>六项 Tabs API 和旧 Tab 入口已接入。TabItem.BodySource 在面板首次激活时加载。保留面板时复用已加载内容，销毁后重开会重新请求。<a href=\"/conformance\">查看兼容进度</a>。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 226, "</code></pre><h2>内容、尺寸与图像</h2><p>Src / Icon / Body 接受 content.Node；Src 字符串优先渲染 img，Src 元素优先于 Icon。图片失败后使用图标或文字，不自动注入用户图标。数字尺寸包括 0；响应式 map 按 xxxl 到 xs 选择第一个匹配且存在的值，选中 0 时使用基准样式。七个断点来自全局主题，未知 key 不参与匹配。</p><p>Shape 为 circle / square，Gap 默认 4。只观察未缩放文字容器的 offsetWidth；size 或 window resize 单独变化不会重算已有 scale。Gap 或文字宽度改变时重测；gap 过大或宽度为 0 保留旧 scale。SSR 的文字先 opacity:0，挂载后展示。</p><p>Alt / SrcSet / CrossOrigin / Draggable 传递给实际 img。PreserveImageOnError / PreserveImageWhen 对应原生 onError 严格返回 false；OnError 是独立通知，Go 回调不序列化为同步浏览器函数。BindSrc / BindSrcSet / BindText 为显式字符串模型扩展；复杂变化使用真实 Go Region。Ref.ID 指真实 span；Attrs / Events 转发到该根。</p><h2>头像组</h2><p>Group.Size / Shape 由成员继承，局部 Avatar 优先。Group 的 0 尺寸回落父 Group 或全局尺寸。Max.Count 为 truthy 时生效；0 回退旧 MaxCount，负数和小数沿原生 slice 规则处理，溢出数字保留原始 count。Max.Style 的空 map 清除旧 MaxStyle。Max.Popover 复用真实 Popover，默认 hover / top / DestroyOnHidden=true；显式 false 保留内容。</p><p>Go variadic 子项每个计一个逻辑元素；templ 中可直接声明 Avatar，其他 opaque 内容用 avatar.Child，标量用 avatar.Value，片段用 avatar.Fragment。片段被展开，null / bool 不计数，0 / 空文本保留，空 Go 组件仍计一项。不得混用未标记的 templ 输出，子节点不会为了计数重复执行。Group.Ref.ID 指 div；Group 只接收公开参数，不转发任意原生属性。</p><h2>配置与主题</h2><p>Provider.Avatar 仅提供 Class / Style，非 nil 空对象整体清除父对象；Global ComponentSize 仍继承。普通 Avatar 不添加 RTL 类或 dir，Group 只添加组 RTL 类。十二个 Avatar token、组件算法、动态主题、CSP nonce 和 Region 共用现有主题及运行时。</p><p>MaxCount / MaxStyle / MaxPopoverPlacement / MaxPopoverTrigger 保留弃用兼容与开发诊断。启用 ZeroRuntime 时，使用 avatar.Styles() 加载样式。若为头像单独设置 PrefixCls，将这个前缀也传给 avatar.Styles。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/avatar" {
+			} else if route == "/components/popover" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 227, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var87 string
-				templ_7745c5c3_Var87, templ_7745c5c3_Err = templ.JoinStringErrs(avatarExample)
+				templ_7745c5c3_Var87, templ_7745c5c3_Err = templ.JoinStringErrs(popoverExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 710, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 715, Col: 54}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var87))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 228, "</code></pre><h2>内容、尺寸与图像</h2><p>Src / Icon / Body 接受 content.Node；Src 字符串优先渲染 img，Src 元素优先于 Icon。图片失败后使用图标或文字，不自动注入用户图标。数字尺寸包括 0；响应式 map 按 xxxl 到 xs 选择第一个匹配且存在的值，选中 0 时使用基准样式。七个断点来自全局主题，未知 key 不参与匹配。</p><p>Shape 为 circle / square，Gap 默认 4。只观察未缩放文字容器的 offsetWidth；size 或 window resize 单独变化不会重算已有 scale。Gap 或文字宽度改变时重测；gap 过大或宽度为 0 保留旧 scale。SSR 的文字先 opacity:0，挂载后展示。</p><p>Alt / SrcSet / CrossOrigin / Draggable 传递给实际 img。PreserveImageOnError / PreserveImageWhen 对应原生 onError 严格返回 false；OnError 是独立通知，Go 回调不序列化为同步浏览器函数。BindSrc / BindSrcSet / BindText 为显式字符串模型扩展；复杂变化使用真实 Go Region。Ref.ID 指真实 span；Attrs / Events 转发到该根。</p><h2>头像组</h2><p>Group.Size / Shape 由成员继承，局部 Avatar 优先。Group 的 0 尺寸回落父 Group 或全局尺寸。Max.Count 为 truthy 时生效；0 回退旧 MaxCount，负数和小数沿原生 slice 规则处理，溢出数字保留原始 count。Max.Style 的空 map 清除旧 MaxStyle。Max.Popover 复用真实 Popover，默认 hover / top / DestroyOnHidden=true；显式 false 保留内容。</p><p>Go variadic 子项每个计一个逻辑元素；templ 中可直接声明 Avatar，其他 opaque 内容用 avatar.Child，标量用 avatar.Value，片段用 avatar.Fragment。片段被展开，null / bool 不计数，0 / 空文本保留，空 Go 组件仍计一项。不得混用未标记的 templ 输出，子节点不会为了计数重复执行。Group.Ref.ID 指 div；Group 只接收公开参数，不转发任意原生属性。</p><h2>配置与主题</h2><p>Provider.Avatar 仅提供 Class / Style，非 nil 空对象整体清除父对象；Global ComponentSize 仍继承。普通 Avatar 不添加 RTL 类或 dir，Group 只添加组 RTL 类。十二个 Avatar token、组件算法、动态主题、CSP nonce 和 Region 共用现有主题及运行时。</p><p>MaxCount / MaxStyle / MaxPopoverPlacement / MaxPopoverTrigger 保留弃用兼容与开发诊断。启用 ZeroRuntime 时，使用 avatar.Styles() 加载样式。若为头像单独设置 PrefixCls，将这个前缀也传给 avatar.Styles。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 228, "</code></pre><h2>标题、内容与交互</h2><p>Title / Content 接受 content.Node，RenderTitle / RenderContent 在实际 Go SSR 或 Region 中执行；两段单独使用 null / false / 空字符串省略，0、true 和空组件保留包装。BindTitle / BindContent 是显式本地字符串扩展，复用唯一模型。任意 Go 工厂不会被序列化为浏览器函数；需要连续任意内容时使用真实 Go Region。</p><p>共享 Placement、Trigger、Open / DefaultOpen / Bind、Arrow / PointAtCenter、延迟、自动溢出调整、颜色、容器、销毁、Fresh、ZIndex、MotionName、Ref 与原生 Events。默认 hover、top 和 0.1s 进入/离开延迟。RenderTrigger 显式转发属性到一个原生根；Go / templ opaque 内容使用 span 包装。空卡片的内层受控桥保留已打开状态，空内容的交互不触发外层打开变更。</p><h2>配置与主题</h2><p>Provider.Popover 整体覆盖，五部位为 root / container / arrow / title / content；Tooltip 专属默认不参与，通用前缀、方向、主题与 popup container 仍继承。局部 OverlayStyle 最后覆盖 root；普通 Class / Style 沿固定公开 Popover 行为忽略，使用 OverlayClass / OverlayStyle 或现代语义入口。Panel 是独立静态调试路径，普通 Class / Style 生效且不读取 Popover 默认配置。</p><p>App.Options.Development 启用时，width / minWidth 弃用 token 按实际样式消费发布诊断；同页面去重，生产不输出诊断描述。可查看 <a href=\"/components/popover?tokens=development\">开发诊断</a> 与 <a href=\"/components/popover?tokens=production\">生产对照</a>。</p><p>默认独立于 UniqueProvider；Unique 是显式互操作入口。统一定位、Escape、portal、受管内容和 Region 事务来自同一弹层控制器。主题包含圆角箭头、线框布局、titleMinWidth 与 zIndexPopup 等 token，旧 width / minWidth 通过既有弃用 token 规则处理。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/popover" {
+			} else if route == "/components/progress" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 229, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var88 string
-				templ_7745c5c3_Var88, templ_7745c5c3_Err = templ.JoinStringErrs(popoverExample)
+				templ_7745c5c3_Var88, templ_7745c5c3_Err = templ.JoinStringErrs(progressExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 719, Col: 54}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 722, Col: 55}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var88))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 230, "</code></pre><h2>标题、内容与交互</h2><p>Title / Content 接受 content.Node，RenderTitle / RenderContent 在实际 Go SSR 或 Region 中执行；两段单独使用 null / false / 空字符串省略，0、true 和空组件保留包装。BindTitle / BindContent 是显式本地字符串扩展，复用唯一模型。任意 Go 工厂不会被序列化为浏览器函数；需要连续任意内容时使用真实 Go Region。</p><p>共享 Placement、Trigger、Open / DefaultOpen / Bind、Arrow / PointAtCenter、延迟、自动溢出调整、颜色、容器、销毁、Fresh、ZIndex、MotionName、Ref 与原生 Events。默认 hover、top 和 0.1s 进入/离开延迟。RenderTrigger 显式转发属性到一个原生根；Go / templ opaque 内容使用 span 包装。空卡片的内层受控桥保留已打开状态，空内容的交互不触发外层打开变更。</p><h2>配置与主题</h2><p>Provider.Popover 整体覆盖，五部位为 root / container / arrow / title / content；Tooltip 专属默认不参与，通用前缀、方向、主题与 popup container 仍继承。局部 OverlayStyle 最后覆盖 root；普通 Class / Style 沿固定公开 Popover 行为忽略，使用 OverlayClass / OverlayStyle 或现代语义入口。Panel 是独立静态调试路径，普通 Class / Style 生效且不读取 Popover 默认配置。</p><p>App.Options.Development 启用时，width / minWidth 弃用 token 按实际样式消费发布诊断；同页面去重，生产不输出诊断描述。可查看 <a href=\"/components/popover?tokens=development\">开发诊断</a> 与 <a href=\"/components/popover?tokens=production\">生产对照</a>。</p><p>默认独立于 UniqueProvider；Unique 是显式互操作入口。统一定位、Escape、portal、受管内容和 Region 事务来自同一弹层控制器。主题包含圆角箭头、线框布局、titleMinWidth 与 zIndexPopup 等 token，旧 width / minWidth 通过既有弃用 token 规则处理。</p>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			} else if route == "/components/progress" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 231, "<h2>Go 与 templ 用法</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 230, "</code></pre><h2>参数与内容</h2><p>Type 为 line / circle / dashboard，Percent 与 Success.Percent 分别限制绘制值为 0–100，ARIA 从原始值读取整数部分。Status 可固定 normal / active / exception / success；未指定时在原始整数值到达 100 后显示成功。ShowInfo 默认 true；Format 接收限制后的两个数值，隐藏文字时不执行。children 沿固定原生行为忽略。</p><p>Size 支持 small / medium、数字、SizePair 或 SizeBox；圆形采用数字或预设。Steps 与 StepOptions 互斥；线条分段支持颜色数组和 Rounding，圆形分段固定 Math.round。Gradient 使用有序 ColorStop 列表；线条按百分比排序，圆形按插入顺序。GapPlacement 支持 top / bottom / start / end；保留 Width / TrailColor / GapPosition 等弃用入口并在开发模式诊断。</p><h2>主题与运行时</h2><p>Provider.Progress 整体覆盖配置，ClassNames / Styles / ResolveSemantic 使用 root / body / rail / track / indicator。Provider 的 ComponentSize 不改变 Progress 尺寸。六个组件 token 与全局、组件算法和动态主题共用唯一规则。小圆环通过 Tooltip 展示内容，格式控件按实际显示挂载与销毁。Ref.ID 指真实 div；Attrs 与 Events 使用原生 DOM 入口。</p><p>Bind 与 Success.Bind 复用唯一数值模型；本地 FormatTemplate 支持 ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var89 string
-				templ_7745c5c3_Var89, templ_7745c5c3_Err = templ.JoinStringErrs(progressExample)
+				templ_7745c5c3_Var89, templ_7745c5c3_Err = templ.JoinStringErrs("{percent}")
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 726, Col: 55}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 726, Col: 93}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var89))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 232, "</code></pre><h2>参数与内容</h2><p>Type 为 line / circle / dashboard，Percent 与 Success.Percent 分别限制绘制值为 0–100，ARIA 从原始值读取整数部分。Status 可固定 normal / active / exception / success；未指定时在原始整数值到达 100 后显示成功。ShowInfo 默认 true；Format 接收限制后的两个数值，隐藏文字时不执行。children 沿固定原生行为忽略。</p><p>Size 支持 small / medium、数字、SizePair 或 SizeBox；圆形采用数字或预设。Steps 与 StepOptions 互斥；线条分段支持颜色数组和 Rounding，圆形分段固定 Math.round。Gradient 使用有序 ColorStop 列表；线条按百分比排序，圆形按插入顺序。GapPlacement 支持 top / bottom / start / end；保留 Width / TrailColor / GapPosition 等弃用入口并在开发模式诊断。</p><h2>主题与运行时</h2><p>Provider.Progress 整体覆盖配置，ClassNames / Styles / ResolveSemantic 使用 root / body / rail / track / indicator。Provider 的 ComponentSize 不改变 Progress 尺寸。六个组件 token 与全局、组件算法和动态主题共用唯一规则。小圆环通过 Tooltip 展示内容，格式控件按实际显示挂载与销毁。Ref.ID 指真实 div；Attrs 与 Events 使用原生 DOM 入口。</p><p>Bind 与 Success.Bind 复用唯一数值模型；本地 FormatTemplate 支持 ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 231, " / ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var90 string
-				templ_7745c5c3_Var90, templ_7745c5c3_Err = templ.JoinStringErrs("{percent}")
+				templ_7745c5c3_Var90, templ_7745c5c3_Err = templ.JoinStringErrs("{successPercent}")
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 730, Col: 93}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 726, Col: 116}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var90))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 233, " / ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 232, "，RoundingMode 为 round / floor / ceil。任意 Go Format / Rounding / semantic callback 在真实 Go SSR 或 Region 中执行，不能与本地连续 Bind 同用；组合会明确报错。启用 ZeroRuntime 时，在页面头部加入 progress.Styles()。</p>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else if route == "/components/spin" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 233, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var91 string
-				templ_7745c5c3_Var91, templ_7745c5c3_Err = templ.JoinStringErrs("{successPercent}")
+				templ_7745c5c3_Var91, templ_7745c5c3_Err = templ.JoinStringErrs(spinExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 730, Col: 116}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 728, Col: 51}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var91))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 234, "，RoundingMode 为 round / floor / ceil。任意 Go Format / Rounding / semantic callback 在真实 Go SSR 或 Region 中执行，不能与本地连续 Bind 同用；组合会明确报错。启用 ZeroRuntime 时，在页面头部加入 progress.Styles()。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 234, "</code></pre><h2>状态、进度与内容</h2><p>RenderIndicator 可用 spin.PercentIndicator 显示进度文字。spin.PercentCSS 可直接用于语义样式的 calc 表达式，绑定或自动进度变化时在浏览器本地更新。</p><p>Spinning 省略时为 true。Bind 连接 bool 模型；Percent、AutoPercent、BindPercent 分别表达固定进度、自动估算和数值模型，三个入口互斥。Delay 以毫秒计时，等待期间停止会取消显示。Size 使用 small / medium / large，保留弃用 default 别名。全屏根留在声明位置，透明时不拦截指针。</p><p>Body 使用 content.Node；null、false 和 0 均保留嵌套容器。显式空 templ 内容可用 HasChildren 声明存在性。Description 为 null 或省略时使用弃用 Tip；0 输出裸文本 0，true 输出空说明部位。RenderIndicator 接收并转发原生根属性；EmptyIndicator 表示合法空元素，Indicator 的 false / 0 / 空串沿原生回到默认加载点。</p><h2>配置、语义与资源</h2><p>config.SpinConfig 可在根或局部 Provider 设置；非 nil 空对象整体清除继承。Provider 指示器使用 IndicatorNode 或兼容 Indicator Ref，EmptyIndicator 表达合法空元素；App.Options.SpinIndicator / EmptySpinIndicator 提供独立第三层默认值，参见 <a href=\"/components/spin/defaults\">App 默认指示器演示</a>。root / section / indicator / description / container 样式沿既有语义入口，mask / tip 为弃用别名。Go callback 为有限 spinning 状态预求值，连续 auto 或 BindPercent 配合 Go callback 会明确报错；固定声明样式照常支持。任意 Go 指示器随每个 percent tick 重执行仍属于动态内容边界。</p><p>Ref.ID 定位实际 div。Attrs 支持原生 role / aria / data；显式 aria-busy 只覆盖声明，不改变内部加载状态。已准备的有限指示器只在实际显示时挂载控件，隐藏释放监听器；正文始终保留。Region 同身份保留剩余延迟与自动进度，reset 创建新状态。严格 CSP 使用受管理的 nonce 样式，无需消费者脚本或 Node。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/spin" {
+			} else if route == "/components/radio" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 235, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var92 string
-				templ_7745c5c3_Var92, templ_7745c5c3_Err = templ.JoinStringErrs(spinExample)
+				templ_7745c5c3_Var92, templ_7745c5c3_Err = templ.JoinStringErrs(radioExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 732, Col: 51}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 730, Col: 52}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var92))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 236, "</code></pre><h2>状态、进度与内容</h2><p>RenderIndicator 可用 spin.PercentIndicator 显示进度文字。spin.PercentCSS 可直接用于语义样式的 calc 表达式，绑定或自动进度变化时在浏览器本地更新。</p><p>Spinning 省略时为 true。Bind 连接 bool 模型；Percent、AutoPercent、BindPercent 分别表达固定进度、自动估算和数值模型，三个入口互斥。Delay 以毫秒计时，等待期间停止会取消显示。Size 使用 small / medium / large，保留弃用 default 别名。全屏根留在声明位置，透明时不拦截指针。</p><p>Body 使用 content.Node；null、false 和 0 均保留嵌套容器。显式空 templ 内容可用 HasChildren 声明存在性。Description 为 null 或省略时使用弃用 Tip；0 输出裸文本 0，true 输出空说明部位。RenderIndicator 接收并转发原生根属性；EmptyIndicator 表示合法空元素，Indicator 的 false / 0 / 空串沿原生回到默认加载点。</p><h2>配置、语义与资源</h2><p>config.SpinConfig 可在根或局部 Provider 设置；非 nil 空对象整体清除继承。Provider 指示器使用 IndicatorNode 或兼容 Indicator Ref，EmptyIndicator 表达合法空元素；App.Options.SpinIndicator / EmptySpinIndicator 提供独立第三层默认值，参见 <a href=\"/components/spin/defaults\">App 默认指示器演示</a>。root / section / indicator / description / container 样式沿既有语义入口，mask / tip 为弃用别名。Go callback 为有限 spinning 状态预求值，连续 auto 或 BindPercent 配合 Go callback 会明确报错；固定声明样式照常支持。任意 Go 指示器随每个 percent tick 重执行仍属于动态内容边界。</p><p>Ref.ID 定位实际 div。Attrs 支持原生 role / aria / data；显式 aria-busy 只覆盖声明，不改变内部加载状态。已准备的有限指示器只在实际显示时挂载控件，隐藏释放监听器；正文始终保留。Region 同身份保留剩余延迟与自动进度，reset 创建新状态。严格 CSP 使用受管理的 nonce 样式，无需消费者脚本或 Node。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 236, "</code></pre><h2>值、状态与内容</h2><p>New / Button 使用同一实现。Checked / DefaultChecked / Bind 支持受控、非受控与 bool 模型；受控值优先于默认值。Group 通过 GroupProps[T] / Choice[T] 传递类型化选项，Value / DefaultValue 为 option.Value[*T]，Bind 为 state.Binding[*T]。T 支持 string / number / boolean 或异质 value.Value。省略初值保留 undefined，显式 null 表示空选择；重复值保持独立原生 input。对象引用身份与非有限值仍列为缺口，不以 JSON 结构相等替代引用相等。</p><p>非空 Options 覆盖 children，空 Options 保留；Label 与 Go / templ 内容单次渲染，HasLabel 可声明 opaque 空内容。Provider.Radio 整体替换，只作用成员的 root / icon / label；Radio.Group 与 Checkbox.Group 支持 root、item、itemIcon 和 itemLabel。成员样式依次合并 Provider、Group 和成员声明。ResolveSemantic 在 Go 渲染时读取当前组值和生效配置。显式子项 Disabled=false 可覆盖 Group，Options 中则按 option.disabled || group.disabled。</p><h2>原生交互与 Ref</h2><p>原生键盘和同 name 互斥保持浏览器行为；Group 自己只有一个选择值，成员先通知，组值变化后才通知 Group。未受控单项的 wrapper-checked 不跟随内部状态更新。普通 HTML form.reset 只重置 DOM input；Form.Reset 通过已有字段事务重新建立状态。异步 Go 回调接收快照，不能同步执行 React SyntheticEvent 方法；同步选项用 Events 声明。</p><p>Ref.ID() / InputID() 指实际 input，NativeElementID() 指原生内部 span，WrapperID() 指外层 label；这是明确的 Go ID 映射。Focus / Blur 使用既有事件 publication。组件资源按需加载，结构规则由共享前缀样式维护，语义样式使用 nonce，16 个组件 token 与全局作用域一致。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/radio" {
+			} else if route == "/components/result" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 237, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var93 string
-				templ_7745c5c3_Var93, templ_7745c5c3_Err = templ.JoinStringErrs(radioExample)
+				templ_7745c5c3_Var93, templ_7745c5c3_Err = templ.JoinStringErrs(resultExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 734, Col: 52}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 736, Col: 53}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var93))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 238, "</code></pre><h2>值、状态与内容</h2><p>New / Button 使用同一实现。Checked / DefaultChecked / Bind 支持受控、非受控与 bool 模型；受控值优先于默认值。Group 通过 GroupProps[T] / Choice[T] 传递类型化选项，Value / DefaultValue 为 option.Value[*T]，Bind 为 state.Binding[*T]。T 支持 string / number / boolean 或异质 value.Value。省略初值保留 undefined，显式 null 表示空选择；重复值保持独立原生 input。对象引用身份与非有限值仍列为缺口，不以 JSON 结构相等替代引用相等。</p><p>非空 Options 覆盖 children，空 Options 保留；Label 与 Go / templ 内容单次渲染，HasLabel 可声明 opaque 空内容。Provider.Radio 整体替换，只作用成员的 root / icon / label；Radio.Group 与 Checkbox.Group 支持 root、item、itemIcon 和 itemLabel。成员样式依次合并 Provider、Group 和成员声明。ResolveSemantic 在 Go 渲染时读取当前组值和生效配置。显式子项 Disabled=false 可覆盖 Group，Options 中则按 option.disabled || group.disabled。</p><h2>原生交互与 Ref</h2><p>原生键盘和同 name 互斥保持浏览器行为；Group 自己只有一个选择值，成员先通知，组值变化后才通知 Group。未受控单项的 wrapper-checked 不跟随内部状态更新。普通 HTML form.reset 只重置 DOM input；Form.Reset 通过已有字段事务重新建立状态。异步 Go 回调接收快照，不能同步执行 React SyntheticEvent 方法；同步选项用 Events 声明。</p><p>Ref.ID() / InputID() 指实际 input，NativeElementID() 指原生内部 span，WrapperID() 指外层 label；这是明确的 Go ID 映射。Focus / Blur 使用既有事件 publication。组件资源按需加载，结构规则由共享前缀样式维护，语义样式使用 nonce，16 个组件 token 与全局作用域一致。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 238, "</code></pre><h2>内容与图标</h2><p>Status 默认为 info，支持 success / error / warning / 403 / 404 / 500。Icon / Title / SubTitle / Extra / Body 使用 content.Node；0 创建包装，true 与空片段保留空包装，null / false / 空字符串省略。普通状态 Icon 省略或空字符串使用默认图标，null / false 隐藏图标；异常状态始终使用固定插图。PresentedImage403 / 404 / 500 可作为普通组件复用。</p><p>Go children 和 templ slot 作为 body 内容；非 nil children 切片保留逻辑存在性，templ slot 单次渲染后按非空输出判断，HasBody 可明确表达 opaque 空组件。普通 Style 最后覆盖 root 语义。Provider.Result 非 nil 时整体替换；resolver 只归一默认 Status，不预写 PrefixCls、ID 或内容。</p><h2>主题与运行时</h2><p>四个组件 token 为 titleFontSize / subtitleFontSize / iconFontSize / extraMargin，继承组件作用域内全局 alias。标题 token 支持 number|string，CSS 字符串保持原值；非法值按既有规则报错。结构样式按组件前缀、图标前缀、hash 和 CSS 变量命名空间隔离，保留同前缀嵌套规则。Ref.ID() 指向真实 div；ID 与 Events 为 Go 平台扩展。根默认没有 role，Attrs 支持明确 role / aria / data。</p><p>Region 沿已有事务保存子控件状态并清理卸载资源；Result 没有额外内部状态。长字符串 Icon 在开发模式产生 breaking 诊断，严格模式关闭仍逐条发布。ZeroRuntime 模式下可通过 result.Styles() 显式引入默认样式。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/result" {
+			} else if route == "/components/alert" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 239, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var94 string
-				templ_7745c5c3_Var94, templ_7745c5c3_Err = templ.JoinStringErrs(resultExample)
+				templ_7745c5c3_Var94, templ_7745c5c3_Err = templ.JoinStringErrs(alertExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 740, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 742, Col: 52}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var94))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 240, "</code></pre><h2>内容与图标</h2><p>Status 默认为 info，支持 success / error / warning / 403 / 404 / 500。Icon / Title / SubTitle / Extra / Body 使用 content.Node；0 创建包装，true 与空片段保留空包装，null / false / 空字符串省略。普通状态 Icon 省略或空字符串使用默认图标，null / false 隐藏图标；异常状态始终使用固定插图。PresentedImage403 / 404 / 500 可作为普通组件复用。</p><p>Go children 和 templ slot 作为 body 内容；非 nil children 切片保留逻辑存在性，templ slot 单次渲染后按非空输出判断，HasBody 可明确表达 opaque 空组件。普通 Style 最后覆盖 root 语义。Provider.Result 非 nil 时整体替换；resolver 只归一默认 Status，不预写 PrefixCls、ID 或内容。</p><h2>主题与运行时</h2><p>四个组件 token 为 titleFontSize / subtitleFontSize / iconFontSize / extraMargin，继承组件作用域内全局 alias。标题 token 支持 number|string，CSS 字符串保持原值；非法值按既有规则报错。结构样式按组件前缀、图标前缀、hash 和 CSS 变量命名空间隔离，保留同前缀嵌套规则。Ref.ID() 指向真实 div；ID 与 Events 为 Go 平台扩展。根默认没有 role，Attrs 支持明确 role / aria / data。</p><p>Region 沿已有事务保存子控件状态并清理卸载资源；Result 没有额外内部状态。长字符串 Icon 在开发模式产生 breaking 诊断，严格模式关闭仍逐条发布。ZeroRuntime 模式下可通过 result.Styles() 显式引入默认样式。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 240, "</code></pre><h2>内容与配置</h2><p>Title / Message / Description / Icon / Action / CloseIcon 使用 content.Node，保留未指定、null、false、true、空字符串和 0。Title 采用 title ?? message；Description / Action 按固定上游逻辑存在性创建包装。Alert 只有具名槽位，不渲染 templ children。Provider.Alert 整体替换；七个语义部位支持静态与纯 Go resolver，Props 只归一 prefix / variant / type / showIcon / closable。</p><h2>关闭与生命周期</h2><p>Closable 为 option.Value[bool]，Close 对象包含 Icon / Disabled / Attrs / OnClose / AfterClose，两入口互斥。CloseText 真值可越过 Closable=false；CloseIcon=0 或空字符串仍开启按钮。关闭点击忽略 preventDefault，继续冒泡；动画结束移除真实根和其子组件，完成事务后发布 AfterClose。Provider 的关闭对象只提供 Icon 与 aria/data 属性，禁用和回调取局部 Close。</p><p>Ref.ID() 指向真实 Alert div。内部 display:contents 控制节点保持关闭快照，额外 DOM 为 Go 生命周期映射；Class / RootClass / Style / Attrs / Role 均只作用真实 div。Region 同身份保留关闭，reset 则重新创建。ErrorBoundary 明确接收 Go Error / Stack；Error=nil 时透明输出 children，渲染错误与 panic 仍由应用处理，不执行 React CSR componentDidCatch。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/alert" {
+			} else if route == "/components/tag" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 241, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var95 string
-				templ_7745c5c3_Var95, templ_7745c5c3_Err = templ.JoinStringErrs(alertExample)
+				templ_7745c5c3_Var95, templ_7745c5c3_Err = templ.JoinStringErrs(tagExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 746, Col: 52}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 747, Col: 50}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var95))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 242, "</code></pre><h2>内容与配置</h2><p>Title / Message / Description / Icon / Action / CloseIcon 使用 content.Node，保留未指定、null、false、true、空字符串和 0。Title 采用 title ?? message；Description / Action 按固定上游逻辑存在性创建包装。Alert 只有具名槽位，不渲染 templ children。Provider.Alert 整体替换；七个语义部位支持静态与纯 Go resolver，Props 只归一 prefix / variant / type / showIcon / closable。</p><h2>关闭与生命周期</h2><p>Closable 为 option.Value[bool]，Close 对象包含 Icon / Disabled / Attrs / OnClose / AfterClose，两入口互斥。CloseText 真值可越过 Closable=false；CloseIcon=0 或空字符串仍开启按钮。关闭点击忽略 preventDefault，继续冒泡；动画结束移除真实根和其子组件，完成事务后发布 AfterClose。Provider 的关闭对象只提供 Icon 与 aria/data 属性，禁用和回调取局部 Close。</p><p>Ref.ID() 指向真实 Alert div。内部 display:contents 控制节点保持关闭快照，额外 DOM 为 Go 生命周期映射；Class / RootClass / Style / Attrs / Role 均只作用真实 div。Region 同身份保留关闭，reset 则重新创建。ErrorBoundary 明确接收 Go Error / Stack；Error=nil 时透明输出 children，渲染错误与 panic 仍由应用处理，不执行 React CSR componentDidCatch。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 242, "</code></pre><h2>状态与事件</h2><p>Color 使用 option.Value[string]：solid 下省略映射 default，显式空字符串保持原意。Variant 为 filled / outlined / solid；bordered=false 与 xxx-inverse 为弃用别名，现代 Variant 优先。Href 选择 a 根，禁用移除 href；关闭保留 DOM 并阻止父级点击和链接导航。</p><p>Checkable 绝对受控，没有 DefaultChecked；静态 Checked 只提出 !Checked，Bind 或命名 Form 字段提供值。Space 在未 preventDefault、未禁用且非 repeat 时提出变化，Enter 不切换。OnChange 先于 OnClick；Space 不调用 OnClick。</p><h2>单选、多选与 Form</h2><p>Group[T] 使用 option.Value[*T] / state.Binding[*T]，取消选择为 nil；MultipleGroup[T] 使用 []T。T 为 string / number 或 value.Value 异构标量，数字 1 与字符串 1 不相等。多选按交互顺序追加，取消过滤相同值，保留未知项与其他重复值，不按 Options 排序。命名 Form 字段与 Bind 独占同一值，重置与 Region 复用既有 store 和生命周期。</p><h2>语义、原生根与同步取消</h2><p>Tag 的 root / icon / content / close，Group 的 root / item 支持 ClassNames、Styles、ResolveSemantic。Provider.Tag 整体替换；Checkable 只读取普通 Class / Style。Tag resolver 接收归一化 color / variant / disabled，Group 接收 caller Props，不注入内部合并值。普通 Style 最后覆盖 root，Group option Style 最后覆盖成员。</p><p>Icon 与 CloseRenderer 使用 element.Renderer，须转发属性到单个 span / SVG 根；Content / CloseIcon 保留标量与 opaque Go 内容，HasContent 显式描述 opaque 内容存在性。已知单个 a 子项用 HasAnchorChild 声明 Wave。Provider 自定义根使用 content.Definition.Root 注册及 content.Ref 引用；Root capability 随内容注册表校验，普通 content.Use(rootRef) 使用空属性渲染。渲染器为可信 Go 代码，不解析 HTML 克隆未知节点。</p><p>CancelClose / CancelCloseWhen、CloseEvents.PreventDefault 提供浏览器同步取消；异步 Go OnClose 只接收快照。CloseAttrs 是关闭根的安全属性通道；映射固定上游 closable 对象时只取 ARIA，对象的 data 属性不转发，disabled 也不采用，禁用由组件 Disabled 或 Provider.ComponentDisabled 控制。启用 ZeroRuntime 时，在页面头部加入 tag.Styles()。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/tag" {
+			} else if route == "/components/layout" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 243, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var96 string
-				templ_7745c5c3_Var96, templ_7745c5c3_Err = templ.JoinStringErrs(tagExample)
+				templ_7745c5c3_Var96, templ_7745c5c3_Err = templ.JoinStringErrs(layoutExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 751, Col: 50}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 755, Col: 53}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var96))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 244, "</code></pre><h2>状态与事件</h2><p>Color 使用 option.Value[string]：solid 下省略映射 default，显式空字符串保持原意。Variant 为 filled / outlined / solid；bordered=false 与 xxx-inverse 为弃用别名，现代 Variant 优先。Href 选择 a 根，禁用移除 href；关闭保留 DOM 并阻止父级点击和链接导航。</p><p>Checkable 绝对受控，没有 DefaultChecked；静态 Checked 只提出 !Checked，Bind 或命名 Form 字段提供值。Space 在未 preventDefault、未禁用且非 repeat 时提出变化，Enter 不切换。OnChange 先于 OnClick；Space 不调用 OnClick。</p><h2>单选、多选与 Form</h2><p>Group[T] 使用 option.Value[*T] / state.Binding[*T]，取消选择为 nil；MultipleGroup[T] 使用 []T。T 为 string / number 或 value.Value 异构标量，数字 1 与字符串 1 不相等。多选按交互顺序追加，取消过滤相同值，保留未知项与其他重复值，不按 Options 排序。命名 Form 字段与 Bind 独占同一值，重置与 Region 复用既有 store 和生命周期。</p><h2>语义、原生根与同步取消</h2><p>Tag 的 root / icon / content / close，Group 的 root / item 支持 ClassNames、Styles、ResolveSemantic。Provider.Tag 整体替换；Checkable 只读取普通 Class / Style。Tag resolver 接收归一化 color / variant / disabled，Group 接收 caller Props，不注入内部合并值。普通 Style 最后覆盖 root，Group option Style 最后覆盖成员。</p><p>Icon 与 CloseRenderer 使用 element.Renderer，须转发属性到单个 span / SVG 根；Content / CloseIcon 保留标量与 opaque Go 内容，HasContent 显式描述 opaque 内容存在性。已知单个 a 子项用 HasAnchorChild 声明 Wave。Provider 自定义根使用 content.Definition.Root 注册及 content.Ref 引用；Root capability 随内容注册表校验，普通 content.Use(rootRef) 使用空属性渲染。渲染器为可信 Go 代码，不解析 HTML 克隆未知节点。</p><p>CancelClose / CancelCloseWhen、CloseEvents.PreventDefault 提供浏览器同步取消；异步 Go OnClose 只接收快照。CloseAttrs 是关闭根的安全属性通道；映射固定上游 closable 对象时只取 ARIA，对象的 data 属性不转发，disabled 也不采用，禁用由组件 Disabled 或 Provider.ComponentDisabled 控制。启用 ZeroRuntime 时，在页面头部加入 tag.Styles()。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 244, "</code></pre><h2>状态与断点</h2><p>Collapsed 使用 option.Value[bool]，受控参数优先于 DefaultCollapsed；Bind 绑定 bool 模型，不占用 Form 字段。断点固定为 XS 479.98、SM 575.98、MD 767.98、LG 991.98、XL 1199.98、XXL 1599.98、XXXL 1919.98px，与 Grid token 独立。先 OnBreakpoint，再按需 OnCollapse；清空断点不重置状态。</p><h2>SSR 与内容</h2><p>New 可直接识别 variadic Sider；不透明 Go/templ children 用 HasSider 显式声明 SSR 布局，挂载后登记最近 Layout。内容只渲染一次。Header/Footer/Content 不消费 Provider.Layout；自定义 PrefixCls 是最终类名。</p><h2>有限预备与主题</h2><p>隐藏但未来可显示的自定义 Go trigger 必须显式 PrepareTrigger；SSR 预声明一次内容、ID、模型与资源，CSS 和控件挂载等待显示。隐藏后再显示使用初值；Region 同身份恢复保留快照。真正按需生成新内容使用 HTTP Region。Layout 的组件 token 同时供 Sider 使用，默认部分依赖父 Layout 变量。启用 ZeroRuntime 时，在页面头部加入 layout.Styles()。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/layout" {
+			} else if route == "/components/grid" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 245, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var97 string
-				templ_7745c5c3_Var97, templ_7745c5c3_Err = templ.JoinStringErrs(layoutExample)
+				templ_7745c5c3_Var97, templ_7745c5c3_Err = templ.JoinStringErrs(gridExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 759, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 757, Col: 51}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var97))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 246, "</code></pre><h2>状态与断点</h2><p>Collapsed 使用 option.Value[bool]，受控参数优先于 DefaultCollapsed；Bind 绑定 bool 模型，不占用 Form 字段。断点固定为 XS 479.98、SM 575.98、MD 767.98、LG 991.98、XL 1199.98、XXL 1599.98、XXXL 1919.98px，与 Grid token 独立。先 OnBreakpoint，再按需 OnCollapse；清空断点不重置状态。</p><h2>SSR 与内容</h2><p>New 可直接识别 variadic Sider；不透明 Go/templ children 用 HasSider 显式声明 SSR 布局，挂载后登记最近 Layout。内容只渲染一次。Header/Footer/Content 不消费 Provider.Layout；自定义 PrefixCls 是最终类名。</p><h2>有限预备与主题</h2><p>隐藏但未来可显示的自定义 Go trigger 必须显式 PrepareTrigger；SSR 预声明一次内容、ID、模型与资源，CSS 和控件挂载等待显示。隐藏后再显示使用初值；Region 同身份恢复保留快照。真正按需生成新内容使用 HTTP Region。Layout 的组件 token 同时供 Sider 使用，默认部分依赖父 Layout 变量。启用 ZeroRuntime 时，在页面头部加入 layout.Styles()。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 246, "</code></pre><h2>Row 与 Col</h2><p>RowProps.Gutter 接受数字、CSS 长度、Responsive[any] 或二元数组；Wrap 为 option.Value[bool]，省略换行，Some(false) 不换行。Align / Justify 接受字符串或 Responsive[string]。Row、Col 是 div，Ref.ID 定位实际 DOM；Class、RootClass、PrefixCls、Attrs 和 Events 沿安全属性与类型化事件接口使用。</p><p>上游的独立 Row / Col 入口共享 Grid 实现；Go 统一使用 grid.Row / grid.Col。</p><p>ColProps 的 Span / Order / Offset / Push / Pull 接受数字或字符串；XS / SM / MD / LG / XL / XXL / XXXL 接受数字或 ColSize。响应式裸字符串沿固定源码忽略；对象字段保留显式零值。Span=0 隐藏；基础数字 Push=0 不生成 class，字符串 Push=\"0\" 生成原生复位 class，可覆盖响应式位移。</p><p>Flex 接受数字、auto、CSS 长度或 flex 字符串。响应式字段逐 CSS 属性级联，基础 flex 声明优先于响应式 class。Style 使用 kebab-case 属性和带单位的字符串；计算声明先写，普通 Style 覆盖既有位置，新属性按字典序追加，响应式 flex 变量最后写。Go map 不承诺 JavaScript 对象任意插入顺序。</p><p>Style 的写入保留原生更新语义：初挂时应用空 longhand 的清除操作，之后只重写变化字段；断点重写 gutter 时，不会再次清除未变的 longhand。数值 gutter 与相同 CSS 字符串的覆盖也保留类型差异。SSR 输出原始非空声明，稳定 ID / Ref / Key 的 Region 更新及失败回滚保留样式状态；真正重挂后重新建立初始状态。</p><h2>断点、主题与区域</h2><p>Observe 将七档结果写入 state.Binding[grid.Screens]，并可调用 event.Binding[grid.Screens]；它是 Go 对 useBreakpoint 的适配，SSR 无视口结果。XS 查询用 screenXSMax，其余查询用 screenSM 等值；列 SM 以上媒体用 screenSMMin 等值。Grid 组件 token 可改字体，媒体与观察器读取全局 token。</p><p>固定基准的观察器保留挂载时查询，动态主题或 cssVar.key 不主动重订阅；重挂后读取新值。同一页面根前缀与 Col 前缀组合的列媒体保留首次配置。Row SSR 的响应式 gutter 使用最高已声明断点，响应式 Align / Justify 暂不加 class。Region 恢复目标实际 Row gutter / wrap 与当前匹配状态；嵌套 Row 清除外层布局，Compact 独立保留。通用 Region 带 div 边界，列作为 Row 弹性项时可由宿主 CSS 对该边界使用 display:contents；本页区域示例采用此方式。</p><p>Row / Col 重置字体与 box-sizing，继承颜色和宿主行高；仅对应前缀的后代和受管组件按各自规则重置，普通子内容保留原生盒模型。弹层挂入其它 Row 时，Col 与 Region 仍沿声明位置的逻辑 Row 读取 gutter，无 Row 来源时保持无 gutter。Provider direction=rtl 加类；实际 CSS direction 由宿主 dir 决定。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/grid" {
+			} else if route == "/components/skeleton" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 247, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var98 string
-				templ_7745c5c3_Var98, templ_7745c5c3_Err = templ.JoinStringErrs(gridExample)
+				templ_7745c5c3_Var98, templ_7745c5c3_Err = templ.JoinStringErrs(skeletonExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 761, Col: 51}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 767, Col: 55}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var98))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 248, "</code></pre><h2>Row 与 Col</h2><p>RowProps.Gutter 接受数字、CSS 长度、Responsive[any] 或二元数组；Wrap 为 option.Value[bool]，省略换行，Some(false) 不换行。Align / Justify 接受字符串或 Responsive[string]。Row、Col 是 div，Ref.ID 定位实际 DOM；Class、RootClass、PrefixCls、Attrs 和 Events 沿安全属性与类型化事件接口使用。</p><p>上游的独立 Row / Col 入口共享 Grid 实现；Go 统一使用 grid.Row / grid.Col。</p><p>ColProps 的 Span / Order / Offset / Push / Pull 接受数字或字符串；XS / SM / MD / LG / XL / XXL / XXXL 接受数字或 ColSize。响应式裸字符串沿固定源码忽略；对象字段保留显式零值。Span=0 隐藏；基础数字 Push=0 不生成 class，字符串 Push=\"0\" 生成原生复位 class，可覆盖响应式位移。</p><p>Flex 接受数字、auto、CSS 长度或 flex 字符串。响应式字段逐 CSS 属性级联，基础 flex 声明优先于响应式 class。Style 使用 kebab-case 属性和带单位的字符串；计算声明先写，普通 Style 覆盖既有位置，新属性按字典序追加，响应式 flex 变量最后写。Go map 不承诺 JavaScript 对象任意插入顺序。</p><p>Style 的写入保留原生更新语义：初挂时应用空 longhand 的清除操作，之后只重写变化字段；断点重写 gutter 时，不会再次清除未变的 longhand。数值 gutter 与相同 CSS 字符串的覆盖也保留类型差异。SSR 输出原始非空声明，稳定 ID / Ref / Key 的 Region 更新及失败回滚保留样式状态；真正重挂后重新建立初始状态。</p><h2>断点、主题与区域</h2><p>Observe 将七档结果写入 state.Binding[grid.Screens]，并可调用 event.Binding[grid.Screens]；它是 Go 对 useBreakpoint 的适配，SSR 无视口结果。XS 查询用 screenXSMax，其余查询用 screenSM 等值；列 SM 以上媒体用 screenSMMin 等值。Grid 组件 token 可改字体，媒体与观察器读取全局 token。</p><p>固定基准的观察器保留挂载时查询，动态主题或 cssVar.key 不主动重订阅；重挂后读取新值。同一页面根前缀与 Col 前缀组合的列媒体保留首次配置。Row SSR 的响应式 gutter 使用最高已声明断点，响应式 Align / Justify 暂不加 class。Region 恢复目标实际 Row gutter / wrap 与当前匹配状态；嵌套 Row 清除外层布局，Compact 独立保留。通用 Region 带 div 边界，列作为 Row 弹性项时可由宿主 CSS 对该边界使用 display:contents；本页区域示例采用此方式。</p><p>Row / Col 重置字体与 box-sizing，继承颜色和宿主行高；仅对应前缀的后代和受管组件按各自规则重置，普通子内容保留原生盒模型。弹层挂入其它 Row 时，Col 与 Region 仍沿声明位置的逻辑 Row 读取 gutter，无 Row 来源时保持无 gutter。Provider direction=rtl 加类；实际 CSS direction 由宿主 dir 决定。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 248, "</code></pre><h2>加载与内容</h2><p>Loading 省略显示骨架；Some(false) 或 Null 直接透传 Go/templ children，不保留根、ID 或 Ref 元素。加载中不执行子内容；加载完成的内容和 Node 子内容各执行一次，保留 Form/Compact 上下文。Node 默认空内容，Image 自带 aria-hidden 的固定 SVG。</p><h2>主体配置</h2><p>Avatar 接受 bool 或 AvatarConfig；Title、Paragraph 分别接受 bool 或对应 Config，nil 表示省略。默认 Avatar=false、Title=true、Paragraph=true；对象覆盖尺寸、形状、宽度、Rows。Rows 省略按组合推导，Some(0) 没有行，负值沿原生 Array.from 输出空行集；</p><p>Title Width 与 Paragraph Width 接受数字或 CSS 字符串，数字为 px；Paragraph 数组按行指定，标量仅作用末行。内部对象 Style 沿固定源码被主语义样式覆盖；Class 的 Some(\"\") 可清空对应语义 class。对象 PrefixCls 只改对应内部类，不额外注册子样式。</p><h2>语义、尺寸与主题</h2><p>主体 root/header/section/avatar/title/paragraph 支持 ClassNames、Styles、ResolveSemantic，函数收到补齐默认 Avatar/Title/Paragraph 的 Props，其他存在性保持调用者输入。Provider Skeleton 对象整体替换，样式按 Provider 语义、Provider Style、本地语义、本地 Style 合并，普通 Style 最后作用 root。</p><p>Avatar/Button/Input/Image/Node 使用 ElementProps；静态语义部位为 root/content，普通 Style 最后作用 content。这五项按固定源码不消费 Provider Skeleton 语义，也不接收函数 resolver。Avatar 接受数字或尺寸预设，Button/Input 只接受预设并支持 Block；独立前三项继承 componentSize，主体头像默认 large，Node/Image 不读取尺寸。</p><p>所有元素使用 Skeleton token。旧 color/colorGradientEnd 映射 gradientFromColor/gradientToColor，新名优先。Active 使用 1.4 秒渐变动画。开启 ZeroRuntime 时，通过 skeleton.Styles() 加载结构样式，自定义前缀可作为参数传入。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/skeleton" {
+			} else if route == "/components/space" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 249, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var99 string
-				templ_7745c5c3_Var99, templ_7745c5c3_Err = templ.JoinStringErrs(skeletonExample)
+				templ_7745c5c3_Var99, templ_7745c5c3_Err = templ.JoinStringErrs(spaceExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 771, Col: 55}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 775, Col: 53}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var99))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 250, "</code></pre><h2>加载与内容</h2><p>Loading 省略显示骨架；Some(false) 或 Null 直接透传 Go/templ children，不保留根、ID 或 Ref 元素。加载中不执行子内容；加载完成的内容和 Node 子内容各执行一次，保留 Form/Compact 上下文。Node 默认空内容，Image 自带 aria-hidden 的固定 SVG。</p><h2>主体配置</h2><p>Avatar 接受 bool 或 AvatarConfig；Title、Paragraph 分别接受 bool 或对应 Config，nil 表示省略。默认 Avatar=false、Title=true、Paragraph=true；对象覆盖尺寸、形状、宽度、Rows。Rows 省略按组合推导，Some(0) 没有行，负值沿原生 Array.from 输出空行集；</p><p>Title Width 与 Paragraph Width 接受数字或 CSS 字符串，数字为 px；Paragraph 数组按行指定，标量仅作用末行。内部对象 Style 沿固定源码被主语义样式覆盖；Class 的 Some(\"\") 可清空对应语义 class。对象 PrefixCls 只改对应内部类，不额外注册子样式。</p><h2>语义、尺寸与主题</h2><p>主体 root/header/section/avatar/title/paragraph 支持 ClassNames、Styles、ResolveSemantic，函数收到补齐默认 Avatar/Title/Paragraph 的 Props，其他存在性保持调用者输入。Provider Skeleton 对象整体替换，样式按 Provider 语义、Provider Style、本地语义、本地 Style 合并，普通 Style 最后作用 root。</p><p>Avatar/Button/Input/Image/Node 使用 ElementProps；静态语义部位为 root/content，普通 Style 最后作用 content。这五项按固定源码不消费 Provider Skeleton 语义，也不接收函数 resolver。Avatar 接受数字或尺寸预设，Button/Input 只接受预设并支持 Block；独立前三项继承 componentSize，主体头像默认 large，Node/Image 不读取尺寸。</p><p>所有元素使用 Skeleton token。旧 color/colorGradientEnd 映射 gradientFromColor/gradientToColor，新名优先。Active 使用 1.4 秒渐变动画。开启 ZeroRuntime 时，通过 skeleton.Styles() 加载结构样式，自定义前缀可作为参数传入。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 250, "</code></pre><h2>逻辑内容与语义样式</h2><p>New / Compact 的每个非 nil Go 参数是一个不透明逻辑元素；templ 使用 Child 明确每项边界，body 只执行一次。Value(content.Node) 表示标量与空值，布尔不会被当作元素。空 Child 仍是逻辑元素；普通 Space 的空包装由 :empty 隐藏，不能通过渲染输出推断其逻辑存在性。</p><p>未标记的 templ slot 作为一个不透明元素（空输出省略）；需要多个逻辑项时使用 Child/Value 或循环声明，不能混合未标记输出与声明。Go 分组展开使用 variadic slice，templ 使用循环；Child 内部多节点仍属于一项。Space 的空串/布尔可保留空 root，Compact 过滤布尔但保留空串 cell。</p><p>Orientation 优先于显式 Vertical，再取弃用 Direction。Size 接受 small/medium/middle/large、有限安全数或二元 [horizontal, vertical]；0 不写 gap。Wrap 与数值 gap 在 Provider/本地语义样式和普通 Style 之前合并。Separator 覆盖 Split，null/省略回退；separator=0 在项间输出裸 0，true 保留空 span。</p><p>ClassNames/Styles/ResolveSemantic 支持 root/item/separator，函数读取已合并 size、orientation、align，其余 Props 保留调用者存在性。Provider Space 对象整体替换；组件全局 ComponentSize 不影响 gap。</p><h2>Compact 与 Addon</h2><p>Compact 不新增 cell 包装。Button/Input 显式 Size 优先于 cell size；嵌套 Compact 的 size 来自自身或 ConfigProvider，不继承外层 size，first/last 延续父边界。NoCompactStyle 清空 item 上下文。目标 Region 单独保存布局胶囊，避免同主题不同 cell 丢失边界；缺失/非法 metadata 在回调前拒绝。</p><p>Button 支持横/纵拼缝、hover/focus/disabled 层级与 solid 连接线；普通 Style 通过 nonce 样式表最后覆盖。Input 与 Addon 只有固定上游的横向拼缝，纵向保留原生圆角。Button 紧凑子样式按前缀共享、按实际消费者计数，最后销毁清理；anchor 单独不安装此 hook。</p><p>Addon 使用独立 Addon token；variant 为 outlined/filled/borderless/underlined，status 为 error/warning，Disabled 仅改变视觉，不生成禁用属性。size 只取 Compact，不从 Provider 的 componentSize/disabled 自动合并；自然高度由字体与行高决定。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/space" {
+			} else if route == "/components/empty" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 251, "<h2>Go 与 templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var100 string
-				templ_7745c5c3_Var100, templ_7745c5c3_Err = templ.JoinStringErrs(spaceExample)
+				templ_7745c5c3_Var100, templ_7745c5c3_Err = templ.JoinStringErrs(emptyExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 779, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 786, Col: 53}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var100))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 252, "</code></pre><h2>逻辑内容与语义样式</h2><p>New / Compact 的每个非 nil Go 参数是一个不透明逻辑元素；templ 使用 Child 明确每项边界，body 只执行一次。Value(content.Node) 表示标量与空值，布尔不会被当作元素。空 Child 仍是逻辑元素；普通 Space 的空包装由 :empty 隐藏，不能通过渲染输出推断其逻辑存在性。</p><p>未标记的 templ slot 作为一个不透明元素（空输出省略）；需要多个逻辑项时使用 Child/Value 或循环声明，不能混合未标记输出与声明。Go 分组展开使用 variadic slice，templ 使用循环；Child 内部多节点仍属于一项。Space 的空串/布尔可保留空 root，Compact 过滤布尔但保留空串 cell。</p><p>Orientation 优先于显式 Vertical，再取弃用 Direction。Size 接受 small/medium/middle/large、有限安全数或二元 [horizontal, vertical]；0 不写 gap。Wrap 与数值 gap 在 Provider/本地语义样式和普通 Style 之前合并。Separator 覆盖 Split，null/省略回退；separator=0 在项间输出裸 0，true 保留空 span。</p><p>ClassNames/Styles/ResolveSemantic 支持 root/item/separator，函数读取已合并 size、orientation、align，其余 Props 保留调用者存在性。Provider Space 对象整体替换；组件全局 ComponentSize 不影响 gap。</p><h2>Compact 与 Addon</h2><p>Compact 不新增 cell 包装。Button/Input 显式 Size 优先于 cell size；嵌套 Compact 的 size 来自自身或 ConfigProvider，不继承外层 size，first/last 延续父边界。NoCompactStyle 清空 item 上下文。目标 Region 单独保存布局胶囊，避免同主题不同 cell 丢失边界；缺失/非法 metadata 在回调前拒绝。</p><p>Button 支持横/纵拼缝、hover/focus/disabled 层级与 solid 连接线；普通 Style 通过 nonce 样式表最后覆盖。Input 与 Addon 只有固定上游的横向拼缝，纵向保留原生圆角。Button 紧凑子样式按前缀共享、按实际消费者计数，最后销毁清理；anchor 单独不安装此 hook。</p><p>Addon 使用独立 Addon token；variant 为 outlined/filled/borderless/underlined，status 为 error/warning，Disabled 仅改变视觉，不生成禁用属性。size 只取 Compact，不从 Provider 的 componentSize/disabled 自动合并；自然高度由字体与行高决定。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 252, "</code></pre><h2>内容与样式</h2><p>Image 与 Description 使用 content.Node：Text、Number、Bool、Null、View、Use；零值表示省略。Image 为省略或 Null 时继承 Provider，再取默认插图；Text 图片按 URL 处理。Description 只有省略时使用语言包，false/null/空字符串隐藏，true/0/空 View 保留包装。</p><p>New 的普通 Go 与 templ children 按顺序执行一次。HasFooter=false 不执行隐藏内容；HasFooter=true 保留空片段的页脚。未指定时，非 nil 的显式 Go child 或非空 templ 输出表示存在。</p><p>PresentedImageSimple 保留原生内置图身份；content.View(empty.SimpleImage()) 只渲染 SVG。Empty 没有 Size 参数。Ref.ID 定位实际 div；Attrs 与 Events 转发原生属性及快照，不自动添加 role。</p><p>ClassNames、Styles 与 ResolveSemantic 对应 root/image/description/footer，函数接收原始 Props。Provider 样式在前，本地样式在后，普通 Style 最后覆盖 root；弃用 ImageStyle 在所有 image 语义样式之前。空字符串清除已有声明。</p><h2>Provider 与资源</h2><p>config.EmptyConfig 的非 nil 对象整体替换继承配置；Image 可使用两种内置描述或注册内容。Provider 的 Go/templ 内容须先在 content.NewRegistry 注册，再把注册表交给 antgo.Options.Contents，并使用 content.Use(ref)。名称包含版本，Registry/Ref 在初始页面与 Region 恢复时均校验；本地 content.View 无需注册。注册组件应保持不可变、可并发渲染。</p><p>图片 URL 接受相对地址、HTTP(S)、blob 和 raster data:image 类型，URL 使用 URI 编码（空格写成 %20），缺少 HTTP authority、无效百分号转义与不安全 scheme 报错。入场采用共享安全词法规则，不验证地址能否按浏览器原生规则解析、加载和解码；图片加载失败不阻止页面启动。SVG URL 可作为普通同源图片地址；内置 SVG 配色从全局 token 计算，Empty 组件覆盖只影响布局和透明度。局部样式使用 nonce 样式表，支持严格 CSP。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/empty" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 253, "<h2>Go 与 templ 用法</h2><pre><code>")
+			} else if route == "/components/flex" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 253, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var101 string
-				templ_7745c5c3_Var101, templ_7745c5c3_Err = templ.JoinStringErrs(emptyExample)
+				templ_7745c5c3_Var101, templ_7745c5c3_Err = templ.JoinStringErrs(flexExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 790, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 796, Col: 42}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var101))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 254, "</code></pre><h2>内容与样式</h2><p>Image 与 Description 使用 content.Node：Text、Number、Bool、Null、View、Use；零值表示省略。Image 为省略或 Null 时继承 Provider，再取默认插图；Text 图片按 URL 处理。Description 只有省略时使用语言包，false/null/空字符串隐藏，true/0/空 View 保留包装。</p><p>New 的普通 Go 与 templ children 按顺序执行一次。HasFooter=false 不执行隐藏内容；HasFooter=true 保留空片段的页脚。未指定时，非 nil 的显式 Go child 或非空 templ 输出表示存在。</p><p>PresentedImageSimple 保留原生内置图身份；content.View(empty.SimpleImage()) 只渲染 SVG。Empty 没有 Size 参数。Ref.ID 定位实际 div；Attrs 与 Events 转发原生属性及快照，不自动添加 role。</p><p>ClassNames、Styles 与 ResolveSemantic 对应 root/image/description/footer，函数接收原始 Props。Provider 样式在前，本地样式在后，普通 Style 最后覆盖 root；弃用 ImageStyle 在所有 image 语义样式之前。空字符串清除已有声明。</p><h2>Provider 与资源</h2><p>config.EmptyConfig 的非 nil 对象整体替换继承配置；Image 可使用两种内置描述或注册内容。Provider 的 Go/templ 内容须先在 content.NewRegistry 注册，再把注册表交给 antgo.Options.Contents，并使用 content.Use(ref)。名称包含版本，Registry/Ref 在初始页面与 Region 恢复时均校验；本地 content.View 无需注册。注册组件应保持不可变、可并发渲染。</p><p>图片 URL 接受相对地址、HTTP(S)、blob 和 raster data:image 类型，URL 使用 URI 编码（空格写成 %20），缺少 HTTP authority、无效百分号转义与不安全 scheme 报错。入场采用共享安全词法规则，不验证地址能否按浏览器原生规则解析、加载和解码；图片加载失败不阻止页面启动。SVG URL 可作为普通同源图片地址；内置 SVG 配色从全局 token 计算，Empty 组件覆盖只影响布局和透明度。局部样式使用 nonce 样式表，支持严格 CSP。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 254, "</code></pre><h2>参数与根元素</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Orientation / Vertical</td><td>horizontal/vertical 优先；Vertical 区分省略与 false，继承 Provider。</td></tr><tr><td>Wrap</td><td>true/false 或 wrap、nowrap、wrap-reverse；false 不生成 nowrap 规则。</td></tr><tr><td>Justify / Align</td><td>支持固定上游所有布局类。垂直省略 Align 自动 stretch；显式 stretch 沿上游不生成类，使用 Style 强制设置。</td></tr><tr><td>Gap / Flex</td><td>nil、字符串或有限安全数；数值 Gap 使用 px，Flex 数值无单位。预设 small/medium/middle/large 读取 padding token，不使用 ComponentSize。</td></tr><tr><td>Style / Class / RootClass</td><td>Provider 在前；Style 可覆盖预设规则，显式非预设 Gap 和 Flex 最后覆盖同名 Style。</td></tr><tr><td>Component</td><td>element.HTML(\"section\") 或 Go/templ element.Renderer；须向单个 HTMLElement 根转发完整 attrs。HTML helper 接受明确的普通容器或自定义元素，拒绝特殊解析标签；子内容须为合法 HTML。内容保持惰性，不额外包裹每个子节点。</td></tr><tr><td>Ref / Events / AutoFocus / Attrs</td><td>定位、Focus/Blur、原生事件快照、受管焦点和安全 HTML 属性（URL 按 templ 规则校验，不安全值报错）；不是 React 客户端组件或实时 JS 对象。</td></tr></tbody></table></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/flex" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 255, "<h2>Go 用法</h2><pre><code>")
+			} else if route == "/components/divider" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 255, "<h2>Go / templ 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var102 string
-				templ_7745c5c3_Var102, templ_7745c5c3_Err = templ.JoinStringErrs(flexExample)
+				templ_7745c5c3_Var102, templ_7745c5c3_Err = templ.JoinStringErrs(dividerExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 800, Col: 42}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 808, Col: 53}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var102))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 256, "</code></pre><h2>参数与根元素</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Orientation / Vertical</td><td>horizontal/vertical 优先；Vertical 区分省略与 false，继承 Provider。</td></tr><tr><td>Wrap</td><td>true/false 或 wrap、nowrap、wrap-reverse；false 不生成 nowrap 规则。</td></tr><tr><td>Justify / Align</td><td>支持固定上游所有布局类。垂直省略 Align 自动 stretch；显式 stretch 沿上游不生成类，使用 Style 强制设置。</td></tr><tr><td>Gap / Flex</td><td>nil、字符串或有限安全数；数值 Gap 使用 px，Flex 数值无单位。预设 small/medium/middle/large 读取 padding token，不使用 ComponentSize。</td></tr><tr><td>Style / Class / RootClass</td><td>Provider 在前；Style 可覆盖预设规则，显式非预设 Gap 和 Flex 最后覆盖同名 Style。</td></tr><tr><td>Component</td><td>element.HTML(\"section\") 或 Go/templ element.Renderer；须向单个 HTMLElement 根转发完整 attrs。HTML helper 接受明确的普通容器或自定义元素，拒绝特殊解析标签；子内容须为合法 HTML。内容保持惰性，不额外包裹每个子节点。</td></tr><tr><td>Ref / Events / AutoFocus / Attrs</td><td>定位、Focus/Blur、原生事件快照、受管焦点和安全 HTML 属性（URL 按 templ 规则校验，不安全值报错）；不是 React 客户端组件或实时 JS 对象。</td></tr></tbody></table></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 256, "</code></pre><h2>参数与语义</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Orientation / Vertical / Type</td><td>horizontal、vertical；依次优先。Type 已弃用。</td></tr><tr><td>Title / HasTitle</td><td>Title 接受 content.Node，与 Go 或 templ children 二选一。HasTitle 可声明不透明标题是否存在，例如空 fragment 或隐藏的垂直 templ 子槽。</td></tr><tr><td>TitlePlacement</td><td>start、end、center；兼容 left、right 物理位置。</td></tr><tr><td>Variant / Dashed / Plain</td><td>solid、dashed、dotted；Plain 使用正文字体。</td></tr><tr><td>Size</td><td>small、medium（兼容 middle）、large。省略时继承 Provider。默认主题下，均未指定时水平线间距为 24px，带标题时为 16px。</td></tr><tr><td>Style / Styles / ClassNames / ResolveSemantic</td><td>root、rail、content；普通 Style 最后覆盖，函数读取合并 Props。</td></tr><tr><td>OrientationMargin / OrientationMarginNumber</td><td>前者接受数字字符串或 CSS 长度，后者接受数值长度，两者互斥。新代码可通过 Styles.content 设置标题边距。</td></tr><tr><td>PrefixCls / Class / RootClass</td><td>设置结构样式前缀与根元素的附加类。</td></tr><tr><td>Ref / ID / Key / Attrs</td><td>Ref.ID() 定位原生 div；自定义安全 HTML 属性，role 固定为 separator。</td></tr></tbody></table></div><h2>主题与静态样式</h2><p>组件 token textPaddingInline 控制标题内边距，orientationMargin 控制靠边标题与轨道的比例，verticalMarginInline 控制垂直线两侧的间距。</p><p>Hashed 控制样式哈希类。开启 ZeroRuntime 时，通过 divider.Styles() 显式加载默认前缀的静态样式，主题变量和语义样式仍随 Provider 生效。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/divider" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 257, "<h2>Go / templ 用法</h2><pre><code>")
+			} else if route == "/components/form" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 257, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var103 string
-				templ_7745c5c3_Var103, templ_7745c5c3_Err = templ.JoinStringErrs(dividerExample)
+				templ_7745c5c3_Var103, templ_7745c5c3_Err = templ.JoinStringErrs(formExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 812, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 826, Col: 44}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var103))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 258, "</code></pre><h2>参数与语义</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Orientation / Vertical / Type</td><td>horizontal、vertical；依次优先。Type 已弃用。</td></tr><tr><td>Title / HasTitle</td><td>Title 接受 content.Node，与 Go 或 templ children 二选一。HasTitle 可声明不透明标题是否存在，例如空 fragment 或隐藏的垂直 templ 子槽。</td></tr><tr><td>TitlePlacement</td><td>start、end、center；兼容 left、right 物理位置。</td></tr><tr><td>Variant / Dashed / Plain</td><td>solid、dashed、dotted；Plain 使用正文字体。</td></tr><tr><td>Size</td><td>small、medium（兼容 middle）、large。省略时继承 Provider。默认主题下，均未指定时水平线间距为 24px，带标题时为 16px。</td></tr><tr><td>Style / Styles / ClassNames / ResolveSemantic</td><td>root、rail、content；普通 Style 最后覆盖，函数读取合并 Props。</td></tr><tr><td>OrientationMargin / OrientationMarginNumber</td><td>前者接受数字字符串或 CSS 长度，后者接受数值长度，两者互斥。新代码可通过 Styles.content 设置标题边距。</td></tr><tr><td>PrefixCls / Class / RootClass</td><td>设置结构样式前缀与根元素的附加类。</td></tr><tr><td>Ref / ID / Key / Attrs</td><td>Ref.ID() 定位原生 div；自定义安全 HTML 属性，role 固定为 separator。</td></tr></tbody></table></div><h2>主题与静态样式</h2><p>组件 token textPaddingInline 控制标题内边距，orientationMargin 控制靠边标题与轨道的比例，verticalMarginInline 控制垂直线两侧的间距。</p><p>Hashed 控制样式哈希类。开启 ZeroRuntime 时，通过 divider.Styles() 显式加载默认前缀的静态样式，主题变量和语义样式仍随 Provider 生效。</p>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			} else if route == "/components/form" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 259, "<h2>Go 用法</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 258, "</code></pre><p>Form 和 Item 通过 LabelCol、WrapperCol 设置响应式列宽。LabelAlign 和 LabelWrap 控制对齐与换行，Colon、RequiredMark、Tooltip 和 HTMLFor 管理标签。ClassNames 和 Styles 支持 root、label、content、help、helpItem 和 extra。</p><p>无名联动项使用 form.NewUpdateRenderer，注册查询端点后把 r.Item() 放入所属 Form。Dependencies 指定触发字段，ShouldUpdate 比较前后值，两者选一。均省略时响应整个表单。</p><h3>根元素与透明 Form</h3><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var104 string
-				templ_7745c5c3_Var104, templ_7745c5c3_Err = templ.JoinStringErrs(formExample)
+				templ_7745c5c3_Var104, templ_7745c5c3_Err = templ.JoinStringErrs(demos.FormComponentExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 830, Col: 44}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 829, Col: 71}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var104))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 260, "</code></pre><p>Form 和 Item 通过 LabelCol、WrapperCol 设置响应式列宽。LabelAlign 和 LabelWrap 控制对齐与换行，Colon、RequiredMark、Tooltip 和 HTMLFor 管理标签。ClassNames 和 Styles 支持 root、label、content、help、helpItem 和 extra。</p><p>无名联动项使用 form.NewUpdateRenderer，注册查询端点后把 r.Item() 放入所属 Form。Dependencies 指定触发字段，ShouldUpdate 比较前后值，两者选一。均省略时响应整个表单。</p><h3>根元素与透明 Form</h3><pre><code>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var105 string
-				templ_7745c5c3_Var105, templ_7745c5c3_Err = templ.JoinStringErrs(demos.FormComponentExample)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 833, Col: 71}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var105))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 261, "</code></pre><h2>当前接入参数</h2><div class=\"table-scroll\"><table><thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead><tbody><tr><td>state.Sparse / NewSparse</td><td>显式保留数组空位、null、零值与逻辑长度</td><td>零值为空数组</td></tr><tr><td>Ref / InitialValues</td><td>共享对象模型，二者互斥</td><td>空对象</td></tr><tr><td>Component / RootClass / Events</td><td>原生容器、element.Renderer 或 false；false 保留 children 与 Ref，无原生根事件。提交使用 OnFinish，支持原生捕获事件和 reset。</td><td>form</td></tr><tr><td>Item.Layout / PrefixCls / RootClass</td><td>Item 独立样式、当层配置前缀与主题；NoStyle 且未 hidden 时不输出包装</td><td>继承布局 / 当层配置</td></tr><tr><td>Layout / Size / Disabled</td><td>布局及输入配置；显式参数覆盖 Provider</td><td>horizontal / 继承</td></tr><tr><td>Preserve / Item.Preserve</td><td>字段移除时保留，或恢复初值/删除缺失属性；Item 优先</td><td>true / 继承</td></tr><tr><td>ClearOnDestroy</td><td>整表单卸载后清空模型；重新挂载合并初值</td><td>false</td></tr><tr><td>ItemContent(parentProps, children...)</td><td>区域外 styled/NoStyle 与命名控件父链，复用原包装</td><td>Items 中、父配置不变</td></tr><tr><td>NewListFieldsRenderer / Form(persistent...)</td><td>Form 内字段集合更新、持久内容、稳定 key 与原子同步</td><td>自动声明 Region</td></tr><tr><td>Items(props, children...)</td><td>Form 内 Region 的完整字段片段，复用同一 Ref/配置</td><td>显式 Ref 与 Region</td></tr><tr><td>Provider / Name / Instance</td><td>跨表单注册、嵌套回调、活查询/动作与局部恢复</td><td>Name 省略不注册</td></tr><tr><td>OnValuesChange / OnFieldsChange</td><td>规范化值投影、字段 metadata 与校验阶段的类型化快照</td><td>无绑定</td></tr><tr><td>OnFinish / OnFinishFailed</td><td>类型化事件、Message/Errors/Warnings、过期状态与原始字段存在性</td><td>无绑定</td></tr><tr><td>Item.Name / Rules</td><td>有类型的路径；本地规则、错误及警告</td><td>无名称的布局 Item</td></tr><tr><td>ResetFields(names)</td><td>精确字段初值、metadata 与子内容生命周期；NoStyle 和 List 同一事务</td><td>nil 全部 / 空 slice 无操作</td></tr><tr><td>ValidateFields / ValidateOptions</td><td>命名、Recursive、Dirty、ValidateOnly；显式类型化结果回调，保持提交回调独立</td><td>全部注册规则 / 更新 metadata</td></tr><tr><td>Query / Capture / Watch / Select</td><td>类型化浏览器查询、事务内捕获、本地监听与同步表达式投影；Preserve 读取未注册值</td><td>注册字段 / 本地 / text</td></tr><tr><td>HasFeedback / ValidateStatus / FeedbackIcons</td><td>自动/显式反馈状态、Form 默认与 Item 图标覆盖、实时 FeedbackText 投影</td><td>反馈关闭 / 自动状态</td></tr><tr><td>Item.NoStyle / Hidden</td><td>直接参与布局；错误汇总到最近有样式项；隐藏仍校验</td><td>false</td></tr><tr><td>Item.Help / HideHelp / Extra</td><td>固定/空说明、关闭显示与独立补充内容</td><td>自动消息 / false / 空</td></tr><tr><td>NewValidator / Rule.Validator</td><td>显式 Go 校验端点；只返回消息，旧等待可取消</td><td>无远程校验</td></tr><tr><td>Rule.Fields</td><td>按对象属性名或从零开始的数组索引设置规则，使用 map[string]Rule</td><td>无指定位置规则</td></tr><tr><td>Rule.DefaultField</td><td>数组父规则和指定位置规则通过后递归校验元素；沿用顶层 warningOnly 分类</td><td>无元素规则</td></tr><tr><td>Checkbox.Group</td><td>命名 Item 绑定普通标量数组，复用字段所有权和模型</td><td>未赋值显示空组</td></tr><tr><td>ValidateMessages / MessageVariables</td><td>Provider/Form 嵌套消息模板与 Item 字段变量</td><td>继承 locale</td></tr><tr><td>Dependencies / ValidateTriggers</td><td>依赖重检；Form/Item 触发集合与 Rule 子集，空集合关闭自动校验</td><td>无依赖 / change</td></tr><tr><td>NormalizeExpr / Rule.Transform</td><td>同步表达式更新模型 / 仅转换本条规则；Go Value 保留无损转换值</td><td>无转换；旧 Normalize 编译为同一表达式</td></tr><tr><td>ValidateFirst / ValidateParallel</td><td>串行首错或按完成顺序的并行首错，包含警告</td><td>全部规则</td></tr><tr><td>ValidateDebounce</td><td>事件验证等待；输入/重置/销毁取消，提交立即执行</td><td>0</td></tr><tr><td>SetFieldValue / SetFieldsValue</td><td>单路径赋值 / 深合并对象</td><td>显式动作</td></tr><tr><td>SetFields / ScrollToField / FocusField</td><td>字段消息与状态动作 / 容器内滚动 / 当前注册控件聚焦</td><td>显式动作</td></tr><tr><td>Reset / Submit</td><td>恢复初值并重新挂载字段 / 校验后提交</td><td>显式动作</td></tr></tbody></table></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 259, "</code></pre><h2>当前接入参数</h2><div class=\"table-scroll\"><table><thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead><tbody><tr><td>state.Sparse / NewSparse</td><td>显式保留数组空位、null、零值与逻辑长度</td><td>零值为空数组</td></tr><tr><td>Ref / InitialValues</td><td>共享对象模型，二者互斥</td><td>空对象</td></tr><tr><td>Component / RootClass / Events</td><td>原生容器、element.Renderer 或 false；false 保留 children 与 Ref，无原生根事件。提交使用 OnFinish，支持原生捕获事件和 reset。</td><td>form</td></tr><tr><td>Item.Layout / PrefixCls / RootClass</td><td>Item 独立样式、当层配置前缀与主题；NoStyle 且未 hidden 时不输出包装</td><td>继承布局 / 当层配置</td></tr><tr><td>Layout / Size / Disabled</td><td>布局及输入配置；显式参数覆盖 Provider</td><td>horizontal / 继承</td></tr><tr><td>Preserve / Item.Preserve</td><td>字段移除时保留，或恢复初值/删除缺失属性；Item 优先</td><td>true / 继承</td></tr><tr><td>ClearOnDestroy</td><td>整表单卸载后清空模型；重新挂载合并初值</td><td>false</td></tr><tr><td>ItemContent(parentProps, children...)</td><td>区域外 styled/NoStyle 与命名控件父链，复用原包装</td><td>Items 中、父配置不变</td></tr><tr><td>NewListFieldsRenderer / Form(persistent...)</td><td>Form 内字段集合更新、持久内容、稳定 key 与原子同步</td><td>自动声明 Region</td></tr><tr><td>Items(props, children...)</td><td>Form 内 Region 的完整字段片段，复用同一 Ref/配置</td><td>显式 Ref 与 Region</td></tr><tr><td>Provider / Name / Instance</td><td>跨表单注册、嵌套回调、活查询/动作与局部恢复</td><td>Name 省略不注册</td></tr><tr><td>OnValuesChange / OnFieldsChange</td><td>规范化值投影、字段 metadata 与校验阶段的类型化快照</td><td>无绑定</td></tr><tr><td>OnFinish / OnFinishFailed</td><td>类型化事件、Message/Errors/Warnings、过期状态与原始字段存在性</td><td>无绑定</td></tr><tr><td>Item.Name / Rules</td><td>有类型的路径；本地规则、错误及警告</td><td>无名称的布局 Item</td></tr><tr><td>ResetFields(names)</td><td>精确字段初值、metadata 与子内容生命周期；NoStyle 和 List 同一事务</td><td>nil 全部 / 空 slice 无操作</td></tr><tr><td>ValidateFields / ValidateOptions</td><td>命名、Recursive、Dirty、ValidateOnly；显式类型化结果回调，保持提交回调独立</td><td>全部注册规则 / 更新 metadata</td></tr><tr><td>Query / Capture / Watch / Select</td><td>类型化浏览器查询、事务内捕获、本地监听与同步表达式投影；Preserve 读取未注册值</td><td>注册字段 / 本地 / text</td></tr><tr><td>HasFeedback / ValidateStatus / FeedbackIcons</td><td>自动/显式反馈状态、Form 默认与 Item 图标覆盖、实时 FeedbackText 投影</td><td>反馈关闭 / 自动状态</td></tr><tr><td>Item.NoStyle / Hidden</td><td>直接参与布局；错误汇总到最近有样式项；隐藏仍校验</td><td>false</td></tr><tr><td>Item.Help / HideHelp / Extra</td><td>固定/空说明、关闭显示与独立补充内容</td><td>自动消息 / false / 空</td></tr><tr><td>NewValidator / Rule.Validator</td><td>显式 Go 校验端点；只返回消息，旧等待可取消</td><td>无远程校验</td></tr><tr><td>Rule.Fields</td><td>按对象属性名或从零开始的数组索引设置规则，使用 map[string]Rule</td><td>无指定位置规则</td></tr><tr><td>Rule.DefaultField</td><td>数组父规则和指定位置规则通过后递归校验元素；沿用顶层 warningOnly 分类</td><td>无元素规则</td></tr><tr><td>Checkbox.Group</td><td>命名 Item 绑定普通标量数组，复用字段所有权和模型</td><td>未赋值显示空组</td></tr><tr><td>ValidateMessages / MessageVariables</td><td>Provider/Form 嵌套消息模板与 Item 字段变量</td><td>继承 locale</td></tr><tr><td>Dependencies / ValidateTriggers</td><td>依赖重检；Form/Item 触发集合与 Rule 子集，空集合关闭自动校验</td><td>无依赖 / change</td></tr><tr><td>NormalizeExpr / Rule.Transform</td><td>同步表达式更新模型 / 仅转换本条规则；Go Value 保留无损转换值</td><td>无转换；旧 Normalize 编译为同一表达式</td></tr><tr><td>ValidateFirst / ValidateParallel</td><td>串行首错或按完成顺序的并行首错，包含警告</td><td>全部规则</td></tr><tr><td>ValidateDebounce</td><td>事件验证等待；输入/重置/销毁取消，提交立即执行</td><td>0</td></tr><tr><td>SetFieldValue / SetFieldsValue</td><td>单路径赋值 / 深合并对象</td><td>显式动作</td></tr><tr><td>SetFields / ScrollToField / FocusField</td><td>字段消息与状态动作 / 容器内滚动 / 当前注册控件聚焦</td><td>显式动作</td></tr><tr><td>Reset / Submit</td><td>恢复初值并重新挂载字段 / 校验后提交</td><td>显式动作</td></tr></tbody></table></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/switch" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 262, "<h2>Go 用法</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 260, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var106 string
-				templ_7745c5c3_Var106, templ_7745c5c3_Err = templ.JoinStringErrs(`switcher.New(switcher.Props{
+				var templ_7745c5c3_Var105 string
+				templ_7745c5c3_Var105, templ_7745c5c3_Err = templ.JoinStringErrs(`switcher.New(switcher.Props{
     Bind: state.Bind(enabled),
     CheckedChildren: antgo.Text("开启"),
     UncheckedChildren: antgo.Text("关闭"),
 })`)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 875, Col: 3}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 871, Col: 3}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var106))
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var105))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 263, "</code></pre><p>Checked 优先于 Value，DefaultChecked 优先于 DefaultValue，显式 false 保留原意。受控值同时存在时默认值不决定当前状态；Bind 与命名 Form.Item 仍独占值。Loading 强制禁用；显式 Disabled=false 覆盖 Provider 的禁用配置。</p><p>Class、RootClass 和 ClassNames 合并；Style 与 Styles 使用 CSS kebab-case 属性名、带单位的字符串值。root、content、indicator 对应根按钮、两个文字节点和滑块。ResolveSemantic 接收 semantic.Info，其中 Props 为 switcher.Props；函数须纯净，SSR 对 checked/disabled 的有限状态求值，浏览器选择对应结果。模型与 Form 提供当前 Checked，非受控模式保留调用者未指定的 Checked。</p><p>OnChange、OnClick 接收提议 Checked 及可序列化的事件快照。左右键即使保持当前值也触发 OnChange，只有点击触发 OnClick。Ref.Focus / Ref.Blur 返回本地动作。事件对象不提供跨 Go/浏览器的 DOM 方法。New 不接收普通 children，文字使用两个命名槽位。</p><p>Provider 函数使用 semantic.Registry、App.Options.Semantics 与 config.Props.Switch.Resolve 的版本化引用；内层省略 Switch 继承父默认对象，显式空对象整体清除。Region 恢复引用后按新控件 Props 重新求值。普通 Provider.Style 的根声明先于局部语义与 Style；callback 采用 Go 已定义的 middle/false 合并值，不暴露 JS undefined。</p><p>Events 使用 event.DOMEvents 的原生事件名与 event.DOMEvent 快照。Capture、Passive、PreventDefault、StopPropagation 在发送前执行；Properties 保存 value.Value 标量及 touch/clipboard 元信息，DOM 方法与文件字节不跨 Go。禁用控件仍可能收到指针、触摸和部分悬停事件。AutoFocus 针对实际新挂载处理，重复 mount 不抢焦点，失败恢复原焦点。</p><h2>尺寸、图标和原生 Reset</h2><p>config.Medium/button.Medium 和 Input 的 medium 接受显式标准尺寸；middle 保留兼容且仍为 Go 默认，Switch.Middle/Default 同样显示中等尺寸。IconPrefixCls 在根/局部配置独立继承，默认 anticon，空值继承；内置 Loading 与 Form 反馈图标共用前缀与 ARIA，Region 恢复保持该配置。</p><p>普通 HTML form.reset() 保留非受控 Switch 状态。AntGo Form Reset 由模型和命名字段边界处理，未命名开关不被重置。方向键使用浏览器数字 keyCode 37/39，对应固定上游 React keydown 的 which；仅手工设置 key 字符串不会激活。</p><p>内置 Loading 在 motion=false/reduce 下仍为一秒旋转；自定义 Loading.Icon 不被自动旋转。</p><h2>全局 Wave</h2><p>config.Props.Wave 支持 Disabled、五种 TriggerType 与 ShowEffect 声明效果。省略继承；空对象整体重置。ShowEffect=nil 使用默认波纹，空 Effect 完全替换为不绘制。wave.Set(scope, Config) 与模型和主题动作原子提交，配置随 Region 请求恢复。</p><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 261, "</code></pre><p>Checked 优先于 Value，DefaultChecked 优先于 DefaultValue，显式 false 保留原意。受控值同时存在时默认值不决定当前状态；Bind 与命名 Form.Item 仍独占值。Loading 强制禁用；显式 Disabled=false 覆盖 Provider 的禁用配置。</p><p>Class、RootClass 和 ClassNames 合并；Style 与 Styles 使用 CSS kebab-case 属性名、带单位的字符串值。root、content、indicator 对应根按钮、两个文字节点和滑块。ResolveSemantic 接收 semantic.Info，其中 Props 为 switcher.Props；函数须纯净，SSR 对 checked/disabled 的有限状态求值，浏览器选择对应结果。模型与 Form 提供当前 Checked，非受控模式保留调用者未指定的 Checked。</p><p>OnChange、OnClick 接收提议 Checked 及可序列化的事件快照。左右键即使保持当前值也触发 OnChange，只有点击触发 OnClick。Ref.Focus / Ref.Blur 返回本地动作。事件对象不提供跨 Go/浏览器的 DOM 方法。New 不接收普通 children，文字使用两个命名槽位。</p><p>Provider 函数使用 semantic.Registry、App.Options.Semantics 与 config.Props.Switch.Resolve 的版本化引用；内层省略 Switch 继承父默认对象，显式空对象整体清除。Region 恢复引用后按新控件 Props 重新求值。普通 Provider.Style 的根声明先于局部语义与 Style；callback 采用 Go 已定义的 middle/false 合并值，不暴露 JS undefined。</p><p>Events 使用 event.DOMEvents 的原生事件名与 event.DOMEvent 快照。Capture、Passive、PreventDefault、StopPropagation 在发送前执行；Properties 保存 value.Value 标量及 touch/clipboard 元信息，DOM 方法与文件字节不跨 Go。禁用控件仍可能收到指针、触摸和部分悬停事件。AutoFocus 针对实际新挂载处理，重复 mount 不抢焦点，失败恢复原焦点。</p><h2>尺寸、图标和原生 Reset</h2><p>config.Medium/button.Medium 和 Input 的 medium 接受显式标准尺寸；middle 保留兼容且仍为 Go 默认，Switch.Middle/Default 同样显示中等尺寸。IconPrefixCls 在根/局部配置独立继承，默认 anticon，空值继承；内置 Loading 与 Form 反馈图标共用前缀与 ARIA，Region 恢复保持该配置。</p><p>普通 HTML form.reset() 保留非受控 Switch 状态。AntGo Form Reset 由模型和命名字段边界处理，未命名开关不被重置。方向键使用浏览器数字 keyCode 37/39，对应固定上游 React keydown 的 which；仅手工设置 key 字符串不会激活。</p><p>内置 Loading 在 motion=false/reduce 下仍为一秒旋转；自定义 Loading.Icon 不被自动旋转。</p><h2>全局 Wave</h2><p>config.Props.Wave 支持 Disabled、五种 TriggerType 与 ShowEffect 声明效果。省略继承；空对象整体重置。ShowEffect=nil 使用默认波纹，空 Effect 完全替换为不绘制。wave.Set(scope, Config) 与模型和主题动作原子提交，配置随 Region 请求恢复。</p><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var107 string
-				templ_7745c5c3_Var107, templ_7745c5c3_Err = templ.JoinStringErrs(`wave.Config{TriggerType: wave.PointerUp, ShowEffect: &wave.Effect{
+				var templ_7745c5c3_Var106 string
+				templ_7745c5c3_Var106, templ_7745c5c3_Err = templ.JoinStringErrs(`wave.Config{TriggerType: wave.PointerUp, ShowEffect: &wave.Effect{
     Layers: []wave.Layer{{
         Style: semantic.Style{"border": "2px solid"},
         Styles: map[string]expr.Expression{"border-color": wave.Token("colorPrimary")},
@@ -2240,100 +2227,118 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
     }},
 }}`)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 899, Col: 3}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 895, Col: 3}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var106))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 262, "</code></pre><p>表达式在实际 RAF 使用最新 token、node 几何和原生 event 字段；wave.Info/Token/Node/Event/Pixels 提供取值和尺寸表达。图层支持 When、动态时长/延迟/easing、Iterations 与 Loop。监听 antgo:wave 可接收 detail 快照。效果使用 nonce 样式和受管动画；创建失败会报告，卸载清除待执行帧及运行效果。任意 JavaScript DOM 副作用及 CSS-in-JS hashId 未映射为 Go 实时函数。</p>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else if route == "/components/checkbox" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 263, "<h2>Go 用法</h2><pre><code>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var107 string
+				templ_7745c5c3_Var107, templ_7745c5c3_Err = templ.JoinStringErrs(`checkbox.Group(checkbox.GroupProps[string]{
+    Options: []checkbox.GroupOption[string]{{Value: "go"}, {Value: "ts"}},
+    DefaultValue: option.Some([]string{"go"}),
+})`)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 903, Col: 3}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var107))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 264, "</code></pre><p>表达式在实际 RAF 使用最新 token、node 几何和原生 event 字段；wave.Info/Token/Node/Event/Pixels 提供取值和尺寸表达。图层支持 When、动态时长/延迟/easing、Iterations 与 Loop。监听 antgo:wave 可接收 detail 快照。效果使用 nonce 样式和受管动画；创建失败会报告，卸载清除待执行帧及运行效果。任意 JavaScript DOM 副作用及 CSS-in-JS hashId 未映射为 Go 实时函数。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 264, "</code></pre><p>OnFocus、OnBlur、OnKeyDown 绑定真实输入。checkbox.NewRef 提供 Focus、Blur 以及输入框、图标容器和标签的 ID。</p><p>GroupProps[T] 的 T 为同类型字符串、布尔或数值。Value、DefaultValue、Bind 互斥；命名 Form.Item 独占值。GroupChange[T].Values 为按当前注册顺序排列的选择，ChoiceChange[T] 提供单项事件。Options 非空时优先，否则通过 Choice 或字符串 Checkbox 子项组合 Go 内容。未注册值保留在非受控内部值中，事件仅输出当前注册项；显式空数组清空。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/components/checkbox" {
+			} else if route == "/themes/css-vars" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 265, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var108 string
-				templ_7745c5c3_Var108, templ_7745c5c3_Err = templ.JoinStringErrs(`checkbox.Group(checkbox.GroupProps[string]{
-    Options: []checkbox.GroupOption[string]{{Value: "go"}, {Value: "ts"}},
-    DefaultValue: option.Some([]string{"go"}),
-})`)
+				templ_7745c5c3_Var108, templ_7745c5c3_Err = templ.JoinStringErrs(cssvarExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 907, Col: 3}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 907, Col: 45}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var108))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 266, "</code></pre><p>OnFocus、OnBlur、OnKeyDown 绑定真实输入。checkbox.NewRef 提供 Focus、Blur 以及输入框、图标容器和标签的 ID。</p><p>GroupProps[T] 的 T 为同类型字符串、布尔或数值。Value、DefaultValue、Bind 互斥；命名 Form.Item 独占值。GroupChange[T].Values 为按当前注册顺序排列的选择，ChoiceChange[T] 提供单项事件。Options 非空时优先，否则通过 Choice 或字符串 Checkbox 子项组合 Go 内容。未注册值保留在非受控内部值中，事件仅输出当前注册项；显式空数组清空。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 266, "</code></pre><p>Switch 的轨道高度和滑块直径可分别设置。示例保留默认的 2px 内边距，将轨道高度设为 28px，滑块直径设为 24px，使滑块上下居中。</p><p>CSSVar.Prefix 使用 option.Value[string]，省略继承，显式空字符串保留。Key 为空时生成稳定 scope key；Theme=nil 继承父 key，显式空 Theme 创建新 key。theme.inherit=false 重置 token，同时保留父级变量前缀。根主题未具体指定前缀时沿当前组件 PrefixCls 解析。</p><p>修改公开 CSS 变量即可更新外观。相同 key 应配合同一前缀使用，不同前缀请指定不同 key。Hashed 控制样式哈希类。启用 ZeroRuntime 时，按组件的 Styles 接口显式加载结构样式，包括示例中的按钮和弹层。参见 <a href=\"/configuration#capability-popups\">局部主题与统一弹层容器</a>。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/themes/css-vars" {
+			} else if route == "/configuration/warnings" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 267, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var109 string
-				templ_7745c5c3_Var109, templ_7745c5c3_Err = templ.JoinStringErrs(cssvarExample)
+				templ_7745c5c3_Var109, templ_7745c5c3_Err = templ.JoinStringErrs(warningExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 911, Col: 45}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 913, Col: 28}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var109))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 268, "</code></pre><p>Switch 的轨道高度和滑块直径可分别设置。示例保留默认的 2px 内边距，将轨道高度设为 28px，滑块直径设为 24px，使滑块上下居中。</p><p>CSSVar.Prefix 使用 option.Value[string]，省略继承，显式空字符串保留。Key 为空时生成稳定 scope key；Theme=nil 继承父 key，显式空 Theme 创建新 key。theme.inherit=false 重置 token，同时保留父级变量前缀。根主题未具体指定前缀时沿当前组件 PrefixCls 解析。</p><p>修改公开 CSS 变量即可更新外观。相同 key 应配合同一前缀使用，不同前缀请指定不同 key。Hashed 控制样式哈希类。启用 ZeroRuntime 时，按组件的 Styles 接口显式加载结构样式，包括示例中的按钮和弹层。参见 <a href=\"/configuration#capability-popups\">局部主题与统一弹层容器</a>。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 268, "</code></pre><h2>诊断配置与输出</h2><div class=\"table-scroll\"><table aria-label=\"开发诊断参数\"><thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead><tbody><tr><td>Options.Development</td><td>启用 Go 与浏览器开发诊断</td><td>false</td></tr><tr><td>Options.WarningHandler</td><td>成功 Go 渲染后接收 Warning；不同请求可并发调用</td><td>标准日志</td></tr><tr><td>Warning.Strict</td><td>false 聚合弃用信息；usage/breaking 仍逐条输出</td><td>严格模式</td></tr><tr><td>config.Props.Warning</td><td>nil 继承；空对象恢复严格模式；Strict=null 报错</td><td>继承</td></tr></tbody></table></div><p>Go 按请求去重并提供完整聚合快照；浏览器按页面去重，首条 console.warn 的聚合对象会继续更新。SSR 失败和浏览器挂载回滚不发布；Go 成功响应与浏览器成功挂载分别诊断。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/configuration/warnings" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 269, "<h2>Go 用法</h2><pre><code>")
+			} else if route == "/configuration/components" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 269, "<h2>Go 与 templ 用法</h2><pre id=\"root-config-example\"><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var110 string
-				templ_7745c5c3_Var110, templ_7745c5c3_Err = templ.JoinStringErrs(warningExample)
+				templ_7745c5c3_Var110, templ_7745c5c3_Err = templ.JoinStringErrs(rootConfigurationExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 917, Col: 28}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 924, Col: 91}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var110))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 270, "</code></pre><h2>诊断配置与输出</h2><div class=\"table-scroll\"><table aria-label=\"开发诊断参数\"><thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead><tbody><tr><td>Options.Development</td><td>启用 Go 与浏览器开发诊断</td><td>false</td></tr><tr><td>Options.WarningHandler</td><td>成功 Go 渲染后接收 Warning；不同请求可并发调用</td><td>标准日志</td></tr><tr><td>Warning.Strict</td><td>false 聚合弃用信息；usage/breaking 仍逐条输出</td><td>严格模式</td></tr><tr><td>config.Props.Warning</td><td>nil 继承；空对象恢复严格模式；Strict=null 报错</td><td>继承</td></tr></tbody></table></div><p>Go 按请求去重并提供完整聚合快照；浏览器按页面去重，首条 console.warn 的聚合对象会继续更新。SSR 失败和浏览器挂载回滚不发布；Go 成功响应与浏览器成功挂载分别诊断。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 270, "</code></pre><h2>根组件默认值</h2><div class=\"table-scroll\"><table id=\"root-config-api\" aria-label=\"根组件配置参数\"><thead><tr><th>PageProps.Config 字段</th><th>行为</th></tr></thead><tbody><tr><td>Radio / Result</td><td>semantic.Config 提供普通 Class / Style、语义部位 ClassNames / Styles 与注册的纯 Go Resolve。</td></tr><tr><td>Tag</td><td>TagConfig 提供样式、Variant、Closable、CloseIcon、CloseRenderer 与安全的关闭属性。</td></tr><tr><td>Alert</td><td>AlertConfig 提供样式、Variant、状态图标与关闭默认值；Close 对象只提供图标及 aria/data 属性。</td></tr><tr><td>局部 Provider</td><td>nil 继承；非 nil 空组件对象整体清除继承。组件自身参数优先，主题 inherit=false 只重置主题。</td></tr></tbody></table></div><p>PageProps.Config 的 ID / Key 固定；局部作用域使用 config.Provider。无效配置和未注册的语义或内容引用在业务渲染前拒绝。Region 使用目标作用域恢复相同配置，普通 Go 与 templ 使用同一入口，消费者无需 Node。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/configuration/components" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 271, "<h2>Go 与 templ 用法</h2><pre id=\"root-config-example\"><code>")
+			} else if route == "/configuration" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 271, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var111 string
-				templ_7745c5c3_Var111, templ_7745c5c3_Err = templ.JoinStringErrs(rootConfigurationExample)
+				templ_7745c5c3_Var111, templ_7745c5c3_Err = templ.JoinStringErrs(configurationExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 928, Col: 91}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 935, Col: 38}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var111))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 272, "</code></pre><h2>根组件默认值</h2><div class=\"table-scroll\"><table id=\"root-config-api\" aria-label=\"根组件配置参数\"><thead><tr><th>PageProps.Config 字段</th><th>行为</th></tr></thead><tbody><tr><td>Radio / Result</td><td>semantic.Config 提供普通 Class / Style、语义部位 ClassNames / Styles 与注册的纯 Go Resolve。</td></tr><tr><td>Tag</td><td>TagConfig 提供样式、Variant、Closable、CloseIcon、CloseRenderer 与安全的关闭属性。</td></tr><tr><td>Alert</td><td>AlertConfig 提供样式、Variant、状态图标与关闭默认值；Close 对象只提供图标及 aria/data 属性。</td></tr><tr><td>局部 Provider</td><td>nil 继承；非 nil 空组件对象整体清除继承。组件自身参数优先，主题 inherit=false 只重置主题。</td></tr></tbody></table></div><p>PageProps.Config 的 ID / Key 固定；局部作用域使用 config.Provider。无效配置和未注册的语义或内容引用在业务渲染前拒绝。Region 使用目标作用域恢复相同配置，普通 Go 与 templ 使用同一入口，消费者无需 Node。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 272, "</code></pre>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/configuration" {
+			} else if route == "/themes/go" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 273, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var112 string
-				templ_7745c5c3_Var112, templ_7745c5c3_Err = templ.JoinStringErrs(configurationExample)
+				templ_7745c5c3_Var112, templ_7745c5c3_Err = templ.JoinStringErrs(goThemeExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 939, Col: 38}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 938, Col: 32}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var112))
 				if templ_7745c5c3_Err != nil {
@@ -2343,15 +2348,15 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/themes/go" {
+			} else if route == "/themes" || route == "/themes/region" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 275, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var113 string
-				templ_7745c5c3_Var113, templ_7745c5c3_Err = templ.JoinStringErrs(goThemeExample)
+				templ_7745c5c3_Var113, templ_7745c5c3_Err = templ.JoinStringErrs(themeExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 942, Col: 32}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 941, Col: 30}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var113))
 				if templ_7745c5c3_Err != nil {
@@ -2361,15 +2366,15 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/themes" || route == "/themes/region" {
+			} else if route == "/regions" {
 				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 277, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var114 string
-				templ_7745c5c3_Var114, templ_7745c5c3_Err = templ.JoinStringErrs(themeExample)
+				templ_7745c5c3_Var114, templ_7745c5c3_Err = templ.JoinStringErrs(regionExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 945, Col: 30}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 944, Col: 31}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var114))
 				if templ_7745c5c3_Err != nil {
@@ -2379,102 +2384,84 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-			} else if route == "/regions" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 279, "<h2>Go 用法</h2><pre><code>")
+			} else if route == "/runtime" {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 279, "<h2>本地状态</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var115 string
-				templ_7745c5c3_Var115, templ_7745c5c3_Err = templ.JoinStringErrs(regionExample)
+				templ_7745c5c3_Var115, templ_7745c5c3_Err = templ.JoinStringErrs(runtimeExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 948, Col: 31}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 947, Col: 32}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var115))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 280, "</code></pre>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			} else if route == "/runtime" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 281, "<h2>本地状态</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 280, "</code></pre><h2>显式 Go 端点</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var116 string
-				templ_7745c5c3_Var116, templ_7745c5c3_Err = templ.JoinStringErrs(runtimeExample)
+				templ_7745c5c3_Var116, templ_7745c5c3_Err = templ.JoinStringErrs(eventExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 951, Col: 32}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 949, Col: 30}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var116))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 282, "</code></pre><h2>显式 Go 端点</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 281, "</code></pre><h2>大整数与高精度小数</h2><p>用 value.ParseBigInt 或 value.ParseDecimal 从十进制文本构造值。模型和事件保留类型及原始位数，普通字符串仍按字符串处理。InputNumber 开启 StringMode，绑定指针以接收清空时的 null。</p><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var117 string
-				templ_7745c5c3_Var117, templ_7745c5c3_Err = templ.JoinStringErrs(eventExample)
+				templ_7745c5c3_Var117, templ_7745c5c3_Err = templ.JoinStringErrs(exactExample)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 953, Col: 30}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 952, Col: 45}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var117))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 283, "</code></pre><h2>大整数与高精度小数</h2><p>用 value.ParseBigInt 或 value.ParseDecimal 从十进制文本构造值。模型和事件保留类型及原始位数，普通字符串仍按字符串处理。InputNumber 开启 StringMode，绑定指针以接收清空时的 null。</p><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 282, "</code></pre>")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+			} else {
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 283, "<h2>Go 用法</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var118 string
-				templ_7745c5c3_Var118, templ_7745c5c3_Err = templ.JoinStringErrs(exactExample)
+				templ_7745c5c3_Var118, templ_7745c5c3_Err = templ.JoinStringErrs(`button.New(button.Props{Type: button.Primary}, antgo.Text("保存"))`)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 956, Col: 45}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 955, Col: 88}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var118))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 284, "</code></pre>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 285, "<h2>Go 用法</h2><pre><code>")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var119 string
-				templ_7745c5c3_Var119, templ_7745c5c3_Err = templ.JoinStringErrs(`button.New(button.Props{Type: button.Primary}, antgo.Text("保存"))`)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 959, Col: 88}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var119))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 286, "</code></pre><h2>已接入参数</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>说明</th><th>默认</th></tr></thead><tbody><tr><td>Type</td><td>Primary / Default / Dashed / Text / Link</td><td>Default</td></tr><tr><td>Size</td><td>Large / Medium / Small（Middle 兼容）</td><td>继承配置 / Middle</td></tr><tr><td>Disabled</td><td>Some(false) 显式启用，Some(true) 禁用</td><td>继承配置 / false</td></tr><tr><td>Loading</td><td>Active、Delay 与自定义 Icon</td><td>关闭</td></tr><tr><td>HTMLType</td><td>Button / Submit / Reset</td><td>Button</td></tr><tr><td>Icon、IconPlacement</td><td>具名图标插槽及位置</td><td>Start</td></tr><tr><td>AutoInsertSpace</td><td>两个汉字的视觉间距</td><td>true</td></tr></tbody></table></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 284, "</code></pre><h2>已接入参数</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>说明</th><th>默认</th></tr></thead><tbody><tr><td>Type</td><td>Primary / Default / Dashed / Text / Link</td><td>Default</td></tr><tr><td>Size</td><td>Large / Medium / Small（Middle 兼容）</td><td>继承配置 / Middle</td></tr><tr><td>Disabled</td><td>Some(false) 显式启用，Some(true) 禁用</td><td>继承配置 / false</td></tr><tr><td>Loading</td><td>Active、Delay 与自定义 Icon</td><td>关闭</td></tr><tr><td>HTMLType</td><td>Button / Submit / Reset</td><td>Button</td></tr><tr><td>Icon、IconPlacement</td><td>具名图标插槽及位置</td><td>Start</td></tr><tr><td>AutoInsertSpace</td><td>两个汉字的视觉间距</td><td>true</td></tr></tbody></table></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 287, "<h1>兼容性覆盖</h1><p class=\"lead\">对照 Ant Design 6.7.4 的公开接口，查看每个组件的 Go 包、测试依据和已知差异。</p><div class=\"notice\">清单包含 ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 285, "<h1>兼容性覆盖</h1><p class=\"lead\">对照 Ant Design 6.7.4 的公开接口，查看每个组件的 Go 包、测试依据和已知差异。</p><div class=\"notice\">清单包含 ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var120 string
-			templ_7745c5c3_Var120, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprint(len(catalog.Components)))
+			var templ_7745c5c3_Var119 string
+			templ_7745c5c3_Var119, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprint(len(catalog.Components)))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 966, Col: 74}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 962, Col: 74}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var120))
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var119))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 288, " 项公开组件和基础能力。标为 <code>partial</code> 的项目仍有功能差异，或缺少完整验证。展开详情可查看依据。</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 286, " 项公开组件和基础能力。标为 <code>partial</code> 的项目仍有功能差异，或缺少完整验证。展开详情可查看依据。</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -2482,214 +2469,233 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 289, "<h2 id=\"compatibility\">兼容性清单</h2><div class=\"coverage-filters\"><label class=\"doc-filter\"><span class=\"icon search-icon\" aria-hidden=\"true\"></span> <input type=\"search\" aria-label=\"筛选兼容性清单\" placeholder=\"组件名称或 Go 包名\"></label> <select aria-label=\"覆盖状态\"><option value=\"\">全部状态</option> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 287, "<h2 id=\"compatibility\">兼容性清单</h2><div class=\"coverage-filters\"><label class=\"doc-filter\"><span class=\"icon search-icon\" aria-hidden=\"true\"></span> <input type=\"search\" aria-label=\"筛选兼容性清单\" placeholder=\"组件名称或 Go 包名\"></label> <select aria-label=\"覆盖状态\"><option value=\"\">全部状态</option> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, item := range catalog.Coverage.statuses() {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 290, "<option value=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 288, "<option value=\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var120 string
+				templ_7745c5c3_Var120, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Status)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 973, Col: 34}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var120)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 289, "\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var121 string
-				templ_7745c5c3_Var121, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Status)
+				templ_7745c5c3_Var121, templ_7745c5c3_Err = templ.JoinStringErrs(item.Label)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 977, Col: 34}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 973, Col: 49}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var121)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 291, "\">")
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var121))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var122 string
-				templ_7745c5c3_Var122, templ_7745c5c3_Err = templ.JoinStringErrs(item.Label)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 977, Col: 49}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var122))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 292, "</option>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 290, "</option>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 293, "</select> <output aria-live=\"polite\"></output></div><div class=\"table-scroll coverage-table\"><table aria-label=\"兼容性覆盖清单\"><thead><tr><th>上游导出</th><th>Go 包</th><th>覆盖状态</th><th>上游 API 行数</th><th>当前范围与缺口</th></tr></thead> <tbody>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 291, "</select> <output aria-live=\"polite\"></output></div><div class=\"table-scroll coverage-table\"><table aria-label=\"兼容性覆盖清单\"><thead><tr><th>上游导出</th><th>Go 包</th><th>覆盖状态</th><th>上游 API 行数</th><th>当前范围与缺口</th></tr></thead> <tbody>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, component := range catalog.Components {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 294, "<tr data-status=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 292, "<tr data-status=\"")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var122 string
+				templ_7745c5c3_Var122, templ_7745c5c3_Err = templ.ResolveAttributeValue(component.Status)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 983, Col: 42}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var122)
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 293, "\"><td>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var123 string
-				templ_7745c5c3_Var123, templ_7745c5c3_Err = templ.ResolveAttributeValue(component.Status)
+				templ_7745c5c3_Var123, templ_7745c5c3_Err = templ.JoinStringErrs(component.Upstream)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 987, Col: 42}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 983, Col: 69}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var123)
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var123))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 295, "\"><td>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 294, "</td><td><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var124 string
-				templ_7745c5c3_Var124, templ_7745c5c3_Err = templ.JoinStringErrs(component.Upstream)
+				templ_7745c5c3_Var124, templ_7745c5c3_Err = templ.JoinStringErrs(component.Package)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 987, Col: 69}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 983, Col: 105}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var124))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 296, "</td><td><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 295, "</code></td><td>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var125 string
-				templ_7745c5c3_Var125, templ_7745c5c3_Err = templ.JoinStringErrs(component.Package)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 987, Col: 105}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var125))
+				var templ_7745c5c3_Var125 = []any{"status", "status-" + component.Status}
+				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var125...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 297, "</code></td><td>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 296, "<span class=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var126 = []any{"status", "status-" + component.Status}
-				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var126...)
+				var templ_7745c5c3_Var126 string
+				templ_7745c5c3_Var126, templ_7745c5c3_Err = templ.ResolveAttributeValue(templ.CSSClasses(templ_7745c5c3_Var125).String())
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1, Col: 0}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var126)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 298, "<span class=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 297, "\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var127 string
-				templ_7745c5c3_Var127, templ_7745c5c3_Err = templ.ResolveAttributeValue(templ.CSSClasses(templ_7745c5c3_Var126).String())
+				templ_7745c5c3_Var127, templ_7745c5c3_Err = templ.JoinStringErrs(component.Status)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1, Col: 0}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 983, Col: 196}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var127)
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var127))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 299, "\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 298, "</span></td><td>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var128 string
-				templ_7745c5c3_Var128, templ_7745c5c3_Err = templ.JoinStringErrs(component.Status)
+				templ_7745c5c3_Var128, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprint(len(component.APIRows)))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 987, Col: 196}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 983, Col: 250}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var128))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 300, "</span></td><td>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 299, "</td><td><details class=\"coverage-details\" data-coverage-component=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var129 string
-				templ_7745c5c3_Var129, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprint(len(component.APIRows)))
+				templ_7745c5c3_Var129, templ_7745c5c3_Err = templ.ResolveAttributeValue(component.Upstream)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 987, Col: 250}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 984, Col: 113}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var129))
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var129)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 301, "</td><td><details class=\"coverage-details\" data-coverage-component=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 300, "\"><summary aria-label=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var130 string
-				templ_7745c5c3_Var130, templ_7745c5c3_Err = templ.ResolveAttributeValue(component.Upstream)
+				templ_7745c5c3_Var130, templ_7745c5c3_Err = templ.ResolveAttributeValue(component.Upstream + " 兼容性详情")
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 988, Col: 113}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 985, Col: 98}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var130)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 302, "\"><summary aria-label=\"")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var131 string
-				templ_7745c5c3_Var131, templ_7745c5c3_Err = templ.ResolveAttributeValue(component.Upstream + " 兼容性详情")
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 989, Col: 98}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var131)
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 303, "\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 301, "\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if component.Status == "verified" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 304, "核验依据")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 302, "核验依据")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				} else {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 305, "范围与缺口")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 303, "范围与缺口")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 306, "</summary><p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 304, "</summary><p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var132 string
-				templ_7745c5c3_Var132, templ_7745c5c3_Err = templ.JoinStringErrs(component.Review)
+				var templ_7745c5c3_Var131 string
+				templ_7745c5c3_Var131, templ_7745c5c3_Err = templ.JoinStringErrs(component.Review)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 996, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 992, Col: 61}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var132))
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var131))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 307, "</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 305, "</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if component.Quick != nil {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 308, "<p class=\"coverage-check\"><strong>快速验证通过</strong> · <code>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 306, "<p class=\"coverage-check\"><strong>快速验证通过</strong> · <code>")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					var templ_7745c5c3_Var132 string
+					templ_7745c5c3_Var132, templ_7745c5c3_Err = templ.JoinStringErrs(component.Quick.File)
+					if templ_7745c5c3_Err != nil {
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 994, Col: 137}
+					}
+					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var132))
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 307, "</code><br>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var133 string
-					templ_7745c5c3_Var133, templ_7745c5c3_Err = templ.JoinStringErrs(component.Quick.File)
+					templ_7745c5c3_Var133, templ_7745c5c3_Err = templ.JoinStringErrs(component.Quick.Title)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 998, Col: 137}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 994, Col: 174}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var133))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 309, "</code><br>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 308, "</p>")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+				}
+				if component.Proof != "" {
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 309, "<p>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var134 string
-					templ_7745c5c3_Var134, templ_7745c5c3_Err = templ.JoinStringErrs(component.Quick.Title)
+					templ_7745c5c3_Var134, templ_7745c5c3_Err = templ.JoinStringErrs(component.Proof)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 998, Col: 174}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 997, Col: 64}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var134))
 					if templ_7745c5c3_Err != nil {
@@ -2700,90 +2706,71 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 						return templ_7745c5c3_Err
 					}
 				}
-				if component.Proof != "" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 311, "<p>")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					var templ_7745c5c3_Var135 string
-					templ_7745c5c3_Var135, templ_7745c5c3_Err = templ.JoinStringErrs(component.Proof)
-					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1001, Col: 64}
-					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var135))
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 312, "</p>")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 313, "<a href=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 311, "<a href=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var136 templ.SafeURL
-				templ_7745c5c3_Var136, templ_7745c5c3_Err = templ.JoinURLErrs("https://github.com/ant-design/ant-design/tree/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/" + component.Source)
+				var templ_7745c5c3_Var135 templ.SafeURL
+				templ_7745c5c3_Var135, templ_7745c5c3_Err = templ.JoinURLErrs("https://github.com/ant-design/ant-design/tree/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/" + component.Source)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1003, Col: 158}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 999, Col: 158}
+				}
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var135))
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 312, "\" target=\"_blank\" rel=\"noopener noreferrer\">React 6.7.4 · ")
+				if templ_7745c5c3_Err != nil {
+					return templ_7745c5c3_Err
+				}
+				var templ_7745c5c3_Var136 string
+				templ_7745c5c3_Var136, templ_7745c5c3_Err = templ.JoinStringErrs(component.Source)
+				if templ_7745c5c3_Err != nil {
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 999, Col: 236}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var136))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 314, "\" target=\"_blank\" rel=\"noopener noreferrer\">React 6.7.4 · ")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				var templ_7745c5c3_Var137 string
-				templ_7745c5c3_Var137, templ_7745c5c3_Err = templ.JoinStringErrs(component.Source)
-				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1003, Col: 236}
-				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var137))
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 315, "</a> ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 313, "</a> ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if len(component.Gaps) > 0 {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 316, "<p><strong>使用限制与待验证场景</strong></p><ul>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 314, "<p><strong>使用限制与待验证场景</strong></p><ul>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					for _, gap := range component.Gaps {
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 317, "<li>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 315, "<li>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						var templ_7745c5c3_Var138 string
-						templ_7745c5c3_Var138, templ_7745c5c3_Err = templ.JoinStringErrs(gap)
+						var templ_7745c5c3_Var137 string
+						templ_7745c5c3_Var137, templ_7745c5c3_Err = templ.JoinStringErrs(gap)
 						if templ_7745c5c3_Err != nil {
-							return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1008, Col: 60}
+							return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1004, Col: 60}
 						}
-						_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var138))
+						_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var137))
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 318, "</li>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 316, "</li>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 319, "</ul>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 317, "</ul>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 320, "</details></td></tr>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 318, "</details></td></tr>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 321, "</tbody></table></div><p class=\"no-results\" hidden>没有匹配的记录，请调整关键词或覆盖状态。</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 319, "</tbody></table></div><p class=\"no-results\" hidden>没有匹配的记录，请调整关键词或覆盖状态。</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -2808,48 +2795,48 @@ func developmentScript(url, nonce string) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var139 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var139 == nil {
-			templ_7745c5c3_Var139 = templ.NopComponent
+		templ_7745c5c3_Var138 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var138 == nil {
+			templ_7745c5c3_Var138 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 322, "<script type=\"module\" src=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 320, "<script type=\"module\" src=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var140 string
-		templ_7745c5c3_Var140, templ_7745c5c3_Err = templ.ResolveAttributeValue(templ.SafeURL(url))
+		var templ_7745c5c3_Var139 string
+		templ_7745c5c3_Var139, templ_7745c5c3_Err = templ.ResolveAttributeValue(templ.SafeURL(url))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1023, Col: 47}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1019, Col: 47}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var140)
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var139)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 323, "\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 321, "\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if nonce != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 324, " nonce=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 322, " nonce=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var141 string
-			templ_7745c5c3_Var141, templ_7745c5c3_Err = templ.ResolveAttributeValue(nonce)
+			var templ_7745c5c3_Var140 string
+			templ_7745c5c3_Var140, templ_7745c5c3_Err = templ.ResolveAttributeValue(nonce)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1023, Col: 80}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 1019, Col: 80}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var141)
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var140)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 325, "\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 323, "\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 326, "></script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 324, "></script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

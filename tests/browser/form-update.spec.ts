@@ -113,7 +113,7 @@ test("Form ignores obsolete ShouldUpdate responses during rapid edits", async ({
 test("The complete Form page keeps nested section and transparent fields in their own forms", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/form");
+  const health = await openComponent(page, "/components/form?fixtures=1");
   await expect(page.locator("#form-component-inner-name")).toBeVisible();
   await expect(page.locator("#form-component-section-name")).toBeVisible();
   await expect(page.locator("#contact-settings")).toBeVisible();

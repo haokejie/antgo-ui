@@ -17,6 +17,7 @@ import (
 	layoutcomponent "github.com/haokejie/antgo-ui/components/layout"
 	"github.com/haokejie/antgo-ui/components/message"
 	"github.com/haokejie/antgo-ui/components/modal"
+	"github.com/haokejie/antgo-ui/components/notification"
 	"github.com/haokejie/antgo-ui/components/radio"
 	"github.com/haokejie/antgo-ui/components/tabs"
 	"github.com/haokejie/antgo-ui/config"
@@ -35,7 +36,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/docsite/demos"
 )
 
-//go:embed static/* content/catalog.json
+//go:embed static/* content/catalog.json content/reference_gen.json demos/buttondemo/*.go
 var content embed.FS
 
 func AppOptions() (antgo.Options, error) {
@@ -69,9 +70,10 @@ type component struct {
 	Gaps         []string    `json:"gaps"`
 }
 type catalog struct {
-	QuickBuild string          `json:"quickBuild"`
-	Components []component     `json:"components"`
-	Coverage   coverageSummary `json:"-"`
+	ButtonTokens []apiField      `json:"-"`
+	QuickBuild   string          `json:"quickBuild"`
+	Components   []component     `json:"components"`
+	Coverage     coverageSummary `json:"-"`
 }
 
 func New(app *antgo.App, devScript string) (http.Handler, error) {
@@ -81,6 +83,10 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 	}
 	var c catalog
 	if err = json.Unmarshal(data, &c); err != nil {
+		return nil, err
+	}
+	c.ButtonTokens, err = buttonTokens()
+	if err != nil {
 		return nil, err
 	}
 	c.Coverage, err = summarizeCoverage(c.Components)
@@ -96,6 +102,10 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 		return nil, err
 	}
 	mux := http.NewServeMux()
+	showcases, err := loadShowcases(mux, app)
+	if err != nil {
+		return nil, err
+	}
 	registerImageFixtures(mux)
 	if err = registerSelectDataMapping(app, mux); err != nil {
 		return nil, err
@@ -1349,6 +1359,13 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 		return nil, err
 	}
 	mux.Handle(buttonProviderRefresh.Path(), app.EventHandler(buttonProviderRefresh))
+	buttonExamples, err := demos.Button(mux, app)
+	if err != nil {
+		return nil, err
+	}
+	if err = attachButtonSources(buttonExamples); err != nil {
+		return nil, err
+	}
 	buttonLoading, err := demos.ButtonLoadingEndpoints(mux, app)
 	if err != nil {
 		return nil, err
@@ -1978,18 +1995,37 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 			w.Header().Set("Accept-CH", colorSchemeHint)
 			w.Header().Set("Vary", "Cookie, "+colorSchemeHint)
 			w.Header().Set("Cache-Control", "private, no-cache")
+			if page := showcases[route]; page.public(query) {
+				scenes := page.examples(query.Get("example"))
+				if len(scenes) == 0 {
+					http.NotFound(w, r)
+					return
+				}
+				nav, props := documentProps(w, r, page.Name, config.Props{Locale: locale.ZhCN()}, page)
+				serveDocument(w, r, app, props, layout(documentation(nav), page.Name, c, scenes), devScript)
+				return
+			}
 			title := map[string]string{"/": "概览", overviewRoute: "组件总览", "/getting-started": "快速开始", "/components/button": "Button 按钮", "/runtime": "状态与事件", "/regions": "局部更新", "/themes": "主题与配置", "/themes/region": "主题与区域更新", "/conformance": "兼容性覆盖"}[route]
 			var scenarios []demos.Scenario
 			if route == "/components/button" {
-				scenarios = demos.Button()
-				scenarios = append(scenarios, demos.ButtonAppearance()...)
-				providerScenarios, err := demos.ButtonProvider(buttonProviderRefresh.Binding())
-				if err != nil {
-					http.Error(w, err.Error(), 500)
-					return
+				selected := query.Get("example")
+				scenarios = buttonExamples
+				// Keep old single-example links, but expose test fixtures only on audit pages.
+				_, found := componentExample(route, selected, scenarios)
+				switch {
+				case query.Get("audit") == "provider" || strings.HasPrefix(selected, "button-provider-") || strings.HasPrefix(selected, "provider-"):
+					title = "Button 样式回归测试"
+					providerScenarios, err := demos.ButtonProvider(buttonProviderRefresh.Binding())
+					if err != nil {
+						http.Error(w, err.Error(), 500)
+						return
+					}
+					scenarios = providerScenarios
+				case query.Get("audit") == "appearance" || (selected != "" && !found):
+					scenarios = demos.ButtonFixtures()
+					scenarios = append(scenarios, demos.ButtonAppearance()...)
+					scenarios = append(scenarios, demos.ButtonLoadingDemo(buttonLoading))
 				}
-				scenarios = append(scenarios, providerScenarios...)
-				scenarios = append(scenarios, demos.ButtonLoadingDemo(buttonLoading))
 			}
 			if route == "/components/descriptions" {
 				title = "Descriptions"
@@ -3347,7 +3383,7 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				pageConfig.Locale = locale.ZhCN()
 			}
 			selected := query.Get("example")
-			ordinary := len(query) == 0
+			ordinary := len(query) == 0 || (len(query) == 1 && query.Get("fixtures") == "1")
 			if scene, ok := capabilityScenarios[route]; ok {
 				if r.URL.Query().Get("capabilities") == "1" {
 					scenarios = []demos.Scenario{scene}
@@ -3370,21 +3406,8 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 				scenarios = []demos.Scenario{scene}
 			}
-			nonce := ""
-			if csp := r.URL.Query().Get("csp"); route == "/configuration/csp" || csp == "1" || csp == "strict" {
-				nonce = rand.Text()
-				w.Header().Set("Cache-Control", "no-store")
-				imageSources := "'self' data:"
-				if route == "/components/upload" {
-					imageSources += " blob:"
-				}
-				w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'nonce-"+nonce+"' 'strict-dynamic'; style-src 'self' 'nonce-"+nonce+"'; style-src-attr 'none'; connect-src 'self'; img-src "+imageSources+"; base-uri 'self'")
-			}
-			nav := navigation(r)
-			if nav.Dark && pageConfig.Theme == nil {
-				pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}}
-			}
-			pageProps := antgo.PageProps{Title: title + " · AntGo UI", Lang: "zh-CN", Head: docsHead(nonce, nav), Nonce: nonce, Config: pageConfig}
+			nav, pageProps := documentProps(w, r, title, pageConfig, nil)
+			nonce := pageProps.Nonce
 			var pageBody templ.Component
 			if route == "/" {
 				pageProps.Head = homeHead(nonce, nav)
@@ -3521,16 +3544,44 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				pageProps.Head = nil
 				pageProps.Lang = "en"
 			}
-			if route == "/components/modal" {
-				pageBody = antgo.Group(pageBody, modal.NewGlobalHolder())
-			}
-			if devScript != "" {
-				pageBody = antgo.Group(pageBody, developmentScript(devScript, pageProps.Nonce))
-			}
-			templ.Handler(pageApp.Document(pageProps, antgo.Group(pageBody, message.NewGlobalHolder())), templ.WithErrorHandler(func(_ *http.Request, err error) http.Handler {
-				return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { http.Error(w, fmt.Sprintf("render error: %v", err), 500) })
-			})).ServeHTTP(w, r)
+			serveDocument(w, r, pageApp, pageProps, pageBody, devScript)
 		})
 	}
 	return mux, nil
+}
+
+func documentProps(w http.ResponseWriter, r *http.Request, title string, pageConfig config.Props, page *showcase) (siteNav, antgo.PageProps) {
+	route := r.URL.Path
+	nonce := ""
+	if csp := r.URL.Query().Get("csp"); route == "/configuration/csp" || csp == "1" || csp == "strict" {
+		nonce = rand.Text()
+		w.Header().Set("Cache-Control", "no-store")
+		imageSources := "'self' data:"
+		if route == "/components/upload" {
+			imageSources += " blob:"
+		}
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'nonce-"+nonce+"' 'strict-dynamic'; style-src 'self' 'nonce-"+nonce+"'; style-src-attr 'none'; connect-src 'self'; img-src "+imageSources+"; base-uri 'self'")
+	}
+	nav := navigation(r)
+	nav.Showcase = page
+	if nav.Dark && pageConfig.Theme == nil {
+		pageConfig.Theme = &theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}}
+	}
+	return nav, antgo.PageProps{Title: title + " · AntGo UI", Lang: "zh-CN", Head: docsHead(nonce, nav), Nonce: nonce, Config: pageConfig}
+}
+
+func serveDocument(w http.ResponseWriter, r *http.Request, pageApp *antgo.App, pageProps antgo.PageProps, pageBody templ.Component, devScript string) {
+	route := r.URL.Path
+	if route == "/components/notification" && r.URL.Query().Get("audit") == "" {
+		pageBody = antgo.Group(pageBody, notification.NewGlobalHolder())
+	}
+	if route == "/components/modal" {
+		pageBody = antgo.Group(pageBody, modal.NewGlobalHolder())
+	}
+	if devScript != "" {
+		pageBody = antgo.Group(pageBody, developmentScript(devScript, pageProps.Nonce))
+	}
+	templ.Handler(pageApp.Document(pageProps, antgo.Group(pageBody, message.NewGlobalHolder())), templ.WithErrorHandler(func(_ *http.Request, err error) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { http.Error(w, fmt.Sprintf("render error: %v", err), 500) })
+	})).ServeHTTP(w, r)
 }

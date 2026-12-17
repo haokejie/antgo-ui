@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: no-preference) {
+  .ant-btn:has(> .button-shake) { animation: button-shake 830ms linear; }
+}
+@keyframes button-shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-15deg); }
+  40% { transform: rotate(15deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+}

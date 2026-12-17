@@ -17,13 +17,23 @@ import (
 func main() {
 	check := flag.Bool("check", false, "fail if generation changes checked-in artifacts")
 	dev := flag.Bool("dev", false, "build unminified browser assets for tools/dev")
+	apiOnly := flag.Bool("api-only", false, "generate only the component API reference")
 	protocolOnly := flag.Bool("protocol-only", false, "generate only Go and TypeScript protocol types")
 	flag.Parse()
+	if *apiOnly && (*dev || *check || *protocolOnly) {
+		log.Fatal("-api-only must be used alone")
+	}
 	if *dev && (*check || *protocolOnly) {
 		log.Fatal("-dev cannot be combined with -check or -protocol-only")
 	}
 	if _, err := os.Stat("go.mod"); err != nil {
 		log.Fatal("run from repository root")
+	}
+	if *apiOnly {
+		if err := generateDocAPI(); err != nil {
+			log.Fatal(err)
+		}
+		return
 	}
 	if *protocolOnly {
 		if *check {
@@ -37,6 +47,9 @@ func main() {
 	}
 	before, err := snapshot()
 	if err != nil {
+		log.Fatal(err)
+	}
+	if err = generateDocAPI(); err != nil {
 		log.Fatal(err)
 	}
 	locales := exec.Command("node", "tools/web/locales.mjs")
@@ -150,7 +163,7 @@ func snapshot() ([]byte, error) {
 		if strings.HasSuffix(name, "_templ.go") || strings.HasSuffix(name, "_gen.go") ||
 			strings.HasSuffix(name, "_gen.mjs") || strings.HasSuffix(name, "_gen.d.mts") ||
 			strings.HasPrefix(name, "internal/assets/dist/") || strings.HasPrefix(name, "internal/browser/generated/") ||
-			name == "internal/docsite/content/catalog.json" {
+			name == "internal/docsite/content/catalog.json" || name == "internal/docsite/content/reference_gen.json" {
 			data, err := os.ReadFile(path)
 			if err != nil {
 				return err

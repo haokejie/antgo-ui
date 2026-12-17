@@ -98,6 +98,9 @@
 
 ### 文档示例的样式与验证
 
+- 组件页共用[示例卡片](internal/docsite/docs.templ)和 [API 模板](internal/docsite/reference.templ)。按[固定版本](tests/conformance/upstream.json)的中文文档登记公开示例，保留顺序、交互和单栏或双栏布局。示例说明要写清 Go 中的实际操作，标明本地模拟数据和规模差异。语义结构单独展示，回归测试通过 `?fixtures=1` 或对应的 audit 参数访问。
+- 在 [showcase](internal/docsite/demos/showcase/) 的组件目录中编写独立的 Go 示例。给导出函数添加 `// Demo: basic` 这样的注释，标识与[组件清单](tools/generate/reference/)的 `Examples[].Key` 一致。普通示例返回 `templ.Component`，需要注册端点时参考 [Card](internal/docsite/demos/showcase/card/) 的写法，接收 mux 和 app，返回组件和错误。生成器从真实函数提取代码和依赖。示例专用的 `demo.css` 和 `demo.js` 仅在对应页面加载。Button 沿用[独立示例文件](internal/docsite/demos/buttondemo/)与[源码登记](internal/docsite/demo_sources.go)。
+- [API 生成器](tools/generate/reference.go)读取公开 Go 结构体、类型、枚举和注释。中文说明和有效默认值在组件清单中维护，重名字段可写成 `结构体.字段`。通用说明放在 [common.json](tools/generate/reference/common.json)。Button 使用 [Go 字段注释](components/button/button.go)和[显式顺序与默认值](tools/generate/docapi.go)。组件 Token 的默认值由站点调用 `theme.Resolve` 读取。
 - 示例应能独立渲染。启用 `ZeroRuntime` 时，按各组件的 `Styles` 接口预载结构样式，检查操作按钮、嵌套控件和弹层。不要依赖同页其他示例加载的样式。
 - 自定义组件前缀时，确认静态样式选择器与实际前缀匹配。若切换主题还会更换 CSS 变量前缀，在默认作用域按组件前缀预载静态样式，让样式通过公共别名读取当前主题，参见 [组合主题示例](internal/docsite/demos/workflows.go)。
 - 局部主题的文字和背景取自同一作用域。普通容器需要读取局部变量时，用 `config.ScopeID` 和 `data-antgo-theme` 关联主题，参见 [主题面板](internal/docsite/demos/themes.go)。使用原生元素演示自定义控件时，保留其交互语义，用示例专用类和主题变量设置外观。仅添加组件类名不能保证加载对应样式。
@@ -135,6 +138,7 @@
 | 库内 Go、templ、TS、CSS、schema、构建配置、依赖锁或许可 | 运行统一生成，检查实际变化的生成物。即使只改服务端代码，构建指纹也可能变化。 |
 | 协议字段 | 开发中可先运行 `go run ./tools/generate -protocol-only` 生成两端类型。完成后运行统一生成。 |
 | 从上游提取的结构样式 | 先看组件对应的样式脚本。以 Select 为例，`node tools/web/select-styles.mjs` 只比对，确认需要更新才加 `--write`，再统一生成。 |
+| 单独预览组件 API | `go run ./tools/generate -api-only` 更新示例登记、展开源码和 API 文档，输出到 `internal/docsite/showcase_gen.go`、`content/reference_gen.json` 和 `button_api_gen.go`。完整生成和开发服务也会执行这一步。 |
 | 仅改文档站模板 | 开发服务会自动生成。单独更新站点页面可用 `go run github.com/a-h/templ/cmd/templ@v0.3.1070 generate -f internal/docsite/pages.templ`，版本与[生成入口](tools/generate/main.go)保持一致。 |
 | 测试覆盖清单 | 修改 [coverage.json](tests/conformance/coverage.json)，统一生成会复制到 [catalog.json](internal/docsite/content/catalog.json)。 |
 | 只改 Go 测试、浏览器用例或说明文字 | 按下节验证。没有改变生成输入时，无需单独构建。 |

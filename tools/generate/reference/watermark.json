@@ -1,0 +1,74 @@
+{
+  "Slug": "watermark",
+  "Name": "Watermark",
+  "Package": "watermark",
+  "Upstream": "watermark",
+  "Description": "给页面的某个区域加上水印。",
+  "When": "页面需要添加水印标识版权时使用。适用于防止信息盗用。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法。"
+    },
+    {
+      "Key": "multi-line",
+      "Title": "多行水印",
+      "Description": "通过 Content 设置字符串和 WatermarkText 组成的数组指定多行文字水印内容，并可单独调整每行文字样式。"
+    },
+    {
+      "Key": "image",
+      "Title": "图片水印",
+      "Description": "通过 Image 指定图片地址。为保证图片高清且不被拉伸，请设置 Width 和 Height, 并上传至少两倍的宽高的 logo 图片地址。"
+    },
+    {
+      "Key": "custom",
+      "Title": "自定义配置",
+      "Description": "通过自定义参数配置预览水印效果。"
+    },
+    {
+      "Key": "portal",
+      "Title": "Modal 与 Drawer",
+      "Description": "在 Modal 与 Drawer 中使用。"
+    }
+  ],
+  "Fields": {
+    "FontSize": "字体大小。",
+    "FontWeight": "字体粗细。",
+    "FontStyle": "字体样式。",
+    "TextAlign": "指定文本对齐方向。",
+    "FontFamily": "字体类型。",
+    "Content": "水印文字内容。",
+    "Font": "文字样式。",
+    "Image": "图片源，建议导出 2 倍或 3 倍图，优先级高 (支持 base64 格式)。",
+    "Width": "水印的宽度，content 的默认值为自身的宽度。",
+    "Height": "水印的高度，content 的默认值为自身的高度。",
+    "Rotate": "水印绘制时，旋转的角度，单位 °。",
+    "ZIndex": "追加的水印元素的 z-index。",
+    "Gap": "水印之间的间距。",
+    "Offset": "水印距离容器左上角的偏移量，默认为 gap/2。",
+    "Inherit": "是否将水印传导给弹出组件如 Modal、Drawer。",
+    "OnRemove": "水印因 DOM 变更被移除时触发的回调。"
+  },
+  "Defaults": {
+    "Props.Width": "120",
+    "Props.Height": "64",
+    "Props.Rotate": "-22",
+    "Props.ZIndex": "999",
+    "Props.Inherit": "true"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "怎么避免水印与正文重叠得太密？",
+      "Answer": "调大横向和纵向间距，降低文字颜色的不透明度，并在浅色与暗色背景下分别检查。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "水印覆盖区域。"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .tag-demo-animated {
+    animation: tag-demo-entrance 150ms ease-out;
+  }
+}
+@keyframes tag-demo-entrance {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}

@@ -11,7 +11,9 @@ async function open(page: Page, implicit = false) {
   page.on("console", (e) => {
     if (e.type() === "error") errors.push(e.text());
   });
-  await page.goto(`/components/tooltip?csp=strict${implicit ? "&lifetime=implicit" : ""}`);
+  await page.goto(
+    `/components/tooltip?csp=strict&fixtures=1${implicit ? "&lifetime=implicit" : ""}`,
+  );
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   return errors;
 }

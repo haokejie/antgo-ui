@@ -43,7 +43,7 @@ function watch(page: Page): Health {
   return log;
 }
 async function navigate(page: Page, suffix = "") {
-  const response = await page.goto(`/components/result?csp=strict${suffix}`);
+  const response = await page.goto(`/components/result?csp=strict&fixtures=1${suffix}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -96,7 +96,7 @@ test("SSR preserves seven statuses, actual div roots, native symbols and fixed e
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/result?csp=strict");
+  await page.goto("/components/result?csp=strict&fixtures=1");
   await expect(page.getByRole("heading", { name: "Result 结果页", exact: true })).toHaveCount(1);
   for (const [status, icon] of [
     ["success", "check-circle"],

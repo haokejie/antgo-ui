@@ -1,0 +1,157 @@
+{
+  "Slug": "autocomplete",
+  "Name": "AutoComplete",
+  "Package": "autocomplete",
+  "Upstream": "auto-complete",
+  "Description": "输入框自动完成功能。",
+  "When": "需要一个输入框而不是选择器。需要输入建议/辅助提示。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本使用",
+      "Description": "基本使用，通过 Options 设置自动完成的数据源。"
+    },
+    {
+      "Key": "options",
+      "Title": "自定义选项",
+      "Description": "可以返回自定义的 Option label。"
+    },
+    {
+      "Key": "custom",
+      "Title": "自定义输入组件",
+      "Description": "自定义输入组件。"
+    },
+    {
+      "Key": "non-case-sensitive",
+      "Title": "不区分大小写",
+      "Description": "不区分大小写的 AutoComplete。"
+    },
+    {
+      "Key": "certain-category",
+      "Title": "查询模式 - 确定类目",
+      "Description": "查询模式: 确定类目 示例。"
+    },
+    {
+      "Key": "uncertain-category",
+      "Title": "查询模式 - 不确定类目",
+      "Description": "查询模式: 不确定类目 示例。"
+    },
+    {
+      "Key": "status",
+      "Title": "自定义状态",
+      "Description": "使用 Status 为 AutoComplete 添加状态，可选 error 或者 warning。"
+    },
+    {
+      "Key": "variant",
+      "Title": "多种形态",
+      "Description": "可选 outlined filled borderless underlined 四种形态。"
+    },
+    {
+      "Key": "allowClear",
+      "Title": "自定义清除按钮",
+      "Description": "自定义清除按钮。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含相对定位、行内 flex 布局、光标样式、过渡动画、边框等选择器容器的基础样式。"
+    },
+    {
+      "Name": "prefix",
+      "Description": "前缀元素，包含前缀内容的布局和样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "多选容器，包含已选项的布局、间距、换行相关样式。"
+    },
+    {
+      "Name": "placeholder",
+      "Description": "占位符元素，包含占位符文本的字体样式和颜色。"
+    },
+    {
+      "Name": "clear",
+      "Description": "清除按钮元素，包含清除按钮的布局、样式和交互效果。"
+    },
+    {
+      "Name": "input",
+      "Description": "输入框元素，包含搜索输入框的样式、光标控制、字体继承等搜索相关样式，去除了边框样式。"
+    },
+    {
+      "Name": "suffix",
+      "Description": "后缀元素，包含后缀内容的布局和样式，如清除按钮、箭头图标等。"
+    },
+    {
+      "Name": "item",
+      "Description": "多选项元素，包含边框、背景、内边距、外边距样式。"
+    },
+    {
+      "Name": "itemContent",
+      "Description": "多选项内容区域，包含文字的省略样式。"
+    },
+    {
+      "Name": "itemRemove",
+      "Description": "多选项移除按钮，包含字体相关样式。"
+    }
+  ],
+  "Fields": {
+    "Options": "设置可供选择的选项列表。",
+    "DataSource": "自动完成的数据源，请使用 options 替代。",
+    "Value": "指定当前选中的条目。",
+    "DefaultValue": "指定默认选中的条目。",
+    "Backfill": "使用键盘选择选项的时候把选中项回填到输入框中。",
+    "Disabled": "是否禁用。",
+    "AllowClear": "是否显示清除按钮。",
+    "ClearIcon": "自定义清除图标。",
+    "Suffix": "自定义后缀。",
+    "SuffixIcon": "自定义后缀图标，请使用 suffix 替代。",
+    "NotFoundContent": "当下拉列表为空时显示的内容。",
+    "ShowSearch": "搜索配置。",
+    "FilterOption": "是否根据输入项进行筛选。当其为一个函数时，会接收 inputValue option 两个参数，当 option 符合筛选条件时，应返回 true，反之则返回 false。",
+    "Open": "是否展开下拉菜单。",
+    "DefaultOpen": "是否默认展开下拉菜单。",
+    "DefaultActiveFirstOption": "是否默认高亮第一个选项。",
+    "Virtual": "设置 false 时关闭虚拟滚动。",
+    "PopupRender": "自定义下拉框内容。",
+    "PopupMatchSelectWidth": "下拉菜单和选择器同宽。默认将设置 min-width，当值小于选择框宽度时会被忽略。false 时会关闭虚拟滚动。",
+    "PopupClassName": "下拉菜单的 className 属性。",
+    "Placeholder": "输入框提示。",
+    "Size": "控件大小。",
+    "Variant": "形态变体。",
+    "Status": "设置校验状态。",
+    "OnChange": "选中 option，或 input 的 value 变化时，调用此函数。",
+    "OnSelect": "被选中时调用，参数为选中项的 value 值。",
+    "OnClear": "清除内容时的回调。",
+    "OnSearch": "搜索补全项的时候调用。",
+    "OnOpenChange": "展开下拉菜单的回调。",
+    "OnFocus": "获得焦点时的回调。",
+    "OnBlur": "失去焦点时的回调。",
+    "OnInputKeyDown": "按键按下时回调。",
+    "OnPopupScroll": "下拉列表滚动时的回调。"
+  },
+  "Defaults": {
+    "Props.Backfill": "false",
+    "Props.Disabled": "false",
+    "Props.AllowClear": "false",
+    "Props.ShowSearch": "true",
+    "Props.FilterOption": "true",
+    "Props.DefaultActiveFirstOption": "true",
+    "Props.Virtual": "true",
+    "Props.PopupMatchSelectWidth": "true",
+    "Props.Variant": "outlined",
+    "SearchConfig.FilterOption": "true"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "可以输入候选项以外的内容吗？",
+      "Answer": "可以。候选项只提供输入建议。需要限制为固定选项时使用 Select。"
+    }
+  ]
+}

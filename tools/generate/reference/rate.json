@@ -1,0 +1,101 @@
+{
+  "Slug": "rate",
+  "Name": "Rate",
+  "Package": "rate",
+  "Upstream": "rate",
+  "Description": "用于对事物进行评分操作。",
+  "When": "对评价进行展示。对事物进行快速的评级操作。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法。"
+    },
+    {
+      "Key": "size",
+      "Title": "尺寸",
+      "Description": "三种尺寸。"
+    },
+    {
+      "Key": "half",
+      "Title": "半星",
+      "Description": "支持选中半星。"
+    },
+    {
+      "Key": "text",
+      "Title": "文案展现",
+      "Description": "给评分组件加上文案展示。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "只读",
+      "Description": "只读，无法进行鼠标交互。"
+    },
+    {
+      "Key": "clear",
+      "Title": "清除",
+      "Description": "支持允许或者禁用清除。"
+    },
+    {
+      "Key": "character",
+      "Title": "其他字符",
+      "Description": "可以将星星替换为其他字符，比如字母，数字，字体图标甚至中文。"
+    },
+    {
+      "Key": "character-function",
+      "Title": "自定义字符",
+      "Description": "根据评分位置显示不同的字符。"
+    }
+  ],
+  "Fields": {
+    "AllowHalf": "是否允许半选。",
+    "Value": "当前数，受控值。",
+    "DefaultValue": "默认值。",
+    "Count": "star 总数。",
+    "AllowClear": "是否允许再次点击后清除。",
+    "Keyboard": "支持使用键盘操作。",
+    "Disabled": "只读，无法进行交互。",
+    "Size": "星星尺寸。",
+    "Character": "自定义字符。",
+    "Tooltips": "自定义每项的提示信息。",
+    "OnChange": "选择时的回调。",
+    "OnHoverChange": "鼠标经过时数值变化的回调。",
+    "OnFocus": "获取焦点时的回调。",
+    "OnBlur": "失去焦点时的回调。",
+    "OnKeyDown": "按键回调。"
+  },
+  "Defaults": {
+    "Props.Count": "5",
+    "Props.AllowHalf": "false",
+    "Props.AllowClear": "true",
+    "Props.Keyboard": "true",
+    "Props.Disabled": "false",
+    "Props.Size": "medium"
+  },
+  "Tokens": {
+    "lineWidthFocus": "聚焦边框宽度",
+    "starBg": "星星背景色",
+    "starColor": "星星颜色",
+    "starHoverScale": "星星悬浮时的缩放",
+    "starSize": "星星尺寸",
+    "starSizeLG": "大星星尺寸",
+    "starSizeSM": "小星星尺寸"
+  },
+  "FAQ": [
+    {
+      "Question": "怎样允许半星评分？",
+      "Answer": "启用半星选项，保存评分时保留小数部分。只展示评分时可以禁用交互。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "评分控件。"
+    },
+    {
+      "Name": "star",
+      "Description": "可交互的评分符号。"
+    }
+  ]
+}

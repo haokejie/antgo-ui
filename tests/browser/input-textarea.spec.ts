@@ -631,7 +631,7 @@ for (const { source, row } of dynamics)
 test("TextArea normal demo keeps one model, supports native Ref, Form reset and HTTP drafts", async ({
   page,
 }) => {
-  const response = await page.goto("/components/input?csp=strict");
+  const response = await page.goto("/components/input?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const area = page.locator("#textarea73-basic"),
@@ -984,7 +984,7 @@ test("TextArea rejected shared Count update restores both values, default conten
 test("TextArea failed Form reset restores the original focused textarea selection and style frontier", async ({
   page,
 }) => {
-  await page.goto("/components/input?csp=strict");
+  await page.goto("/components/input?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const errors: string[] = [];
   page.on("console", (message) => {

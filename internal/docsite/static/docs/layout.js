@@ -77,9 +77,9 @@
 
   // Only article headings are anchors. Headings inside examples belong to the demo.
   for (const heading of headings) {
-    const label = heading.closest(".catalog-group")
+    const label = heading.dataset.outline ?? (heading.closest(".catalog-group")
       ? heading.firstChild.textContent.trim()
-      : heading.textContent.trim();
+      : heading.textContent.trim());
     if (!heading.id) {
       const slug =
         "doc-" +
@@ -176,7 +176,7 @@
     code.replaceChildren(fragment);
   }
 
-  for (const code of main.querySelectorAll(":scope > pre > code, .first-button > pre > code")) {
+  for (const code of main.querySelectorAll(":scope > pre > code, .first-button > pre > code, .example-assets > pre > code")) {
     const pre = code.parentElement;
     const shell = /^go (get|run|mod|install) /.test(code.textContent);
     const box = create("div", shell ? "code-block shell" : "code-block");
@@ -190,7 +190,7 @@
       box.append(copy);
     } else {
       const bar = create("div", "code-bar");
-      const language = /\btempl \w+\(/.test(code.textContent) ? "templ" : "Go";
+      const language = code.dataset.language ?? (/\btempl \w+\(/.test(code.textContent) ? "templ" : "Go");
       bar.append(create("span", "", language), copy);
       box.append(bar);
       highlight(code);
@@ -212,13 +212,66 @@
       sections[exampleIndex].link.after(index);
     }
     const usage = headings[exampleIndex + 1];
-    if (usage) {
+    const toggles = [...main.querySelectorAll(".demo-code-toggle")];
+    if (toggles.length) {
+      const all = create("button", "doc-tool");
+      all.type = "button";
+      const label = create("span", "", "展开全部代码");
+      all.append(icon("code"), label);
+      if (toggles.length > 1) examples.append(all);
+
+      function expand(toggle, open) {
+        const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+        if (open && !panel.dataset.highlighted) {
+          for (const code of panel.querySelectorAll("code")) highlight(code);
+          panel.dataset.highlighted = "true";
+        }
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.querySelector("span").textContent = open ? "收起代码" : "展开代码";
+      }
+      const isOpen = (toggle) => toggle.getAttribute("aria-expanded") === "true";
+      function syncLabel() {
+        label.textContent = toggles.every(isOpen) ? "收起全部代码" : "展开全部代码";
+      }
+      for (const toggle of toggles) {
+        toggle.addEventListener("click", () => {
+          expand(toggle, !isOpen(toggle));
+          syncLabel();
+        });
+      }
+      all.addEventListener("click", () => {
+        const open = !toggles.every(isOpen);
+        for (const toggle of toggles) expand(toggle, open);
+        syncLabel();
+      });
+    } else if (usage) {
       const jump = create("a", "doc-tool");
       jump.append(icon("code"), "查看用法");
       jump.href = "#" + encodeURIComponent(usage.id);
       examples.append(jump);
     }
   }
+  for (const heading of main.querySelectorAll(".api-heading")) {
+    const input = heading.querySelector("input");
+    const count = heading.querySelector("small");
+    const table = document.getElementById(input.getAttribute("aria-controls"));
+    const rows = [...table.tBodies[0].rows];
+    const empty = table.nextElementSibling;
+    const filter = () => {
+      const query = input.value.trim().toLowerCase();
+      let matches = 0;
+      for (const row of rows) {
+        row.hidden = !row.textContent.toLowerCase().includes(query);
+        if (!row.hidden) matches++;
+      }
+      count.textContent = query ? matches + " / " + rows.length : rows.length;
+      empty.hidden = matches > 0;
+    };
+    input.addEventListener("input", filter);
+    filter();
+  }
+
   const catalog = main.querySelector(".catalog-bar");
   if (catalog) {
     const input = catalog.querySelector("input");

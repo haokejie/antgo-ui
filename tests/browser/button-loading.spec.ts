@@ -1324,7 +1324,7 @@ test("Button preserves nested Checkbox box models in its content and icon slots"
   page,
 }) => {
   const errors = health(page);
-  await page.goto("/components/checkbox?csp=strict");
+  await page.goto("/components/checkbox?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const result = await page.evaluate(() => {
     const checkbox = document

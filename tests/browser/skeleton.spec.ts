@@ -8,7 +8,7 @@ async function open(page: Page) {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  const response = await page.goto("/components/skeleton?csp=strict");
+  const response = await page.goto("/components/skeleton?csp=strict&fixtures=1");
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   return errors;
@@ -29,7 +29,7 @@ test("Skeleton SSR is meaningful without JavaScript and loaded content has no wr
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/skeleton?csp=strict");
+  await page.goto("/components/skeleton?csp=strict&fixtures=1");
   await expect(page.getByRole("heading", { name: "Skeleton 骨架屏", exact: true })).toHaveCount(1);
   await expect(part(page, "skeleton-default", "row-2")).toHaveCount(1);
   await expect(page.locator("#skeleton-hidden-child")).toHaveCount(0);

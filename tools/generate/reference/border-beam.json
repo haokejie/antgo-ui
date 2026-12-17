@@ -1,0 +1,83 @@
+{
+  "Slug": "border-beam",
+  "Name": "BorderBeam",
+  "Package": "borderbeam",
+  "Upstream": "border-beam",
+  "Description": "为容器边框提供持续流动的装饰性高亮效果。",
+  "When": "需要强化某个容器的视觉关注度，但又不希望引入业务状态语义时。适合登录面板、推荐卡片、AI 模块、重点 CTA 区域等场景。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基础用法",
+      "Description": "基础用法。使用 BorderBeam 修饰任意容器即可为边框添加持续流动的装饰性高亮效果。"
+    },
+    {
+      "Key": "hover",
+      "Title": "鼠标悬浮时显示",
+      "Description": "默认隐藏边框流光，在鼠标 hover 到容器上时显示。"
+    },
+    {
+      "Key": "count",
+      "Title": "多条流光",
+      "Description": "通过 Count 设置流光数量，Count 应为正整数，多条流光会均匀分布在容器边框上。"
+    },
+    {
+      "Key": "custom-container",
+      "Title": "自定义容器",
+      "Description": "自定义容器也可以作为 BorderBeam 的宿主。"
+    },
+    {
+      "Key": "customized-color",
+      "Title": "渐变色",
+      "Description": "展示 6 组渐变流光配色，可切换查看不同效果。"
+    },
+    {
+      "Key": "duration",
+      "Title": "动画时长",
+      "Description": "通过 Duration 控制流光完成一圈所需时间，单位为秒，默认值为 6 秒。"
+    },
+    {
+      "Key": "size",
+      "Title": "尺寸",
+      "Description": "通过 Size 控制流光可见段的尺寸，默认值为 100px，数字类型按像素处理。"
+    },
+    {
+      "Key": "line-width",
+      "Title": "线宽",
+      "Description": "通过 LineWidth 调整单个 BorderBeam 的流光线宽，默认值为 1px，数字类型按像素处理。"
+    }
+  ],
+  "Fields": {
+    "Color": "当前流光的颜色配置。",
+    "LineWidth": "当前流光的线宽，数字类型按像素处理。",
+    "Outset": "当前流光相对容器边缘的外扩距离。",
+    "Size": "当前流光可见段的尺寸，数字类型按像素处理。",
+    "Props.Color": "流光颜色配置，支持单色字符串或渐变停靠点数组。percent 使用 0 ~ 100 的输入区间，组件会在内部为尾部透明过渡预留空间。",
+    "Count": "均匀分布的流光数量，应为正整数。",
+    "Duration": "流光完成一圈动画的时间，单位秒。",
+    "Items": "每条流光的配置。数组长度决定流光数量，并且优先于 count。数组项未设置的属性会继承顶层的 color、lineWidth、outset 和 size。",
+    "Props.LineWidth": "流光线宽，数字类型按像素处理。",
+    "Props.Outset": "流光层相对容器边缘的外扩距离，遇到裁剪容器时可设为 0。",
+    "Props.Size": "流光可见段的尺寸，数字类型按像素处理。"
+  },
+  "Defaults": {
+    "Props.Count": "1",
+    "Props.Duration": "6",
+    "Props.LineWidth": "1px",
+    "Props.Size": "100"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "怎样让光束沿着卡片边缘移动？",
+      "Answer": "让外层容器提供定位基准，并保持光束和容器的圆角一致。用持续时间调整运动速度。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "沿容器边界绘制的光束。"
+    }
+  ]
+}

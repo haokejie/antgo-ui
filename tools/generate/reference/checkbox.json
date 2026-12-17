@@ -1,0 +1,103 @@
+{
+  "Slug": "checkbox",
+  "Name": "Checkbox",
+  "Package": "checkbox",
+  "Upstream": "checkbox",
+  "Description": "收集用户的多项选择。",
+  "When": "在一组可选项中进行多项选择时。单独使用可以表示两种状态之间的切换，和 switch 类似。区别在于切换 switch 会直接触发状态改变，而 checkbox 一般用于状态标记，需要和提交操作配合。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本用法",
+      "Description": "简单的 checkbox。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "不可用",
+      "Description": "checkbox 不可用。"
+    },
+    {
+      "Key": "controller",
+      "Title": "受控的 Checkbox",
+      "Description": "联动 checkbox。"
+    },
+    {
+      "Key": "group",
+      "Title": "Checkbox 组",
+      "Description": "方便的从数组生成 Checkbox 组。"
+    },
+    {
+      "Key": "check-all",
+      "Title": "全选",
+      "Description": "在实现全选效果时，你可能会用到 Indeterminate 属性。"
+    },
+    {
+      "Key": "layout",
+      "Title": "布局",
+      "Description": "Checkbox.Group 内嵌 Checkbox 并与 Grid 组件一起使用，可以实现灵活的布局。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含行内 flex 布局、基线对齐、光标样式、重置样式等复选框容器的基础样式。"
+    },
+    {
+      "Name": "icon",
+      "Description": "选中框元素，包含尺寸、方向、背景色、边框、圆角、过渡动画，以及选中状态的勾选标记样式。"
+    },
+    {
+      "Name": "label",
+      "Description": "文本元素，包含文本的内边距和与复选框的间距样式。"
+    },
+    {
+      "Name": "item",
+      "Description": "选项元素，单个 Checkbox 的包裹容器，包含选中、禁用等选项样式。"
+    },
+    {
+      "Name": "itemIcon",
+      "Description": "选项勾选框元素，包含尺寸、背景、边框、圆角和选中状态等图标样式。"
+    },
+    {
+      "Name": "itemLabel",
+      "Description": "选项文本元素，包含内边距、文字颜色和对齐方式等文本样式。"
+    }
+  ],
+  "Fields": {
+    "OnFocus": "获得焦点时的回调。",
+    "OnBlur": "失去焦点时的回调。",
+    "Value": "指定选中的选项。",
+    "Title": "选项的 title。",
+    "Disabled": "失效状态。",
+    "Indeterminate": "设置 indeterminate 状态，只负责样式控制。",
+    "OnChange": "变化时的回调函数。",
+    "Name": "CheckboxGroup 下所有 input[type=\"checkbox\"] 的 name 属性。",
+    "Options": "指定可选项。",
+    "DefaultValue": "默认选中的选项。",
+    "GroupProps.Disabled": "整组失效。",
+    "Checked": "指定当前是否选中。",
+    "DefaultChecked": "初始是否选中。"
+  },
+  "Defaults": {
+    "GroupOption.Disabled": "false",
+    "GroupOption.Indeterminate": "false",
+    "GroupProps.Disabled": "false",
+    "Props.Checked": "false",
+    "Props.DefaultChecked": "false",
+    "Props.Disabled": "false",
+    "Props.Indeterminate": "false"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "全选框的半选状态怎么计算？",
+      "Answer": "比较已选项数和可选项总数。选中部分选项时显示半选，全部选中时显示勾选。禁用项是否计入总数由业务决定。"
+    }
+  ]
+}

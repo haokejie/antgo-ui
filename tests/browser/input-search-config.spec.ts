@@ -157,7 +157,7 @@ test("Search source-only selector namespace preserves style declaration literals
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/components/input?csp=strict");
+  await page.goto("/components/input?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const root = page.locator("#search70-demo-search");
   expect(

@@ -18,7 +18,7 @@ async function open(page: Page, profile?: string) {
       requests.push(r.postDataJSON());
   });
   const response = await page.goto(
-    `/components/input?csp=strict${profile ? `&search-audit=${profile}` : ""}`,
+    `/components/input?csp=strict&fixtures=1${profile ? `&search-audit=${profile}` : ""}`,
   );
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

@@ -138,7 +138,7 @@ async function open(page: Page) {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  const response = await page.goto("/components/button?csp=strict");
+  const response = await page.goto("/components/button?audit=appearance&csp=strict");
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -243,7 +243,7 @@ test("Button content and pseudo elements retain native box models under Divider"
     );
   });
   expect(boxes).toEqual(["content-box", "content-box"]);
-  await page.goto("/components/divider?csp=strict");
+  await page.goto("/components/divider?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await expect(page.locator("#divider-theme-dark")).toHaveCSS("line-height", "normal");
   expect(errors).toEqual([]);

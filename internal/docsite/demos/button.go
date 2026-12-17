@@ -12,9 +12,14 @@ type Scenario struct {
 	ID, Title, Description string
 	Content                templ.Component
 	Wide                   bool
+	Source                 []SourceFile
 }
 
-func Button() []Scenario {
+type SourceFile struct {
+	Name, Code string
+}
+
+func ButtonFixtures() []Scenario {
 	return []Scenario{
 		{ID: "button-types", Title: "按钮类型", Description: "主要、默认、虚线、文本与链接按钮。", Content: antgo.Group(
 			button.New(button.Props{Type: button.Primary}, antgo.Text("Primary Button")),

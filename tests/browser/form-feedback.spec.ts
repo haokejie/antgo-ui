@@ -10,7 +10,7 @@ for (const fault of ["parent", "holder"] as const)
     page.on("console", (message) => {
       recordConsoleError(message, errors);
     });
-    await page.route("**/components/form?csp=1", async (route) => {
+    await page.route("**/components/form?csp=1&fixtures=1", async (route) => {
       const response = await route.fetch();
       const html = await response.text();
       const body = await parser.evaluate(
@@ -35,7 +35,7 @@ for (const fault of ["parent", "holder"] as const)
       );
       await route.fulfill({ response, body });
     });
-    await page.goto("/components/form?csp=1");
+    await page.goto("/components/form?csp=1&fixtures=1");
     await expect
       .poll(() => errors.join(" "))
       .toContain(fault === "parent" ? "invalid status parent" : "feedback container missing");
@@ -121,7 +121,7 @@ const icon = (page: Page, id: string) =>
     ":scope > [data-antgo-part=input-suffix] > [data-antgo-part=form-feedback] > [data-antgo-feedback-slot]:not([hidden])",
   );
 async function open(page: Page) {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   // Avoid building the entire form's accessibility tree while the runtime is still loading.
   await expect(page.locator('html[data-antgo-ready="true"]')).toHaveCount(1);
 }
@@ -132,7 +132,7 @@ test("feedback glyphs and NoStyle status inheritance are correct before JavaScri
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   try {
-    await page.goto("/components/form?csp=1");
+    await page.goto("/components/form?csp=1&fixtures=1");
     await expect(icon(page, "override")).toHaveAttribute("data-antgo-feedback-slot", "success");
     await expect(wrapper(page, "nested")).toHaveAttribute("data-antgo-field-status", "error");
     await expect(icon(page, "nested")).toHaveAttribute("data-antgo-feedback-slot", "warning");

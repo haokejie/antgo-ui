@@ -1,0 +1,158 @@
+{
+  "Slug": "pagination",
+  "Name": "Pagination",
+  "Package": "pagination",
+  "Upstream": "pagination",
+  "Description": "分页器用于分隔长列表，每次只加载一个页面。",
+  "When": "当加载/渲染所有数据将花费很多时间时。可切换页码浏览数据。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "基础分页。"
+    },
+    {
+      "Key": "align",
+      "Title": "方向",
+      "Description": "调整分页器在容器中的水平对齐方式。"
+    },
+    {
+      "Key": "more",
+      "Title": "更多",
+      "Description": "更多分页。"
+    },
+    {
+      "Key": "changer",
+      "Title": "改变",
+      "Description": "改变每页显示条目数。"
+    },
+    {
+      "Key": "jump",
+      "Title": "跳转",
+      "Description": "快速跳转到某一页。"
+    },
+    {
+      "Key": "mini",
+      "Title": "尺寸",
+      "Description": "小尺寸和大尺寸的分页控件。"
+    },
+    {
+      "Key": "simple",
+      "Title": "简洁",
+      "Description": "简单的翻页。"
+    },
+    {
+      "Key": "controlled",
+      "Title": "受控",
+      "Description": "受控制的页码。"
+    },
+    {
+      "Key": "total",
+      "Title": "总数",
+      "Description": "通过设置 ShowTotal 展示总共有多少数据。"
+    },
+    {
+      "Key": "all",
+      "Title": "全部展示",
+      "Description": "展示所有配置选项。"
+    },
+    {
+      "Key": "itemRender",
+      "Title": "上一步和下一步",
+      "Description": "修改上一步和下一步为文字链接。"
+    },
+    {
+      "Key": "components",
+      "Title": "定制组件",
+      "Description": "通过 Components 替换每页条数切换器。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置flex布局、对齐方式、换行和列表样式。"
+    },
+    {
+      "Name": "item",
+      "Description": "页码元素，设置尺寸、内边距、边框、背景色、悬停态和激活态样式。"
+    }
+  ],
+  "Fields": {
+    "Current": "当前页数。",
+    "DefaultCurrent": "默认的当前页数。",
+    "PageSize": "每页条数。",
+    "DefaultPageSize": "默认的每页条数。",
+    "Total": "数据总数。",
+    "Align": "对齐方式。",
+    "Disabled": "禁用分页。",
+    "Responsive": "当 size 未指定时，根据屏幕宽度自动调整尺寸。",
+    "ShowLessItems": "是否显示较少页面内容。",
+    "HideOnSinglePage": "只有一页时是否隐藏分页器。",
+    "ShowTitle": "是否显示原生 tooltip 页码提示。",
+    "TotalBoundaryShowSizeChanger": "当 total 大于该值时，showSizeChanger 默认为 true。",
+    "Simple": "当添加该属性时，显示为简单分页。",
+    "ShowQuickJumper": "是否可以快速跳转至某页。",
+    "ShowSizeChanger": "是否展示 pageSize 切换器。",
+    "PageSizeOptions": "指定每页可以显示多少条。",
+    "ItemRender": "用于自定义页码的结构，可用于优化 SEO。",
+    "Components": "自定义内部组件。",
+    "ShowTotal": "用于显示数据总量和当前数据顺序。",
+    "OnChange": "页码或 pageSize 改变的回调。当 pageSize 改变时，第三个参数 info.recommendPage 会提供基于新页面大小的推荐页码，帮助保留用户当前的数据位置。",
+    "OnShowSizeChange": "pageSize 变化的回调。"
+  },
+  "Defaults": {
+    "Props.DefaultCurrent": "1",
+    "Props.DefaultPageSize": "10",
+    "Props.Total": "0",
+    "Props.Size": "medium",
+    "Props.ShowLessItems": "false",
+    "Props.HideOnSinglePage": "false",
+    "Props.ShowTitle": "true",
+    "Props.TotalBoundaryShowSizeChanger": "50",
+    "Props.ShowQuickJumper": "false"
+  },
+  "Tokens": {
+    "activeBg": "输入框激活状态时背景颜色",
+    "activeBorderColor": "激活态边框色",
+    "activeShadow": "激活态阴影",
+    "addonBg": "前/后置标签背景色",
+    "errorActiveShadow": "错误状态时激活态阴影",
+    "hoverBg": "输入框hover状态时背景颜色",
+    "hoverBorderColor": "悬浮态边框色",
+    "inputFontSize": "字体大小",
+    "inputFontSizeLG": "大号字体大小",
+    "inputFontSizeSM": "小号字体大小",
+    "itemActiveBg": "页码激活态背景色",
+    "itemActiveBgDisabled": "页码激活态禁用状态背景色",
+    "itemActiveColor": "页码激活态文字颜色",
+    "itemActiveColorDisabled": "页码激活态禁用状态文字颜色",
+    "itemActiveColorHover": "页码激活态文字颜色悬停态",
+    "itemBg": "页码选项背景色",
+    "itemInputBg": "输入框背景色",
+    "itemLinkBg": "页码链接背景色",
+    "itemSize": "页码尺寸",
+    "itemSizeLG": "大号页码尺寸",
+    "itemSizeSM": "小号页码尺寸",
+    "lineWidthFocus": "聚焦边框宽度",
+    "miniOptionsSizeChangerTop": "每页展示数量选择器 top",
+    "paddingBlock": "输入框纵向内边距",
+    "paddingBlockLG": "大号输入框纵向内边距",
+    "paddingBlockSM": "小号输入框纵向内边距",
+    "paddingInline": "输入框横向内边距",
+    "paddingInlineLG": "大号输入框横向内边距",
+    "paddingInlineSM": "小号输入框横向内边距",
+    "warningActiveShadow": "警告状态时激活态阴影"
+  },
+  "FAQ": [
+    {
+      "Question": "切换每页条数后如何保持页码有效？",
+      "Answer": "按新的条数重新计算总页数，将当前页限制到有效范围，再按更新后的页码和条数请求数据。"
+    }
+  ]
+}

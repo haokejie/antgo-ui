@@ -1,0 +1,91 @@
+{
+  "Slug": "divider",
+  "Name": "Divider",
+  "Package": "divider",
+  "Upstream": "divider",
+  "Description": "区隔内容的分割线。",
+  "When": "对不同章节的文本段落进行分割。对行内文字/链接进行分割，例如表格的操作列。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "horizontal",
+      "Title": "水平分割线",
+      "Description": "默认为水平分割线，可在中间加入文字。"
+    },
+    {
+      "Key": "with-text",
+      "Title": "带文字的分割线",
+      "Description": "分割线中带有文字，可以用 TitlePlacement 指定文字位置。"
+    },
+    {
+      "Key": "size",
+      "Title": "设置分割线的间距大小",
+      "Description": "间距的大小。"
+    },
+    {
+      "Key": "plain",
+      "Title": "分割文字使用正文样式",
+      "Description": "使用 Plain 可以设置为更轻量的分割文字样式。"
+    },
+    {
+      "Key": "vertical",
+      "Title": "垂直分割线",
+      "Description": "使用 Orientation=\"vertical\" 或者 vertical 设置为行内的垂直分割线。"
+    },
+    {
+      "Key": "variant",
+      "Title": "变体",
+      "Description": "分隔线默认为 solid（实线）变体。您可以将其更改为 Dashed（虚线）或 dotted（点线）。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含边框顶部样式、分隔线样式等分割线容器的基础样式。"
+    },
+    {
+      "Name": "rail",
+      "Description": "背景条元素，包含边框顶部样式等分割线连接条的样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "内容元素，包含行内块显示、内边距等分割线文本内容的样式。"
+    }
+  ],
+  "Fields": {
+    "Orientation": "水平或垂直类型。",
+    "Type": "水平还是垂直类型。",
+    "Vertical": "是否垂直，和 orientation 同时配置以 orientation 优先。",
+    "TitlePlacement": "分割线标题的位置。",
+    "OrientationMargin": "标题和最近 left/right 边框之间的距离，去除了分割线，同时 titlePlacement 不能为 center。如果传入 string 类型的数字且不带单位，默认单位是 px。",
+    "Dashed": "是否虚线。",
+    "Plain": "文字是否显示为普通正文样式。",
+    "Variant": "分割线是虚线、点线还是实线。",
+    "Size": "间距大小，仅对水平布局有效。"
+  },
+  "Defaults": {
+    "Props.Orientation": "horizontal",
+    "Props.Type": "horizontal",
+    "Props.Vertical": "false",
+    "Props.TitlePlacement": "center",
+    "Props.Dashed": "false",
+    "Props.Plain": "false",
+    "Props.Variant": "solid"
+  },
+  "Tokens": {
+    "orientationMargin": "文本与边缘距离，取值 0 ～ 1",
+    "textPaddingInline": "文本横向内间距",
+    "verticalMarginInline": "纵向分割线的横向外间距"
+  },
+  "FAQ": [
+    {
+      "Question": "文字中间的分隔线怎么用？",
+      "Answer": "把分隔线方向设为垂直，再放在两段行内内容之间。段落之间使用默认的水平分隔线。"
+    }
+  ]
+}

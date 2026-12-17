@@ -1,0 +1,148 @@
+package docsite
+
+import "fmt"
+import "strings"
+import "github.com/haokejie/antgo-ui/internal/docsite/demos"
+
+templ componentArticle(d documentNav, scenarios []demos.Scenario) {
+	{{ page := d.Showcase }}
+	<h1>{ page.Name } <span class="title-cn">{ d.Current.Subtitle() }</span></h1>
+	<p class="lead">{ page.Description }</p>
+	<h2 id="when-to-use">何时使用</h2>
+	<p>{ page.When }</p>
+	@gallery(d, scenarios)
+	if page.CSS != "" || page.JS != "" {
+		<details class="example-assets">
+			<summary>示例配套样式与脚本</summary>
+			if page.CSS != "" {
+				<pre><code data-language="CSS">{ page.CSS }</code></pre>
+			}
+			if page.JS != "" {
+				<pre><code data-language="JavaScript">{ page.JS }</code></pre>
+			}
+		</details>
+	}
+	<h2 id="usage">基础用法</h2>
+	<pre><code>{ page.usage() }</code></pre>
+	<h2 id="api">API</h2>
+	<p>下表列出 Go 的公开字段。点击类型可以查看对应的结构体或枚举值。未列出固定默认值的字段以组件配置和上下文为准。</p>
+	{{ primary := page.Tables[0] }}
+	@apiHeading(primary.ID, primary.Name, len(primary.Fields), "搜索参数名或说明")
+	@apiTable(primary.ID, primary.Name, primary.Fields, "参数", true)
+	if len(page.Tables) > 1 {
+		<h3 id={ page.Slug + "-related-types" }>相关类型</h3>
+		<div class="api-types">
+			for _, table := range page.Tables[1:] {
+				<details id={ table.ID }>
+					<summary>{ table.Name } <small>{ fmt.Sprint(len(table.Fields)) }</small></summary>
+					@apiTable(table.ID, table.Name, table.Fields, "字段", strings.Contains(table.Name, "Props") || strings.Contains(table.Name, "Config"))
+				</details>
+			}
+		</div>
+	}
+	if len(page.Enums) > 0 {
+		<h3 id={ page.Slug + "-enums" }>枚举值</h3>
+		@apiEnums(page.Name, page.Package, page.Enums)
+	}
+	<h2 id="semantic-dom">语义化结构</h2>
+	<p>下表说明各部位在组件中的位置。可设置的类名和样式以对应的 Go 参数为准。</p>
+	<div class="semantic-parts" data-package={ page.Package }>
+		for _, part := range page.Parts {
+			<div><code>{ part.Name }</code><span>{ part.Description }</span></div>
+		}
+	</div>
+	<h2 id="design-token">主题 Token</h2>
+	if len(page.tokens)>0 {
+		<p>通过 <code>theme.Config.Components</code> 为 <code>{ page.Name }</code> 设置局部主题。表中的默认值来自默认浅色主题。</p>
+		@apiHeading(page.Slug+"-tokens", "组件 Token", len(page.tokens), "搜索 Token 或说明")
+		@apiTable(page.Slug+"-tokens", page.Name+" 组件 Token", page.tokens, "名称", true)
+	} else {
+		<p>默认主题未为 <code>{ page.Name }</code> 单独声明组件 Token。可以通过<a href="/themes">全局主题</a>配置样式，或在 <a href="/themes/region">局部主题</a>中调整当前区域。</p>
+	}
+	<h2 id="faq">常见问题</h2>
+	<div class="api-faq">
+		for _,item:=range page.FAQ {
+			<details><summary>{ item.Question }</summary><p>{ item.Answer }</p></details>
+		}
+	</div>
+}
+
+templ apiEnums(label, pkg string, enums []apiEnum) {
+	<div class="table-scroll api-reference" role="region" aria-label={ label + " 枚举值" } tabindex="0">
+		<table class="api-enums">
+			<thead><tr><th scope="col">类型</th><th scope="col">常量与取值</th></tr></thead>
+			<tbody>
+				for _, enum := range enums {
+					<tr id={ "enum-" + strings.TrimPrefix(enum.Name, pkg+".") }>
+						<td>{ enum.Name }</td>
+						<td>
+							<div class="api-options">
+								for _, v := range enum.Values {
+									<span><code>{ v.Name }</code>{ v.Value }</span>
+								}
+							</div>
+							for _, v := range enum.Values {
+								if v.Description != "" {
+									<div class="api-comment">{ v.Name } { v.Description }</div>
+								}
+							}
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}
+
+templ apiHeading(id, title string, count int, placeholder string) {
+	<h3 id={ id } class="api-heading" data-outline={ title }>
+		{ title }
+		<small aria-live="polite">{ fmt.Sprint(count) }</small>
+		<label class="doc-filter">
+			@siteGlyph("search")
+			<input type="search" placeholder={ placeholder } aria-label={ placeholder } aria-controls={ id + "-table" }/>
+		</label>
+	</h3>
+}
+
+templ apiTable(id, title string, fields []apiField, label string, defaults bool) {
+	<div class="table-scroll api-reference" role="region" aria-label={ title } tabindex="0">
+		<table id={ id + "-table" }>
+			<thead>
+				<tr>
+					<th scope="col">{ label }</th>
+					<th scope="col">说明</th>
+					<th scope="col">类型</th>
+					if defaults {
+						<th scope="col">默认值</th>
+					}
+				</tr>
+			</thead>
+			<tbody>
+				for _, field := range fields {
+					<tr id={ id + "-" + field.Name }>
+						<td>{ field.Name }</td>
+						<td>{ field.Description }</td>
+						<td class="api-type">
+							if target := apiTarget(id,field); target != "" {
+								<a href={ templ.SafeURL(target) }>{ field.Type }</a>
+							} else {
+								{ field.Type }
+							}
+						</td>
+						if defaults {
+							<td class="api-default">
+								if field.Default == "" {
+									<span aria-label="未设置">—</span>
+								} else {
+									{ field.Default }
+								}
+							</td>
+						}
+					</tr>
+				}
+			</tbody>
+		</table>
+		<p class="no-results" hidden>没有找到匹配项，请尝试其他名称或说明。</p>
+	</div>
+}

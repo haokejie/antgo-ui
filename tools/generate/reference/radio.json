@@ -1,0 +1,155 @@
+{
+  "Slug": "radio",
+  "Name": "Radio",
+  "Package": "radio",
+  "Upstream": "radio",
+  "Description": "用于在多个备选项中选中单个状态。",
+  "When": "用于在多个备选项中选中单个状态。和 Select 的区别是，Radio 所有选项默认可见，方便用户在比较中选择，因此选项不宜过多。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "不可用",
+      "Description": "Radio 不可用。"
+    },
+    {
+      "Key": "radiogroup",
+      "Title": "单选组合",
+      "Description": "一组互斥的 Radio 配合使用。"
+    },
+    {
+      "Key": "radiogroup-more",
+      "Title": "Radio.Group 垂直",
+      "Description": "垂直的 Radio.Group，配合更多输入框选项。"
+    },
+    {
+      "Key": "radiogroup-block",
+      "Title": "Block 单选组合",
+      "Description": "Block 属性将使 Radio.Group 撑满父容器。"
+    },
+    {
+      "Key": "radiogroup-options",
+      "Title": "Radio.Group 组合 - 配置方式",
+      "Description": "通过配置 Options 参数来渲染单选框。也可通过 OptionType 参数来设置 Radio 类型。",
+      "Wide": true
+    },
+    {
+      "Key": "radiobutton",
+      "Title": "按钮样式",
+      "Description": "按钮样式的单选组合。",
+      "Wide": true
+    },
+    {
+      "Key": "radiogroup-with-name",
+      "Title": "单选组合 - 配合 name 使用",
+      "Description": "可以为 Radio.Group 配置 Name 参数，为组合内的 input 元素赋予相同的 Name 属性，使浏览器把 Radio.Group 下的 Radio 真正看作是一组（例如可以通过方向键始终在同一组内更改选项）。"
+    },
+    {
+      "Key": "size",
+      "Title": "大小",
+      "Description": "大中小三种组合，可以和表单输入框进行对应配合。"
+    },
+    {
+      "Key": "radiobutton-solid",
+      "Title": "填底的按钮样式",
+      "Description": "实色填底的单选按钮样式。",
+      "Wide": true
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含布局样式、鼠标样式、禁用状态文字颜色等基础容器样式。"
+    },
+    {
+      "Name": "icon",
+      "Description": "选中框元素，包含圆角样式、过渡动画、边框样式、悬停状态、焦点状态等交互样式。"
+    },
+    {
+      "Name": "label",
+      "Description": "文本元素，包含内边距、文字颜色、禁用状态、对齐方式等文本样式。"
+    },
+    {
+      "Name": "item",
+      "Description": "选项元素，单个 Radio 的包裹容器，包含选中、禁用、块级排列等选项样式。"
+    },
+    {
+      "Name": "itemIcon",
+      "Description": "选项选中框元素，包含圆角、边框、过渡动画、悬停与焦点等交互样式。"
+    },
+    {
+      "Name": "itemLabel",
+      "Description": "选项文本元素，包含内边距、文字颜色、禁用状态、对齐方式等文本样式。"
+    }
+  ],
+  "Fields": {
+    "Value": "根据 value 进行比较，判断是否选中。",
+    "Label": "用于作为 Radio 选项展示的文本。",
+    "Title": "添加 Title 属性值。",
+    "Disabled": "禁用 Radio。",
+    "Required": "指定 Radio 选项是否必填。",
+    "OnChange": "选项变化时的回调函数。",
+    "Name": "RadioGroup 下所有 input[type=\"radio\"] 的 name 属性。若未设置，则将回退到随机生成的名称。",
+    "Options": "以配置形式设置子元素。",
+    "GroupProps.Value": "用于设置当前选中的值。",
+    "DefaultValue": "默认选中的值。",
+    "GroupProps.Disabled": "禁选所有子单选器。",
+    "Size": "大小，只对按钮样式生效。",
+    "OptionType": "用于设置 Radio options 类型。",
+    "ButtonStyle": "RadioButton 的风格样式，目前有描边和填色两种风格。",
+    "Orientation": "排列方向。",
+    "Vertical": "值为 true，Radio Group 为垂直方向。与 orientation 同时存在，以 orientation 优先。",
+    "Block": "将 RadioGroup 宽度调整为其父宽度的选项。",
+    "Checked": "指定当前是否选中。",
+    "DefaultChecked": "初始是否选中。"
+  },
+  "Defaults": {
+    "GroupOption.Disabled": "false",
+    "GroupOption.Required": "false",
+    "GroupProps.Disabled": "false",
+    "GroupProps.OptionType": "default",
+    "GroupProps.ButtonStyle": "outline",
+    "GroupProps.Orientation": "horizontal",
+    "GroupProps.Vertical": "false",
+    "GroupProps.Block": "false",
+    "Props.Checked": "false",
+    "Props.DefaultChecked": "false",
+    "Props.Disabled": "false",
+    "Props.Required": "false",
+    "Props.OptionType": "default"
+  },
+  "Tokens": {
+    "buttonBg": "单选框按钮背景色",
+    "buttonCheckedBg": "单选框按钮选中背景色",
+    "buttonCheckedBgDisabled": "单选框按钮选中并禁用时的背景色",
+    "buttonCheckedColorDisabled": "单选框按钮选中并禁用时的文本颜色",
+    "buttonColor": "单选框按钮文本颜色",
+    "buttonPaddingInline": "单选框按钮横向内间距",
+    "buttonSolidCheckedActiveBg": "单选框实色按钮选中时的激活态背景色",
+    "buttonSolidCheckedBg": "单选框实色按钮选中时的背景色",
+    "buttonSolidCheckedColor": "单选框实色按钮选中时的文本颜色",
+    "buttonSolidCheckedHoverBg": "单选框实色按钮选中时的悬浮态背景色",
+    "dotColorDisabled": "单选框圆点禁用颜色",
+    "dotSize": "单选框圆点大小",
+    "radioBgColor": "单选框背景色",
+    "radioColor": "单选框选中颜色",
+    "radioSize": "单选框大小",
+    "wrapperMarginInlineEnd": "单选框右间距"
+  },
+  "FAQ": [
+    {
+      "Question": "如何让一组按钮互斥？",
+      "Answer": "把选项放在同一个 Radio 分组中，为每项设置不同的值。使用统一的名称也便于用方向键切换。"
+    }
+  ]
+}

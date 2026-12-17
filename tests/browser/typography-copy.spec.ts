@@ -391,7 +391,7 @@ test("copy switches real Go tooltip content and the edit confirmation uses its d
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => recordConsoleError(message, errors));
   await page.context().grantPermissions(["clipboard-write"]);
-  await page.goto("/components/typography?csp=strict");
+  await page.goto("/components/typography?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const copy = page.locator("#typography-rich-copy .ant-typography-copy");
   await copy.hover();

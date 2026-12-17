@@ -71,7 +71,7 @@ async function settle(page: Page) {
 async function open(page: Page, resetAudit = false) {
   const errors = health(page);
   const response = await page.goto(
-    `/components/grid?csp=strict${resetAudit ? "&audit=reset" : ""}`,
+    `/components/grid?csp=strict&fixtures=1${resetAudit ? "&audit=reset" : ""}`,
   );
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
@@ -328,7 +328,7 @@ test("Grid SSR retains raw shorthand declarations before ready-time longhand rem
   });
   const page = await context.newPage(),
     oracle = await context.newPage();
-  const response = await page.goto("/components/grid?csp=strict");
+  const response = await page.goto("/components/grid?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Grid 栅格", exact: true })).toHaveCount(1);
   await expect(page.locator("html")).not.toHaveAttribute("data-antgo-ready", "true");

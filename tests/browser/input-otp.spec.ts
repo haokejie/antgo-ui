@@ -986,7 +986,7 @@ test("OTP normal demo emits draft and complete notifications, Ref and Form reset
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/components/input?csp=strict");
+  await page.goto("/components/input?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const cells = page.locator("#otp74-basic [data-antgo-otp-wrapper] input");
   await cells.nth(0).fill("123");

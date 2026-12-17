@@ -1,0 +1,50 @@
+@import "./button/loading.css";
+@import "./button/linear_gradient.css";
+@import "./button/style_class.css";
+@import "./button/wave.css";
+
+/* Let the demo keep its normal hit area even when the outline is on the icon. */
+.button-parts {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  align-items: center;
+  border: 1px solid var(--doc-border);
+  border-radius: 10px;
+}
+.button-part-preview {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-height: 134px;
+  background: radial-gradient(var(--line) .8px, transparent .9px) 50% 50% / 14px 14px;
+  border-right: 1px solid var(--doc-border);
+}
+.button-parts[data-part="root"] #button-semantic-preview,
+.button-parts[data-part="icon"] #button-semantic-preview [data-antgo-button-part="icon"],
+.button-parts[data-part="content"] #button-semantic-preview [data-antgo-button-part="content"] {
+  outline: 2px dashed var(--ant-color-warning);
+  outline-offset: 3px;
+}
+.button-part-list { display: grid; gap: 3px; padding: 16px; }
+.button-part-list button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  text-align: left;
+  font: inherit;
+  color: var(--content-ink);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.button-part-list code { min-width: 70px; font: 14px ui-monospace, monospace; }
+.button-part-list button:hover { background: var(--wash); }
+.button-part-list button[aria-pressed="true"] { color: var(--accent); background: var(--soft-blue); }
+@media (max-width: 720px) {
+  .button-parts { grid-template-columns: 1fr; }
+  .button-part-preview { border: 0; border-bottom: 1px solid var(--doc-border); }
+  .button-part-list { padding: 10px; }
+  .button-part-list button { gap: 8px; padding-inline: 8px; }
+}

@@ -100,7 +100,7 @@ function precision(view: { actual: unknown; expected: unknown }, stage: string) 
 }
 
 test("TreeSelect mounts the popup in the specified host across searches", async ({ page }) => {
-  await page.goto("/components/tree-select?csp=strict");
+  await page.goto("/components/tree-select?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const host = page.locator("#treeselect-search-host");
   const search = host.locator("#treeselect-normal-search");

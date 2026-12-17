@@ -4,7 +4,7 @@ import type { Page } from "../../tools/web/testing";
 import { expect, test } from "../../tools/web/testing";
 
 async function open(page: Page) {
-  await page.goto("/components/form");
+  await page.goto("/components/form?fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 async function valid(page: Page) {
@@ -190,7 +190,7 @@ test("Form validation, reset and theme styles work under strict nonce CSP", asyn
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await page.locator("#profile-submit").click();
   await expect(item(page, "profile-name").getByRole("alert")).toBeVisible();

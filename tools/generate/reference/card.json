@@ -1,0 +1,158 @@
+{
+  "Slug": "card",
+  "Name": "Card",
+  "Package": "card",
+  "Upstream": "card",
+  "Description": "通用卡片容器。",
+  "When": "最基础的卡片容器，可承载文字、列表、图片、段落，常用于后台概览页面。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "典型卡片",
+      "Description": "包含标题、内容、操作区域。"
+    },
+    {
+      "Key": "border-less",
+      "Title": "无边框",
+      "Description": "在灰色背景上使用无边框的卡片。"
+    },
+    {
+      "Key": "simple",
+      "Title": "简洁卡片",
+      "Description": "只包含内容区域。"
+    },
+    {
+      "Key": "flexible-content",
+      "Title": "更灵活的内容展示",
+      "Description": "可以利用 Card.Meta 支持更灵活的内容。"
+    },
+    {
+      "Key": "in-column",
+      "Title": "栅格卡片",
+      "Description": "在系统概览页面常常和栅格进行配合。"
+    },
+    {
+      "Key": "loading",
+      "Title": "预加载的卡片",
+      "Description": "数据读入前会有文本块样式。"
+    },
+    {
+      "Key": "grid-card",
+      "Title": "网格型内嵌卡片",
+      "Description": "一种常见的卡片内容区隔模式。"
+    },
+    {
+      "Key": "inner",
+      "Title": "内部卡片",
+      "Description": "可以放在普通卡片内部，展示多层级结构的信息。"
+    },
+    {
+      "Key": "tabs",
+      "Title": "带页签的卡片",
+      "Description": "可承载更多内容。"
+    },
+    {
+      "Key": "meta",
+      "Title": "支持更多内容配置",
+      "Description": "一种支持封面、头像、标题和描述信息的卡片。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "卡片根元素，包含位置定位、背景色、边框、圆角、阴影、内边距等卡片容器的基础样式。"
+    },
+    {
+      "Name": "header",
+      "Description": "卡片头部区域，包含 flex 布局、最小高度、内边距、文字颜色、字体权重、字体大小、背景色、下边框、顶部圆角等样式。"
+    },
+    {
+      "Name": "title",
+      "Description": "卡片标题，包含行内块布局、flex 占比、文本省略等标题显示样式。"
+    },
+    {
+      "Name": "extra",
+      "Description": "卡片右上角的操作区域，包含额外内容的文字颜色和布局样式。"
+    },
+    {
+      "Name": "cover",
+      "Description": "标题封面，包含封面图片的显示和布局样式。"
+    },
+    {
+      "Name": "body",
+      "Description": "卡片内容区域，包含内边距、字体大小等内容展示的基础样式。"
+    },
+    {
+      "Name": "actions",
+      "Description": "卡片底部操作组，包含 flex 布局、列表样式重置、背景色、上边框、底部圆角等操作按钮容器样式。"
+    },
+    {
+      "Name": "section",
+      "Description": "设置元信息内容元素。"
+    },
+    {
+      "Name": "avatar",
+      "Description": "设置元信息图标。"
+    },
+    {
+      "Name": "description",
+      "Description": "设置元信息描述。"
+    }
+  ],
+  "Fields": {
+    "Hoverable": "鼠标移过时可浮起。",
+    "Avatar": "头像/图标。",
+    "Title": "卡片标题。",
+    "Extra": "卡片右上角的操作区域。",
+    "Cover": "卡片封面。",
+    "Actions": "卡片操作组，位置在卡片底部。",
+    "Loading": "当卡片内容还在加载中时，可以用 loading 展示一个占位。",
+    "Size": "card 的尺寸。",
+    "Type": "卡片类型，可设置为 inner 或 不设置。",
+    "Variant": "形态变体。",
+    "Bordered": "是否有边框, 请使用 variant 替换。",
+    "HeadStyle": "卡片头部样式，请使用 styles.header 替代。",
+    "BodyStyle": "卡片内容区域样式，请使用 styles.body 替代。",
+    "TabList": "页签标题列表。",
+    "ActiveTabKey": "当前激活页签的 key。",
+    "DefaultActiveTabKey": "初始化选中页签的 key，如果没有设置 activeTabKey。",
+    "TabBarExtraContent": "tab bar 上额外的元素。",
+    "OnTabChange": "页签切换的回调。"
+  },
+  "Defaults": {
+    "GridProps.Hoverable": "true",
+    "Props.Loading": "false",
+    "Props.Hoverable": "false",
+    "Props.Size": "medium",
+    "Props.Variant": "outlined",
+    "Props.Bordered": "true",
+    "Props.DefaultActiveTabKey": "第一个页签的键"
+  },
+  "Tokens": {
+    "actionsBg": "操作区背景色",
+    "actionsLiMargin": "操作区每一项的外间距",
+    "bodyPadding": "卡片内边距",
+    "bodyPaddingSM": "小号卡片内边距",
+    "extraColor": "额外区文字颜色",
+    "headerBg": "卡片头部背景色",
+    "headerFontSize": "卡片头部文字大小",
+    "headerFontSizeSM": "小号卡片头部文字大小",
+    "headerHeight": "卡片头部高度",
+    "headerHeightSM": "小号卡片头部高度",
+    "headerPadding": "卡片头部内边距",
+    "headerPaddingSM": "小号卡片头部内边距",
+    "tabsMarginBottom": "内置标签页组件下间距"
+  },
+  "FAQ": [
+    {
+      "Question": "卡片标题右侧如何放操作？",
+      "Answer": "标题放在 Title，右侧链接或按钮放在 Extra。需要一排底部操作时使用 Actions。"
+    }
+  ]
+}

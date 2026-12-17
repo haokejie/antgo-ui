@@ -1,0 +1,174 @@
+{
+  "Slug": "slider",
+  "Name": "Slider",
+  "Package": "slider",
+  "Upstream": "slider",
+  "Description": "滑动型输入器，展示当前值和可选范围。",
+  "When": "当用户需要在数值区间/自定义区间内进行选择时，可为连续或离散值。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "基本滑动条。当 Range 为 true 时，渲染为双滑块。当 Disabled 为 true 时，滑块处于不可用状态。"
+    },
+    {
+      "Key": "input-number",
+      "Title": "带输入框的滑块",
+      "Description": "和 数字输入框 组件保持同步。"
+    },
+    {
+      "Key": "icon-slider",
+      "Title": "带 icon 的滑块",
+      "Description": "滑块左右可以设置图标来表达业务含义。"
+    },
+    {
+      "Key": "tip-formatter",
+      "Title": "自定义提示",
+      "Description": "自定义滑块提示的显示格式，也可以隐藏提示。"
+    },
+    {
+      "Key": "event",
+      "Title": "事件",
+      "Description": "当 Slider 的值发生改变时，会触发 OnChange 事件，并把改变后的值作为参数传入。"
+    },
+    {
+      "Key": "mark",
+      "Title": "带标签的滑块",
+      "Description": "使用 Marks 属性标注分段式滑块，使用 Value / DefaultValue 指定滑块位置。"
+    },
+    {
+      "Key": "vertical",
+      "Title": "垂直",
+      "Description": "垂直方向的 Slider。"
+    },
+    {
+      "Key": "show-tooltip",
+      "Title": "控制 ToolTip 的显示",
+      "Description": "当 Tooltip.open 为 true 时，将始终显示 ToolTip。反之则始终不显示，即使在拖动、移入时也是如此。"
+    },
+    {
+      "Key": "reverse",
+      "Title": "反向",
+      "Description": "设置 Reverse 可以将滑动条置反。"
+    },
+    {
+      "Key": "draggableTrack",
+      "Title": "范围可拖拽",
+      "Description": "可以设置 Range.DraggableTrack，使得范围刻度整体可拖拽。"
+    },
+    {
+      "Key": "multiple",
+      "Title": "多点组合",
+      "Description": "范围多个点组合。"
+    },
+    {
+      "Key": "editable",
+      "Title": "动态增减节点",
+      "Description": "点击添加节点，拖出或者按键删除节点。"
+    },
+    {
+      "Key": "disabled-handle",
+      "Title": "禁用指定滑块",
+      "Description": "设置 Disabled 为数组，可以单独禁用 Range 模式下特定的 handle。禁用后该 handle 作为移动边界，其他 handle 无法越过。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置相对定位、高度、边距、内边距、光标样式和触摸事件控制。"
+    },
+    {
+      "Name": "track",
+      "Description": "轨道选取条元素，设置绝对定位、背景色、圆角和过渡动画样式。"
+    },
+    {
+      "Name": "tracks",
+      "Description": "多段轨道容器元素，设置绝对定位和过渡动画样式。"
+    },
+    {
+      "Name": "rail",
+      "Description": "背景轨道元素，设置绝对定位、背景色、圆角和过渡动画样式。"
+    },
+    {
+      "Name": "handle",
+      "Description": "滑块控制点元素，设置绝对定位、尺寸、轮廓线、用户选择、背景色、边框阴影、圆角、光标样式和过渡动画。"
+    }
+  ],
+  "Fields": {
+    "Value": "单滑块使用数值，范围滑块使用数值切片。",
+    "DefaultValue": "设置初始取值。当 range 为 false 时，使用 number，否则用 [number, number]。",
+    "Step": "相邻可选值的间隔。使用固定刻度时可关闭连续步进。",
+    "Range": "双滑块模式。",
+    "Disabled": "值为 true 时，滑块为禁用状态。",
+    "Included": "marks 不为空对象时有效，值为 true 时表示值为包含关系，false 表示并列。",
+    "Keyboard": "支持使用键盘操作 handler。",
+    "Reverse": "反向坐标轴。",
+    "Orientation": "排列方向。",
+    "Vertical": "值为 true 时，Slider 为垂直方向。与 orientation 同时存在，以 orientation 优先。",
+    "StartPoint": "单滑块模式下高亮轨道的起始值。",
+    "Marks": "刻度标记，key 的类型必须为 number 且取值在闭区间 [min, max] 内，每个标签可以单独设置样式。",
+    "Dots": "是否只能拖拽到刻度上。",
+    "Tooltip": "设置 Tooltip 相关属性。",
+    "HandleStyle": "滑块手柄样式，请使用 styles.handle 替代。",
+    "TrackStyle": "已选轨道样式，请使用 styles.track 替代。",
+    "RailStyle": "滑轨样式，请使用 styles.rail 替代。",
+    "OnChange": "当 Slider 的值发生改变时，会触发 onChange 事件，并把改变后的值作为参数传入。",
+    "OnAfterChange": "与 mouseup 和 keyup 触发时机一致，请使用 onChangeComplete 替代。",
+    "OnChangeComplete": "与 mouseup 和 keyup 触发时机一致，把当前值作为参数传入。",
+    "Editable": "启动动态增减节点，不能和 draggableTrack 一同使用。",
+    "DraggableTrack": "范围刻度是否可被拖拽。",
+    "MinCount": "配置 editable 时，最小节点数量。",
+    "MaxCount": "配置 editable 时，最大节点数量。",
+    "Formatter": "为滑块提示格式化当前值。"
+  },
+  "Defaults": {
+    "Props.Min": "0",
+    "Props.Max": "100",
+    "Props.Step": "1",
+    "Props.Range": "false",
+    "Props.Disabled": "false",
+    "Props.Included": "true",
+    "Props.Keyboard": "true",
+    "Props.Reverse": "false",
+    "Props.Orientation": "horizontal",
+    "Props.Vertical": "false",
+    "Props.StartPoint": "min",
+    "Props.Dots": "false",
+    "RangeConfig.Editable": "false",
+    "RangeConfig.DraggableTrack": "false",
+    "RangeConfig.MinCount": "0",
+    "TooltipConfig.Formatter": "IDENTITY"
+  },
+  "Tokens": {
+    "controlSize": "滑动输入高度",
+    "dotActiveBorderColor": "圆点激活态边框颜色",
+    "dotBorderColor": "圆点边框颜色",
+    "dotSize": "滑块圆点尺寸",
+    "handleActiveColor": "滑块激活态边框色",
+    "handleActiveOutlineColor": "滑块激活态外框色",
+    "handleColor": "滑块颜色",
+    "handleColorDisabled": "滑块禁用颜色",
+    "handleLineWidth": "滑块边框宽度",
+    "handleLineWidthHover": "滑块边框宽度（悬浮态）",
+    "handleSize": "滑块尺寸",
+    "handleSizeHover": "滑块尺寸（悬浮态）",
+    "railBg": "轨道背景色",
+    "railHoverBg": "轨道背景色（悬浮态）",
+    "railSize": "轨道高度",
+    "trackBg": "轨道已覆盖部分背景色",
+    "trackBgDisabled": "轨道禁用态背景色",
+    "trackHoverBg": "轨道已覆盖部分背景色（悬浮态）"
+  },
+  "FAQ": [
+    {
+      "Question": "怎样限制为几个固定的值？",
+      "Answer": "设置刻度并关闭连续步进，让滑块只停在刻度点上。可参考带标记的示例。"
+    }
+  ]
+}

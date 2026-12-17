@@ -40,7 +40,7 @@ async function open(page: Page, audit?: string) {
     recordConsoleError(m, errors);
   });
   const r = await page.goto(
-    `/components/card?csp=strict${audit ? `&audit=${encodeURIComponent(audit)}` : ""}`,
+    `/components/card?csp=strict&fixtures=1${audit ? `&audit=${encodeURIComponent(audit)}` : ""}`,
   );
   expect(r?.status()).toBe(200);
   expect(r?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");

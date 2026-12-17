@@ -21,7 +21,7 @@ async function open(page: Page) {
   page.on("console", (message) => {
     recordConsoleError(message, errors);
   });
-  const response = await page.goto("/components/switch?csp=strict");
+  const response = await page.goto("/components/switch?csp=strict&fixtures=1");
   expect(response?.headers()["content-security-policy"]).toContain("style-src 'self' 'nonce-");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await page.evaluate(() => {

@@ -98,7 +98,7 @@ async function open(page: Page) {
   page.on("console", (e) => {
     if (e.type() === "error") errors.push(e.text());
   });
-  const response = await page.goto("/components/button?csp=strict");
+  const response = await page.goto("/components/button?audit=provider&csp=strict");
   expect(response?.status()).toBe(200);
   expect(await page.title()).toContain("Button");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

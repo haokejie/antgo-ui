@@ -479,7 +479,7 @@ for (const { source, sequence, id } of dynamics)
 test("Search normal clone demo uses original local action before reading value", async ({
   page,
 }) => {
-  await page.goto("/components/input?csp=strict");
+  await page.goto("/components/input?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await page.locator("#search71-native").fill("before original");
   await page.locator("#search71-native-search-button").click();

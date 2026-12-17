@@ -1,0 +1,135 @@
+{
+  "Slug": "segmented",
+  "Name": "Segmented",
+  "Package": "segmented",
+  "Upstream": "segmented",
+  "Description": "用于展示多个选项并允许用户选择其中单个选项。",
+  "When": "用于展示多个选项并允许用户选择其中单个选项。当切换选中选项时，关联区域的内容会发生变化。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法。"
+    },
+    {
+      "Key": "vertical",
+      "Title": "垂直方向",
+      "Description": "垂直方向。"
+    },
+    {
+      "Key": "block",
+      "Title": "Block 分段选择器",
+      "Description": "Block 属性使其适合父元素宽度。"
+    },
+    {
+      "Key": "shape",
+      "Title": "胶囊形状",
+      "Description": "胶囊型的 Segmented。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "不可用",
+      "Description": "Segmented 不可用。"
+    },
+    {
+      "Key": "controlled",
+      "Title": "受控模式",
+      "Description": "受控的 Segmented。"
+    },
+    {
+      "Key": "custom",
+      "Title": "自定义渲染",
+      "Description": "自定义渲染每一个 Segmented Item。"
+    },
+    {
+      "Key": "dynamic",
+      "Title": "动态数据",
+      "Description": "动态加载数据。"
+    },
+    {
+      "Key": "size",
+      "Title": "三种大小",
+      "Description": "对比三种尺寸的分段控制器。"
+    },
+    {
+      "Key": "with-icon",
+      "Title": "设置图标",
+      "Description": "给 Segmented Item 设置 Icon。Icon 也支持。"
+    },
+    {
+      "Key": "icon-only",
+      "Title": "只设置图标",
+      "Description": "在 Segmented Item 选项中只设置 Icon。"
+    },
+    {
+      "Key": "with-name",
+      "Title": "配合 name 使用",
+      "Description": "可以为 Segmented 配置 Name 参数，为组合内的 input 元素赋予相同的 Name 属性，使浏览器把 Segmented 下的 input 真正看作是一组（例如可以通过方向键始终在同一组内更改选项）。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置行内块布局、内边距、背景色、圆角、过渡动画和容器样式。"
+    },
+    {
+      "Name": "item",
+      "Description": "选项元素，设置相对定位、文本对齐、光标样式、过渡动画、选中态背景色和悬停态样式。"
+    },
+    {
+      "Name": "label",
+      "Description": "标签内容元素，设置最小高度、行高、内边距、文本省略和内容布局样式。"
+    },
+    {
+      "Name": "icon",
+      "Description": "图标元素，设置图标的尺寸、颜色和与文本的间距样式。"
+    }
+  ],
+  "Fields": {
+    "Value": "当前选中的值。",
+    "Label": "分段项的显示文本。",
+    "Icon": "分段项的显示图标。",
+    "Disabled": "是否禁用。",
+    "Tooltip": "分段项的工具提示。",
+    "Options": "数据化配置选项内容。",
+    "DefaultValue": "默认选中的值。",
+    "Name": "Segmented 下所有 input[type=\"radio\"] 的 name 属性。若未设置，则将回退到随机生成的名称。",
+    "Block": "将宽度调整为父元素宽度的选项。",
+    "Size": "控件尺寸。",
+    "Shape": "形状。",
+    "Orientation": "排列方向。",
+    "Vertical": "排列方向，与 orientation 同时存在，以 orientation 优先。",
+    "OnChange": "选项变化时的回调函数。"
+  },
+  "Defaults": {
+    "Option.Disabled": "false",
+    "Props.Disabled": "false",
+    "Props.Block": "false",
+    "Props.Size": "medium",
+    "Props.Shape": "default",
+    "Props.Orientation": "horizontal",
+    "Props.Vertical": "false"
+  },
+  "Tokens": {
+    "itemActiveBg": "选项激活态背景颜色",
+    "itemColor": "选项文本颜色",
+    "itemHoverBg": "选项悬浮态背景颜色",
+    "itemHoverColor": "选项悬浮态文本颜色",
+    "itemSelectedBg": "选项选中时背景颜色",
+    "itemSelectedColor": "选项选中时文字颜色",
+    "trackBg": "Segmented 控件容器背景色",
+    "trackPadding": "Segmented 控件容器的 padding"
+  },
+  "FAQ": [
+    {
+      "Question": "怎样使选项平分整行？",
+      "Answer": "启用 Block 并给父容器明确的可用宽度。选项文字较长时，检查窄屏下的显示效果。"
+    }
+  ]
+}

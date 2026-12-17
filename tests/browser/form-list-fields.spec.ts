@@ -5,7 +5,7 @@ import { build, expect, type Page, test } from "../../tools/web/testing";
 
 const rows = (page: Page) => page.locator("#fields-list-editor [data-list-key]");
 async function open(page: Page) {
-  await page.goto("/components/form?csp=strict");
+  await page.goto("/components/form?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 function errors(page: Page) {
@@ -105,7 +105,7 @@ test("a newly added field starts with the same metadata as pinned rc-form", asyn
         warnings: field.warnings,
       };
   });
-  await page.goto("/components/form");
+  await page.goto("/components/form?fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const native = await page.evaluate(async () => {
     const url = "/_fields-list-meta-oracle.js";

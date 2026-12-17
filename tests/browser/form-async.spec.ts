@@ -2,7 +2,7 @@ import { expect, type Page, test } from "../../tools/web/testing";
 
 const field = (page: Page, id = "async-name") => page.locator(`[data-antgo-form-item]:has(#${id})`);
 async function open(page: Page, csp = false) {
-  await page.goto(`/components/form${csp ? "?csp=1" : ""}`);
+  await page.goto(`/components/form?fixtures=1${csp ? "&csp=1" : ""}`);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 function gate() {

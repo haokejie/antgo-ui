@@ -939,7 +939,7 @@ for (const duration of ["0s", "2s"]) {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => recordConsoleError(message, errors));
-    await page.goto("/components/popconfirm?csp=strict");
+    await page.goto("/components/popconfirm?csp=strict&fixtures=1");
     await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
     const trigger = page.locator("#popconfirm-normal-async-trigger"),
       ok = page.locator("#popconfirm-normal-async-ok"),

@@ -1,0 +1,143 @@
+{
+  "Slug": "color-picker",
+  "Name": "ColorPicker",
+  "Package": "colorpicker",
+  "Upstream": "color-picker",
+  "Description": "用于选择颜色。",
+  "When": "当用户需要自定义颜色选择的时候使用。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "base",
+      "Title": "基本使用",
+      "Description": "最简单的使用方法。"
+    },
+    {
+      "Key": "size",
+      "Title": "触发器尺寸大小",
+      "Description": "触发器有大、中、小三种尺寸。"
+    },
+    {
+      "Key": "controlled",
+      "Title": "受控模式",
+      "Description": "通过 Value 和 OnChange 设置组件为受控模式，如果通过 OnChangeComplete 受控则会锁定展示颜色。"
+    },
+    {
+      "Key": "line-gradient",
+      "Title": "渐变色",
+      "Description": "通过 Mode 设置颜色为单一颜色还是渐变色。"
+    },
+    {
+      "Key": "text-render",
+      "Title": "渲染触发器文本",
+      "Description": "渲染触发器的默认文本, ShowText 为 true 时生效。自定义文本时，可以使用 ShowText 为函数的方式，返回自定义的文本。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "禁用",
+      "Description": "设置为禁用状态。"
+    },
+    {
+      "Key": "disabled-alpha",
+      "Title": "禁用透明度",
+      "Description": "禁用颜色透明度。"
+    },
+    {
+      "Key": "allowClear",
+      "Title": "清除颜色",
+      "Description": "清除已选择的颜色。"
+    },
+    {
+      "Key": "trigger",
+      "Title": "自定义触发器",
+      "Description": "自定义颜色面板的触发器。"
+    },
+    {
+      "Key": "trigger-event",
+      "Title": "自定义触发事件",
+      "Description": "自定义颜色面板的触发事件，提供 click 和 hover 两个选项。"
+    },
+    {
+      "Key": "format",
+      "Title": "颜色编码",
+      "Description": "编码格式，支持HEX、HSB、RGB。"
+    },
+    {
+      "Key": "presets",
+      "Title": "预设颜色",
+      "Description": "设置颜色选择器的预设颜色。"
+    },
+    {
+      "Key": "panel-render",
+      "Title": "自定义面板",
+      "Description": "通过 PanelRender 自由控制面板的渲染。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "触发器容器，包含边框样式、过渡动画、尺寸控制等样式，显示颜色块和文本内容。"
+    },
+    {
+      "Name": "body",
+      "Description": "色块容器，包含底色、边框等样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "色块颜色元素，包含实际选择的颜色样式。"
+    },
+    {
+      "Name": "description",
+      "Description": "描述文本内容，包含字体样式、颜色等样式。"
+    }
+  ],
+  "Fields": {
+    "Presets": "预设的颜色。",
+    "Value": "颜色的值。",
+    "DefaultValue": "颜色默认的值。",
+    "Mode": "选择器模式，用于配置单色与渐变。",
+    "Format": "颜色格式。",
+    "DefaultFormat": "颜色格式默认的值。",
+    "Open": "是否显示弹出窗口。",
+    "Disabled": "禁用颜色选择器。",
+    "AllowClear": "允许清除选择的颜色。",
+    "DisabledAlpha": "禁用透明度。",
+    "DisabledFormat": "禁用选择颜色格式。",
+    "ShowText": "显示颜色文本。",
+    "PanelRender": "自定义渲染面板。",
+    "Size": "设置触发器大小。",
+    "Trigger": "颜色选择器的触发模式。",
+    "Placement": "弹出窗口的位置。",
+    "Arrow": "配置弹出的箭头。",
+    "DestroyOnHidden": "关闭后是否销毁弹窗。",
+    "DestroyTooltipOnHide": "关闭后是否销毁弹窗。",
+    "OnChange": "颜色变化的回调。",
+    "OnChangeComplete": "颜色选择完成的回调，通过 onChangeComplete 对 value 受控时拖拽不会改变展示颜色。",
+    "OnOpenChange": "当 open 被改变时的回调。",
+    "OnFormatChange": "颜色格式变化的回调。",
+    "OnClear": "清除的回调。"
+  },
+  "Defaults": {
+    "Props.Mode": "single",
+    "Props.DefaultFormat": "hex",
+    "Props.AllowClear": "false",
+    "Props.Size": "medium",
+    "Props.Trigger": "click",
+    "Props.Placement": "bottomLeft",
+    "Props.Arrow": "true",
+    "Props.DestroyOnHidden": "false",
+    "Props.DestroyTooltipOnHide": "false"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "怎样保留透明度？",
+      "Answer": "保存带透明度的颜色值，避免把颜色转换成只有六位的十六进制字符串。需要限制为不透明颜色时关闭透明度调整。"
+    }
+  ]
+}

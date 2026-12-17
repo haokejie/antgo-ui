@@ -1,0 +1,241 @@
+package stepsdemo
+
+import (
+	"context"
+	"fmt"
+	"github.com/a-h/templ"
+	antgo "github.com/haokejie/antgo-ui"
+	"github.com/haokejie/antgo-ui/components/flex"
+	"github.com/haokejie/antgo-ui/components/form"
+	"github.com/haokejie/antgo-ui/components/slider"
+	"github.com/haokejie/antgo-ui/components/steps"
+	"github.com/haokejie/antgo-ui/content"
+	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
+	"net/http"
+	"strconv"
+)
+
+func stages() []steps.Item {
+	var items []steps.Item
+	for _, title := range []string{"Finished", "In Progress", "Waiting"} {
+		items = append(items, steps.Item{Title: content.Text(title), Content: content.Text("This is a content.")})
+	}
+	return items
+}
+
+func numbered(count int) []steps.Item {
+	var items []steps.Item
+	for i := range count {
+		label := fmt.Sprintf("Step %d", i+1)
+		items = append(items, steps.Item{Title: content.Text(label), Content: content.Text("This is " + label)})
+	}
+	return items
+}
+
+func examples(ps ...steps.Props) templ.Component {
+	var rows []templ.Component
+	for _, p := range ps {
+		if p.Items == nil {
+			p.Items = stages()
+		}
+		if !p.Bind.IsSet() && !p.Current.IsSet() {
+			p.Current = option.Some(1.0)
+		}
+		rows = append(rows, steps.New(p))
+	}
+	return flex.New(flex.Props{Gap: "large", Orientation: flex.Vertical}, rows...)
+}
+
+// Demo: simple
+func Simple() templ.Component {
+	return examples(
+		steps.Props{},
+		steps.Props{Variant: "outlined"},
+		steps.Props{Size: "small"},
+		steps.Props{Size: "small", Variant: "outlined"},
+	)
+}
+
+// Demo: error
+func Error() templ.Component {
+	return examples(steps.Props{Status: "error"})
+}
+
+// Demo: vertical
+func Vertical() templ.Component {
+	return flex.New(
+		flex.Props{Gap: "large", Wrap: true},
+		steps.New(steps.Props{Orientation: "vertical", Current: option.Some(1.0), Items: stages()}),
+		steps.New(steps.Props{Orientation: "vertical", Size: "small", Current: option.Some(1.0), Items: stages()}),
+	)
+}
+
+// Demo: clickable
+func Clickable() templ.Component {
+	current := state.New("steps-clickable", 0.0)
+	return examples(
+		steps.Props{Bind: state.Bind(current), Items: numbered(3)},
+		steps.Props{Bind: state.Bind(current), Orientation: "vertical", Items: numbered(3)},
+	)
+}
+
+// Demo: panel
+func Panel() templ.Component {
+	current := state.New("steps-panel", 0.0)
+	items := numbered(3)
+	items[0].SubTitle = content.Text("00:00")
+	items[1].Status = "error"
+	return examples(
+		steps.Props{Type: "panel", Items: items, Bind: state.Bind(current)},
+		steps.Props{Type: "panel", Items: items, Bind: state.Bind(current), Size: "small", Variant: "outlined"},
+	)
+}
+
+// Demo: icon
+func Icon() templ.Component {
+	return steps.New(steps.Props{Items: []steps.Item{
+		{Title: content.Text("Login"), Status: "finish", Icon: content.Text("♙")},
+		{Title: content.Text("Verification"), Status: "finish", Icon: content.Text("▤")},
+		{Title: content.Text("Pay"), Status: "process", Icon: content.Text("◴")},
+		{Title: content.Text("Done"), Status: "wait", Icon: content.Text("☺")},
+	}})
+}
+
+// Demo: title-placement
+func TitlePlacement() templ.Component {
+	return examples(
+		steps.Props{TitlePlacement: "vertical", Ellipsis: true},
+		steps.Props{TitlePlacement: "vertical", Percent: option.Some(60.0)},
+		steps.Props{TitlePlacement: "vertical", Percent: option.Some(80.0), Size: "small"},
+	)
+}
+
+// Demo: max-count
+func MaxCount(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+	type options struct {
+		Count float64 `json:"count"`
+	}
+	const id = "steps-count"
+	initial := options{Count: 7}
+	preview := func(v options) templ.Component {
+		count := min(7, max(3, int(v.Count)))
+		current := state.New("steps-index-"+strconv.Itoa(count), float64((count-1)/2))
+		return steps.New(steps.Props{Bind: state.Bind(current), MaxCount: option.Some(5.0), Items: numbered(count)})
+	}
+	change, err := event.NewEndpoint[form.ValuesChange](
+		"/actions/showcase/"+id,
+		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
+			var values options
+			if err := e.AllValues.Decode(&values); err != nil {
+				return event.Result{}, err
+			}
+			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
+		},
+		event.WithRegions(id),
+	)
+	if err != nil {
+		return nil, err
+	}
+	mux.Handle(change.Path(), app.EventHandler(change))
+	return antgo.Group(
+		form.New(
+			form.Props[options]{
+				Layout:         "vertical",
+				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
+				OnValuesChange: change.Binding(),
+			},
+			form.Item(
+				form.ItemProps{Name: form.Path("count"), Label: "Number of Steps"},
+				slider.New(slider.Props[float64]{Min: option.Some(3.0), Max: option.Some(7.0)}),
+			),
+		),
+		antgo.Region(id, preview(initial)),
+	), nil
+}
+
+// Demo: progress-dot
+func ProgressDot() templ.Component {
+	return examples(
+		steps.Props{Type: "dot"},
+		steps.Props{Type: "dot", Variant: "outlined"},
+		steps.Props{Type: "dot", Orientation: "vertical"},
+		steps.Props{Type: "dot", Variant: "outlined", Orientation: "vertical"},
+	)
+}
+
+// Demo: nav
+func Nav() templ.Component {
+	current := state.New("steps-navigation", 1.0)
+	items := numbered(3)
+	items[0].SubTitle = content.Text("00:00")
+	return examples(
+		steps.Props{Type: "navigation", Size: "small", Bind: state.Bind(current), Items: items},
+		steps.Props{Type: "navigation", Bind: state.Bind(current), Items: numbered(3)},
+		steps.Props{
+			Type: "navigation",
+			Size: "small",
+			Bind: state.Bind(current),
+			Items: []steps.Item{
+				{Title: content.Text("finish 1"), Status: "finish"},
+				{Title: content.Text("finish 2"), Status: "finish"},
+				{Title: content.Text("current process"), Status: "process"},
+				{Title: content.Text("wait"), Status: "wait", Disabled: true},
+			},
+		},
+	)
+}
+
+// Demo: inline
+func Inline() templ.Component {
+	var rows []templ.Component
+	for i, current := range []float64{0, 1, 2, 1} {
+		p := steps.Props{Type: "inline", Items: numbered(3), Current: option.Some(current)}
+		if i == 1 {
+			p.Status = "error"
+		}
+		rows = append(
+			rows,
+			flex.New(
+				flex.Props{Orientation: flex.Vertical, Gap: "small"},
+				antgo.Text(fmt.Sprintf("Ant Design Title %d", i+1)),
+				steps.New(p),
+			),
+		)
+	}
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"}, rows...)
+}
+
+// Demo: inline-variant
+func InlineVariant() templ.Component {
+	items := numbered(5)
+	for i := range items {
+		items[i].SubTitle = content.Text("Sub Title")
+	}
+	return examples(
+		steps.Props{Type: "inline", Items: items},
+		steps.Props{
+			Type:    "inline",
+			Items:   items,
+			Current: option.Some(4.0),
+			Status:  "finish",
+			Styles:  semantic.Styles{"itemTitle": {"color": "#1677ff"}},
+		},
+		steps.Props{Type: "inline", Items: items[2:], Offset: 2},
+	)
+}
+
+// Demo: style-class
+func StyleClass() templ.Component {
+	return examples(
+		steps.Props{Styles: semantic.Styles{"itemTitle": {"font-weight": "600", "color": "#1677ff"}}},
+		steps.Props{
+			Type: "navigation",
+			ResolveSemantic: func(info semantic.Info) semantic.Slots {
+				return semantic.Slots{Styles: semantic.Styles{"root": {"border-radius": "8px", "background-color": "rgba(22,119,255,.08)", "padding": "8px"}}}
+			},
+		},
+	)
+}

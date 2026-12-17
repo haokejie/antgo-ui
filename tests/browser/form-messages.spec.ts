@@ -6,7 +6,7 @@ test("Form messages merge provider and locale templates with Item variables and 
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const message = (id: string) =>
     page.locator(`[data-antgo-form-item]:has(#${id})`).getByRole("alert");

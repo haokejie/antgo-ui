@@ -1,0 +1,26 @@
+.showcase-upload-gallery [data-antgo-upload-list]:has([data-antgo-upload-uid]:nth-of-type(8)) [data-antgo-upload-trigger],
+.showcase-upload-avatar [data-antgo-upload-list]:has([data-antgo-upload-uid]) [data-antgo-upload-trigger] {
+  display: none;
+}
+.showcase-upload-sort [data-antgo-upload-uid] { cursor: grab; }
+.showcase-crop-dialog {
+  max-width: calc(100vw - 32px);
+  padding: 24px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ant-color-bg-elevated);
+  color: var(--ant-color-text);
+}
+.showcase-crop-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.showcase-crop-dialog canvas { width: min(60vw, 320px); }
+.showcase-crop-dialog input { display: block; width: 100%; margin: 12px 0; }
+.showcase-crop-dialog div { display: flex; justify-content: flex-end; gap: 8px; }
+.showcase-crop-dialog button {
+  padding: 6px 16px;
+  border: 1px solid var(--ant-color-border);
+  color: inherit;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.showcase-crop-dialog button:last-child { background: var(--ant-color-primary); color: white; }

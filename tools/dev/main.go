@@ -303,7 +303,7 @@ func sourceHash() (sourceDigest, error) {
 			}
 			return nil
 		}
-		if strings.HasSuffix(name, "_templ.go") || strings.HasSuffix(name, "_gen.go") || strings.HasSuffix(name, "_gen.mjs") || strings.HasSuffix(name, "_gen.d.mts") || name == "internal/docsite/content/catalog.json" {
+		if strings.HasSuffix(name, "_templ.go") || strings.HasSuffix(name, "_gen.go") || strings.HasSuffix(name, "_gen.mjs") || strings.HasSuffix(name, "_gen.d.mts") || name == "internal/docsite/content/catalog.json" || name == "internal/docsite/content/reference_gen.json" {
 			return nil
 		}
 		switch filepath.Ext(name) {

@@ -289,6 +289,13 @@
 .code-block.shell { position: relative; }
 .code-block.shell pre { padding-right: 54px; }
 .code-block.shell .doc-tool { position: absolute; right: 10px; top: 14px; font-size: 16px; background: var(--code); }
+.demo-source[hidden] { display: none; }
+.demo-source .code-block { margin: 0; border: 0; border-top: 1px dashed var(--doc-border); border-radius: 0; }
+.demo-source .code-bar { padding: 6px 16px; }
+.demo-source .code-bar button, .demo-tools .demo-code-toggle { font-size: 13px; }
+.demo-tools .demo-code-toggle .icon { font-size: 16px; }
+.demo-tools .demo-code-toggle[aria-expanded="true"] { color: var(--accent); }
+.demo-source pre { padding: 16px; font-size: 13px; line-height: 1.7; tab-size: 2; max-height: 520px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .syntax-key { color: #9b3fb6; }
 .syntax-type { color: #155aca; }
 .syntax-str { color: #087865; }
@@ -415,4 +422,73 @@
 }
 @media (max-width: 370px) {
   .package-tools .icon { display: none; }
+}
+
+/* Component reference */
+.content .api-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.api-heading small {
+  color: var(--secondary);
+  background: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 0 7px;
+  border-radius: 10px;
+}
+.api-heading .doc-filter { order: 1; width: 240px; margin-left: auto; }
+.api-heading .doc-filter input { height: 32px; padding-left: 32px; font-weight: 400; border-radius: 6px; }
+.api-heading .doc-filter .icon { left: 10px; font-size: 14px; }
+.content .api-reference { margin: 14px 0 30px; }
+.api-reference > table { min-width: 700px; table-layout: fixed; }
+.api-reference th:first-child { width: 20%; }
+.api-reference th:nth-child(3) { width: 24%; }
+.api-reference th:nth-child(4) { width: 16%; }
+.api-reference .api-type, .api-reference .api-default { font: 13px/1.8 ui-monospace, monospace; }
+.api-reference .api-type { color: var(--secondary); }
+.api-reference .api-default { color: var(--ink); }
+.api-default span { color: var(--secondary); }
+.api-reference a:hover { text-decoration: underline; }
+.api-reference tr:target { background: var(--soft-blue); }
+.api-reference .no-results { margin: 0; }
+.api-reference [id$="-tokens-table"] th:first-child { width: 29%; }
+.api-reference [id$="-tokens-table"] th:nth-child(3) { width: 13%; }
+.api-reference [id$="-tokens-table"] th:nth-child(4) { width: 28%; }
+.api-options { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+.api-options > span { display: inline-flex; align-items: center; gap: 6px; color: var(--secondary); }
+.api-options code { color: var(--ink); }
+.api-comment { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.api-faq details { border-bottom: 1px solid var(--doc-border); }
+.api-faq summary { padding: 16px 0; cursor: pointer; color: var(--ink); font-size: 15px; font-weight: 500; }
+.api-faq summary:hover, .api-faq details[open] summary { color: var(--accent); }
+.api-faq p { padding: 0 20px 16px; margin: 0; line-height: 1.9; color: var(--content-ink); overflow-wrap: anywhere; }
+.api-faq code { font-size: 13px; background: var(--code); border-radius: 4px; padding: 2px 4px; }
+@media (max-width: 760px) {
+  .content .api-heading { position: relative; }
+  .api-heading .doc-filter { width: 100%; margin-top: 4px; }
+  .api-heading .section-link { position: absolute; top: 0; right: 0; }
+  .api-reference > table, .api-reference tbody { display: block; min-width: 0; }
+  .api-reference thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .api-reference tbody tr:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 16px;
+    padding: 12px 15px;
+  }
+  .api-reference tbody tr + tr { border-top: 1px solid var(--doc-border); }
+  .table-scroll.api-reference tbody tr td {
+    min-width: 0;
+    padding: 0;
+    width: auto;
+    border: 0;
+  }
+  .table-scroll.api-reference tbody td:nth-child(-n+2) { flex-basis: 100%; }
+  .table-scroll.api-reference tbody td:first-child { font-size: 14px; font-weight: 600; }
+  .api-reference .api-type::before, .api-reference .api-default::before {
+    color: var(--secondary);
+    font: 12px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
+    margin-right: 6px;
+  }
+  .api-reference .api-type::before { content: "类型"; }
+  .api-reference .api-default::before { content: "默认值"; }
+  .api-options { gap: 8px 12px; }
 }

@@ -3,7 +3,7 @@ import path from "node:path";
 import { build, expect, type Page, test } from "../../tools/web/testing";
 
 async function open(page: Page) {
-  const response = await page.goto("/components/switch?csp=strict");
+  const response = await page.goto("/components/switch?csp=strict&fixtures=1");
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
@@ -23,7 +23,7 @@ test("Switch SSR shows aliases, Loading, slots, inherited config and nonce style
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/switch?csp=strict");
+  await page.goto("/components/switch?csp=strict&fixtures=1");
   await expect(page).toHaveTitle("Switch 开关 · AntGo UI");
   await checked(page, "switch-on", true);
   await checked(page, "switch-static", false);

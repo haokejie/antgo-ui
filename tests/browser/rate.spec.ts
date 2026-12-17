@@ -371,7 +371,7 @@ test("Rate Go renderer tracks half-star hover, clears stale requests and retains
   page.on("response", (response) => {
     if (response.url().endsWith("/queries/rate/character")) responses.push(response.status());
   });
-  await page.goto("/components/rate?csp=strict");
+  await page.goto("/components/rate?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const root = page.locator("#rate-live");
   const scores = root.locator("[data-score]");
@@ -418,7 +418,7 @@ test("returning to the displayed Rate value discards a delayed character respons
     await gate;
     await route.fulfill({ response });
   });
-  await page.goto("/components/rate?csp=strict");
+  await page.goto("/components/rate?csp=strict&fixtures=1");
   const rating = page.locator("#rate-live");
   const first = rating.locator("[data-score]").first();
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

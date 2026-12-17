@@ -566,7 +566,7 @@ test("Select prepared SSR uses the selection-role subtree once and ready preserv
     await route.continue();
   });
   try {
-    await page.goto("/components/select?csp=strict", { waitUntil: "commit" });
+    await page.goto("/components/select?csp=strict&fixtures=1", { waitUntil: "commit" });
     const id = "select84-content";
     await expect(selectionCheckbox(page, id)).toHaveCount(1);
     expect(await page.locator("html").getAttribute("data-antgo-ready")).not.toBe("true");

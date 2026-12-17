@@ -35,7 +35,7 @@ function watch(page: Page): Health {
   return log;
 }
 async function navigate(page: Page, suffix = "") {
-  const response = await page.goto(`/components/radio?csp=strict${suffix}`);
+  const response = await page.goto(`/components/radio?csp=strict&fixtures=1${suffix}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

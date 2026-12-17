@@ -15,6 +15,22 @@ templ docsHead(nonce string, nav siteNav) {
 	<script defer src="/static/docs/layout.js" if nonce != "" {
 	nonce={ nonce }
 }></script>
+	if nav.Route == "/components/button" || nav.Showcase != nil {
+  <link rel="stylesheet" href="/static/docs/gallery.css"/>
+  <script defer src="/static/docs/gallery.js" if nonce != "" { nonce={ nonce } }></script>
+ }
+ if page := nav.Showcase; page != nil {
+  if page.CSS != "" {
+   <link rel="stylesheet" href={ "/showcase/" + page.Slug + "/demo.css" }/>
+  }
+  if page.JS != "" {
+   <script defer src={ "/showcase/" + page.Slug + "/demo.js" } if nonce != "" { nonce={ nonce } }></script>
+  }
+ }
+ if nav.Route == "/components/button" {
+		<link rel="stylesheet" href="/static/docs/button.css"/>
+		<script defer src="/static/docs/button.js" if nonce != "" { nonce={ nonce } }></script>
+	}
 }
 
 templ layout(d documentNav, title string, catalog catalog, scenarios []demos.Scenario) {
@@ -75,7 +91,11 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 						</div>
 					}
 				</div>
-				@article(d, catalog, scenarios)
+				if d.Showcase != nil {
+     @componentArticle(d, scenarios)
+    } else {
+     @article(d, catalog, scenarios)
+    }
 				if d.Previous.Path != "" || d.Next.Path != "" {
 					<nav class="doc-pager" aria-label="相邻页面">
 						if d.Previous.Path != "" {
@@ -180,7 +200,11 @@ templ overview() {
 
 templ gallery(d documentNav, scenarios []demos.Scenario) {
 	<h2 id="examples">代码演示</h2>
-	<div class="demo-grid">
+	{{ hasCode := len(scenarios) > 0 && len(scenarios[0].Source) > 0 }}
+	if d.Route == "/components/button" && !hasCode {
+		<p class="notice">此页用于 Button 回归测试，部分示例会清除边框或改变间距。<a href="/components/button#examples">返回按钮示例</a></p>
+	}
+	<div class={ "demo-grid", templ.KV("button-gallery", d.Route == "/components/button" && hasCode), templ.KV("example-gallery",hasCode),templ.KV("single-column",hasCode && d.columns()==1) }>
 		for _, scenario := range scenarios {
 			<section class={ "demo", templ.KV("demo-wide", scenario.Wide) } id={ scenario.ID }>
 				<div class="demo-stage">@scenario.Content</div>
@@ -189,6 +213,9 @@ templ gallery(d documentNav, scenarios []demos.Scenario) {
 					<p>{ scenario.Description }</p>
 				</div>
 				<div class="demo-tools">
+					if len(scenario.Source) > 0 {
+						<a class="doc-tool" href={ templ.SafeURL(d.upstreamURL(scenario.ID)) } target="_blank" rel="noopener noreferrer" aria-label={ "对照 antd · " + scenario.Title }>对照 antd @siteGlyph("export")</a>
+					}
 					<button type="button" class="doc-tool" data-copy-anchor={ scenario.ID } title="复制示例链接" aria-label={ "复制示例链接 · " + scenario.Title }>
 						@siteGlyph("link")
 					</button>
@@ -197,7 +224,29 @@ templ gallery(d documentNav, scenarios []demos.Scenario) {
 							@siteGlyph("export")
 						</a>
 					}
+					if len(scenario.Source) > 0 {
+						<button type="button" class="doc-tool demo-code-toggle" aria-expanded="false" aria-controls={ scenario.ID + "-source" }>
+							@siteGlyph("code")
+							<span>展开代码</span>
+						</button>
+					}
 				</div>
+				if len(scenario.Source) > 0 {
+					<div class="demo-source" id={ scenario.ID + "-source" } hidden>
+						for _, file := range scenario.Source {
+							<div class="code-block">
+								<div class="code-bar">
+									<span>{ file.Name }</span>
+									<button type="button" class="doc-tool copy-code" title="复制代码" aria-label={ "复制代码 · " + file.Name }>
+										@siteGlyph("copy")
+										复制
+									</button>
+								</div>
+								<pre tabindex="0"><code>{ file.Code }</code></pre>
+							</div>
+						}
+					</div>
+				}
 			</section>
 		}
 	</div>

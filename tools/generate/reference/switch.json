@@ -1,0 +1,97 @@
+{
+  "Slug": "switch",
+  "Name": "Switch",
+  "Package": "switcher",
+  "Upstream": "switch",
+  "Description": "在开启与关闭两种状态之间切换。",
+  "When": "适用于修改后立即生效的设置，例如启用通知或切换显示模式。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "不可用",
+      "Description": "Switch 失效状态。"
+    },
+    {
+      "Key": "text",
+      "Title": "文字和图标",
+      "Description": "带有文字和图标。"
+    },
+    {
+      "Key": "size",
+      "Title": "两种大小",
+      "Description": "Size=\"small\" 表示小号开关。"
+    },
+    {
+      "Key": "loading",
+      "Title": "加载中",
+      "Description": "标识开关操作仍在执行中。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含最小宽度、高度、行高、垂直对齐、背景色、边框、圆角、光标样式、过渡动画、用户选择等开关容器的基础样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "内容元素，包含块级显示、溢出隐藏、圆角、高度、内边距、过渡动画等开关内容区域的布局和样式。"
+    },
+    {
+      "Name": "indicator",
+      "Description": "指示器元素,包含绝对定位、宽度、高度、背景色、圆角、阴影、过渡动画等开关把手的样式和交互效果。"
+    }
+  ],
+  "Fields": {
+    "Checked": "受控的开关状态。只设置初始值时用 DefaultChecked。",
+    "DefaultChecked": "初始是否选中。",
+    "Value": "Checked 的别名。",
+    "DefaultValue": "DefaultChecked 的别名。",
+    "Disabled": "是否禁用。",
+    "Loading": "加载中的开关。",
+    "Size": "开关尺寸，可选 medium 或 small。",
+    "CheckedChildren": "选中时的内容。",
+    "UncheckedChildren": "非选中时的内容。",
+    "OnChange": "变化时的回调函数。",
+    "OnClick": "点击时的回调函数。",
+    "Bind": "绑定布尔状态，开关与模型保持同步。"
+  },
+  "Defaults": {
+    "Props.Checked": "false",
+    "Props.DefaultChecked": "false",
+    "Props.Disabled": "false",
+    "Props.Loading": "false",
+    "Props.Size": "medium"
+  },
+  "Tokens": {
+    "handleBg": "开关把手背景色",
+    "handleShadow": "开关把手阴影",
+    "handleSize": "开关把手大小",
+    "handleSizeSM": "小号开关把手大小",
+    "innerMaxMargin": "内容区域最大边距",
+    "innerMaxMarginSM": "小号开关内容区域最大边距",
+    "innerMinMargin": "内容区域最小边距",
+    "innerMinMarginSM": "小号开关内容区域最小边距",
+    "trackHeight": "开关高度",
+    "trackHeightSM": "小号开关高度",
+    "trackMinWidth": "开关最小宽度",
+    "trackMinWidthSM": "小号开关最小宽度",
+    "trackPadding": "开关内边距"
+  },
+  "FAQ": [
+    {
+      "Question": "Switch 和 Checkbox 如何选择？",
+      "Answer": "立即生效的二态设置适合 Switch。用户需要选择多项或提交后统一生效时适合 Checkbox。"
+    }
+  ]
+}

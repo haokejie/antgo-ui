@@ -1,0 +1,10 @@
+.showcase-beam-hover .ant-border-beam {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.showcase-beam-hover:not(:hover) .ant-border-beam::before {
+  animation-play-state: paused;
+}
+.showcase-beam-hover:hover .ant-border-beam {
+  opacity: 1;
+}

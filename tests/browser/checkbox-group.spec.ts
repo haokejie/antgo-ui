@@ -2,7 +2,7 @@ import { mkdir } from "node:fs/promises";
 import { expect, type Page, test } from "../../tools/web/testing";
 
 async function open(page: Page) {
-  await page.goto("/components/checkbox?csp=1");
+  await page.goto("/components/checkbox?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 const option = (page: Page, group: string, value: string) =>
@@ -13,7 +13,7 @@ test("Checkbox.Group SSR renders typed selection and custom child content before
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/checkbox");
+  await page.goto("/components/checkbox?fixtures=1");
   await expect(page).toHaveTitle("Checkbox 多选框 · AntGo UI");
   await expect(page.locator("main")).toContainText("GroupProps[T]");
   await expect(option(page, "group-number", "2")).toBeChecked();

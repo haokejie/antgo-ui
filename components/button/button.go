@@ -46,7 +46,7 @@ type Size string
 const (
 	Small  Size = "small"
 	Medium Size = "medium"
-	// Middle is the deprecated upstream spelling of Medium.
+	// Middle 兼容旧写法，新代码推荐使用 button.Medium。
 	Middle Size = "middle"
 	Large  Size = "large"
 )
@@ -87,54 +87,92 @@ const (
 )
 
 type Semantic struct {
-	Root    string
-	Icon    string
+	// Root 按钮或链接的根节点。
+	Root string
+	// Icon 包裹图标或加载图标的节点。
+	Icon string
+	// Content 包裹按钮文字或子内容的节点。
 	Content string
 }
 type LoadingConfig struct {
+	// Active 开启加载状态。加载图标显示后，按钮会阻止重复点击。
 	Active bool
-	Delay  int
-	Icon   templ.Component
+	// Delay 延迟显示加载图标的毫秒数，不能为负数。
+	Delay int
+	// Icon 自定义加载图标。未指定时优先使用 Provider 的 LoadingIcon。
+	Icon templ.Component
 }
 type Props struct {
-	Style         semantic.Style
-	Styles        semantic.Styles
-	Key           key.Value
-	ID            string
-	Class         string
-	PrefixCls     string
-	Attrs         templ.Attributes
-	Type          Type
-	Size          Size
-	Shape         Shape
-	HTMLType      HTMLType
-	Color         string
-	Variant       Variant
-	Disabled      option.Value[bool]
-	DisabledWhen  state.Condition
-	OnClick       event.Binding[Click]
-	Loading       LoadingConfig
-	Danger        bool
-	Ghost         bool
-	Block         bool
-	Href          string
-	Target        string
-	Icon          templ.Component
+	// Style 设置根节点样式，优先于 Styles 中的 root 样式。
+	Style semantic.Style
+	// Styles 按 root、icon 和 content 分别设置样式。
+	Styles semantic.Styles
+	// Key 标识局部更新前后的同一按钮，便于保留状态。
+	Key key.Value
+	// ID 设置页面内唯一的元素 ID。
+	ID string
+	// Class 附加到按钮根节点的 CSS 类名。
+	Class string
+	// PrefixCls 覆盖按钮的 CSS 类名前缀，省略时根据 Provider 的前缀生成。
+	PrefixCls string
+	// Attrs 透传原生属性，例如 title 和 aria-label。组件管理的属性请用对应字段设置。
+	Attrs templ.Attributes
+	// Type 选择预设外观。主操作使用 button.Primary。
+	Type Type
+	// Size 省略时继承紧凑组或全局尺寸。默认中号，新代码可用 button.Medium。
+	Size Size
+	// Shape 设置按钮形状，省略时继承 Provider 的按钮配置。
+	Shape Shape
+	// HTMLType 设置原生 button 的 type 属性。提交表单时使用 button.Submit。
+	HTMLType HTMLType
+	// Color 指定颜色。与 Variant 一起设置时优先于 Type 和 Danger。
+	Color string
+	// Variant 设置填充、描边等外观，单独指定 Solid 时使用主色。
+	Variant Variant
+	// Disabled 禁用按钮。用 option.Some(false) 可覆盖 Provider 的禁用设置。
+	Disabled option.Value[bool]
+	// DisabledWhen 条件成立时禁用按钮，与 Disabled 共同生效。
+	DisabledWhen state.Condition
+	// OnClick 绑定点击事件，可执行本地操作或调用 Go 端点。
+	OnClick event.Binding[Click]
+	// Loading 控制加载状态、显示延迟和加载图标。
+	Loading LoadingConfig
+	// Danger 标记删除等有风险的操作，使用危险色。
+	Danger bool
+	// Ghost 使按钮背景透明。文本和链接按钮忽略此设置。
+	Ghost bool
+	// Block 让按钮宽度占满父容器。
+	Block bool
+	// Href 设置跳转地址。填写后渲染为链接，支持相对路径、HTTP、HTTPS、mailto 和 tel。
+	Href string
+	// Target 指定链接的打开方式，仅在设置 Href 时生效。
+	Target string
+	// Icon 在按钮内显示图标。只有图标时，请用 Attrs 提供 aria-label。
+	Icon templ.Component
+	// IconPlacement 将图标放在文字前面或后面。
 	IconPlacement IconPlacement
-	// HasContent preserves the presence of opaque empty Go/templ content.
-	// False skips its render; omitted uses the single render's non-empty output.
-	HasContent      option.Value[bool]
+	// HasContent 明确指定是否有内容。省略时按渲染结果判断，true 保留空片段的内容位置，false 跳过子内容渲染。
+	HasContent option.Value[bool]
+	// AutoInsertSpace 为两个汉字添加间距。带图标的按钮、文本按钮和链接按钮不自动加间距。
 	AutoInsertSpace option.Value[bool]
-	ClassNames      Semantic
+	// ClassNames 为根节点、图标和内容分别设置类名。
+	ClassNames Semantic
+	// ResolveSemantic 根据按钮属性动态返回各部位的类名和样式。
 	ResolveSemantic semantic.Resolver
-	Events          event.DOMEvents
+	// Events 监听键盘、焦点、鼠标等 DOM 事件。
+	Events event.DOMEvents
 }
 type Click struct {
-	AltKey   bool `json:"altKey"`
-	CtrlKey  bool `json:"ctrlKey"`
-	MetaKey  bool `json:"metaKey"`
+	// AltKey 点击时是否按住 Alt 键。
+	AltKey bool `json:"altKey"`
+	// CtrlKey 点击时是否按住 Ctrl 键。
+	CtrlKey bool `json:"ctrlKey"`
+	// MetaKey 点击时是否按住 Meta 键，例如 macOS 的 Command 键。
+	MetaKey bool `json:"metaKey"`
+	// ShiftKey 点击时是否按住 Shift 键。
 	ShiftKey bool `json:"shiftKey"`
-	Button   int  `json:"button"`
+	// Button 触发点击的鼠标按键编号，鼠标主按钮通常为 0。
+	Button int `json:"button"`
 }
 
 type view struct {

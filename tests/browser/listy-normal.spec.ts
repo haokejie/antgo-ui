@@ -114,7 +114,7 @@ for (const viewport of [
         metrics: unknown,
         build: string | undefined;
       try {
-        const response = await page.goto("/components/listy?csp=strict#listy-basic");
+        const response = await page.goto("/components/listy?csp=strict&fixtures=1#listy-basic");
         expect(response?.status()).toBe(200);
         expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
         await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

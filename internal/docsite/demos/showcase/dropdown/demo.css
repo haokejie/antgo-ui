@@ -1,0 +1,14 @@
+.showcase-context-menu {
+  height: 200px;
+  line-height: 200px;
+  text-align: center;
+  background: var(--ant-color-bg-layout);
+}
+.showcase-selection-trigger {
+  position: fixed;
+  display: block;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  inset: -9999px auto auto -9999px;
+}

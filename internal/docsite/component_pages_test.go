@@ -1,8 +1,10 @@
 package docsite
 
 import (
+	"encoding/json"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/internal/docsite/demos"
+	"github.com/haokejie/antgo-ui/internal/docsite/reference"
 	"html"
 	"net/http/httptest"
 	"regexp"
@@ -65,6 +67,8 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 	gallery := section(overview, `id="main"`, "</main>")
 	cards := section(home, `class="component-links"`, "</div>")
 	for path, id := range map[string]string{
+		"/components/switch?example=switch-demo-basic&csp=strict":    "switch-demo-basic",
+		"/components/table?example=table-demo-basic":                 "table-demo-basic",
 		"/components/button?example=types":                           "button-types",
 		"/components/float-button?example=buttons":                   "float-buttons",
 		"/components/float-button?example=float-buttons":             "float-buttons",
@@ -76,6 +80,21 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 		body := get(path)
 		if strings.Count(body, `class="demo-stage"`) != 1 || !strings.Contains(body, `id="`+id+`"`) {
 			t.Fatalf("%s did not isolate %s", path, id)
+		}
+	}
+	var pages []reference.Page
+	data, err := content.ReadFile("content/reference_gen.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = json.Unmarshal(data, &pages); err != nil {
+		t.Fatal(err)
+	}
+	expected := map[string][]string{}
+	for _, p := range pages {
+		for _, example := range p.Examples {
+			route := "/components/" + p.Slug
+			expected[route] = append(expected[route], p.Slug+"-demo-"+example.Key)
 		}
 	}
 	seen := map[string]bool{}
@@ -97,7 +116,27 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 		if !strings.Contains(body, "<pre") || !strings.Contains(body, "<code>") {
 			t.Fatalf("%s is missing its Go example", page.Path)
 		}
-		main := section(body, `id="main"`, "</main>")
+		// Layout demos also render a main element. The outline follows the entire article.
+		main := section(body, `id="main"`, `<aside id="docs-outline"`)
+		for _, id := range []string{"when-to-use", "examples", "usage", "api", "semantic-dom", "design-token", "faq"} {
+			if !strings.Contains(main, `id="`+id+`"`) {
+				t.Fatalf("%s: missing section %s", page.Path, id)
+			}
+		}
+		if page.Path != "/components/button" {
+			ids := expected[page.Path]
+			if len(ids) == 0 || strings.Count(main, `class="demo-stage"`) != len(ids) || strings.Count(main, `class="doc-tool demo-code-toggle"`) != len(ids) {
+				t.Fatalf("%s: expected %d runnable examples with source", page.Path, len(ids))
+			}
+			rest := main
+			for _, id := range ids {
+				var ok bool
+				_, rest, ok = strings.Cut(rest, `id="`+id+`"`)
+				if !ok {
+					t.Fatalf("%s: missing or misplaced example %s", page.Path, id)
+				}
+			}
+		}
 		h1 := heading.FindStringSubmatch(main)
 		name := strings.Fields(page.Label)[0]
 		if len(h1) != 2 || !strings.Contains(h1[1], name) {

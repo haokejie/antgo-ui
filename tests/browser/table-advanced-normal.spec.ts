@@ -127,7 +127,7 @@ for (const viewport of [
         metrics: unknown,
         build: string | undefined;
       try {
-        const response = await page.goto("/components/table?csp=strict#table-scroll");
+        const response = await page.goto("/components/table?csp=strict&fixtures=1#table-scroll");
         expect(response?.status()).toBe(200);
         expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
         await expect(page.locator('html[data-antgo-ready="true"]')).toHaveCount(1);

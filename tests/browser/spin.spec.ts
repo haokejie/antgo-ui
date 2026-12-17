@@ -20,7 +20,7 @@ function watch(page: Page): Health {
 }
 async function open(page: Page, query = "") {
   const log = watch(page);
-  const response = await page.goto(`/components/spin?csp=strict${query}`);
+  const response = await page.goto(`/components/spin?csp=strict&fixtures=1${query}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -65,7 +65,7 @@ test("Spin SSR has native content presence and delay without an eager progress S
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  expect((await page.goto("/components/spin?csp=strict"))?.status()).toBe(200);
+  expect((await page.goto("/components/spin?csp=strict&fixtures=1"))?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1, name: /^Spin / })).toHaveCount(1);
   for (const id of ["spin-basic-small", "spin-basic-medium", "spin-basic-large"])
     await expect(root(page, id)).toHaveAttribute("aria-busy", "true");

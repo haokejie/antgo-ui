@@ -103,7 +103,7 @@ test("continuous arrays submit reverse and partial fields without exposing sibli
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await expect(page).toHaveTitle("Form 表单 · AntGo UI");
   const expected = {

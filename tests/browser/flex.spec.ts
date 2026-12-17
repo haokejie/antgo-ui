@@ -6,7 +6,7 @@ async function open(page: Page) {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  const response = await page.goto("/components/flex?csp=strict");
+  const response = await page.goto("/components/flex?csp=strict&fixtures=1");
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   return errors;
@@ -16,7 +16,7 @@ test("Flex SSR owns its documentation and native direct-child layout before Java
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/flex?csp=strict");
+  await page.goto("/components/flex?csp=strict&fixtures=1");
   await expect(page.getByRole("heading", { name: "Flex 弹性布局", exact: true })).toHaveCount(1);
   await expect(page.locator("pre code")).toContainText("flex.New");
   await expect(page.locator("#flex-horizontal")).toHaveCSS("display", "flex");

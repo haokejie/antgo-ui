@@ -42,7 +42,7 @@ function health(page: Page): Health {
   return result;
 }
 async function navigate(page: Page, suffix = "") {
-  const response = await page.goto(`/components/tag?csp=strict${suffix}`);
+  const response = await page.goto(`/components/tag?csp=strict&fixtures=1${suffix}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -127,7 +127,7 @@ test("Tag family SSR exposes native roots, selection roles, close controls and r
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  const response = await page.goto("/components/tag?csp=strict");
+  const response = await page.goto("/components/tag?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { name: "Tag 标签", exact: true })).toHaveCount(1);
   await expect(page.locator("span#tag-close")).toHaveCount(1);

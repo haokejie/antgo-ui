@@ -4,7 +4,7 @@ async function open(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => recordConsoleError(message, errors));
-  const response = await page.goto("/components/input?csp=strict");
+  const response = await page.goto("/components/input?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await expect(page.locator("h1")).toHaveText("Input 输入框");

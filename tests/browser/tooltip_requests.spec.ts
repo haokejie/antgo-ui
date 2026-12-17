@@ -30,7 +30,7 @@ async function open(page: Page, explicit = false) {
   page.on("console", (e) => {
     if (e.type() === "error") errors.push(e.text());
   });
-  await page.goto(`/components/tooltip?csp=strict${explicit ? "&actorz=explicit" : ""}`);
+  await page.goto(`/components/tooltip?csp=strict&fixtures=1${explicit ? "&actorz=explicit" : ""}`);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await node(page, "tooltip-actor-demo").scrollIntoViewIfNeeded();
   const start = new Date("2026-10-28T00:00:00Z");

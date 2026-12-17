@@ -3,7 +3,7 @@ import path from "node:path";
 import { build, expect, type Page, test } from "../../tools/web/testing";
 
 async function open(page: Page) {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 function errors(page: Page) {

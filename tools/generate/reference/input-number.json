@@ -1,0 +1,194 @@
+{
+  "Slug": "input-number",
+  "Name": "InputNumber",
+  "Package": "inputnumber",
+  "Upstream": "input-number",
+  "Description": "通过鼠标或键盘，输入范围内的数值。",
+  "When": "当需要获取标准数值时。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "数字输入框。"
+    },
+    {
+      "Key": "size",
+      "Title": "三种大小",
+      "Description": "三种大小的数字输入框，当 Size 分别为 large 和 small 时，输入框高度为 40px 和 24px ，默认高度为 32px。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "不可用",
+      "Description": "点击按钮切换可用状态。"
+    },
+    {
+      "Key": "allow-clear",
+      "Title": "带移除图标",
+      "Description": "点击清除图标清空数值，当前值为零时也可以清除。"
+    },
+    {
+      "Key": "digit",
+      "Title": "高精度小数",
+      "Description": "使用十进制数值保存高精度小数。"
+    },
+    {
+      "Key": "formatter",
+      "Title": "格式化展示",
+      "Description": "通过 Formatter 格式化数字，以展示具有具体含义的数据，往往需要配合 Parser 一起使用。"
+    },
+    {
+      "Key": "keyboard",
+      "Title": "键盘行为",
+      "Description": "使用 Keyboard 属性可以控制键盘行为。"
+    },
+    {
+      "Key": "change-on-wheel",
+      "Title": "鼠标滚轮",
+      "Description": "启用鼠标滚轮控制。"
+    },
+    {
+      "Key": "variant",
+      "Title": "形态变体",
+      "Description": "InputNumber 形态变体，可选 outlined filled borderless underlined 四种形态。"
+    },
+    {
+      "Key": "spinner",
+      "Title": "拨轮",
+      "Description": "数字拨轮。"
+    },
+    {
+      "Key": "out-of-range",
+      "Title": "超出边界",
+      "Description": "当通过受控将 Value 超出边界时，提供警告样式。"
+    },
+    {
+      "Key": "presuffix",
+      "Title": "前缀/后缀",
+      "Description": "在输入框上添加前缀或后缀图标。"
+    },
+    {
+      "Key": "status",
+      "Title": "自定义状态",
+      "Description": "使用 Status 为 InputNumber 添加状态，可选 error 或者 warning。"
+    },
+    {
+      "Key": "focus",
+      "Title": "聚焦",
+      "Description": "聚焦额外配置属性。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置行内块布局、宽度、边框圆角和重置样式。"
+    },
+    {
+      "Name": "prefix",
+      "Description": "前缀的包裹元素，设置flex布局、对齐方式和右边距样式。"
+    },
+    {
+      "Name": "input",
+      "Description": "输入框元素，设置字体、行高、文本输入和交互样式。"
+    },
+    {
+      "Name": "suffix",
+      "Description": "后缀的包裹元素，设置flex布局、边距和过渡动画样式。"
+    },
+    {
+      "Name": "actions",
+      "Description": "操作元素，设置绝对定位、宽度、flex布局和数值调节按钮样式。"
+    },
+    {
+      "Name": "action",
+      "Description": "单个操作按钮元素，设置按钮的样式、悬浮效果和点击交互。"
+    },
+    {
+      "Name": "clear",
+      "Description": "清除按钮元素，设置图标颜色、大小和交互样式。"
+    }
+  ],
+  "Fields": {
+    "Placeholder": "占位符。",
+    "Disabled": "禁用。",
+    "ReadOnly": "只读。",
+    "StringMode": "字符值模式，开启后支持高精度小数。同时 onChange 将返回 string 类型。",
+    "ChangeOnWheel": "允许鼠标滚轮改变数值。",
+    "Keyboard": "是否启用键盘快捷行为。",
+    "ChangeOnBlur": "是否在失去焦点时，触发 onChange 事件（例如值超出范围时，重新限制回范围并触发事件）。",
+    "Mode": "展示输入框或拨轮。",
+    "Step": "每次改变步数，可以为小数。",
+    "Precision": "数值精度，配置 formatter 时会以 formatter 为准。",
+    "DecimalSeparator": "小数点。",
+    "Formatter": "指定输入框展示值的格式。",
+    "Parser": "指定从 formatter 里转换回数字的方式，和 formatter 搭配使用。",
+    "AllowClear": "是否在有值时显示清空按钮。",
+    "OnClear": "点击清除按钮时的回调。",
+    "Controls": "是否显示增减按钮，也可设置自定义箭头图标。",
+    "Prefix": "带有前缀图标的 input。",
+    "Suffix": "带有后缀图标的 input。",
+    "AddonBefore": "带标签的 input，设置前置标签，请使用 Space.Compact 替换。",
+    "AddonAfter": "带标签的 input，设置后置标签，请使用 Space.Compact 替换。",
+    "Size": "输入框大小。",
+    "Variant": "形态变体。",
+    "Bordered": "是否带边框，请使用 variant 替代。",
+    "Status": "设置校验状态。",
+    "OnChange": "变化回调。",
+    "OnStep": "点击上下箭头、键盘、滚轮的回调。",
+    "OnPressEnter": "按下回车的回调。"
+  },
+  "Defaults": {
+    "Props.Disabled": "false",
+    "Props.ReadOnly": "false",
+    "Props.StringMode": "false",
+    "Props.Keyboard": "true",
+    "Props.ChangeOnBlur": "true",
+    "Props.Mode": "input",
+    "Props.Step": "1",
+    "Props.AllowClear": "false",
+    "Props.Variant": "outlined",
+    "Props.Bordered": "true"
+  },
+  "Tokens": {
+    "activeBg": "输入框激活状态时背景颜色",
+    "activeBorderColor": "激活态边框色",
+    "activeShadow": "激活态阴影",
+    "addonBg": "前/后置标签背景色",
+    "controlWidth": "输入框宽度",
+    "errorActiveShadow": "错误状态时激活态阴影",
+    "filledHandleBg": "面性变体操作按钮背景色",
+    "handleActiveBg": "操作按钮激活背景色",
+    "handleBg": "操作按钮背景色",
+    "handleBorderColor": "操作按钮边框颜色",
+    "handleFontSize": "操作按钮图标大小",
+    "handleHoverColor": "操作按钮悬浮颜色",
+    "handleOpacity": "手柄不透明度",
+    "handleVisible": "操作按钮可见性",
+    "handleVisibleWidth": "手柄可见宽度",
+    "handleWidth": "操作按钮宽度",
+    "hoverBg": "输入框hover状态时背景颜色",
+    "hoverBorderColor": "悬浮态边框色",
+    "inputFontSize": "字体大小",
+    "inputFontSizeLG": "大号字体大小",
+    "inputFontSizeSM": "小号字体大小",
+    "lineWidthFocus": "聚焦边框宽度",
+    "paddingBlock": "输入框纵向内边距",
+    "paddingBlockLG": "大号输入框纵向内边距",
+    "paddingBlockSM": "小号输入框纵向内边距",
+    "paddingInline": "输入框横向内边距",
+    "paddingInlineLG": "大号输入框横向内边距",
+    "paddingInlineSM": "小号输入框横向内边距",
+    "warningActiveShadow": "警告状态时激活态阴影"
+  },
+  "FAQ": [
+    {
+      "Question": "如何避免金额丢失精度？",
+      "Answer": "使用高精度小数示例中的字符串或十进制值，在格式化显示前保留原始精度。避免先转换成浮点数。"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ async function open(page: Page) {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  const response = await page.goto("/components/space?csp=strict");
+  const response = await page.goto("/components/space?csp=strict&fixtures=1");
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   return errors;
@@ -18,7 +18,7 @@ const part = (page: Page, id: string, name: string) =>
 test("Space Go/templ item wrappers and CSS render before JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/space?csp=strict");
+  await page.goto("/components/space?csp=strict&fixtures=1");
   await expect(page.getByRole("heading", { name: "Space 间距", exact: true })).toHaveCount(1);
   await expect(part(page, "space-horizontal", "item")).toHaveCount(3);
   await expect(part(page, "space-templ", "item")).toHaveCount(2);

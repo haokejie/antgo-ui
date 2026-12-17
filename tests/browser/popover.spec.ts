@@ -10,7 +10,7 @@ async function open(page: Page) {
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
-  const response = await page.goto("/components/popover?csp=strict");
+  const response = await page.goto("/components/popover?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");

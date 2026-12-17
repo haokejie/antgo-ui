@@ -1,0 +1,343 @@
+{
+  "Slug": "form",
+  "Name": "Form",
+  "Package": "form",
+  "Upstream": "form",
+  "Description": "高性能表单控件，自带数据域管理。包含数据录入、校验以及对应样式。",
+  "When": "用于创建一个实体或收集信息。需要对输入的数据类型进行校验时。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本使用",
+      "Description": "基本的表单数据域控制展示，包含布局、初始化、验证、提交。"
+    },
+    {
+      "Key": "control-hooks",
+      "Title": "表单方法调用",
+      "Description": "通过表单引用读取、设置和重置字段值。"
+    },
+    {
+      "Key": "layout",
+      "Title": "表单布局",
+      "Description": "表单有三种布局。"
+    },
+    {
+      "Key": "layout-multiple",
+      "Title": "表单混合布局",
+      "Description": "在 form.Item 上单独定义 Layout，可以做到一个表单多种布局。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "表单禁用",
+      "Description": "设置表单组件禁用。"
+    },
+    {
+      "Key": "variant",
+      "Title": "表单变体",
+      "Description": "改变表单内所有组件的变体，可选 outlined filled borderless underlined 四种形态。"
+    },
+    {
+      "Key": "required-mark",
+      "Title": "必选样式",
+      "Description": "通过 RequiredMark 切换必选与可选样式。"
+    },
+    {
+      "Key": "size",
+      "Title": "表单尺寸",
+      "Description": "设置表单组件尺寸。"
+    },
+    {
+      "Key": "layout-can-wrap",
+      "Title": "表单标签可换行",
+      "Description": "使用 LabelWrap 可以开启 Label 换行。"
+    },
+    {
+      "Key": "warning-only",
+      "Title": "非阻塞校验",
+      "Description": "rule 添加 WarningOnly 后校验不再阻塞表单提交。"
+    },
+    {
+      "Key": "useWatch",
+      "Title": "监听字段变化",
+      "Description": "监听字段值的变化，同步更新关联内容。"
+    },
+    {
+      "Key": "validate-trigger",
+      "Title": "校验时机",
+      "Description": "对于有异步校验的场景，过于频繁的校验会导致后端压力。"
+    },
+    {
+      "Key": "validate-only",
+      "Title": "仅校验",
+      "Description": "通过 validateFields 的 ValidateOnly 可以动态调整提交按钮的 Disabled 状态。"
+    },
+    {
+      "Key": "form-item-path",
+      "Title": "字段路径前缀",
+      "Description": "在某些场景，你希望统一设置一些字段的前缀。你可以通过 HOC 实现该效果。"
+    },
+    {
+      "Key": "dynamic-form-item",
+      "Title": "动态增减表单项",
+      "Description": "动态增加、减少表单项。add 方法参数可用于设置初始值。"
+    },
+    {
+      "Key": "dynamic-form-items",
+      "Title": "动态增减嵌套字段",
+      "Description": "通过列表字段的路径绑定子项，在表单中添加和删除条目。"
+    },
+    {
+      "Key": "dynamic-form-items-drag-sorting",
+      "Title": "拖拽排序",
+      "Description": "拖动条目调整排列顺序。"
+    },
+    {
+      "Key": "dynamic-form-items-complex",
+      "Title": "复杂的动态增减表单项",
+      "Description": "多个 form.List 嵌套的使用场景。"
+    },
+    {
+      "Key": "nest-messages",
+      "Title": "嵌套结构与校验信息",
+      "Description": "使用字段路径绑定嵌套数据，并自定义校验提示。"
+    },
+    {
+      "Key": "complex-form-control",
+      "Title": "复杂一点的控件",
+      "Description": "这里演示 form.Item 内有多个元素的使用方式。"
+    },
+    {
+      "Key": "customized-form-controls",
+      "Title": "自定义表单控件",
+      "Description": "将自定义输入控件接入表单。"
+    },
+    {
+      "Key": "global-state",
+      "Title": "表单数据存储于上层组件",
+      "Description": "统一管理表单数据，展示字段变更后的状态。"
+    },
+    {
+      "Key": "form-context",
+      "Title": "多表单联动",
+      "Description": "通过 form.Provider 在表单间处理数据。"
+    },
+    {
+      "Key": "inline-login",
+      "Title": "内联登录栏",
+      "Description": "内联登录栏，常用在顶部导航栏中。"
+    },
+    {
+      "Key": "login",
+      "Title": "登录框",
+      "Description": "普通的登录框，可以容纳更多的元素。"
+    },
+    {
+      "Key": "register",
+      "Title": "注册新用户",
+      "Description": "用户填写必须的信息以注册新用户。"
+    },
+    {
+      "Key": "advanced-search",
+      "Title": "高级搜索",
+      "Description": "三列栅格式的表单排列方式，常用于数据表格的高级搜索。"
+    },
+    {
+      "Key": "form-in-modal",
+      "Title": "弹出层中的新建表单",
+      "Description": "当用户访问一个展示了某个列表的页面，想新建一项但又不想跳转页面时，可以用 Modal 弹出一个表单，用户填写必要信息后创建新的项。"
+    },
+    {
+      "Key": "time-related-controls",
+      "Title": "时间类控件",
+      "Description": "使用 date.Value 表示表单里的日期和时间，提交时按业务需要转换格式。"
+    },
+    {
+      "Key": "without-form-create",
+      "Title": "自行处理表单数据",
+      "Description": "Form 具有自动收集数据并校验的功能，但如果您不需要这个功能，或者默认的行为无法满足业务需求，可以选择自行处理数据。"
+    },
+    {
+      "Key": "validate-static",
+      "Title": "自定义校验",
+      "Description": "我们提供了 ValidateStatus Help HasFeedback 等属性，你可以不通过 Form 自己定义校验的时机和内容。"
+    },
+    {
+      "Key": "dynamic-rule",
+      "Title": "动态校验规则",
+      "Description": "根据不同情况执行不同的校验规则。"
+    },
+    {
+      "Key": "form-dependencies",
+      "Title": "校验与更新依赖",
+      "Description": "form.Item 可以通过 Dependencies 属性，设置关联字段。当关联字段的值发生变化时，会触发校验与更新。"
+    },
+    {
+      "Key": "validate-scroll-to-field",
+      "Title": "滑动到错误字段",
+      "Description": "校验失败时/手动滚动到错误字段。"
+    },
+    {
+      "Key": "validate-other",
+      "Title": "校验其他组件",
+      "Description": "以上演示没有出现的表单控件对应的校验演示。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    },
+    {
+      "Key": "getValueProps-normalize",
+      "Title": "getValueProps + normalize",
+      "Description": "把提交的 date.Value 转换为 UTC 毫秒时间戳。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含表单项的底边距、垂直对齐、过渡动画、隐藏状态、错误警告状态等表单项容器的基础样式。"
+    },
+    {
+      "Name": "label",
+      "Description": "标签元素，包含 flex 布局、溢出隐藏、文本不换行、文本对齐、垂直对齐，以及标签的颜色、字体大小、高度、必填标记等标签显示样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "内容元素，包含表单内容区域的布局、样式和控件容器的相关样式。"
+    },
+    {
+      "Name": "help",
+      "Description": "帮助信息容器元素，包含帮助文案与校验信息区域的间距、过渡与展示样式。"
+    },
+    {
+      "Name": "helpItem",
+      "Description": "帮助信息单项元素，包含错误、警告与提示文案的排版样式。"
+    },
+    {
+      "Name": "extra",
+      "Description": "额外提示容器元素，包含补充说明文案的间距、颜色与排版样式。"
+    }
+  ],
+  "Fields": {
+    "ValuePropName": "子节点的值的属性。",
+    "Trigger": "设置收集字段值变更的时机。点击此处查看示例。",
+    "GetValueFromEvent": "设置如何将 event 的值转换成字段值。",
+    "GetValueProps": "为子元素添加额外的属性 (不建议通过 getValueProps 生成动态函数 prop，请直接将其传递给子组件)。",
+    "Errors": "错误列表。",
+    "Warnings": "警告信息。",
+    "Name": "表单名称，会作为表单字段 id 前缀使用。",
+    "Message": "错误信息，不设置时会通过模板自动生成。",
+    "Hidden": "是否隐藏字段（依然会收集和校验字段）。",
+    "Touched": "是否被用户操作过。",
+    "Validating": "是否正在校验。",
+    "LabelCol": "标签列的栅格布局，可设置宽度和偏移量。",
+    "WrapperCol": "需要为输入控件设置布局样式时，使用该属性，用法同 labelCol。你可以通过 Form 的 wrapperCol 进行统一设置，不会作用于嵌套 Item。当和 Form 同时设置时，以 Item 为准。",
+    "LabelAlign": "标签文本对齐方式。",
+    "Colon": "配合 label 属性使用，表示是否显示 label 后面的冒号。",
+    "HTMLFor": "设置子元素 label htmlFor 属性。",
+    "Tooltip": "配置提示信息。",
+    "ItemProps.Name": "字段名，支持数组。",
+    "Label": "表单项的标签内容。",
+    "Layout": "表单项布局。",
+    "Help": "提示信息，如不设置，则会根据校验规则自动生成。",
+    "Extra": "额外的提示信息，和 help 类似，当需要错误信息和提示文案同时出现时，可以使用这个。",
+    "Rules": "校验规则，设置字段的校验逻辑。点击此处查看示例。",
+    "Dependencies": "设置依赖字段，说明见下。",
+    "MessageVariables": "字段校验提示模板使用的变量。",
+    "Normalize": "组件获取值后进行转换，再放入 Form 中。不支持异步。",
+    "ValidateTrigger": "设置字段校验的时机。",
+    "ValidateDebounce": "设置防抖，延迟毫秒数后进行校验。",
+    "ValidateFirst": "当某一规则校验不通过时，是否停止剩下的规则的校验。设置 parallel 时会并行校验。",
+    "Preserve": "当字段被删除时保留字段值。",
+    "Required": "必填样式设置。如不设置，则会根据校验规则自动生成。设置为 false 可禁用该样式。",
+    "InitialValue": "设置子元素默认值，如果与 Form 的 initialValues 冲突则以 Form 为准。",
+    "NoStyle": "为 true 时不带样式，作为纯字段控件使用。",
+    "HasFeedback": "配合 validateStatus 属性使用，展示校验状态图标，建议只配合 Input 组件使用 此外，它还可以通过 Icons 属性获取反馈图标。",
+    "ValidateStatus": "校验状态，如不设置，则会根据校验规则自动生成，可选：'success' 'warning' 'error' 'validating'。",
+    "FeedbackIcons": "当 Form.Item 有 hasFeedback 属性时可以自定义图标。",
+    "ListProps.Name": "列表在表单数据中的字段路径。",
+    "ListProps.Rules": "校验规则，仅支持自定义规则。需要配合 ErrorList 一同使用。",
+    "Component": "配置表单的外层元素。",
+    "InitialValues": "初始化与重置表单时使用的数据。",
+    "Fields": "外部传入的表单字段及其状态。",
+    "Props.WrapperCol": "需要为输入控件设置布局样式时，使用该属性，用法同 labelCol。",
+    "LabelWrap": "label 标签的文本换行方式。",
+    "Props.Colon": "配置 Form.Item 的 colon 的默认值。表示是否显示 label 后面的冒号 (只有在属性 layout 为 horizontal 时有效)。",
+    "RequiredMark": "必选样式，可以切换为必选或者可选展示样式。此为 Form 配置，Form.Item 无法单独配置。",
+    "Props.Tooltip": "配置提示属性。",
+    "Props.Layout": "表单布局。horizontal 布局默认在视口宽度不超过 575px 时将标签和控件上下排列，可通过 labelCol 和 wrapperCol 的 xs 配置自定义窄屏下的列宽。",
+    "Disabled": "设置表单组件禁用。",
+    "Size": "设置字段组件的尺寸。",
+    "Variant": "表单内控件变体。",
+    "Props.Preserve": "当字段被删除时保留字段值。你可以通过 getFieldsValue(true) 来获取保留字段值。",
+    "ClearOnDestroy": "当表单被卸载时清空表单值。",
+    "ValidateMessages": "验证提示模板，说明见下。",
+    "ScrollToFirstError": "提交失败自动滚动到第一个错误字段。",
+    "OnValuesChange": "字段值更新时触发回调事件。",
+    "OnFieldsChange": "字段更新时触发回调事件。",
+    "OnFinish": "提交且校验通过后触发。",
+    "OnFinishFailed": "提交时校验未通过，返回出错的字段。",
+    "OnFormChange": "子表单字段更新时触发。",
+    "OnFormFinish": "子表单提交时触发。",
+    "Pattern": "正则表达式匹配。",
+    "Rule.Required": "是否为必选字段。",
+    "Whitespace": "如果字段仅包含空格则校验不通过，只在 type: 'string' 时生效。",
+    "WarningOnly": "仅警告，不阻塞表单提交。",
+    "Min": "必须设置 type：string 类型为字符串最小长度。number 类型时为最小值。array 类型时为数组最小长度。",
+    "Max": "必须设置 type：string 类型为字符串最大长度。number 类型时为最大值。array 类型时为数组最大长度。",
+    "Len": "string 类型时为字符串长度。number 类型时为确定数字。array 类型时为数组长度。",
+    "Enum": "是否匹配枚举中的值（需要将 type 设置为 enum）。",
+    "Validator": "自定义字段校验规则。",
+    "Rule.Fields": "仅在 type 为 array 或 object 类型时有效，用于指定子元素的校验规则。",
+    "DefaultField": "仅在 type 为 array 类型时有效，用于指定数组元素的校验规则。",
+    "Transform": "将字段值转换成目标值后进行校验。",
+    "Form": "指定 Form 实例。",
+    "ShouldUpdate": "指定何时重新渲染当前表单项。",
+    "WatchProps.Preserve": "当字段被删除时保留字段值。你可以通过 getFieldsValue(true) 来获取保留字段值。"
+  },
+  "Defaults": {
+    "CustomControlProps.ValuePropName": "value",
+    "CustomControlProps.Trigger": "onChange",
+    "ItemProps.LabelAlign": "end",
+    "ItemProps.Colon": "true",
+    "ItemProps.ValidateTrigger": "onChange",
+    "ItemProps.ValidateFirst": "false",
+    "ItemProps.Preserve": "true",
+    "ItemProps.Hidden": "false",
+    "ItemProps.NoStyle": "false",
+    "ItemProps.HasFeedback": "false",
+    "Props.Component": "form",
+    "Props.LabelAlign": "end",
+    "Props.LabelWrap": "false",
+    "Props.Colon": "true",
+    "Props.RequiredMark": "true",
+    "Props.Layout": "horizontal",
+    "Props.Disabled": "false",
+    "Props.Variant": "outlined",
+    "Props.Preserve": "true",
+    "Props.ClearOnDestroy": "false",
+    "Props.ScrollToFirstError": "false",
+    "UpdateProps.ShouldUpdate": "false",
+    "WatchProps.Preserve": "true"
+  },
+  "Tokens": {
+    "inlineItemMarginBottom": "行内布局表单项间距",
+    "itemMarginBottom": "表单项间距",
+    "labelColonMarginInlineEnd": "标签冒号后间距",
+    "labelColonMarginInlineStart": "标签冒号前间距",
+    "labelColor": "标签颜色",
+    "labelFontSize": "标签字体大小",
+    "labelHeight": "标签高度",
+    "labelRequiredMarkColor": "必填项标记颜色",
+    "verticalLabelHeight": "垂直标签高度",
+    "verticalLabelMargin": "垂直布局标签外边距",
+    "verticalLabelPadding": "垂直布局标签内边距"
+  },
+  "FAQ": [
+    {
+      "Question": "表单里怎样设置初始值？",
+      "Answer": "把初始数据交给表单统一管理，并保持字段路径与数据结构一致。已绑定的控件应从表单读取当前值。"
+    }
+  ]
+}

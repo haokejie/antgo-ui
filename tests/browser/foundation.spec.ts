@@ -92,12 +92,128 @@ test("homepage directory filters components, searches guides and supports narrow
   await expect(page).toHaveURL(/\/getting-started$/);
 });
 
+function captureClipboard() {
+  Object.defineProperty(navigator, "clipboard", {
+    value: {
+      writeText: async (text: string) => {
+        document.documentElement.dataset.copied = text;
+      },
+    },
+  });
+}
+
+test("Button examples expose their Go source and keep interactive previews working", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(captureClipboard);
+  await page.goto("/components/button?csp=strict");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const gallery = page.locator(".button-gallery");
+  await expect(gallery.locator(".demo")).toHaveCount(16);
+  await expect(page.locator("#button-appearance")).toHaveCount(0);
+  await expect(gallery.locator("#button-demo-basic .demo-stage button")).toHaveText([
+    "Primary Button",
+    "Default Button",
+    "Dashed Button",
+    "Text Button",
+    "Link Button",
+  ]);
+  await expect(
+    gallery.locator("#button-demo-color-variant .demo-stage button:visible"),
+  ).toHaveCount(36);
+  await expect(gallery.locator(".demo-code-toggle")).toHaveCount(16);
+  await expect(gallery.locator(".demo-source:visible")).toHaveCount(0);
+  const basic = gallery.locator("#button-demo-basic");
+  await basic.getByRole("button", { name: "展开代码" }).click();
+  const code = basic.locator("pre code");
+  await expect(code).toContainText("github.com/haokejie/antgo-ui/components/button");
+  await expect(code).toContainText('antgo.Text("Primary Button")');
+  await basic.getByRole("button", { name: "复制代码 · basic.go" }).click();
+  const source = await code.textContent();
+  if (!source) throw Error("missing Button example");
+  await expect(page.locator("html")).toHaveAttribute("data-copied", source);
+  await expect(gallery.locator(".demo-source:visible")).toHaveCount(1);
+  await page.getByRole("button", { name: "展开全部代码" }).click();
+  await expect(gallery.locator(".demo-source:visible")).toHaveCount(16);
+  await page.getByRole("button", { name: "收起全部代码" }).click();
+  await expect(gallery.locator(".demo-source:visible")).toHaveCount(0);
+  const sizes = gallery.locator("#button-demo-size");
+  for (const [name, height] of [
+    ["Large", 40],
+    ["Small", 24],
+    ["Medium", 32],
+  ] as const) {
+    await sizes.getByText(name, { exact: true }).click();
+    await expect(sizes.locator(".demo-stage button:visible").first()).toHaveCSS(
+      "height",
+      `${height}px`,
+    );
+  }
+  const position = gallery.locator("#button-demo-icon-placement");
+  const search = position.locator(".demo-stage button").filter({ hasText: "Search" }).first();
+  await expect(search).toHaveClass(/ant-btn-icon-end/);
+  await position.getByText("start", { exact: true }).click();
+  await expect(search).not.toHaveClass(/ant-btn-icon-end/);
+  const loading = gallery.locator("#button-demo-loading [data-antgo-region]");
+  await loading.locator("button:visible").last().click();
+  await expect(loading.locator('[aria-busy="true"]:visible')).toHaveCount(2);
+  await expect(loading.locator('[aria-busy="true"]:visible')).toHaveCount(0);
+  await gallery.getByRole("button", { name: "More actions" }).hover();
+  await expect(page.getByText("1st item", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#button-provider-callback, #btn78-clear-parts")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("Button API filters generated fields and links to types, semantic parts and tokens", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/components/button?csp=strict#api");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const props = page.locator("#button-props-table");
+  const filter = page.getByRole("searchbox", { name: "搜索参数名或说明" });
+  const visible = props.locator("tbody tr:visible");
+  const total = await visible.count();
+  expect(total).toBeGreaterThan(20);
+  await expect(page.locator("#button-props small")).toHaveText(String(total));
+  await filter.fill("找不到的字段");
+  await expect(visible).toHaveCount(0);
+  await expect(page.locator("#button-props-table + .no-results")).toBeVisible();
+  await filter.fill("loadingconfig");
+  await expect(visible).toHaveCount(1);
+  await visible.getByRole("link", { name: "button.LoadingConfig" }).click();
+  await expect(page).toHaveURL(/#button-loading-config$/);
+  await expect(page.locator("#button-loading-config-Delay")).toContainText("毫秒");
+  await filter.clear();
+  await expect(visible).toHaveCount(total);
+  await props.getByRole("link", { name: "button.Size", exact: true }).click();
+  await expect(page.locator("#enum-Size")).toBeInViewport();
+  await expect(page.locator("#enum-Size")).toContainText("button.Medium");
+  await page.locator('[data-highlight="icon"]').click();
+  await expect(page.locator('#button-semantic-preview [data-antgo-button-part="icon"]')).toHaveCSS(
+    "outline-style",
+    "dashed",
+  );
+  await page.locator("#button-tokens input").fill("iconGap");
+  await expect(page.locator("#button-tokens-iconGap .api-default")).toHaveText("8");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "本页", exact: true }).click();
+  await page.locator('#docs-outline a[href="#button-props"]').click();
+  await expect(page.locator("#button-props-Type .api-default")).toBeInViewport();
+  expect(await props.evaluate((table) => table.scrollWidth <= table.clientWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
 test("button sizes, default color, disabled links and loading prevent activation", {
   tag: "@smoke",
 }, async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/components/button");
+  await page.goto("/components/button?audit=appearance");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const sizes = page.locator("#button-sizes button");
   expect(await sizes.nth(0).evaluate((node) => node.getBoundingClientRect().height)).toBe(40);
@@ -114,11 +230,11 @@ test("button sizes, default color, disabled links and loading prevent activation
   await expect(disabledLink).toHaveAttribute("tabindex", "-1");
   // dispatchEvent deliberately exercises the library guard on an aria-disabled anchor.
   await disabledLink.dispatchEvent("click");
-  await expect(page).toHaveURL(/\/components\/button$/);
+  await expect(page).toHaveURL(/\/components\/button\?audit=appearance$/);
   const delayed = page.locator("#delayed-button");
   await expect(delayed).toHaveAttribute("aria-busy", "true");
   await delayed.click();
-  await expect(page).toHaveURL(/\/components\/button$/);
+  await expect(page).toHaveURL(/\/components\/button\?audit=appearance$/);
   await page.getByRole("link", { name: "Link Button", exact: true }).click();
   await expect(page).toHaveURL(/\/getting-started$/);
   expect(errors).toEqual([]);
@@ -142,15 +258,7 @@ test("all baseline exports are visible and responsive docs do not overflow", {
 test("documentation renders a live first example and copies its Go source", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "clipboard", {
-      value: {
-        writeText: async (text: string) => {
-          document.documentElement.dataset.copied = text;
-        },
-      },
-    });
-  });
+  await page.addInitScript(captureClipboard);
   await page.goto("/getting-started?csp=strict");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await page.getByRole("button", { name: "点击体验" }).click();
@@ -184,10 +292,10 @@ test("component catalog links, local filtering and dark mode preserve the select
   await query.fill("滑动输入条");
   await expect(main.locator(".catalog-grid a:visible")).toHaveCount(1);
   await main.getByRole("link", { name: "Slider 滑动输入条" }).click();
-  const demo = page.locator("#slider-basic");
-  await expect(demo.getByRole("slider")).toHaveAttribute("aria-valuenow", "30");
+  const demo = page.locator("#slider-demo-basic");
+  await expect(demo.getByRole("slider").first()).toHaveAttribute("aria-valuenow", "30");
   const href = await demo.getByRole("link", { name: /单独查看/ }).getAttribute("href");
-  expect(href).toBe("/components/slider?example=slider-basic");
+  expect(href).toBe("/components/slider?example=slider-demo-basic");
   if (!href) throw Error("missing preview URL");
   await page.goto(href);
   await page.getByRole("button", { name: "切换到深色模式" }).click();
@@ -196,8 +304,8 @@ test("component catalog links, local filtering and dark mode preserve the select
   await expect(page.locator(".demo-stage")).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("color", "rgb(240, 245, 255)");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
-  await demo.getByRole("slider").press("ArrowRight");
-  await expect(demo.getByRole("slider")).toHaveAttribute("aria-valuenow", "35");
+  await demo.getByRole("slider").first().press("ArrowRight");
+  await expect(demo.getByRole("slider").first()).toHaveAttribute("aria-valuenow", "31");
 });
 
 test("mobile navigation and conformance filters use the same coverage catalog", async ({
@@ -267,4 +375,82 @@ test("site theme follows the system until a manual choice, including on new page
   await expect(tab.locator(".docsite")).toHaveClass("docsite");
   await expect(tab.locator("body")).toHaveCSS("--ant-color-bg-container", "#ffffff");
   await tab.close();
+});
+
+test("Go examples and API links keep the same order on narrow screens", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(captureClipboard);
+  await page.goto("/components/switch?csp=strict");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const basic = page.locator("#switch-demo-basic");
+  await basic.getByRole("switch").click();
+  await expect(basic.getByRole("switch")).not.toBeChecked();
+  await basic.getByRole("button", { name: "展开代码" }).click();
+  const source = await basic.locator("pre code").textContent();
+  if (!source) throw Error("missing Go source");
+  expect(source).toContain("switcher.New(switcher.Props");
+  await basic.getByRole("button", { name: "复制代码 · basic.go" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-copied", source);
+  const filter = page.locator("#switch-props input");
+  await filter.fill("OnChange");
+  await expect(page.locator("#switch-props-table tbody tr:visible")).toHaveCount(1);
+  await page.locator("#switch-props-OnChange a").click();
+  await expect(page.locator("#switch-type-change")).toHaveAttribute("open", "");
+  await expect(page.locator("#switch-type-change-Checked")).toBeVisible();
+  await page.locator("#semantic-dom").scrollIntoViewIfNeeded();
+  await page
+    .locator(".semantic-parts")
+    .getByRole("button", { name: /indicator/ })
+    .click();
+  await expect(page.locator(".part-preview .ant-switch-handle")).toHaveClass(/part-highlight/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".example-gallery > .demo")).toHaveCount(6);
+  expect(
+    await page
+      .locator(".example-gallery > .demo")
+      .evaluateAll((cards) => cards.map((card) => card.id)),
+  ).toEqual(
+    ["basic", "disabled", "text", "size", "loading", "style-class"].map(
+      (key) => `switch-demo-${key}`,
+    ),
+  );
+  await expect(basic.getByRole("switch")).not.toBeChecked();
+  await expect(basic.locator("pre code")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("the upload gallery sends files locally only after manual start or crop confirmation", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const submitted: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") submitted.push(new URL(request.url()).pathname);
+  });
+  await page.goto("/components/upload?csp=strict");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const file = {
+    name: "sample.png",
+    mimeType: "image/png",
+    buffer: await page.locator("#examples").screenshot(),
+  };
+  const start = page.locator("#upload-start");
+  await expect(start).toBeDisabled();
+  await page.locator("#upload-demo-upload-manually input[type=file]").setInputFiles(file);
+  await expect(start).toBeEnabled();
+  expect(submitted).toEqual([]);
+  const upload = page.waitForResponse("**/examples/upload/manual");
+  await start.click();
+  expect((await upload).ok()).toBe(true);
+  await page.locator("#upload-demo-crop-image input[type=file]").setInputFiles(file);
+  const crop = page.getByRole("dialog");
+  await expect(crop.locator("canvas")).toBeVisible();
+  expect(submitted).toEqual(["/examples/upload/manual"]);
+  const cropped = page.waitForResponse("**/examples/upload/crop");
+  await crop.getByRole("button", { name: "OK" }).click();
+  expect((await cropped).ok()).toBe(true);
+  await expect(crop).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

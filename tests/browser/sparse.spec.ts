@@ -158,7 +158,7 @@ test("sparse paths, merge and logical projection preserve holes without moving i
 });
 
 async function open(page: Page) {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 async function submit(page: Page) {

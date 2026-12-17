@@ -47,7 +47,7 @@ function watch(page: Page): Health {
   return log;
 }
 async function navigate(page: Page, suffix = "") {
-  const response = await page.goto(`/components/radio?csp=strict${suffix}`);
+  const response = await page.goto(`/components/radio?csp=strict&fixtures=1${suffix}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -111,7 +111,7 @@ test("SSR retains label, native holder/input, raw wrapper checked state and Grou
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/radio?csp=strict");
+  await page.goto("/components/radio?csp=strict&fixtures=1");
   await expect(page.getByRole("heading", { name: "Radio 单选框", exact: true })).toHaveCount(1);
   await expect(wrapper(page, "radio-default")).toHaveJSProperty("tagName", "LABEL");
   await expect(holder(page, "radio-default")).toHaveJSProperty("tagName", "SPAN");

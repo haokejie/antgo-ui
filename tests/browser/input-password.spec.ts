@@ -428,7 +428,7 @@ test("Password cold SSR keeps its live value when the reflected password attribu
 test("Password normal demo integrates local visibility model, clear, disabled and Ref", async ({
   page,
 }) => {
-  await page.goto("/components/input?csp=strict");
+  await page.goto("/components/input?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const input = page.locator("#password72-default"),
     icon = page.locator("#password72-default-root [data-antgo-password-icon]");

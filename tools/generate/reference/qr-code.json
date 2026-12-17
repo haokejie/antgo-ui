@@ -1,0 +1,112 @@
+{
+  "Slug": "qr-code",
+  "Name": "QRCode",
+  "Package": "qrcode",
+  "Upstream": "qr-code",
+  "Description": "能够将文本转换生成二维码的组件，支持自定义配色和 Logo 配置。",
+  "When": "当需要将文本转换成为二维码时使用。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "base",
+      "Title": "基本使用",
+      "Description": "基本用法。"
+    },
+    {
+      "Key": "icon",
+      "Title": "带 Icon 的例子",
+      "Description": "带 Icon 的二维码。"
+    },
+    {
+      "Key": "status",
+      "Title": "不同的状态",
+      "Description": "可以通过 Status 的值控制二维码的状态，提供了 active、Expired、loading、Scanned 四个值。"
+    },
+    {
+      "Key": "customStatusRender",
+      "Title": "自定义状态渲染器",
+      "Description": "可以通过 StatusRender 的值控制二维码不同状态的渲染逻辑。"
+    },
+    {
+      "Key": "type",
+      "Title": "自定义渲染类型",
+      "Description": "通过设置 Type 自定义渲染结果，提供 canvas 和 svg 两个选项。"
+    },
+    {
+      "Key": "customSize",
+      "Title": "自定义尺寸",
+      "Description": "自定义尺寸。"
+    },
+    {
+      "Key": "customColor",
+      "Title": "自定义颜色",
+      "Description": "通过设置 Color 自定义二维码颜色，通过设置 BgColor 自定义背景颜色。"
+    },
+    {
+      "Key": "download",
+      "Title": "下载二维码",
+      "Description": "下载二维码的简单实现。"
+    },
+    {
+      "Key": "errorlevel",
+      "Title": "纠错比例",
+      "Description": "通过设置 ErrorLevel 调整不同的容错等级。"
+    },
+    {
+      "Key": "Popover",
+      "Title": "高级用法",
+      "Description": "带气泡卡片的例子。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置flex布局、内边距、背景色、边框、圆角和相对定位样式。"
+    },
+    {
+      "Name": "cover",
+      "Description": "遮罩层元素，设置绝对定位、层级、背景色和加载状态覆盖样式。"
+    }
+  ],
+  "Fields": {
+    "Value": "扫描后的文本。",
+    "Type": "渲染类型。",
+    "Size": "二维码大小。",
+    "MarginSize": "留白（安静区）大小（单位为模块数），0 表示无留白。",
+    "Icon": "二维码中图片的地址（目前只支持图片地址）。",
+    "IconSize": "二维码中图片的大小。",
+    "Color": "二维码颜色。",
+    "BgColor": "二维码背景颜色。",
+    "ErrorLevel": "二维码纠错等级。",
+    "BoostLevel": "如果启用，自动提升纠错等级，结果的纠错级别可能会高于指定的纠错级别。",
+    "Bordered": "是否有边框。",
+    "Status": "二维码状态。",
+    "StatusRender": "自定义状态渲染器。"
+  },
+  "Defaults": {
+    "Props.Type": "canvas",
+    "Props.Size": "160",
+    "Props.MarginSize": "0",
+    "Props.IconSize": "40",
+    "Props.Color": "#000",
+    "Props.BgColor": "transparent",
+    "Props.ErrorLevel": "M",
+    "Props.BoostLevel": "true",
+    "Props.Bordered": "true",
+    "Props.Status": "active"
+  },
+  "Tokens": {
+    "QRCodeCoverBackgroundColor": "二维码遮罩背景色"
+  },
+  "FAQ": [
+    {
+      "Question": "图标会影响扫码吗？",
+      "Answer": "图标会覆盖部分编码区域。控制图标尺寸并保留四周的留白，发布前用目标设备验证识别效果。"
+    }
+  ]
+}

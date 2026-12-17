@@ -39,7 +39,7 @@ function watch(page: Page): Health {
   return log;
 }
 async function navigate(page: Page, suffix = "") {
-  const response = await page.goto(`/components/alert?csp=strict${suffix}`);
+  const response = await page.goto(`/components/alert?csp=strict&fixtures=1${suffix}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -105,7 +105,7 @@ test("Alert SSR keeps a native div, seven semantic parts and a layout-free priva
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/components/alert?csp=strict");
+  await page.goto("/components/alert?csp=strict&fixtures=1");
   await expect(page.getByRole("heading", { name: "Alert 警告提示", exact: true })).toHaveCount(1);
   await expect(controller(page, "alert-close")).toHaveCSS("display", "contents");
   await expect(controller(page, "alert-close")).not.toHaveAttribute("role");

@@ -9,7 +9,7 @@ function health(page: Page) {
   return errors;
 }
 async function open(page: Page, query = "") {
-  const response = await page.goto(`/components/input?csp=strict${query}`);
+  const response = await page.goto(`/components/input?csp=strict&fixtures=1${query}`);
   expect(response?.status()).toBe(200);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }

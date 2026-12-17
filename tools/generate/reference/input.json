@@ -1,0 +1,229 @@
+{
+  "Slug": "input",
+  "Name": "Input",
+  "Package": "input",
+  "Upstream": "input",
+  "Description": "输入、编辑或搜索文本。",
+  "When": "用于收集表单中的文字信息。搜索、密码、多行文本和验证码输入都有对应的控件。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本使用",
+      "Description": "基本使用。"
+    },
+    {
+      "Key": "size",
+      "Title": "三种大小",
+      "Description": "对比大、中、小三种尺寸的输入框。"
+    },
+    {
+      "Key": "variant",
+      "Title": "形态变体",
+      "Description": "Input 形态变体，可选 outlined filled borderless underlined 四种形态。"
+    },
+    {
+      "Key": "compact-style",
+      "Title": "紧凑模式",
+      "Description": "使用 space.Compact 组合相邻的表单控件。"
+    },
+    {
+      "Key": "search-input",
+      "Title": "搜索框",
+      "Description": "带有搜索按钮的输入框。"
+    },
+    {
+      "Key": "search-input-loading",
+      "Title": "搜索框 loading",
+      "Description": "用于 OnSearch 的时候展示 Loading。"
+    },
+    {
+      "Key": "textarea",
+      "Title": "文本域",
+      "Description": "用于多行输入。"
+    },
+    {
+      "Key": "autosize-textarea",
+      "Title": "适应文本高度的文本域",
+      "Description": "AutoSize 属性适用于 TextArea 节点，并且只有高度会自动变化。另外 AutoSize 可以设定为一个对象，指定最小行数和最大行数。"
+    },
+    {
+      "Key": "otp",
+      "Title": "一次性密码框",
+      "Description": "一次性密码输入框。",
+      "Wide": true
+    },
+    {
+      "Key": "tooltip",
+      "Title": "输入时格式化展示",
+      "Description": "结合 Tooltip 组件，实现一个数值输入框，方便内容超长时的全量展现。"
+    },
+    {
+      "Key": "presuffix",
+      "Title": "前缀和后缀",
+      "Description": "在输入框中添加前缀和后缀图标。"
+    },
+    {
+      "Key": "password-input",
+      "Title": "密码框",
+      "Description": "密码框。"
+    },
+    {
+      "Key": "allowClear",
+      "Title": "带移除图标",
+      "Description": "带移除图标的输入框，点击图标删除所有内容。"
+    },
+    {
+      "Key": "show-count",
+      "Title": "带字数提示",
+      "Description": "展示字数提示。"
+    },
+    {
+      "Key": "advance-count",
+      "Title": "定制计数能力",
+      "Description": "在某些场景下，需要定制计数能力（例如 emoji 长度以 1 计算），可以通过 Count 属性来实现。在该模式下，通过 Count.Max 属性来超出原生 MaxLength 的限制。"
+    },
+    {
+      "Key": "status",
+      "Title": "自定义状态",
+      "Description": "使用 Status 为 Input 添加状态，可选 error 或者 warning。"
+    },
+    {
+      "Key": "focus",
+      "Title": "聚焦",
+      "Description": "聚焦额外配置属性。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含相对定位、行内块布局、宽度、最小宽度、内边距、颜色、字体、行高、圆角、过渡动画等输入框容器的基础样式。"
+    },
+    {
+      "Name": "prefix",
+      "Description": "前缀的包裹元素，包含前缀内容的布局和样式。"
+    },
+    {
+      "Name": "input",
+      "Description": "输入框元素，包含输入框的核心交互样式和文本输入相关的样式。"
+    },
+    {
+      "Name": "suffix",
+      "Description": "后缀的包裹元素，包含后缀内容的布局和样式。"
+    },
+    {
+      "Name": "clear",
+      "Description": "清除按钮元素，包含清除内容按钮的布局、显隐和交互样式。"
+    },
+    {
+      "Name": "count",
+      "Description": "文字计数元素，包含字符计数显示的字体和颜色样式。"
+    },
+    {
+      "Name": "separator",
+      "Description": "分隔符元素，设置OTP输入框之间的分隔符显示样式。"
+    },
+    {
+      "Name": "textarea",
+      "Description": "文本域元素，设置字体、行高、内边距、颜色、背景、边框、文本输入和多行文本展示样式。"
+    }
+  ],
+  "Fields": {
+    "Size": "输入框尺寸，省略时继承当前作用域的配置。",
+    "Status": "设置校验状态。",
+    "Value": "受控文本值。需要随输入更新时绑定模型或处理 OnChange。",
+    "DefaultValue": "默认值。",
+    "Length": "输入元素数量。",
+    "Disabled": "是否禁用。",
+    "Variant": "形态变体。",
+    "AutoComplete": "输入元素的 autocomplete 属性，例如 one-time-code 可用于 OTP 自动填充。",
+    "Type": "声明 input 类型，同原生 input 标签的 type 属性，见：MDN(请直接使用 Input.TextArea 代替 type=\"textarea\")。",
+    "Mask": "自定义展示，和 formatter 的区别是不会修改原始值。",
+    "Formatter": "格式化展示，留空字段会被 填充。",
+    "Separator": "分隔符，在指定索引的输入框后渲染分隔符。",
+    "OnInput": "输入值变化时触发的回调。",
+    "OnChange": "当输入框内容全部填充时触发回调。",
+    "VisibilityToggle": "是否显示切换按钮或者控制密码显隐。",
+    "IconRender": "自定义切换按钮。",
+    "OnPressEnter": "按下回车的回调。",
+    "Props.DefaultValue": "输入框默认内容。",
+    "Props.Disabled": "是否禁用状态，默认为 false。",
+    "Bordered": "是否有边框, 请使用 variant 替换。",
+    "AllowClear": "是否显示清除按钮。",
+    "ShowCount": "是否展示字数。",
+    "Count": "字符计数配置。",
+    "Props.Size": "控件大小。注：标准表单内的输入框大小限制为 medium。",
+    "MaxLength": "最大长度。",
+    "Prefix": "带有前缀图标的 input。",
+    "Suffix": "带有后缀图标的 input。",
+    "Props.OnChange": "输入框内容变化时的回调。",
+    "OnClear": "按下清除按钮的回调。",
+    "EnterButton": "是否有确认按钮，可设为按钮文字。该属性会与 addonAfter 冲突。",
+    "AddonAfter": "带标签的 input，设置后置标签，请使用 Space.Compact 替换。",
+    "SearchIcon": "自定义搜索图标。",
+    "Loading": "搜索 loading。",
+    "OnSearch": "点击搜索图标、清除图标，或按下回车键时的回调。",
+    "TextAreaProps.DefaultValue": "输入框默认内容。",
+    "TextAreaProps.Disabled": "是否禁用状态，默认为 false。",
+    "TextAreaProps.Size": "控件大小。注：标准表单内的输入框大小限制为 medium。",
+    "TextAreaProps.OnChange": "输入框内容变化时的回调。",
+    "AutoSize": "按内容自动调整文本框高度，可限制最少和最多行数。",
+    "OnVisibleChange": "显隐密码的回调。",
+    "Bind": "将文本值绑定到页面状态。",
+    "Placeholder": "输入框为空时显示的提示文字。"
+  },
+  "Defaults": {
+    "OTPProps.Size": "medium",
+    "OTPProps.Length": "6",
+    "OTPProps.Disabled": "false",
+    "OTPProps.Variant": "outlined",
+    "OTPProps.Type": "text",
+    "OTPProps.Mask": "false",
+    "PasswordProps.VisibilityToggle": "true",
+    "Props.Disabled": "false",
+    "Props.Variant": "outlined",
+    "Props.Bordered": "true",
+    "Props.AllowClear": "false",
+    "Props.ShowCount": "false",
+    "Props.Type": "text",
+    "SearchProps.EnterButton": "false",
+    "SearchProps.Loading": "false",
+    "TextAreaProps.Disabled": "false",
+    "TextAreaProps.Variant": "outlined",
+    "TextAreaProps.Bordered": "true",
+    "TextAreaProps.AllowClear": "false",
+    "TextAreaProps.ShowCount": "false",
+    "TextAreaProps.AutoSize": "false"
+  },
+  "Tokens": {
+    "activeBg": "输入框激活状态时背景颜色",
+    "activeBorderColor": "激活态边框色",
+    "activeShadow": "激活态阴影",
+    "addonBg": "前/后置标签背景色",
+    "errorActiveShadow": "错误状态时激活态阴影",
+    "hoverBg": "输入框hover状态时背景颜色",
+    "hoverBorderColor": "悬浮态边框色",
+    "inputFontSize": "字体大小",
+    "inputFontSizeLG": "大号字体大小",
+    "inputFontSizeSM": "小号字体大小",
+    "lineWidthFocus": "聚焦边框宽度",
+    "paddingBlock": "输入框纵向内边距",
+    "paddingBlockLG": "大号输入框纵向内边距",
+    "paddingBlockSM": "小号输入框纵向内边距",
+    "paddingInline": "输入框横向内边距",
+    "paddingInlineLG": "大号输入框横向内边距",
+    "paddingInlineSM": "小号输入框横向内边距",
+    "warningActiveShadow": "警告状态时激活态阴影"
+  },
+  "FAQ": [
+    {
+      "Question": "怎么让输入内容与其他控件同步？",
+      "Answer": "给输入框绑定状态，再让其他控件读取这份状态。只设置初始值不会建立后续的联动。"
+    }
+  ]
+}

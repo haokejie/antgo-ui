@@ -1,0 +1,96 @@
+{
+  "Slug": "popover",
+  "Name": "Popover",
+  "Package": "popover",
+  "Upstream": "popover",
+  "Description": "点击/鼠标移入元素，弹出气泡式的卡片浮层。",
+  "When": "当目标元素有进一步的描述和相关操作时，可以收纳到卡片中，根据用户的操作行为进行展现。和 Tooltip 的区别是，用户可以对浮层上的元素进行操作，因此它可以承载更复杂的内容，比如链接或按钮等。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法，浮层的大小由内容区域决定。"
+    },
+    {
+      "Key": "triggerType",
+      "Title": "三种触发方式",
+      "Description": "鼠标移入、聚集、点击。"
+    },
+    {
+      "Key": "placement",
+      "Title": "位置",
+      "Description": "位置有十二个方向。"
+    },
+    {
+      "Key": "arrow",
+      "Title": "箭头展示",
+      "Description": "通过 Arrow 属性隐藏箭头。"
+    },
+    {
+      "Key": "shift",
+      "Title": "贴边偏移",
+      "Description": "当 Popover 贴边时，自动偏移并且调整箭头位置。当超出过多时，则一同滚出屏幕。"
+    },
+    {
+      "Key": "control",
+      "Title": "从浮层内关闭",
+      "Description": "使用 Open 属性控制浮层显示。"
+    },
+    {
+      "Key": "hover-with-click",
+      "Title": "悬停点击弹出窗口",
+      "Description": "以下示例显示如何创建可悬停和单击的弹出窗口。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置绝对定位、层级、变换原点、箭头指向和弹层容器样式。"
+    },
+    {
+      "Name": "container",
+      "Description": "容器元素，设置背景色、内边距、圆角、阴影、边框和内容展示样式。"
+    },
+    {
+      "Name": "title",
+      "Description": "标题元素，设置标题文本样式和间距。"
+    },
+    {
+      "Name": "content",
+      "Description": "内容元素，设置内容文本样式和布局。"
+    },
+    {
+      "Name": "arrow",
+      "Description": "箭头元素，设置宽高、位置、颜色和边框样式。"
+    }
+  ],
+  "Fields": {
+    "Title": "卡片标题。",
+    "Content": "卡片内容。"
+  },
+  "Defaults": {},
+  "Tokens": {
+    "arrowOffsetHorizontal": "箭头的水平偏移量",
+    "arrowOffsetVertical": "箭头的垂直偏移量",
+    "arrowShadowWidth": "箭头阴影宽度",
+    "innerContentPadding": "内容区内边距",
+    "innerPadding": "内边距",
+    "titleBorderBottom": "标题下边框",
+    "titleMarginBottom": "标题下间距",
+    "titleMinWidth": "气泡卡片标题最小宽度",
+    "titlePadding": "标题内边距",
+    "zIndexPopup": "气泡卡片 z-index"
+  },
+  "FAQ": [
+    {
+      "Question": "和 Tooltip 有什么区别？",
+      "Answer": "Popover 可以承载标题、正文和操作。简短的文字说明使用 Tooltip 即可。"
+    }
+  ]
+}

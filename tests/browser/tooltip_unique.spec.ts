@@ -12,7 +12,7 @@ async function open(page: Page) {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  const response = await page.goto("/components/tooltip?csp=strict");
+  const response = await page.goto("/components/tooltip?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/Tooltip/);
   await expect(page.locator("h1")).toContainText("Tooltip");

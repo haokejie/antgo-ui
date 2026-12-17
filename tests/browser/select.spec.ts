@@ -97,7 +97,7 @@ async function open(page: Page, example?: "basic" | "multiple" | "content") {
     );
   });
   const response = await page.goto(
-    `/components/select?csp=strict${example ? `&example=${example}` : ""}`,
+    `/components/select?csp=strict&fixtures=1${example ? `&example=${example}` : ""}`,
   );
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");

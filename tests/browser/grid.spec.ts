@@ -6,7 +6,7 @@ async function open(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (e) => recordConsoleError(e, errors));
-  const response = await page.goto("/components/grid?csp=strict");
+  const response = await page.goto("/components/grid?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -36,7 +36,7 @@ test("Grid SSR keeps highest declared gutter and defers responsive alignment wit
     viewport: { width: 390, height: 844 },
   });
   const page = await context.newPage();
-  await page.goto("/components/grid?csp=strict");
+  await page.goto("/components/grid?csp=strict&fixtures=1");
   await expect(page.getByRole("heading", { name: "Grid 栅格", exact: true })).toHaveCount(1);
   await expect(page.locator("#grid-responsive-row")).toHaveCSS("margin-inline-start", "-24px");
   await expect(page.locator("#grid-responsive-a")).toHaveCSS("padding-inline-start", "24px");

@@ -12,7 +12,7 @@ async function open(page: Page, suffix = "") {
     if (/\/actions\/layout-(collapse|breakpoint)$/.test(request.url()))
       posts.push(request.postDataJSON() as Posted);
   });
-  const response = await page.goto(`/components/layout?csp=strict${suffix}`);
+  const response = await page.goto(`/components/layout?csp=strict&fixtures=1${suffix}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -152,7 +152,7 @@ test("SSR discovers direct and Fragment Siders but leaves opaque registration to
     if (has) await expect(root).toHaveClass(/ant-layout-has-sider/);
     else await expect(root).not.toHaveClass(/ant-layout-has-sider/);
   }
-  await page.goto("/components/layout?csp=strict");
+  await page.goto("/components/layout?csp=strict&fixtures=1");
   await expect(page.locator("header#layout-basic-header")).toHaveCount(1);
   await expect(page.locator("main#layout-basic-content")).toHaveCount(1);
   await expect(page.locator("footer#layout-basic-footer")).toHaveCount(1);

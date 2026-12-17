@@ -19,7 +19,7 @@ test("SSR initializes Item and nested List values while retaining explicit null 
   if (!baseURL) throw Error("missing QA base URL");
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
-  const response = await page.goto("/components/form");
+  const response = await page.goto("/components/form?fixtures=1");
   expect(response?.ok()).toBe(true);
   const data = JSON.parse((await page.locator("#antgo-config").textContent()) ?? "");
   expect(
@@ -50,7 +50,7 @@ test("new nested List defaults commit with the structure, preserve empty values 
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const demo = page.locator("#form-defaults"),
     rows = demo.locator("[data-default-key]");
@@ -162,7 +162,7 @@ test("Go and browser initialization agree on missing, null, zero, array and Spar
 test("ordinary Form initial values win and native or Ref reset remount controls locally", async ({
   page,
 }) => {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const name = page.locator("#defaults-local-name"),
     flag = page.locator("#defaults-local-flag"),
@@ -188,7 +188,7 @@ test("ordinary Form initial values win and native or Ref reset remount controls 
 test("explicit Item destroy unregisters its default and remount restores only that field", async ({
   page,
 }) => {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await page.locator("#defaults-local-name").fill("保留其他编辑");
   await page.locator("#defaults-local-missing").fill("字段编辑");
@@ -257,7 +257,7 @@ for (const device of [
       page.on("console", (m) => {
         if (m.type() === "error") errors.push(m.text());
       });
-      await page.goto("/components/form?csp=1");
+      await page.goto("/components/form?csp=1&fixtures=1");
       await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
       await expect(page).toHaveTitle("Form 表单 · AntGo UI");
       const add = page.locator("#defaults-add");

@@ -109,7 +109,7 @@ for (const width of [1440, 390]) {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => recordConsoleError(message, errors));
-    const response = await page.goto("/components/affix?csp=strict");
+    const response = await page.goto("/components/affix?csp=strict&fixtures=1");
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
     const top = page.frameLocator('iframe[title="自定义滚动容器与固定状态"]');

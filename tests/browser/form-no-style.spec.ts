@@ -2,7 +2,7 @@ import { expect, type Page, test } from "../../tools/web/testing";
 
 const parent = (page: Page) => page.locator("#contact-item");
 async function open(page: Page) {
-  await page.goto("/components/form?csp=1");
+  await page.goto("/components/form?csp=1&fixtures=1");
   await expect(page.locator('html[data-antgo-ready="true"]')).toHaveCount(1);
 }
 
@@ -140,7 +140,7 @@ test("an invalid NoStyle boundary fails before mounting through a layout fallbac
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.route("**/components/form", async (route) => {
+  await page.route("**/components/form?fixtures=1", async (route) => {
     const response = await route.fetch();
     const html = await response.text();
     await route.fulfill({
@@ -151,7 +151,7 @@ test("an invalid NoStyle boundary fails before mounting through a layout fallbac
       ),
     });
   });
-  await page.goto("/components/form");
+  await page.goto("/components/form?fixtures=1");
   await expect.poll(() => errors.join(" ")).toContain("NoStyle end marker");
   await expect(page.locator("html")).not.toHaveAttribute("data-antgo-ready", "true");
 });
@@ -159,7 +159,7 @@ test("an invalid NoStyle boundary fails before mounting through a layout fallbac
 test("crossing NoStyle ranges cannot mount or reach a partial reset", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.route("**/components/form", async (route) => {
+  await page.route("**/components/form?fixtures=1", async (route) => {
     const response = await route.fetch();
     const html = await response.text();
     const pattern = /data-antgo-form-item-end="([^"]+)"/g;
@@ -174,7 +174,7 @@ test("crossing NoStyle ranges cannot mount or reach a partial reset", async ({ p
     });
     await route.fulfill({ response, body });
   });
-  await page.goto("/components/form");
+  await page.goto("/components/form?fixtures=1");
   await expect.poll(() => errors.join(" ")).toContain("crossing NoStyle boundaries");
   await expect(page.locator("html")).not.toHaveAttribute("data-antgo-ready", "true");
 });

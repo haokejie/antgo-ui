@@ -9,7 +9,7 @@ async function open(page: Page) {
     const path = new URL(request.url()).pathname;
     if (path.startsWith("/actions/card-async-")) requests.push(`${request.method()} ${path}`);
   });
-  const response = await page.goto("/components/card?csp=strict");
+  const response = await page.goto("/components/card?csp=strict&fixtures=1");
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -224,7 +224,7 @@ test("Card caches a committed empty panel across tab changes and public remount"
 test("Card respects an initially filled panel and retries a failed load on reopening", async ({
   page,
 }) => {
-  await page.route("**/components/card?csp=strict", async (route) => {
+  await page.route("**/components/card?csp=strict&fixtures=1", async (route) => {
     const response = await route.fetch();
     const html = await response.text();
     const pattern = /(<div id="card-async-retain-slot"[^>]*>)<\/div>/;

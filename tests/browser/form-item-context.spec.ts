@@ -2,7 +2,7 @@ import { mkdir } from "node:fs/promises";
 import { expect, type Page, test } from "../../tools/web/testing";
 
 async function open(page: Page) {
-  await page.goto("/components/form?csp=strict");
+  await page.goto("/components/form?csp=strict&fixtures=1");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
 }
 async function change(page: Page, kind: "control" | "no-style", value: string) {

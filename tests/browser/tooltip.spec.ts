@@ -25,7 +25,7 @@ type Fixture = {
   computed: { count: number; partCount: number; cases: Vector[] };
   geometry: { cases: Vector[] };
 };
-const url = "/components/tooltip?csp=strict";
+const url = "/components/tooltip?csp=strict&fixtures=1";
 const node = (page: Page, id: string) => page.locator(`#${id}`);
 const content = (page: Page, owner: string) => node(page, `${owner}-content`);
 const popup = (page: Page, owner: string) => node(page, `${owner}-popup`);

@@ -1,0 +1,107 @@
+{
+  "Slug": "avatar",
+  "Name": "Avatar",
+  "Package": "avatar",
+  "Upstream": "avatar",
+  "Description": "用来代表用户或事物，支持图片、图标或字符展示。",
+  "When": "用于个人信息、成员列表和评论区，可显示照片、图标或姓名缩写。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "头像有三种尺寸，两种形状可选。"
+    },
+    {
+      "Key": "type",
+      "Title": "类型",
+      "Description": "支持三种类型：图片、Icon 以及字符，其中 Icon 和字符型可以自定义图标颜色及背景色。"
+    },
+    {
+      "Key": "dynamic",
+      "Title": "自动调整字符大小",
+      "Description": "对于字符型的头像，当字符串较长时，字体大小可以根据头像宽度自动调整。也可使用 Gap 来设置字符距离左右两侧边界单位像素。"
+    },
+    {
+      "Key": "badge",
+      "Title": "带徽标的头像",
+      "Description": "通常用于消息提示。"
+    },
+    {
+      "Key": "group",
+      "Title": "Avatar.Group",
+      "Description": "头像组合展现。"
+    },
+    {
+      "Key": "max-count",
+      "Title": "maxCount 包含溢出元素",
+      "Description": "使用 HOC 封装 Avatar.Group，添加 overflowInFinal 属性。开启后 Max.Count 表示总共显示的元素数量，会预留 1 个位置给溢出指示器。"
+    },
+    {
+      "Key": "responsive",
+      "Title": "响应式尺寸",
+      "Description": "头像大小可以根据屏幕大小自动调整。"
+    }
+  ],
+  "Fields": {
+    "Size": "设置头像的大小。",
+    "Shape": "指定头像的形状。",
+    "Max": "设置最多显示相关配置。",
+    "MaxCount": "已废弃，请使用 max={{ count: number }}。",
+    "MaxStyle": "头像组超出显示数量时，剩余人数标记的样式。",
+    "MaxPopoverPlacement": "已废弃，请使用 max={{ popover: PopoverProps }}。",
+    "MaxPopoverTrigger": "已废弃，请使用 max={{ popover: PopoverProps }}。",
+    "Src": "图片类头像的资源地址或者图片元素。",
+    "Gap": "字符类型距离左右两侧边界单位像素。",
+    "Icon": "设置头像的自定义图标。",
+    "SrcSet": "设置图片类头像响应式资源地址。",
+    "Alt": "图像无法显示时的替代文本。",
+    "CrossOrigin": "CORS 属性设置。",
+    "Draggable": "图片是否允许拖动。",
+    "OnError": "图片加载失败的事件，返回 false 会关闭组件默认的 fallback 行为。"
+  },
+  "Defaults": {
+    "GroupProps.Size": "medium",
+    "GroupProps.Shape": "circle",
+    "GroupProps.MaxPopoverPlacement": "top",
+    "GroupProps.MaxPopoverTrigger": "hover",
+    "Props.Shape": "circle",
+    "Props.Size": "medium",
+    "Props.Gap": "4",
+    "Props.Draggable": "true"
+  },
+  "Tokens": {
+    "containerSize": "头像尺寸",
+    "containerSizeLG": "大号头像尺寸",
+    "containerSizeSM": "小号头像尺寸",
+    "groupBorderColor": "头像组边框颜色",
+    "groupOverlapping": "头像组重叠宽度",
+    "groupSpace": "头像组间距",
+    "iconFontSize": "头像图标大小",
+    "iconFontSizeLG": "大号头像图标大小",
+    "iconFontSizeSM": "小号头像图标大小",
+    "textFontSize": "头像文字大小",
+    "textFontSizeLG": "大号头像文字大小",
+    "textFontSizeSM": "小号头像文字大小"
+  },
+  "FAQ": [
+    {
+      "Question": "图片加载失败时怎样保留可识别的信息？",
+      "Answer": "为头像准备文字或图标作为替代内容。只显示图片时也要提供能说明用户身份的替代文本。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "头像容器。"
+    },
+    {
+      "Name": "image",
+      "Description": "头像图片。"
+    },
+    {
+      "Name": "group",
+      "Description": "头像组。"
+    }
+  ]
+}
