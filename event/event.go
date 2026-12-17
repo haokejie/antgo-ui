@@ -300,6 +300,10 @@ func (e *Endpoint[E]) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, err.Error(), 500)
 			return
 		}
+		if operation.Type == "event.after" {
+			http.Error(w, "event: After requires a local Do binding", 500)
+			return
+		}
 		commands = append(commands, operation)
 	}
 	response := protocol.Response{Protocol: protocol.Version, Build: application.Build, Scope: envelope.Scope, Request: envelope.Request, Region: envelope.Region, Revision: envelope.Revision, Sequence: envelope.Sequence, Outcome: "ok", Operations: commands}

@@ -2,9 +2,9 @@ import type {
   ProgressConfig,
   ProgressParameters,
   SemanticState,
-  ValueBinding,
 } from "../../internal/browser/generated/protocol";
 import type { ComponentContext } from "../../internal/browser/runtime/lifecycle";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 
 export type ProgressParentFrame = {
   pending: boolean;
@@ -92,29 +92,41 @@ export function observeProgressParent(root: HTMLElement, update: () => void): ()
     release(root, current);
   };
 }
-function numeric(context: ComponentContext, binding: ValueBinding): number {
-  const source = context.models.source(binding);
-  if (
-    source.codec.kind !== "number" ||
-    source.codec.nullable === true ||
-    typeof source.value !== "number" ||
-    !Number.isFinite(source.value)
-  )
-    throw Error("progress: present finite number binding required");
-  return source.value;
-}
 export function readProgressParameters(
   root: HTMLElement,
   context: ComponentContext,
   config: ProgressConfig,
 ) {
   const parameters = { ...config.parameters };
-  if (config.binding) parameters.percent = numeric(context, config.binding);
+  if (config.binding) parameters.percent = readNumberBinding(context.models, config.binding);
   const percent = readProgressParent(root);
   if (percent !== undefined) parameters.percent = percent;
   if (config.successBinding) {
     parameters.hasSuccess = true;
-    parameters.successPercent = numeric(context, config.successBinding);
+    parameters.successPercent = readNumberBinding(context.models, config.successBinding);
+  }
+  if (config.stepCountBinding || config.stepGapBinding) {
+    if (parameters.type === "line" || parameters.stepsKind !== "object")
+      throw Error("progress: bound steps require a segmented circle or dashboard");
+    if (config.stepCountBinding)
+      parameters.stepsCount = readNumberBinding(context.models, config.stepCountBinding);
+    if (!Number.isSafeInteger(parameters.stepsCount) || parameters.stepsCount < 1)
+      throw Error("progress: bound steps require a positive integer");
+    if (config.stepGapBinding)
+      parameters.stepsGap = readNumberBinding(context.models, config.stepGapBinding);
+  }
+  if (config.gapDegreeBinding)
+    parameters.gapDegree = readNumberBinding(context.models, config.gapDegreeBinding);
+  if (config.gapPlacementBinding) {
+    const { value, codec } = context.models.source(config.gapPlacementBinding);
+    if (
+      codec.kind !== "string" ||
+      codec.nullable ||
+      typeof value !== "string" ||
+      !["", "top", "bottom", "left", "right", "start", "end"].includes(value)
+    )
+      throw Error("progress: invalid gap placement binding");
+    parameters.gapPlacement = value as ProgressParameters["gapPlacement"];
   }
   const parent = readProgressParentFrame(root, parameters);
   return { parameters: parent?.parameters ?? parameters, parent };

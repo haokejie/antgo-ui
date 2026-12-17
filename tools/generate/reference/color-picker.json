@@ -20,7 +20,7 @@
     {
       "Key": "controlled",
       "Title": "受控模式",
-      "Description": "通过 Value 和 OnChange 设置组件为受控模式，如果通过 OnChangeComplete 受控则会锁定展示颜色。"
+      "Description": "通过 Bind 绑定本地颜色。拖动第一个选择器时实时同步，拖动第二个时在松开后同步。"
     },
     {
       "Key": "line-gradient",
@@ -112,6 +112,7 @@
     "PanelRender": "自定义渲染面板。",
     "Size": "设置触发器大小。",
     "Trigger": "颜色选择器的触发模式。",
+    "RenderTrigger": "自定义触发器，转发属性后可通过 CSS 变量 --ant-color-picker-value 显示当前颜色。",
     "Placement": "弹出窗口的位置。",
     "Arrow": "配置弹出的箭头。",
     "DestroyOnHidden": "关闭后是否销毁弹窗。",

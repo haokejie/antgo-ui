@@ -238,7 +238,7 @@ func rules(ctx context.Context, p Props, s Step, d *config.TourConfig) (map[stri
 	}
 	return out, selected, nil
 }
-func gapOptions(p GapOptions) (map[string]any, error) {
+func gapOptions(ctx context.Context, p GapOptions) (map[string]any, error) {
 	x, y := 6.0, 6.0
 	switch v := p.Offset.(type) {
 	case nil:
@@ -260,7 +260,28 @@ func gapOptions(p GapOptions) (map[string]any, error) {
 	if p.Radius.IsNull() {
 		return nil, fmt.Errorf("tour: null gap radius")
 	}
-	return map[string]any{"offsetX": x, "offsetY": y, "radius": r}, nil
+	if p.Offset != nil && (p.BindOffsetX.IsSet() || p.BindOffsetY.IsSet()) || p.Radius.IsSet() && p.BindRadius.IsSet() {
+		return nil, fmt.Errorf("tour: bound gap values conflict with static declarations")
+	}
+	out := map[string]any{"offsetX": x, "offsetY": y, "radius": r}
+	for name, source := range map[string]state.Binding[float64]{"offsetX": p.BindOffsetX, "offsetY": p.BindOffsetY, "radius": p.BindRadius} {
+		if !source.IsSet() {
+			continue
+		}
+		value, _, binding, err := control.Resolve(control.WithoutField(ctx), option.Value[float64]{}, option.Value[float64]{}, source, 0)
+		if err != nil {
+			return nil, err
+		}
+		if err = control.ValidateNumberBinding(ctx, binding, "tour"); err != nil {
+			return nil, err
+		}
+		if math.Abs(value) > 9007199254740991 {
+			return nil, fmt.Errorf("tour: unsafe gap")
+		}
+		out[name] = value
+		out[name+"Binding"] = binding
+	}
+	return out, nil
 }
 
 func resolveValue[T any](ctx context.Context, value, initial option.Value[T], binding state.Binding[T], zero T) (T, bool, *protocol.ValueBinding, error) {

@@ -279,6 +279,8 @@ function read(root: HTMLElement, context: ComponentContext) {
   validatePreparedContent(root.content);
   validateDOMEvents(c.events);
   if (c.binding) context.models.read(c.binding, "boolean");
+  if (c.arrowWhen) context.models.condition(c.arrowWhen);
+  if (c.pointAtCenterWhen) context.models.condition(c.pointAtCenterWhen);
   if (c.titleBinding) context.models.read(c.titleBinding, "string");
   if (c.overlay) {
     for (const b of [c.overlay.titleBinding, c.overlay.contentBinding])
@@ -864,8 +866,12 @@ const mountMember: Mount = (root, context) =>
       else if (fragment) container.replaceChildren(fragment);
       titleSignature = signature;
       if (popup) prepareTooltipParentContent(root, container, popup);
-      context.mountOwned(container);
-      context.restoreTree(container, snapshots);
+      // Plain text (for example, a Slider value) has no components to mount.
+      // Mounting an empty tree would re-run every owner's afterMount on each move.
+      if (container.childElementCount) {
+        context.mountOwned(container);
+        context.restoreTree(container, snapshots);
+      }
       confirmation?.bind(popup);
     };
     const bindPopup = (node: HTMLElement) => {
@@ -979,14 +985,6 @@ const mountMember: Mount = (root, context) =>
       body.setAttribute("role", "tooltip");
       part(body, "container");
       node.replaceChildren();
-      if (p.showArrow && !p.unique) {
-        arrow = document.createElement("div");
-        part(arrow, "arrow");
-        const inner = document.createElement("span");
-        inner.className = `${p.prefix}-arrow-content`;
-        arrow.append(inner);
-        node.append(arrow);
-      }
       node.append(body);
       const parent = host();
       holder =
@@ -1035,6 +1033,8 @@ const mountMember: Mount = (root, context) =>
         throw error;
       }
     };
+    const showArrow = (p: typeof c) =>
+      p.arrowWhen ? context.models.condition(p.arrowWhen) : p.showArrow;
     const paint = () => {
       loadContent(c.contentSource, open && displayed() ? popup : undefined);
       for (const name of c.openClass.split(/\s+/).filter(Boolean))
@@ -1045,6 +1045,19 @@ const mountMember: Mount = (root, context) =>
       if (!popup || !container) return;
       const p = popupProps();
       const s = state();
+      if (!p.unique && showArrow(p)) {
+        if (!arrow) {
+          arrow = document.createElement("div");
+          part(arrow, "arrow");
+          const inner = document.createElement("span");
+          inner.className = `${p.prefix}-arrow-content`;
+          arrow.append(inner);
+          popup.prepend(arrow);
+        }
+      } else if (arrow) {
+        arrow.remove();
+        arrow = undefined;
+      }
       popup.dataset.antgoSemanticState = s.key;
       popup.dataset.antgoTooltipMotion =
         p.motionName === `${p.antPrefix}-${family(p) === "popover" ? "zoom-big" : "zoom-big-fast"}`
@@ -1157,10 +1170,10 @@ const mountMember: Mount = (root, context) =>
       if (!popup || (!displayed() && !phase)) return;
       const parameters = presentation ?? capturePresentation();
       const builtin = nativePlacements(
-        p.showArrow ? parameters.arrow : 0,
+        showArrow(p) ? parameters.arrow : 0,
         parameters.radius,
         parameters.margin,
-        p.pointAtCenter,
+        p.pointAtCenterWhen ? context.models.condition(p.pointAtCenterWhen) : p.pointAtCenter,
         p.adjust,
         p.overflow,
       );

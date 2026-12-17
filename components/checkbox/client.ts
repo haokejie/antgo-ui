@@ -25,6 +25,7 @@ function read(root: HTMLElement, context: ComponentContext) {
   if (config.binding && typeof context.models.read(config.binding, "boolean") !== "boolean")
     throw new Error("antgo: checkbox requires boolean model");
   if (config.disabledWhen) context.models.condition(config.disabledWhen);
+  if (config.indeterminateWhen) context.models.condition(config.indeterminateWhen);
   return { config, prefix, input, box, css: readAppearance(root, config) };
 }
 export const validate = (root: HTMLElement, context: ComponentContext): void => {
@@ -48,7 +49,11 @@ export const mount: Mount = (root, context) => {
       if (parent) value = parent.checked;
       else if (config.binding) value = context.models.read(config.binding, "boolean") as boolean;
       input.checked = value;
-      input.indeterminate = parent?.indeterminate ?? config.indeterminate;
+      input.indeterminate =
+        parent?.indeterminate ??
+        (config.indeterminateWhen
+          ? context.models.condition(config.indeterminateWhen)
+          : config.indeterminate);
       input.disabled =
         parent?.disabled ??
         (config.disabled ||

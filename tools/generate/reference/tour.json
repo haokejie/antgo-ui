@@ -99,6 +99,9 @@
     }
   ],
   "Fields": {
+    "BindRadius": "绑定高亮区域圆角半径，与 Radius 互斥。",
+    "BindOffsetX": "绑定高亮区域水平间距，与 Offset 互斥。",
+    "BindOffsetY": "绑定高亮区域垂直间距，与 Offset 互斥。",
     "Open": "打开引导。",
     "Current": "当前处于哪一步。",
     "Keyboard": "是否启用键盘快捷行为。",

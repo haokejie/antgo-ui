@@ -2,8 +2,6 @@ package treeselectdemo
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/checkbox"
@@ -13,8 +11,10 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"slices"
 	"strconv"
@@ -143,16 +143,17 @@ func TreeLine(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: placement
-func Placement(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(mux, app, "placement", "topLeft", []string{"topLeft", "topRight", "bottomLeft", "bottomRight"}, func(place string) templ.Component {
-		return treeselect.New(treeselect.Props[*string]{
-			Placement:             place,
-			Placeholder:           "Please select",
-			TreeData:              tree(),
-			PopupMatchSelectWidth: false,
-			PopupStyle:            semantic.Style{"min-width": "300px"},
-		})
-	})
+func Placement() templ.Component {
+	position := state.New("tree-select-placement", "topLeft")
+	var options []radio.GroupOption[string]
+	for _, label := range []string{"topLeft", "topRight", "bottomLeft", "bottomRight"} {
+		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
+	}
+	change := state.Update(position, expr.Get(expr.Values(), expr.Literal("value")))
+	return column(
+		radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Options: options, DefaultValue: option.Some(new("topLeft")), OnChange: event.Do[radio.GroupChange[string]](change)}),
+		treeselect.New(treeselect.Props[*string]{BindPlacement: state.Bind(position), Placeholder: "Please select", TreeData: tree(), PopupMatchSelectWidth: false, PopupStyle: semantic.Style{"min-width": "300px"}}),
+	)
 }
 
 // Demo: variant
@@ -174,21 +175,15 @@ func Status() templ.Component {
 }
 
 // Demo: maxCount
-func MaxCount(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func MaxCount() templ.Component {
 	items := []treeselect.Node{
 		node("parent1", "Parent 1", node("child1-1", "Child 1-1"), node("child1-2", "Child 1-2")),
 		node("parent2", "Parent 2", node("child2-1", "Child 2-1"), node("child2-2", "Child 2-2")),
 	}
-	change, err := updateRegion(mux, app, "tree-count", func(e treeselect.Change[[]string]) templ.Component {
-		var selected []string
-		if err := e.Value.Decode(&selected); err != nil {
-			return antgo.Text(err.Error())
-		}
-		return antgo.Text(fmt.Sprintf("%d / 3", len(selected)))
-	})
-	if err != nil {
-		return nil, err
-	}
+	label := state.New("tree-selected-count", "1 / 3")
+	value := expr.Get(expr.Values(), expr.Literal("value"))
+	count := expr.Get(expr.Get(value, expr.Literal("array")), expr.Literal("length"))
+	change := event.Do[treeselect.Change[[]string]](state.Update(label, expr.Call("concat", expr.String(count), expr.Literal(" / 3"))))
 	return treeselect.New(treeselect.Props[[]string]{
 		TreeData:      items,
 		TreeCheckable: true,
@@ -197,9 +192,9 @@ func MaxCount(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		DefaultValue:  option.Some([]string{"child1-1"}),
 		Placeholder:   "Please select",
 		Style:         width("100%"),
-		Suffix:        content.View(antgo.Region("tree-count", antgo.Text("1 / 3"))),
+		Suffix:        content.View(antgo.TextBind(state.Bind(label))),
 		OnChange:      change,
-	}), nil
+	})
 }
 
 // Demo: suffix
@@ -242,33 +237,6 @@ func StyleClass() templ.Component {
 
 func column(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "small"}, items...)
-}
-
-func choose(mux *http.ServeMux, app *antgo.App, name, current string, labels []string, render func(string) templ.Component) (templ.Component, error) {
-	id := "showcase-tree-select-" + name
-	var options []radio.GroupOption[string]
-	for _, label := range labels {
-		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
-	}
-	change, err := event.NewEndpoint[radio.GroupChange[string]]("/actions/"+id, func(_ context.Context, e radio.GroupChange[string]) (event.Result, error) {
-		if e.Value == nil || !slices.Contains(labels, *e.Value) {
-			return event.Result{}, errors.New("invalid option")
-		}
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(*e.Value))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return column(
-		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
-			Options:      options,
-			DefaultValue: option.Some(&current),
-			OnChange:     change.Binding(),
-		}),
-		antgo.Region(id, render(current)),
-	), nil
 }
 
 func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {

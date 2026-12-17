@@ -90,6 +90,7 @@
     "Fallback": "加载失败容错地址。",
     "Preview": "预览参数，为 false 时禁用。",
     "Progress": "图片加载时显示的进度，可自定义显示内容。",
+    "BindScaleStep": "绑定预览缩放步长。使用正数，滚轮、双击和工具栏操作会读取最新值。与 ScaleStep 互斥。",
     "ScaleStep": "1 + scaleStep 为缩放放大的每步倍数。",
     "MinScale": "最小缩放倍数。",
     "MaxScale": "最大缩放倍数。",

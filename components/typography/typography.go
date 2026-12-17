@@ -211,6 +211,9 @@ func makeComponent(kind string, raw BlockProps, level option.Value[float64], lin
 		if kind == "article" {
 			copyCfg, editCfg, ellCfg = nil, nil, nil
 		}
+		if ellCfg != nil && ellCfg.RowsBind.IsSet() && (kind == "text" || kind == "link") {
+			return fmt.Errorf("typography: RowsBind requires Paragraph or Title")
+		}
 		if kind == "text" && ellCfg != nil {
 			if ellCfg.Rows.IsSet() || ellCfg.Expandable != nil {
 				warnings = append(warnings, devwarning.Add(ctx, "Typography.Text", "usage", "`ellipsis` do not support `expandable` or `rows` props.", false)...)

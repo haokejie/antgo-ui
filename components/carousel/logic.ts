@@ -41,6 +41,7 @@ function projectSlides(c: CarouselConfig) {
     {
       ...defaultSettings,
       ...c.settings,
+      rtl: c.settings.rtl && !c.settings.vertical,
       variableWidth: !!c.settings.variableWidth && c.slides.length > 0,
       dots: c.dots,
       dotsClass: c.dotsClass,

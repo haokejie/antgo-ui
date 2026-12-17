@@ -12,6 +12,7 @@ import {
   lifecycle,
   type Mount,
 } from "../../internal/browser/runtime/lifecycle";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
 import { createPopupMotion } from "../../internal/browser/shared/css-motion";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
@@ -580,6 +581,8 @@ export const mount: Mount = (root, context) =>
         context.events.afterCommit(() => context.releaseContent(old));
     }
     function paint() {
+      if (c.stackBinding) c.stack = context.models.read(c.stackBinding, "boolean") as boolean;
+      if (c.thresholdBinding) c.threshold = readNumberBinding(context.models, c.thresholdBinding);
       const [, stackConfig] = nativeStack(c.stack ? { threshold: c.threshold } : false);
       const theme = scope();
       hash = styleHashClass(

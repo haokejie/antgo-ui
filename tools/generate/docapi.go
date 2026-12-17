@@ -26,7 +26,7 @@ var buttonSpec = apiSpec{
 	Package: "button",
 	Structs: []string{"Props", "LoadingConfig", "Click", "Semantic"},
 	Enums:   []string{"Type", "Size", "Shape", "Variant", "HTMLType", "IconPlacement"},
-	First:   []string{"Type", "Color", "Variant", "Size", "Shape", "Icon", "IconPlacement", "Loading", "Disabled", "DisabledWhen", "OnClick", "Danger", "Ghost", "Block", "HTMLType", "Href", "Target", "AutoInsertSpace", "HasContent"},
+	First:   []string{"Type", "Color", "Variant", "Size", "Shape", "Icon", "IconPlacement", "Loading", "LoadingWhen", "Disabled", "DisabledWhen", "OnClick", "Danger", "Ghost", "Block", "HTMLType", "Href", "Target", "AutoInsertSpace", "HasContent"},
 	Defaults: map[string]string{
 		"Props.Type": "default", "Props.Color": "default", "Props.Variant": "outlined",
 		"Props.Size": "middle", "Props.Shape": "default", "Props.IconPlacement": "start",

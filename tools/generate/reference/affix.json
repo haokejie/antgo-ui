@@ -24,6 +24,8 @@
     }
   ],
   "Fields": {
+    "BindOffsetTop": "绑定距顶部的像素偏移量，与 OffsetTop 互斥。",
+    "BindOffsetBottom": "绑定距底部的像素偏移量，与 OffsetBottom 互斥。",
     "OffsetTop": "距离窗口顶部达到指定偏移量后触发。",
     "OffsetBottom": "距离窗口底部达到指定偏移量后触发。",
     "Target": "设置 Affix 需要监听其滚动事件的元素，值为一个返回对应 DOM 元素的函数。",

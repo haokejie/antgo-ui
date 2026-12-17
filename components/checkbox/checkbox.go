@@ -44,6 +44,7 @@ type Props struct {
 	Disabled                   option.Value[bool]
 	DisabledWhen               state.Condition
 	Indeterminate              bool
+	IndeterminateWhen          state.Condition
 	SkipGroup                  bool
 	AutoFocus                  bool
 	OnChange                   event.Binding[Change]
@@ -73,7 +74,7 @@ func New(p Props, children ...templ.Component) templ.Component {
 			return err
 		}
 		if group, _ := ctx.Value(groupKey{}).(*renderGroup); group != nil && !props.SkipGroup {
-			if props.Checked.IsSet() || props.DefaultChecked.IsSet() || props.Bind.IsSet() || props.DisabledWhen.IsSet() || props.Key.IsSet() || props.PrefixCls != "" || props.Name != "" {
+			if props.Checked.IsSet() || props.DefaultChecked.IsSet() || props.Bind.IsSet() || props.DisabledWhen.IsSet() || props.IndeterminateWhen.IsSet() || props.Key.IsSet() || props.PrefixCls != "" || props.Name != "" {
 				return fmt.Errorf("checkbox: Group owns member value, configuration and checked state; use GroupOption for typed choices")
 			}
 			value, ok := props.Value.Get()
@@ -144,11 +145,21 @@ func New(p Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
+		if props.Indeterminate && props.IndeterminateWhen.IsSet() {
+			return fmt.Errorf("checkbox: Indeterminate and IndeterminateWhen are mutually exclusive")
+		}
+		indeterminate, initial, err := control.Condition(ctx, props.IndeterminateWhen)
+		if err != nil {
+			return err
+		}
+		if indeterminate != nil {
+			props.Indeterminate = initial
+		}
 		binding, err := control.Event(ctx, props.OnChange)
 		if err != nil {
 			return err
 		}
-		config := protocol.CheckboxConfig{Checked: checked, Controlled: controlled, Binding: model, Disabled: baseDisabled, DisabledWhen: condition, Indeterminate: props.Indeterminate, OnChange: binding}
+		config := protocol.CheckboxConfig{Checked: checked, Controlled: controlled, Binding: model, Disabled: baseDisabled, DisabledWhen: condition, Indeterminate: props.Indeterminate, IndeterminateWhen: indeterminate, OnChange: binding}
 		config.Events, err = props.listeners(ctx)
 		if err != nil {
 			return err

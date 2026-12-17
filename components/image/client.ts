@@ -30,7 +30,7 @@ import rules from "../../internal/schema/imagestyles/rules.json";
 import sharedLinks from "../../internal/schema/sharedlinkstyles/rules.json";
 import { registerGroup, registerImage } from "./group";
 import { prepareSSR, selected } from "./logic";
-import { createPreview } from "./preview";
+import { createPreview, scaleStep } from "./preview";
 
 function read(root: HTMLElement, context: ComponentContext) {
   const c = parseImageConfig(JSON.parse(root.dataset.antgoProps ?? "")),
@@ -70,6 +70,7 @@ function read(root: HTMLElement, context: ComponentContext) {
   for (const value of [c.src, c.fallback, c.previewSrc])
     if (value !== undefined) imageURL(value, true);
   for (const item of c.items) imageURL(item.src, true);
+  scaleStep(c, context);
   validatePreparedContent(bank.content);
   validateDOMEvents(c.events);
   prepareSSR({ id: root.id, config: c });

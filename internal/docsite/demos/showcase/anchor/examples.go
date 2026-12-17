@@ -1,7 +1,6 @@
 package anchordemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -14,7 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
+	"github.com/haokejie/antgo-ui/state"
 	"strconv"
 )
 
@@ -93,24 +92,17 @@ func CustomizeHighlight() templ.Component {
 }
 
 // Demo: onClick
-func OnClick(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	action, err := update(mux, app, "anchor-click", "anchor-clicked", func(e anchor.Click) templ.Component { return antgo.Text(e.Href) })
-	if err != nil {
-		return nil, err
-	}
-	return antgo.Group(
-		anchor.New(anchor.Props{Affix: false, Items: links(), ClickOptions: anchor.ClickOptions{PreventDefault: true}, OnClick: action}),
-		antgo.Region("anchor-clicked"),
-	), nil
+func OnClick() templ.Component {
+	href := state.New("anchor-clicked", "")
+	action := event.Do[anchor.Click](state.Update(href, expr.Get(expr.Values(), expr.Literal("href"))))
+	return antgo.Group(anchor.New(anchor.Props{Affix: false, Items: links(), ClickOptions: anchor.ClickOptions{PreventDefault: true}, OnClick: action}), antgo.TextBind(state.Bind(href)))
 }
 
 // Demo: onChange
-func OnChange(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	action, err := update(mux, app, "anchor-change", "anchor-active", func(href string) templ.Component { return antgo.Text(href) })
-	if err != nil {
-		return nil, err
-	}
-	return antgo.Group(anchor.New(anchor.Props{Affix: false, Items: links(), OnChange: action}), antgo.Region("anchor-active")), nil
+func OnChange() templ.Component {
+	active := state.New("anchor-active", "")
+	action := event.Do[string](state.Update(active, expr.Values()))
+	return antgo.Group(anchor.New(anchor.Props{Affix: false, Items: links(), OnChange: action}), antgo.TextBind(state.Bind(active)))
 }
 
 // Demo: style-class
@@ -134,19 +126,4 @@ func StyleClass() templ.Component {
 			},
 		},
 	)
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }

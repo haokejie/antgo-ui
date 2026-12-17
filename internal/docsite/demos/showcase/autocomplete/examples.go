@@ -1,96 +1,52 @@
 package autocompletedemo
 
 import (
-	"context"
-	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/autocomplete"
 	"github.com/haokejie/antgo-ui/components/flex"
 	"github.com/haokejie/antgo-ui/components/input"
-	"github.com/haokejie/antgo-ui/components/selectbox"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 	"strconv"
-	"strings"
 )
 
-func suggestions(mux *http.ServeMux, app *antgo.App, name string, p autocomplete.Props[string], search func(string) []autocomplete.SearchOption, custom ...templ.Component) (templ.Component, error) {
-	source, err := selectbox.NewOptionsSource("/queries/autocomplete-"+name, func(_ context.Context, e autocomplete.SearchChange) ([]autocomplete.SearchOption, error) {
-		if e.Search == "" {
-			return nil, nil
-		}
-		return search(e.Search), nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(source.Path(), app.EventHandler(source))
-	p.OptionsSource = source
-	return autocomplete.New(p, custom...), nil
+func repeatedOptions() expr.Expression {
+	text := expr.Value()
+	return expr.If(expr.Boolean(text), expr.Array(text, expr.Call("concat", text, text), expr.Call("concat", text, text, text)), expr.Array())
 }
-func repeat(text string) []autocomplete.SearchOption {
-	var items []autocomplete.SearchOption
-	for i := 1; i <= 3; i++ {
-		value := strings.Repeat(text, i)
-		items = append(items, autocomplete.SearchOption{Value: value, Label: value})
-	}
-	return items
-}
-func fields(mux *http.ServeMux, app *antgo.App, name string, props ...autocomplete.Props[string]) (templ.Component, error) {
+func fields(props ...autocomplete.Props[string]) templ.Component {
 	var items []templ.Component
-	for i, p := range props {
+	for _, p := range props {
 		p.Style = width("200px")
-		item, err := suggestions(mux, app, name+strconv.Itoa(i), p, repeat)
-		if err != nil {
-			return nil, err
-		}
-		items = append(items, item)
+		p.OptionsExpr = repeatedOptions()
+		items = append(items, autocomplete.New(p))
 	}
-	return stack(items...), nil
+	return stack(items...)
 }
 
 // Demo: basic
-func Basic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return fields(
-		mux,
-		app,
-		"basic",
-		autocomplete.Props[string]{Placeholder: "input here"},
-		autocomplete.Props[string]{Placeholder: "control mode", Bind: state.Bind(state.New("autocomplete-controlled", ""))},
-	)
+func Basic() templ.Component {
+	return fields(autocomplete.Props[string]{Placeholder: "input here"}, autocomplete.Props[string]{Placeholder: "control mode", Bind: state.Bind(state.New("autocomplete-controlled", ""))})
 }
 
 // Demo: options
-func Options(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return suggestions(mux, app, "email", autocomplete.Props[string]{Placeholder: "input here", Style: width("200px")}, func(text string) []autocomplete.SearchOption {
-		if strings.Contains(text, "@") {
-			return nil
-		}
-		var results []autocomplete.SearchOption
-		for _, domain := range []string{"gmail.com", "163.com", "qq.com"} {
-			address := text + "@" + domain
-			results = append(results, autocomplete.SearchOption{Value: address, Label: address})
-		}
-		return results
-	})
+func Options() templ.Component {
+	text := expr.Value()
+	domains := expr.Literal([]string{"gmail.com", "163.com", "qq.com"})
+	suggest := expr.Call("and", expr.Boolean(text), expr.Call("not", expr.Call("includes", text, expr.Literal("@"))))
+	emails := expr.Map(domains, expr.Call("concat", text, expr.Literal("@"), expr.Item()))
+	return autocomplete.New(autocomplete.Props[string]{Placeholder: "input here", Style: width("200px"), OptionsExpr: expr.If(suggest, emails, expr.Array())})
 }
 
 // Demo: custom
-func Custom(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return suggestions(
-		mux,
-		app,
-		"custom",
-		autocomplete.Props[string]{Style: width("200px")},
-		repeat,
-		input.TextArea(input.TextAreaProps{Placeholder: "input here", Style: semantic.Style{"height": "50px"}}),
-	)
+func Custom() templ.Component {
+	return autocomplete.New(autocomplete.Props[string]{Style: width("200px"), OptionsExpr: repeatedOptions()},
+		input.TextArea(input.TextAreaProps{Placeholder: "input here", Style: semantic.Style{"height": "50px"}}))
 }
 
 // Demo: non-case-sensitive
@@ -138,31 +94,24 @@ func CertainCategory() templ.Component {
 }
 
 // Demo: uncertain-category
-func UncertainCategory(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return suggestions(mux, app, "categories", autocomplete.Props[string]{Style: width("300px"), PopupMatchSelectWidth: 500}, func(text string) []autocomplete.SearchOption {
-		var items []autocomplete.SearchOption
-		for i := range 5 {
-			category := text + strconv.Itoa(i)
-			items = append(
-				items,
-				autocomplete.SearchOption{Value: category, Label: fmt.Sprintf("%s in %s · %d results", text, category, 100+i*17)},
-			)
-		}
-		return items
-	}, input.New(input.Props{Placeholder: "input here", Size: "large", Suffix: content.View(searchIcon())}))
+func UncertainCategory() templ.Component {
+	text := expr.Value()
+	category := expr.Call("concat", text, expr.String(expr.Index()))
+	suggestions := expr.Map(expr.Literal([]string{"100", "117", "134", "151", "168"}), expr.Object(map[string]expr.Expression{
+		"value": category, "label": expr.Call("concat", text, expr.Literal(" in "), category, expr.Literal(" · "), expr.Item(), expr.Literal(" results")),
+	}))
+	return autocomplete.New(autocomplete.Props[string]{Style: width("300px"), PopupMatchSelectWidth: 500, OptionsExpr: expr.If(expr.Boolean(text), suggestions, expr.Array())},
+		input.New(input.Props{Placeholder: "input here", Size: "large", Suffix: content.View(searchIcon())}))
 }
 
 // Demo: status
-func Status(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return fields(mux, app, "status", autocomplete.Props[string]{Status: "error"}, autocomplete.Props[string]{Status: "warning"})
+func Status() templ.Component {
+	return fields(autocomplete.Props[string]{Status: "error"}, autocomplete.Props[string]{Status: "warning"})
 }
 
 // Demo: variant
-func Variant(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Variant() templ.Component {
 	return fields(
-		mux,
-		app,
-		"variant",
 		autocomplete.Props[string]{Placeholder: "Outlined"},
 		autocomplete.Props[string]{Variant: config.Filled, Placeholder: "Filled"},
 		autocomplete.Props[string]{Variant: config.Borderless, Placeholder: "Borderless"},
@@ -171,11 +120,8 @@ func Variant(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: allowClear
-func AllowClear(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func AllowClear() templ.Component {
 	return fields(
-		mux,
-		app,
-		"clear",
 		autocomplete.Props[string]{Placeholder: "UnClearable", AllowClear: false},
 		autocomplete.Props[string]{
 			Placeholder: "Customized clear icon",

@@ -45,7 +45,7 @@
     {
       "Key": "dashboard",
       "Title": "仪表盘",
-      "Description": "通过设置 Type=dashboard，可以很方便地实现仪表盘样式的进度条。"
+      "Description": "使用 BindGapDegree 和 BindGapPlacement 在浏览器中调整仪表盘的缺口角度与位置。"
     },
     {
       "Key": "segment",
@@ -120,6 +120,10 @@
     "StrokeColor": "进度条的色彩。",
     "RailColor": "未完成的分段的颜色。",
     "TrailColor": "未完成的分段的颜色。已废弃，请使用 railColor。",
+    "BindGapDegree": "绑定进度圈或仪表盘的缺口角度。与 GapDegree 互斥。",
+    "BindGapPlacement": "绑定进度圈或仪表盘的缺口位置。与 GapPlacement、GapPosition 互斥。",
+    "BindStepCount": "绑定进度圈或仪表盘的分段数，使用正整数。与静态段数互斥。",
+    "BindStepGap": "绑定进度圈或仪表盘的段间距。需指定正整数段数，与 StepOptions.Gap 互斥。",
     "GapDegree": "仪表盘进度条缺口角度，可取值 0 ~ 295。",
     "GapPlacement": "仪表盘进度条缺口位置。",
     "GapPosition": "仪表盘进度条缺口位置，请使用 gapPlacement 替换。",

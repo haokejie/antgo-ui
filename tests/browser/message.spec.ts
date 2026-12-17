@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { expect, type Page, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { createComponentAudit } from "./fixtures/component-audit";
 import { feedbackClicks } from "./fixtures/feedback-origin";
 import { messageNativeFactory } from "./fixtures/message-native";
@@ -376,4 +377,32 @@ test("Message Go Input and Renderer retain keyed drafts through Provider and Reg
     );
     await closeOracle(oracle, run);
   }
+});
+
+test("Showcase Message changes its stack and threshold without replacing open notices", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/message?example=message-demo-stack");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const trigger = page.getByRole("button", { name: "Show Message" });
+  for (let i = 0; i < 4; i++) await trigger.click();
+  const list = page.locator(".ant-message-stack");
+  await expect(list).toBeVisible();
+  await expect(list).not.toHaveClass(/ant-message-stack-expanded/);
+  const notices = page.locator(".ant-message-notice");
+  await expect(notices).toHaveCount(4);
+  const first = await notices.first().elementHandle();
+  await page.getByRole("slider").press("ArrowRight");
+  await expect(list).toHaveClass(/ant-message-stack-expanded/);
+  await page.getByRole("switch").click();
+  await expect(list).toHaveCount(0);
+  await expect(notices).toHaveCount(4);
+  expect(await first?.evaluate((n) => n.isConnected)).toBe(true);
+  await page.getByRole("button", { name: "Destroy all" }).click();
+  await expect(notices).toHaveCount(0);
+  expect(posts).toEqual([]);
+  await healthy();
 });

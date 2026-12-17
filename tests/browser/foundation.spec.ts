@@ -152,11 +152,14 @@ test("Button examples expose their Go source and keep interactive previews worki
     );
   }
   const position = gallery.locator("#button-demo-icon-placement");
-  const search = position.locator(".demo-stage button").filter({ hasText: "Search" }).first();
+  const search = position
+    .locator(".demo-stage button:visible")
+    .filter({ hasText: "Search" })
+    .first();
   await expect(search).toHaveClass(/ant-btn-icon-end/);
   await position.getByText("start", { exact: true }).click();
   await expect(search).not.toHaveClass(/ant-btn-icon-end/);
-  const loading = gallery.locator("#button-demo-loading [data-antgo-region]");
+  const loading = gallery.locator("#button-demo-loading .button-loading-tasks");
   await loading.locator("button:visible").last().click();
   await expect(loading.locator('[aria-busy="true"]:visible')).toHaveCount(2);
   await expect(loading.locator('[aria-busy="true"]:visible')).toHaveCount(0);

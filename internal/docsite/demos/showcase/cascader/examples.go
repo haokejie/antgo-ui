@@ -2,7 +2,6 @@ package cascaderdemo
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -17,11 +16,11 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"net/http"
-	"slices"
 	"strconv"
 	"strings"
 )
@@ -277,10 +276,17 @@ func CustomDropdown() templ.Component {
 }
 
 // Demo: placement
-func Placement(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(mux, app, "placement", "topLeft", []string{"topLeft", "topRight", "bottomLeft", "bottomRight"}, func(place string) templ.Component {
-		return cascader.New[string](cascader.Props[string]{Placement: place, Placeholder: "Please select", Options: locations()})
-	})
+func Placement() templ.Component {
+	position := state.New("cascader-placement", "topLeft")
+	var options []radio.GroupOption[string]
+	for _, label := range []string{"topLeft", "topRight", "bottomLeft", "bottomRight"} {
+		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
+	}
+	change := state.Update(position, expr.Get(expr.Values(), expr.Literal("value")))
+	return column(
+		radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Options: options, DefaultValue: option.Some(new("topLeft")), OnChange: event.Do[radio.GroupChange[string]](change)}),
+		cascader.New[string](cascader.Props[string]{BindPlacement: state.Bind(position), Placeholder: "Please select", Options: locations()}),
+	)
 }
 
 // Demo: variant
@@ -351,33 +357,6 @@ func column(items ...templ.Component) templ.Component {
 
 func row(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Gap: "small", Wrap: true, Align: "center"}, items...)
-}
-
-func choose(mux *http.ServeMux, app *antgo.App, name, current string, labels []string, render func(string) templ.Component) (templ.Component, error) {
-	id := "showcase-cascader-" + name
-	var options []radio.GroupOption[string]
-	for _, label := range labels {
-		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
-	}
-	change, err := event.NewEndpoint[radio.GroupChange[string]]("/actions/"+id, func(_ context.Context, e radio.GroupChange[string]) (event.Result, error) {
-		if e.Value == nil || !slices.Contains(labels, *e.Value) {
-			return event.Result{}, errors.New("invalid option")
-		}
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(*e.Value))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return column(
-		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
-			Options:      options,
-			DefaultValue: option.Some(&current),
-			OnChange:     change.Binding(),
-		}),
-		antgo.Region(id, render(current)),
-	), nil
 }
 
 func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {

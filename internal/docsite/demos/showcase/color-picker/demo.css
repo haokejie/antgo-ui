@@ -17,3 +17,14 @@
 .color-demo-disclosure.ant-color-picker-trigger-active [data-antgo-colorpicker-trigger-text]::before {
   transform: rotate(225deg);
 }
+
+.color-demo-open {
+  background: var(--ant-color-picker-value, #1677ff);
+  color: #fff;
+  height: var(--ant-control-height);
+  padding-inline: 15px;
+  border: 0;
+  border-radius: var(--ant-border-radius);
+  font: inherit;
+  cursor: pointer;
+}

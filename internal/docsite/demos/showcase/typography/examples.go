@@ -287,8 +287,8 @@ func Copyable(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: ellipsis
-func Ellipsis(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "typography-ellipsis"
+func Ellipsis() templ.Component {
+	enabled := state.New("typography-ellipsis", true)
 	const sentence = "Ant Design, a design language for background applications, is refined by Ant UED Team. "
 	show := func(enabled bool) templ.Component {
 		p := typography.ParagraphProps{Props: typography.Props{Content: content.Text(strings.Repeat(sentence, 6))}, Ellipsis: enabled}
@@ -306,46 +306,36 @@ func Ellipsis(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		t.Code = true
 		return antgo.Group(first, second, third, typography.Text(t))
 	}
-	toggle, err := update(mux, app, id, id, func(e switcher.Change) templ.Component { return show(e.Checked) })
-	if err != nil {
-		return nil, err
-	}
 	return antgo.Group(
-		switcher.New(switcher.Props{DefaultChecked: option.Some(true), OnChange: toggle}),
-		antgo.Region(id, show(true)),
-	), nil
+		switcher.New(switcher.Props{Bind: state.Bind(enabled)}),
+		antgo.ShowWhen(state.Truth(enabled), show(true)), antgo.ShowWhen(state.Not(enabled), show(false)))
 }
 
 // Demo: ellipsis-controlled
-func EllipsisControlled(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func EllipsisControlled() templ.Component {
 	const id = "typography-rows"
 	expanded := state.New("typography-expanded", false)
-	show := func(rows float64) templ.Component {
-		return typography.Paragraph(typography.ParagraphProps{
-			Props:    typography.Props{Content: content.Text(strings.Repeat("Ant Design ", 100))},
-			Copyable: true,
-			Ellipsis: typography.EllipsisConfig{Rows: option.Some(rows), Expandable: "collapsible", ExpandedBind: state.Bind(expanded)},
-		})
-	}
-	change, err := update(mux, app, id, id, func(e slider.Change[float64]) templ.Component { return show(e.Value) })
-	if err != nil {
-		return nil, err
-	}
+	rows := state.Bind(state.New(id, 2.0))
+	paragraph := typography.Paragraph(typography.ParagraphProps{
+		Props:    typography.Props{Content: content.Text(strings.Repeat("Ant Design ", 100))},
+		Copyable: true,
+		Ellipsis: typography.EllipsisConfig{RowsBind: rows, Expandable: "collapsible", ExpandedBind: state.Bind(expanded)},
+	})
 	return flex.New(
 		flex.Props{Orientation: flex.Vertical, Gap: 16},
 		flex.New(
 			flex.Props{Gap: 16, Align: "center"},
 			switcher.New(switcher.Props{Bind: state.Bind(expanded)}),
 			slider.New(slider.Props[float64]{
-				Min:          option.Some(1.0),
-				Max:          option.Some(20.0),
-				DefaultValue: option.Some(2.0),
-				OnChange:     change,
-				Style:        semantic.Style{"flex": "auto"},
+				Min:  option.Some(1.0),
+				Max:  option.Some(20.0),
+				Bind: rows, AriaLabelForHandle: "Rows",
+
+				Style: semantic.Style{"flex": "auto"},
 			}),
 		),
-		antgo.Region(id, show(2)),
-	), nil
+		paragraph,
+	)
 }
 
 // Demo: ellipsis-middle
@@ -358,24 +348,19 @@ func EllipsisMiddle() templ.Component {
 }
 
 // Demo: suffix
-func Suffix(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Suffix() templ.Component {
 	const id = "typography-suffix"
 	const article = "To be, or not to be, that is the question: Whether it is nobler in the mind to suffer. The slings and arrows of outrageous fortune Or to take arms against a sea of troubles, And by opposing end them? To die: to sleep; No more; and by a sleep to say we end The heart-ache and the thousand natural shocks That flesh is heir to, 'tis a consummation Devoutly to be wish'd. To die, to sleep To sleep- perchance to dream: ay, there's the rub! For in that sleep of death what dreams may come When we have shuffled off this mortal coil, Must give us pause. There 's the respect That makes calamity of so long life"
-	show := func(rows float64) templ.Component {
-		return typography.Paragraph(typography.ParagraphProps{
-			Props:    typography.Props{Content: content.Text(article)},
-			Title:    option.Some(article + "--William Shakespeare"),
-			Ellipsis: typography.EllipsisConfig{Rows: option.Some(rows), Expandable: true, Suffix: option.Some("--William Shakespeare")},
-		})
-	}
-	change, err := update(mux, app, id, id, func(e slider.Change[float64]) templ.Component { return show(e.Value) })
-	if err != nil {
-		return nil, err
-	}
+	rows := state.Bind(state.New(id, 1.0))
+	paragraph := typography.Paragraph(typography.ParagraphProps{
+		Props:    typography.Props{Content: content.Text(article)},
+		Title:    option.Some(article + "--William Shakespeare"),
+		Ellipsis: typography.EllipsisConfig{RowsBind: rows, Expandable: true, Suffix: option.Some("--William Shakespeare")},
+	})
 	return antgo.Group(
-		slider.New(slider.Props[float64]{Min: option.Some(1.0), Max: option.Some(10.0), DefaultValue: option.Some(1.0), OnChange: change}),
-		antgo.Region(id, show(1)),
-	), nil
+		slider.New(slider.Props[float64]{Min: option.Some(1.0), Max: option.Some(10.0), Bind: rows, AriaLabelForHandle: "Suffix rows"}),
+		paragraph,
+	)
 }
 
 // Demo: table

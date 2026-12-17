@@ -10,6 +10,8 @@ const feedbackSuppressed = (root: HTMLElement): boolean => feedbackProxy(root) !
 const statusOnly = (root: HTMLElement): boolean =>
   root.hasAttribute("data-antgo-colorpicker-trigger");
 function feedbackSelector(root: HTMLElement): string {
+  if (root.dataset.antgoComponent === "inputnumber")
+    return ":scope > [data-antgo-semantic-part=suffix] > [data-antgo-part=form-feedback]";
   if (root.dataset.antgoComponent === "datepicker")
     return ":scope > [data-antgo-part=datepicker-input-holder] > [data-antgo-part=datepicker-suffix] > [data-antgo-part=form-feedback]";
   if (root.dataset.antgoComponent === "mentions")

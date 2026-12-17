@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"time"
 )
@@ -117,7 +118,7 @@ func Shift() templ.Component {
 }
 
 // Demo: dynamic-trigger
-func DynamicTrigger(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func DynamicTrigger() templ.Component {
 	const id = "popconfirm-condition"
 	show := func(direct bool) templ.Component {
 		action := message.Success("Next step.")
@@ -129,19 +130,16 @@ func DynamicTrigger(mux *http.ServeMux, app *antgo.App) (templ.Component, error)
 		p.OnCancel = event.Do[popconfirm.Cancel](message.Info("Click on cancel."))
 		return popconfirm.New(p, button.New(button.Props{Danger: true}, antgo.Text("Delete a task")))
 	}
-	toggle, err := update(mux, app, id, id, func(e switcher.Change) templ.Component { return show(e.Checked) })
-	if err != nil {
-		return nil, err
-	}
+	direct := state.New(id, true)
 	return flex.New(
 		flex.Props{Orientation: flex.Vertical, Gap: "medium", Align: "start"},
-		antgo.Region(id, show(true)),
+		antgo.ShowWhen(state.Truth(direct), show(true)), antgo.ShowWhen(state.Not(direct), show(false)),
 		flex.New(
 			flex.Props{Gap: "small"},
 			antgo.Text("Whether directly execute"),
-			switcher.New(switcher.Props{DefaultChecked: option.Some(true), OnChange: toggle}),
+			switcher.New(switcher.Props{Bind: state.Bind(direct)}),
 		),
-	), nil
+	)
 }
 
 func confirmAfter(mux *http.ServeMux, app *antgo.App, id, label string, delay time.Duration) (templ.Component, error) {
@@ -197,19 +195,4 @@ func StyleClass() templ.Component {
 		first,
 		popconfirm.New(p, button.New(button.Props{Type: button.Primary}, antgo.Text("Function Style"))),
 	)
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }

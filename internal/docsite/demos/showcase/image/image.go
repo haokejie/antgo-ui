@@ -1,7 +1,6 @@
 package imagedemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -11,15 +10,13 @@ import (
 	"github.com/haokejie/antgo-ui/components/image"
 	"github.com/haokejie/antgo-ui/components/inputnumber"
 	"github.com/haokejie/antgo-ui/components/modal"
-	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
-	"strconv"
 	"time"
 )
 
@@ -33,67 +30,36 @@ func Basic() templ.Component {
 }
 
 // Demo: placeholder
-func Placeholder(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "image-generation"
-	var start event.Binding[button.Click]
-	generate := func(loading bool) templ.Component {
-		return button.New(button.Props{Type: button.Primary, Disabled: option.Some(loading), OnClick: start}, antgo.Text("Generate"))
-	}
-	frame := func(percent float64) templ.Component {
-		return image.New(image.Props{
-			Width:  200,
-			Height: 200,
+func Placeholder() templ.Component {
+	percent := state.New("image-generation", 0)
+	busy := state.New("image-generating", false)
+	var frames []templ.Component
+	actions := []event.Action{state.Set(percent, 0), state.Set(busy, true)}
+	for n := 0; n < 100; n += 20 {
+		frame := image.New(image.Props{
+			Width: 200, Height: 200,
 			Placeholder: image.Placeholder{Progress: &image.Progress{
-				Percent: option.Some(percent),
+				Percent: option.Some(float64(n)),
 				Render: func(info image.ProgressInfo) content.Node {
-					return content.View(stack(info.Origin.Component(), antgo.Text(fmt.Sprintf("Generating %.0f%%", percent))))
+					return content.View(stack(info.Origin.Component(), antgo.Text(fmt.Sprintf("Generating %d%%", n))))
 				},
 			}},
 		})
-	}
-	var next event.Binding[struct{}]
-	step := func(percent int, done event.Binding[struct{}]) templ.Component {
-		timer := statistic.Timer(statistic.TimerProps{
-			Props:    statistic.Props{Value: time.Now().Add(300 * time.Millisecond).UnixMilli(), Style: semantic.Style{"display": "none"}},
-			Type:     statistic.CountDown,
-			OnFinish: done,
-		})
-		return stack(frame(float64(percent)), generate(true), timer)
-	}
-	for percent := 100; percent > 0; percent -= 20 {
-		done := next
-		tick, err := event.NewEndpoint[struct{}](
-			"/actions/image/generate/"+strconv.Itoa(percent),
-			func(context.Context, struct{}) (event.Result, error) {
-				var preview templ.Component
-				if percent == 100 {
-					preview = stack(
-						image.New(image.Props{Src: photo, Width: 200, Height: 200, Style: semantic.Style{"object-fit": "cover"}}),
-						generate(false),
-					)
-				} else {
-					preview = step(percent, done)
-				}
-				return event.Result{Fragments: []event.Fragment{event.Replace(id, preview)}}, nil
-			},
-			event.WithRegions(id),
-		)
-		if err != nil {
-			return nil, err
+		frames = append(frames, antgo.ShowWhen(state.Is(percent, n), frame))
+		if n > 0 {
+			actions = append(actions, event.After(time.Duration(n/20)*300*time.Millisecond, state.Set(percent, n)))
 		}
-		mux.Handle(tick.Path(), app.EventHandler(tick))
-		next = tick.Binding()
 	}
-	click, err := update(mux, app, id, func(button.Click) templ.Component { return step(0, next) })
-	if err != nil {
-		return nil, err
-	}
-	start = click
+	actions = append(actions, event.After(1500*time.Millisecond, state.Set(percent, 100), state.Set(busy, false)))
+	photoPreview := image.New(image.Props{Src: photo, Width: 200, Height: 200, Style: semantic.Style{"object-fit": "cover"}})
+	generate := button.New(button.Props{
+		Type: button.Primary, DisabledWhen: state.Truth(busy), OnClick: event.Do[button.Click](actions...),
+	}, antgo.Text("Generate"))
 	return row(
 		image.New(image.Props{Width: 200, Height: 200, Placeholder: image.Placeholder{Progress: &image.Progress{}}}),
 		image.New(image.Props{Width: 200, Height: 200, Placeholder: image.Placeholder{Progress: &image.Progress{Percent: option.Some(65.0)}}}),
-		antgo.Region(id, stack(frame(0), generate(false))),
-	), nil
+		stack(antgo.Group(frames...), antgo.ShowWhen(state.Is(percent, 100), photoPreview), generate),
+	)
 }
 
 // Demo: fallback
@@ -138,43 +104,28 @@ func PreviewSrc() templ.Component {
 }
 
 // Demo: controlled-preview
-func ControlledPreview(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "image-scale"
+func ControlledPreview() templ.Component {
 	open := state.New("image-controlled-open", false)
-	preview := func(step float64) templ.Component {
-		return image.New(image.Props{
-			Src:     photo,
-			Alt:     option.Some("basic image"),
-			Width:   200,
-			Style:   semantic.Style{"display": "none"},
-			Preview: image.Preview{Bind: state.Bind(open), ScaleStep: option.Some(step)},
-		})
-	}
-	change, err := update(
-		mux,
-		app,
-		id,
-		func(e inputnumber.Change[*float64]) templ.Component {
-			if e.Value == nil {
-				return templ.NopComponent
-			}
-			return preview(max(0.1, min(5, *e.Value)))
-		},
-	)
-	if err != nil {
-		return nil, err
-	}
+	step := state.New("image-controlled-step", 0.5)
+	value := expr.Call("coalesce", expr.Get(expr.Values(), expr.Literal("value")), expr.Value())
 	return antgo.Group(
 		row(
 			antgo.Text("scaleStep:"),
-			inputnumber.New(inputnumber.Props[*float64]{Min: 0.1, Max: 5, Step: 0.1, DefaultValue: option.Some(new(0.5)), OnChange: change}),
-			button.New(
-				button.Props{Type: button.Primary, OnClick: event.Do[button.Click](state.Set(open, true))},
-				antgo.Text("show image preview"),
-			),
+			inputnumber.New(inputnumber.Props[*float64]{
+				Min: 0.1, Max: 5, Step: 0.1, DefaultValue: option.Some(new(0.5)),
+				Attrs:    templ.Attributes{"aria-label": "scaleStep"},
+				OnChange: event.Do[inputnumber.Change[*float64]](state.Update(step, value)),
+			}),
+			button.New(button.Props{
+				Type: button.Primary, OnClick: event.Do[button.Click](state.Set(open, true)),
+			}, antgo.Text("show image preview")),
 		),
-		antgo.Region(id, preview(0.5)),
-	), nil
+		image.New(image.Props{
+			Src: photo, Alt: option.Some("basic image"), Width: 200,
+			Style:   semantic.Style{"display": "none"},
+			Preview: image.Preview{Bind: state.Bind(open), BindScaleStep: state.Bind(step)},
+		}),
+	)
 }
 
 // Demo: toolbarRender
@@ -266,21 +217,6 @@ func Nested() templ.Component {
 		PreviewGroup(),
 	)
 	return layer("showModal", layer("test2", layer("test3", images)))
-}
-
-func update[T any](mux *http.ServeMux, app *antgo.App, id string, render func(T) templ.Component) (event.Binding[T], error) {
-	change, err := event.NewEndpoint[T](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e T) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[T]{}, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return change.Binding(), nil
 }
 
 func buttonFor(label string, actions ...event.Action) templ.Component {

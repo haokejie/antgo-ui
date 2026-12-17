@@ -44,7 +44,14 @@ import {
   stylePlan,
   validator,
 } from "./logic";
-import { keydown, keyup, type MentionOption, reconcileActive, select } from "./native_gen.mjs";
+import {
+  keydown,
+  keyup,
+  lastMeasure,
+  type MentionOption,
+  reconcileActive,
+  select,
+} from "./native_gen.mjs";
 import { appendMenuSource } from "./source";
 
 // Mirrors the existing TextArea/React native value frontier; it owns no model.
@@ -733,7 +740,10 @@ export const mount: Mount = (root, context) =>
       "keyup",
       (event) => {
         const validate = validator(c),
-          currentFilter = c.loading ? () => true : filter(c);
+          measurePrefix = c.filterExpr
+            ? lastMeasure(input.value.slice(0, input.selectionStart), c.prefixes).prefix
+            : "",
+          currentFilter = c.loading ? () => true : filter(c, measurePrefix);
         const proposal = {
           value: input.value,
           selectionStart: input.selectionStart,

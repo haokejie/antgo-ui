@@ -5,12 +5,11 @@ import (
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"net/http"
 	"strings"
 )
 
-func Size(mux *http.ServeMux, app *antgo.App, icon templ.Component) (templ.Component, error) {
-	return preview(mux, app, "size", "Large", []string{"Large", "Medium", "Small"},
+func Size(icon templ.Component) templ.Component {
+	return preview("size", "Large", []string{"Large", "Medium", "Small"},
 		func(label string) templ.Component {
 			size := button.Size(strings.ToLower(label))
 			item := func(kind button.Type, text string) templ.Component {

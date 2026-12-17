@@ -57,8 +57,9 @@ export function prepareFilterCommand(root: HTMLElement, data: unknown): Prepared
   const command = parseTableFilterControl(data);
   if (!command.column) throw Error("table: filter command requires a column");
   if (command.action === "keys") {
-    if (!command.keys) throw Error("table: filter keys command requires keys");
-    for (const key of command.keys)
+    if (!!command.keys === !!command.textBinding)
+      throw Error("table: filter keys command requires keys or a text binding");
+    for (const key of command.keys ?? [])
       if (
         (typeof key !== "string" && typeof key !== "number") ||
         (typeof key === "number" &&
@@ -67,7 +68,8 @@ export function prepareFilterCommand(root: HTMLElement, data: unknown): Prepared
         throw Error("table: filter keys require finite string or number keys");
     if (command.confirm !== undefined || command.closeDropdown !== undefined)
       throw Error("table: filter keys command cannot confirm or close");
-  } else if (command.keys !== undefined) throw Error("table: keys on another filter command");
+  } else if (command.keys !== undefined || command.textBinding !== undefined)
+    throw Error("table: keys on another filter command");
   if (
     (command.action !== "clear" && command.confirm !== undefined) ||
     (command.action === "close" && command.closeDropdown !== undefined)

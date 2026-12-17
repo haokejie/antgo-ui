@@ -100,7 +100,9 @@ func normalized(p Props, providerRTL bool) (map[string]any, DotPlacement, bool, 
 		return nil, "", false, false, "", fmt.Errorf("carousel: invalid dot placement")
 	}
 	vertical := p.Vertical.Or(placement == Start || placement == End)
-	rtl := p.RTL.Or(providerRTL) && !vertical
+	// A bound placement can return to horizontal after a vertical first render.
+	// Keep the horizontal preference for Slick to resolve on each axis change.
+	rtl := p.RTL.Or(providerRTL) && (!vertical || p.BindDotPlacement.IsSet())
 	dots, classes, autoplay, duration, e := unions(p)
 	if e != nil {
 		return nil, "", false, false, "", e

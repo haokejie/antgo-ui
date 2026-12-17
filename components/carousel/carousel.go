@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/carouselstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themestyle"
+	"github.com/haokejie/antgo-ui/option"
 	"io"
 	"maps"
 	"strconv"
@@ -106,6 +107,26 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
+		var placementBinding *protocol.ValueBinding
+		if p.BindDotPlacement.IsSet() {
+			if p.DotPlacement != "" || p.DotPosition != "" || p.Vertical.IsSet() {
+				return fmt.Errorf("carousel: BindDotPlacement conflicts with DotPlacement, DotPosition or Vertical")
+			}
+			value, _, binding, err := control.Resolve(control.WithoutField(ctx), option.Value[DotPlacement]{}, option.Value[DotPlacement]{}, p.BindDotPlacement, "")
+			if err != nil {
+				return err
+			}
+			if err = control.ValidateStringBinding(ctx, binding, "carousel"); err != nil {
+				return err
+			}
+			switch value {
+			case Top, Bottom, Start, End:
+			default:
+				return fmt.Errorf("carousel: invalid bound dot placement %q", value)
+			}
+			placementBinding = binding
+			p.DotPlacement = value
+		}
 		settings, placement, dots, duration, dotsClass, e := normalized(p, s.Direction == config.RTL)
 		if e != nil {
 			return e
@@ -137,7 +158,7 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		if settings["rtl"] == true {
+		if settings["rtl"] == true && settings["vertical"] != true {
 			prev, next = next, prev
 		}
 		slides := []map[string]any{}
@@ -181,6 +202,9 @@ func New(props Props) templ.Component {
 			return e
 		}
 		wire := map[string]any{"settings": settings, "slides": slides, "dots": dots, "dotsClass": strings.TrimSpace(templ.Classes("slick-dots", "slick-dots-"+string(placement), dotsClass).String()), "dotPlacement": placement, "dotDuration": duration, "callerClass": strings.TrimSpace(templ.Classes(p.Class, defaults.Class).String()), "rootClass": p.RootClass, "innerStyle": inner, "rootPrefix": s.PrefixCls, "hashClass": hash, "zeroRuntime": zero, "prevLabel": prev, "nextLabel": next, "events": events}
+		if placementBinding != nil {
+			wire["dotPlacementBinding"] = placementBinding
+		}
 		if p.VariableWidth.Or(false) && settings["variableWidth"] == false {
 			if warnings := devwarning.Add(ctx, "Carousel", "usage", "variableWidth is not supported in case of rows > 1 or slidesPerRow > 1", s.Warning == nil || s.Warning.Strict.Or(true)); len(warnings) > 0 {
 				wire["warnings"] = warnings

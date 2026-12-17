@@ -153,6 +153,7 @@ type RangeProps struct {
 	AllowEmpty                                                [2]bool
 	Order                                                     option.Value[bool]
 	Size                                                      config.Size
+	BindSize, BindPlacement                                   state.Binding[string]
 	Status                                                    string
 	HasStatus                                                 bool // An explicit empty Status suppresses the Form.Item status.
 	Variant                                                   config.Variant
@@ -231,6 +232,7 @@ func cloneRange(p RangeProps) RangeProps {
 func rangeProps(p RangeProps) Props {
 	p = cloneRange(p)
 	out := Props{ID: p.ID, Ref: NewRef(p.Ref.ID()), PrefixCls: p.PrefixCls, Class: p.Class, RootClass: p.RootClass, Key: p.Key, ValueKind: p.ValueKind, ValueZone: p.ValueZone, ValueOffsetSeconds: p.ValueOffsetSeconds, Picker: p.Picker, Open: p.Open, DefaultOpen: p.DefaultOpen, BindOpen: p.BindOpen, Now: p.Now, Clock: p.Clock, Format: p.Format, MinDate: p.MinDate, MaxDate: p.MaxDate, DisabledDate: p.DisabledDate, DisabledWhen: p.DisabledWhen, Size: p.Size, Status: p.Status, HasStatus: p.HasStatus, Variant: p.Variant, Bordered: p.Bordered, InputReadOnly: p.InputReadOnly, PreserveInvalidOnBlur: p.PreserveInvalidOnBlur, AutoFocus: p.AutoFocus, Required: p.Required, NeedConfirm: p.NeedConfirm, PreviewValue: p.PreviewValue, ShowWeek: p.ShowWeek, PrevIcon: p.PrevIcon, NextIcon: p.NextIcon, SuperPrevIcon: p.SuperPrevIcon, SuperNextIcon: p.SuperNextIcon, ShowNow: p.ShowNow, AutoComplete: p.AutoComplete, AllowClear: p.AllowClear, Prefix: p.Prefix, Suffix: p.Suffix, SuffixIcon: p.SuffixIcon, ClearIcon: p.ClearIcon, ExtraFooter: p.ExtraFooter, Placement: p.Placement, PopupContainer: p.PopupContainer, PopupClassName: p.PopupClassName, DropdownClassName: p.DropdownClassName, PopupStyle: p.PopupStyle, Locale: p.Locale, Cells: p.Cells, TimeCells: p.TimeCells, Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles, ResolveSemantic: p.ResolveSemantic, OnOpenChange: p.OnOpenChange, OnClear: p.OnClear, rangeState: &rangeState{props: p}}
+	out.BindSize, out.BindPlacement = p.BindSize, p.BindPlacement
 	out.Components = p.Components
 	if p.ResolveSemantic != nil {
 		out.ResolveSemantic = func(info semantic.Info) semantic.Slots {

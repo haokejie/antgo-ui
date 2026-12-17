@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { autocompleteNativeFactory } from "./fixtures/autocomplete-native";
 import { alignAuditViewport } from "./fixtures/component-audit";
 import { fieldPresentation } from "./fixtures/field-presentation";
@@ -606,4 +607,36 @@ test("AutoComplete Form normalize, typed array projection, notifications and Reg
   } finally {
     await closeOracle(oracle, run);
   }
+});
+
+test("Showcase AutoComplete computes email suggestions locally and clears them for a full address", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/autocomplete?example=autocomplete-demo-options",
+  );
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const stage = page.locator(".demo-stage");
+  const input = stage.getByRole("combobox");
+  await input.fill("sample");
+  const option = page
+    .locator(".ant-select-dropdown:visible .ant-select-item-option")
+    .getByText("sample@gmail.com", { exact: true });
+  await expect(option).toBeVisible();
+  await option.click();
+  await expect(input).toHaveValue("sample@gmail.com");
+  await input.fill("foo");
+  await expect(
+    page
+      .locator(".ant-select-dropdown:visible .ant-select-item-option")
+      .getByText("foo@163.com", { exact: true }),
+  ).toBeVisible();
+  await input.fill("foo@");
+  await expect(page.locator(".ant-select-dropdown:visible")).toHaveCount(0);
+  expect(posts).toEqual([]);
+  await healthy();
 });

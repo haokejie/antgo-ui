@@ -83,7 +83,7 @@ type Props struct {
 	Prefix                          any
 	Split                           option.Value[string]
 	Options                         []Option
-	// FilterOption accepts false or a synchronous expression with Value={input,option}.
+	// FilterOption accepts false or a synchronous expression with Value={input,option,prefix}.
 	FilterOption any
 	// ValidateSearch evaluates Value={text,split}; no HTTP runs during validation.
 	ValidateSearch      expr.Expression

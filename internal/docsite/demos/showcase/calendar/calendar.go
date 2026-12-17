@@ -15,8 +15,10 @@ import (
 	"github.com/haokejie/antgo-ui/date"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"time"
 )
@@ -158,38 +160,21 @@ func Card() templ.Component {
 }
 
 // Demo: select
-func Select(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "calendar-selected-date"
+func Select() templ.Component {
 	start, err := date.Date(2017, 1, 25)
 	if err != nil {
-		return nil, err
+		panic(err)
 	}
-	result := func(c date.Civil) templ.Component {
-		return alert.New(alert.Props{Title: content.Text(fmt.Sprintf("You selected date: %04d-%02d-%02d", c.Year, c.Month, c.Day))})
+	label := state.New("calendar-selected-date", "2017-01-25")
+	civil := expr.Get(expr.Get(expr.Values(), expr.Literal("value")), expr.Literal("civil"))
+	part := func(key string, width int) expr.Expression {
+		digits := expr.String(expr.Get(civil, expr.Literal(key)))
+		return expr.Call("slice", expr.Call("concat", expr.Literal("000"), digits), expr.Literal(-width))
 	}
-	change, err := event.NewEndpoint[calendar.Select](
-		"/actions/calendar/select",
-		func(_ context.Context, e calendar.Select) (event.Result, error) {
-			c, ok := e.Value.Civil()
-			if !ok {
-				return event.Result{}, errors.New("calendar selection requires a date")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, result(c))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	initial, ok := start.Civil()
-	if !ok {
-		return nil, errors.New("calendar start requires a date")
-	}
-	return antgo.Group(
-		antgo.Region(id, result(initial)),
-		calendar.New(calendar.Props{DefaultValue: start, OnSelect: change.Binding()}),
-	), nil
+	dash := expr.Literal("-")
+	text := expr.Call("concat", part("year", 4), dash, part("month", 2), dash, part("day", 2))
+	return antgo.Group(alert.New(alert.Props{Title: content.View(antgo.Group(antgo.Text("You selected date: "), antgo.TextBind(state.Bind(label))))}),
+		calendar.New(calendar.Props{DefaultValue: start, OnSelect: event.Do[calendar.Select](state.Update(label, text))}))
 }
 
 // Demo: lunar

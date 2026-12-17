@@ -80,7 +80,10 @@ type Props[T any] struct {
 	Components                      Components
 	Options                         []Option
 	OptionsSource                   *OptionsSource
-	FieldNames                      FieldNames
+	// OptionsExpr maps the current search string to text suggestions in the browser.
+	OptionsExpr  expr.Expression
+	HideSelected bool
+	FieldNames   FieldNames
 	// PrepareContent explicitly prepares finite Go labels for a non-virtual list.
 	// Each option's display role has its own content identity. Changing the
 	// selected source mounts that source; use Bind for shared persistent state.
@@ -136,6 +139,8 @@ type Props[T any] struct {
 	MaxTagCount       any
 	MaxTagTextLength  option.Value[float64]
 	Placement         string
+	BindPlacement     state.Binding[string]
+	BindSize          state.Binding[string]
 	MaxCount          option.Value[int]
 	// Placeholder accepts a string or content.Node, including Go/templ content.
 	// A nil value keeps the native empty placeholder container.
@@ -338,6 +343,9 @@ func New[T any](props Props[T]) templ.Component {
 		}
 		if p.OptionsSource != nil && (p.renderer != nil || !searchConfig.enabled) {
 			return fmt.Errorf("selectbox: OptionsSource requires search and owns its text results")
+		}
+		if p.OptionsExpr.IsSet() && (p.OptionsSource != nil || p.Options != nil || p.renderer != nil || !searchConfig.enabled || baseFrame != nil) {
+			return fmt.Errorf("selectbox: OptionsExpr requires search and cannot be combined with another options source or renderer")
 		}
 		separators, tokenExpr, err := normalizeTokenSeparators(p.TokenSeparators)
 		if err != nil {
@@ -575,7 +583,13 @@ func New[T any](props Props[T]) templ.Component {
 				status = current.Initial
 			}
 		}
-		size := p.Size
+		if p.BindSize.IsSet() && (p.ResolveSemantic != nil || defaults != nil && defaults.Resolve.IsSet()) {
+			return fmt.Errorf("selectbox: BindSize cannot execute Go semantic callbacks")
+		}
+		size, sizeBinding, err := control.Appearance(ctx, "selectbox", "Size", p.Size, p.BindSize, "small", "medium", "middle", "large")
+		if err != nil {
+			return err
+		}
 		if size == "" {
 			if c := compact.Current(ctx); c != nil {
 				size = config.Size(c.Size)
@@ -591,6 +605,30 @@ func New[T any](props Props[T]) templ.Component {
 			return fmt.Errorf("selectbox: invalid size")
 		}
 		placement := p.Placement
+		var placementBinding *protocol.ValueBinding
+		if p.BindPlacement.IsSet() {
+			if placement != "" {
+				return fmt.Errorf("selectbox: Placement and BindPlacement are mutually exclusive")
+			}
+			raw, initial, err := p.BindPlacement.Source(ctx)
+			if err != nil {
+				return err
+			}
+			parsed, err := protocol.Decode[protocol.ValueBinding]("ValueBinding", raw)
+			if err != nil {
+				return err
+			}
+			if err = control.ValidateStringBinding(ctx, &parsed, "selectbox"); err != nil {
+				return err
+			}
+			if initial == "" {
+				return fmt.Errorf("selectbox: BindPlacement requires a position")
+			}
+			placement, placementBinding = initial, &parsed
+		}
+		if p.HideSelected && p.Mode != Multiple {
+			return fmt.Errorf("selectbox: HideSelected requires multiple mode")
+		}
 		if placement == "" {
 			placement = "bottomLeft"
 			if settings.Direction == config.RTL {
@@ -683,6 +721,14 @@ func New[T any](props Props[T]) templ.Component {
 			wire.PopupOverflow = &settings.PopupOverflow
 		}
 		if err = configurePopup(&wire, p); err != nil {
+			return err
+		}
+		wire.SizeBinding = sizeBinding
+		wire.PlacementBinding = placementBinding
+		if p.HideSelected {
+			wire.HideSelected = &p.HideSelected
+		}
+		if wire.OptionsExpr, err = configuration.SelectExpression(p.OptionsExpr); err != nil {
 			return err
 		}
 		if wire.OptionsSource, err = p.OptionsSource.wire(ctx); err != nil {

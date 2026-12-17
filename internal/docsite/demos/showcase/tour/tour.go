@@ -1,24 +1,22 @@
 package tourdemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/image"
 	"github.com/haokejie/antgo-ui/components/slider"
 	"github.com/haokejie/antgo-ui/components/tour"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 )
 
 func steps(id string, withCover bool) []tour.Step {
@@ -172,79 +170,29 @@ func ActionsRender() templ.Component {
 }
 
 // Demo: gap
-func Gap(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type dimensions struct {
-		Radius float64 `json:"radius"`
-		Offset float64 `json:"offset"`
-		X      float64 `json:"x"`
-		Y      float64 `json:"y"`
-	}
-	initial := dimensions{8, 2, 2, 2}
-	ref := form.NewRef("tour-gap-fields", option.Some(initial))
+func Gap() templ.Component {
+	radius := state.New("tour-gap-radius", 8.0)
+	offset := state.New("tour-gap-offset", 2.0)
+	x := state.New("tour-gap-horizontal", 2.0)
+	y := state.New("tour-gap-vertical", 2.0)
 	open := state.New("tour-gap-open", false)
-	const id = "tour-gap-panel"
-	render := func(d dimensions) templ.Component {
-		return tour.New(tour.Props{
-			ID:          "tour-gap-guide",
-			BindOpen:    state.Bind(open),
-			DefaultOpen: option.Some(false),
-			Steps: []tour.Step{{
-				Target:      tour.Target{ID: "tour-gap-target"},
-				Title:       content.Text("Upload File"),
-				Description: content.Text("Put your files here."),
-			}},
-			Gap: tour.GapOptions{Radius: option.Some(d.Radius), Offset: [2]float64{d.X, d.Y}},
-		})
+	field := func(label string, value state.Ref[float64], max float64, actions ...event.Action) templ.Component {
+		p := slider.Props[float64]{Bind: state.Bind(value), Max: option.Some(max), AriaLabelForHandle: label, Style: semantic.Style{"flex": "auto"}}
+		if len(actions) > 0 {
+			p.OnChange = event.Do[slider.Change[float64]](actions...)
+		}
+		return flex.New(flex.Props{Gap: "small", Align: "center"}, antgo.Text(label), slider.New(p))
 	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/tour/gap",
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var d dimensions
-			if err := e.AllValues.Decode(&d); err != nil {
-				return event.Result{}, err
-			}
-			var commands []event.Command
-			if _, changed, err := e.ChangedValues.Lookup("offset"); err != nil {
-				return event.Result{}, err
-			} else if changed {
-				d.X, d.Y = d.Offset, d.Offset
-				commands = []event.Command{
-					event.Send(form.SetFieldValue(ref, form.Path("x"), d.X)),
-					event.Send(form.SetFieldValue(ref, form.Path("y"), d.Y)),
-				}
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(d))}, Commands: commands}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	field := func(name, label string, limit float64) templ.Component {
-		return form.Item(
-			form.ItemProps{Name: form.Path(name), Label: label},
-			slider.New(slider.Props[float64]{Max: option.Some(limit), AriaLabelForHandle: label}),
-		)
-	}
+	next := expr.Get(expr.Values(), expr.Literal("value"))
 	return antgo.Group(
-		element.New(
-			"div",
-			element.Props{ID: "tour-gap-target"},
-			button.New(
-				button.Props{Type: button.Primary, OnClick: event.Do[button.Click](state.Set(open, true))},
-				antgo.Text("Begin Tour"),
-			),
-			form.New(
-				form.Props[dimensions]{Ref: ref, OnValuesChange: change.Binding()},
-				field("radius", "Radius", 100),
-				field("offset", "Offset", 50),
-				field("x", "Horizontal offset", 50),
-				field("y", "Vertical offset", 50),
-			),
-		),
-		antgo.Region(id, render(initial)),
-	), nil
+		element.New("div", element.Props{ID: "tour-gap-target"},
+			button.New(button.Props{Type: button.Primary, OnClick: event.Do[button.Click](state.Set(open, true))}, antgo.Text("Begin Tour")),
+			field("Radius", radius, 100),
+			field("Offset", offset, 50, state.Update(x, next), state.Update(y, next)),
+			field("Horizontal offset", x, 50), field("Vertical offset", y, 50)),
+		tour.New(tour.Props{ID: "tour-gap-guide", BindOpen: state.Bind(open), DefaultOpen: option.Some(false),
+			Steps: []tour.Step{{Target: tour.Target{ID: "tour-gap-target"}, Title: content.Text("Upload File"), Description: content.Text("Put your files here.")}},
+			Gap:   tour.GapOptions{BindRadius: state.Bind(radius), BindOffsetX: state.Bind(x), BindOffsetY: state.Bind(y)}}))
 }
 
 // Demo: style-class

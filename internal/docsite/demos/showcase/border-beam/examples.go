@@ -1,8 +1,6 @@
 package borderbeamdemo
 
 import (
-	"context"
-	"errors"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -13,11 +11,9 @@ import (
 	"github.com/haokejie/antgo-ui/components/tag"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
-	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
-	"slices"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 // Demo: basic
@@ -172,7 +168,7 @@ func Size() templ.Component {
 }
 
 // Demo: customized-color
-func CustomizedColor(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func CustomizedColor() templ.Component {
 	presets := map[string]struct {
 		usage, description string
 		color              borderbeam.Gradient
@@ -208,62 +204,33 @@ func CustomizedColor(mux *http.ServeMux, app *antgo.App) (templ.Component, error
 			borderbeam.Gradient{{Color: "#2f54eb", Percent: 0}, {Color: "#722ed1", Percent: 44}, {Color: "#ff85c0", Percent: 100}},
 		},
 	}
-	return choose(
-		mux,
-		app,
-		"border-beam-color",
-		[]string{"Ocean", "Sunset", "Aurora", "Forest", "Ember", "Nebula"},
-		func(value string) templ.Component {
-			item := presets[value]
-			var stops []templ.Component
-			for _, stop := range item.color {
-				stops = append(
-					stops,
-					tag.New(tag.Props{Color: option.Some(stop.Color)}, antgo.Text(fmt.Sprintf("%s · %v%%", stop.Color, stop.Percent))),
-				)
-			}
-			return borderbeam.New(
-				borderbeam.Props{Color: item.color},
-				card.New(
-					card.Props{Title: content.Text(value), Extra: content.Text(item.usage)},
-					flex.New(
-						flex.Props{Orientation: flex.Vertical, Gap: 16},
-						antgo.Text(item.description),
-						flex.New(flex.Props{Wrap: true, Gap: 8}, stops...),
-						antgo.Text("Stop positions use the public 0-100 input range."),
-					),
-				),
+	preview := func(value string) templ.Component {
+		item := presets[value]
+		var stops []templ.Component
+		for _, stop := range item.color {
+			stops = append(
+				stops,
+				tag.New(tag.Props{Color: option.Some(stop.Color)}, antgo.Text(fmt.Sprintf("%s · %v%%", stop.Color, stop.Percent))),
 			)
-		},
-	)
-}
-
-func choose(mux *http.ServeMux, app *antgo.App, id string, choices []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []segmented.Option[string]
-	for _, label := range choices {
-		options = append(options, segmented.Option[string]{Label: content.Text(label), Value: label})
+		}
+		return borderbeam.New(
+			borderbeam.Props{Color: item.color},
+			card.New(
+				card.Props{Title: content.Text(value), Extra: content.Text(item.usage)},
+				flex.New(
+					flex.Props{Orientation: flex.Vertical, Gap: 16},
+					antgo.Text(item.description),
+					flex.New(flex.Props{Wrap: true, Gap: 8}, stops...),
+					antgo.Text("Stop positions use the public 0-100 input range."),
+				),
+			),
+		)
 	}
-	change, err := event.NewEndpoint[string](
-		"/actions/showcase/"+id,
-		func(_ context.Context, value string) (event.Result, error) {
-			if !slices.Contains(choices, value) {
-				return event.Result{}, errors.New("unknown option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
+	labels := []string{"Ocean", "Sunset", "Aurora", "Forest", "Ember", "Nebula"}
+	selected := state.New("border-beam-color", labels[0])
+	items := []templ.Component{segmented.New(segmented.Props[string]{Options: segmented.Values(labels...), Bind: state.Bind(selected), Style: semantic.Style{"max-width": "100%", "overflow-x": "auto"}})}
+	for _, label := range labels {
+		items = append(items, antgo.ShowWhen(state.Is(selected, label), preview(label)))
 	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Gap: "medium"},
-		segmented.New(segmented.Props[string]{
-			Options:  options,
-			OnChange: change.Binding(),
-			Style:    semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-		}),
-		antgo.Region(id, render(choices[0])),
-	), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"}, items...)
 }

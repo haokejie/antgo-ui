@@ -105,6 +105,7 @@ type Expand struct {
 	Expanded bool           `json:"expanded"`
 }
 type EllipsisConfig struct {
+	RowsBind                  state.Binding[float64]
 	Rows                      option.Value[float64]
 	Expandable                any // bool 或 "collapsible"。
 	Suffix                    option.Value[string]

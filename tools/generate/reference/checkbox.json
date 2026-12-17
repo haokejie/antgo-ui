@@ -70,6 +70,7 @@
     }
   ],
   "Fields": {
+    "IndeterminateWhen": "根据本地状态条件显示半选状态，与 Indeterminate 互斥。",
     "OnFocus": "获得焦点时的回调。",
     "OnBlur": "失去焦点时的回调。",
     "Value": "指定选中的选项。",

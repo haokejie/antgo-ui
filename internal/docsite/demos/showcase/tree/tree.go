@@ -15,12 +15,12 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"strconv"
-	"strings"
 	"time"
 )
 
@@ -140,105 +140,54 @@ func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: search
-func Search(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "tree-search-preview"
-	expandedKeys := state.New("tree-search-expanded", []string{})
-	search := func(e input.Change) (templ.Component, []string) {
-		nodes := branches("0", 2, 3, 2)
-		expanded := []string{}
-		var mark func([]tree.Node) bool
-		mark = func(items []tree.Node) bool {
-			found := false
-			for i, n := range items {
-				key := n.Key.(string)
-				if mark(n.Children) {
-					expanded = append(expanded, key)
-					found = true
-				}
-				if before, after, ok := strings.Cut(key, e.Value); ok && e.Value != "" {
-					items[i].Title = content.View(antgo.Group(
-						antgo.Text(before),
-						element.New("span", element.Props{Style: semantic.Style{"color": "#f50"}}, antgo.Text(e.Value)),
-						antgo.Text(after),
-					))
-					found = true
-				}
+func Search() templ.Component {
+	nodes := branches("0", 2, 3, 2)
+	query := state.New("tree-search-query", "")
+	expanded := state.New("tree-search-expanded", []string{})
+	// 预先列出各分支的后代，浏览器只展开命中节点的祖先。
+	descendants := map[string][]string{}
+	var branches []string
+	var index func([]tree.Node) []string
+	index = func(nodes []tree.Node) []string {
+		var keys []string
+		for _, node := range nodes {
+			key := node.Key.(string)
+			children := index(node.Children)
+			if len(children) > 0 {
+				branches = append(branches, key)
+				descendants[key] = children
 			}
-			return found
+			keys = append(append(keys, key), children...)
 		}
-		mark(nodes)
-		return tree.New(tree.Props[string]{TreeData: nodes, BindExpanded: state.Bind(expandedKeys)}), expanded
+		return keys
 	}
-	change, err := event.NewEndpoint[input.Change]("/actions/showcase/"+id, func(_ context.Context, e input.Change) (event.Result, error) {
-		view, keys := search(e)
-		return event.Result{
-			Fragments: []event.Fragment{event.Replace(id, view)},
-			Commands:  []event.Command{event.Send(state.Set(expandedKeys, keys))},
-		}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	initial, _ := search(input.Change{})
+	index(nodes)
+	term := expr.Get(expr.Values(), expr.Literal("value"))
+	children := expr.Get(expr.Literal(descendants), expr.Item())
+	hits := expr.Filter(children, expr.Call("includes", expr.Item(), term))
+	keys := expr.Filter(expr.Literal(branches), expr.Boolean(expr.Call("length", hits)))
+	change := state.Update(expanded, expr.If(expr.Boolean(term), keys, expr.Array()))
 	return stack(
-		input.New(input.Props{Placeholder: "Search", OnChange: change.Binding(), AllowClear: true}),
-		antgo.Region(id, initial),
-	), nil
+		input.New(input.Props{Placeholder: "Search", Bind: state.Bind(query), OnChange: event.Do[input.Change](change), AllowClear: true}),
+		tree.New(tree.Props[string]{ID: "tree-search-preview", TreeData: nodes, BindExpanded: state.Bind(expanded), BindHighlight: state.Bind(query)}),
+	)
 }
 
 // Demo: line
-func Line(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type display struct {
-		Line bool   `json:"line"`
-		Icon bool   `json:"icon"`
-		Leaf string `json:"leaf"`
+func Line() templ.Component {
+	line, icon := state.New("tree-line", true), state.New("tree-icon", false)
+	leaf := state.New("tree-leaf", "file")
+	options := []segmented.Option[string]{
+		{Value: "file", Label: content.Text("True")}, {Value: "line", Label: content.Text("False")}, {Value: "custom", Label: content.Text("Custom icon")},
 	}
-	initial := display{Line: true, Leaf: "True"}
-	const id = "tree-line-preview"
-	render := func(d display) templ.Component {
-		p := tree.Props[string]{
-			TreeData:            family(),
-			ShowIcon:            option.Some(d.Icon),
-			Icon:                content.Text("▣"),
-			DefaultExpandedKeys: option.Some([]string{"0-0-0"}),
-		}
-		if d.Line {
-			line := tree.LineConfig{ShowLeafIcon: d.Leaf == "True"}
-			if d.Leaf == "Custom icon" {
-				line.ShowLeafIcon = content.Text("✓")
-			}
-			p.ShowLine = line
-		}
-		return tree.New(p)
-	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/tree/line",
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var d display
-			if err := e.AllValues.Decode(&d); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(d))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
 	return antgo.Group(
-		form.New(
-			form.Props[display]{ID: "tree-line-options", InitialValues: option.Some(initial), OnValuesChange: change.Binding()},
-			form.Item(form.ItemProps{Name: form.Path("line"), Label: "showLine"}, switcher.New(switcher.Props{})),
-			form.Item(form.ItemProps{Name: form.Path("icon"), Label: "showIcon"}, switcher.New(switcher.Props{})),
-			form.Item(
-				form.ItemProps{Name: form.Path("leaf"), Label: "showLeafIcon"},
-				segmented.New(segmented.Props[string]{Options: segmented.Values("True", "False", "Custom icon")}),
-			),
-		),
-		antgo.Region(id, render(initial)),
-	), nil
+		form.New(form.Props[struct{}]{ID: "tree-line-options"},
+			form.Item(form.ItemProps{Label: "showLine"}, switcher.New(switcher.Props{Bind: state.Bind(line)})),
+			form.Item(form.ItemProps{Label: "showIcon"}, switcher.New(switcher.Props{Bind: state.Bind(icon)})),
+			form.Item(form.ItemProps{Label: "showLeafIcon"}, segmented.New(segmented.Props[string]{Bind: state.Bind(leaf), Options: options}))),
+		tree.New(tree.Props[string]{TreeData: family(), Icon: content.Text("▣"), ShowIconWhen: state.Truth(icon),
+			ShowLine:            tree.LineConfig{VisibleWhen: state.Truth(line), BindLeafIcon: state.Bind(leaf), ShowLeafIcon: content.Text("✓")},
+			DefaultExpandedKeys: option.Some([]string{"0-0-0"})}))
 }
 
 // Demo: customized-icon

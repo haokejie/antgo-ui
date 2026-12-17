@@ -2,7 +2,6 @@ package selectboxdemo
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -139,25 +138,29 @@ func Multiple() templ.Component {
 }
 
 // Demo: size
-func Size(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(mux, app, "size", "medium", []string{"large", "medium", "small"}, func(label string) templ.Component {
-		size := config.Size(label)
-		field := func(mode selectbox.Mode) templ.Component {
-			return selectbox.New(selectbox.Props[[]string]{
-				Mode:         mode,
-				Size:         size,
-				Options:      letters(""),
-				DefaultValue: option.Some([]string{"a10", "c12"}),
-				Placeholder:  "Please select",
-				Style:        width("100%"),
-			})
-		}
-		return column(
-			selectbox.New(selectbox.Props[*string]{Size: size, DefaultValue: option.Some(ptr("a1")), Style: width("200px"), Options: letters("")}),
-			field(selectbox.Multiple),
-			field(selectbox.Tags),
-		)
-	})
+func Size() templ.Component {
+	selected := state.New("showcase-select-size", "medium")
+	var options []radio.GroupOption[string]
+	for _, label := range []string{"large", "medium", "small"} {
+		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
+	}
+	action := state.Update(selected, expr.Get(expr.Values(), expr.Literal("value")))
+	controls := radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Options: options, DefaultValue: option.Some(new("medium")), OnChange: event.Do[radio.GroupChange[string]](action)})
+	field := func(mode selectbox.Mode) templ.Component {
+		return selectbox.New(selectbox.Props[[]string]{
+			Mode:         mode,
+			BindSize:     state.Bind(selected),
+			Options:      letters(""),
+			DefaultValue: option.Some([]string{"a10", "c12"}),
+			Placeholder:  "Please select",
+			Style:        width("100%"),
+		})
+	}
+	return column(controls,
+		selectbox.New(selectbox.Props[*string]{BindSize: state.Bind(selected), DefaultValue: option.Some(ptr("a1")), Style: width("200px"), Options: letters("")}),
+		field(selectbox.Multiple),
+		field(selectbox.Tags),
+	)
 }
 
 // Demo: option-render
@@ -226,27 +229,19 @@ func Optgroup() templ.Component {
 }
 
 // Demo: coordinate
-func Coordinate(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	cities := func(e selectbox.Change[string]) templ.Component {
-		names := []string{"Hangzhou", "Ningbo", "Wenzhou"}
-		if e.Value == "Jiangsu" {
-			names = []string{"Nanjing", "Suzhou", "Zhenjiang"}
-		}
-		return selectbox.New(selectbox.Props[*string]{DefaultValue: option.Some(&names[0]), Options: options(names...), Style: width("140px")})
+func Coordinate() templ.Component {
+	province := state.New("select-province", "Zhejiang")
+	city := state.New("select-city", "Hangzhou")
+	region := func(name string, names ...string) templ.Component {
+		return antgo.ShowWhen(state.Is(province, name), selectbox.New(selectbox.Props[string]{Bind: state.Bind(city), Options: options(names...), Style: width("140px")}))
 	}
-	change, err := updateRegion(mux, app, "select-cities", cities)
-	if err != nil {
-		return nil, err
-	}
+	first := expr.If(expr.Call("equal", expr.Get(expr.Values(), expr.Literal("value")), expr.Literal("Jiangsu")), expr.Literal("Nanjing"), expr.Literal("Hangzhou"))
 	return row(
-		selectbox.New(selectbox.Props[string]{
-			DefaultValue: option.Some("Zhejiang"),
-			Options:      options("Zhejiang", "Jiangsu"),
-			OnChange:     change,
-			Style:        width("140px"),
-		}),
-		antgo.Region("select-cities", cities(selectbox.Change[string]{Value: "Zhejiang"})),
-	), nil
+		selectbox.New(selectbox.Props[string]{Bind: state.Bind(province), Options: options("Zhejiang", "Jiangsu"), Style: width("140px"),
+			OnChange: event.Do[selectbox.Change[string]](state.Update(city, first))}),
+		region("Zhejiang", "Hangzhou", "Ningbo", "Wenzhou"),
+		region("Jiangsu", "Nanjing", "Suzhou", "Zhenjiang"),
+	)
 }
 
 // Demo: label-in-value
@@ -420,31 +415,11 @@ func CustomDropdownMenu(mux *http.ServeMux, app *antgo.App) (templ.Component, er
 }
 
 // Demo: hide-selected
-func HideSelected(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	var change event.Binding[selectbox.Change[[]string]]
-	field := func(e selectbox.Change[[]string]) templ.Component {
-		var remaining []string
-		for _, name := range []string{"Apples", "Nails", "Bananas", "Helicopters"} {
-			if !slices.Contains(e.Value, name) {
-				remaining = append(remaining, name)
-			}
-		}
-		return selectbox.New(selectbox.Props[[]string]{
-			ID:           "select-hidden-options",
-			Mode:         selectbox.Multiple,
-			Options:      options(remaining...),
-			DefaultValue: option.Some(e.Value),
-			OnChange:     change,
-			Placeholder:  "Inserted are removed",
-			Style:        width("100%"),
-		})
-	}
-	var err error
-	change, err = updateRegion(mux, app, "select-hidden", field)
-	if err != nil {
-		return nil, err
-	}
-	return antgo.Region("select-hidden", field(selectbox.Change[[]string]{Value: []string{}})), nil
+func HideSelected() templ.Component {
+	return selectbox.New(selectbox.Props[[]string]{
+		ID: "select-hidden-options", Mode: selectbox.Multiple, HideSelected: true,
+		Options: options("Apples", "Nails", "Bananas", "Helicopters"), Placeholder: "Inserted are removed", Style: width("100%"),
+	})
 }
 
 // Demo: variant
@@ -582,25 +557,29 @@ func Status() templ.Component {
 }
 
 // Demo: placement
-func Placement(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(mux, app, "placement", "topLeft", []string{"topLeft", "topRight", "bottomLeft", "bottomRight"}, func(place string) templ.Component {
-		return selectbox.New(selectbox.Props[*string]{Placement: place, Options: people(), DefaultValue: option.Some(ptr("lucy")), Style: width("120px")})
-	})
+func Placement() templ.Component {
+	position := state.New("select-placement", "topLeft")
+	var options []radio.GroupOption[string]
+	for _, label := range []string{"topLeft", "topRight", "bottomLeft", "bottomRight"} {
+		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
+	}
+	change := state.Update(position, expr.Get(expr.Values(), expr.Literal("value")))
+	return column(
+		radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Options: options, DefaultValue: option.Some(new("topLeft")), OnChange: event.Do[radio.GroupChange[string]](change)}),
+		selectbox.New(selectbox.Props[*string]{BindPlacement: state.Bind(position), Options: people(), DefaultValue: option.Some(ptr("lucy")), Style: width("120px")}),
+	)
 }
 
 // Demo: maxCount
-func MaxCount(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	change, err := updateRegion(mux, app, "count-selected", func(e selectbox.Change[[]string]) templ.Component {
-		return row(antgo.Text(fmt.Sprintf("%d / 3", len(e.Value))), downIcon())
-	})
-	if err != nil {
-		return nil, err
-	}
+func MaxCount() templ.Component {
+	label := state.New("select-count", "1 / 3")
+	count := expr.Call("length", expr.Get(expr.Values(), expr.Literal("value")))
+	change := event.Do[selectbox.Change[[]string]](state.Update(label, expr.Call("concat", expr.String(count), expr.Literal(" / 3"))))
 	return selectbox.New(selectbox.Props[[]string]{
 		Mode:         selectbox.Multiple,
 		MaxCount:     option.Some(3),
 		DefaultValue: option.Some([]string{"Ava Swift"}),
-		Suffix:       content.View(antgo.Region("count-selected", row(antgo.Text("1 / 3"), downIcon()))),
+		Suffix:       content.View(row(antgo.TextBind(state.Bind(label)), downIcon())),
 		Placeholder:  "Please select",
 		Options: options(
 			"Ava Swift",
@@ -615,7 +594,7 @@ func MaxCount(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		),
 		Style:    width("100%"),
 		OnChange: change,
-	}), nil
+	})
 }
 
 // Demo: style-class
@@ -668,44 +647,6 @@ func column(items ...templ.Component) templ.Component {
 
 func row(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Gap: "small", Wrap: true, Align: "center"}, items...)
-}
-
-func choose(mux *http.ServeMux, app *antgo.App, name, current string, labels []string, render func(string) templ.Component) (templ.Component, error) {
-	id := "showcase-select-" + name
-	var options []radio.GroupOption[string]
-	for _, label := range labels {
-		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
-	}
-	change, err := event.NewEndpoint[radio.GroupChange[string]]("/actions/"+id, func(_ context.Context, e radio.GroupChange[string]) (event.Result, error) {
-		if e.Value == nil || !slices.Contains(labels, *e.Value) {
-			return event.Result{}, errors.New("invalid option")
-		}
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(*e.Value))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return column(
-		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
-			Options:      options,
-			DefaultValue: option.Some(&current),
-			OnChange:     change.Binding(),
-		}),
-		antgo.Region(id, render(current)),
-	), nil
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }
 
 func width(size string) semantic.Style { return semantic.Style{"width": size, "max-width": "100%"} }

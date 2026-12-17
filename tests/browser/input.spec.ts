@@ -1,4 +1,5 @@
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 async function open(page: Page) {
   const errors: string[] = [];
@@ -403,4 +404,38 @@ test("semantic structural class ownership survives mount and disabled updates", 
     await expect(count).toHaveCSS("margin-inline-end", "4px");
   }
   expect(errors).toEqual([]);
+});
+
+test("Showcase Input formats the live numeric tooltip in the browser", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/input?example=input-demo-tooltip");
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const stage = page.locator(".demo-stage");
+  const field = stage.getByPlaceholder("Input a number");
+  await field.hover();
+  await field.fill("-1234567.80");
+  await expect(page.locator(".ant-tooltip:visible")).toContainText("-1,234,567.80");
+  await field.fill("bad");
+  await expect(page.locator(".ant-tooltip:visible")).toContainText("Invalid number");
+  await expect(field).toBeFocused();
+  expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("Showcase Input switches focus target and preserves the draft locally", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/input?example=input-demo-focus");
+  const stage = page.locator(".demo-stage");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  await stage.locator("input:visible").fill("typed");
+  await stage.getByRole("switch").click();
+  await expect(stage.locator("textarea:visible")).toHaveValue("typed");
+  await stage.getByRole("button", { name: "Focus to select all" }).click();
+  await expect(stage.locator("textarea:visible")).toBeFocused();
+  expect(posts).toEqual([]);
+  await healthy();
 });

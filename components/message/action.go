@@ -130,6 +130,9 @@ func (a configAction) JSON(ctx context.Context) (json.RawMessage, error) {
 		return nil, err
 	}
 	p := a.props
+	if p.BindStack.IsSet() || p.BindThreshold.IsSet() {
+		return nil, fmt.Errorf("message: stack bindings require a Holder")
+	}
 	if p.ID != "" || p.Ref.ID() != "" || len(p.Sources) > 0 {
 		return nil, fmt.Errorf("message: Config does not accept Holder identity or Sources")
 	}

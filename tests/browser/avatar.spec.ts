@@ -1,5 +1,6 @@
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 const node = (page: Page, id: string) => page.locator(`#${id}`);
 async function open(page: Page) {
@@ -377,4 +378,21 @@ test("Avatar immutable image/icon class does not overwrite a computed Popover op
   await expect(node(page, "avatar-state-class-content")).toHaveCount(0);
   await expect(trigger).not.toHaveClass(/ant-avatar-image/);
   expect(errors).toEqual([]);
+});
+
+test("Showcase Avatar adjusts the overflow count in the browser", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/avatar?example=avatar-demo-max-count");
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") requests.push(r.url());
+  });
+  const sample = page.locator(".demo-stage");
+  const last = sample.locator(".ant-avatar-group .ant-avatar:visible").last();
+  await expect(last).toHaveText("+2");
+  await sample.getByRole("switch").click();
+  await expect(last).toHaveText("+1");
+  await sample.getByRole("spinbutton").press("ArrowUp");
+  await expect(last).toHaveText("+2");
+  expect(requests).toEqual([]);
+  await healthy();
 });

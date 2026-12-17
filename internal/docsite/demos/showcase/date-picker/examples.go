@@ -251,16 +251,20 @@ func ExtraFooter() templ.Component {
 }
 
 // Demo: size
-func Size(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(mux, app, "size", "medium", []string{"large", "medium", "small"}, func(label string) templ.Component {
-		size := config.Size(label)
-		return stack(
-			datepicker.New(datepicker.Props{Size: size}),
-			datepicker.New(datepicker.Props{Size: size, Picker: datepicker.Month}),
-			datepicker.Range(datepicker.RangeProps{Size: size}),
-			datepicker.New(datepicker.Props{Size: size, Picker: datepicker.Week}),
-		)
-	})
+func Size() templ.Component {
+	selected := state.New("showcase-date-picker-size", "medium")
+	var options []radio.GroupOption[string]
+	for _, label := range []string{"large", "medium", "small"} {
+		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
+	}
+	action := state.Update(selected, expr.Get(expr.Values(), expr.Literal("value")))
+	controls := radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Options: options, DefaultValue: option.Some(new("medium")), OnChange: event.Do[radio.GroupChange[string]](action)})
+	return column(controls, stack(
+		datepicker.New(datepicker.Props{BindSize: state.Bind(selected)}),
+		datepicker.New(datepicker.Props{BindSize: state.Bind(selected), Picker: datepicker.Month}),
+		datepicker.Range(datepicker.RangeProps{BindSize: state.Bind(selected)}),
+		datepicker.New(datepicker.Props{BindSize: state.Bind(selected), Picker: datepicker.Week}),
+	))
 }
 
 // Demo: cell-render
@@ -347,36 +351,27 @@ func ExternalPanel() templ.Component {
 }
 
 // Demo: buddhist-era
-func BuddhistEra(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	format := func(value date.Value) string {
-		v, ok := value.Civil()
-		if !ok {
-			return ""
-		}
-		return fmt.Sprintf("%04d-%02d-%02d", v.Year+543, v.Month, v.Day)
-	}
-	single, err := updateRegion(mux, app, "buddhist-day", func(e datepicker.Change) templ.Component { return antgo.Text(format(e.Value)) })
-	if err != nil {
-		return nil, err
-	}
-	pair, err := updateRegion(mux, app, "buddhist-period", func(e datepicker.RangeChange) templ.Component {
-		if e.Value == nil {
-			return antgo.Text("")
-		}
-		return antgo.Text(format(e.Value[0]) + " ~ " + format(e.Value[1]))
-	})
-	if err != nil {
-		return nil, err
-	}
+func BuddhistEra() templ.Component {
 	today := relative(0)
-	return column(
-		antgo.Text("Buddhist Era"),
-		row(
-			datepicker.New(datepicker.Props{DefaultValue: today, OnChange: single}),
-			antgo.Region("buddhist-day", antgo.Text(format(today))),
-		),
-		row(datepicker.Range(datepicker.RangeProps{OnChange: pair}), antgo.Region("buddhist-period")),
-	), nil
+	v, _ := today.Civil()
+	single := state.New("buddhist-day", fmt.Sprintf("%04d-%02d-%02d", v.Year+543, v.Month, v.Day))
+	pair := state.New("buddhist-period", "")
+	format := func(value expr.Expression) expr.Expression {
+		civil := expr.Get(value, expr.Literal("civil"))
+		part := func(key string) expr.Expression { return expr.Get(civil, expr.Literal(key)) }
+		two := func(key string) expr.Expression {
+			return expr.Call("slice", expr.Call("concat", expr.Literal("0"), expr.String(part(key))), expr.Literal(-2))
+		}
+		year := expr.String(expr.Call("add", part("year"), expr.Literal(543)))
+		year = expr.If(expr.Call("less", expr.Call("length", year), expr.Literal(4)), expr.Call("concat", expr.Literal("0"), year), year)
+		text := expr.Call("concat", year, expr.Literal("-"), two("month"), expr.Literal("-"), two("day"))
+		return expr.If(expr.Call("and", value, civil), text, expr.Literal(""))
+	}
+	value := expr.Get(expr.Values(), expr.Literal("value"))
+	period := expr.Call("concat", format(expr.Get(value, expr.Literal(0))), expr.Literal(" ~ "), format(expr.Get(value, expr.Literal(1))))
+	return column(antgo.Text("Buddhist Era"),
+		row(datepicker.New(datepicker.Props{DefaultValue: today, OnChange: event.Do[datepicker.Change](state.Update(single, format(value)))}), antgo.TextBind(state.Bind(single))),
+		row(datepicker.Range(datepicker.RangeProps{OnChange: event.Do[datepicker.RangeChange](state.Update(pair, expr.If(value, period, expr.Literal(""))))}), antgo.TextBind(state.Bind(pair))))
 }
 
 // Demo: status
@@ -420,10 +415,15 @@ func StyleClass() templ.Component {
 }
 
 // Demo: placement
-func Placement(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(mux, app, "placement", "topLeft", []string{"topLeft", "topRight", "bottomLeft", "bottomRight"}, func(place string) templ.Component {
-		return stack(datepicker.New(datepicker.Props{Placement: place}), datepicker.Range(datepicker.RangeProps{Placement: place}))
-	})
+func Placement() templ.Component {
+	selected := state.New("showcase-date-picker-placement", "topLeft")
+	var options []radio.GroupOption[string]
+	for _, label := range []string{"topLeft", "topRight", "bottomLeft", "bottomRight"} {
+		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
+	}
+	action := state.Update(selected, expr.Get(expr.Values(), expr.Literal("value")))
+	controls := radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Options: options, DefaultValue: option.Some(new("topLeft")), OnChange: event.Do[radio.GroupChange[string]](action)})
+	return column(controls, stack(datepicker.New(datepicker.Props{BindPlacement: state.Bind(selected)}), datepicker.Range(datepicker.RangeProps{BindPlacement: state.Bind(selected)})))
 }
 
 // Demo: suffix
@@ -476,17 +476,6 @@ func choose(mux *http.ServeMux, app *antgo.App, name, current string, labels []s
 		}),
 		antgo.Region(id, render(current)),
 	), nil
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }
 
 func width(size string) semantic.Style { return semantic.Style{"width": size, "max-width": "100%"} }

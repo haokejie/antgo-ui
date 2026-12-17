@@ -1,6 +1,7 @@
 import { ownEscape } from "../../internal/browser/floating/escape";
 import type { ImageConfig, ImageItem, JSONValue } from "../../internal/browser/generated/protocol";
 import type { ComponentContext } from "../../internal/browser/runtime/lifecycle";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 import { createPopupMotion } from "../../internal/browser/shared/css-motion";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
@@ -26,6 +27,12 @@ export type PreviewSaved = {
   reported: boolean | null;
   transition: boolean;
 };
+export function scaleStep(c: ImageConfig, context: ComponentContext) {
+  if (!c.scaleStepBinding) return c.scaleStep;
+  const step = readNumberBinding(context.models, c.scaleStepBinding);
+  if (step <= 0) throw Error("image: bound ScaleStep must be positive");
+  return step;
+}
 export function createPreview(options: {
   root: HTMLElement;
   bank: HTMLTemplateElement;
@@ -87,7 +94,7 @@ export function createPreview(options: {
     open: options.open,
     movable: () => c.movable,
     wheel: () => c.wheel,
-    bounds: () => ({ min: c.minScale, max: c.maxScale, step: c.scaleStep }),
+    bounds: () => ({ min: c.minScale, max: c.maxScale, step: scaleStep(c, context) }),
     commit: options.commit,
     paint: () => paint(),
     change: (transform, action) =>

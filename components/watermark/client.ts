@@ -1,4 +1,9 @@
-import { type JSONValue, parseWatermarkConfig } from "../../internal/browser/generated/protocol";
+import {
+  type JSONValue,
+  parseWatermarkConfig,
+  type ValueBinding,
+  type WatermarkBindings,
+} from "../../internal/browser/generated/protocol";
 import {
   type ComponentContext,
   lifecycle,
@@ -13,6 +18,7 @@ import {
   prepareSemanticStyle,
   quote,
 } from "../../internal/browser/shared/semantic-styles";
+import { decodeColor } from "../../internal/colorengine/snapshot.mjs";
 import { clips } from "./clips";
 import { provide } from "./context";
 import { loadImage, nativePaint, patternSources, validatePaint } from "./paint";
@@ -74,7 +80,51 @@ function fontInput(raw: unknown): FontInput {
   }
   return raw as FontInput;
 }
-function read(root: HTMLElement) {
+function boundValues(bindings: WatermarkBindings, context: ComponentContext) {
+  const number = (binding: ValueBinding | undefined, optional = false) => {
+    if (!binding) return;
+    const { value, codec } = context.models.source(binding);
+    if (codec.kind !== "number" || (!optional && codec.nullable))
+      throw Error("watermark: invalid number binding");
+    if (optional && value == null) return;
+    if (
+      typeof value !== "number" ||
+      !Number.isFinite(value) ||
+      Math.abs(value) > Number.MAX_SAFE_INTEGER
+    )
+      throw Error("watermark: expected a finite safe number");
+    return value;
+  };
+  let content: string | undefined;
+  if (bindings.content) {
+    const { value, codec } = context.models.source(bindings.content);
+    if (codec.kind !== "string" || codec.nullable || typeof value !== "string")
+      throw Error("watermark: invalid content binding");
+    content = value;
+  }
+  let color: string | undefined;
+  if (bindings.color) {
+    const { value, codec } = context.models.source(bindings.color);
+    if (codec.kind !== "value") throw Error("watermark: invalid color binding");
+    const snapshot = decodeColor(value);
+    if (!snapshot) throw Error("watermark: missing bound color");
+    const { r, g, b, a } = snapshot.meta;
+    color = a === 1 ? `rgb(${r},${g},${b})` : `rgba(${r},${g},${b},${a})`;
+  }
+  return {
+    content,
+    color,
+    rotate: number(bindings.rotate),
+    zIndex: number(bindings.zIndex),
+    fontSize: number(bindings.fontSize),
+    gapX: number(bindings.gapX, true),
+    gapY: number(bindings.gapY, true),
+    offsetLeft: number(bindings.offsetLeft, true),
+    offsetTop: number(bindings.offsetTop, true),
+  };
+}
+
+function read(root: HTMLElement, context: ComponentContext) {
   const config = parseWatermarkConfig(JSON.parse(root.dataset.antgoProps ?? ""));
   if (
     !(root instanceof HTMLDivElement) ||
@@ -88,6 +138,7 @@ function read(root: HTMLElement) {
     config.semantics[0].styles[0]?.part !== "root"
   )
     throw Error("watermark: invalid root");
+  if (config.bindings) boundValues(config.bindings, context);
   const font = fontInput(config.font);
   const lines = config.content.map((line) => ({ text: line.text, font: fontInput(line.font) }));
   for (const pair of [config.gap, config.offset])
@@ -159,12 +210,12 @@ function saved(value: JSONValue): Saved {
   return { info, mark, cache, deps: value.deps, locked: value.locked };
 }
 
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  read(root, context);
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const c = read(root),
+    const c = read(root, context),
       { config } = c;
     owner.cleanup(c.styles.mount(root));
     mountDOMEvents(root, config.events, context, owner.signal);
@@ -187,6 +238,7 @@ export const mount: Mount = (root, context) =>
         typeof token.zIndexPopupBase !== "number"
       )
         throw Error("watermark: missing theme defaults");
+      const bound = config.bindings && boundValues(config.bindings, context);
       const font: Font = {
         color: token.colorFill,
         fontSize: token.fontSizeLG,
@@ -196,22 +248,28 @@ export const mount: Mount = (root, context) =>
         textAlign: "center",
         ...c.font,
       };
-      const lines: ContentLine[] = c.lines.map((line) => ({
-        text: line.text,
-        font: { ...font, ...line.font },
-      }));
-      const [gapX = 100, gapY = 100] = config.gap ?? [];
+      if (bound?.fontSize !== undefined) font.fontSize = bound.fontSize;
+      if (bound?.color !== undefined) font.color = bound.color;
+      const lines: ContentLine[] =
+        bound?.content !== undefined
+          ? [{ text: bound.content, font }]
+          : c.lines.map((line) => ({
+              text: line.text,
+              font: { ...font, ...line.font },
+            }));
+      const gapX = bound?.gapX ?? config.gap?.[0] ?? 100;
+      const gapY = bound?.gapY ?? config.gap?.[1] ?? 100;
       const placement: Mark = {
-        zIndex: config.zIndex ?? token.zIndexPopupBase - 1,
+        zIndex: bound?.zIndex ?? config.zIndex ?? token.zIndexPopupBase - 1,
         gapX,
         gapY,
-        offsetLeft: config.offset?.[0] ?? gapX / 2,
-        offsetTop: config.offset?.[1] ?? gapY / 2,
+        offsetLeft: bound?.offsetLeft ?? config.offset?.[0] ?? gapX / 2,
+        offsetTop: bound?.offsetTop ?? config.offset?.[1] ?? gapY / 2,
       };
       return {
         lines,
         placement,
-        rotate: config.rotate ?? -22,
+        rotate: bound?.rotate ?? config.rotate ?? -22,
         width: config.width,
         height: config.height,
         image: config.image ?? "",
@@ -315,8 +373,10 @@ export const mount: Mount = (root, context) =>
       });
       return patternsReady;
     };
-    const render = () => {
-      const wanted = desired();
+    let image: Promise<HTMLImageElement> | undefined;
+    let drawVersion = 0;
+    const render = (wanted = desired()) => {
+      const version = ++drawVersion;
       const canvas = document.createElement("canvas"),
         ctx = canvas.getContext("2d");
       if (!ctx) return;
@@ -345,7 +405,7 @@ export const mount: Mount = (root, context) =>
       height = wanted.height ?? height;
       const ratio = window.devicePixelRatio || 1;
       const draw = (content: ContentLine[] | HTMLImageElement) => {
-        if (owner.signal.aborted) return;
+        if (owner.signal.aborted || version !== drawVersion) return;
         const key = cacheKey(
           content,
           wanted.rotate,
@@ -370,7 +430,7 @@ export const mount: Mount = (root, context) =>
             ),
           };
         info = cache.info;
-        mark = desired().placement;
+        mark = wanted.placement;
         append();
       };
       const text = () => {
@@ -383,22 +443,33 @@ export const mount: Mount = (root, context) =>
             });
         else draw(wanted.lines);
       };
-      if (wanted.image)
-        loadImage(wanted.image, owner.signal)
+      if (wanted.image) {
+        image ??= loadImage(wanted.image, owner.signal);
+        image
           .then(draw, () => {
-            if (!owner.signal.aborted) text();
+            if (owner.signal.aborted || version !== drawVersion) return;
+            image = undefined;
+            text();
           })
           .catch((error: unknown) => {
             if (!owner.signal.aborted) context.report(error);
           });
-      else text();
+      } else text();
     };
+    let pending = false;
     const lock = () => {
       locked = true;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         frame = 0;
         locked = false;
+        if (!pending || owner.signal.aborted) return;
+        pending = false;
+        try {
+          update();
+        } catch (error) {
+          context.report(error);
+        }
       });
     };
     function sync() {
@@ -406,14 +477,28 @@ export const mount: Mount = (root, context) =>
       lock();
       render();
     }
-    const update = () => {
+    function update() {
       if (owner.signal.aborted) return;
-      const key = JSON.stringify(desired());
-      if (key !== deps) {
-        deps = key;
-        sync();
+      const next = desired();
+      const key = JSON.stringify(next);
+      if (key === deps) return;
+      // A second model write in one frame must still paint the final value.
+      if (locked) {
+        pending = true;
+        return;
       }
-    };
+      deps = key;
+      lock();
+      render(next);
+    }
+    if (config.bindings) {
+      const models = Object.values(config.bindings).map((binding) => binding.model);
+      owner.cleanup(
+        context.models.subscribe((changes) => {
+          if (!changes.size || models.some((name) => changes.has(name))) update();
+        }),
+      );
+    }
     connect();
     if (config.inherit)
       owner.cleanup(
@@ -476,7 +561,11 @@ export const mount: Mount = (root, context) =>
       }),
       restore(value: JSONValue) {
         const restored = saved(value);
+        drawVersion++;
+        pending = false;
         ({ info, mark, cache, deps, locked } = restored);
+        // A pending image or pattern had no bitmap to transfer to this owner.
+        if (!info) deps = null;
         cancelAnimationFrame(frame);
         frame = 0;
         if (locked) lock();

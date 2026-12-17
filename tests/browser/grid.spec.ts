@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 async function open(page: Page) {
   const errors: string[] = [];
@@ -723,4 +724,26 @@ test("late failed observer publication sends no transient Go callback", async ({
   });
   await region(page, "observer");
   await expect.poll(() => calls).toBe(3);
+});
+
+test("Showcase Grid changes gutter and column count locally", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/grid?example=grid-demo-playground");
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") requests.push(r.url());
+  });
+  const sample = page.locator("#grid-playground");
+  const cells = sample.locator(".grid-playground-row > .ant-col:visible");
+  await expect(cells).toHaveCount(8);
+  const first = await cells.first().elementHandle();
+  await sample.getByRole("slider", { name: "Horizontal Gutter (px)" }).press("ArrowRight");
+  await expect(cells.first()).toHaveCSS("padding-left", "12px");
+  await sample.getByRole("slider", { name: "Vertical Gutter (px)" }).press("ArrowRight");
+  await expect(sample.locator(".grid-playground-row")).toHaveCSS("row-gap", "24px");
+  await sample.getByRole("slider", { name: "Column Count" }).press("ArrowRight");
+  await expect(cells).toHaveCount(12);
+  await expect(sample.locator("code")).toContainText("Gutter: [24, 24] · Span: 4");
+  expect(await first.evaluate((n) => n.isConnected)).toBe(true);
+  expect(requests).toEqual([]);
+  await healthy();
 });

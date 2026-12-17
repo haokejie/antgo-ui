@@ -101,6 +101,7 @@
     }
   ],
   "Fields": {
+    "OptionsExpr": "浏览器端候选项表达式。Value 为搜索文本，返回字符串数组或含 value 和 label 的文本对象数组。选项值须唯一，与 Options、OptionsSource 和 Renderer 互斥。",
     "Options": "设置可供选择的选项列表。",
     "DataSource": "自动完成的数据源，请使用 options 替代。",
     "Value": "指定当前选中的条目。",

@@ -35,7 +35,7 @@
     {
       "Key": "customSize",
       "Title": "自定义尺寸",
-      "Description": "自定义尺寸。"
+      "Description": "使用 BindSize 在本地调节二维码大小，图标边长保持为二维码的四分之一。"
     },
     {
       "Key": "customColor",
@@ -74,6 +74,10 @@
     }
   ],
   "Fields": {
+    "Bind": "绑定二维码文本。输入为空时隐藏二维码，恢复内容后重新显示。与 Value 互斥。",
+    "BindSize": "绑定二维码边长，单位为像素。与 Size 互斥。",
+    "BindErrorLevel": "绑定纠错等级，可选 L、M、Q、H。与 ErrorLevel 互斥。",
+    "IconSizeRatio": "图标边长与二维码边长的比例，尺寸变化时同步缩放。与 IconSize 互斥。",
     "Value": "扫描后的文本。",
     "Type": "渲染类型。",
     "Size": "二维码大小。",

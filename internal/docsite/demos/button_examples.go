@@ -11,18 +11,9 @@ import (
 
 // Button follows the public demos in components/button/index.zh-CN.md at the pinned version.
 func Button(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
-	placement, err := buttondemo.IconPlacement(mux, app, buttonSearchIcon())
-	if err != nil {
-		return nil, err
-	}
-	size, err := buttondemo.Size(mux, app, icons.Builtin("download", nil))
-	if err != nil {
-		return nil, err
-	}
-	loading, err := buttondemo.Loading(mux, app, poweroffIcon(), syncIcon())
-	if err != nil {
-		return nil, err
-	}
+	placement := buttondemo.IconPlacement(buttonSearchIcon())
+	size := buttondemo.Size(icons.Builtin("download", nil))
+	loading := buttondemo.Loading(poweroffIcon(), syncIcon())
 	return []Scenario{
 		{ID: "button-demo-basic", Title: "语法糖", Description: "通过 Type 设置主按钮、默认按钮、虚线按钮、文本按钮和链接按钮。同一操作区域建议只放一个主按钮。", Content: buttondemo.Basic()},
 		{ID: "button-demo-color-variant", Title: "颜色与变体", Description: "组合使用 Color 和 Variant，让同一种颜色呈现六种不同的按钮外观。", Content: buttondemo.ColorVariant()},

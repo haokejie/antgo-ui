@@ -16,10 +16,11 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"math/rand/v2"
+	rand "math/rand/v2"
 	"net/http"
 	"strings"
 )
@@ -47,7 +48,7 @@ func Basic() templ.Component {
 }
 
 // Demo: no-wrapper
-func NoWrapper(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func NoWrapper() templ.Component {
 	type counters struct {
 		Gold  float64 `json:"gold"`
 		Red   float64 `json:"red"`
@@ -56,22 +57,13 @@ func NoWrapper(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	}
 	shown := counters{11, 25, "◷", 109}
 	counts := state.New("badge-standalone-counts", shown)
-	change, err := event.NewEndpoint[switcher.Change]("/actions/showcase/badge-standalone", func(_ context.Context, e switcher.Change) (event.Result, error) {
-		var next counters
-		if e.Checked {
-			next = shown
-		}
-		return event.Result{Commands: []event.Command{event.Send(state.Set(counts, next))}}, nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
+	change := event.Do[switcher.Change](state.Update(counts, expr.If(
+		expr.Get(expr.Values(), expr.Literal("checked")), expr.Literal(shown), expr.Literal(counters{}))))
 	number := func(name string) badge.Binding { return badge.Bind(state.Field[float64](counts, state.Path(name))) }
 	return row(
 		switcher.New(switcher.Props{
 			DefaultChecked: option.Some(true),
-			OnChange:       change.Binding(),
+			OnChange:       change,
 			Attrs:          templ.Attributes{"aria-label": "Show badge counts"},
 		}),
 		badge.New(badge.Props{BindCount: number("gold"), ShowZero: option.Some(true), Color: option.Some("#faad14")}),
@@ -81,7 +73,7 @@ func NoWrapper(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			Styles:    semantic.Styles{"indicator": {"background": "transparent", "box-shadow": "none", "font-size": "20px", "color": "#f5222d"}},
 		}),
 		badge.New(badge.Props{BindCount: number("green"), Style: semantic.Style{"background-color": "#52c41a"}}),
-	), nil
+	)
 }
 
 // Demo: overflow

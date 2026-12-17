@@ -138,6 +138,27 @@ func New[T any](props Props[T]) templ.Component {
 		if err != nil {
 			return err
 		}
+		var handleConditions []protocol.Condition
+		if len(p.HandleDisabledWhen) > 0 {
+			if p.Disabled != nil || !rangeEnabled || p.ResolveSemantic != nil || defaults.Resolve.IsSet() {
+				return fmt.Errorf("slider: HandleDisabledWhen requires Range without Disabled or Go semantic callbacks")
+			}
+			flags := make([]bool, len(p.HandleDisabledWhen))
+			for i, test := range p.HandleDisabledWhen {
+				condition, initial, err := control.Condition(ctx, test)
+				if err != nil {
+					return err
+				}
+				if condition == nil {
+					return fmt.Errorf("slider: missing HandleDisabledWhen condition %d", i)
+				}
+				handleConditions = append(handleConditions, *condition)
+				flags[i] = initial
+			}
+			if !settings.ComponentDisabled {
+				disabled = flags
+			}
+		}
 		condition, off, err := control.Condition(ctx, p.DisabledWhen)
 		if err != nil {
 			return err
@@ -312,6 +333,9 @@ func New[T any](props Props[T]) templ.Component {
 		}
 		if condition != nil {
 			wire["disabledWhen"] = condition
+		}
+		if len(handleConditions) > 0 {
+			wire["handleDisabledWhen"] = handleConditions
 		}
 		for name, v := range map[string]option.Value[float64]{"count": p.Count, "maxCount": r.MaxCount, "startPoint": p.StartPoint} {
 			if n, ok := v.Get(); ok {

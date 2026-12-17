@@ -507,3 +507,27 @@ func TestImageRenderableZeroPlaceholder(t *testing.T) {
 		}
 	}
 }
+
+func TestLocalPreviewScaleStep(t *testing.T) {
+	step := state.Bind(state.New("image-zoom-step", .75))
+	view := func(preview image.Preview) templ.Component {
+		return image.New(image.Props{ID: "preview-step", Src: "/item.png", Preview: preview})
+	}
+	_, body, _, _ := prepareImageSSR(t, view(image.Preview{BindScaleStep: step}))
+	_, _, wire := imageController(t, body, "preview-step")
+	if wire.ScaleStep != .75 || wire.ScaleStepBinding == nil || wire.ScaleStepBinding.Model != "image-zoom-step" {
+		t.Fatal("missing initial scale step or binding", wire.ScaleStep, wire.ScaleStepBinding)
+	}
+	app, err := antgo.New(antgo.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range []image.Preview{
+		{BindScaleStep: step, ScaleStep: option.Some(1.)},
+		{BindScaleStep: state.Bind(state.New("invalid-step", 0.))},
+	} {
+		if _, err := app.Prepare(t.Context(), antgo.PageProps{}, view(p)); err == nil {
+			t.Fatal("invalid bound scale step accepted")
+		}
+	}
+}

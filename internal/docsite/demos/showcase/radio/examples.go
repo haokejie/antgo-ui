@@ -1,7 +1,6 @@
 package radiodemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -15,7 +14,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 	"slices"
 )
 
@@ -92,24 +90,16 @@ func Radiogroup() templ.Component {
 }
 
 // Demo: radiogroup-more
-func RadiogroupMore(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func RadiogroupMore() templ.Component {
 	items := options("Option A", "Option B", "Option C", "More...")
 	for i := range items {
 		items[i].Style = semantic.Style{"height": "32px", "line-height": "32px"}
 	}
-	items[3].Label = row(antgo.Text("More..."), antgo.Region("radio-more-input"))
-	change, err := updateRegion(mux, app, "radio-more-input", func(e radio.GroupChange[string]) templ.Component {
-		if e.Value != nil && *e.Value == "More..." {
-			return input.New(input.Props{Variant: "filled", Placeholder: "please input", Style: width("120px")})
-		}
-		return antgo.Text("")
-	})
-	if err != nil {
-		return nil, err
-	}
+	selected := state.New("radio-more", ptr("Option A"))
+	items[3].Label = row(antgo.Text("More..."), antgo.ShowWhen(state.Is(selected, ptr("More...")), input.New(input.Props{Variant: "filled", Placeholder: "please input", Style: width("120px")})))
 	return flex.New(flex.Props{Gap: "large", Wrap: true, Align: "flex-start"},
-		radio.Group(radio.GroupProps[string]{Options: items, Vertical: true, DefaultValue: option.Some(ptr("Option A")), OnChange: change}),
-		radio.Group(radio.GroupProps[string]{Options: options("Apple", "Pear", "Orange"), Vertical: true, OptionType: radio.ButtonOption})), nil
+		radio.Group(radio.GroupProps[string]{Options: items, Vertical: true, Bind: state.Bind(selected)}),
+		radio.Group(radio.GroupProps[string]{Options: options("Apple", "Pear", "Orange"), Vertical: true, OptionType: radio.ButtonOption}))
 }
 
 // Demo: radiogroup-block
@@ -217,17 +207,6 @@ func row(items ...templ.Component) templ.Component {
 
 func toggle(label string, ref state.Ref[bool]) templ.Component {
 	return button.New(button.Props{Type: button.Primary, OnClick: event.Do[button.Click](state.Toggle(ref))}, antgo.Text(label))
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }
 
 func width(size string) semantic.Style { return semantic.Style{"width": size, "max-width": "100%"} }

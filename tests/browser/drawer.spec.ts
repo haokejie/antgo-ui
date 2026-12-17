@@ -896,6 +896,10 @@ test("Showcase Drawer completes its inline slide transition", async ({ page }) =
 test("Showcase Drawer preserves its panel while loading and stays closed after reload", async ({
   page,
 }) => {
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
   const healthy = await openComponent(page, "/components/drawer?example=drawer-demo-loading");
   await page.locator(".demo-stage .ant-btn").first().click();
   const panel = page.locator(".ant-drawer-content-wrapper");
@@ -906,7 +910,12 @@ test("Showcase Drawer preserves its panel while loading and stays closed after r
   await expect(panel.locator(".ant-skeleton")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
-  await expect(panel.locator(".ant-skeleton")).toHaveCount(0);
+  await expect(
+    panel
+      .locator("[data-antgo-component=stateview]")
+      .filter({ has: page.locator(".ant-skeleton") }),
+  ).toHaveAttribute("hidden", "");
   await expect(panel).toBeHidden();
+  expect(posts).toEqual([]);
   await healthy();
 });

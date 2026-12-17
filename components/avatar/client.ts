@@ -15,6 +15,7 @@ import {
   validateAvatarContext,
   validateAvatarSize,
 } from "../../internal/browser/shared/avatar-context";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import {
@@ -122,6 +123,7 @@ function read(root: HTMLElement): AvatarConfig {
       c.srcBinding ||
       c.srcSetBinding ||
       c.textBinding ||
+      c.gapBinding ||
       c.onClick ||
       c.onError ||
       c.events.length
@@ -161,6 +163,7 @@ export const validate = (root: HTMLElement, context: ComponentContext): void => 
   if (c.kind === "avatar") currentAvatarContext(root, c.context, context.parentOf);
   for (const binding of [c.srcBinding, c.srcSetBinding, c.textBinding])
     if (binding) textValue(context, binding);
+  if (c.gapBinding) readNumberBinding(context.models, c.gapBinding);
   if (c.preserveImageWhen) context.models.condition(c.preserveImageWhen);
   if (c.kind === "avatar")
     validateBreakpoints(context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token);
@@ -426,6 +429,13 @@ export const mount: Mount = (root, context) =>
           if (source) source.content.textContent = text;
         }
       }
+      if (c.gapBinding) {
+        const next = readNumberBinding(context.models, c.gapBinding);
+        if (c.gap !== next) {
+          c.gap = next;
+          measure();
+        }
+      }
       draw();
     };
     const update = () => {
@@ -481,7 +491,8 @@ export const mount: Mount = (root, context) =>
     mounted = true;
     update();
     watch();
-    owner.cleanup(context.models.subscribe(update));
+    if (c.srcBinding || c.srcSetBinding || c.textBinding || c.gapBinding)
+      owner.cleanup(context.models.subscribe(update));
     if (original?.complete && original.naturalWidth === 0 && src)
       queueMicrotask(() => {
         if (!owner.signal.aborted && mode === "image") original.dispatchEvent(new Event("error"));

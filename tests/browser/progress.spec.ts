@@ -237,6 +237,9 @@ async function region(page: Page, mode: string) {
 }
 async function openProgressExamples(page: Page) {
   const errors = health(page);
+  page.on("request", (request) => {
+    if (request.method() === "POST") errors.push(request.url());
+  });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const response = await page.goto("/components/progress?csp=strict");
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
@@ -283,7 +286,7 @@ test("dynamic Progress animates both existing tracks on increase and decrease", 
   expect(errors).toEqual([]);
 });
 
-test("Progress preserves matching circle steps and dashboard motion across Go updates", async ({
+test("Progress preserves matching circle steps and dashboard motion across local updates", async ({
   page,
 }) => {
   const errors = await openProgressExamples(page);
@@ -295,7 +298,7 @@ test("Progress preserves matching circle steps and dashboard motion across Go up
   const paths = dynamic.locator(".ant-progress-circle-path");
   const sliders = steps.getByRole("slider");
   const dashboard = page.locator("#progress-demo-dashboard .demo-stage");
-  // Listen on the demo because Region replaces the SVG nodes.
+  const retained = await paths.first().elementHandle();
   const motion = await steps.evaluateHandle((stage) => {
     const segments = new Set<EventTarget>();
     stage.addEventListener("transitionend", (event) => {
@@ -320,6 +323,7 @@ test("Progress preserves matching circle steps and dashboard motion across Go up
     await expect(paths).toHaveCount(count);
     // As in antd, the five retained paths animate. The added path starts at its final size.
     await expect.poll(() => motion.evaluate((segments) => segments.size)).toBe(5);
+    expect(await paths.first().evaluate((node, old) => node === old, retained)).toBe(true);
     expect(await fixed.evaluate((node, old) => node === old, reference)).toBe(true);
   }
   await expect(dynamic).toHaveAttribute("aria-valuenow", "100");
@@ -478,5 +482,43 @@ test("Region switching to mini Circle commits its 20px body before any deferred 
   await expect(body).toHaveCSS("height", "20px");
   await page.clock.runFor(100);
   await expect(body).toHaveCSS("width", "20px");
+  expect(errors).toEqual([]);
+});
+
+test("Showcase Progress redraws the existing circle throughout a drag with no POSTs", async ({
+  page,
+}) => {
+  const errors = await openProgressExamples(page);
+  const stage = page.locator("#progress-demo-circle-steps .demo-stage");
+  const handle = stage.getByRole("slider", { name: "Custom count" });
+  const circle = stage.getByRole("progressbar").last();
+  const first = await circle.locator(".ant-progress-circle-path").first().elementHandle();
+  const counts = await circle.evaluateHandle((node) => {
+    const sizes = new Set<number>();
+    const observer = new MutationObserver(() =>
+      sizes.add(node.querySelectorAll(".ant-progress-circle-path").length),
+    );
+    observer.observe(node, { childList: true, subtree: true });
+    return { sizes, observer };
+  });
+  await handle.scrollIntoViewIfNeeded();
+  const box = await handle.boundingBox();
+  const rail = await stage.locator(".ant-slider-rail").first().boundingBox();
+  if (!box || !rail) throw Error("missing circle controls");
+  const y = box.y + box.height / 2;
+  await page.mouse.move(box.x + box.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(rail.x + rail.width - 1, y, { steps: 15 });
+  await expect(circle.locator(".ant-progress-circle-path")).toHaveCount(10);
+  await page.mouse.move(rail.x + 1, y, { steps: 20 });
+  await expect(circle.locator(".ant-progress-circle-path")).toHaveCount(2);
+  await page.mouse.up();
+  expect(
+    await counts.evaluate(({ sizes, observer }) => {
+      observer.disconnect();
+      return sizes.size;
+    }),
+  ).toBeGreaterThan(4);
+  expect(await first.evaluate((n) => n.isConnected)).toBe(true);
   expect(errors).toEqual([]);
 });

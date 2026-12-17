@@ -80,6 +80,8 @@
     }
   ],
   "Fields": {
+    "HolderProps.BindStack": "绑定堆叠开关，保留已显示的消息。与 Stack 互斥。",
+    "HolderProps.BindThreshold": "绑定堆叠阈值。单独使用时开启堆叠，与 Stack 互斥。",
     "Key": "当前提示的唯一标志。",
     "Content": "提示内容。",
     "Icon": "自定义图标。",

@@ -2041,8 +2041,13 @@ export const mount: Mount = (root, context) =>
           return {
             commit() {
               if (command.action === "keys") {
-                if (!command.keys) throw Error("table: filter keys are missing");
-                perform({ type: "filterKeys", key, keys: command.keys as Key[] });
+                let keys = command.keys;
+                if (command.textBinding) {
+                  const text = context.models.read(command.textBinding, "string");
+                  keys = text ? [text] : [];
+                }
+                if (!keys) throw Error("table: filter keys are missing");
+                perform({ type: "filterKeys", key, keys: keys as Key[] });
               } else if (command.action === "confirm")
                 perform({
                   type: "filterConfirm",

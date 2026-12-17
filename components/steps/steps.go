@@ -190,7 +190,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		}
 		legacy, hasLegacy := p.ProgressDot.(ProgressDotRender)
 		legacyCallback := hasLegacy && legacy != nil
-		if p.Bind.IsSet() && (p.IconRender != nil || legacyCallback || p.ResolveSemantic != nil || defaults.Resolve.IsSet()) {
+		if (p.Bind.IsSet() || p.BindItemCount.IsSet()) && (p.IconRender != nil || legacyCallback || p.ResolveSemantic != nil || defaults.Resolve.IsSet()) {
 			return fmt.Errorf("steps: local Bind cannot execute Go render or semantic callbacks; use Current with a Go Region render")
 		}
 		current, binding, valueCodec, err := currentValue(ctx, p)
@@ -198,11 +198,31 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			return err
 		}
 		planInput := input(p, current)
-		plan, err := stepseval.Plan(ctx, planInput)
+		activeInput := planInput
+		var itemCountBinding *protocol.ValueBinding
+		if p.BindItemCount.IsSet() {
+			raw, n, err := p.BindItemCount.Source(ctx)
+			if err != nil {
+				return err
+			}
+			count, err := protocol.Decode[protocol.ValueBinding]("ValueBinding", raw)
+			if err != nil {
+				return err
+			}
+			if err = control.ValidateNumberBinding(ctx, &count, "steps"); err != nil {
+				return err
+			}
+			if n < 0 || n > float64(len(p.Items)) || math.Trunc(n) != n {
+				return fmt.Errorf("steps: BindItemCount must be an integer between 0 and %d", len(p.Items))
+			}
+			itemCountBinding = &count
+			activeInput.Items = planInput.Items[:int(n)]
+		}
+		plan, err := stepseval.Plan(ctx, activeInput)
 		if err != nil {
 			return err
 		}
-		xsInput := planInput
+		xsInput := activeInput
 		xsInput.Xs = true
 		xsPlan, err := stepseval.Plan(ctx, xsInput)
 		if err != nil {
@@ -364,7 +384,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if frame.ComponentPrefix != "" {
 			componentPrefix = &frame.ComponentPrefix
 		}
-		wire := protocol.StepsConfig{Input: planInput, Binding: binding, ValueCodec: valueCodec, Items: wireItems, RootPrefix: settings.PrefixCls, RootTag: frame.RootTag, ItemTag: frame.ItemTag, Component: frame.Component, ComponentPrefix: componentPrefix, RailFollowPrevStatus: frame.RailFollowPrevStatus, Variant: string(variant), Size: string(size), Offset: p.Offset, Ellipsis: p.Ellipsis, Queries: media, HashClass: hash, ZeroRuntime: zero, Semantics: states, Events: events, OnChange: onChange, Warnings: append(warnings(ctx, p), frame.Warnings...)}
+		wire := protocol.StepsConfig{ItemCountBinding: itemCountBinding, Input: planInput, Binding: binding, ValueCodec: valueCodec, Items: wireItems, RootPrefix: settings.PrefixCls, RootTag: frame.RootTag, ItemTag: frame.ItemTag, Component: frame.Component, ComponentPrefix: componentPrefix, RailFollowPrevStatus: frame.RailFollowPrevStatus, Variant: string(variant), Size: string(size), Offset: p.Offset, Ellipsis: p.Ellipsis, Queries: media, HashClass: hash, ZeroRuntime: zero, Semantics: states, Events: events, OnChange: onChange, Warnings: append(warnings(ctx, p), frame.Warnings...)}
 		encoded, err := protocol.Marshal("StepsConfig", wire)
 		if err != nil {
 			return err

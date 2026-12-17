@@ -490,7 +490,7 @@ export const mount: Mount = (root, context) =>
       geometry.write(
         paintView({
           root,
-          ...(trigger.hasAttribute("data-antgo-colorpicker-trigger") ? { trigger } : {}),
+          trigger,
           ...(content ? { content } : {}),
           ...(popup ? { popup } : {}),
           c,

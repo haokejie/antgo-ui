@@ -23,6 +23,7 @@ import { isUploadMutation, type UploadProjection } from "../../../components/upl
 import {
   type Binding,
   type Command,
+  type DelayedActions,
   type DevWarning,
   type Envelope,
   type FormFieldData,
@@ -33,6 +34,8 @@ import {
   type JSONValue,
   type PageConfig,
   parseBinding,
+  parseDelayedActions,
+  parseExpression,
   parseFormCapture,
   parseFormConfig,
   parseFormFieldScroll,
@@ -56,6 +59,7 @@ import {
 import { at, type NamePath, namePath } from "../shared/binding";
 import { readLayout } from "../shared/compact";
 import { DevWarnings } from "../shared/dev-warning";
+import { evaluateExpression, validateExpression } from "../shared/expression";
 import { invokeFocusControl } from "../shared/focus-control";
 import { fieldControl, fieldsValue } from "../shared/form-actions";
 import { isFormRoot } from "../shared/form-boundaries";
@@ -451,7 +455,29 @@ export class Events {
     if (messages === undefined) throw new DOMException("Obsolete validation", "AbortError");
     return messages;
   }
+  private readonly timers = new Map<HTMLElement, Map<string, Set<number>>>();
+  private schedule(root: HTMLElement, name: string, steps: DelayedActions[], data: JSONValue) {
+    const byEvent = this.timers.get(root) ?? new Map<string, Set<number>>();
+    const active = byEvent.get(name) ?? new Set<number>();
+    for (const id of active) window.clearTimeout(id);
+    active.clear();
+    this.timers.set(root, byEvent);
+    byEvent.set(name, active);
+    for (const step of steps) {
+      const id = window.setTimeout(() => {
+        active.delete(id);
+        if (!active.size) byEvent.delete(name);
+        if (!byEvent.size) this.timers.delete(root);
+        if (root.isConnected)
+          this.emit(root, name, { kind: "local", commands: step.commands }, data);
+      }, step.delay);
+      active.add(id);
+    }
+  }
   abort(root: HTMLElement): void {
+    for (const timers of this.timers.get(root)?.values() ?? [])
+      for (const id of timers) window.clearTimeout(id);
+    this.timers.delete(root);
     this.generations.set(root, (this.generations.get(root) ?? 0) + 1);
     for (const controller of this.owners.get(root) ?? []) controller.abort();
     this.owners.delete(root);
@@ -469,7 +495,7 @@ export class Events {
     this.channels.delete(key);
   }
   destroyTree(tree: ParentNode, retained?: ReadonlySet<HTMLElement>): void {
-    for (const owner of this.owners.keys())
+    for (const owner of new Set([...this.owners.keys(), ...this.timers.keys()]))
       if (!retained?.has(owner) && logicalContains(tree, owner)) this.abort(owner);
   }
   operations(
@@ -482,6 +508,7 @@ export class Events {
     themeVersions?: Map<string, number>,
     answers: Resolved[] = [],
     removedTrees: readonly ParentNode[] = [],
+    eventData?: JSONValue,
   ): {
     theme: PreparedThemes;
     values: ReadonlyMap<string, JSONValue>;
@@ -716,22 +743,26 @@ export class Events {
       }
       if (
         command.type === "model.set" ||
+        command.type === "model.update" ||
         command.type === "model.toggle" ||
         command.type === "model.patch"
       ) {
-        let value = command.data;
+        let value: unknown = command.data;
+        const previous = models.get(command.target);
+        const current = preview.has(command.target)
+          ? (preview.get(command.target) as JSONValue)
+          : previous;
+        if (command.type === "model.update") {
+          const expression = parseExpression(command.data);
+          validateExpression(expression, true);
+          value = evaluateExpression(expression, { value: current, previous, values: eventData });
+        }
         if (command.type === "model.toggle") {
-          const current = preview.has(command.target)
-            ? preview.get(command.target)
-            : models.get(command.target);
           if (typeof current !== "boolean" || value !== null)
             throw new Error("antgo: invalid toggle command");
           value = !current;
         }
         if (command.type === "model.patch") {
-          const current = preview.has(command.target)
-            ? (preview.get(command.target) as JSONValue)
-            : models.get(command.target);
           value = models.patched(command.target, current, parseModelPatch(command.data));
         }
         models.validate(command.target, value);
@@ -1268,6 +1299,21 @@ export class Events {
         !binding.commands.length
       )
         throw new Error("antgo: malformed local binding");
+      const steps: DelayedActions[] = [];
+      const immediate = binding.commands.filter((command) => {
+        if (command.type !== "event.after") return true;
+        const step = parseDelayedActions(command.data);
+        if (
+          command.target !== "" ||
+          step.delay < 1 ||
+          step.delay > 2147483647 ||
+          !step.commands.length ||
+          step.commands.some((c) => c.type === "event.after")
+        )
+          throw Error("event: invalid delayed action");
+        steps.push(step);
+        return false;
+      });
       const ticket = Symbol("theme intent");
       const targets = new Map(
         binding.commands
@@ -1298,7 +1344,7 @@ export class Events {
         await this.themes.computer.settle(
           (answers) => {
             const plan = this.operations(
-              binding.commands,
+              immediate,
               this.models,
               (id) => findDOMID(id),
               versions,
@@ -1307,6 +1353,7 @@ export class Events {
               undefined,
               answers,
               [],
+              data,
             );
             const previousModels = this.models.snapshot();
             const previousTheme = this.themes.snapshot();
@@ -1317,7 +1364,13 @@ export class Events {
               this.themes.install(plan.theme);
               plan.commit();
               batch.commit();
-              this.themes.publish(previousTheme.graph);
+              // Model-only updates already refresh subscribers. Reapplying every
+              // theme in the document on each input or drag is unnecessary.
+              if (
+                plan.theme.graph !== previousTheme.graph ||
+                immediate.some((command) => !command.type.startsWith("model."))
+              )
+                this.themes.publish(previousTheme.graph);
             } catch (error) {
               const errors: unknown[] = [error];
               try {
@@ -1346,6 +1399,7 @@ export class Events {
               throw error;
             }
             publication.commit();
+            if (steps.length && current()) this.schedule(root, name, steps, data);
           },
           current,
           controller.signal,

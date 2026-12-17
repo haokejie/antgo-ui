@@ -27,8 +27,9 @@ type MaskOptions struct {
 	Style semantic.Style
 }
 type GapOptions struct {
-	Offset any
-	Radius option.Value[float64]
+	BindRadius, BindOffsetX, BindOffsetY state.Binding[float64]
+	Offset                               any
+	Radius                               option.Value[float64]
 }
 type ScrollOptions struct{ Block, Inline, Behavior string }
 type ClosableOptions struct {

@@ -993,13 +993,18 @@ test("Tree virtual loading collapses a failed branch, retries once and survives 
 test("Showcase Tree expands matching branches as the search changes", async ({ page }) => {
   const healthy = await openComponent(page, "/components/tree?example=tree-demo-search");
   const sample = page.locator("#tree-demo-search .demo-stage");
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
   const search = sample.getByPlaceholder("Search");
   for (const term of ["0-1-0-2", "0-0-1-1"]) {
     await search.fill(term);
-    await expect(sample.getByText(term, { exact: true })).toBeVisible();
+    await expect(sample.locator("mark").filter({ hasText: term })).toBeVisible();
   }
   await search.clear();
   await expect(sample.locator(".ant-tree-title")).toHaveText(["0-0", "0-1", "0-2"]);
+  expect(posts).toEqual([]);
   await healthy();
 });
 
@@ -1010,5 +1015,31 @@ test("Showcase Tree scrolls to a leaf under collapsed ancestors", async ({ page 
   await expect(target).toBeHidden();
   await sample.getByRole("button", { name: "scrollTo: 0-1-1-1-1" }).click();
   await expect(target).toBeInViewport();
+  await healthy();
+});
+
+test("Showcase Tree toggles icons and connector lines in place", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/tree?example=tree-demo-line");
+  const stage = page.locator(".demo-stage");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const tree = stage.locator("[data-antgo-component=tree]");
+  const root = await tree.elementHandle();
+  await expect(tree).toHaveClass(/ant-tree-show-line/);
+  await stage.getByRole("switch").first().click();
+  await expect(tree).not.toHaveClass(/ant-tree-show-line/);
+  await stage.getByRole("switch").last().click();
+  await expect(tree.locator(".ant-tree-iconEle").first()).toHaveText("▣");
+  await stage.getByRole("switch").first().click();
+  await stage.getByText("Custom icon").click();
+  await expect(tree.getByText("✓").first()).toBeVisible();
+  await stage.getByText("False").click();
+  await expect(tree.locator(".ant-tree-switcher-leaf-line").first()).toBeVisible();
+  await stage.getByText("True").click();
+  await expect(tree.locator(".ant-tree-switcher-line-icon").first()).toBeVisible();
+  expect(await root?.evaluate((n) => n.isConnected)).toBe(true);
+  expect(posts).toEqual([]);
   await healthy();
 });

@@ -39,6 +39,7 @@
     }
   ],
   "Fields": {
+    "BindDotPlacement": "将指示点位置绑定到本地状态，切换方向时保留当前页。与 DotPlacement、DotPosition 和 Vertical 互斥。",
     "Arrows": "是否显示箭头。",
     "Dots": "控制分页指示点的显示和样式。",
     "Infinite": "是否无限循环切换（实现方式是复制两份 children 元素，如果子元素有副作用则可能会引发 bug）。",

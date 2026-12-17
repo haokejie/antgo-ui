@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
 	"net/http"
 	"slices"
@@ -82,13 +83,9 @@ func FixedHeader() templ.Component {
 }
 
 // Demo: auto-height
-func AutoHeight(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "table-auto-height-preview"
-	render := func(e switcher.Change) templ.Component {
-		n := 2
-		if e.Checked {
-			n = 30
-		}
+func AutoHeight() templ.Component {
+	more := state.New("table-auto-height-more", true)
+	render := func(n int) templ.Component {
 		return element.New(
 			"div",
 			element.Props{Style: semantic.Style{"height": "400px", "box-sizing": "border-box", "padding": "16px", "background": "rgba(140,140,140,0.03)"}},
@@ -100,19 +97,15 @@ func AutoHeight(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			}),
 		)
 	}
-	change, err := update(mux, app, id, render)
-	if err != nil {
-		return nil, err
-	}
 	return antgo.Group(
 		switcher.New(switcher.Props{
-			DefaultChecked:    option.Some(true),
+			Bind:              state.Bind(more),
 			CheckedChildren:   antgo.Text("More Data"),
 			UncheckedChildren: antgo.Text("Less Data"),
-			OnChange:          change,
 		}),
-		antgo.Region(id, render(switcher.Change{Checked: true})),
-	), nil
+		antgo.ShowWhen(state.Truth(more), render(30)),
+		antgo.ShowWhen(state.Not(more), render(2)),
+	)
 }
 
 // Demo: fixed-columns

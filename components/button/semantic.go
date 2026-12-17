@@ -83,7 +83,7 @@ func resolveSemantics(ctx context.Context, raw, resolved Props, defaults *semant
 	}
 	initialLoading := resolved.Loading.Active && resolved.Loading.Delay == 0
 	loadingStates := []bool{initialLoading}
-	if resolved.Loading.Active && resolved.Loading.Delay > 0 || family != nil && family.TransientLoading {
+	if resolved.LoadingWhen.IsSet() || resolved.Loading.Active && resolved.Loading.Delay > 0 || family != nil && family.TransientLoading {
 		loadingStates = []bool{false, true}
 	}
 	variants, selectedVariant := []string{""}, ""

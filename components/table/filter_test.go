@@ -192,3 +192,26 @@ func TestFilterDropdownOpenUsesBoolBindingAndRejectsOwnedSlots(t *testing.T) {
 		t.Fatal("open/binding/single-bool callback was lost", props)
 	}
 }
+
+func TestLocalFilterSearchText(t *testing.T) {
+	ref := NewRef("search-grid").Filter("name")
+	ctx := render.WithScope(t.Context(), render.NewScope())
+	raw, err := ref.SetSearchText(state.Bind(state.New("search-term", "Jim"))).JSON(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	command, err := protocol.Decode[protocol.Command]("Command", raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := protocol.Decode[protocol.TableFilterControl]("TableFilterControl", command.Data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if data.Column != "name" || data.Action != "keys" || data.Keys != nil || data.TextBinding == nil || data.TextBinding.Model != "search-term" {
+		t.Fatal("invalid text filter command", string(raw))
+	}
+	if _, err := ref.SetSearchText(state.Binding[string]{}).JSON(ctx); err == nil {
+		t.Fatal("empty text binding accepted")
+	}
+}

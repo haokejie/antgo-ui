@@ -1,7 +1,6 @@
 package avatardemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -10,16 +9,16 @@ import (
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/inputnumber"
 	"github.com/haokejie/antgo-ui/components/popover"
 	"github.com/haokejie/antgo-ui/components/switcher"
 	"github.com/haokejie/antgo-ui/components/tooltip"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 func userIcon() content.Node {
@@ -58,52 +57,22 @@ func Type() templ.Component {
 }
 
 // Demo: dynamic
-func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Dynamic() templ.Component {
 	names := []string{"U", "Lucy", "Tom", "Edward"}
 	colors := []string{"#f56a00", "#7265e6", "#ffbf00", "#00a2ae"}
-	const id = "avatar-dynamic-preview"
-	var users, gaps [4][4]event.Binding[button.Click]
-	render := func(i, j int) templ.Component {
-		return row(
-			avatar.New(avatar.Props{
-				Size:  "large",
-				Gap:   option.Some(float64(4 - j)),
-				Body:  content.Text(names[i]),
-				Style: semantic.Style{"background-color": colors[i]},
-			}),
-			button.New(button.Props{ID: "avatar-change-user", Size: button.Small, OnClick: users[i][j]}, antgo.Text("ChangeUser")),
-			button.New(button.Props{ID: "avatar-change-gap", Size: button.Small, OnClick: gaps[i][j]}, antgo.Text("changeGap")),
-		)
+	index := state.New("avatar-user", 0)
+	gap := state.New("avatar-gap", 4.0)
+	var users []templ.Component
+	for i, name := range names {
+		users = append(users, antgo.ShowWhen(state.Is(index, i), avatar.New(avatar.Props{
+			Size: "large", BindGap: state.Bind(gap), Body: content.Text(name), Style: semantic.Style{"background-color": colors[i]},
+		})))
 	}
-	for i := range names {
-		for j := range 4 {
-			bind := func(kind string, u, g int) (event.Binding[button.Click], error) {
-				path := fmt.Sprintf("/actions/avatar/%s/%d/%d", kind, i, j)
-				click, err := event.NewEndpoint[button.Click](
-					path,
-					func(context.Context, button.Click) (event.Result, error) {
-						return event.Result{Fragments: []event.Fragment{event.Replace(id, render(u, g))}}, nil
-					},
-					event.WithRegions(id),
-				)
-				if err != nil {
-					return event.Binding[button.Click]{}, err
-				}
-				mux.Handle(path, app.EventHandler(click))
-				return click.Binding(), nil
-			}
-			var err error
-			users[i][j], err = bind("name", (i+1)%4, j)
-			if err != nil {
-				return nil, err
-			}
-			gaps[i][j], err = bind("gap", i, (j+1)%4)
-			if err != nil {
-				return nil, err
-			}
-		}
-	}
-	return antgo.Region(id, render(0, 0)), nil
+	next := expr.Call("remainder", expr.Call("add", expr.Value(), expr.Literal(1)), expr.Literal(len(names)))
+	shrink := expr.If(expr.Call("equal", expr.Value(), expr.Literal(1)), expr.Literal(4), expr.Call("subtract", expr.Value(), expr.Literal(1)))
+	return row(antgo.Group(users...),
+		button.New(button.Props{ID: "avatar-change-user", Size: button.Small, OnClick: event.Do[button.Click](state.Update(index, next))}, antgo.Text("ChangeUser")),
+		button.New(button.Props{ID: "avatar-change-gap", Size: button.Small, OnClick: event.Do[button.Click](state.Update(gap, shrink))}, antgo.Text("changeGap")))
 }
 
 // Demo: badge
@@ -152,59 +121,41 @@ func Group() templ.Component {
 }
 
 // Demo: max-count
-func MaxCount(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type settings struct {
-		Count   *float64 `json:"count"`
-		Include bool     `json:"include"`
+func MaxCount() templ.Component {
+	count := state.New("avatar-count", new(4.0))
+	include := state.New("avatar-overflow", true)
+	// 仅准备两种溢出布局，避免为每个数量重建整组头像。
+	member := func(i int) templ.Component {
+		return avatar.New(avatar.Props{Style: semantic.Style{"background-color": "#f56a00"}, Body: content.Text(string(rune('A' + i)))})
 	}
-	initial := settings{new(4.0), true}
-	render := func(s settings) templ.Component {
-		if s.Count == nil {
-			return templ.NopComponent
+	atLeast := func(n int) state.Condition {
+		var tests []state.Condition
+		for i := n; i <= 10; i++ {
+			tests = append(tests, state.Is(count, new(float64(i))))
 		}
-		count := 3.0
-		if s.Include && *s.Count > count {
-			count--
-		}
-		var avatars []templ.Component
-		for i := range min(int(*s.Count), 10) {
-			avatars = append(
-				avatars,
-				avatar.New(avatar.Props{Style: semantic.Style{"background-color": "#f56a00"}, Body: content.Text(string(rune('A' + i)))}),
-			)
-		}
-		return avatar.Group(
-			avatar.GroupProps{Max: &avatar.Max{Count: option.Some(count), Style: semantic.Style{"background-color": "#52c41a", "color": "#fff"}}},
-			avatars...,
-		)
+		return state.Any(tests...)
 	}
-	const id = "avatar-max-preview"
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/avatar/max-count",
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var s settings
-			if err := e.AllValues.Decode(&s); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(s))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
+	var actions []event.Action
+	overflow := func(visible int) templ.Component {
+		label := state.New(fmt.Sprintf("avatar-overflow-%d", visible), fmt.Sprintf("+%d", 4-visible))
+		n := expr.Call("coalesce", expr.Get(expr.Values(), expr.Literal("value")), expr.Literal(0))
+		actions = append(actions, state.Update(label, expr.Call("concat", expr.Literal("+"), expr.String(expr.Call("subtract", n, expr.Literal(visible))))))
+		var hidden []templ.Component
+		for i := visible; i < 10; i++ {
+			hidden = append(hidden, antgo.ShowWhen(atLeast(i+1), member(i)))
+		}
+		return popover.New(popover.Props{Content: content.View(row(hidden...)), DestroyOnHidden: option.Some(true)},
+			avatar.New(avatar.Props{BindText: state.Bind(label), Style: semantic.Style{"background-color": "#52c41a", "color": "#fff"}}))
 	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[settings]{ID: "avatar-count-form", InitialValues: option.Some(initial), OnValuesChange: change.Binding()},
-			form.Item(
-				form.ItemProps{Name: form.Path("count"), Label: "Avatar count"},
-				inputnumber.New(inputnumber.Props[*float64]{Min: 2, Max: 10, Mode: inputnumber.Spinner, Style: semantic.Style{"width": "120px"}}),
-			),
-			form.Item(form.ItemProps{Name: form.Path("include"), Label: "overflowInFinal"}, switcher.New(switcher.Props{})),
-		),
-		antgo.Region(id, render(initial)),
-	), nil
+	preview := avatar.Group(avatar.GroupProps{},
+		member(0), member(1),
+		antgo.ShowWhen(state.Any(state.Is(count, new(3.0)), state.All(state.Not(include), atLeast(4))), member(2)),
+		antgo.ShowWhen(state.All(atLeast(4), state.Truth(include)), overflow(2)),
+		antgo.ShowWhen(state.All(atLeast(4), state.Not(include)), overflow(3)))
+	return stack(row(antgo.Text("Avatar count"),
+		inputnumber.New(inputnumber.Props[*float64]{Bind: state.Bind(count), OnChange: event.Do[inputnumber.Change[*float64]](actions...), Min: 2, Max: 10, Precision: option.Some(0.0), Mode: inputnumber.Spinner, Style: semantic.Style{"width": "120px"}, Attrs: templ.Attributes{"aria-label": "Avatar count"}})),
+		row(antgo.Text("overflowInFinal"), switcher.New(switcher.Props{Bind: state.Bind(include)})),
+		antgo.ShowWhen(atLeast(2), preview))
 }
 
 // Demo: responsive

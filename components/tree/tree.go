@@ -136,6 +136,16 @@ func New[K any](props Props[K]) templ.Component {
 		if (p.BindExpanded.IsSet() || p.BindSelected.IsSet() || p.BindLoaded.IsSet() || boundChecked) && (p.ResolveSemantic != nil || defaults.Resolve.IsSet()) {
 			return fmt.Errorf("tree: bound keys with Go semantic callbacks require controlled Region rendering")
 		}
+		if p.ShowIcon.IsSet() && p.ShowIconWhen.IsSet() {
+			return fmt.Errorf("tree: ShowIcon and ShowIconWhen are mutually exclusive")
+		}
+		iconWhen, initialIcon, err := control.Condition(ctx, p.ShowIconWhen)
+		if err != nil {
+			return err
+		}
+		if iconWhen != nil {
+			p.ShowIcon = option.Some(initialIcon)
+		}
 		p.ShowIcon = option.Some(p.ShowIcon.Or(p.directory))
 		p.BlockNode = option.Some(p.BlockNode.Or(p.directory))
 		p.Selectable = option.Some(p.Selectable.Or(true))
@@ -190,6 +200,35 @@ func New[K any](props Props[K]) templ.Component {
 		if err != nil {
 			return err
 		}
+		var line LineConfig
+		switch definition := p.ShowLine.(type) {
+		case LineConfig:
+			line = definition
+		case *LineConfig:
+			if definition != nil {
+				line = *definition
+			}
+		}
+		lineWhen, initialLine, err := control.Condition(ctx, line.VisibleWhen)
+		if err != nil {
+			return err
+		}
+		if lineWhen != nil {
+			showLine = initialLine
+		}
+		var leafBinding *protocol.ValueBinding
+		if line.BindLeafIcon.IsSet() {
+			if leafKind != "custom" {
+				return fmt.Errorf("tree: BindLeafIcon requires custom ShowLeafIcon content")
+			}
+			leafKind, leafBinding, err = control.Appearance(ctx, "tree", "LeafIcon", "", line.BindLeafIcon, "file", "line", "custom")
+			if err != nil {
+				return err
+			}
+		}
+		if (lineWhen != nil || iconWhen != nil || leafBinding != nil) && (p.ResolveSemantic != nil || defaults.Resolve.IsSet() || parent != nil) {
+			return fmt.Errorf("tree: local icon options require an independent tree without Go semantic callbacks")
+		}
 		draggable, draggerVisible, dragger, predicate, err := dragOptions(p.Draggable)
 		if err != nil {
 			return err
@@ -231,6 +270,21 @@ func New[K any](props Props[K]) templ.Component {
 		}
 		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
 		wire := protocol.TreeConfig{RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: resolved.Effective.ZeroRuntime.Or(false), Rtl: settings.Direction == config.RTL, Directory: p.directory, Nodes: nodeWire, Roots: roots, FieldNames: fields, KeyCodec: keyCodec, Sources: []protocol.TreeKeySource{expanded, selected, checked, loaded}, Disabled: disabled, Checkable: p.Checkable, CheckStrictly: p.CheckStrictly, Multiple: p.Multiple, Selectable: p.Selectable.Or(true), DefaultExpandAll: p.DefaultExpandAll, DefaultExpandParent: p.DefaultExpandParent.Or(true), AutoExpandParent: p.AutoExpandParent, ShowIcon: p.ShowIcon.Or(p.directory), BlockNode: p.BlockNode.Or(p.directory), ShowLine: showLine, LeafIcon: leafKind, IconKind: iconKind, SwitcherKind: switcherKind, CustomLoadingIcon: p.SwitcherLoadingIcon.Kind() == "view" || p.SwitcherLoadingIcon.Kind() == "ref", Draggable: draggable, DraggerIcon: draggerVisible, ExpandAction: action, Virtual: p.Virtual.Or(settings.Virtual.Or(true)), Focusable: p.Focusable.Or(true), TabIndex: float64(p.TabIndex.Or(0)), Motion: p.Motion.Or(true), Semantics: states, ListStyle: semanticstyles.OrderedStyle("list", defaults.Style, p.Style), Events: events, Warnings: []protocol.DevWarning{}, DisabledWhen: condition}
+		if p.BindHighlight.IsSet() {
+			raw, _, err := p.BindHighlight.Source(ctx)
+			if err != nil {
+				return err
+			}
+			binding, err := protocol.Decode[protocol.ValueBinding]("ValueBinding", raw)
+			if err != nil {
+				return err
+			}
+			if err = control.ValidateStringBinding(ctx, &binding, "tree"); err != nil {
+				return err
+			}
+			wire.HighlightBinding = &binding
+		}
+		wire.ShowIconWhen, wire.ShowLineWhen, wire.LeafIconBinding = iconWhen, lineWhen, leafBinding
 		wire.Parent = parent
 		if parent != nil {
 			wire.Rtl = parentView.RTL
@@ -343,7 +397,7 @@ func New[K any](props Props[K]) templ.Component {
 		for _, entry := range []struct {
 			on   bool
 			name string
-		}{{!legacyParent && !wire.ShowIcon, "icon-hide"}, {wire.BlockNode, "block-node"}, {!wire.Selectable, "unselectable"}, {wire.Rtl, "rtl"}, {p.directory, "directory"}, {showLine, "show-line"}} {
+		}{{!legacyParent && !wire.ShowIcon && iconWhen == nil, "icon-hide"}, {wire.BlockNode, "block-node"}, {!wire.Selectable, "unselectable"}, {wire.Rtl, "rtl"}, {p.directory, "directory"}, {showLine && lineWhen == nil, "show-line"}} {
 			if entry.on {
 				baseParts = append(baseParts, prefix+"-"+entry.name)
 			}
@@ -352,6 +406,12 @@ func New[K any](props Props[K]) templ.Component {
 		classes := []string{base, hash, settings.CSSVar.Key, state.ClassNames["root"]}
 		if legacyParent {
 			classes = []string{base, state.ClassNames["root"]}
+		}
+		if lineWhen != nil && showLine {
+			classes = append(classes, prefix+"-show-line")
+		}
+		if iconWhen != nil && !wire.ShowIcon {
+			classes = append(classes, prefix+"-icon-hide")
 		}
 		if disabled || conditionDisabled {
 			classes = append(classes, prefix+"-disabled")

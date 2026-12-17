@@ -78,6 +78,8 @@
     }
   ],
   "Fields": {
+    "BindReset": "布尔值变化时，将非受控面板恢复为各自的 DefaultSize。与 Bind 和面板 Size 互斥。",
+    "BindResizable": "用本地布尔值控制面板能否拖动，切换时保留宽高。与 Resizable 互斥。",
     "Size": "受控面板大小，支持数字 px 或者文字 '百分比%' 类型。",
     "DefaultSize": "初始面板大小，支持数字 px 或者文字 '百分比%' 类型。",
     "Min": "最小阈值，支持数字 px 或者文字 '百分比%' 类型。",

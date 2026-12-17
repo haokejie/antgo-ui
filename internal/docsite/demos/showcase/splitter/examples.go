@@ -1,8 +1,6 @@
 package splitterdemo
 
 import (
-	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -14,13 +12,10 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
-	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/theme"
-	"net/http"
-	"slices"
-	"strconv"
 )
 
 func panel(text string) content.Node {
@@ -130,66 +125,29 @@ func StyleClass() templ.Component {
 }
 
 // Demo: control
-func Control(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "splitter-control"
-	example := func(enabled bool) templ.Component {
-		return split(splitter.Props{
-			Key: key.String(strconv.FormatBool(enabled)),
-			Items: []splitter.PanelProps{
-				{DefaultSize: "50%", Resizable: option.Some(enabled), Content: panel("First")},
-				{Content: panel("Second")},
-			},
-		})
-	}
-	toggle, err := update(mux, app, id+"-toggle", id, func(e switcher.Change) templ.Component { return example(e.Checked) })
-	if err != nil {
-		return nil, err
-	}
-	reset, err := update(mux, app, id+"-reset", id, func(button.Click) templ.Component { return example(true) })
-	if err != nil {
-		return nil, err
-	}
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Gap: "medium"},
-		antgo.Region(id, example(true)),
-		flex.New(
-			flex.Props{Justify: "space-between"},
-			switcher.New(switcher.Props{
-				DefaultChecked:    option.Some(true),
-				OnChange:          toggle,
-				CheckedChildren:   antgo.Text("Enabled"),
-				UncheckedChildren: antgo.Text("Disabled"),
-			}),
-			button.New(button.Props{OnClick: reset}, antgo.Text("Reset")),
-		),
-	), nil
+func Control() templ.Component {
+	enabled := state.New("splitter-enabled", true)
+	reset := state.New("splitter-control-reset", false)
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"},
+		split(splitter.Props{BindReset: state.Bind(reset), Items: []splitter.PanelProps{{DefaultSize: "50%", BindResizable: state.Bind(enabled), Content: panel("First")}, {Content: panel("Second")}}}),
+		flex.New(flex.Props{Justify: "space-between"},
+			switcher.New(switcher.Props{Bind: state.Bind(enabled), CheckedChildren: antgo.Text("Enabled"), UncheckedChildren: antgo.Text("Disabled")}),
+			button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(reset))}, antgo.Text("Reset"))))
 }
 
 // Demo: reset
-func Reset(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "splitter-reset"
-	var reset event.Binding[int]
-	show := func() templ.Component {
-		return split(splitter.Props{
-			OnDraggerDoubleClick: reset,
-			Items: []splitter.PanelProps{
-				{DefaultSize: "30%", Content: panel("Panel 1")},
-				{DefaultSize: "40%", Content: panel("Panel 2")},
-				{DefaultSize: "30%", Content: panel("Panel 3")},
-			},
-		})
-	}
-	var err error
-	reset, err = update(mux, app, id, id, func(int) templ.Component { return show() })
-	if err != nil {
-		return nil, err
-	}
-	return antgo.Region(id, show()), nil
+func Reset() templ.Component {
+	reset := state.New("splitter-reset", false)
+	return split(splitter.Props{BindReset: state.Bind(reset), OnDraggerDoubleClick: event.Do[int](state.Toggle(reset)), Items: []splitter.PanelProps{
+		{DefaultSize: "30%", Content: panel("Panel 1")},
+		{DefaultSize: "40%", Content: panel("Panel 2")},
+		{DefaultSize: "30%", Content: panel("Panel 3")},
+	}})
 }
 
 // Demo: collapsible
-func Collapsible(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "splitter-motion"
+func Collapsible() templ.Component {
+	motion := state.New("splitter-motion", true)
 	show := func(motion bool) templ.Component {
 		p := splitter.Props{
 			Collapsible: &splitter.CollapseConfig{Motion: motion},
@@ -199,84 +157,29 @@ func Collapsible(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		p.Orientation = "vertical"
 		return flex.New(flex.Props{Gap: "middle", Orientation: flex.Vertical}, first, split(p))
 	}
-	toggle, err := update(mux, app, id, id, func(e switcher.Change) templ.Component { return show(e.Checked) })
-	if err != nil {
-		return nil, err
-	}
 	return antgo.Group(
-		switcher.New(switcher.Props{
-			DefaultChecked:    option.Some(true),
-			CheckedChildren:   antgo.Text("motion"),
-			UncheckedChildren: antgo.Text("motion"),
-			OnChange:          toggle,
-		}),
-		antgo.Region(id, show(true)),
-	), nil
+		switcher.New(switcher.Props{Bind: state.Bind(motion), CheckedChildren: antgo.Text("motion"), UncheckedChildren: antgo.Text("motion")}),
+		antgo.ShowWhen(state.Truth(motion), show(true)), antgo.ShowWhen(state.Not(motion), show(false)))
 }
 
 // Demo: collapsibleIcon
-func CollapsibleIcon(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(
-		mux,
-		app,
-		"splitter-icons",
-		[]string{"true", "false", "auto"},
-		func(value string) templ.Component {
-			var mode any = value
-			if value != "auto" {
-				mode = value == "true"
-			}
-			collapse := splitter.PanelCollapse{Start: option.Some(true), End: option.Some(true), ShowCollapsibleIcon: mode}
-			return split(splitter.Props{Items: []splitter.PanelProps{
-				{Content: panel("First"), Min: "20%", Collapsible: collapse},
-				{Content: panel("Second"), Collapsible: collapse},
-				{Content: panel("Third"), Collapsible: collapse},
-			}})
-		},
-	)
-}
-
-func choose(mux *http.ServeMux, app *antgo.App, id string, choices []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []segmented.Option[string]
-	for _, label := range choices {
-		options = append(options, segmented.Option[string]{Label: content.Text(label), Value: label})
+func CollapsibleIcon() templ.Component {
+	icons := state.New("splitter-icons", "true")
+	show := func(value string) templ.Component {
+		var mode any = value
+		if value != "auto" {
+			mode = value == "true"
+		}
+		collapse := splitter.PanelCollapse{Start: option.Some(true), End: option.Some(true), ShowCollapsibleIcon: mode}
+		return split(splitter.Props{Items: []splitter.PanelProps{
+			{Content: panel("First"), Min: "20%", Collapsible: collapse},
+			{Content: panel("Second"), Collapsible: collapse},
+			{Content: panel("Third"), Collapsible: collapse},
+		}})
 	}
-	change, err := event.NewEndpoint[string](
-		"/actions/showcase/"+id,
-		func(_ context.Context, value string) (event.Result, error) {
-			if !slices.Contains(choices, value) {
-				return event.Result{}, errors.New("unknown option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Gap: "medium"},
-		segmented.New(segmented.Props[string]{
-			Options:  options,
-			OnChange: change.Binding(),
-			Style:    semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-		}),
-		antgo.Region(id, render(choices[0])),
-	), nil
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"},
+		segmented.New(segmented.Props[string]{Options: segmented.Values("true", "false", "auto"), Bind: state.Bind(icons)}),
+		antgo.ShowWhen(state.Is(icons, "true"), show("true")),
+		antgo.ShowWhen(state.Is(icons, "false"), show("false")),
+		antgo.ShowWhen(state.Is(icons, "auto"), show("auto")))
 }

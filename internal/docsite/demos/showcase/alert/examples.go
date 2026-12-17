@@ -171,26 +171,13 @@ func SmoothClosed(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: error-boundary
-func ErrorBoundary(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	fail, err := update(
-		mux,
-		app,
-		"alert-fail",
-		"alert-boundary",
-		func(button.Click) templ.Component {
-			return alert.ErrorBoundary(alert.BoundaryProps{Error: errors.New("An Uncaught Error")})
-		},
+func ErrorBoundary() templ.Component {
+	failed := state.New("alert-failed", false)
+	return antgo.Group(
+		antgo.ShowWhen(state.Not(failed), alert.ErrorBoundary(alert.BoundaryProps{},
+			button.New(button.Props{Danger: true, OnClick: event.Do[button.Click](state.Set(failed, true))}, antgo.Text("Click to throw an error")))),
+		antgo.ShowWhen(state.Truth(failed), alert.ErrorBoundary(alert.BoundaryProps{Error: errors.New("An Uncaught Error")})),
 	)
-	if err != nil {
-		return nil, err
-	}
-	return antgo.Region(
-		"alert-boundary",
-		alert.ErrorBoundary(
-			alert.BoundaryProps{},
-			button.New(button.Props{Danger: true, OnClick: fail}, antgo.Text("Click to throw an error")),
-		),
-	), nil
 }
 
 // Demo: action

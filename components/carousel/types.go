@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 type Role string
@@ -98,6 +99,7 @@ type Props struct {
 	Effect                          Effect
 	Fade                            option.Value[bool]
 	DotPlacement                    DotPlacement
+	BindDotPlacement                state.Binding[DotPlacement]
 	DotPosition                     string
 	Dots                            any
 	// CustomPaging receives a zero-based index. Its native element must

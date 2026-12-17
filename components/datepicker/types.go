@@ -163,6 +163,7 @@ type Props struct {
 	Disabled                                                  option.Value[bool]
 	DisabledWhen                                              state.Condition
 	Size                                                      config.Size
+	BindSize, BindPlacement                                   state.Binding[string]
 	Status                                                    string
 	HasStatus                                                 bool // An explicit empty Status suppresses the Form.Item status.
 	Variant                                                   config.Variant

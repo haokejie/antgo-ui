@@ -1,4 +1,8 @@
-import { type JSONValue, parseSplitterConfig } from "../../internal/browser/generated/protocol";
+import {
+  type JSONValue,
+  parseSplitterConfig,
+  type ValueBinding,
+} from "../../internal/browser/generated/protocol";
 import {
   type ComponentContext,
   type InstanceSnapshot,
@@ -80,6 +84,9 @@ function read(root: HTMLElement, context: ComponentContext) {
   )
     throw Error("splitter: invalid root or panel ownership");
   decodePanels(config.panels);
+  for (const panel of config.panels)
+    if (panel.resizableBinding) flag(context, panel.resizableBinding);
+  if (config.resetBinding) flag(context, config.resetBinding);
   if (
     config.binding &&
     (!config.valueCodec ||
@@ -93,6 +100,12 @@ function read(root: HTMLElement, context: ComponentContext) {
 export const validate = (root: HTMLElement, context: ComponentContext) => {
   read(root, context);
 };
+function flag(context: ComponentContext, binding: ValueBinding) {
+  const { codec, value } = context.models.source(binding);
+  if (codec.kind !== "boolean" || codec.nullable || typeof value !== "boolean")
+    throw Error("splitter: expected boolean binding");
+  return value;
+}
 const projected = new WeakMap<HTMLElement, LayoutTransition[][]>();
 export function project(
   root: HTMLElement,
@@ -175,6 +188,8 @@ export const mount: Mount = (root, context) =>
       busy = false,
       gestures: AbortController | undefined,
       hash = c.hashClass;
+    const dynamicPanels = c.panels.some((item) => item.resizableBinding);
+    let reset = c.resetBinding && flag(context, c.resetBinding);
     const state = () => {
       let items = baseItems;
       if (c.binding) {
@@ -188,6 +203,11 @@ export const mount: Mount = (root, context) =>
           throw Error("splitter: sizes binding requires one finite number per panel");
         items = baseItems.map((item, index) => ({ ...item, size: value[index] as number }));
       }
+      if (dynamicPanels)
+        items = items.map((item, index) => {
+          const binding = c.panels[index]?.resizableBinding;
+          return binding ? { ...item, resizable: flag(context, binding) } : item;
+        });
       const sizes = resolveSizes(items, inner, container);
       return { items, sizes, bars: bars(items, sizes, reverse) };
     };
@@ -362,6 +382,18 @@ export const mount: Mount = (root, context) =>
         );
     }
     function paint() {
+      const nextReset = c.resetBinding && flag(context, c.resetBinding);
+      if (reset !== nextReset) {
+        reset = nextReset;
+        stopGesture();
+        inner = baseItems.map((item) => item.defaultSize);
+        cache = [];
+        foldCache = [];
+        moving = null;
+        gesture = null;
+        offsets.fill(0);
+        lastClicks.fill(0);
+      }
       theme();
       style.write(plan());
       const current = state();
@@ -487,6 +519,7 @@ export const mount: Mount = (root, context) =>
           throw Error("splitter: invalid gesture");
         nextGesture = { index: raw.gesture.index as number, x: raw.gesture.x, y: raw.gesture.y };
       }
+      reset = c.resetBinding && flag(context, c.resetBinding);
       inner = nextInner;
       container = raw.container === null ? undefined : raw.container;
       cache = nextCache.map((size) => {
@@ -746,11 +779,15 @@ export const mount: Mount = (root, context) =>
     );
     owner.cleanup(observer.dispose);
     owner.cleanup(stopGesture);
-    owner.cleanup(
-      context.models.subscribe(() => {
-        if (ready && !busy) transact(paint);
-      }),
-    );
+    if (c.binding || dynamicPanels || c.resetBinding)
+      owner.cleanup(
+        context.models.subscribe(() => {
+          if (!ready) return;
+          if (busy) {
+            if (c.resetBinding && reset !== flag(context, c.resetBinding)) paint();
+          } else transact(paint);
+        }),
+      );
     document.addEventListener(
       "antgo:theme-change",
       () => {

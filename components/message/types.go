@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
 )
 
@@ -67,6 +68,8 @@ type HolderProps struct {
 	GetContainer      any
 	// Stack accepts bool or StackConfig. Its default is false.
 	Stack           any
+	BindStack       state.Binding[bool]
+	BindThreshold   state.Binding[float64]
 	ClassNames      semantic.ClassNames
 	Styles          semantic.Styles
 	ResolveSemantic semantic.Resolver

@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { inheritedLineHeights } from "./fixtures/line-height";
 import { tourNativeFactory } from "./fixtures/tour-native";
 
@@ -666,4 +667,25 @@ test("Tour reuses the same nested subtree only while adjacent panels declare it"
   } finally {
     await closeOracle(oracle, run);
   }
+});
+
+test("Showcase Tour binds gap sliders and mask geometry locally", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/tour?example=tour-demo-gap");
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") requests.push(r.url());
+  });
+  const controls = page.locator("#tour-gap-target");
+  await controls.getByRole("slider", { name: "Radius" }).press("ArrowRight");
+  await controls.getByRole("slider", { name: "Offset", exact: true }).press("ArrowRight");
+  for (const name of ["Horizontal offset", "Vertical offset"])
+    await expect(controls.getByRole("slider", { name })).toHaveAttribute("aria-valuenow", "3");
+  await controls.getByRole("button", { name: "Begin Tour" }).click();
+  const hole = page.locator('[data-antgo-tour-mask] mask rect[fill="black"]');
+  await expect(hole).toHaveAttribute("rx", "9");
+  const bounds = await controls.boundingBox();
+  if (!bounds) throw Error("missing tour gap target");
+  expect(Number(await hole.getAttribute("width"))).toBeCloseTo(bounds.width + 6);
+  expect(requests).toEqual([]);
+  await healthy();
 });

@@ -21,7 +21,7 @@ test("shared models drive controls and disabled conditions without HTTP", async 
   await expect(page.locator("#enabled")).not.toBeChecked();
   await page.locator("#name").fill("张三");
   await expect(page.locator("#name-mirror")).toHaveValue("张三");
-  await page.locator("#runtime-input").getByRole("button", { name: "清除" }).click();
+  await page.locator("#runtime-input").getByRole("button", { name: "清除", exact: true }).click();
   await expect(page.locator("#name")).toHaveValue("");
   await expect(page.locator("#name-mirror")).toHaveValue("");
   await expect(page.locator("#name")).toBeFocused();

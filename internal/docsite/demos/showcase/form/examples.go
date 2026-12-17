@@ -40,6 +40,7 @@ import (
 	"github.com/haokejie/antgo-ui/date"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -240,16 +241,8 @@ func layoutFields(p form.Props[formFields]) templ.Component {
 		submit("Submit"),
 	)
 }
-func controls(id string, size config.Size, variant config.Variant, disabled, extra bool) templ.Component {
-	label, wrapper := formColumns()
-	p := form.Props[struct{}]{
-		ID:         "form-" + id,
-		Disabled:   option.Some(disabled),
-		Size:       size,
-		Variant:    variant,
-		LabelCol:   label,
-		WrapperCol: wrapper,
-	}
+func controls(p form.Props[struct{}], extra bool) templ.Component {
+	p.LabelCol, p.WrapperCol = formColumns()
 	var items []templ.Component
 	add := func(name string, control templ.Component) {
 		items = append(items, form.Item(form.ItemProps{Label: name}, control))
@@ -330,17 +323,14 @@ func ControlHooks(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	ref := form.NewRef("form-hooks", option.Some(model{}))
 	p := form.Props[model]{Ref: ref, OnFinish: success[model]()}
 	p.LabelCol, p.WrapperCol = formColumns()
-	gender, err := event.NewEndpoint[selectbox.Change[*string]]("/actions/form-change-gender", func(_ context.Context, e selectbox.Change[*string]) (event.Result, error) {
-		if e.Value == nil {
-			return event.Result{}, nil
-		}
-		note := map[string]string{"male": "Hi, man!", "female": "Hi, lady!", "other": "Hi there!"}[*e.Value]
-		return event.Result{Commands: []event.Command{event.Send(form.SetFieldValue(ref, form.Path("Note"), note))}}, nil
+	selected := expr.Get(expr.Values(), expr.Literal("value"))
+	greetings := expr.Literal(map[string]string{"male": "Hi, man!", "female": "Hi, lady!", "other": "Hi there!"})
+	values := expr.Object(map[string]expr.Expression{
+		"Note":            expr.Get(greetings, selected),
+		"Gender":          selected,
+		"CustomizeGender": expr.Call("coalesce", expr.Get(expr.Value(), expr.Literal("CustomizeGender")), expr.Literal("")),
 	})
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(gender.Path(), app.EventHandler(gender))
+	gender := state.Update(ref.Values(), expr.If(expr.Boolean(selected), values, expr.Value()))
 	custom, err := form.NewUpdateRenderer("/queries/form-custom-gender", "form-custom-gender", p, form.UpdateProps[model]{
 		ItemProps: form.ItemProps{NoStyle: true, Dependencies: []form.NamePath{form.Path("Gender")}},
 		Render: func(info form.UpdateInfo[model]) templ.Component {
@@ -366,7 +356,7 @@ func ControlHooks(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 				Options:     options,
 				AllowClear:  true,
 				Placeholder: "Select a option and change input text above",
-				OnChange:    gender.Binding(),
+				OnChange:    event.Do[selectbox.Change[*string]](gender),
 			}),
 			required("gender"),
 		),
@@ -398,7 +388,9 @@ func LayoutMultiple() templ.Component {
 
 // Demo: disabled
 func Disabled(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	field := func(e checkbox.Change) templ.Component { return controls("disabled-fields", "", "", e.Checked, true) }
+	field := func(e checkbox.Change) templ.Component {
+		return controls(form.Props[struct{}]{ID: "form-disabled-fields", Disabled: option.Some(e.Checked)}, true)
+	}
 	change, err := updateRegion(mux, app, "form-disabled-preview", field)
 	if err != nil {
 		return nil, err
@@ -410,37 +402,49 @@ func Disabled(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: variant
-func Variant(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(mux, app, "variant", "Outlined", []string{"Outlined", "Filled", "Borderless", "Underlined"}, func(name string) templ.Component {
-		return controls("variant-fields", "", config.Variant(strings.ToLower(name)), false, true)
-	})
+func Variant() templ.Component {
+	ref := form.NewRef("form-variant-fields", option.Some(struct{}{}))
+	var options []radio.GroupOption[string]
+	for _, name := range []string{"Outlined", "Filled", "Borderless", "Underlined"} {
+		set := ref.SetVariant(config.Variant(strings.ToLower(name)))
+		options = append(options, radio.GroupOption[string]{Value: name, Label: antgo.Text(name), OnChange: event.Do[radio.ChoiceChange[string]](set)})
+	}
+	return column(
+		radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Options: options, DefaultValue: option.Some(ptr("Outlined"))}),
+		controls(form.Props[struct{}]{Ref: ref, Variant: config.Outlined}, true),
+	)
 }
 
 // Demo: required-mark
-func RequiredMark(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return choose(mux, app, "required-mark", "Default", []string{"Default", "Optional", "Hidden", "Customize"}, func(name string) templ.Component {
-		var mark any = true
-		switch name {
-		case "Optional":
-			mark = form.Optional
-		case "Hidden":
-			mark = false
-		case "Customize":
-			mark = form.RequiredMarkRender(func(label templ.Component, required bool) templ.Component {
-				if required {
-					return row(tag.New(tag.Props{Color: option.Some("red")}, antgo.Text("Required")), label)
-				}
-				return row(tag.New(tag.Props{Color: option.Some("orange")}, antgo.Text("Optional")), label)
-			})
+func RequiredMark() templ.Component {
+	mode := state.New("form-required-mark", ptr("Default"))
+	var options []radio.GroupOption[string]
+	for _, name := range []string{"Default", "Optional", "Hidden", "Customize"} {
+		options = append(options, radio.GroupOption[string]{Value: name, Label: antgo.Text(name)})
+	}
+	mark := form.RequiredMarkRender(func(label templ.Component, required bool) templ.Component {
+		text, color := "Optional", "orange"
+		if required {
+			text, color = "Required", "red"
 		}
-		return layoutFields(form.Props[formFields]{ID: "form-mark", Layout: "vertical", RequiredMark: mark})
+		custom := antgo.ShowWhen(state.Is(mode, ptr("Customize")), tag.New(tag.Props{Color: option.Some(color)}, antgo.Text(text)))
+		if required {
+			star := element.New("span", element.Props{Style: semantic.Style{"color": "var(--ant-color-error)", "margin-inline-end": "4px"}}, antgo.Text("*"))
+			return antgo.Group(antgo.ShowWhen(state.Is(mode, ptr("Default")), star), custom, label)
+		}
+		hint := element.New("span", element.Props{Style: semantic.Style{"color": "var(--ant-color-text-tertiary)"}}, antgo.Text("（可选）"))
+		return antgo.Group(custom, label, antgo.ShowWhen(state.Is(mode, ptr("Optional")), hint))
 	})
+	return column(
+		radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Options: options, Bind: state.Bind(mode)}),
+		layoutFields(form.Props[formFields]{ID: "form-mark", Layout: "vertical", RequiredMark: mark}),
+	)
 }
 
 // Demo: size
 func Size(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	return choose(mux, app, "size", "Medium", []string{"Small", "Medium", "Large"}, func(name string) templ.Component {
-		return controls("size-fields", config.Size(strings.ToLower(name)), "", false, false)
+		return controls(form.Props[struct{}]{ID: "form-size-fields", Size: config.Size(strings.ToLower(name))}, false)
 	})
 }
 
@@ -735,29 +739,20 @@ func CustomizedFormControls() templ.Component {
 }
 
 // Demo: global-state
-func GlobalState(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func GlobalState() templ.Component {
 	type profile struct{ Email string }
 	type values struct {
 		Username string
 		Profile  profile
 	}
 	initial := values{Username: "Ant Design", Profile: profile{Email: "antd@example.com"}}
-	show := func(v values) templ.Component {
-		return element.New("pre", element.Props{}, antgo.Text(fmt.Sprintf("Username: %s\nEmail: %s", v.Username, v.Profile.Email)))
+	ref := form.NewRef("form-global-state", option.Some(initial))
+	field := func(name ...any) templ.Component {
+		return antgo.TextBind(state.Field[string](ref.Values(), form.Path(name...)))
 	}
-	change, err := updateRegion(mux, app, "form-global-data", func(e form.ValuesChange) templ.Component {
-		var v values
-		if err := e.AllValues.Decode(&v); err != nil {
-			return antgo.Text(err.Error())
-		}
-		return show(v)
-	})
-	if err != nil {
-		return nil, err
-	}
-	return column(form.New(form.Props[values]{ID: "form-global-state", Layout: "inline", InitialValues: option.Some(initial), OnValuesChange: change},
+	return column(form.New(form.Props[values]{Ref: ref, Layout: "inline"},
 		textField("Username", "Username", "", required("username")), form.Item(form.ItemProps{Name: form.Path("Profile", "Email"), Label: "Email"}, input.New(input.Props{}))),
-		antgo.Region("form-global-data", show(initial))), nil
+		element.New("pre", element.Props{ID: "form-global-data"}, antgo.Text("Username: "), field("Username"), antgo.Text("\nEmail: "), field("Profile", "Email")))
 }
 
 // Demo: form-context
@@ -1055,29 +1050,12 @@ func TimeRelatedControls() templ.Component {
 }
 
 // Demo: without-form-create
-func WithoutFormCreate(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	var change event.Binding[inputnumber.Change[*float64]]
-	field := func(e inputnumber.Change[*float64]) templ.Component {
-		status := form.StatusSuccess
-		help := "A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself."
-		if e.Value == nil || *e.Value != 11 {
-			status = form.StatusError
-			help = "The prime between 8 and 12 is 11!"
-		}
-		return form.Item(
-			form.ItemProps{Label: "Prime between 8 & 12", ValidateStatus: option.Some(status), Help: option.Some(help)},
-			inputnumber.New(inputnumber.Props[*float64]{ID: "prime-number-field", Min: 8, Max: 12, DefaultValue: option.Some(e.Value), OnChange: change}),
-		)
-	}
-	var err error
-	change, err = updateRegion(mux, app, "prime-number", field)
-	if err != nil {
-		return nil, err
-	}
-	return form.New(
-		form.Props[struct{}]{ID: "form-prime"},
-		antgo.Region("prime-number", field(inputnumber.Change[*float64]{Value: ptr(11.0)})),
-	), nil
+func WithoutFormCreate() templ.Component {
+	type numbers struct{ Prime *float64 }
+	return form.New(form.Props[numbers]{ID: "form-prime", InitialValues: option.Some(numbers{Prime: ptr(11.0)})},
+		form.Item(form.ItemProps{Name: form.Path("Prime"), Label: "Prime between 8 & 12", HasFeedback: option.Some(true), Extra: "A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.",
+			Rules: []form.Rule{{Required: option.Some(true), Message: "The prime between 8 and 12 is 11!"}, {Type: "number", Min: option.Some(11.0), Max: option.Some(11.0), Message: "The prime between 8 and 12 is 11!"}}},
+			inputnumber.New(inputnumber.Props[*float64]{Min: 8, Max: 12})))
 }
 
 // Demo: validate-static

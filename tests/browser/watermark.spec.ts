@@ -439,28 +439,106 @@ test("Watermark rolls back the overlay, observer and draft on a failed Region re
 test("Showcase Watermark updates the preview without replacing the controls", async ({ page }) => {
   const healthy = await openComponent(page, "/components/watermark?example=watermark-demo-custom");
   const stage = page.locator(".demo-stage");
-  const preview = stage.locator('#watermark-custom [data-antgo-component="watermark"]');
-  const props = () =>
-    preview.evaluate((node) => JSON.parse(node.getAttribute("data-antgo-props") ?? "{}"));
-  const content = stage.locator("input.ant-input").first();
+  const layer = stage.locator("#watermark-custom > [data-antgo-watermark-owner]");
+  const tile = () => layer.evaluate((node) => getComputedStyle(node).backgroundImage);
+  const width = () => layer.evaluate((node) => parseFloat(getComputedStyle(node).backgroundSize));
+  const original = await tile();
+  const content = stage.getByRole("textbox", { name: "Content" });
   await content.fill("AntGo");
-  await expect.poll(props).toMatchObject({ content: [{ text: "AntGo" }] });
+  await expect.poll(tile).not.toBe(original);
   await expect(content).toBeFocused();
-  await stage.getByRole("slider").nth(1).press("ArrowRight");
-  await expect.poll(props).toMatchObject({ zIndex: 12 });
+  const updated = await tile();
+  await stage.getByRole("slider", { name: "zIndex" }).press("ArrowRight");
+  await expect(layer).toHaveCSS("z-index", "12");
+  expect(await tile()).toBe(updated);
+  const before = await width();
   await stage.getByPlaceholder("gapX").fill("88");
   await stage.getByPlaceholder("gapX").press("Enter");
-  await expect.poll(props).toMatchObject({ gap: [88, 100] });
+  await expect.poll(width).toBe(before - 24);
   await stage.getByPlaceholder("offsetTop").fill("15");
   await stage.getByPlaceholder("offsetTop").press("Enter");
-  await expect.poll(props).toMatchObject({ offset: [44, 15] });
-  const color = (await props()).font.color.value;
+  await expect(layer).toHaveCSS("background-position", "0px -35px");
+  await stage.getByPlaceholder("offsetTop").fill("");
+  await stage.getByPlaceholder("offsetTop").press("Enter");
+  await expect(layer).toHaveCSS("background-position", "0px 0px");
+  await stage.getByRole("slider", { name: "FontSize" }).press("ArrowRight");
+  await expect.poll(width).toBeGreaterThan(before - 24);
+  const beforeColor = await tile();
   await stage.locator(".ant-color-picker-trigger").click();
   await page
     .locator(".ant-color-picker-select")
     .first()
     .click({ position: { x: 170, y: 70 } });
-  await expect.poll(async () => (await props()).font.color.value).not.toBe(color);
+  await expect.poll(tile).not.toBe(beforeColor);
   await expect(content).toHaveValue("AntGo");
+  await healthy();
+});
+
+test("Watermark follows a live drag without POSTs and retains the last angle in a frame", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/watermark?example=watermark-demo-custom");
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const slider = page.getByRole("slider", { name: "Rotate" });
+  const preview = page.locator("#watermark-custom");
+  const layer = preview.locator(":scope > [data-antgo-watermark-owner]");
+  await expect(layer).toBeVisible();
+  const trace = await layer.evaluateHandle((node) => {
+    const record = {
+      node,
+      image: node.parentElement?.querySelector("img"),
+      tiles: new Set<string>(),
+      done: false,
+    };
+    function sample() {
+      if (record.done || !node.isConnected) return;
+      record.tiles.add(getComputedStyle(node).backgroundImage);
+      requestAnimationFrame(sample);
+    }
+    sample();
+    return record;
+  });
+  await slider.scrollIntoViewIfNeeded();
+  const box = await slider.boundingBox();
+  if (!box) throw Error("missing Rotate slider");
+  const x = box.x + box.width / 2,
+    y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 77, y, { steps: 10 });
+  await page.mouse.move(x - 60, y, { steps: 12 });
+  const tiles = await trace.evaluate((record) => {
+    record.done = true;
+    return record.tiles.size;
+  });
+  await page.mouse.up();
+  expect(tiles).toBeGreaterThan(4);
+  expect(await trace.evaluate(({ node, image }) => node.isConnected && image?.isConnected)).toBe(
+    true,
+  );
+  const tile = () => layer.evaluate((n) => getComputedStyle(n).backgroundImage);
+  await slider.press("Home");
+  await expect(slider).toHaveAttribute("aria-valuenow", "-180");
+  await frame(page);
+  const start = await tile();
+  // The final Home in the same task must win even if the first key took the frame lock.
+  await slider.evaluate((node) => {
+    for (const [key, keyCode] of [
+      ["ArrowRight", 39],
+      ["Home", 36],
+    ] as const) {
+      for (const type of ["keydown", "keyup"])
+        node.dispatchEvent(
+          new KeyboardEvent(type, { key, keyCode, bubbles: true, cancelable: true }),
+        );
+    }
+  });
+  await expect(slider).toHaveAttribute("aria-valuenow", "-180");
+  await frame(page);
+  await expect.poll(tile).toBe(start);
+  expect(posts).toEqual([]);
   await healthy();
 });

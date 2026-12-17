@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/theme"
 	"html"
 	"regexp"
@@ -109,6 +110,24 @@ func TestDotPlacementAndExplicitFalseVerticalFollowWrapper(t *testing.T) {
 		}
 	}
 }
+func TestBoundPlacementRetainsHorizontalRTLWithVerticalFirstRender(t *testing.T) {
+	pos := state.New("carousel-placement", Start)
+	body, wire, err := direct(t, Props{BindDotPlacement: state.Bind(pos), RTL: option.Some(true), Arrows: true, Slides: []Slide{{}, {}, {}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	settings := wire["settings"].(map[string]any)
+	if settings["rtl"] != true || wire["dotPlacement"] != "start" || wire["dotPlacementBinding"] == nil {
+		t.Fatal("horizontal direction or placement was lost", wire)
+	}
+	if !strings.Contains(body, "ant-carousel-vertical") || strings.Contains(body, "ant-carousel-rtl") {
+		t.Fatal("vertical SSR should suppress horizontal RTL")
+	}
+	if _, _, err = direct(t, Props{BindDotPlacement: state.Bind(pos), Vertical: option.Some(false)}); err == nil {
+		t.Fatal("explicit axis and bound placement were both accepted")
+	}
+}
+
 func TestSlideChangeDTOsPreserveSourceFractionalNumbers(t *testing.T) {
 	var before BeforeChange
 	var after AfterChange

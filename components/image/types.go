@@ -95,6 +95,7 @@ type Preview struct {
 	Bind                          state.Binding[bool]
 	Src, Alt                      option.Value[string]
 	ScaleStep, MinScale, MaxScale option.Value[float64]
+	BindScaleStep                 state.Binding[float64]
 	Wheel, Movable, FocusTrap     option.Value[bool]
 	GetContainer                  any
 	ZIndex                        option.Value[float64]

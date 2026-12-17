@@ -1006,3 +1006,59 @@ test("Showcase Select adds an option inside the popup and closes when it is chos
   await expect(choice).toBeVisible();
   await healthy();
 });
+
+for (const name of ["select", "tree-select", "cascader"]) {
+  test(`Showcase ${name} changes placement without resetting the control`, async ({ page }) => {
+    const healthy = await openComponent(page, `/components/${name}?example=${name}-demo-placement`);
+    const posts: string[] = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST") posts.push(request.url());
+    });
+    const stage = page.locator(".demo-stage");
+    const select = stage.locator(".ant-select");
+    const node = await select.elementHandle();
+    await stage.getByText("bottomRight", { exact: true }).click();
+    await select.click({ position: { x: 10, y: 12 } });
+    await expect(page.locator(".ant-select-dropdown:visible")).toHaveClass(
+      /-placement-bottomRight/,
+    );
+    expect(await node.evaluate((el) => el.isConnected)).toBe(true);
+    expect(posts).toEqual([]);
+    await healthy();
+  });
+}
+
+test("Showcase Select hides selected options and restores them after removal", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/select?example=select-demo-hide-selected");
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const select = page.locator(".demo-stage .ant-select");
+  await select.click({ position: { x: 10, y: 12 } });
+  const option = page.locator(".ant-select-item-option-content", { hasText: "Apples" });
+  await option.click();
+  await expect(option).toHaveCount(0);
+  await select.locator(".ant-select-selection-item-remove").click();
+  await expect(option).toBeVisible();
+  expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("Showcase select resizes each field without remounting", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/select?example=select-demo-size");
+  const stage = page.locator(".demo-stage");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const input = await stage.locator("input:visible").first().elementHandle();
+  await stage.getByText("large", { exact: true }).click();
+  await expect(stage.locator(".ant-select-lg")).toHaveCount(3);
+  await stage.getByText("small", { exact: true }).click();
+  await expect(stage.locator(".ant-select-sm")).toHaveCount(3);
+  await expect(stage.locator(".ant-select-lg")).toHaveCount(0);
+  expect(await input?.evaluate((n) => n.isConnected)).toBe(true);
+  expect(posts).toEqual([]);
+  await healthy();
+});

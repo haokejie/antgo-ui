@@ -11,7 +11,6 @@ import (
 	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/segmented"
 	"github.com/haokejie/antgo-ui/components/skeleton"
-	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/components/switcher"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
@@ -120,7 +119,7 @@ func Element(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: children
-func Children(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Children() templ.Component {
 	const id = "skeleton-load"
 	loading := state.New(id+"-busy", false)
 	body := func() templ.Component {
@@ -129,38 +128,15 @@ func Children(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			element.New("p", element.Props{}, antgo.Text("We supply a series of design principles, practical patterns and high quality design resources (Sketch and Axure), to help people create their product prototypes beautifully and efficiently.")),
 		)
 	}
-	result := func(active bool, content templ.Component) event.Result {
-		return event.Result{
-			Commands:  []event.Command{event.Send(state.Set(loading, active))},
-			Fragments: []event.Fragment{event.Replace(id, content)},
-		}
-	}
-	done, err := event.NewEndpoint[struct{}]("/actions/showcase/"+id+"-done", func(context.Context, struct{}) (event.Result, error) {
-		return result(false, body()), nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(done.Path(), app.EventHandler(done))
-	start, err := event.NewEndpoint[button.Click]("/actions/showcase/"+id, func(context.Context, button.Click) (event.Result, error) {
-		timer := statistic.Timer(statistic.TimerProps{
-			Props: statistic.Props{Value: time.Now().Add(3 * time.Second).UnixMilli(), Style: semantic.Style{"display": "none"}},
-			Type:  statistic.CountDown, OnFinish: done.Binding(),
-		})
-		return result(true, antgo.Group(skeleton.New(skeleton.Props{}), timer)), nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(start.Path(), app.EventHandler(start))
+	start := event.Do[button.Click](state.Set(loading, true), event.After(3*time.Second, state.Set(loading, false)))
 	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: 16},
-		antgo.Region(id, body()),
-		button.New(button.Props{Style: semantic.Style{"align-self": "flex-start"}, OnClick: start.Binding(), DisabledWhen: state.Truth(loading)}, antgo.Text("Show Skeleton")),
-	), nil
+		antgo.ShowWhen(state.Not(loading), body()),
+		antgo.ShowWhen(state.Truth(loading), skeleton.New(skeleton.Props{})),
+		button.New(button.Props{Style: semantic.Style{"align-self": "flex-start"}, OnClick: start, DisabledWhen: state.Truth(loading)}, antgo.Text("Show Skeleton")))
 }
 
 // Demo: list
-func List(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func List() templ.Component {
 	const id = "skeleton-list"
 	show := func(loading bool) templ.Component {
 		var rows []templ.Component
@@ -186,19 +162,10 @@ func List(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		}
 		return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"}, rows...)
 	}
-	toggle, err := update(mux, app, id, id, func(e switcher.Change) templ.Component { return show(e.Checked) })
-	if err != nil {
-		return nil, err
-	}
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Gap: "medium"},
-		flex.New(
-			flex.Props{Gap: "small"},
-			antgo.Text("Loading"),
-			switcher.New(switcher.Props{DefaultChecked: option.Some(true), OnChange: toggle}),
-		),
-		antgo.Region(id, show(true)),
-	), nil
+	loading := state.New(id, true)
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"},
+		flex.New(flex.Props{Gap: "small"}, antgo.Text("Loading"), switcher.New(switcher.Props{Bind: state.Bind(loading)})),
+		antgo.ShowWhen(state.Truth(loading), show(true)), antgo.ShowWhen(state.Not(loading), show(false)))
 }
 
 // Demo: style-class
@@ -223,19 +190,4 @@ func StyleClass() templ.Component {
 			},
 		}),
 	)
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }

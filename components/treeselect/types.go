@@ -198,6 +198,7 @@ type Props[T any] struct {
 	PopupClassName            string
 	PopupStyle, DropdownStyle semantic.Style
 	Placement                 string
+	BindPlacement             state.Binding[string]
 	MaxTagCount               any
 	MaxTagTextLength          option.Value[float64]
 	MaxTagPlaceholder         content.Node

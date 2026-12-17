@@ -115,6 +115,9 @@ func (a configAction) JSON(ctx context.Context) (json.RawMessage, error) {
 		return nil, err
 	}
 	p := a.props
+	if p.BindStack.IsSet() || p.BindThreshold.IsSet() {
+		return nil, fmt.Errorf("notification: stack bindings require a Holder")
+	}
 	out := map[string]any{}
 	if p.Ref.ID() != "" || p.ID != "" || len(p.Sources) > 0 || p.Stack != nil || len(p.ClassNames) > 0 || len(p.Styles) > 0 || p.ResolveSemantic != nil {
 		return nil, fmt.Errorf("notification: static Config accepts global notification options only")

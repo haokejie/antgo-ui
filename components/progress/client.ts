@@ -363,6 +363,27 @@ export const mount: Mount = (root, context) =>
         }
       }
     };
+    // Segments are indexed in the native layout. Only append or remove the tail
+    // so the browser interpolates the retained SVG paths from their live styles.
+    const resizeSteps = (layout: Layout) => {
+      const svg = root.querySelector<SVGSVGElement>(
+        `svg[data-antgo-progress-svg="${CSS.escape(root.id)}"]`,
+      );
+      const first = svg?.firstElementChild;
+      if (
+        !svg ||
+        !(first instanceof SVGCircleElement) ||
+        first.dataset.antgoProgressPiece !== "path0"
+      )
+        throw Error("progress: missing step geometry");
+      while (svg.childElementCount > layout.paths.length) svg.lastElementChild?.remove();
+      while (svg.childElementCount < layout.paths.length) {
+        const segment = first.cloneNode(false) as SVGCircleElement;
+        segment.dataset.antgoProgressPiece = `path${svg.childElementCount}`;
+        svg.append(segment);
+      }
+      return svg.children;
+    };
     const apply = (p: ProgressParameters, duration: string) => {
       const l = calculate(p);
       const frame = parent();
@@ -384,7 +405,15 @@ export const mount: Mount = (root, context) =>
       root.className = `${root.dataset.antgoCssVar ?? ""} ${classes}`.trim();
       root.dataset.antgoCssVarUser = classes;
       if (!c.ariaNowOverride) root.setAttribute("aria-valuenow", String(l.aria));
+      const segments = c.stepCountBinding ? resizeSteps(l) : undefined;
       l.paths.forEach((path, i) => {
+        const segment = segments?.item(i);
+        if (segment) {
+          segment.setAttribute("opacity", String(path.opacity));
+          if (path.gradient) segment.setAttribute("stroke", `url(#${c.gradientId})`);
+          else segment.removeAttribute("stroke");
+          return;
+        }
         for (const n of locate(`path${i}`)) {
           if (path.kind === "step")
             n.classList.toggle(`${prefix}-steps-item-active`, !!path.active);
@@ -423,7 +452,24 @@ export const mount: Mount = (root, context) =>
         applying = false;
       }
     };
-    owner.cleanup(context.models.subscribe(update));
+    const sources = [
+      c.binding,
+      c.successBinding,
+      c.stepCountBinding,
+      c.stepGapBinding,
+      c.gapDegreeBinding,
+      c.gapPlacementBinding,
+    ];
+    owner.cleanup(
+      context.models.subscribe((changes) => {
+        if (
+          !changes.size ||
+          parent() ||
+          sources.some((binding) => binding && changes.has(binding.model))
+        )
+          update();
+      }),
+    );
     owner.cleanup(observeProgressParent(root, update));
     return {
       update,

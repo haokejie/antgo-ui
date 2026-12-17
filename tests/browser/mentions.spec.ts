@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { fieldPresentation } from "./fixtures/field-presentation";
 import { inheritedLineHeights } from "./fixtures/line-height";
 import { mentionsNativeFactory } from "./fixtures/mentions-native";
@@ -743,4 +744,27 @@ test("Mentions Form normalize, typed slot submission, GetMentions and Region lif
   } finally {
     await closeOracle(oracle, run);
   }
+});
+
+test("Showcase Mentions filters by the prefix before the caret without making a request", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/mentions?example=mentions-demo-prefix");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") requests.push(request.url());
+  });
+  const editor = page.locator("#mentions-prefix-field");
+  const menu = page.locator(".ant-mentions-dropdown:visible");
+  await editor.pressSequentially("@zo");
+  await expect(menu).toContainText("zombieJ");
+  await editor.press("Enter");
+  await editor.pressSequentially("#");
+  await expect(menu).toContainText("1.0");
+  await expect(menu).not.toContainText("zombieJ");
+  await editor.press("2");
+  await editor.press("Enter");
+  await expect(editor).toHaveValue("@zombieJ #2.0 ");
+  expect(requests).toEqual([]);
+  await healthy();
 });

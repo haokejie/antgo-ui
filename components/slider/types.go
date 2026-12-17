@@ -56,6 +56,7 @@ type Props[T any] struct {
 	Count                                                                 option.Value[float64]
 	Disabled                                                              any
 	DisabledWhen                                                          state.Condition
+	HandleDisabledWhen                                                    []state.Condition
 	AllowCross, Included, Keyboard, Track                                 option.Value[bool]
 	Pushable                                                              any
 	Reverse                                                               bool

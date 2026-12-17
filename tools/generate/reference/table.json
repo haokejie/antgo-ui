@@ -60,7 +60,7 @@
     {
       "Key": "custom-filter-panel",
       "Title": "自定义筛选菜单",
-      "Description": "通过 FilterDropdown 自定义的列筛选功能，并实现一个搜索列的示例。"
+      "Description": "在 FilterDropdown 中绑定输入框。按回车或点击搜索时，SetSearchText 读取当前输入，Confirm 在浏览器中完成列筛选。"
     },
     {
       "Key": "ajax",

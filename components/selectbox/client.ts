@@ -15,6 +15,7 @@ import {
   readBaseSelectParent,
   validateBaseSelectFrame,
 } from "../../internal/browser/shared/base-select-parent";
+import { readSizeBinding } from "../../internal/browser/shared/binding";
 import { validateCompactAttributes } from "../../internal/browser/shared/compact";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
@@ -25,7 +26,7 @@ import {
   mountDOMEvents,
   validateDOMEvents,
 } from "../../internal/browser/shared/dom-events";
-import { validateExpression } from "../../internal/browser/shared/expression";
+import { evaluateExpression, validateExpression } from "../../internal/browser/shared/expression";
 import { fieldChange, fieldValidate, normalize } from "../../internal/browser/shared/fields";
 import { captureFocus, isRestoringFocus, restoreFocus } from "../../internal/browser/shared/focus";
 import {
@@ -198,6 +199,14 @@ function read(root: HTMLElement, context: ComponentContext) {
       ]),
     );
   }
+  if (c.sizeBinding) readSizeBinding(context.models, c.sizeBinding);
+  if (
+    c.placementBinding &&
+    !Object.hasOwn(placements, String(context.models.read(c.placementBinding, "string")))
+  )
+    throw Error("selectbox: invalid bound placement");
+  if (c.hideSelected && c.mode !== "multiple")
+    throw Error("selectbox: HideSelected requires multiple mode");
   if (!Object.hasOwn(placements, c.placement)) throw Error("selectbox: missing placement");
   for (const [name, placement] of Object.entries(placements))
     if (!placementName.test(name) || placement.points?.length !== 2)
@@ -334,6 +343,11 @@ function read(root: HTMLElement, context: ComponentContext) {
   else value = c.value;
   const fields = fillFieldNames(c.fieldNames);
   const options = hydrateOptions(c.options, c.optionMetadata, fields);
+  if (c.optionsExpr) {
+    if (baseOnly || c.renderer || c.optionsSource || options.length || !c.searchEnabled)
+      throw Error("selectbox: conflicting local suggestions");
+    validateExpression(c.optionsExpr, false);
+  }
   if (c.optionsSource) {
     if (baseOnly || c.renderer || !c.searchEnabled || c.optionsSource.binding.kind !== "query")
       throw Error("selectbox: invalid options source");
@@ -710,6 +724,7 @@ const mountSelect: Mount = (root, context) =>
       c.ownsPresentationContent ||
       c.filterExpr ||
       c.filterSort ||
+      c.optionsExpr ||
       c.tokenSeparatorExpr ||
       c.suffixConditions ||
       c.providerSuffixConditions
@@ -720,6 +735,9 @@ const mountSelect: Mount = (root, context) =>
       root.querySelector<HTMLElement>(':scope > [data-antgo-part="select-prefix"]') ?? undefined;
     let value: unknown = logicalValue(c.valueCodec, c.value);
     let search = c.searchValue;
+    let localSuggestions:
+      | { query: string; options: { value: string; label: string }[] }
+      | undefined;
     let optionsAttempt: string | undefined;
     let optionsPending: object | undefined;
     let optionsError = false;
@@ -1703,6 +1721,27 @@ const mountSelect: Mount = (root, context) =>
         return;
       }
       let parentOptions = readSelectParentOptions(root);
+      if (c.optionsExpr) {
+        if (localSuggestions?.query !== search) {
+          const results = evaluateExpression(c.optionsExpr, { value: search });
+          if (!Array.isArray(results)) throw Error("selectbox: OptionsExpr must return an array");
+          const seen = new Set<string>();
+          const options = results.map((item) => {
+            const option = typeof item === "string" ? { value: item, label: item } : item;
+            if (
+              !isRecord(option) ||
+              typeof option.value !== "string" ||
+              typeof option.label !== "string" ||
+              seen.has(option.value)
+            )
+              throw Error("selectbox: local suggestions require unique text values and labels");
+            seen.add(option.value);
+            return { value: option.value, label: option.label };
+          });
+          localSuggestions = { query: search, options };
+        }
+        parentOptions = localSuggestions.options;
+      }
       if (c.optionsSource) {
         const result = context.models.get(c.optionsSource.model);
         if (!isRecord(result) || typeof result.search !== "string")
@@ -1786,7 +1825,24 @@ const mountSelect: Mount = (root, context) =>
         c.mode === "tags" ? { labels, valueOptions: base.valueOptions } : undefined,
         fields,
       );
-      return flattenOptions(filtered, { fieldNames: fields });
+      const rows = flattenOptions(filtered, { fieldNames: fields });
+      if (!c.hideSelected) return rows;
+      const hidden = rawValues();
+      const remaining: typeof rows = [];
+      let group: (typeof rows)[number] | undefined;
+      for (const row of rows) {
+        if (row.group) {
+          group = row;
+          continue;
+        }
+        if (hidden.has(row.value)) continue;
+        if (group) {
+          remaining.push(group);
+          group = undefined;
+        }
+        remaining.push(row);
+      }
+      return remaining;
     };
     const rebuildOptions = () => {
       displayOptions = flattenForSearch(search);
@@ -3291,6 +3347,16 @@ const mountSelect: Mount = (root, context) =>
         repaint = false;
         try {
           refreshStructure();
+          if (c.placementBinding) {
+            const next = context.models.read(c.placementBinding, "string");
+            if (typeof next !== "string" || !Object.hasOwn(placements, next))
+              throw Error("selectbox: invalid bound placement");
+            if (c.placement !== next) {
+              c.placement = next;
+              flips = {};
+              geometry = null;
+            }
+          }
           const wasDisabled = disabled;
           disabled = c.disabled || !!(c.disabledWhen && context.models.condition(c.disabledWhen));
           if (disabled && !wasDisabled) root.classList.remove(`${prefix}-focused`);
@@ -3401,12 +3467,17 @@ const mountSelect: Mount = (root, context) =>
             owned.add(familyPrefix);
             owned.add(`${familyPrefix}-css-var`);
           }
+          const size = c.sizeBinding ? readSizeBinding(context.models, c.sizeBinding) : undefined;
+          const large =
+            size === undefined ? root.classList.contains(`${prefix}-lg`) : size === "large";
+          const small =
+            size === undefined ? root.classList.contains(`${prefix}-sm`) : size === "small";
           const external = [...root.classList].filter((name) => !owned.has(name));
           const classes = [
             prefix,
             familyPrefix ?? "",
-            root.classList.contains(`${prefix}-lg`) ? `${prefix}-lg` : "",
-            root.classList.contains(`${prefix}-sm`) ? `${prefix}-sm` : "",
+            large ? `${prefix}-lg` : "",
+            small ? `${prefix}-sm` : "",
             rtl ? `${prefix}-rtl` : "",
             `${prefix}-${variant}`,
             root.hasAttribute("data-antgo-field-status") ? `${prefix}-in-form-item` : "",
@@ -3673,7 +3744,8 @@ const mountSelect: Mount = (root, context) =>
       if (multiple)
         next = existing ? labels.filter((label) => label.value !== v) : [...labels, item];
       if (!change(next)) return;
-      if (c.optionsSource) cache = updateValueCache(next, base.valueOptions, cache).cache;
+      if (c.optionsSource || c.optionsExpr)
+        cache = updateValueCache(next, base.valueOptions, cache).cache;
       triggerSelect(v, multiple ? !existing : true);
       if (combobox) {
         activeValue = "";

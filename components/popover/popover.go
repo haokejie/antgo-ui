@@ -69,6 +69,7 @@ type Props struct {
 	Trigger                                                   []string
 	Placement                                                 Placement
 	Arrow, PointAtCenter, AutoAdjustOverflow                  option.Value[bool]
+	ArrowWhen, PointAtCenterWhen                              state.Condition
 	Overflow                                                  *Overflow
 	Align                                                     Align
 	BuiltinPlacements                                         map[Placement]Align
@@ -246,12 +247,12 @@ func New(props Props, children ...templ.Component) templ.Component {
 			}}
 			return prepared, nil
 		}}
-		common := tooltip.Props{ID: p.ID, PrefixCls: prefix, RootClass: p.RootClass, Class: p.Class, OpenClass: p.OpenClass, TriggerID: p.TriggerID, ContentID: p.ContentID, Key: p.Key, Ref: p.Ref, RenderTrigger: p.RenderTrigger, TriggerAttrs: p.TriggerAttrs, TriggerClass: p.TriggerClass, TriggerStyle: p.TriggerStyle, Events: p.Events, Open: p.Open, DefaultOpen: p.DefaultOpen, Disabled: p.Disabled, Bind: p.Bind, Trigger: trigger, Placement: placement, Arrow: p.Arrow, PointAtCenter: p.PointAtCenter, AutoAdjustOverflow: p.AutoAdjustOverflow, Overflow: p.Overflow, Align: p.Align, BuiltinPlacements: p.BuiltinPlacements, MouseEnterDelay: option.Some(enter), MouseLeaveDelay: option.Some(leave), DestroyOnHidden: p.DestroyOnHidden, DestroyTooltipOnHide: p.DestroyTooltipOnHide, Fresh: p.Fresh, ForceRender: p.ForceRender, PopupContainer: p.PopupContainer, TooltipContainer: p.TooltipContainer, ZIndex: p.ZIndex, MotionName: p.MotionName, Color: p.Color, OverlayInnerStyle: p.OverlayInnerStyle, OnOpenChange: p.OnOpenChange, AfterOpenChange: p.AfterOpenChange}
+		common := tooltip.Props{ID: p.ID, PrefixCls: prefix, RootClass: p.RootClass, Class: p.Class, OpenClass: p.OpenClass, TriggerID: p.TriggerID, ContentID: p.ContentID, Key: p.Key, Ref: p.Ref, RenderTrigger: p.RenderTrigger, TriggerAttrs: p.TriggerAttrs, TriggerClass: p.TriggerClass, TriggerStyle: p.TriggerStyle, Events: p.Events, Open: p.Open, DefaultOpen: p.DefaultOpen, Disabled: p.Disabled, Bind: p.Bind, Trigger: trigger, Placement: placement, ArrowWhen: p.ArrowWhen, PointAtCenterWhen: p.PointAtCenterWhen, Arrow: p.Arrow, PointAtCenter: p.PointAtCenter, AutoAdjustOverflow: p.AutoAdjustOverflow, Overflow: p.Overflow, Align: p.Align, BuiltinPlacements: p.BuiltinPlacements, MouseEnterDelay: option.Some(enter), MouseLeaveDelay: option.Some(leave), DestroyOnHidden: p.DestroyOnHidden, DestroyTooltipOnHide: p.DestroyTooltipOnHide, Fresh: p.Fresh, ForceRender: p.ForceRender, PopupContainer: p.PopupContainer, TooltipContainer: p.TooltipContainer, ZIndex: p.ZIndex, MotionName: p.MotionName, Color: p.Color, OverlayInnerStyle: p.OverlayInnerStyle, OnOpenChange: p.OnOpenChange, AfterOpenChange: p.AfterOpenChange}
 		common.ContentSource = p.ContentSource
-		if !common.Arrow.IsSet() {
+		if !common.Arrow.IsSet() && !common.ArrowWhen.IsSet() {
 			common.Arrow = defaults.Arrow
 		}
-		if !common.PointAtCenter.IsSet() {
+		if !common.PointAtCenter.IsSet() && !common.PointAtCenterWhen.IsSet() {
 			common.PointAtCenter = defaults.PointAtCenter
 		}
 		common.OverlayClass = strings.TrimSpace(p.OverlayClass + " " + defaults.Class)

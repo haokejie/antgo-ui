@@ -1064,3 +1064,52 @@ test("Image @chromium-only pinch uses two native touch points and resets on a gr
     await session.detach();
   }
 });
+
+test("Showcase Image uses the current local zoom step when opening preview", async ({ page }) => {
+  const healthy = await openComponent(
+    page,
+    "/components/image?example=image-demo-controlled-preview",
+  );
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const stage = page.locator(".demo-stage");
+  const field = stage.getByRole("spinbutton", { name: "scaleStep" });
+  const source = await stage.locator("img").elementHandle();
+  await field.fill("0.8");
+  await field.press("Enter");
+  await stage.getByRole("button", { name: "show image preview" }).click();
+  const preview = popup(page);
+  await loaded(page, ".ant-image-preview-img");
+  await preview.locator("button.ant-image-preview-actions-action-zoomIn").click();
+  await expect
+    .poll(() =>
+      preview
+        .locator(".ant-image-preview-img")
+        .evaluate((n) => new DOMMatrixReadOnly(getComputedStyle(n).transform).a),
+    )
+    .toBeCloseTo(1.8, 2);
+  await page.keyboard.press("Escape");
+  await expect(preview).toHaveCount(0);
+  expect(await source.evaluate((n) => n.isConnected)).toBe(true);
+  expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("Showcase Image generation advances the placeholder without POSTs", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/image?example=image-demo-placeholder");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const stage = page.locator(".demo-stage");
+  const generate = stage.getByRole("button", { name: "Generate" });
+  await generate.click();
+  await expect(generate).toBeDisabled();
+  await expect(stage.getByText(/Generating [2468]0%/).filter({ visible: true })).toHaveCount(1);
+  await expect(stage.locator('img[src="/static/docs/samples/landscape.svg"]')).toBeVisible();
+  await expect(generate).toBeEnabled();
+  expect(posts).toEqual([]);
+  await healthy();
+});

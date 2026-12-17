@@ -337,7 +337,7 @@ test("QRCode keeps original modules on icon decode failure in a nested theme", a
   }
 });
 
-test("Showcase QRCode animates the segmented selector while replacing only the preview", async ({
+test("Showcase QRCode animates the segmented selector and updates the canvas in place", async ({
   page,
 }) => {
   const healthy = await openComponent(page, "/components/qr-code?example=qr-code-demo-errorlevel");
@@ -346,6 +346,11 @@ test("Showcase QRCode animates the segmented selector while replacing only the p
   const preview = stage.locator("canvas");
   const pixels = () => preview.evaluate((node) => (node as HTMLCanvasElement).toDataURL());
   const before = await pixels();
+  const original = await preview.elementHandle();
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
   const motion = await selector.evaluateHandle((node) => {
     const result = { node, moving: false };
     node.addEventListener("transitionrun", (event) => {
@@ -357,8 +362,55 @@ test("Showcase QRCode animates the segmented selector while replacing only the p
   await selector.getByText("H", { exact: true }).click();
   await expect(selector.locator(".ant-segmented-item-selected")).toHaveText("H");
   await expect.poll(pixels).not.toBe(before);
+  expect(await original.evaluate((n) => n.isConnected)).toBe(true);
+  expect(posts).toEqual([]);
   await expect
     .poll(() => motion.evaluate((state) => state.moving && state.node.isConnected))
     .toBe(true);
+  await healthy();
+});
+
+test("Showcase QRCode responds locally to typing, size, refresh and download format", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/qr-code");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const stage = (key: string) => page.locator(`#qr-code-demo-${key} .demo-stage`);
+  const text = stage("base").getByRole("textbox");
+  const canvas = stage("base").locator("canvas");
+  const original = await canvas.elementHandle();
+  const pixels = () => canvas.evaluate((n) => (n as HTMLCanvasElement).toDataURL());
+  const initial = await pixels();
+  await text.fill("");
+  await expect.poll(pixels).not.toBe(initial);
+  const empty = await pixels();
+  await text.pressSequentially("https://ant.design/");
+  await expect.poll(pixels).toBe(initial);
+  await text.fill("-");
+  await expect.poll(pixels).toBe(empty);
+  await expect(text).toBeFocused();
+  expect(await original.evaluate((n) => n.isConnected)).toBe(true);
+
+  const size = stage("customSize"),
+    preview = size.locator(".ant-qrcode");
+  await size.getByRole("button", { name: /Larger/ }).click();
+  await expect(preview).toHaveCSS("width", "170px");
+  await size.getByRole("button", { name: /Smaller/ }).click();
+  await expect(preview).toHaveCSS("height", "160px");
+
+  for (const id of ["status", "customStatusRender"]) {
+    const refresh = stage(id).locator("[data-antgo-qrcode-refresh]");
+    await refresh.click();
+    await expect(refresh).toBeHidden();
+    await expect(stage(id).locator(".ant-qrcode:visible")).toHaveCount(3);
+  }
+  const download = stage("download");
+  await download.getByText("svg", { exact: true }).click();
+  await expect(download.locator("svg[data-antgo-qrcode-code]")).toBeVisible();
+  await expect(download.locator("canvas")).toBeHidden();
+  expect(posts).toEqual([]);
   await healthy();
 });

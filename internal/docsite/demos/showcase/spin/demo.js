@@ -4,20 +4,20 @@
     input.value = String(value);
     input.dispatchEvent(new Event("input", { bubbles: true }));
   }
-  const cycle = document.getElementById("spin-percent");
+  const input = document.getElementById("spin-cycle-percent");
+  const cycle = input?.closest('[data-antgo-component="stateview"]');
   if (cycle) {
     let timer;
     function sync() {
       clearInterval(timer);
-      const input = cycle.querySelector("#spin-cycle-percent");
-      if (!input) return;
+      if (cycle.hidden) return;
       let value = -50;
       timer = setInterval(() => {
         value = value >= 150 ? -50 : value + 5;
         write(input, value);
       }, 100);
     }
-    new MutationObserver(sync).observe(cycle, { childList: true });
+    new MutationObserver(sync).observe(cycle, { attributeFilter: ["hidden"] });
     sync();
   }
 

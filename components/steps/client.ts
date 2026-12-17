@@ -5,6 +5,7 @@ import {
   type Mount,
   type Mounted,
 } from "../../internal/browser/runtime/lifecycle";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import {
@@ -65,6 +66,14 @@ function read(root: HTMLElement, context: ComponentContext) {
       throw Error("steps: Current binding requires a finite number");
     return value;
   };
+  const items = () => {
+    if (!config.itemCountBinding) return config.input.items;
+    const count = readNumberBinding(context.models, config.itemCountBinding);
+    if (!Number.isInteger(count) || count < 0 || count > config.input.items.length)
+      throw Error("steps: invalid item count");
+    return config.input.items.slice(0, count);
+  };
+  items();
   current();
   const hidden = [...root.children].find(
     (node) => node instanceof HTMLTemplateElement && node.dataset.antgoStepsHidden === "true",
@@ -169,13 +178,13 @@ function read(root: HTMLElement, context: ComponentContext) {
     ownedParts: true,
     ownerWeight: 8,
   });
-  return { config, prefix, current, hidden, sources, semanticNodes, states, styles, icons };
+  return { config, prefix, current, items, hidden, sources, semanticNodes, states, styles, icons };
 }
 type Read = ReturnType<typeof read>;
 type Source = Read["sources"] extends Map<string, infer S> ? S : never;
 
 function desired(c: Read, xs: boolean) {
-  const scene = plan({ ...c.config.input, current: c.current(), xs });
+  const scene = plan({ ...c.config.input, items: c.items(), current: c.current(), xs });
   let gap = 0;
   const entries = scene.display.map((item) => {
     const key = item.sourceIndex < 0 ? `ellipsis-${gap++}` : String(item.sourceIndex);
@@ -254,6 +263,7 @@ export const mountWithStyle = (
           `${prefix}-vertical`,
           `${prefix}-title-horizontal`,
           `${prefix}-title-vertical`,
+          `${prefix}-max-count`,
         ].includes(name) || rootCaller.has(name),
     );
     const iconKinds = new Map<HTMLElement, string>();
@@ -300,6 +310,7 @@ export const mountWithStyle = (
           );
         const classes = [
           ...rootBase,
+          ...(scene.canApplyMaxCount ? [`${prefix}-max-count`] : []),
           `${prefix}-${scene.orientation}`,
           `${prefix}-title-${scene.titlePlacement}`,
           state.classNames.root ?? "",
@@ -331,6 +342,7 @@ export const mountWithStyle = (
             `[data-antgo-semantic-part="${part.replace(/-root$/, "-rail")}"]`,
           );
           if (rail) {
+            if (config.itemCountBinding) rail.hidden = source === entries.at(-1)?.source;
             for (const status of statuses) rail.classList.remove(`${prefix}-item-rail-${status}`);
             rail.classList.add(
               `${prefix}-item-rail-${config.railFollowPrevStatus ? item.status : item.nextStatus}`,
@@ -512,7 +524,7 @@ export const mountWithStyle = (
     };
     theme();
     mounted = true;
-    if (config.binding) owner.cleanup(context.models.subscribe(render));
+    if (config.binding || config.itemCountBinding) owner.cleanup(context.models.subscribe(render));
     document.addEventListener("antgo:theme-change", theme, { signal: owner.signal });
     context.events.devWarning(root, config.warnings);
     return {

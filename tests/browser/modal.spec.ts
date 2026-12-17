@@ -804,6 +804,10 @@ test("Modal and Drawer hidden drafts and the active Tour step survive portal rec
 test("Showcase Modal keeps the same dialog during async confirmation and plays leave", async ({
   page,
 }) => {
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
   const healthy = await openComponent(page, "/components/modal?example=modal-demo-async");
   await page.locator(".demo-stage .ant-btn").first().click();
   const dialog = page.locator(".ant-modal");
@@ -825,5 +829,6 @@ test("Showcase Modal keeps the same dialog during async confirmation and plays l
   expect(await motion.evaluate(({ node }) => node.isConnected)).toBe(true);
   await expect(dialog).toBeHidden();
   expect(await motion.evaluate(({ leaving }) => leaving)).toBe(true);
+  expect(posts).toEqual([]);
   await healthy();
 });

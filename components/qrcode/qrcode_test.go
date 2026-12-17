@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"html"
 	"io"
 	"math"
@@ -131,6 +132,41 @@ func TestInvalidQRCodeDeclarationsFail(t *testing.T) {
 			var body bytes.Buffer
 			if err := New(p).Render(t.Context(), &body); err == nil {
 				t.Fatal("invalid value silently accepted")
+			}
+		})
+	}
+}
+
+func TestLocalValueSizeAndErrorLevel(t *testing.T) {
+	size := state.Bind(state.New("size", 180.0))
+	text := state.Bind(state.New("text", "QR"))
+	level := state.Bind(state.New("level", "H"))
+	body, wire, err := prepare(t, New(Props{
+		Type: SVG, BindSize: size, Bind: text, BindErrorLevel: level,
+		Icon: "/icon.png", IconSizeRatio: option.Some(.25),
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(body, `width="180"`) || string(wire.Input.Value) != `"QR"` || wire.Input.Level != "H" || wire.Input.IconWidth != 45 || wire.Input.IconHeight != 45 || wire.Binding == nil || wire.SizeBinding == nil || wire.LevelBinding == nil {
+		t.Fatalf("unexpected initial QR configuration %#v", wire)
+	}
+	body, _, err = prepare(t, New(Props{Bind: state.Bind(state.New("empty", ""))}))
+	if err != nil || !strings.Contains(body, "hidden") || !strings.Contains(body, "<canvas") {
+		t.Fatal("empty bound value needs a mounted hidden canvas", err)
+	}
+	for name, p := range map[string]Props{
+		"value":            {Bind: text, Value: "same"},
+		"size":             {Value: "QR", BindSize: size, Size: option.Some(100.0)},
+		"level":            {Value: "QR", BindErrorLevel: level, ErrorLevel: L},
+		"icon":             {Value: "QR", IconSize: 48, IconSizeRatio: option.Some(.25)},
+		"empty level":      {Value: "QR", BindErrorLevel: state.Bind(state.New("blank", ""))},
+		"invalid level":    {Value: "QR", BindErrorLevel: state.Bind(state.New("invalid", "X"))},
+		"nonpositive size": {Value: "QR", BindSize: state.Bind(state.New("bad-size", 0.0))},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, _, err := prepare(t, New(p)); err == nil {
+				t.Fatal("invalid binding was accepted")
 			}
 		})
 	}

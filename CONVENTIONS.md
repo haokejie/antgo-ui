@@ -99,14 +99,16 @@
 ### 文档示例的样式与验证
 
 - 组件页共用[示例卡片](internal/docsite/docs.templ)和 [API 模板](internal/docsite/reference.templ)。按[固定版本](tests/conformance/upstream.json)的中文文档登记公开示例，保留顺序、交互和单栏或双栏布局。示例说明要写清 Go 中的实际操作，标明本地模拟数据和规模差异。语义结构单独展示，回归测试通过 `?fixtures=1` 或对应的 audit 参数访问。
-- 在 [showcase](internal/docsite/demos/showcase/) 的组件目录中编写独立的 Go 示例。给导出函数添加 `// Demo: basic` 这样的注释，标识与[组件清单](tools/generate/reference/)的 `Examples[].Key` 一致。普通示例返回 `templ.Component`，需要注册端点时参考 [Card](internal/docsite/demos/showcase/card/) 的写法，接收 mux 和 app，返回组件和错误。生成器从真实函数提取代码和依赖。示例专用的 `demo.css` 和 `demo.js` 仅在对应页面加载。Button 沿用[独立示例文件](internal/docsite/demos/buttondemo/)与[源码登记](internal/docsite/demo_sources.go)。
+- 在 [showcase](internal/docsite/demos/showcase/) 的组件目录中编写独立的 Go 示例。给导出函数添加 `// Demo: basic` 这样的注释，标识与[组件清单](tools/generate/reference/)的 `Examples[].Key` 一致。普通示例返回 `templ.Component`，需要注册端点时参考 [Masonry](internal/docsite/demos/showcase/masonry/) 的写法，接收 mux 和 app，返回组件和错误。生成器从真实函数提取代码和依赖。示例专用的 `demo.css` 和 `demo.js` 仅在对应页面加载。Button 沿用[独立示例文件](internal/docsite/demos/buttondemo/)与[源码登记](internal/docsite/demo_sources.go)。
 - [API 生成器](tools/generate/reference.go)读取公开 Go 结构体、类型、枚举和注释。中文说明和有效默认值在组件清单中维护，重名字段可写成 `结构体.字段`。通用说明放在 [common.json](tools/generate/reference/common.json)。Button 使用 [Go 字段注释](components/button/button.go)和[显式顺序与默认值](tools/generate/docapi.go)。组件 Token 的默认值由站点调用 `theme.Resolve` 读取。
 - 示例应能独立渲染。启用 `ZeroRuntime` 时，按各组件的 `Styles` 接口预载结构样式，检查操作按钮、嵌套控件和弹层。不要依赖同页其他示例加载的样式。
 - 自定义组件前缀时，确认静态样式选择器与实际前缀匹配。若切换主题还会更换 CSS 变量前缀，在默认作用域按组件前缀预载静态样式，让样式通过公共别名读取当前主题，参见 [组合主题示例](internal/docsite/demos/workflows.go)。
 - 局部主题的文字和背景取自同一作用域。普通容器需要读取局部变量时，用 `config.ScopeID` 和 `data-antgo-theme` 关联主题，参见 [主题面板](internal/docsite/demos/themes.go)。使用原生元素演示自定义控件时，保留其交互语义，用示例专用类和主题变量设置外观。仅添加组件类名不能保证加载对应样式。
 - 修改示例布局时，检查窄屏和桌面双栏。放不下的示例可用 `Scenario.Wide` 跨栏，宽表格和双栏控件应能在示例内滚动或换行。不要用隐藏溢出掩盖被裁切的操作区。
 - 针对改动检查整页和单独示例（`?example=<示例 ID>`），覆盖首屏和相关的主题切换、弹层打开或局部刷新。验证实际尺寸、前景与背景、滚动可达性和交互结果。涉及对齐时测量内外元素的位置，例如同时检查 Switch 滑块的上、下间距。
-- 动态示例优先绑定状态，局部刷新只替换需要重新渲染的内容。组件依赖稳定的 ID 和 Key 恢复动画时，保持两者不变。验证过渡要检查真实交互中的中间帧或过渡事件，不能只核对最终数值。
+- 输入、拖拽、选择和预览优先用 `state.Bind`、`event.Do` 和 [本地计算](README.md#本地联动与延时操作)。简单的派生值使用 `state.Update`，延迟提示使用 `event.After`。在浏览器中连续操作，确认中间帧和最终值正确，检查没有多余的事件请求。需要服务端数据、业务校验、持久化或动态 Go 内容时，保留对应的查询、端点或 Renderer。
+- `antgo.ShowWhen` 适合少量轻量分支，隐藏的内容仍会渲染和挂载。多个控件共享一个值时优先绑定同一个模型，避免预加载多套表单或大列表。
+- 局部刷新只替换需要重新渲染的内容。组件依赖稳定的 ID 和 Key 恢复动画时，保持两者不变。验证过渡要检查真实交互中的中间帧或过渡事件，不能只核对最终数值。
 
 ### 组件改动时容易遗漏的行为
 

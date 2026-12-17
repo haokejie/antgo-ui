@@ -1,7 +1,6 @@
 package sliderdemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -18,8 +17,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
-	"slices"
 )
 
 func marks() []slider.Mark {
@@ -46,7 +43,7 @@ func Basic() templ.Component {
 }
 
 // Demo: input-number
-func InputNumber(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func InputNumber() templ.Component {
 	field := func(name string, min, max, step float64) templ.Component {
 		value := state.New("slider-"+name, ptr(min))
 		return row(
@@ -54,7 +51,7 @@ func InputNumber(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			inputnumber.New(inputnumber.Props[*float64]{Min: min, Max: max, Step: step, Bind: state.Bind(value)}),
 		)
 	}
-	return column(field("integer", 1, 20, 1), field("decimal", 0, 1, .01)), nil
+	return column(field("integer", 1, 20, 1), field("decimal", 0, 1, .01))
 }
 
 // Demo: icon-slider
@@ -76,32 +73,25 @@ func TipFormatter() templ.Component {
 }
 
 // Demo: event
-func Event(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	single, err := monitorSlider(mux, app, "slider-single", slider.Props[float64]{DefaultValue: option.Some(30.0)})
-	if err != nil {
-		return nil, err
-	}
-	pair, err := monitorSlider(mux, app, "slider-pair", slider.Props[[]float64]{Range: true, Step: option.Some(10.0), DefaultValue: option.Some([]float64{20, 50})})
-	if err != nil {
-		return nil, err
-	}
-	return column(single, pair), nil
+func Event() templ.Component {
+	value := expr.Get(expr.Values(), expr.Literal("value"))
+	pair := expr.Call("concat", expr.Literal("["), expr.Call("join", value, expr.Literal(" ")), expr.Literal("]"))
+	return column(
+		monitorSlider("slider-single", slider.Props[float64]{DefaultValue: option.Some(30.0)}, expr.String(value)),
+		monitorSlider("slider-pair", slider.Props[[]float64]{Range: true, Step: option.Some(10.0), DefaultValue: option.Some([]float64{20, 50})}, pair),
+	)
 }
 
-func monitorSlider[T any](mux *http.ServeMux, app *antgo.App, id string, p slider.Props[T]) (templ.Component, error) {
-	show := func(name string) (event.Binding[slider.Change[T]], error) {
-		return updateRegion(mux, app, id+"-"+name, func(e slider.Change[T]) templ.Component { return antgo.Text(fmt.Sprintf("%s: %v", name, e.Value)) })
+func monitorSlider[T any](id string, p slider.Props[T], label expr.Expression) templ.Component {
+	show := func(name string) (event.Binding[slider.Change[T]], templ.Component) {
+		text := state.New(id+"-"+name, "")
+		display := expr.Call("concat", expr.Literal(name+": "), label)
+		return event.Do[slider.Change[T]](state.Update(text, display)), antgo.TextBind(state.Bind(text))
 	}
-	var err error
-	p.OnChange, err = show("onChange")
-	if err != nil {
-		return nil, err
-	}
-	p.OnChangeComplete, err = show("onChangeComplete")
-	if err != nil {
-		return nil, err
-	}
-	return column(slider.New(p), row(antgo.Region(id+"-onChange"), antgo.Region(id+"-onChangeComplete"))), nil
+	var changing, complete templ.Component
+	p.OnChange, changing = show("onChange")
+	p.OnChangeComplete, complete = show("onChangeComplete")
+	return column(slider.New(p), row(changing, complete))
 }
 
 // Demo: mark
@@ -150,24 +140,17 @@ func ShowTooltip() templ.Component {
 }
 
 // Demo: reverse
-func Reverse(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	fields := func(e switcher.Change) templ.Component {
-		return column(
-			slider.New(slider.Props[float64]{ID: "slider-reverse-single", DefaultValue: option.Some(30.0), Reverse: e.Checked}),
-			slider.New(slider.Props[[]float64]{ID: "slider-reverse-multiple", Range: true, DefaultValue: option.Some([]float64{20, 50}), Reverse: e.Checked}),
-		)
+func Reverse() templ.Component {
+	reversed := state.New("slider-reverse", true)
+	single := state.New("slider-reverse-single", 30.0)
+	pair := state.New("slider-reverse-pair", []float64{20, 50})
+	fields := func(reverse bool) templ.Component {
+		return antgo.ShowWhen(state.Is(reversed, reverse), column(
+			slider.New(slider.Props[float64]{Bind: state.Bind(single), Reverse: reverse}),
+			slider.New(slider.Props[[]float64]{Bind: state.Bind(pair), Range: true, Reverse: reverse}),
+		))
 	}
-	change, err := updateRegion(mux, app, "slider-reverse", fields)
-	if err != nil {
-		return nil, err
-	}
-	return column(
-		antgo.Region("slider-reverse", fields(switcher.Change{Checked: true})),
-		row(
-			antgo.Text("Reversed:"),
-			switcher.New(switcher.Props{Size: switcher.Small, DefaultChecked: option.Some(true), OnChange: change}),
-		),
-	), nil
+	return column(fields(true), fields(false), row(antgo.Text("Reversed:"), switcher.New(switcher.Props{Size: switcher.Small, Bind: state.Bind(reversed)})))
 }
 
 // Demo: draggableTrack
@@ -197,23 +180,15 @@ func Editable() templ.Component {
 }
 
 // Demo: disabled-handle
-func DisabledHandle(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	field := func(e checkbox.GroupChange[int]) templ.Component {
-		disabled := []bool{slices.Contains(e.Values, 0), slices.Contains(e.Values, 1), slices.Contains(e.Values, 2)}
-		return slider.New(slider.Props[[]float64]{ID: "slider-handles-field", Range: true, Disabled: disabled, DefaultValue: option.Some([]float64{20, 50, 80})})
+func DisabledHandle() templ.Component {
+	var conditions []state.Condition
+	var controls []templ.Component
+	for i := 1; i <= 3; i++ {
+		disabled := state.New(fmt.Sprintf("slider-disabled-%d", i), false)
+		conditions = append(conditions, state.Truth(disabled))
+		controls = append(controls, checkbox.New(checkbox.Props{Bind: state.Bind(disabled)}, antgo.Text(fmt.Sprintf("Disabled Handle %d", i))))
 	}
-	change, err := updateRegion(mux, app, "slider-handles", field)
-	if err != nil {
-		return nil, err
-	}
-	var options []checkbox.GroupOption[int]
-	for i := range 3 {
-		options = append(options, checkbox.GroupOption[int]{Value: i, Label: antgo.Text(fmt.Sprintf("Disabled Handle %d", i+1))})
-	}
-	return column(
-		antgo.Region("slider-handles", field(checkbox.GroupChange[int]{})),
-		checkbox.Group(checkbox.GroupProps[int]{Options: options, OnChange: change}),
-	), nil
+	return column(slider.New(slider.Props[[]float64]{ID: "slider-handles-field", Range: true, HandleDisabledWhen: conditions, DefaultValue: option.Some([]float64{20, 50, 80})}), flex.New(flex.Props{Wrap: true, Gap: "small"}, controls...))
 }
 
 // Demo: style-class
@@ -261,17 +236,6 @@ func column(items ...templ.Component) templ.Component {
 
 func row(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Gap: "small", Wrap: true, Align: "center"}, items...)
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }
 
 func width(size string) semantic.Style { return semantic.Style{"width": size, "max-width": "100%"} }

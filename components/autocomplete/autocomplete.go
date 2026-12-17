@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/popupcontent"
 	"github.com/haokejie/antgo-ui/internal/selectfamily"
@@ -91,6 +92,7 @@ type Props[T any] struct {
 	// Deprecated: use Options. An explicit Options slice takes precedence.
 	DataSource    any
 	OptionsSource *OptionsSource
+	OptionsExpr   expr.Expression
 	FieldNames    FieldNames
 	// PrepareContent prepares finite Go labels without a separate client renderer.
 	PrepareContent                                    bool
@@ -185,7 +187,7 @@ func selectProps[T any](p Props[T]) (selectbox.Props[T], error) {
 	}
 	out := selectbox.Props[T]{
 		Ref: selectbox.NewRef(p.Ref.ID()), ID: p.ID, Class: p.Class, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Key: p.Key, Attrs: p.Attrs,
-		Options: p.Options, OptionsSource: p.OptionsSource, FieldNames: p.FieldNames, PrepareContent: p.PrepareContent,
+		Options: p.Options, OptionsSource: p.OptionsSource, OptionsExpr: p.OptionsExpr, FieldNames: p.FieldNames, PrepareContent: p.PrepareContent,
 		Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind,
 		Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, AllowClear: p.AllowClear, ClearIcon: p.ClearIcon,
 		Prefix: p.Prefix, Suffix: p.Suffix, SuffixIcon: suffix, SuffixRender: p.SuffixRender, SearchIcon: p.SearchIcon, NotFoundContent: p.NotFoundContent,
@@ -222,7 +224,7 @@ func publicProps[T any](p selectbox.Props[T], backfill bool) Props[T] {
 	}
 	return Props[T]{
 		Ref: NewRef(p.Ref.ID()), ID: p.ID, Class: p.Class, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Key: p.Key, Attrs: p.Attrs,
-		Options: p.Options, OptionsSource: p.OptionsSource, FieldNames: p.FieldNames, PrepareContent: p.PrepareContent,
+		Options: p.Options, OptionsSource: p.OptionsSource, OptionsExpr: p.OptionsExpr, FieldNames: p.FieldNames, PrepareContent: p.PrepareContent,
 		Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, Backfill: backfill,
 		Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, AllowClear: p.AllowClear, ClearIcon: p.ClearIcon,
 		Prefix: p.Prefix, Suffix: p.Suffix, SuffixIcon: p.SuffixIcon, SuffixRender: p.SuffixRender, SearchIcon: p.SearchIcon, NotFoundContent: p.NotFoundContent,

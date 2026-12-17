@@ -103,6 +103,10 @@ type Props struct {
 	RailColor, TrailColor option.Value[string]
 	Width                 option.Value[float64]
 	GapDegree             option.Value[float64]
+	BindGapDegree         state.Binding[float64]
+	BindGapPlacement      state.Binding[string]
+	BindStepCount         state.Binding[float64]
+	BindStepGap           state.Binding[float64]
 	GapPlacement          string
 	GapPosition           option.Value[string]
 	Steps                 option.Value[float64]
@@ -496,6 +500,16 @@ func New(props Props, _ ...templ.Component) templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		p := clone(props)
 		parentMode, _ := ctx.Value(parentModeKey{}).(bool)
+		var wire protocol.ProgressConfig
+		geometryBound := p.BindGapDegree.IsSet() || p.BindGapPlacement.IsSet() || p.BindStepCount.IsSet() || p.BindStepGap.IsSet()
+		if geometryBound {
+			if parentMode {
+				return fmt.Errorf("progress: parent controls bound geometry")
+			}
+			if err := bindGeometry(ctx, &p, &wire); err != nil {
+				return err
+			}
+		}
 		params, err := input(p)
 		if err != nil {
 			return err
@@ -509,7 +523,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if defaults == nil {
 			defaults = &semantic.Config{}
 		}
-		bound := p.Bind.IsSet() || p.Success != nil && p.Success.Bind.IsSet()
+		bound := geometryBound || p.Bind.IsSet() || p.Success != nil && p.Success.Bind.IsSet()
 		if !parentMode && bound && (p.Format != nil || p.Rounding != nil || p.ResolveSemantic != nil || defaults.Resolve.IsSet()) {
 			return fmt.Errorf("progress: local Bind cannot execute Go callbacks; use named local formats/rounding or a real Go Region render")
 		}
@@ -641,7 +655,11 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			}
 		}
 		_, ariaNowOverride := p.Attrs["aria-valuenow"]
-		wire := protocol.ProgressConfig{Parameters: params, AriaNowOverride: ariaNowOverride, Binding: bind, SuccessBinding: successBind, Semantics: []protocol.SemanticState{selected}, Events: events, Warnings: warnings, Icons: iconHTML, IconPrefix: settings.IconPrefixCls, GradientId: fmt.Sprintf("antgo-progress-%x", sha256.Sum256([]byte(id)))}
+		wire.Parameters, wire.AriaNowOverride = params, ariaNowOverride
+		wire.Binding, wire.SuccessBinding = bind, successBind
+		wire.Semantics, wire.Events, wire.Warnings = []protocol.SemanticState{selected}, events, warnings
+		wire.Icons, wire.IconPrefix = iconHTML, settings.IconPrefixCls
+		wire.GradientId = fmt.Sprintf("antgo-progress-%x", sha256.Sum256([]byte(id)))
 		var formatted content.Node
 		if params.ShowInfo {
 			if p.Format != nil {
@@ -831,4 +849,73 @@ func indicator(v view, body templ.Component, title *string) templ.Component {
 // Custom component prefixes are resolved in the current Provider.
 func Styles(prefixes ...string) templ.Component {
 	return progressstyles.Sheet.Styles(prefixes...)
+}
+
+// Resolve geometry before calculating the initial layout so SSR and hydration
+// share the same steps, angles and positions.
+func bindGeometry(ctx context.Context, p *Props, wire *protocol.ProgressConfig) error {
+	if p.Type != Circle && p.Type != Dashboard {
+		return fmt.Errorf("progress: bound geometry requires circle or dashboard")
+	}
+	if p.BindGapDegree.IsSet() {
+		if p.GapDegree.IsSet() {
+			return fmt.Errorf("progress: GapDegree and BindGapDegree are mutually exclusive")
+		}
+		source, degree, err := binding(ctx, p.BindGapDegree)
+		if err != nil {
+			return err
+		}
+		wire.GapDegreeBinding, p.GapDegree = source, option.Some(degree)
+	}
+	if p.BindGapPlacement.IsSet() {
+		if p.GapPosition.IsSet() || p.GapPlacement != "" {
+			return fmt.Errorf("progress: BindGapPlacement conflicts with a static position")
+		}
+		raw, placement, err := p.BindGapPlacement.Source(ctx)
+		if err != nil {
+			return err
+		}
+		source, err := protocol.Decode[protocol.ValueBinding]("ValueBinding", raw)
+		if err != nil {
+			return err
+		}
+		if err = control.ValidateStringBinding(ctx, &source, "progress"); err != nil {
+			return err
+		}
+		wire.GapPlacementBinding, p.GapPlacement = &source, placement
+	}
+	if !p.BindStepCount.IsSet() && !p.BindStepGap.IsSet() {
+		return nil
+	}
+	if p.Steps.IsSet() && (p.BindStepCount.IsSet() || p.StepOptions != nil) {
+		return fmt.Errorf("progress: conflicting step count owners")
+	}
+	if p.StepOptions == nil {
+		p.StepOptions = &StepOptions{Count: p.Steps.Or(0)}
+		p.Steps = option.Value[float64]{}
+	}
+	if p.BindStepCount.IsSet() {
+		if p.StepOptions.Count != 0 {
+			return fmt.Errorf("progress: conflicting step count owners")
+		}
+		source, count, err := binding(ctx, p.BindStepCount)
+		if err != nil {
+			return err
+		}
+		wire.StepCountBinding, p.StepOptions.Count = source, count
+	}
+	if p.StepOptions.Count <= 0 {
+		return fmt.Errorf("progress: bound steps require a positive count")
+	}
+	if p.BindStepGap.IsSet() {
+		if p.StepOptions.Gap.IsSet() {
+			return fmt.Errorf("progress: conflicting step gap owners")
+		}
+		source, gap, err := binding(ctx, p.BindStepGap)
+		if err != nil {
+			return err
+		}
+		wire.StepGapBinding, p.StepOptions.Gap = source, option.Some(gap)
+	}
+	return nil
 }

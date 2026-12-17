@@ -1,7 +1,6 @@
 package checkboxdemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -12,10 +11,10 @@ import (
 	"github.com/haokejie/antgo-ui/components/grid"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 )
 
 func highlight(info semantic.Info) semantic.Slots {
@@ -56,7 +55,7 @@ func Disabled() templ.Component {
 }
 
 // Demo: controller
-func Controller(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Controller() templ.Component {
 	checked := state.New("checkbox-controller-checked", true)
 	disabled := state.New("checkbox-controller-disabled", false)
 	label := func(class, text string) templ.Component {
@@ -70,7 +69,7 @@ func Controller(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			label("when-checked", "Checked"), label("when-unchecked", "Unchecked"), antgo.Text("-"), label("when-disabled", "Disabled"), label("when-enabled", "Enabled")),
 		row(toggle(checked, label("when-checked", "Uncheck"), label("when-unchecked", "Check")),
 			toggle(disabled, label("when-disabled", "Enable"), label("when-enabled", "Disable"))),
-	), nil
+	)
 }
 
 // Demo: group
@@ -83,45 +82,23 @@ func Group() templ.Component {
 }
 
 // Demo: check-all
-func CheckAll(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func CheckAll() templ.Component {
 	choices := []string{"Apple", "Pear", "Orange"}
 	selected := state.New("fruit-choices", []string{"Apple", "Orange"})
-	var all event.Binding[checkbox.Change]
-	header := func(count int) templ.Component {
-		return checkbox.New(
-			checkbox.Props{ID: "fruit-select-all", Checked: option.Some(count == len(choices)), Indeterminate: count > 0 && count < len(choices), OnChange: all},
-			antgo.Text("Check all"),
-		)
-	}
-	endpoint, err := event.NewEndpoint[checkbox.Change]("/actions/fruit-all", func(_ context.Context, e checkbox.Change) (event.Result, error) {
-		values := []string{}
-		if e.Checked {
-			values = choices
-		}
-		return event.Result{
-			Commands:  []event.Command{event.Send(state.Set(selected, values))},
-			Fragments: []event.Fragment{event.Replace("fruit-header", header(len(values)))},
-		}, nil
-	}, event.WithRegions("fruit-header"))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	all = endpoint.Binding()
-	change, err := updateRegion(
-		mux,
-		app,
-		"fruit-header",
-		func(e checkbox.GroupChange[string]) templ.Component { return header(len(e.Values)) },
-	)
-	if err != nil {
-		return nil, err
-	}
+	checked := state.New("fruit-checked", false)
+	partial := state.New("fruit-partial", true)
+	all := expr.Get(expr.Values(), expr.Literal("checked"))
+	count := expr.Call("length", expr.Get(expr.Values(), expr.Literal("values")))
+	full := expr.Call("equal", count, expr.Literal(len(choices)))
+	some := expr.Call("and", expr.Boolean(count), expr.Call("not", full))
 	return antgo.Group(
-		antgo.Region("fruit-header", header(2)),
+		checkbox.New(checkbox.Props{ID: "fruit-select-all", Bind: state.Bind(checked), IndeterminateWhen: state.Truth(partial),
+			OnChange: event.Do[checkbox.Change](state.Update(selected, expr.If(all, expr.Literal(choices), expr.Array())), state.Set(partial, false)),
+		}, antgo.Text("Check all")),
 		divider.New(divider.Props{}),
-		checkbox.Group(checkbox.GroupProps[string]{Bind: state.Bind(selected), Options: fruits(), OnChange: change}),
-	), nil
+		checkbox.Group(checkbox.GroupProps[string]{Bind: state.Bind(selected), Options: fruits(),
+			OnChange: event.Do[checkbox.GroupChange[string]](state.Update(checked, full), state.Update(partial, some))}),
+	)
 }
 
 // Demo: layout
@@ -151,17 +128,6 @@ func stack(items ...templ.Component) templ.Component {
 
 func row(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Gap: "small", Wrap: true, Align: "center"}, items...)
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }
 
 func width(size string) semantic.Style { return semantic.Style{"width": size, "max-width": "100%"} }

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, type Page, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Health = { errors: string[]; pageErrors: string[] };
 type Part = {
@@ -1165,4 +1166,28 @@ test("390 touch opens by real tap, edits owned content and preserves strict nonc
   } finally {
     await context.close();
   }
+});
+
+test("Showcase Tooltip toggles the arrow on the same popup locally", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/tooltip?example=tooltip-demo-arrow");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const demo = page.locator(".demo-stage");
+  const button = demo.getByRole("button", { name: "TL", exact: true });
+  const popup = page.locator(".ant-tooltip:visible");
+  await button.hover();
+  await expect(popup.locator(".ant-tooltip-arrow")).toBeVisible();
+  const original = await popup.elementHandle();
+  await demo.getByText("Hide", { exact: true }).click();
+  await button.hover();
+  await expect(popup).toBeVisible();
+  await expect(popup.locator(".ant-tooltip-arrow")).toHaveCount(0);
+  await demo.getByText("Center", { exact: true }).click();
+  await button.hover();
+  await expect(popup.locator(".ant-tooltip-arrow")).toBeVisible();
+  expect(await original?.evaluate((n) => n.isConnected)).toBe(true);
+  expect(posts).toEqual([]);
+  await healthy();
 });

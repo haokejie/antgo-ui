@@ -1089,8 +1089,26 @@ function isRecord(value) {
 
 // internal/browser/generated/protocol.ts
 var definitions = {
-  version: 152,
+  version: 153,
   types: {
+    DelayedActions: {
+      delay: {
+        type: "integer",
+      },
+      commands: {
+        type: "[]Command",
+      },
+    },
+    StateViewConfig: {
+      show: {
+        type: "Condition",
+        optional: true,
+      },
+      text: {
+        type: "ValueBinding",
+        optional: true,
+      },
+    },
     Transport: {
       headers: {
         type: "map:string",
@@ -1231,6 +1249,8 @@ var definitions = {
         type: "string",
         enum: [
           "model.set",
+          "model.update",
+          "event.after",
           "model.toggle",
           "component.focus",
           "theme.set",
@@ -1314,6 +1334,10 @@ var definitions = {
       },
     },
     ButtonConfig: {
+      loadingWhen: {
+        type: "Condition",
+        optional: true,
+      },
       searchVariants: {
         type: "[]string",
         optional: true,
@@ -1363,6 +1387,10 @@ var definitions = {
       },
     },
     CheckboxConfig: {
+      indeterminateWhen: {
+        type: "Condition",
+        optional: true,
+      },
       events: { type: "[]DOMListener", optional: true },
       semantics: { type: "[]SemanticState", optional: true },
       disabled: {
@@ -4955,6 +4983,14 @@ var definitions = {
       binding: { type: "Binding" },
     },
     TooltipConfig: {
+      arrowWhen: {
+        type: "Condition",
+        optional: true,
+      },
+      pointAtCenterWhen: {
+        type: "Condition",
+        optional: true,
+      },
       contentSource: { type: "AsyncContent", optional: true },
       triggerId: {
         type: "string",
@@ -5244,6 +5280,22 @@ var definitions = {
       },
     },
     ProgressConfig: {
+      stepCountBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      stepGapBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      gapDegreeBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      gapPlacementBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       parameters: {
         type: "ProgressParameters",
       },
@@ -5373,6 +5425,10 @@ var definitions = {
       },
     },
     AvatarConfig: {
+      gapBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       kind: {
         type: "string",
         enum: ["avatar", "group"],
@@ -6234,6 +6290,14 @@ var definitions = {
       },
     },
     AffixConfig: {
+      offsetTopBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      offsetBottomBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       target: {
         type: "ContainerTarget",
         optional: true,
@@ -6271,6 +6335,22 @@ var definitions = {
       binding: { type: "Binding" },
     },
     SelectBoxConfig: {
+      sizeBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      placementBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      hideSelected: {
+        type: "boolean",
+        optional: true,
+      },
+      optionsExpr: {
+        type: "Expression",
+        optional: true,
+      },
       suffixConditions: {
         type: "[]Expression",
         optional: true,
@@ -7043,6 +7123,10 @@ var definitions = {
       },
     },
     StepsConfig: {
+      itemCountBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       input: {
         type: "StepPlanInput",
       },
@@ -7233,7 +7317,49 @@ var definitions = {
         type: "WatermarkFont",
       },
     },
+    WatermarkBindings: {
+      content: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      color: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      fontSize: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      rotate: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      zIndex: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      gapX: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      gapY: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      offsetLeft: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      offsetTop: {
+        type: "ValueBinding",
+        optional: true,
+      },
+    },
     WatermarkConfig: {
+      bindings: {
+        type: "WatermarkBindings",
+        optional: true,
+      },
       content: {
         type: "[]WatermarkText",
       },
@@ -7537,6 +7663,22 @@ var definitions = {
       },
     },
     QRCodeConfig: {
+      binding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      sizeBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      levelBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      iconRatio: {
+        type: "number",
+        optional: true,
+      },
       input: {
         type: "QRCodePlanInput",
       },
@@ -8405,6 +8547,10 @@ var definitions = {
       },
     },
     SplitterPanel: {
+      resizableBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       size: {
         type: "ComputedValue",
       },
@@ -8435,6 +8581,10 @@ var definitions = {
       },
     },
     SplitterConfig: {
+      resetBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       panels: {
         type: "[]SplitterPanel",
       },
@@ -9116,6 +9266,10 @@ var definitions = {
       },
     },
     SliderConfig: {
+      handleDisabledWhen: {
+        type: "[]Condition",
+        optional: true,
+      },
       ariaDescribedBy: {
         type: "json",
         optional: true,
@@ -9362,6 +9516,22 @@ var definitions = {
       },
     },
     TreeConfig: {
+      showIconWhen: {
+        type: "Condition",
+        optional: true,
+      },
+      showLineWhen: {
+        type: "Condition",
+        optional: true,
+      },
+      leafIconBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      highlightBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       rootPrefix: {
         type: "string",
       },
@@ -9927,6 +10097,10 @@ var definitions = {
       },
     },
     TypographyEllipsis: {
+      rowsBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       rows: {
         type: "number",
       },
@@ -10060,6 +10234,10 @@ var definitions = {
       binding: { type: "Binding" },
     },
     ImageConfig: {
+      scaleStepBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       renderer: { type: "ImageRenderer", optional: true },
       kind: {
         type: "string",
@@ -10384,6 +10562,14 @@ var definitions = {
       },
     },
     NotificationConfig: {
+      stackBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      thresholdBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       rootPrefix: {
         type: "string",
       },
@@ -11181,6 +11367,10 @@ var definitions = {
       },
     },
     CarouselConfig: {
+      dotPlacementBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       warnings: { type: "[]DevWarning", optional: true },
       settings: {
         type: "CarouselSettings",
@@ -11293,6 +11483,18 @@ var definitions = {
       },
     },
     TourGap: {
+      radiusBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      offsetXBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      offsetYBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       offsetX: {
         type: "number",
       },
@@ -11807,6 +12009,14 @@ var definitions = {
       },
     },
     DatePickerConfig: {
+      sizeBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      placementBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       clockCursors: { type: "[]boolean", optional: true },
       showWeek: { type: "boolean", optional: true },
       previewValue: { type: "boolean", optional: true },
@@ -13963,6 +14173,14 @@ var definitions = {
       },
     },
     MessageConfig: {
+      stackBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
+      thresholdBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       rootPrefix: {
         type: "string",
       },
@@ -14941,6 +15159,10 @@ var definitions = {
       },
     },
     TableFilterControl: {
+      textBinding: {
+        type: "ValueBinding",
+        optional: true,
+      },
       column: {
         type: "string",
       },
@@ -15059,7 +15281,7 @@ function readComputed(raw, depth = 0) {
   }
 }
 
-// internal/colorengine/adapter.mjs
+// internal/colorengine/snapshot.mjs
 var cacheFields = {
   h: "_h",
   hslS: "_hsl_s",
@@ -15113,6 +15335,12 @@ function read(value, depth, budget) {
 function readColor(value) {
   return read(value, 0, { left: 2e5 });
 }
+function decodeColor(value) {
+  const decoded = readComputed(value);
+  return decoded == null ? decoded : readColor(decoded);
+}
+
+// internal/colorengine/adapter.mjs
 function snapshotColor(value) {
   if (
     value === null ||
@@ -15190,10 +15418,6 @@ function encodeColor(value) {
 }
 function constructEncoded(input) {
   return encodeColor(construct(input));
-}
-function decodeColor(value) {
-  const decoded = readComputed(value);
-  return decoded == null ? decoded : readColor(decoded);
 }
 function equal({ value, other }) {
   return restoreColor(value).equals(other == null ? other : restoreColor(other));

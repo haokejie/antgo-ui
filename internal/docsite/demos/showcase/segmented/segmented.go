@@ -1,7 +1,6 @@
 package segmenteddemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/avatar"
@@ -15,7 +14,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 	"strconv"
 	"strings"
 )
@@ -44,7 +42,7 @@ func Block() templ.Component {
 }
 
 // Demo: shape
-func Shape(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Shape() templ.Component {
 	const id = "segmented-round"
 	selected := state.New("segmented-theme", "light")
 	render := func(size string) templ.Component {
@@ -55,14 +53,9 @@ func Shape(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			Options: []segmented.Option[string]{{Value: "light", Icon: content.Text("☀")}, {Value: "dark", Icon: content.Text("☾")}},
 		})
 	}
-	change, err := update(mux, app, id, render)
-	if err != nil {
-		return nil, err
-	}
-	return stack(
-		segmented.New(segmented.Props[string]{Options: segmented.Values("small", "medium", "large"), DefaultValue: option.Some("medium"), OnChange: change}),
-		antgo.Region(id, render("medium")),
-	), nil
+	size := state.New(id, "medium")
+	return stack(segmented.New(segmented.Props[string]{Options: segmented.Values("small", "medium", "large"), Bind: state.Bind(size)}),
+		antgo.ShowWhen(state.Is(size, "small"), render("small")), antgo.ShowWhen(state.Is(size, "medium"), render("medium")), antgo.ShowWhen(state.Is(size, "large"), render("large")))
 }
 
 // Demo: disabled
@@ -115,27 +108,14 @@ func Custom() templ.Component {
 }
 
 // Demo: dynamic
-func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "segmented-more-options"
+func Dynamic() templ.Component {
+	loaded := state.New("segmented-more", false)
 	current := state.New("segmented-more-current", "Daily")
-	render := func(loaded bool, click event.Binding[button.Click]) templ.Component {
-		options := periods()
-		if !loaded {
-			options = options[:3]
-		}
-		return stack(
-			segmented.New(segmented.Props[string]{Bind: state.Bind(current), Options: options}),
-			button.New(
-				button.Props{Type: button.Primary, Disabled: option.Some(loaded), OnClick: click},
-				antgo.Text("Load more options"),
-			),
-		)
-	}
-	more, err := update(mux, app, id, func(button.Click) templ.Component { return render(true, event.Binding[button.Click]{}) })
-	if err != nil {
-		return nil, err
-	}
-	return antgo.Region(id, render(false, more)), nil
+	options := periods()
+	return stack(
+		antgo.ShowWhen(state.Not(loaded), segmented.New(segmented.Props[string]{Bind: state.Bind(current), Options: options[:3]})),
+		antgo.ShowWhen(state.Truth(loaded), segmented.New(segmented.Props[string]{Bind: state.Bind(current), Options: options})),
+		button.New(button.Props{Type: button.Primary, DisabledWhen: state.Truth(loaded), OnClick: event.Do[button.Click](state.Set(loaded, true))}, antgo.Text("Load more options")))
 }
 
 // Demo: size
@@ -196,19 +176,4 @@ func StyleClass() templ.Component {
 
 func stack(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Orientation: flex.Vertical, Align: "flex-start", Gap: 8}, items...)
-}
-
-func update[T any](mux *http.ServeMux, app *antgo.App, id string, render func(T) templ.Component) (event.Binding[T], error) {
-	change, err := event.NewEndpoint[T](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e T) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[T]{}, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return change.Binding(), nil
 }

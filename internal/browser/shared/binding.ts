@@ -1,4 +1,5 @@
 import type { Codec, JSONValue, ModelPatch, ValueBinding } from "../generated/protocol";
+import type { Models } from "../runtime/models";
 import { isRecord } from "./schema";
 import { isSparse, maxArrayLength, sparseArray } from "./sparse";
 export type NamePath = (string | number)[];
@@ -153,4 +154,26 @@ export function bindingPath(binding: ValueBinding): NamePath {
 export function unsetValue(codec: Codec, root: JSONValue, path: NamePath): JSONValue {
   if (!path.length) throw new Error("state: cannot remove a model root");
   return assignPath(codec, root, path, undefined, false, false);
+}
+
+// Display bindings reject missing and nullable numeric sources. Form inputs
+// that allow clearing retain their own explicit null handling.
+export function readNumberBinding(models: Pick<Models, "source">, binding: ValueBinding): number {
+  const { codec, value } = models.source(binding);
+  if (
+    codec.kind !== "number" ||
+    codec.nullable ||
+    typeof value !== "number" ||
+    !Number.isFinite(value) ||
+    Math.abs(value) > Number.MAX_SAFE_INTEGER
+  )
+    throw Error("state: numeric binding requires a present finite safe number");
+  return value;
+}
+
+export function readSizeBinding(models: Pick<Models, "read">, binding: ValueBinding) {
+  const size = models.read(binding, "string");
+  if (size !== "medium" && size !== "middle" && size !== "large" && size !== "small")
+    throw Error("state: invalid bound size");
+  return size === "medium" ? "middle" : size;
 }

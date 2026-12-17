@@ -27,7 +27,7 @@ import (
 
 ## 从 6.6.7 升级
 
-React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/tag/6.7.4)。服务端协议升级到 v152，使用自托管静态资源的项目请同时更新 manifest 和对应文件。
+React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/tag/6.7.4)。服务端协议升级到 v153，使用自托管静态资源的项目请同时更新 manifest 和对应文件。
 
 - Alert 自定义容器圆角改用 `containerBorderRadius`。Button、Tag、Alert、Steps 和 Timeline 支持全局 `Variant`，分割线可单独设置 `config.Props.DividerVariant`。
 - 清除按钮支持 `Label` 和 `TabIndex`。设置 `Disabled: option.Some(true)` 时不渲染该按钮。输入框默认读屏文案取自 `global.clear`，OTP 单元格使用 `Input.otpCell`。
@@ -183,6 +183,50 @@ button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(enabled))},
 通过 `event.NewEndpoint[E]` 声明类型化业务端点，并显式挂到 `app.EventHandler(endpoint)`；端点不会因渲染而自动公开。查询/校验支持取消过期等待，业务变更不自动重试。运行时检查协议、构建及事件 schema，旧响应不会覆盖后续用户编辑。宿主继续负责业务权限、CSRF 和业务条件校验。
 
 在 `/runtime` 查看模型绑定、受控与非受控字段、清空、Go 端点和查询。模型支持布尔、字符串、安全整数、有限浮点数、数组、map、struct 和可空指针。日期使用 `date.Value` 区分日期、当地时间和带时区的时间点。未定义编解码规则的类型会报错。
+
+### 本地联动与延时操作
+
+输入、拖动和预览优先共享同一个 `state.Bind`。需要计算新值时，使用 `event.Do` 和 `state.Update`。例如，输入时在本地更新预览，停止输入一秒后隐藏提示。
+
+```go
+label := state.New("preview-text", "")
+visible := state.New("preview-visible", false)
+value := expr.Get(expr.Values(), expr.Literal("value"))
+preview := antgo.Group(
+    input.New(input.Props{
+        OnChange: event.Do[input.Change](
+            state.Update(label, expr.Trim(value)),
+            state.Set(visible, true),
+            event.After(time.Second, state.Set(visible, false)),
+        ),
+    }),
+    antgo.ShowWhen(state.Truth(visible), antgo.TextBind(state.Bind(label))),
+)
+```
+
+`expr.Value()` 读取当前目标模型的值，包含同组前面动作的结果。`expr.Previous()` 读取这一组动作执行前的值。`expr.Values()` 读取本地事件的 JSON 数据，例如 `expr.Get(expr.Values(), expr.Literal("value"))`。计算结果须符合目标模型的类型。详见 [Slider 事件示例](internal/docsite/demos/showcase/slider/examples.go)。
+
+`event.After` 在本地动作提交成功后开始计时，延迟使用正整数毫秒。同一控件再次触发同名事件时会重新计时，控件卸载时取消。它只能放在本地 `event.Do` 中，不能嵌套。真实请求的加载状态应跟随请求结果。
+
+`antgo.TextBind` 只渲染文本。`antgo.ShowWhen` 保留子控件和输入状态，隐藏的内容仍会发送到浏览器。涉及权限的数据由服务端决定是否输出。对于大型内容或动态数据，使用按需查询或局部更新。
+
+### 实时水印预览
+
+让 Slider 和 Watermark 绑定同一个角度。拖动时浏览器直接重绘水印，保留底下的内容，无需注册事件端点。
+
+```go
+angle := state.Bind(state.New("watermark-angle", -22.0))
+preview := antgo.Group(
+    slider.New(slider.Props[float64]{
+        Bind: angle, Min: option.Some(-180.0), Max: option.Some(180.0),
+    }),
+    watermark.New(watermark.Props{
+        Content: "Ant Design", Bind: watermark.Bindings{Rotate: angle},
+    }, antgo.Text("页面内容")),
+)
+```
+
+每个参数可以独立绑定。已绑定的参数不能同时设置静态值。文字、颜色、字号、层级、间距和偏移的联动见 [Watermark 示例](internal/docsite/demos/showcase/watermark/examples.go)。
 
 ### 大整数与高精度小数
 

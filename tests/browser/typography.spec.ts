@@ -4,6 +4,7 @@ import path from "node:path";
 import type { ComputedValue } from "../../internal/browser/generated/protocol";
 import { readComputed } from "../../internal/browser/shared/computed";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { typographyNativeFactory } from "./fixtures/typography-native";
 
 type Profile = "presentation" | "edit-copy" | "ellipsis";
@@ -1147,4 +1148,26 @@ test("Typography @chromium-only keeps an active native composition through resiz
   expect(actualEvents(run).filter((e) => e.name === "edit/change")).toEqual([
     { name: "edit/change", data: "Seed中文" },
   ]);
+});
+
+test("Showcase Typography remeasures ellipsis rows locally", async ({ page }) => {
+  const healthy = await openComponent(
+    page,
+    "/components/typography?example=typography-demo-ellipsis-controlled",
+  );
+  const requests: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") requests.push(r.url());
+  });
+  const sample = page.locator(".demo-stage");
+  const paragraph = sample.locator(".ant-typography-ellipsis").first();
+  await expect(paragraph).toContainText("...");
+  const first = await paragraph.elementHandle();
+  const height = () => paragraph.evaluate((n) => n.getBoundingClientRect().height);
+  const initial = await height();
+  await sample.getByRole("slider").press("ArrowRight");
+  await expect.poll(height).toBeGreaterThan(initial);
+  expect(await first.evaluate((n) => n.isConnected)).toBe(true);
+  expect(requests).toEqual([]);
+  await healthy();
 });

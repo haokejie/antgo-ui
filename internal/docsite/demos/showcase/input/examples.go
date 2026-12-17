@@ -1,7 +1,6 @@
 package inputdemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -19,8 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
-	"strconv"
 	"strings"
 )
 
@@ -154,43 +151,24 @@ func Otp() templ.Component {
 }
 
 // Demo: tooltip
-func Tooltip(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Tooltip() templ.Component {
 	hint := state.New("input-number-hint", "Input a number")
-	format := func(text string) string {
-		if text == "" {
-			return "Input a number"
-		}
-		if _, err := strconv.ParseFloat(text, 64); err != nil {
-			return "Invalid number"
-		}
-		parts := strings.SplitN(text, ".", 2)
-		digits := strings.TrimPrefix(parts[0], "-")
-		for i := len(digits) - 3; i > 0; i -= 3 {
-			digits = digits[:i] + "," + digits[i:]
-		}
-		if strings.HasPrefix(parts[0], "-") {
-			digits = "-" + digits
-		}
-		parts[0] = digits
-		return strings.Join(parts, ".")
-	}
-	change, err := event.NewEndpoint[input.Change]("/actions/number-hint", func(_ context.Context, e input.Change) (event.Result, error) {
-		return event.Result{Commands: []event.Command{event.Send(state.Set(hint, format(e.Value)))}}, nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	title := input.New(input.Props{
-		Bind:     state.Bind(hint),
-		ReadOnly: true,
-		Variant:  config.Borderless,
-		Style:    semantic.Style{"padding": "0", "color": "inherit", "width": "175px", "pointer-events": "none"},
-	})
-	return tooltip.New(
-		tooltip.Props{Title: content.View(title), Placement: "topLeft"},
-		input.New(input.Props{Placeholder: "Input a number", OnChange: change.Binding(), MaxLength: option.Some(16), Style: width("200px")}),
-	), nil
+	text := expr.Value()
+	parts := expr.Call("split", text, expr.Literal("."))
+	integer := expr.Get(parts, expr.Literal(0))
+	negative := expr.Call("equal", expr.Call("slice", integer, expr.Literal(0), expr.Literal(1)), expr.Literal("-"))
+	remaining := expr.Call("subtract", expr.Call("length", integer), expr.Index())
+	boundary := expr.Call("equal", expr.Call("remainder", remaining, expr.Literal(3)), expr.Literal(0))
+	afterFirst := expr.Call("greater", expr.Index(), expr.Number(negative))
+	comma := expr.If(expr.Call("and", afterFirst, boundary), expr.Literal(","), expr.Literal(""))
+	grouped := expr.Map(expr.CodePoints(integer), expr.Call("concat", comma, expr.Item()))
+	fraction := expr.If(expr.Call("has", parts, expr.Literal(1)), expr.Call("concat", expr.Literal("."), expr.Get(parts, expr.Literal(1))), expr.Literal(""))
+	number := expr.Call("concat", expr.Call("join", grouped, expr.Literal("")), fraction)
+	valid := expr.Call("equal", expr.Number(text), expr.Number(text))
+	formatted := expr.If(expr.Boolean(text), expr.If(valid, number, expr.Literal("Invalid number")), expr.Literal("Input a number"))
+	change := event.Do[input.Change](state.Update(hint, expr.Get(expr.Values(), expr.Literal("value"))), state.Update(hint, formatted))
+	return tooltip.New(tooltip.Props{BindTitle: state.Bind(hint), Placement: "topLeft"},
+		input.New(input.Props{Placeholder: "Input a number", OnChange: change, MaxLength: option.Some(16), Style: width("200px")}))
 }
 
 // Demo: presuffix
@@ -272,31 +250,18 @@ func Status() templ.Component {
 }
 
 // Demo: focus
-func Focus(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	ref := input.NewRef("input-focus-field")
-	buttons := func(label string, opts input.FocusOptions) templ.Component {
-		return button.New(button.Props{OnClick: event.Do[button.Click](ref.Focus(opts))}, antgo.Text(label))
-	}
-	actions := row(
-		buttons("Focus at first", input.FocusOptions{Cursor: "start"}),
-		buttons("Focus at last", input.FocusOptions{Cursor: "end"}),
-		buttons("Focus to select all", input.FocusOptions{Cursor: "all"}),
-		buttons("Focus prevent scroll", input.FocusOptions{PreventScroll: true}),
-	)
-	field := func(e switcher.Change) templ.Component {
-		if e.Checked {
-			return input.New(input.Props{Ref: ref, DefaultValue: option.Some("Ant Design love you!")})
+func Focus() templ.Component {
+	single := state.New("input-focus-mode", true)
+	value := state.Bind(state.New("input-focus-text", "Ant Design love you!"))
+	line, area := input.NewRef("input-focus-field"), input.NewRef("input-focus-description")
+	actions := func(ref input.Ref) templ.Component {
+		command := func(label string, opts input.FocusOptions) templ.Component {
+			return button.New(button.Props{OnClick: event.Do[button.Click](ref.Focus(opts))}, antgo.Text(label))
 		}
-		return input.TextArea(input.TextAreaProps{Ref: ref, DefaultValue: option.Some("Ant Design love you!")})
+		return row(command("Focus at first", input.FocusOptions{Cursor: "start"}), command("Focus at last", input.FocusOptions{Cursor: "end"}), command("Focus to select all", input.FocusOptions{Cursor: "all"}), command("Focus prevent scroll", input.FocusOptions{PreventScroll: true}))
 	}
-	change, err := updateRegion(mux, app, "input-focus-preview", field)
-	if err != nil {
-		return nil, err
-	}
-	return column(
-		row(actions, switcher.New(switcher.Props{DefaultChecked: option.Some(true), OnChange: change})),
-		antgo.Region("input-focus-preview", field(switcher.Change{Checked: true})),
-	), nil
+	return column(row(antgo.ShowWhen(state.Truth(single), actions(line)), antgo.ShowWhen(state.Not(single), actions(area)), switcher.New(switcher.Props{Bind: state.Bind(single), Attrs: templ.Attributes{"aria-label": "Single line"}})),
+		antgo.ShowWhen(state.Truth(single), input.New(input.Props{Ref: line, Bind: value})), antgo.ShowWhen(state.Not(single), input.TextArea(input.TextAreaProps{Ref: area, Bind: value})))
 }
 
 // Demo: style-class
@@ -361,17 +326,6 @@ func column(items ...templ.Component) templ.Component {
 
 func row(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Gap: "small", Wrap: true, Align: "center"}, items...)
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }
 
 func width(size string) semantic.Style { return semantic.Style{"width": size, "max-width": "100%"} }

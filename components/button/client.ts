@@ -58,6 +58,7 @@ function read(root: HTMLElement, context: ComponentContext) {
     if (value !== "true" && value !== "false") throw Error("button: invalid content presence");
   }
   if (config.disabledWhen) context.models.condition(config.disabledWhen);
+  if (config.loadingWhen) context.models.condition(config.loadingWhen);
   let styles: ReturnType<typeof prepareSemanticStyle> | undefined;
   if (config.semantics) {
     const staticState = config.semantics[0]?.key === "static";
@@ -272,6 +273,17 @@ export const mount: Mount = (root, context) =>
       }),
     );
     owner.cleanup(loading.dispose);
+    const applyLoading = (value: boolean) => {
+      if (!config.transientLoading) throw Error("button: transient loading was not prepared");
+      if (loading.transient() === value) return;
+      const transition = rootTransition.snapshot();
+      const restore = loading.setTransient(value);
+      if (!restore) return;
+      context.events.onRollback(() => {
+        // A destroyed controller cannot restore a replacement with the same ID.
+        if (!owner.signal.aborted) rootTransition.restore(transition, restore);
+      });
+    };
     visibleLoading = loading.visible();
     context.themes.componentClass(root, `${prefix}-loading`, visibleLoading);
     root.dataset.antgoBtnLoadingVisible = String(visibleLoading);
@@ -306,6 +318,7 @@ export const mount: Mount = (root, context) =>
         }
         semanticUpdate();
         updateIconOnly();
+        if (config.loadingWhen) applyLoading(context.models.condition(config.loadingWhen));
         loading.update();
         mountButtonParentSlots(root, context);
         const variant = root.dataset.antgoBtnVariant || root.dataset.antgoBtnType;
@@ -365,19 +378,7 @@ export const mount: Mount = (root, context) =>
       (listener, event) => listener.type !== "click" || listener.capture || acceptsClick(event),
     );
     searchControl.attach();
-    owner.cleanup(
-      registerButtonLoading(root, (value) => {
-        if (!config.transientLoading) throw Error("button: transient loading was not prepared");
-        if (loading.transient() === value) return;
-        const transition = rootTransition.snapshot();
-        const restore = loading.setTransient(value);
-        if (!restore) return;
-        context.events.onRollback(() => {
-          // A destroyed controller cannot restore a replacement with the same ID.
-          if (!owner.signal.aborted) rootTransition.restore(transition, restore);
-        });
-      }),
-    );
+    owner.cleanup(registerButtonLoading(root, applyLoading));
     return {
       update,
       // Local loading tasks and model actions share the native transaction

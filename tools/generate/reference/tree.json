@@ -96,6 +96,7 @@
     }
   ],
   "Fields": {
+    "BindHighlight": "绑定搜索词，在纯文本标题中高亮首个匹配片段。自定义标题保留原内容。",
     "ExpandedKeys": "（受控）展开指定的树节点。",
     "Icon": "在标题之前插入自定义图标。需要设置 showIcon 为 true。",
     "Key": "被树的 (default)ExpandedKeys / (default)CheckedKeys / (default)SelectedKeys 属性所用。",
@@ -118,6 +119,9 @@
     "DefaultExpandParent": "默认展开父节点。",
     "DefaultExpandAll": "默认展开所有树节点。",
     "AutoExpandParent": "是否自动展开父节点。",
+    "ShowIconWhen": "按本地条件显示节点图标，与 ShowIcon 互斥。",
+    "LineConfig.VisibleWhen": "按本地条件显示连接线。",
+    "LineConfig.BindLeafIcon": "绑定 file、line 或 custom。custom 使用 ShowLeafIcon 预先声明的自定义节点。",
     "ShowIcon": "控制是否展示 icon 节点，没有默认样式。",
     "BlockNode": "是否节点占据一行。",
     "ShowLine": "是否展示连接线。",

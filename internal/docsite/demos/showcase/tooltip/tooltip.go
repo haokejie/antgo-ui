@@ -2,7 +2,6 @@ package tooltipdemo
 
 import (
 	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -15,22 +14,21 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"io"
-	"net/http"
-	"slices"
-	"strconv"
 	"time"
 )
 
-func compass(arrow string) templ.Component {
+func compass(show, center state.Condition) templ.Component {
 	trigger := func(side tooltip.Placement, label string) templ.Component {
 		p := tooltip.Props{
-			Title:         content.Text("prompt text"),
-			Placement:     side,
-			Arrow:         option.Some(arrow != "Hide"),
-			PointAtCenter: option.Some(arrow == "Center"),
+			Title:             content.Text("prompt text"),
+			Placement:         side,
+			ArrowWhen:         show,
+			PointAtCenterWhen: center,
 		}
 		return tooltip.New(p, button.New(button.Props{Style: semantic.Style{"width": "80px"}}, antgo.Text(label)))
 	}
@@ -59,12 +57,19 @@ func compass(arrow string) templ.Component {
 
 // Demo: placement
 func Placement() templ.Component {
-	return compass("Show")
+	return compass(state.Condition{}, state.Condition{})
 }
 
 // Demo: arrow
-func Arrow(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return selectPreview(mux, app, "tooltip-arrow", []string{"Show", "Hide", "Center"}, compass)
+func Arrow() templ.Component {
+	modes := []string{"Show", "Hide", "Center"}
+	selected := state.New("tooltip-arrow", new("Show"))
+	var options []radio.GroupOption[string]
+	for _, mode := range modes {
+		options = append(options, radio.GroupOption[string]{Value: mode, Label: antgo.Text(mode)})
+	}
+	center := state.Is(selected, new("Center"))
+	return stack(radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Bind: state.Bind(selected), Options: options}), compass(state.Any(state.Is(selected, new("Show")), center), center))
 }
 
 // Demo: shift
@@ -127,41 +132,27 @@ func SmoothTransition() templ.Component {
 }
 
 // Demo: force-align
-func ForceAlign(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "tooltip-async-region"
+func ForceAlign() templ.Component {
+	shown := state.New("tooltip-loaded", false)
 	ref := tooltip.NewRef("tooltip-async")
-	load, err := event.NewEndpoint[struct{}](
-		"/actions/tooltip/load",
-		func(context.Context, struct{}) (event.Result, error) {
-			loaded := element.New(
-				"div",
-				element.Props{Style: semantic.Style{"height": "80px", "margin-bottom": "16px"}},
-				antgo.Text("Async content loaded."),
-			)
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, loaded)}, Commands: []event.Command{ref.ForceAlign()}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(load.Path(), app.EventHandler(load))
+	load := event.Do[struct{}](state.Set(shown, true), ref.ForceAlign())
+	loaded := element.New("div", element.Props{Style: semantic.Style{"height": "80px", "margin-bottom": "16px"}}, antgo.Text("Async content loaded."))
 	timer := templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		return statistic.Timer(statistic.TimerProps{
 			Props:    statistic.Props{Value: time.Now().Add(2 * time.Second).UnixMilli(), Style: semantic.Style{"display": "none"}},
 			Type:     statistic.CountDown,
-			OnFinish: load.Binding(),
+			OnFinish: load,
 		}).Render(ctx, w)
 	})
 	return element.New(
 		"div",
 		element.Props{Style: semantic.Style{"min-height": "160px", "padding-top": "16px"}},
-		antgo.Region(id, timer),
+		timer, antgo.ShowWhen(state.Truth(shown), loaded),
 		tooltip.New(
 			tooltip.Props{Ref: ref, Title: content.Text("Tooltip stays aligned"), Placement: tooltip.Top, DefaultOpen: option.Some(true)},
 			button.New(button.Props{}, antgo.Text("Trigger")),
 		),
-	), nil
+	)
 }
 
 // Demo: colorful
@@ -201,37 +192,14 @@ func Colorful() templ.Component {
 }
 
 // Demo: disabled
-func Disabled(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "tooltip-enabled-view"
-	var enable, disable event.Binding[button.Click]
-	render := func(enabled bool) templ.Component {
-		if enabled {
-			return tooltip.New(
-				tooltip.Props{Title: content.Text("prompt text")},
-				button.New(button.Props{ID: "tooltip-enabled-button", OnClick: disable}, antgo.Text("Disable")),
-			)
-		}
-		return tooltip.New(tooltip.Props{Title: content.Null()}, button.New(button.Props{ID: "tooltip-enabled-button", OnClick: enable}, antgo.Text("Enable")))
+func Disabled() templ.Component {
+	title := state.New("tooltip-toggle-title", "")
+	label := state.New("tooltip-toggle-label", "Enable")
+	swap := func(ref state.Ref[string], a, b string) event.Action {
+		return state.Update(ref, expr.If(expr.Call("equal", expr.Value(), expr.Literal(a)), expr.Literal(b), expr.Literal(a)))
 	}
-	for _, enabled := range []bool{true, false} {
-		ep, err := event.NewEndpoint[button.Click](
-			"/actions/tooltip/"+strconv.FormatBool(enabled),
-			func(context.Context, button.Click) (event.Result, error) {
-				return event.Result{Fragments: []event.Fragment{event.Replace(id, render(enabled))}}, nil
-			},
-			event.WithRegions(id),
-		)
-		if err != nil {
-			return nil, err
-		}
-		mux.Handle(ep.Path(), app.EventHandler(ep))
-		if enabled {
-			enable = ep.Binding()
-		} else {
-			disable = ep.Binding()
-		}
-	}
-	return antgo.Region(id, render(false)), nil
+	toggle := event.Do[button.Click](swap(title, "", "prompt text"), swap(label, "Enable", "Disable"))
+	return tooltip.New(tooltip.Props{BindTitle: state.Bind(title)}, button.New(button.Props{ID: "tooltip-enabled-button", OnClick: toggle}, antgo.TextBind(state.Bind(label))))
 }
 
 // Demo: wrap-custom-component
@@ -243,36 +211,6 @@ func WrapCustomComponent() templ.Component {
 		tooltip.Props{Title: content.Text("prompt text"), RenderTrigger: wrapper},
 		antgo.Text("This text is inside a component with the necessary events exposed."),
 	)
-}
-
-func selectPreview(mux *http.ServeMux, app *antgo.App, id string, labels []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []radio.GroupOption[string]
-	for _, label := range labels {
-		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
-	}
-	change, err := event.NewEndpoint[radio.GroupChange[string]](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e radio.GroupChange[string]) (event.Result, error) {
-			if e.Value == nil || !slices.Contains(labels, *e.Value) {
-				return event.Result{}, errors.New("invalid option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(*e.Value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return stack(
-		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
-			DefaultValue: option.Some(&labels[0]),
-			Options:      options,
-			OnChange:     change.Binding(),
-		}),
-		antgo.Region(id, render(labels[0])),
-	), nil
 }
 
 func stack(items ...templ.Component) templ.Component {

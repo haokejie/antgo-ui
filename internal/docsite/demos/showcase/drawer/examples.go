@@ -1,8 +1,6 @@
 package drawerdemo
 
 import (
-	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -15,16 +13,14 @@ import (
 	"github.com/haokejie/antgo-ui/components/selectbox"
 	"github.com/haokejie/antgo-ui/components/skeleton"
 	"github.com/haokejie/antgo-ui/components/space"
-	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
-	"slices"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -117,15 +113,13 @@ func Mask() templ.Component {
 }
 
 // Demo: placement
-func Placement(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Placement() templ.Component {
 	return choose(
-		mux,
-		app,
 		"drawer-placement-preview",
 		[]string{"left", "right", "top", "bottom"},
 		func(value string) templ.Component {
 			return show(
-				"placement",
+				"placement"+"-"+strings.ReplaceAll(value, "%", "percent"),
 				"Open",
 				drawer.Props{Title: content.Text("Basic Drawer"), Placement: drawer.Placement(value)},
 				false,
@@ -135,15 +129,13 @@ func Placement(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: extra
-func Extra(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Extra() templ.Component {
 	return choose(
-		mux,
-		app,
 		"drawer-extra-preview",
 		[]string{"right", "left", "top", "bottom"},
 		func(value string) templ.Component {
 			return show(
-				"extra",
+				"extra"+"-"+strings.ReplaceAll(value, "%", "percent"),
 				"Open",
 				drawer.Props{Title: content.Text("Drawer with extra actions"), Placement: drawer.Placement(value)},
 				true,
@@ -153,15 +145,13 @@ func Extra(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: resizable
-func Resizable(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Resizable() templ.Component {
 	return choose(
-		mux,
-		app,
 		"drawer-resize-preview",
 		[]string{"right", "left", "top", "bottom"},
 		func(value string) templ.Component {
 			return show(
-				"resize",
+				"resize"+"-"+strings.ReplaceAll(value, "%", "percent"),
 				"Open Drawer",
 				drawer.Props{
 					Title:       content.Text("Resizable Drawer"),
@@ -176,14 +166,12 @@ func Resizable(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: size
-func Size(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Size() templ.Component {
 	return choose(
-		mux,
-		app,
 		"drawer-size-preview",
 		[]string{"default", "large", "256px", "500px", "50%", "20vw"},
 		func(value string) templ.Component {
-			return show("size", "Open Drawer", drawer.Props{Title: content.Text(value + " Drawer"), Size: value}, true)
+			return show("size"+"-"+strings.ReplaceAll(value, "%", "percent"), "Open Drawer", drawer.Props{Title: content.Text(value + " Drawer"), Size: value}, true)
 		},
 	)
 }
@@ -292,34 +280,14 @@ func StyleClass() templ.Component {
 	return flex.New(flex.Props{Gap: "small", Wrap: true}, first, show("function", "Function styles", p, false, text))
 }
 
-func choose(mux *http.ServeMux, app *antgo.App, id string, choices []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []segmented.Option[string]
-	for _, label := range choices {
-		options = append(options, segmented.Option[string]{Label: content.Text(label), Value: label})
+func choose(id string, choices []string, render func(string) templ.Component) templ.Component {
+	selected := state.New(id, choices[0])
+	controls := segmented.New(segmented.Props[string]{Options: segmented.Values(choices...), Bind: state.Bind(selected), Style: semantic.Style{"max-width": "100%", "overflow-x": "auto"}})
+	list := []templ.Component{controls}
+	for _, choice := range choices {
+		list = append(list, antgo.ShowWhen(state.Is(selected, choice), render(choice)))
 	}
-	change, err := event.NewEndpoint[string](
-		"/actions/showcase/"+id,
-		func(_ context.Context, value string) (event.Result, error) {
-			if !slices.Contains(choices, value) {
-				return event.Result{}, errors.New("unknown option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Gap: "medium"},
-		segmented.New(segmented.Props[string]{
-			Options:  options,
-			OnChange: change.Binding(),
-			Style:    semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-		}),
-		antgo.Region(id, render(choices[0])),
-	), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"}, list...)
 }
 
 func trigger(text string, action event.Action) templ.Component {
@@ -327,38 +295,16 @@ func trigger(text string, action event.Action) templ.Component {
 }
 
 // Demo: loading
-func Loading(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Loading() templ.Component {
 	const id = "drawer-loading-preview"
 	open := state.New(id+"-open", false)
-	var start event.Binding[button.Click]
-	done, err := event.NewEndpoint[struct{}]("/actions/showcase/"+id+"-done", func(context.Context, struct{}) (event.Result, error) {
-		reload := button.New(button.Props{Type: button.Primary, OnClick: start, Style: semantic.Style{"margin-bottom": "16px"}}, antgo.Text("Reload"))
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, antgo.Group(reload, paragraphs()))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(done.Path(), app.EventHandler(done))
-	load, err := event.NewEndpoint[button.Click]("/actions/showcase/"+id, func(context.Context, button.Click) (event.Result, error) {
-		timer := statistic.Timer(statistic.TimerProps{
-			Props: statistic.Props{Value: time.Now().Add(2 * time.Second).UnixMilli(), Style: semantic.Style{"display": "none"}},
-			Type:  statistic.CountDown, OnFinish: done.Binding(),
-		})
-		skeletonBody := skeleton.New(skeleton.Props{Active: true, Title: false, Paragraph: skeleton.ParagraphConfig{Rows: option.Some(5)}})
-		return event.Result{
-			Commands:  []event.Command{event.Send(state.Set(open, true))},
-			Fragments: []event.Fragment{event.Replace(id, antgo.Group(skeletonBody, timer))},
-		}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(load.Path(), app.EventHandler(load))
-	start = load.Binding()
+	first, again := state.New(id+"-pending", false), state.New(id+"-reloading", false)
+	load := event.Do[button.Click](state.Set(open, true), state.Set(again, false), state.Set(first, true), event.After(2*time.Second, state.Set(first, false)))
+	reload := event.Do[button.Click](state.Set(again, true), event.After(2*time.Second, state.Set(again, false)))
+	placeholder := skeleton.New(skeleton.Props{Active: true, Title: false, Paragraph: skeleton.ParagraphConfig{Rows: option.Some(5)}})
 	return antgo.Group(
-		button.New(button.Props{Type: button.Primary, OnClick: start}, antgo.Text("Open Drawer")),
-		drawer.New(drawer.Props{Title: content.Text("Loading Drawer"), Bind: state.Bind(open), ForceRender: true,
-			OnClose: event.Do[drawer.Close](state.Set(open, false)),
-		}, antgo.Region(id)),
-	), nil
+		button.New(button.Props{Type: button.Primary, OnClick: load}, antgo.Text("Open Drawer")),
+		drawer.New(drawer.Props{Title: content.Text("Loading Drawer"), Bind: state.Bind(open), ForceRender: true, OnClose: event.Do[drawer.Close](state.Set(open, false))},
+			antgo.ShowWhen(state.Any(state.Truth(first), state.Truth(again)), placeholder),
+			antgo.ShowWhen(state.All(state.Not(first), state.Not(again)), button.New(button.Props{Type: button.Primary, OnClick: reload, Style: semantic.Style{"margin-bottom": "16px"}}, antgo.Text("Reload")), paragraphs())))
 }

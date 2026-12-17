@@ -137,6 +137,8 @@ type Props struct {
 	OnClick event.Binding[Click]
 	// Loading 控制加载状态、显示延迟和加载图标。
 	Loading LoadingConfig
+	// LoadingWhen 条件为真时显示加载状态，支持自定义 Loading.Icon，不能同时设置 Active 或 Delay。
+	LoadingWhen state.Condition
 	// Danger 标记删除等有风险的操作，使用危险色。
 	Danger bool
 	// Ghost 使按钮背景透明。文本和链接按钮忽略此设置。
@@ -235,6 +237,16 @@ func renderButton(props Props, children ...templ.Component) templ.Component {
 		condition, initialDisabled, err := control.Condition(ctx, props.DisabledWhen)
 		if err != nil {
 			return err
+		}
+		loadingWhen, initialLoading, err := control.Condition(ctx, props.LoadingWhen)
+		if err != nil {
+			return err
+		}
+		if loadingWhen != nil {
+			if props.Loading.Active || props.Loading.Delay != 0 || family != nil && family.TransientLoading {
+				return fmt.Errorf("button: LoadingWhen conflicts with an existing loading source")
+			}
+			props.Loading.Active = initialLoading
 		}
 		disabled := baseDisabled || initialDisabled
 		if props.Size == "" {
@@ -351,7 +363,7 @@ func renderButton(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		configuration := protocol.ButtonConfig{Events: listeners, Semantics: semantics, Disabled: baseDisabled, Loading: props.Loading.Active, Delay: props.Loading.Delay, TransientLoading: family != nil && family.TransientLoading}
+		configuration := protocol.ButtonConfig{Events: listeners, Semantics: semantics, Disabled: baseDisabled, LoadingWhen: loadingWhen, Loading: loadingWhen == nil && props.Loading.Active, Delay: props.Loading.Delay, TransientLoading: loadingWhen != nil || family != nil && family.TransientLoading}
 		if family != nil && family.TransientDisabled {
 			value := true
 			configuration.TransientDisabled = &value
@@ -584,7 +596,7 @@ func renderButton(props Props, children ...templ.Component) templ.Component {
 		if autoSpace && !direct {
 			label, spaced = buttonfamily.SpaceLabel(label)
 		}
-		v := view{TransientLoading: family != nil && family.TransientLoading, SemanticKey: selectedKey, SearchOwner: searchOwner, FixedIcon: strings.TrimSpace(prefix + "-icon " + fixedProvider["icon"]), FixedContent: fixedProvider["content"], Prefix: prefix, Props: props, Attrs: attrs, Classes: strings.Join(classes, " "), Content: templ.Raw(label), DirectLabel: direct, ScalarLabel: scalar, Disabled: disabled, Loading: loading, Spaced: spaced}
+		v := view{TransientLoading: loadingWhen != nil || family != nil && family.TransientLoading, SemanticKey: selectedKey, SearchOwner: searchOwner, FixedIcon: strings.TrimSpace(prefix + "-icon " + fixedProvider["icon"]), FixedContent: fixedProvider["content"], Prefix: prefix, Props: props, Attrs: attrs, Classes: strings.Join(classes, " "), Content: templ.Raw(label), DirectLabel: direct, ScalarLabel: scalar, Disabled: disabled, Loading: loading, Spaced: spaced}
 		v.Icons, err = prepareIcons(ctx, scope, v)
 		if err != nil {
 			return err

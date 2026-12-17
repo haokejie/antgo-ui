@@ -54,7 +54,7 @@ func prepareIcons(ctx context.Context, scope *render.Scope, v view) ([]iconView,
 		if branch.child == nil {
 			continue
 		}
-		if branch.kind == "regular" && v.Props.Loading.Active && v.Props.Loading.Delay == 0 {
+		if branch.kind == "regular" && !v.Props.LoadingWhen.IsSet() && v.Props.Loading.Active && v.Props.Loading.Delay == 0 {
 			continue
 		}
 		if branch.kind == "custom" && !v.Props.Loading.Active && !v.TransientLoading {

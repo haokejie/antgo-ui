@@ -75,28 +75,29 @@ type MultipleProps struct {
 	PickerValue, DefaultPickerValue date.Value
 	BindPickerValue                 state.Binding[date.Value]
 	// Picker 按原周期规则比较多个日期，仍保留每个原始 date.Value。
-	Picker           PanelMode
-	Mode             option.Value[PanelMode]
-	BindMode         state.Binding[PanelMode]
-	Open             option.Value[bool]
-	DefaultOpen      bool
-	BindOpen         state.Binding[bool]
-	Now              date.Value
-	Clock            ClockPolicy
-	Format           any
-	Components       Components
-	Presets          []Preset
-	MinDate, MaxDate date.Value
-	DisabledDate     expr.Expression
-	Disabled         option.Value[bool]
-	DisabledWhen     state.Condition
-	Size             config.Size
-	Status           string
-	HasStatus        bool // An explicit empty Status suppresses the Form.Item status.
-	Variant          config.Variant
-	Bordered         option.Value[bool]
-	AutoFocus        bool
-	NeedConfirm      option.Value[bool]
+	Picker                  PanelMode
+	Mode                    option.Value[PanelMode]
+	BindMode                state.Binding[PanelMode]
+	Open                    option.Value[bool]
+	DefaultOpen             bool
+	BindOpen                state.Binding[bool]
+	Now                     date.Value
+	Clock                   ClockPolicy
+	Format                  any
+	Components              Components
+	Presets                 []Preset
+	MinDate, MaxDate        date.Value
+	DisabledDate            expr.Expression
+	Disabled                option.Value[bool]
+	DisabledWhen            state.Condition
+	Size                    config.Size
+	BindSize, BindPlacement state.Binding[string]
+	Status                  string
+	HasStatus               bool // An explicit empty Status suppresses the Form.Item status.
+	Variant                 config.Variant
+	Bordered                option.Value[bool]
+	AutoFocus               bool
+	NeedConfirm             option.Value[bool]
 	// PreviewValue defaults to hover preview. Explicit false keeps the typed value.
 	PreviewValue option.Value[bool]
 	// ShowWeek controls the week number column independently of the selection mode.
@@ -176,6 +177,8 @@ func multipleProps(p MultipleProps) Props {
 		Disabled:           p.Disabled,
 		DisabledWhen:       p.DisabledWhen,
 		Size:               p.Size,
+		BindSize:           p.BindSize,
+		BindPlacement:      p.BindPlacement,
 		Status:             p.Status, HasStatus: p.HasStatus,
 		Variant:             p.Variant,
 		Bordered:            p.Bordered,

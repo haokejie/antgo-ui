@@ -4,6 +4,7 @@ import {
   lifecycle,
   type Mount,
 } from "../../internal/browser/runtime/lifecycle";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
@@ -135,8 +136,9 @@ function read(source: HTMLElement) {
     prefix: componentPrefix(source),
   };
 }
-export const validate = (source: HTMLElement, _context: ComponentContext) => {
-  read(source);
+export const validate = (source: HTMLElement, context: ComponentContext) => {
+  const { c } = read(source);
+  if (c.ellipsis?.rowsBinding) readNumberBinding(context.models, c.ellipsis.rowsBinding);
 };
 export const mount: Mount = (source, context) =>
   lifecycle((owner) => {
@@ -269,6 +271,8 @@ export const mount: Mount = (source, context) =>
       ownedClasses.set(node, next);
     };
     const actualState = () => {
+      if (c.ellipsis?.rowsBinding)
+        c.ellipsis.rows = readNumberBinding(context.models, c.ellipsis.rowsBinding);
       if (c.edit?.binding) {
         const value = context.models.read(c.edit.binding, "boolean");
         if (typeof value !== "boolean") throw Error("typography: editing binding must be boolean");
@@ -994,7 +998,8 @@ export const mount: Mount = (source, context) =>
         dirty = true;
         return;
       }
-      const beforeEditing = state.editing,
+      const beforeRows = c.ellipsis?.rows,
+        beforeEditing = state.editing,
         beforeExpanded = state.expanded;
       const saved = snapshot(),
         dom = checkpointDOM(bankContainer),
@@ -1058,7 +1063,12 @@ export const mount: Mount = (source, context) =>
         dirty = false;
         paint();
       }
-      if (beforeEditing !== state.editing || beforeExpanded !== state.expanded) schedule();
+      if (
+        beforeRows !== c.ellipsis?.rows ||
+        beforeEditing !== state.editing ||
+        beforeExpanded !== state.expanded
+      )
+        schedule();
     }
     const report = (action: () => void) => {
       try {
@@ -1085,14 +1095,15 @@ export const mount: Mount = (source, context) =>
       },
       { signal: owner.signal },
     );
-    owner.cleanup(
-      context.models.subscribe(() => {
-        if (ready)
-          report(() => {
-            paint();
-          });
-      }),
-    );
+    if (c.edit?.binding || c.ellipsis?.binding || c.ellipsis?.rowsBinding)
+      owner.cleanup(
+        context.models.subscribe(() => {
+          if (ready)
+            report(() => {
+              paint();
+            });
+        }),
+      );
     return {
       beforeMount() {
         paint();

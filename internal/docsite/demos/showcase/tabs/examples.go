@@ -2,13 +2,11 @@ package tabsdemo
 
 import (
 	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/input"
 	"github.com/haokejie/antgo-ui/components/segmented"
 	"github.com/haokejie/antgo-ui/components/switcher"
@@ -19,6 +17,7 @@ import (
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"slices"
 	"strconv"
@@ -66,14 +65,13 @@ func Card() templ.Component {
 }
 
 // Demo: custom-indicator
-func CustomIndicator(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func CustomIndicator() templ.Component {
+	active := state.New("tabs-indicator-active", "1")
 	return choose(
-		mux,
-		app,
 		"tabs-indicator",
 		[]string{"center", "start", "end"},
 		func(value string) templ.Component {
-			return tabs.New(tabs.Props{
+			return tabs.New(tabs.Props{BindActiveKey: state.Bind(active),
 				Items:     panes(3),
 				Indicator: &tabs.Indicator{Size: tabs.IndicatorScale{Factor: 1, Offset: -20}, Align: value},
 			})
@@ -82,23 +80,21 @@ func CustomIndicator(mux *http.ServeMux, app *antgo.App) (templ.Component, error
 }
 
 // Demo: placement
-func Placement(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Placement() templ.Component {
+	active := state.New("tabs-placement-active", "1")
 	return choose(
-		mux,
-		app,
 		"tabs-placement",
 		[]string{"start", "end", "top", "bottom"},
 		func(value string) templ.Component {
-			return tabs.New(tabs.Props{Items: panes(3), Placement: tabs.Placement(value)})
+			return tabs.New(tabs.Props{BindActiveKey: state.Bind(active), Items: panes(3), Placement: tabs.Placement(value)})
 		},
 	)
 }
 
 // Demo: slide
-func Slide(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Slide() templ.Component {
+	active := state.New("tabs-slide-active", "1")
 	return choose(
-		mux,
-		app,
 		"tabs-slide",
 		[]string{"Horizontal", "Vertical"},
 		func(value string) templ.Component {
@@ -108,60 +104,25 @@ func Slide(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			}
 			items := panes(30)
 			items[28].Disabled = true
-			return tabs.New(tabs.Props{Items: items, Placement: position, Style: semantic.Style{"height": "220px"}})
+			return tabs.New(tabs.Props{BindActiveKey: state.Bind(active), Items: items, Placement: position, Style: semantic.Style{"height": "220px"}})
 		},
 	)
 }
 
 // Demo: extra
-func Extra(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type options struct {
-		Left  bool `json:"left"`
-		Right bool `json:"right"`
+func Extra() templ.Component {
+	left, right := state.New("tabs-extra-left", true), state.New("tabs-extra-right", true)
+	makeExtra := func(show state.Ref[bool], label string) content.Node {
+		return content.View(antgo.ShowWhen(state.Truth(show), button.New(button.Props{}, antgo.Text(label))))
 	}
-	const id = "tabs-extra"
-	initial := options{Left: true, Right: true}
-	preview := func(v options) templ.Component {
-		var extra tabs.Extra
-		if v.Left {
-			extra.Left = content.View(button.New(button.Props{}, antgo.Text("Left Extra Action")))
-		}
-		if v.Right {
-			extra.Right = content.View(button.New(button.Props{}, antgo.Text("Right Extra Action")))
-		}
-		return antgo.Group(
-			tabs.New(tabs.Props{Items: panes(3), ExtraContent: content.View(button.New(button.Props{}, antgo.Text("Extra Action")))}),
-			divider.New(divider.Props{}),
-			tabs.New(tabs.Props{Items: panes(3), Extra: extra}),
-		)
+	toggle := func(show state.Ref[bool], label string) templ.Component {
+		return flex.New(flex.Props{Gap: "small", Align: "center"}, antgo.Text(label), switcher.New(switcher.Props{Bind: state.Bind(show), Attrs: templ.Attributes{"aria-label": label}}))
 	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(form.ItemProps{Name: form.Path("left"), Label: "Left"}, switcher.New(switcher.Props{})),
-			form.Item(form.ItemProps{Name: form.Path("right"), Label: "Right"}, switcher.New(switcher.Props{})),
-		),
-		antgo.Region(id, preview(initial)),
-	), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"},
+		toggle(left, "Left"), toggle(right, "Right"),
+		tabs.New(tabs.Props{Items: panes(3), ExtraContent: content.View(button.New(button.Props{}, antgo.Text("Extra Action")))}),
+		divider.New(divider.Props{}),
+		tabs.New(tabs.Props{Items: panes(3), Extra: tabs.Extra{Left: makeExtra(left, "Left Extra Action"), Right: makeExtra(right, "Right Extra Action")}}))
 }
 
 // Demo: size
@@ -319,34 +280,14 @@ func StyleClass() templ.Component {
 	)
 }
 
-func choose(mux *http.ServeMux, app *antgo.App, id string, choices []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []segmented.Option[string]
-	for _, label := range choices {
-		options = append(options, segmented.Option[string]{Label: content.Text(label), Value: label})
+func choose(id string, choices []string, render func(string) templ.Component) templ.Component {
+	selected := state.New(id, choices[0])
+	controls := segmented.New(segmented.Props[string]{Options: segmented.Values(choices...), Bind: state.Bind(selected), Style: semantic.Style{"max-width": "100%", "overflow-x": "auto"}})
+	list := []templ.Component{controls}
+	for _, choice := range choices {
+		list = append(list, antgo.ShowWhen(state.Is(selected, choice), render(choice)))
 	}
-	change, err := event.NewEndpoint[string](
-		"/actions/showcase/"+id,
-		func(_ context.Context, value string) (event.Result, error) {
-			if !slices.Contains(choices, value) {
-				return event.Result{}, errors.New("unknown option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Gap: "medium"},
-		segmented.New(segmented.Props[string]{
-			Options:  options,
-			OnChange: change.Binding(),
-			Style:    semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-		}),
-		antgo.Region(id, render(choices[0])),
-	), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"}, list...)
 }
 
 func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {

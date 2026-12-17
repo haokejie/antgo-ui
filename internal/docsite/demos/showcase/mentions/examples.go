@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -111,27 +112,26 @@ func Form() templ.Component {
 }
 
 // Demo: prefix
-func Prefix(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	var change event.Binding[mentions.Search]
-	field := func(e mentions.Search) templ.Component {
-		items := options()
-		if e.Prefix == "#" {
-			items = options("1.0", "2.0", "3.0")
+func Prefix() templ.Component {
+	group := func(prefix string, items []mentions.Option) []mentions.Option {
+		for i := range items {
+			items[i].Data = map[string]string{"prefix": prefix}
 		}
-		return mentions.New(mentions.Props{
-			ID:          "mentions-prefix-field",
-			Prefix:      []string{"@", "#"},
-			Placeholder: "input @ to mention people, # to mention tag",
-			Options:     items,
-			OnSearch:    change,
-		})
+		return items
 	}
-	var err error
-	change, err = updateRegion(mux, app, "mentions-prefix", field)
-	if err != nil {
-		return nil, err
-	}
-	return antgo.Region("mentions-prefix", field(mentions.Search{})), nil
+	items := append(group("@", options()), group("#", options("1.0", "2.0", "3.0"))...)
+	current := expr.Value()
+	item := expr.Get(current, expr.Literal("option"))
+	samePrefix := expr.Call("equal", expr.Get(current, expr.Literal("prefix")), expr.Get(item, expr.Literal("prefix")))
+	text := expr.Call("lower", expr.Get(current, expr.Literal("input")))
+	matches := expr.Call("includes", expr.Call("lower", expr.Get(item, expr.Literal("value"))), text)
+	return mentions.New(mentions.Props{
+		ID:           "mentions-prefix-field",
+		Prefix:       []string{"@", "#"},
+		Placeholder:  "input @ to mention people, # to mention tag",
+		Options:      items,
+		FilterOption: expr.Call("and", samePrefix, matches),
+	})
 }
 
 // Demo: readonly

@@ -39,12 +39,12 @@ export function records(c: MentionsConfig): MentionOption[] {
     return record;
   });
 }
-export function filter(c: MentionsConfig): Filter | undefined {
+export function filter(c: MentionsConfig, prefix: string): Filter | undefined {
   if (!c.filter) return false;
   if (!c.filterExpr) return undefined;
   const expression = c.filterExpr;
   return (input, option) => {
-    const result = evaluateExpression(expression, { value: { input, option } });
+    const result = evaluateExpression(expression, { value: { input, option, prefix } });
     if (typeof result !== "boolean") throw Error("mentions: filter expression must return boolean");
     return result;
   };
@@ -62,7 +62,7 @@ export function validator(c: MentionsConfig) {
 export function options(c: MentionsConfig, state: State, uniqueKey: string) {
   if (c.loading)
     return getOptions([{ value: "ANTD_SEARCHING", disabled: true }], uniqueKey, "", false);
-  return getOptions(records(c), uniqueKey, state.measureText, filter(c));
+  return getOptions(records(c), uniqueKey, state.measureText, filter(c, state.measurePrefix));
 }
 export function semantics(
   c: MentionsConfig,

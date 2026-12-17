@@ -1,7 +1,6 @@
 package dropdowndemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -11,7 +10,6 @@ import (
 	"github.com/haokejie/antgo-ui/components/menu"
 	"github.com/haokejie/antgo-ui/components/message"
 	"github.com/haokejie/antgo-ui/components/space"
-	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
@@ -19,7 +17,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 	"strconv"
 	"time"
 )
@@ -382,7 +379,7 @@ func DropdownButton() templ.Component {
 }
 
 // Demo: loading
-func Loading(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Loading() templ.Component {
 	const id = "dropdown-submit"
 	list := &menu.Props{Items: []menu.Item{
 		{Label: content.Text("Submit and continue"), Key: key.String("1")},
@@ -390,51 +387,25 @@ func Loading(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	var controls []templ.Component
 	for i := range 4 {
 		region := id + strconv.Itoa(i)
-		var click event.Binding[button.Click]
-		show := func(active bool) templ.Component {
-			p := button.Props{Type: button.Primary}
-			if i == 3 {
-				p.Type = button.Default
-			}
-			trigger := dropdown.New(dropdown.Props{Menu: list, RenderTrigger: dropdown.ButtonTrigger(p), Child: content.Text("•••")})
-			p.OnClick = click
-			p.Loading = button.LoadingConfig{Active: active}
-			compact := space.CompactProps{}
-			if i == 1 {
-				compact.Size = "small"
-			}
-			return space.Compact(compact, button.New(p, antgo.Text("Submit")), trigger)
+		p := button.Props{Type: button.Primary}
+		if i == 3 {
+			p.Type = button.Default
 		}
+		trigger := dropdown.New(dropdown.Props{Menu: list, RenderTrigger: dropdown.ButtonTrigger(p), Child: content.Text("•••")})
 		if i < 2 {
-			controls = append(controls, show(true))
-			continue
+			p.Loading.Active = true
+		} else {
+			active := state.New(region, false)
+			p.LoadingWhen = state.Truth(active)
+			p.OnClick = event.Do[button.Click](state.Set(active, true), event.After(6*time.Second, state.Set(active, false)))
 		}
-		done, err := update(mux, app, region+"-done", region, func(struct{}) templ.Component { return show(false) })
-		if err != nil {
-			return nil, err
+		compact := space.CompactProps{}
+		if i == 1 {
+			compact.Size = "small"
 		}
-		click, err = update(
-			mux,
-			app,
-			region,
-			region,
-			func(button.Click) templ.Component {
-				return antgo.Group(
-					show(true),
-					statistic.Timer(statistic.TimerProps{
-						Props:    statistic.Props{Value: time.Now().Add(6 * time.Second).UnixMilli(), Style: semantic.Style{"display": "none"}},
-						Type:     statistic.CountDown,
-						OnFinish: done,
-					}),
-				)
-			},
-		)
-		if err != nil {
-			return nil, err
-		}
-		controls = append(controls, antgo.Region(region, show(false)))
+		controls = append(controls, space.Compact(compact, button.New(p, antgo.Text("Submit")), trigger))
 	}
-	return flex.New(flex.Props{Orientation: flex.Vertical, Align: "start", Gap: "small"}, controls...), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Align: "start", Gap: "small"}, controls...)
 }
 
 // Demo: overlay-open
@@ -530,19 +501,4 @@ func StyleClass() templ.Component {
 			},
 		}),
 	)
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }

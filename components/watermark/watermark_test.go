@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"html"
 	"io"
 	"math"
@@ -115,6 +116,55 @@ func TestInvalidDeclarationsReturnErrors(t *testing.T) {
 			var out bytes.Buffer
 			if err := New(props).Render(t.Context(), &out); err == nil {
 				t.Fatal("invalid declaration was silently accepted")
+			}
+		})
+	}
+}
+
+func TestBindingsResolvePathsAndRejectConflictingSources(t *testing.T) {
+	app, err := antgo.New(antgo.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	type settings struct {
+		Angle float64
+		Left  *float64
+	}
+	model := state.New("preview", settings{Angle: 0})
+	angle := state.Field[float64](model, state.Path("Angle"))
+	left := state.Field[*float64](model, state.Path("Left"))
+	props := Props{Content: "Example", Bind: Bindings{Rotate: angle, OffsetLeft: left}}
+	page, err := app.Prepare(t.Context(), antgo.PageProps{}, New(props))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var body bytes.Buffer
+	if err = page.Body().Render(t.Context(), &body); err != nil {
+		t.Fatal(err)
+	}
+	match := regexp.MustCompile(`data-antgo-props="([^"]+)"`).FindStringSubmatch(body.String())
+	if len(match) != 2 {
+		t.Fatal("missing Watermark descriptor")
+	}
+	wire, err := protocol.Decode[protocol.WatermarkConfig]("WatermarkConfig", []byte(html.UnescapeString(match[1])))
+	if err != nil {
+		t.Fatal(err)
+	}
+	b := wire.Bindings
+	if b == nil || b.Rotate == nil || b.Rotate.Model != "preview" || len(b.Rotate.Path) != 1 || string(b.Rotate.Path[0]) != `"Angle"` || b.OffsetLeft == nil || b.GapX != nil {
+		t.Fatalf("wrong binding paths: %+v", b)
+	}
+	for name, invalid := range map[string]Props{
+		"duplicate rotate":  {Rotate: option.Some(0.0), Bind: Bindings{Rotate: angle}},
+		"duplicate content": {Content: "", Bind: Bindings{Content: state.Bind(state.New("label", ""))}},
+		"duplicate offset":  {Offset: []float64{0}, Bind: Bindings{OffsetLeft: left}},
+		"nullable angle":    {Bind: Bindings{Rotate: state.Field[float64](model, state.Path("Left"))}},
+		"wrong field type":  {Bind: Bindings{Content: state.Field[string](model, state.Path("Angle"))}},
+		"unsafe number":     {Bind: Bindings{ZIndex: state.Bind(state.New("unsafe", 1e18))}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, err := app.Prepare(t.Context(), antgo.PageProps{}, New(invalid)); err == nil {
+				t.Fatal("invalid binding was accepted")
 			}
 		})
 	}

@@ -1,8 +1,6 @@
 package collapsedemo
 
 import (
-	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/collapse"
@@ -17,7 +15,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 	"strings"
 )
 
@@ -134,7 +131,7 @@ func Noarrow() templ.Component {
 }
 
 // Demo: extra
-func Extra(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Extra() templ.Component {
 	const id = "collapse-icon-position"
 	active := state.New("collapse-extra-active", []string{"1"})
 	placement := selectbox.NewRef("collapse-extra-placement")
@@ -153,26 +150,17 @@ func Extra(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			ExpandIconPlacement: side,
 		})
 	}
-	change, err := event.NewEndpoint[selectbox.Change[*string]]("/actions/showcase/"+id, func(_ context.Context, e selectbox.Change[*string]) (event.Result, error) {
-		if e.Value == nil || (*e.Value != "start" && *e.Value != "end") {
-			return event.Result{}, errors.New("invalid icon placement")
-		}
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(collapse.Placement(*e.Value)))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
+	side := state.New(id, new("start"))
 	return stack(
-		antgo.Region(id, render(collapse.Start)),
+		antgo.ShowWhen(state.Is(side, new("start")), render(collapse.Start)), antgo.ShowWhen(state.Is(side, new("end")), render(collapse.End)),
 		flex.New(flex.Props{Gap: 8, Align: "center", Wrap: true}, antgo.Text("Expand Icon Placement:"),
 			selectbox.New(selectbox.Props[*string]{
-				Ref: placement, DefaultValue: option.Some(new("start")), OnChange: change.Binding(),
+				Ref: placement, Bind: state.Bind(side),
 				Options: []selectbox.Option{{Value: "start", Label: content.Text("start")}, {Value: "end", Label: content.Text("end")}},
 				Style:   semantic.Style{"width": "100px"},
 			}),
 		),
-	), nil
+	)
 }
 
 // Demo: ghost

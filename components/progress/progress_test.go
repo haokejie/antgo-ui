@@ -272,3 +272,34 @@ func TestExplicitNilAriaValuePreservesOverrideOwnership(t *testing.T) {
 		t.Fatal("nil ARIA must omit markup and retain explicit override ownership")
 	}
 }
+
+func TestBoundGeometryProjectsInitialSegmentsAndChecksOwners(t *testing.T) {
+	count := state.Bind(state.New("circle-count", 5.0))
+	gap := state.Bind(state.New("circle-gap", 7.0))
+	placement := state.Bind(state.New("dashboard-placement", "bottom"))
+	body, err := render(t, progress.New(progress.Props{
+		Type: progress.Dashboard, BindStepCount: count, BindStepGap: gap,
+		BindGapPlacement: placement, BindGapDegree: state.Bind(state.New("dashboard-degree", 50.0)),
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Count(body, "ant-progress-circle-path") != 5 || !strings.Contains(body, "dashboard-degree") || !strings.Contains(body, "circle-gap") {
+		t.Fatal("SSR did not use initial segment values and binding paths")
+	}
+	for name, p := range map[string]progress.Props{
+		"duplicate owner":      {Type: progress.Circle, Steps: option.Some(3.0), BindStepCount: count},
+		"fraction":             {Type: progress.Circle, BindStepCount: state.Bind(state.New("fraction", 3.5))},
+		"null":                 {Type: progress.Circle, BindStepCount: state.Field[float64](state.New("settings", struct{ Count *float64 }{}), state.Path("Count"))},
+		"gap without segments": {Type: progress.Circle, BindStepGap: gap},
+		"duplicate position":   {Type: progress.Dashboard, GapPlacement: "left", BindGapPlacement: placement},
+		"unsupported position": {Type: progress.Dashboard, BindGapPlacement: state.Bind(state.New("bad-placement", "center"))},
+		"line":                 {BindStepCount: count},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, err := render(t, progress.New(p)); err == nil {
+				t.Fatal("invalid binding was accepted")
+			}
+		})
+	}
+}

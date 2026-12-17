@@ -65,6 +65,7 @@ type Props struct {
 	Key                           key.Value
 	Attrs                         templ.Attributes
 	Events                        event.DOMEvents
+	Bind                          Bindings
 	Content                       any
 	Font                          Font
 	Image                         string
@@ -144,7 +145,11 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		wire := wireConfig{Content: lines, Font: font, Image: p.Image, Width: number(p.Width), Height: number(p.Height), Rotate: number(p.Rotate), ZIndex: number(p.ZIndex), Gap: p.Gap, Offset: p.Offset, Inherit: p.Inherit.Or(true), Semantics: []protocol.SemanticState{state}, Events: events, OnRemove: remove}
+		live, err := bindings(ctx, p)
+		if err != nil {
+			return err
+		}
+		wire := wireConfig{Bindings: live, Content: lines, Font: font, Image: p.Image, Width: number(p.Width), Height: number(p.Height), Rotate: number(p.Rotate), ZIndex: number(p.ZIndex), Gap: p.Gap, Offset: p.Offset, Inherit: p.Inherit.Or(true), Semantics: []protocol.SemanticState{state}, Events: events, OnRemove: remove}
 		encoded, err := protocol.Marshal("WatermarkConfig", wire)
 		if err != nil {
 			return err

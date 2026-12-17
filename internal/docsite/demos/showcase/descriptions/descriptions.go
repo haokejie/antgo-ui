@@ -1,8 +1,6 @@
 package descriptionsdemo
 
 import (
-	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/badge"
@@ -13,11 +11,9 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
-	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
-	"slices"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 func item(label, value string) descriptions.Item {
@@ -93,10 +89,8 @@ func billing() []descriptions.Item {
 }
 
 // Demo: size
-func Size(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Size() templ.Component {
 	return selectPreview(
-		mux,
-		app,
 		"descriptions-size",
 		[]string{"large", "medium", "small"},
 		func(size string) templ.Component {
@@ -187,34 +181,15 @@ func Block() templ.Component {
 	return descriptions.New(descriptions.Props{Title: content.Text("User Info"), Bordered: true, Items: append(items[:1], items[2:]...)})
 }
 
-func selectPreview(mux *http.ServeMux, app *antgo.App, id string, labels []string, render func(string) templ.Component) (templ.Component, error) {
+func selectPreview(id string, labels []string, render func(string) templ.Component) templ.Component {
+	selected := state.New(id, &labels[0])
 	var options []radio.GroupOption[string]
+	var branches []templ.Component
 	for _, label := range labels {
 		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
+		branches = append(branches, antgo.ShowWhen(state.Is(selected, &label), render(label)))
 	}
-	change, err := event.NewEndpoint[radio.GroupChange[string]](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e radio.GroupChange[string]) (event.Result, error) {
-			if e.Value == nil || !slices.Contains(labels, *e.Value) {
-				return event.Result{}, errors.New("invalid option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(*e.Value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return stack(
-		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
-			DefaultValue: option.Some(&labels[0]),
-			Options:      options,
-			OnChange:     change.Binding(),
-		}),
-		antgo.Region(id, render(labels[0])),
-	), nil
+	return stack(radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Bind: state.Bind(selected), Options: options}), antgo.Group(branches...))
 }
 
 func stack(items ...templ.Component) templ.Component {

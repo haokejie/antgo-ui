@@ -105,6 +105,7 @@
     "DefaultValue": "设置初始取值。当 range 为 false 时，使用 number，否则用 [number, number]。",
     "Step": "相邻可选值的间隔。使用固定刻度时可关闭连续步进。",
     "Range": "双滑块模式。",
+    "HandleDisabledWhen": "按滑块顺序为 Range 的各个手柄绑定禁用条件，不能同时设置 Disabled 或 Go 语义回调。",
     "Disabled": "值为 true 时，滑块为禁用状态。",
     "Included": "marks 不为空对象时有效，值为 true 时表示值为包含关系，false 表示并列。",
     "Keyboard": "支持使用键盘操作 handler。",

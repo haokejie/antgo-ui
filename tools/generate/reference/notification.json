@@ -115,6 +115,8 @@
     }
   ],
   "Fields": {
+    "HolderProps.BindStack": "绑定堆叠开关，保留已显示的消息。与 Stack 互斥。",
+    "HolderProps.BindThreshold": "绑定堆叠阈值。单独使用时开启堆叠，与 Stack 互斥。",
     "Key": "当前通知唯一标志。",
     "Title": "通知提醒标题。",
     "Message": "通知提醒标题，请使用 title 替换。",

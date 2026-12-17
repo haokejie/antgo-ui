@@ -152,6 +152,7 @@
     }
   ],
   "Fields": {
+    "BindPlacement": "绑定弹层位置。与 Placement 互斥，改变位置时保留选择和输入。",
     "Value": "指定选中项。",
     "Label": "清除按钮的无障碍名称。",
     "Disabled": "禁用。",

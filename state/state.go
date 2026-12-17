@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"reflect"
 
@@ -169,6 +170,18 @@ func Set[T any](ref Ref[T], value T) Assignment {
 	_, data, err := codec.Encode(value)
 	return Assignment{model: ref.definition, value: data, err: err}
 }
+
+// Update evaluates a checked expression in the browser. Value is the current
+// model, Previous is its value before this command group and Values is the
+// local event payload. The result must match the model's codec.
+func Update[T any](ref Ref[T], expression expr.Expression) Assignment {
+	raw, err := expression.JSON(true)
+	if err == nil && !expression.IsSet() {
+		err = fmt.Errorf("state: Update requires an expression")
+	}
+	return Assignment{kind: "model.update", model: ref.definition, value: raw, err: err}
+}
+
 func Toggle(ref Ref[bool]) Assignment { return Assignment{model: ref.definition, toggle: true} }
 
 // JSON implements event.Action without making state depend on event.

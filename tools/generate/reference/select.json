@@ -187,6 +187,9 @@
     }
   ],
   "Fields": {
+    "HideSelected": "多选时从候选列表中隐藏已选值，取消选择后重新显示。",
+    "BindPlacement": "绑定弹层位置。与 Placement 互斥，改变位置时保留选择和输入。",
+    "OptionsExpr": "浏览器端候选项表达式。Value 为搜索文本，返回字符串数组或含 value 和 label 的文本对象数组。选项值须唯一，与 Options、OptionsSource 和 Renderer 互斥。",
     "Value": "受控的选中值。单选使用可空值，多选使用切片。",
     "Label": "清除按钮的无障碍名称。",
     "Options": "选项列表。为每个选项提供唯一值，通过 Label 设置显示内容。",

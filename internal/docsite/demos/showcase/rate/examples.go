@@ -1,7 +1,6 @@
 package ratedemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/flex"
@@ -9,8 +8,10 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"strconv"
 )
@@ -31,26 +32,17 @@ func Half() templ.Component {
 }
 
 // Demo: text
-func Text(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Text() templ.Component {
 	labels := []string{"terrible", "bad", "normal", "good", "wonderful"}
-	description := func(score rate.Change) templ.Component {
-		if score < 1 || score > 5 {
-			return antgo.Text("")
-		}
-		return antgo.Text(labels[int(score)-1])
-	}
-	change, err := updateRegion(mux, app, "rate-description", description)
-	if err != nil {
-		return nil, err
-	}
+	description := state.New("rate-description", labels[2])
+	score := expr.Values()
+	label := expr.If(expr.Boolean(score), expr.Get(expr.Literal(labels), expr.Call("subtract", score, expr.Literal(1))), expr.Literal(""))
 	return stack(
-		rate.New(rate.Props{
-			DefaultValue: option.Some(3.0),
-			Tooltips:     []any{labels[0], rate.Tooltip{Title: content.Text(labels[1]), Placement: "top"}, labels[2], labels[3], labels[4]},
-			OnChange:     change,
-		}),
-		antgo.Region("rate-description", description(3)),
-	), nil
+		rate.New(rate.Props{DefaultValue: option.Some(3.0),
+			Tooltips: []any{labels[0], rate.Tooltip{Title: content.Text(labels[1]), Placement: "top"}, labels[2], labels[3], labels[4]},
+			OnChange: event.Do[rate.Change](state.Update(description, label))}),
+		antgo.TextBind(state.Bind(description)),
+	)
 }
 
 // Demo: disabled
@@ -132,15 +124,4 @@ func stack(items ...templ.Component) templ.Component {
 
 func row(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Gap: "small", Wrap: true, Align: "center"}, items...)
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }

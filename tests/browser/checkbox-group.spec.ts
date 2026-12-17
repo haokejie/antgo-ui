@@ -174,11 +174,20 @@ test("Showcase Checkbox check-all keeps keyboard focus across consecutive Space 
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const stage = page.locator("#checkbox-demo-check-all .demo-stage");
   const all = stage.getByRole("checkbox", { name: "Check all" });
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  await expect(all).toHaveJSProperty("indeterminate", true);
   const selected = stage.locator("input[type=checkbox]:checked");
   await all.focus();
   for (const count of [4, 0]) {
     await page.keyboard.press("Space");
     await expect(selected).toHaveCount(count);
     await expect(all).toBeFocused();
+    await expect(all).toHaveJSProperty("indeterminate", false);
   }
+  await stage.getByRole("checkbox", { name: "Apple" }).check();
+  await expect(all).toHaveJSProperty("indeterminate", true);
+  expect(posts).toEqual([]);
 });

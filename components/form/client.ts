@@ -533,6 +533,7 @@ export const mount: Mount = (root, context) => {
       controller: AbortController;
     }>();
     const statuses = new Map<string, Status>();
+    const currentChecks = new WeakMap<AbortController, () => boolean>();
     type FieldResume = {
       field: FormField;
       values: JSONValue;
@@ -896,7 +897,10 @@ export const mount: Mount = (root, context) => {
           dependencies.every((path) => equalJSON(atValue(values, path), atValue(live, path)))
         );
       };
-      if (!only) paint();
+      if (!only) {
+        currentChecks.set(controller, current);
+        paint();
+      }
       const errors: string[] = [];
       const warnings: string[] = [];
       try {
@@ -1171,7 +1175,10 @@ export const mount: Mount = (root, context) => {
         const dependenciesChanged = field.config.dependencies.some(
           (path) => !equalJSON(atValue(previous, namePath(path)), atValue(current, namePath(path))),
         );
-        if (changed || dependenciesChanged) {
+        // Batched controls may begin validation after writing the field but
+        // before flushing model subscribers. Only invalidate an older value.
+        const checkingCurrent = status.controller && currentChecks.get(status.controller)?.();
+        if ((changed || dependenciesChanged) && !checkingCurrent) {
           invalidate(status);
           status.validationFailed = false;
         }
@@ -1189,6 +1196,7 @@ export const mount: Mount = (root, context) => {
         if (
           established &&
           dependenciesChanged &&
+          !checkingCurrent &&
           (status.touched || status.validated || atValue(config.initial, path) !== undefined)
         )
           queueCheck(field);

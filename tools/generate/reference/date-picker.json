@@ -195,6 +195,7 @@
     "Suffix": "自定义后缀。",
     "SuffixIcon": "自定义的选择框后缀图标，请使用 suffix 替代。",
     "ClearIcon": "（仅支持全局配置）自定义清除图标。",
+    "BindPlacement": "绑定 topLeft、topRight、bottomLeft 或 bottomRight。与 Placement 和 Go 语义回调互斥。",
     "Placement": "选择框弹出的位置。",
     "PopupClassName": "额外的弹出日历 className，使用 classNames.popup.root 替代。",
     "DropdownClassName": "弹出日历的 className，请使用 classNames.popup.root 替代。",

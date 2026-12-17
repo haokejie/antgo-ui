@@ -1,7 +1,6 @@
 package inputnumberdemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -17,7 +16,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 	"strings"
 )
 
@@ -98,24 +96,15 @@ func Formatter() templ.Component {
 }
 
 // Demo: keyboard
-func Keyboard(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	field := func(e checkbox.Change) templ.Component {
-		return inputnumber.New(inputnumber.Props[*float64]{
-			ID:           "number-keyboard-field",
-			Min:          1,
-			Max:          10,
-			DefaultValue: option.Some(ptr(3.0)),
-			Keyboard:     option.Some(e.Checked),
-		})
+func Keyboard() templ.Component {
+	keyboard := state.New("number-keyboard", true)
+	value := state.New("number-keyboard-value", ptr(3.0))
+	field := func(enabled bool) templ.Component {
+		return antgo.ShowWhen(state.Is(keyboard, enabled), inputnumber.New(inputnumber.Props[*float64]{
+			Min: 1, Max: 10, Bind: state.Bind(value), Keyboard: option.Some(enabled),
+		}))
 	}
-	change, err := updateRegion(mux, app, "number-keyboard", field)
-	if err != nil {
-		return nil, err
-	}
-	return row(
-		antgo.Region("number-keyboard", field(checkbox.Change{Checked: true})),
-		checkbox.New(checkbox.Props{DefaultChecked: option.Some(true), OnChange: change}, antgo.Text("Toggle keyboard")),
-	), nil
+	return row(field(true), field(false), checkbox.New(checkbox.Props{Bind: state.Bind(keyboard)}, antgo.Text("Toggle keyboard")))
 }
 
 // Demo: change-on-wheel
@@ -247,17 +236,6 @@ func row(items ...templ.Component) templ.Component {
 
 func toggle(label string, ref state.Ref[bool]) templ.Component {
 	return button.New(button.Props{Type: button.Primary, OnClick: event.Do[button.Click](state.Toggle(ref))}, antgo.Text(label))
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }
 
 func width(size string) semantic.Style { return semantic.Style{"width": size, "max-width": "100%"} }

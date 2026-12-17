@@ -312,6 +312,19 @@ func baseConfig(ctx context.Context, p Preview, prefix, previewPrefix, rootPrefi
 	}
 	close := p.CloseIcon.Kind() != "null" && !(p.CloseIcon.Kind() == "bool" && !p.CloseIcon.BoolValue())
 	wire := map[string]any{"kind": "image", "rootPrefix": rootPrefix, "iconPrefix": iconPrefix, "hashClass": hash, "previewPrefix": previewPrefix, "zeroRuntime": zero, "rtl": rtl, "src": "", "width": protocol.ComputedValue{Kind: "undefined"}, "height": protocol.ComputedValue{Kind: "undefined"}, "imageAttrs": []protocol.ImageAttribute{}, "items": []protocol.ImageItem{}, "itemsDeclared": false, "preview": true, "open": open, "openControlled": controlled, "current": float64(0), "currentControlled": false, "inline": inline, "cover": false, "coverPlacement": "center", "placeholder": false, "customPlaceholder": false, "closeIcon": close, "customImage": p.ImageRender != nil, "customActions": p.ActionsRender != nil, "customCount": false, "scaleStep": p.ScaleStep.Or(.5), "minScale": p.MinScale.Or(1), "maxScale": p.MaxScale.Or(50), "wheel": p.Wheel.Or(true), "movable": p.Movable.Or(true), "focusTrap": p.FocusTrap.Or(true), "mask": enabled, "maskBlur": blur, "maskClosable": closable, "motionName": p.MotionName.Or(prefix + "-preview-fade"), "previewRootClass": p.RootClass, "semantics": normal, "previewSemantics": popup, "events": []protocol.DOMListener{}, "warnings": []protocol.DevWarning{}}
+	if p.BindScaleStep.IsSet() {
+		step, _, source, _, err := resolve(ctx, p.ScaleStep, p.BindScaleStep, 0.5)
+		if err != nil {
+			return nil, err
+		}
+		if err = control.ValidateNumberBinding(ctx, source, "image"); err != nil {
+			return nil, err
+		}
+		if !finite(step) || step <= 0 {
+			return nil, fmt.Errorf("image: bound ScaleStep must be positive")
+		}
+		wire["scaleStep"], wire["scaleStepBinding"] = step, source
+	}
 	if p.renderer != nil {
 		wire["renderer"], err = p.renderer.wire(ctx)
 		if err != nil {

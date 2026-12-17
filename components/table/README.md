@@ -37,6 +37,8 @@ Table 与已有 Table Provider 合并 13 个语义部位，header/body/paginatio
 
 `FilterOnClose` 默认 true；显式 false 只在确认后应用草稿。`Filtered` 只控制活动图标。`FilterDropdown`/`FilterIcon` 接受静态 content.Node，`RenderFilterDropdown(ctx, FilterDropdownProps)`/`RenderFilterIcon(ctx, filtered)` 在显式 NewRenderer 中读取实时状态。面板 Props 提供 PrefixCls、SelectedKeys（value.Value）、Filters、Visible 与 FilterRef，回调不提供 Origin。Go 内容只在原面板/图标位置采用，不创建另一份筛选 store。
 
+`FilterRef.SetSearchText(binding)` 在执行动作时读取绑定的字符串，空字符串会清空草稿。自定义筛选输入框可以绑定到同一模型，按回车或点击搜索时依次执行 `SetSearchText` 和 `Confirm`，无需每次输入都重绘表格。
+
 `FilterRef.SetSelectedKeys(keys)` 接受 string/安全有限 number 数组；Confirm 默认 closeDropdown=true，ClearFilters 默认 confirm=false/closeDropdown=false，可用 FilterConfirmOptions/FilterResetOptions 显式覆盖。FilterResetToDefaultFilteredValue=true 时，不确认的重置恢复默认草稿；ClearFilters(confirm=true) 应用空结果，保持打开的面板随后按原 effect 与新应用值同步。Close 只关闭自定义面板，不隐式确认。`Ref.Filter(columnKey)` 可供独立 Go 端点返回同样的动作。Column.FilterDropdownProps 使用 FilterDropdownConfig 的 Props 复用真实 Dropdown，OnOpenChange 单独接收 bool；表格拥有触发身份与原内容，不能覆盖其保留项。
 
 未声明 size 时，表格使用默认的大间距。

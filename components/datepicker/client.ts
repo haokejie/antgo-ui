@@ -47,6 +47,7 @@ import {
 } from "../../internal/pickertime/native_gen.mjs";
 import rules from "../../internal/schema/datepickerstyles/rules.json";
 import links from "../../internal/schema/sharedlinkstyles/rules.json";
+import { syncAppearance } from "./appearance";
 import { registerDatePicker } from "./control";
 import { read } from "./descriptor";
 import {
@@ -1008,6 +1009,7 @@ const mountSingle: Mount = (root, context) =>
       });
     }
     function paint() {
+      syncAppearance(c, context.models, flips);
       if (disposed) return;
       const theme = context.themes.graph.require(root.dataset.antgoTheme ?? ""),
         status = root.dataset.antgoFieldStatus ?? c.status,

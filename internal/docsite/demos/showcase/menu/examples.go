@@ -1,13 +1,10 @@
 package menudemo
 
 import (
-	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/layout"
 	"github.com/haokejie/antgo-ui/components/menu"
 	"github.com/haokejie/antgo-ui/components/segmented"
@@ -17,12 +14,11 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
-	"slices"
 )
 
 // Demo: horizontal
@@ -271,48 +267,29 @@ func InlineCollapsed() templ.Component {
 }
 
 // Demo: tooltip
-func Tooltip(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "menu-tooltip"
+func Tooltip() templ.Component {
 	collapsed := state.New("menu-tooltip-collapse", false)
-	render := func(enabled bool) templ.Component {
-		var tip any = false
-		if enabled {
-			tip = tooltip.Props{Placement: "left"}
-		}
-		return collapsible("menu-tooltip-items", collapsed, tip)
-	}
-	change, err := update(mux, app, id, id, func(e switcher.Change) templ.Component { return render(e.Checked) })
-	if err != nil {
-		return nil, err
-	}
+	enabled := state.New("menu-tooltip-enabled", true)
 	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium", Align: "start"},
 		flex.New(flex.Props{Gap: "small", Align: "center"}, toggleMenu(collapsed),
-			switcher.New(switcher.Props{DefaultChecked: option.Some(true), OnChange: change, CheckedChildren: antgo.Text("Tooltip On"), UncheckedChildren: antgo.Text("Tooltip Off")})),
-		antgo.Region(id, render(true))), nil
+			switcher.New(switcher.Props{Bind: state.Bind(enabled), CheckedChildren: antgo.Text("Tooltip On"), UncheckedChildren: antgo.Text("Tooltip Off")})),
+		antgo.ShowWhen(state.Truth(enabled), collapsible("menu-tooltip-items", collapsed, tooltip.Props{Placement: "left"})),
+		antgo.ShowWhen(state.Not(enabled), collapsible("menu-tooltip-off", collapsed, false)))
 }
 
 // Demo: sider-current
-func SiderCurrent(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func SiderCurrent() templ.Component {
 	open := state.New("menu-current-open", []string{"2", "23"})
-	changed, err := event.NewEndpoint[menu.OpenChange]("/actions/showcase/menu-current", func(_ context.Context, keys menu.OpenChange) (event.Result, error) {
-		if len(keys) < 2 {
-			return event.Result{}, nil
-		}
-		last := keys[len(keys)-1]
-		next := []string{last}
-		if last == "23" || last == "24" {
-			next = []string{"2", last}
-		}
-		return event.Result{Commands: []event.Command{event.Send(state.Set(open, next))}}, nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(changed.Path(), app.EventHandler(changed))
+	keys := expr.Values()
+	length := expr.Call("length", keys)
+	last := expr.Get(keys, expr.Call("subtract", length, expr.Literal(1)))
+	nested := expr.Call("includes", expr.Literal([]string{"23", "24"}), last)
+	next := expr.If(expr.Call("less", length, expr.Literal(2)), keys, expr.If(nested, expr.Array(expr.Literal("2"), last), expr.Array(last)))
+	changed := event.Do[menu.OpenChange](state.Update(open, next))
 	return menu.New(menu.Props{
 		Mode: menu.Inline, Style: semantic.Style{"width": "256px"},
 		DefaultSelectedKeys: option.Some([]string{"231"}),
-		BindOpenKeys:        state.Bind(open), OnOpenChange: changed.Binding(),
+		BindOpenKeys:        state.Bind(open), OnOpenChange: changed,
 		Items: []menu.Item{
 			{
 				Key:   key.String("1"),
@@ -364,23 +341,23 @@ func SiderCurrent(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 				},
 			},
 		},
-	}), nil
+	})
 }
 
 // Demo: theme
-func Theme(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Theme() templ.Component {
+	selected := state.New("menu-theme-selected", []string{"1"})
+	open := state.New("menu-theme-open", []string{"sub1"})
 	return choose(
-		mux,
-		app,
 		"menu-theme",
 		[]string{"dark", "light"},
 		func(value string) templ.Component {
-			return menu.New(menu.Props{
-				Mode:                "inline",
-				Theme:               menu.Theme(value),
-				DefaultSelectedKeys: option.Some([]string{"1"}),
-				DefaultOpenKeys:     option.Some([]string{"sub1"}),
-				Style:               semantic.Style{"width": "256px"},
+			return menu.New(menu.Props{BindSelectedKeys: state.Bind(selected),
+				Mode:  "inline",
+				Theme: menu.Theme(value),
+
+				BindOpenKeys: state.Bind(open),
+				Style:        semantic.Style{"width": "256px"},
 				Items: []menu.Item{
 					{
 						Key:   key.String("sub1"),
@@ -428,10 +405,9 @@ func Theme(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: submenu-theme
-func SubmenuTheme(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func SubmenuTheme() templ.Component {
+	selected := state.New("menu-subtheme-selected", []string{"1"})
 	return choose(
-		mux,
-		app,
 		"menu-subtheme",
 		[]string{"light", "dark"},
 		func(value string) templ.Component {
@@ -447,26 +423,23 @@ func SubmenuTheme(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 					{Key: key.String("4"), Label: content.Text("Option 4")},
 				},
 			}}
-			return menu.New(menu.Props{Theme: "dark", Mode: "vertical", Style: semantic.Style{"width": "256px"}, Items: list})
+			return menu.New(menu.Props{BindSelectedKeys: state.Bind(selected), Theme: "dark", Mode: "vertical", Style: semantic.Style{"width": "256px"}, Items: list})
 		},
 	)
 }
 
 // Demo: switch-mode
-func SwitchMode(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type options struct {
-		Mode  string `json:"mode"`
-		Theme string `json:"theme"`
-	}
-	const id = "menu-switch"
-	initial := options{Mode: "inline", Theme: "light"}
-	preview := func(v options) templ.Component {
+func SwitchMode() templ.Component {
+	mode := state.New("menu-switch-mode", "inline")
+	theme := state.New("menu-switch-theme", "light")
+	selected := state.New("menu-switch-selected", []string{"1"})
+	preview := func(layout, appearance string) templ.Component {
 		return menu.New(menu.Props{
-			Mode:                menu.Mode(v.Mode),
-			Theme:               menu.Theme(v.Theme),
-			DefaultOpenKeys:     option.Some([]string{"sub1"}),
-			DefaultSelectedKeys: option.Some([]string{"1"}),
-			Style:               semantic.Style{"width": "256px"},
+			Mode:             menu.Mode(layout),
+			Theme:            menu.Theme(appearance),
+			DefaultOpenKeys:  option.Some([]string{"sub1"}),
+			BindSelectedKeys: state.Bind(selected),
+			Style:            semantic.Style{"width": "256px"},
 			Items: []menu.Item{
 				{Key: key.String("1"), Icon: content.Text("✉"), Label: content.Text("Navigation One")},
 				{Key: key.String("2"), Icon: content.Text("◇"), Label: content.Text("Navigation Two")},
@@ -510,45 +483,15 @@ func SwitchMode(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			},
 		})
 	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
+	modes, themes := []string{"inline", "vertical"}, []string{"light", "dark"}
+	list := []templ.Component{antgo.Text("Mode"), segmented.New(segmented.Props[string]{Bind: state.Bind(mode), Options: segmented.Values(modes...)}), antgo.Text("Theme"), segmented.New(segmented.Props[string]{Bind: state.Bind(theme), Options: segmented.Values(themes...)})}
+	for _, layout := range modes {
+		for _, appearance := range themes {
+			match := state.All(state.Is(mode, layout), state.Is(theme, appearance))
+			list = append(list, antgo.ShowWhen(match, preview(layout, appearance)))
+		}
 	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(
-				form.ItemProps{Name: form.Path("mode"), Label: "Mode"},
-				segmented.New(segmented.Props[string]{
-					Style:   semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-					Options: []segmented.Option[string]{{Value: "inline", Label: content.Text("inline")}, {Value: "vertical", Label: content.Text("vertical")}},
-				}),
-			),
-			form.Item(
-				form.ItemProps{Name: form.Path("theme"), Label: "Theme"},
-				segmented.New(segmented.Props[string]{
-					Style:   semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-					Options: []segmented.Option[string]{{Value: "light", Label: content.Text("light")}, {Value: "dark", Label: content.Text("dark")}},
-				}),
-			),
-		),
-		antgo.Region(id, preview(initial)),
-	), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "small", Align: "start"}, list...)
 }
 
 // Demo: style-class
@@ -636,47 +579,12 @@ func CustomPopupRender() templ.Component {
 	})
 }
 
-func choose(mux *http.ServeMux, app *antgo.App, id string, choices []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []segmented.Option[string]
-	for _, label := range choices {
-		options = append(options, segmented.Option[string]{Label: content.Text(label), Value: label})
+func choose(id string, choices []string, render func(string) templ.Component) templ.Component {
+	selected := state.New(id, choices[0])
+	controls := segmented.New(segmented.Props[string]{Options: segmented.Values(choices...), Bind: state.Bind(selected), Style: semantic.Style{"max-width": "100%", "overflow-x": "auto"}})
+	list := []templ.Component{controls}
+	for _, choice := range choices {
+		list = append(list, antgo.ShowWhen(state.Is(selected, choice), render(choice)))
 	}
-	change, err := event.NewEndpoint[string](
-		"/actions/showcase/"+id,
-		func(_ context.Context, value string) (event.Result, error) {
-			if !slices.Contains(choices, value) {
-				return event.Result{}, errors.New("unknown option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Gap: "medium"},
-		segmented.New(segmented.Props[string]{
-			Options:  options,
-			OnChange: change.Binding(),
-			Style:    semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-		}),
-		antgo.Region(id, render(choices[0])),
-	), nil
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"}, list...)
 }

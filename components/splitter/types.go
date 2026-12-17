@@ -38,6 +38,7 @@ type PanelProps struct {
 	// number为像素，string保留原生百分比/数字字符串。value.Value可显式保留null。
 	Size, DefaultSize, Min, Max any
 	Resizable                   option.Value[bool]
+	BindResizable               state.Binding[bool]
 	Collapsible                 any
 	DestroyOnHidden             option.Value[bool]
 }
@@ -60,6 +61,7 @@ type Props struct {
 	Collapsible                     *CollapseConfig
 	CollapsibleIcon                 *CollapseIcons
 	DraggerIcon                     content.Node
+	BindReset                       state.Binding[bool]
 	// Bind控制所有面板尺寸，与任何显式Panel.Size互斥；长度须等于面板数。
 	Bind                                 state.Binding[[]float64]
 	OnResizeStart, OnResize, OnResizeEnd event.Binding[[]float64]

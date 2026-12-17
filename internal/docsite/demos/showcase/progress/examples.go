@@ -1,13 +1,11 @@
 package progressdemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/progress"
 	"github.com/haokejie/antgo-ui/components/segmented"
 	"github.com/haokejie/antgo-ui/components/slider"
@@ -15,12 +13,10 @@ import (
 	"github.com/haokejie/antgo-ui/components/tooltip"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
-	"github.com/haokejie/antgo-ui/key"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
-	"strconv"
 )
 
 // Demo: line
@@ -266,169 +262,65 @@ func GradientLine() templ.Component {
 }
 
 // Demo: dashboard
-func Dashboard(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type options struct {
-		Degree    float64 `json:"degree"`
-		Placement string  `json:"placement"`
-	}
-	const id = "progress-dashboard"
-	initial := options{Degree: 50, Placement: "bottom"}
-	preview := func(v options) templ.Component {
-		return progress.New(progress.Props{
-			ID:           id + "-chart",
-			Key:          key.String("dashboard"),
-			Type:         progress.Dashboard,
-			GapDegree:    option.Some(v.Degree),
-			GapPlacement: v.Placement,
-			Percent:      option.Some(30.0),
-		})
-	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(
-				form.ItemProps{Name: form.Path("degree"), Label: "gapDegree"},
-				segmented.New(segmented.Props[float64]{
-					Style:   semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-					Options: []segmented.Option[float64]{{Value: 50, Label: content.Text("50")}, {Value: 100, Label: content.Text("100")}},
-				}),
-			),
-			form.Item(
-				form.ItemProps{Name: form.Path("placement"), Label: "gapPlacement"},
-				segmented.New(segmented.Props[string]{
-					Style: semantic.Style{"max-width": "100%", "overflow-x": "auto"},
-					Options: []segmented.Option[string]{
-						{Value: "start", Label: content.Text("start")},
-						{Value: "end", Label: content.Text("end")},
-						{Value: "top", Label: content.Text("top")},
-						{Value: "bottom", Label: content.Text("bottom")},
-					},
-				}),
-			),
+func Dashboard() templ.Component {
+	degree := state.Bind(state.New("progress-degree", 50.0))
+	placement := state.Bind(state.New("progress-placement", "bottom"))
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "large"},
+		flex.New(flex.Props{Wrap: true, Align: "center", Gap: "small"},
+			antgo.Text("gapDegree:"),
+			segmented.New(segmented.Props[float64]{Options: segmented.Values(50.0, 100.0), Bind: degree}),
 		),
-		antgo.Region(id, preview(initial)),
-	), nil
+		flex.New(flex.Props{Wrap: true, Align: "center", Gap: "small"},
+			antgo.Text("gapPlacement:"),
+			segmented.New(segmented.Props[string]{
+				Style:   semantic.Style{"max-width": "100%", "overflow-x": "auto"},
+				Options: segmented.Values("start", "end", "top", "bottom"), Bind: placement,
+			}),
+		),
+		progress.New(progress.Props{
+			ID: "progress-dashboard-chart", Type: progress.Dashboard, Percent: option.Some(30.0),
+			BindGapDegree: degree, BindGapPlacement: placement,
+		}),
+	)
 }
 
 // Demo: circle-steps
-func CircleSteps(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type options struct {
-		Count float64 `json:"count"`
-		Gap   float64 `json:"gap"`
-	}
-	const id = "progress-steps"
-	initial := options{Count: 5, Gap: 7}
-	preview := func(v options) templ.Component {
-		return progress.New(progress.Props{
-			ID:          id + "-circle",
-			Key:         key.String("circle"),
-			Type:        progress.Circle,
-			StepOptions: &progress.StepOptions{Count: v.Count, Gap: option.Some(v.Gap)},
-			Percent:     option.Some(100.0),
-			StrokeWidth: option.Some(20.0),
-			RailColor:   option.Some("rgba(0,0,0,0.06)"),
-		})
-	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(
-				form.ItemProps{Name: form.Path("count"), Label: "Custom count"},
-				slider.New(slider.Props[float64]{Min: option.Some(2.0), Max: option.Some(10.0)}),
-			),
-			form.Item(
-				form.ItemProps{Name: form.Path("gap"), Label: "Custom gap"},
-				slider.New(slider.Props[float64]{Step: option.Some(4.0), Max: option.Some(40.0)}),
-			),
-		),
-		flex.New(
-			flex.Props{Gap: "medium", Wrap: true},
+func CircleSteps() templ.Component {
+	count := state.Bind(state.New("progress-steps-count", 5.0))
+	gap := state.Bind(state.New("progress-steps-gap", 7.0))
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "small"},
+		antgo.Text("Custom count"),
+		slider.New(slider.Props[float64]{Bind: count, Min: option.Some(2.0), Max: option.Some(10.0), AriaLabelForHandle: "Custom count"}),
+		antgo.Text("Custom gap"),
+		slider.New(slider.Props[float64]{Bind: gap, Step: option.Some(4.0), Max: option.Some(40.0), AriaLabelForHandle: "Custom gap"}),
+		flex.New(flex.Props{Gap: "medium", Wrap: true},
 			progress.New(progress.Props{
-				Type:        progress.Dashboard,
-				Steps:       option.Some(8.0),
-				Percent:     option.Some(50.0),
-				StrokeWidth: option.Some(20.0),
-				RailColor:   option.Some("rgba(0,0,0,0.06)"),
+				Type: progress.Dashboard, Steps: option.Some(8.0), Percent: option.Some(50.0),
+				StrokeWidth: option.Some(20.0), RailColor: option.Some("rgba(0,0,0,0.06)"),
 			}),
-			antgo.Region(id, preview(initial)),
+			progress.New(progress.Props{
+				ID: "progress-steps-circle", Type: progress.Circle, Percent: option.Some(100.0),
+				BindStepCount: count, BindStepGap: gap,
+				StrokeWidth: option.Some(20.0), RailColor: option.Some("rgba(0,0,0,0.06)"),
+			}),
 		),
-	), nil
+	)
 }
 
 // Demo: dynamic
-func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const controlsID = "progress-dynamic-controls"
+func Dynamic() templ.Component {
 	percent := state.New("progress-dynamic-percent", 0.0)
-	actions := map[int]event.Binding[button.Click]{}
-	controls := func(value int) templ.Component {
-		return space.Compact(
-			space.CompactProps{},
-			button.New(button.Props{Disabled: option.Some(value == 0), OnClick: actions[value-10]}, antgo.Text("−")),
-			button.New(button.Props{Disabled: option.Some(value == 100), OnClick: actions[value+10]}, antgo.Text("+")),
-		)
+	adjust := func(label string, delta, limit float64) templ.Component {
+		return button.New(button.Props{
+			DisabledWhen: state.Is(percent, limit),
+			OnClick:      event.Do[button.Click](state.Update(percent, expr.Call("add", expr.Value(), expr.Literal(delta)))),
+		}, antgo.Text(label))
 	}
-	for value := 0; value <= 100; value += 10 {
-		click, err := event.NewEndpoint[button.Click](
-			"/actions/showcase/progress-dynamic-"+strconv.Itoa(value),
-			func(context.Context, button.Click) (event.Result, error) {
-				return event.Result{
-					Commands:  []event.Command{event.Send(state.Set(percent, float64(value)))},
-					Fragments: []event.Fragment{event.Replace(controlsID, controls(value))},
-				}, nil
-			},
-			event.WithRegions(controlsID),
-		)
-		if err != nil {
-			return nil, err
-		}
-		mux.Handle(click.Path(), app.EventHandler(click))
-		actions[value] = click.Binding()
-	}
-	// 只更新按钮区域，让进度条和进度环在原节点上过渡。
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Gap: "small", Align: "start"},
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "small", Align: "start"},
 		progress.New(progress.Props{Bind: state.Bind(percent)}),
 		progress.New(progress.Props{Type: progress.Circle, Bind: state.Bind(percent)}),
-		antgo.Region(controlsID, controls(0)),
-	), nil
+		space.Compact(space.CompactProps{}, adjust("−", -10, 0), adjust("+", 10, 100)),
+	)
 }
 
 // Demo: style-class

@@ -21,6 +21,7 @@ func clone[T any](p Props[T]) Props[T] {
 	p.DefaultValue = cloneOption(p.DefaultValue)
 	p.Attrs = maps.Clone(p.Attrs)
 	p.Events = slices.Clone(p.Events)
+	p.HandleDisabledWhen = slices.Clone(p.HandleDisabledWhen)
 	p.Style = maps.Clone(p.Style)
 	p.ClassNames = maps.Clone(p.ClassNames)
 	p.Styles = semantic.Clone(semantic.Slots{Styles: p.Styles}).Styles

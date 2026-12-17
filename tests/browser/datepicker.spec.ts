@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { alignAuditViewport } from "./fixtures/component-audit";
 import {
   createDatePickerAudit,
@@ -270,4 +271,25 @@ test("DatePicker Form date normalization, typed submit, Region draft and portal 
   } finally {
     await closeOracle(oracle, run);
   }
+});
+
+test("Showcase date-picker resizes each field without remounting", async ({ page }) => {
+  const healthy = await openComponent(
+    page,
+    "/components/date-picker?example=date-picker-demo-size",
+  );
+  const stage = page.locator(".demo-stage");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const input = await stage.locator("input:visible").first().elementHandle();
+  await stage.getByText("large", { exact: true }).click();
+  await expect(stage.locator(".ant-picker-large")).toHaveCount(4);
+  await stage.getByText("small", { exact: true }).click();
+  await expect(stage.locator(".ant-picker-small")).toHaveCount(4);
+  await expect(stage.locator(".ant-picker-large")).toHaveCount(0);
+  expect(await input?.evaluate((n) => n.isConnected)).toBe(true);
+  expect(posts).toEqual([]);
+  await healthy();
 });

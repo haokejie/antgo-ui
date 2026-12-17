@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { sliderNativeFactory } from "./fixtures/slider-native";
 
 type Profile = "interaction" | "range" | "model";
@@ -803,4 +804,47 @@ test("Slider vertical RTL Provider Bind Region preserves value mark draft focus 
     await expect(side.locator("#slider-model")).toHaveCount(0);
   }
   await healthy(page, oracle, run);
+});
+
+test("Showcase Slider displays each change and the committed value locally", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/slider?example=slider-demo-event");
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const stage = page.locator(".demo-stage");
+  const field = stage.getByRole("slider").first();
+  await field.press("ArrowRight");
+  await expect(stage).toContainText("onChange: 31");
+  await expect(stage).toContainText("onChangeComplete: 31");
+  await stage.getByRole("slider").nth(1).press("ArrowRight");
+  await expect(stage).toContainText("onChangeComplete: [30 50]");
+  expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("Showcase Slider changes individual disabled handles without resetting the range", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/slider?example=slider-demo-disabled-handle",
+  );
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const sliders = page.locator("#slider-handles-field").getByRole("slider");
+  const checks = page.locator(".demo-stage").getByRole("checkbox");
+  const first = sliders.first();
+  await first.press("ArrowRight");
+  await expect(first).toHaveAttribute("aria-valuenow", "21");
+  await checks.first().check();
+  await expect(first).toHaveAttribute("aria-disabled", "true");
+  await expect(sliders.nth(1)).toHaveAttribute("aria-disabled", "false");
+  await checks.first().uncheck();
+  await expect(first).toHaveAttribute("aria-disabled", "false");
+  await expect(first).toHaveAttribute("aria-valuenow", "21");
+  expect(posts).toEqual([]);
+  await healthy();
 });

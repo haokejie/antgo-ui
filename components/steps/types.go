@@ -104,8 +104,10 @@ type Props struct {
 	Offset         float64
 	Percent        option.Value[float64]
 	MaxCount       option.Value[float64]
-	Status         Status
-	IconRender     IconRender
+	// BindItemCount uses the first n Items, where n is an integer in [0,len(Items)].
+	BindItemCount state.Binding[float64]
+	Status        Status
+	IconRender    IconRender
 	// ProgressDot accepts nil, bool, or ProgressDotRender.
 	ProgressDot     any
 	OnChange        event.Binding[float64]

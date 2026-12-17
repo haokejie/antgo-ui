@@ -1,15 +1,12 @@
 package notificationdemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/notification"
 	"github.com/haokejie/antgo-ui/components/slider"
-	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/components/switcher"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
@@ -17,8 +14,8 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/theme"
-	"net/http"
 	"time"
 )
 
@@ -120,17 +117,12 @@ func CustomIcon() templ.Component {
 }
 
 // Demo: update
-func Update(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Update() templ.Component {
 	k := key.String("notification-updatable")
-	return sequence(
-		mux,
-		app,
-		"notification-update-example",
-		"Open the notification box",
-		2*time.Second,
+	return button.New(button.Props{Type: button.Primary, OnClick: event.Do[button.Click](
 		notification.Open(notification.Args{Key: k, Title: content.Text("Notification Title"), Description: content.Text("description.")}),
-		notification.Open(notification.Args{Key: k, Title: content.Text("New Title"), Description: content.Text("New description.")}),
-	)
+		event.After(2*time.Second, notification.Open(notification.Args{Key: k, Title: content.Text("New Title"), Description: content.Text("New description.")})),
+	)}, antgo.Text("Open the notification box"))
 }
 
 // Demo: show-with-progress
@@ -204,79 +196,15 @@ func StyleClass() templ.Component {
 }
 
 // Demo: stack
-func Stack(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	type options struct {
-		Enabled   bool    `json:"enabled"`
-		Threshold float64 `json:"threshold"`
-	}
-	const id = "notification-stack-controls"
-	initial := options{Enabled: true, Threshold: 3}
-	preview := func(v options) templ.Component {
-		var stack any = false
-		if v.Enabled {
-			stack = notification.StackConfig{Threshold: option.Some(v.Threshold)}
-		}
-		ref := notification.NewRef("demo-notification-stack")
-		return antgo.Group(
-			notification.NewHolder(notification.HolderProps{Ref: ref, Stack: stack, Duration: option.Some[any](0)}),
-			flex.New(
-				flex.Props{Gap: "small"},
-				trigger(
-					"Show Notification",
-					ref.Info(notification.Args{Title: content.Text("Notification Title"), Description: content.Text(description)}),
-				),
-				trigger("Destroy all", ref.Destroy()),
-			),
-		)
-	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
+func Stack() templ.Component {
+	ref := notification.NewRef("demo-notification-stack")
+	enabled := state.Bind(state.New("notification-stack-enabled", true))
+	threshold := state.Bind(state.New("notification-stack-threshold", 3.0))
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"},
+		notification.NewHolder(notification.HolderProps{Ref: ref, BindStack: enabled, BindThreshold: threshold, Duration: option.Some[any](0)}),
+		flex.New(flex.Props{Gap: "small", Align: "center"}, antgo.Text("Stack"), switcher.New(switcher.Props{Bind: enabled, Attrs: templ.Attributes{"aria-label": "Stack"}})),
+		antgo.Text("Threshold"),
+		slider.New(slider.Props[float64]{Bind: threshold, Min: option.Some(1.0), Max: option.Some(10.0), AriaLabelForHandle: "Threshold"}),
+		flex.New(flex.Props{Gap: "small", Wrap: true}, trigger("Show Notification", ref.Info(notification.Args{Title: content.Text("Notification Title"), Description: content.Text(description)})), trigger("Destroy all", ref.Destroy())),
 	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(form.ItemProps{Name: form.Path("enabled"), Label: "Stack"}, switcher.New(switcher.Props{})),
-			form.Item(
-				form.ItemProps{Name: form.Path("threshold"), Label: "Threshold"},
-				slider.New(slider.Props[float64]{Min: option.Some(1.0), Max: option.Some(10.0)}),
-			),
-		),
-		antgo.Region(id, preview(initial)),
-	), nil
-}
-
-func sequence(mux *http.ServeMux, app *antgo.App, id, label string, delay time.Duration, first, last event.Action) (templ.Component, error) {
-	start, err := event.NewEndpoint[button.Click](
-		"/actions/showcase/"+id,
-		func(context.Context, button.Click) (event.Result, error) {
-			timer := statistic.Timer(statistic.TimerProps{
-				Props:    statistic.Props{Value: time.Now().Add(delay).UnixMilli(), Style: semantic.Style{"display": "none"}},
-				Type:     statistic.CountDown,
-				OnFinish: event.Do[struct{}](last),
-			})
-			return event.Result{Commands: []event.Command{event.Send(first)}, Fragments: []event.Fragment{event.Replace(id, timer)}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(start.Path(), app.EventHandler(start))
-	return antgo.Group(button.New(button.Props{Type: button.Primary, OnClick: start.Binding()}, antgo.Text(label)), antgo.Region(id)), nil
 }

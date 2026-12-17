@@ -25,6 +25,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 // Ref describes the imperative updatePosition handle. It does not return a DOM
@@ -47,6 +48,7 @@ type Props struct {
 	Attrs                           templ.Attributes
 	Style                           semantic.Style
 	OffsetTop, OffsetBottom         option.Value[float64]
+	BindOffsetTop, BindOffsetBottom state.Binding[float64]
 	Target                          container.Ref
 	OnChange                        event.Binding[Change]
 	Events                          event.DOMEvents
@@ -141,11 +143,31 @@ func New(props Props, children ...templ.Component) templ.Component {
 			}
 		}
 		descriptor := protocol.AffixConfig{Target: target, HashClass: hash, RootClass: p.RootClass, ZeroRuntime: zero, Semantics: styles}
-		if n, ok := p.OffsetTop.Get(); ok {
-			descriptor.OffsetTop = &n
+		offset := func(value option.Value[float64], bind state.Binding[float64]) (*float64, *protocol.ValueBinding, error) {
+			if !value.IsSet() && !bind.IsSet() {
+				return nil, nil, nil
+			}
+			n, _, b, err := control.Resolve(control.WithoutField(ctx), value, option.Value[float64]{}, bind, 0)
+			if err != nil {
+				return nil, nil, err
+			}
+			if b != nil {
+				if err = control.ValidateNumberBinding(ctx, b, "affix"); err != nil {
+					return nil, nil, err
+				}
+			}
+			if math.Abs(n) > 9007199254740991 {
+				return nil, nil, fmt.Errorf("affix: offset must be finite and safe")
+			}
+			return &n, b, nil
 		}
-		if n, ok := p.OffsetBottom.Get(); ok {
-			descriptor.OffsetBottom = &n
+		descriptor.OffsetTop, descriptor.OffsetTopBinding, err = offset(p.OffsetTop, p.BindOffsetTop)
+		if err != nil {
+			return err
+		}
+		descriptor.OffsetBottom, descriptor.OffsetBottomBinding, err = offset(p.OffsetBottom, p.BindOffsetBottom)
+		if err != nil {
+			return err
 		}
 		descriptor.OnChange, err = control.Event(ctx, p.OnChange)
 		if err != nil {
@@ -168,7 +190,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 			scrollTarget = settings.TargetContainer
 		}
 		track := scrollTarget != container.None() && p.Class == "" && p.RootClass == "" &&
-			len(providerStyle) == 0 && len(p.Style) == 0 && !(p.OffsetTop.IsSet() && p.OffsetBottom.IsSet())
+			len(providerStyle) == 0 && len(p.Style) == 0 && !(descriptor.OffsetTop != nil && descriptor.OffsetBottom != nil)
 		return template(view{Props: p, ID: id, Theme: themeID, Prefix: prefix, StateKey: render.StateKey(p.ID, p.Key), Config: string(encoded), Content: render.Group(merged...), Track: track}).Render(ctx, w)
 	})
 }

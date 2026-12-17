@@ -1,7 +1,6 @@
 package emptydemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -17,10 +16,8 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
-	"github.com/haokejie/antgo-ui/event"
-	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 // Demo: basic
@@ -54,15 +51,15 @@ func Customize() templ.Component {
 }
 
 // Demo: config-provider
-func ConfigProvider(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func ConfigProvider() templ.Component {
 	type record struct {
 		Name string `json:"name"`
 		Age  int    `json:"age"`
 	}
 	const id = "empty-provider-preview"
-	render := func(e switcher.Change) templ.Component {
+	render := func(checked bool) templ.Component {
 		p := config.Props{}
-		if e.Checked {
+		if checked {
 			p.RenderEmpty = map[string]content.Node{"*": content.Text("☺ Data Not Found")}
 		}
 		width := semantic.Style{"width": "200px", "max-width": "100%"}
@@ -82,20 +79,17 @@ func ConfigProvider(mux *http.ServeMux, app *antgo.App) (templ.Component, error)
 			),
 		)
 	}
-	change, err := update(mux, app, id, render)
-	if err != nil {
-		return nil, err
-	}
+	enabled := state.New(id, true)
 	return antgo.Group(
 		switcher.New(switcher.Props{
-			DefaultChecked:    option.Some(true),
-			OnChange:          change,
+
+			Bind:              state.Bind(enabled),
 			CheckedChildren:   antgo.Text("customize"),
 			UncheckedChildren: antgo.Text("default"),
 		}),
 		divider.New(divider.Props{}),
-		antgo.Region(id, render(switcher.Change{Checked: true})),
-	), nil
+		antgo.ShowWhen(state.Truth(enabled), render(true)), antgo.ShowWhen(state.Not(enabled), render(false)),
+	)
 }
 
 // Demo: style-class
@@ -127,21 +121,6 @@ func StyleClass() templ.Component {
 // Demo: description
 func Description() templ.Component {
 	return empty.New(empty.Props{Description: content.Bool(false)})
-}
-
-func update[T any](mux *http.ServeMux, app *antgo.App, id string, render func(T) templ.Component) (event.Binding[T], error) {
-	change, err := event.NewEndpoint[T](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e T) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[T]{}, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return change.Binding(), nil
 }
 
 func stack(items ...templ.Component) templ.Component {

@@ -25,6 +25,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"io"
 	"maps"
 	"strings"
@@ -93,6 +94,10 @@ type Props struct {
 	Events                          event.DOMEvents
 	// Value accepts a string or []string. An empty string omits the element; an empty list encodes an empty payload.
 	Value                any
+	Bind                 state.Binding[string]
+	BindSize             state.Binding[float64]
+	BindErrorLevel       state.Binding[string]
+	IconSizeRatio        option.Value[float64]
 	Type                 Type
 	Size, MarginSize     option.Value[float64]
 	Icon                 string
@@ -137,6 +142,10 @@ func New(props Props, _ ...templ.Component) templ.Component {
 	frozen := cloneProps(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		p := cloneProps(frozen)
+		var wire protocol.QRCodeConfig
+		if err := resolveBindings(ctx, &p, &wire); err != nil {
+			return err
+		}
 		value, present, err := validate(p)
 		if err != nil {
 			return err
@@ -174,6 +183,10 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		p.BgColor = option.Some(p.BgColor.Or("transparent"))
 		p.Size = option.Some(p.Size.Or(160))
 		p.Bordered = option.Some(p.Bordered.Or(true))
+		bound := p.Bind.IsSet() || p.BindSize.IsSet() || p.BindErrorLevel.IsSet()
+		if bound && (p.ResolveSemantic != nil || defaults.Resolve.IsSet()) {
+			return fmt.Errorf("qrcode: local bindings cannot execute Go semantic callbacks")
+		}
 		semanticProps := cloneProps(p)
 		state, err := semanticState(ctx, p, semanticProps, defaults)
 		if err != nil {
@@ -191,13 +204,13 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		scope.Require("qrcode")
 		strict := settings.Warning == nil || settings.Warning.Strict.Or(true)
 		warnings := []protocol.DevWarning{}
-		if !present {
+		if !present && !p.Bind.IsSet() {
 			warnings = append(warnings, devwarning.Add(ctx, "QRCode", "usage", "need to receive `value` props", strict)...)
 		}
 		if p.Icon != "" && p.ErrorLevel == L {
 			warnings = append(warnings, devwarning.Add(ctx, "QRCode", "usage", "ErrorLevel `L` is not recommended to be used with `icon`, for scanning result would be affected by low level.", strict)...)
 		}
-		if !present {
+		if !present && !p.Bind.IsSet() {
 			return nil
 		}
 		if p.Ref.ID() != "" {
@@ -245,7 +258,10 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		wire := protocol.QRCodeConfig{Input: input, Type: string(p.Type), Status: string(p.Status), Icon: p.Icon, Color: text(p.Color), BgColor: p.BgColor.Or("transparent"), Semantics: []protocol.SemanticState{state}, HashClass: hash, ZeroRuntime: zero, Events: events, Warnings: warnings, OnRefresh: refresh}
+		wire.Input, wire.Type, wire.Status = input, string(p.Type), string(p.Status)
+		wire.Icon, wire.Color, wire.BgColor = p.Icon, text(p.Color), p.BgColor.Or("transparent")
+		wire.Semantics, wire.HashClass, wire.ZeroRuntime = []protocol.SemanticState{state}, hash, zero
+		wire.Events, wire.Warnings, wire.OnRefresh = events, warnings, refresh
 		encoded, err := protocol.Marshal("QRCodeConfig", wire)
 		if err != nil {
 			return err
@@ -256,6 +272,9 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		}
 		if attrs == nil {
 			attrs = templ.Attributes{}
+		}
+		if !present && p.Bind.IsSet() {
+			attrs["hidden"] = true
 		}
 		codeAttrs := templ.Attributes{"role": "img"}
 		for name, value := range attrs {
@@ -344,4 +363,69 @@ func rawValue(value any) (json.RawMessage, bool, error) {
 	default:
 		return nil, false, fmt.Errorf("qrcode: Value requires string or []string")
 	}
+}
+
+func source[T any](ctx context.Context, b state.Binding[T]) (*protocol.ValueBinding, T, error) {
+	raw, value, err := b.Source(ctx)
+	if err != nil {
+		return nil, value, err
+	}
+	binding, err := protocol.Decode[protocol.ValueBinding]("ValueBinding", raw)
+	if err != nil {
+		return nil, value, err
+	}
+	switch any(value).(type) {
+	case float64:
+		err = control.ValidateNumberBinding(ctx, &binding, "qrcode")
+	case string:
+		err = control.ValidateStringBinding(ctx, &binding, "qrcode")
+	}
+	return &binding, value, err
+}
+func resolveBindings(ctx context.Context, p *Props, wire *protocol.QRCodeConfig) error {
+	if p.Bind.IsSet() {
+		if p.Value != nil {
+			return fmt.Errorf("qrcode: Value and Bind are mutually exclusive")
+		}
+		b, value, err := source(ctx, p.Bind)
+		if err != nil {
+			return err
+		}
+		wire.Binding, p.Value = b, value
+	}
+	if p.BindSize.IsSet() {
+		if p.Size.IsSet() {
+			return fmt.Errorf("qrcode: Size and BindSize are mutually exclusive")
+		}
+		b, size, err := source(ctx, p.BindSize)
+		if err != nil {
+			return err
+		}
+		if !finite(size) || size <= 0 {
+			return fmt.Errorf("qrcode: bound size requires a positive finite number")
+		}
+		wire.SizeBinding, p.Size = b, option.Some(size)
+	}
+	if p.BindErrorLevel.IsSet() {
+		if p.ErrorLevel != "" {
+			return fmt.Errorf("qrcode: ErrorLevel and BindErrorLevel are mutually exclusive")
+		}
+		b, level, err := source(ctx, p.BindErrorLevel)
+		if err != nil {
+			return err
+		}
+		if level == "" {
+			return fmt.Errorf("qrcode: bound error level must be L, M, Q or H")
+		}
+		wire.LevelBinding, p.ErrorLevel = b, ErrorLevel(level)
+	}
+	if p.IconSizeRatio.IsSet() {
+		ratio, ok := p.IconSizeRatio.Get()
+		if !ok || !finite(ratio) || ratio <= 0 || ratio > 1 || p.IconSize != nil {
+			return fmt.Errorf("qrcode: IconSizeRatio requires a value in (0,1] and conflicts with IconSize")
+		}
+		wire.IconRatio = &ratio
+		p.IconSize = ratio * p.Size.Or(160)
+	}
+	return nil
 }

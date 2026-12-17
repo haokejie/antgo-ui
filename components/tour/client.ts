@@ -12,6 +12,7 @@ import {
   lifecycle,
   type Mount,
 } from "../../internal/browser/runtime/lifecycle";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 import { registerButtonParent } from "../../internal/browser/shared/button-parent";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
@@ -58,8 +59,14 @@ type Group = {
   disposed: boolean;
 };
 const initialCSS = "/* Tour geometry */";
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+function readGap(c: ReturnType<typeof read>["c"], context: ComponentContext) {
+  const v = c.gap;
+  if (v.radiusBinding) v.radius = readNumberBinding(context.models, v.radiusBinding);
+  if (v.offsetXBinding) v.offsetX = readNumberBinding(context.models, v.offsetXBinding);
+  if (v.offsetYBinding) v.offsetY = readNumberBinding(context.models, v.offsetYBinding);
+}
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  readGap(read(root).c, context);
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
@@ -395,6 +402,7 @@ export const mount: Mount = (root, context) =>
           if (s.scroll.boolean !== undefined) actual.scrollIntoView(s.scroll.boolean);
           else actual.scrollIntoView(s.scroll as ScrollIntoViewOptions);
         }
+        readGap(c, context);
         pos = gap(
           position(
             actual.getBoundingClientRect(),

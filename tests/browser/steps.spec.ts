@@ -529,7 +529,12 @@ test("Showcase Steps animates navigation and recenters when the step count chang
   page,
 }) => {
   const healthy = await openComponent(page, "/components/steps?example=steps-demo-max-count");
-  const steps = page.locator("#steps-count [data-antgo-component=steps]");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const steps = page.locator("#steps-count[data-antgo-component=steps]");
+  const original = await steps.elementHandle();
   const active = steps.locator(".ant-steps-item-process .ant-steps-item-title");
   await expect(active).toHaveText("Step 4");
   const motion = await steps.evaluateHandle((node) => {
@@ -554,5 +559,11 @@ test("Showcase Steps animates navigation and recenters when the step count chang
   await expect(active).toHaveText("Step 3");
   await page.getByRole("button", { name: "Previous", exact: true }).click();
   await expect(active).toHaveText("Step 2");
+  await page.getByRole("button", { name: "Previous", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Previous", exact: true })).toBeDisabled();
+  await expect(steps.locator(".ant-steps-item")).toHaveCount(5);
+  await expect(steps).not.toHaveClass(/ant-steps-max-count/);
+  expect(await original?.evaluate((node) => node.isConnected)).toBe(true);
+  expect(posts).toEqual([]);
   await healthy();
 });

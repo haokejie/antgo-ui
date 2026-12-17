@@ -728,6 +728,11 @@ test("Showcase Carousel rotates the track while retaining the current slide", as
   const healthy = await openComponent(page, "/components/carousel?example=carousel-demo-placement");
   const sample = page.locator("#carousel-demo-placement .demo-stage");
   const current = sample.locator(".slick-current");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") requests.push(request.url());
+  });
+  const track = await sample.locator(".slick-track").elementHandle();
   const axis = () =>
     sample.locator(".slick-track").evaluate((node) => {
       const { e, f } = new DOMMatrixReadOnly(getComputedStyle(node).transform);
@@ -738,9 +743,13 @@ test("Showcase Carousel rotates the track while retaining the current slide", as
   await waitForTransitions(page, [".slick-track"]);
   await sample.getByText("Start", { exact: true }).click();
   await expect.poll(axis).toEqual([false, true]);
+  await expect(sample.locator(".slick-dots-start")).toBeVisible();
   await expect(current).toHaveText("3");
   await sample.getByText("Bottom", { exact: true }).click();
   await expect.poll(axis).toEqual([true, false]);
+  await expect(sample.locator(".slick-dots-bottom")).toBeVisible();
+  expect(await track.evaluate((element) => element.isConnected)).toBe(true);
+  expect(requests).toEqual([]);
   await expect(current).toHaveText("3");
   await healthy();
 });

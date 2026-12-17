@@ -25,7 +25,7 @@
     {
       "Key": "custom",
       "Title": "自定义配置",
-      "Description": "通过自定义参数配置预览水印效果。"
+      "Description": "将控件和水印绑定到同一份本地状态。拖动滑块时实时重绘，无需请求服务器。"
     },
     {
       "Key": "portal",
@@ -34,6 +34,16 @@
     }
   ],
   "Fields": {
+    "Props.Bind": "将水印参数绑定到浏览器本地状态。每个参数可单独绑定，与对应的静态值互斥。",
+    "Bindings.Content": "绑定单行水印文字。",
+    "Bindings.Color": "绑定 ColorPicker 的颜色，使用其 RGB 值和透明度。",
+    "Bindings.FontSize": "绑定字号，单位为像素。",
+    "Bindings.Rotate": "绑定旋转角度，单位为度。",
+    "Bindings.ZIndex": "绑定水印层级。",
+    "Bindings.GapX": "绑定水平间距。值为 nil 时使用 100。",
+    "Bindings.GapY": "绑定垂直间距。值为 nil 时使用 100。",
+    "Bindings.OffsetLeft": "绑定左偏移量。值为 nil 时取当前水平间距的一半。",
+    "Bindings.OffsetTop": "绑定上偏移量。值为 nil 时取当前垂直间距的一半。",
     "FontSize": "字体大小。",
     "FontWeight": "字体粗细。",
     "FontStyle": "字体样式。",

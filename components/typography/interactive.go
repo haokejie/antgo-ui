@@ -151,6 +151,17 @@ func (v *prepared) prepareInteractive(ctx context.Context) error {
 	if v.ellipsis != nil {
 		q := v.ellipsis
 		rows := q.Rows.Or(1)
+		var rowsBinding *protocol.ValueBinding
+		if q.RowsBind.IsSet() {
+			var err error
+			rows, _, rowsBinding, err = control.Resolve(control.WithoutField(ctx), q.Rows, option.Value[float64]{}, q.RowsBind, 1)
+			if err != nil {
+				return err
+			}
+			if err = control.ValidateNumberBinding(ctx, rowsBinding, "typography"); err != nil {
+				return err
+			}
+		}
 		if q.Rows.IsNull() {
 			rows = 0
 		}
@@ -253,6 +264,9 @@ func (v *prepared) prepareInteractive(ctx context.Context) error {
 			symbols = append(symbols, e[0])
 		}
 		wire := map[string]any{"rows": rows, "expandable": expandable, "expanded": expanded, "controlled": controlled, "tooltip": v.ellipsisTitle.Truthy(), "tooltipTitle": title[0], "symbols": symbols}
+		if rowsBinding != nil {
+			wire["rowsBinding"] = rowsBinding
+		}
 		if binding != nil {
 			wire["binding"] = binding
 		}

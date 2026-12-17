@@ -1,47 +1,38 @@
 package qrcodedemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
 	"github.com/haokejie/antgo-ui/components/input"
-	"github.com/haokejie/antgo-ui/components/inputnumber"
 	"github.com/haokejie/antgo-ui/components/popover"
 	"github.com/haokejie/antgo-ui/components/qrcode"
 	"github.com/haokejie/antgo-ui/components/segmented"
+	"github.com/haokejie/antgo-ui/components/space"
 	"github.com/haokejie/antgo-ui/components/spin"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 const target = "https://ant.design/"
 const icon = "/static/docs/samples/avatar.svg"
 
 // Demo: base
-func Base(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "qrcode-text"
-	code := func(e input.Change) templ.Component {
-		value := e.Value
-		if value == "" {
-			value = "-"
-		}
-		return qrcode.New(qrcode.Props{Value: value})
-	}
-	change, err := update(mux, app, id, code)
-	if err != nil {
-		return nil, err
-	}
-	return flex.New(
-		flex.Props{Orientation: flex.Vertical, Align: "center", Gap: 8},
-		antgo.Region(id, code(input.Change{Value: target})),
-		input.New(input.Props{DefaultValue: option.Some(target), MaxLength: option.Some(60), Placeholder: "-", OnChange: change}),
-	), nil
+func Base() templ.Component {
+	text := state.New("qrcode-text", target)
+	value := expr.Get(expr.Values(), expr.Literal("value"))
+	encoded := expr.If(expr.Call("equal", value, expr.Literal("")), expr.Literal("-"), value)
+	return flex.New(flex.Props{Orientation: flex.Vertical, Align: "center", Gap: 8},
+		qrcode.New(qrcode.Props{Bind: state.Bind(text)}),
+		input.New(input.Props{DefaultValue: option.Some(target), MaxLength: option.Some(60), Placeholder: "-",
+			OnChange: event.Do[input.Change](state.Update(text, encoded))}),
+	)
 }
 
 // Demo: icon
@@ -49,27 +40,26 @@ func Icon() templ.Component {
 	return qrcode.New(qrcode.Props{Value: target, Icon: icon, ErrorLevel: qrcode.H})
 }
 
-func states(mux *http.ServeMux, app *antgo.App, id string, render func(qrcode.StatusRenderInfo) content.Node) (templ.Component, error) {
-	refresh, err := update(mux, app, id, func(qrcode.Refresh) templ.Component { return qrcode.New(qrcode.Props{Value: target}) })
-	if err != nil {
-		return nil, err
-	}
+func states(id string, render func(qrcode.StatusRenderInfo) content.Node) templ.Component {
+	refreshed := state.New(id, false)
 	example := func(status qrcode.Status) templ.Component {
-		return qrcode.New(qrcode.Props{Value: target, Status: status, OnRefresh: refresh, StatusRender: render})
+		return qrcode.New(qrcode.Props{Value: target, Status: status, StatusRender: render, OnRefresh: event.Do[qrcode.Refresh](state.Set(refreshed, true))})
 	}
-	return row(example(qrcode.Loading), antgo.Region(id, example(qrcode.Expired)), example(qrcode.Scanned)), nil
+	return row(example(qrcode.Loading),
+		antgo.ShowWhen(state.Not(refreshed), example(qrcode.Expired)),
+		antgo.ShowWhen(state.Truth(refreshed), example(qrcode.Active)),
+		example(qrcode.Scanned),
+	)
 }
 
 // Demo: status
-func Status(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return states(mux, app, "qr-status", nil)
+func Status() templ.Component {
+	return states("qr-status", nil)
 }
 
 // Demo: customStatusRender
-func CustomStatusRender(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func CustomStatusRender() templ.Component {
 	return states(
-		mux,
-		app,
 		"qr-custom-status",
 		func(info qrcode.StatusRenderInfo) content.Node {
 			switch info.Status {
@@ -97,37 +87,23 @@ func Type() templ.Component {
 }
 
 // Demo: customSize
-func CustomSize(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "qrcode-size"
-	render := func(size float64) templ.Component {
-		return qrcode.New(qrcode.Props{Size: option.Some(size), Value: target, IconSize: size / 4, Icon: icon})
-	}
-	change, err := update(
-		mux,
-		app,
-		id,
-		func(e inputnumber.Change[*float64]) templ.Component {
-			if e.Value == nil {
-				return templ.NopComponent
-			}
-			return render(max(48, min(300, *e.Value)))
-		},
-	)
-	if err != nil {
-		return nil, err
+func CustomSize() templ.Component {
+	size := state.New("qrcode-size", 160.0)
+	adjust := func(label string, delta, limit float64, comparison string) templ.Component {
+		next := expr.Call("add", expr.Value(), expr.Literal(delta))
+		limited := expr.If(expr.Call(comparison, next, expr.Literal(limit)), expr.Literal(limit), next)
+		return button.New(button.Props{
+			DisabledWhen: state.Is(size, limit),
+			OnClick:      event.Do[button.Click](state.Update(size, limited)),
+		}, antgo.Text(label))
 	}
 	return stack(
-		inputnumber.New(inputnumber.Props[*float64]{
-			DefaultValue: option.Some(new(160.0)),
-			Mode:         inputnumber.Spinner,
-			Min:          48,
-			Max:          300,
-			Step:         10,
-			OnChange:     change,
-			Attrs:        templ.Attributes{"aria-label": "QR Code size"},
+		space.Compact(space.CompactProps{}, adjust("− Smaller", -10, 48, "less"), adjust("+ Larger", 10, 300, "greater")),
+		qrcode.New(qrcode.Props{
+			Value: target, ErrorLevel: qrcode.H, Icon: icon,
+			BindSize: state.Bind(size), IconSizeRatio: option.Some(0.25),
 		}),
-		antgo.Region(id, render(160)),
-	), nil
+	)
 }
 
 // Demo: customColor
@@ -139,41 +115,30 @@ func CustomColor() templ.Component {
 }
 
 // Demo: download
-func Download(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "qr-download-preview"
-	render := func(kind string) templ.Component {
-		return stack(
-			qrcode.New(qrcode.Props{Type: qrcode.Type(kind), Value: target, BgColor: option.Some("rgba(255,255,255,0.5)")}),
+func Download() templ.Component {
+	kind := state.New("qr-download-format", "canvas")
+	preview := func(format string) templ.Component {
+		return antgo.ShowWhen(state.Is(kind, format), stack(
+			qrcode.New(qrcode.Props{Type: qrcode.Type(format), Value: target, BgColor: option.Some("rgba(255,255,255,0.5)")}),
 			button.New(button.Props{Type: button.Primary, Class: "qr-download-button"}, antgo.Text("Download")),
-		)
-	}
-	change, err := update(mux, app, id, render)
-	if err != nil {
-		return nil, err
+		))
 	}
 	return stack(
-		segmented.New(segmented.Props[string]{Options: segmented.Values("canvas", "svg"), OnChange: change}),
-		antgo.Region(id, render("canvas")),
-	), nil
+		segmented.New(segmented.Props[string]{Options: segmented.Values("canvas", "svg"), Bind: state.Bind(kind)}),
+		preview("canvas"), preview("svg"),
+	)
 }
 
 // Demo: errorlevel
-func Errorlevel(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "qrcode-error-level"
-	render := func(level string) templ.Component {
-		return qrcode.New(qrcode.Props{
-			Value:      "https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg",
-			ErrorLevel: qrcode.ErrorLevel(level),
-		})
-	}
-	change, err := update(mux, app, id, render)
-	if err != nil {
-		return nil, err
-	}
+func Errorlevel() templ.Component {
+	level := state.Bind(state.New("qrcode-error-level", "L"))
 	return flex.New(flex.Props{Orientation: flex.Vertical, Align: "start", Gap: 16},
-		antgo.Region(id, render("L")),
-		segmented.New(segmented.Props[string]{Options: segmented.Values("L", "M", "Q", "H"), OnChange: change}),
-	), nil
+		qrcode.New(qrcode.Props{
+			Value:          "https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg",
+			BindErrorLevel: level,
+		}),
+		segmented.New(segmented.Props[string]{Options: segmented.Values("L", "M", "Q", "H"), Bind: level}),
+	)
 }
 
 // Demo: Popover
@@ -199,21 +164,6 @@ func StyleClass() templ.Component {
 		qrcode.New(qrcode.Props{Value: target, Styles: border("#1890ff", "rgba(24,144,255,0.1)")}),
 		qrcode.New(qrcode.Props{Value: target, Type: qrcode.Canvas, Icon: icon, ResolveSemantic: resolve}),
 	)
-}
-
-func update[T any](mux *http.ServeMux, app *antgo.App, id string, render func(T) templ.Component) (event.Binding[T], error) {
-	change, err := event.NewEndpoint[T](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e T) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[T]{}, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return change.Binding(), nil
 }
 
 func stack(items ...templ.Component) templ.Component {

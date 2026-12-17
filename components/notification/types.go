@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 type Placement string
@@ -76,6 +77,8 @@ type HolderProps struct {
 	GetContainer any
 	// Stack 接受 bool 或 StackConfig；默认启用，threshold 为 3。
 	Stack           any
+	BindStack       state.Binding[bool]
+	BindThreshold   state.Binding[float64]
 	CloseIcon       content.Node
 	Closable        any
 	ClassNames      semantic.ClassNames

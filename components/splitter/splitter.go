@@ -175,6 +175,17 @@ func New(props Props, children ...templ.Component) templ.Component {
 				}
 			}
 			wirePanels[index] = protocol.SplitterPanel{Size: encoded[0], DefaultSize: encoded[1], Min: encoded[2], Max: encoded[3], Resizable: item.Resizable.Or(true), CollapseStart: start, CollapseEnd: end, ShowCollapseIcon: show, DestroyOnHidden: item.DestroyOnHidden.Or(p.DestroyOnHidden)}
+			if item.BindResizable.IsSet() {
+				enabled, _, binding, err := control.Resolve(control.WithoutField(ctx), item.Resizable, option.Value[bool]{}, item.BindResizable, true)
+				if err != nil {
+					return err
+				}
+				if err = control.ValidateBooleanBinding(ctx, binding, "splitter"); err != nil {
+					return err
+				}
+				wirePanels[index].Resizable = enabled
+				wirePanels[index].ResizableBinding = binding
+			}
 		}
 		binding, valueCodec, err := bind(ctx, p, wirePanels)
 		if err != nil {
@@ -281,6 +292,19 @@ func New(props Props, children ...templ.Component) templ.Component {
 			} else {
 				specified = true
 			}
+		}
+		if p.BindReset.IsSet() {
+			if specified || p.Bind.IsSet() {
+				return fmt.Errorf("splitter: BindReset conflicts with Bind or Panel.Size")
+			}
+			_, _, reset, err := control.Resolve(control.WithoutField(ctx), option.Value[bool]{}, option.Value[bool]{}, p.BindReset, false)
+			if err != nil {
+				return err
+			}
+			if err = control.ValidateBooleanBinding(ctx, reset, "splitter"); err != nil {
+				return err
+			}
+			wire.ResetBinding = reset
 		}
 		if specified && unspecified && resize == nil && binding == nil {
 			wire.Warnings = append(wire.Warnings, devwarning.Add(ctx, "Splitter", "usage", "When part of `Splitter.Panel` has `size`, `onResize` is required or change `size` to `defaultSize`.", strict)...)

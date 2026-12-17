@@ -96,6 +96,7 @@ type Props struct {
 	Trigger                                                   []string
 	Placement                                                 Placement
 	Arrow, PointAtCenter, AutoAdjustOverflow                  option.Value[bool]
+	ArrowWhen, PointAtCenterWhen                              state.Condition
 	Overflow                                                  *Overflow
 	Align                                                     Align
 	BuiltinPlacements                                         map[Placement]Align
@@ -492,7 +493,18 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		c := protocol.TooltipConfig{TriggerId: id + "-trigger", ContentId: id + "-content", PopupId: id + "-popup", Open: open, Controlled: controlled, Disabled: p.Disabled.Or(false), HasTitle: hasTitle, Title: titleWire, TitleBinding: titleBinding, Binding: binding, Placement: string(placement), Triggers: trigger, ShowArrow: p.Arrow.Or(defaults.Arrow.Or(true)), PointAtCenter: p.PointAtCenter.Or(defaults.PointAtCenter.Or(false)), EnterDelay: enter * 1000, LeaveDelay: leave * 1000, Destroy: p.DestroyOnHidden.Or(p.DestroyTooltipOnHide.Or(false)), Fresh: p.Fresh.Or(false), ForceRender: p.ForceRender.Or(false), OpenClass: p.OpenClass, RootClass: strings.TrimSpace(p.OverlayClass + " " + p.RootClass + " " + defaults.Class), Rtl: settings.Direction == config.RTL, Prefix: prefix, AntPrefix: settings.PrefixCls, Container: container, Unique: unique, Color: color, Adjust: p.AutoAdjustOverflow.Or(true), Align: align, Placements: builtin, Overflow: overflowWire, MotionName: p.MotionName, Semantics: states, OnChange: onChange, AfterChange: after, Events: events, Warnings: []protocol.DevWarning{}}
+		if p.Arrow.IsSet() && p.ArrowWhen.IsSet() || p.PointAtCenter.IsSet() && p.PointAtCenterWhen.IsSet() {
+			return fmt.Errorf("tooltip: use either a static arrow option or its condition")
+		}
+		arrowWhen, _, err := control.Condition(ctx, p.ArrowWhen)
+		if err != nil {
+			return err
+		}
+		centerWhen, _, err := control.Condition(ctx, p.PointAtCenterWhen)
+		if err != nil {
+			return err
+		}
+		c := protocol.TooltipConfig{ArrowWhen: arrowWhen, PointAtCenterWhen: centerWhen, TriggerId: id + "-trigger", ContentId: id + "-content", PopupId: id + "-popup", Open: open, Controlled: controlled, Disabled: p.Disabled.Or(false), HasTitle: hasTitle, Title: titleWire, TitleBinding: titleBinding, Binding: binding, Placement: string(placement), Triggers: trigger, ShowArrow: p.Arrow.Or(defaults.Arrow.Or(true)), PointAtCenter: p.PointAtCenter.Or(defaults.PointAtCenter.Or(false)), EnterDelay: enter * 1000, LeaveDelay: leave * 1000, Destroy: p.DestroyOnHidden.Or(p.DestroyTooltipOnHide.Or(false)), Fresh: p.Fresh.Or(false), ForceRender: p.ForceRender.Or(false), OpenClass: p.OpenClass, RootClass: strings.TrimSpace(p.OverlayClass + " " + p.RootClass + " " + defaults.Class), Rtl: settings.Direction == config.RTL, Prefix: prefix, AntPrefix: settings.PrefixCls, Container: container, Unique: unique, Color: color, Adjust: p.AutoAdjustOverflow.Or(true), Align: align, Placements: builtin, Overflow: overflowWire, MotionName: p.MotionName, Semantics: states, OnChange: onChange, AfterChange: after, Events: events, Warnings: []protocol.DevWarning{}}
 		if c.ContentSource, err = contents.AsyncContent(ctx, p.ContentSource); err != nil {
 			return err
 		}

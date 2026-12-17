@@ -1,6 +1,7 @@
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { build, expect, type Page, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Dynamic = {
   kind: string;
@@ -597,4 +598,87 @@ test("pinned rc-form confirms normalized callback order, metadata phases, silent
       .filter((e) => e.kind === "fields")
       .map((e) => e.data.changedFields?.map((f) => f.name)),
   ).toEqual([[["rows", 0, "name"]]]);
+});
+
+for (const demo of ["variant", "required-mark"]) {
+  test(`Showcase Form ${demo} keeps edited values without replacing fields or posting`, async ({
+    page,
+  }) => {
+    const healthy = await openComponent(page, `/components/form?example=form-demo-${demo}`);
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST") requests.push(request.url());
+    });
+    const stage = page.locator(".demo-stage");
+    const field = stage.locator("input.ant-input").first();
+    const node = await field.elementHandle();
+    await field.fill("My draft");
+    if (demo === "variant") {
+      await stage.getByText("Filled", { exact: true }).click();
+      await expect(field).toHaveClass(/ant-input-filled/);
+      await stage.getByText("Underlined", { exact: true }).click();
+      await expect(field).toHaveClass(/ant-input-underlined/);
+    } else {
+      await expect(stage.getByText("*", { exact: true })).toBeVisible();
+      await stage.getByText("Optional", { exact: true }).first().click();
+      await expect(stage.getByText("（可选）", { exact: true })).toBeVisible();
+      await stage.getByText("Customize", { exact: true }).click();
+      await expect(stage.getByText("Required", { exact: true })).toBeVisible();
+      await stage.getByText("Hidden", { exact: true }).click();
+      await expect(stage.getByText("Required", { exact: true })).toBeHidden();
+      await expect(stage.getByText("*", { exact: true })).toBeHidden();
+    }
+    await expect(field).toHaveValue("My draft");
+    expect(await node.evaluate((el) => el.isConnected)).toBe(true);
+    expect(requests).toEqual([]);
+    await healthy();
+  });
+}
+
+test("Showcase Form updates the greeting locally while the conditional field is loading", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/form?example=form-demo-control-hooks");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") requests.push(new URL(request.url()).pathname);
+  });
+  const stage = page.locator(".demo-stage");
+  const note = stage.locator("input.ant-input").first();
+  await stage.locator(".ant-select").first().click();
+  await page.locator(".ant-select-item-option").filter({ hasText: "other" }).click();
+  await expect(note).toHaveValue("Hi there!");
+  await expect(stage.getByText("Customize Gender", { exact: true })).toBeVisible();
+  await stage.getByText("Reset", { exact: true }).click();
+  await expect(note).toHaveValue("");
+  await expect(stage.getByText("Customize Gender", { exact: true })).toBeHidden();
+  expect(requests.every((name) => name === "/queries/form-custom-gender")).toBe(true);
+  await healthy();
+});
+
+test("Showcase Form validates InputNumber and displays its own feedback locally", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/form?example=form-demo-without-form-create",
+  );
+  const stage = page.locator(".demo-stage");
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const field = stage.locator("input").first();
+  const feedback = stage.locator("[data-antgo-part=form-feedback]");
+  await expect(field).toHaveValue("11");
+  await field.fill("10");
+  await field.blur();
+  await expect(feedback.locator("[data-antgo-feedback-slot=error]")).toBeVisible();
+  await expect(stage.getByText("The prime between 8 and 12 is 11!")).toBeVisible();
+  await field.fill("11");
+  await field.blur();
+  await expect(feedback.locator("[data-antgo-feedback-slot=success]")).toBeVisible();
+  await expect(stage.getByText("The prime between 8 and 12 is 11!")).toBeHidden();
+  expect(posts).toEqual([]);
+  await healthy();
 });

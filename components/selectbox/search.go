@@ -28,7 +28,7 @@ func resolveSearch[T any](ctx context.Context, p *Props[T], defaults *config.Sel
 	if err != nil {
 		return resolvedSearch{}, err
 	}
-	out := resolvedSearch{enabled: p.combobox || p.Mode != Single || p.OptionsSource != nil, filter: !p.combobox && p.OptionsSource == nil}
+	out := resolvedSearch{enabled: p.combobox || p.Mode != Single || p.OptionsSource != nil || p.OptionsExpr.IsSet(), filter: !p.combobox && p.OptionsSource == nil && !p.OptionsExpr.IsSet()}
 	if spec != nil {
 		out.enabled = spec.Enabled
 	}

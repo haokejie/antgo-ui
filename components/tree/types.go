@@ -39,7 +39,12 @@ type CheckedKeys[K any] struct {
 	Checked     []K `json:"checked"`
 	HalfChecked []K `json:"halfChecked"`
 }
-type LineConfig struct{ ShowLeafIcon any }
+type LineConfig struct {
+	ShowLeafIcon any
+	VisibleWhen  state.Condition
+	// BindLeafIcon switches between file, line and a custom ShowLeafIcon node.
+	BindLeafIcon state.Binding[string]
+}
 type DraggableConfig struct {
 	Icon content.Node
 	// NodeDraggable与AllowDrop只执行同步expr；Value分别为原始node或drag/drop信息。
@@ -152,6 +157,7 @@ type Props[K any] struct {
 	FieldNames                        FieldNames
 	ExpandedKeys, DefaultExpandedKeys option.Value[[]K]
 	BindExpanded                      state.Binding[[]K]
+	BindHighlight                     state.Binding[string]
 	SelectedKeys, DefaultSelectedKeys option.Value[[]K]
 	BindSelected                      state.Binding[[]K]
 	// CheckedKeys支持[]K、CheckedKeys[K]及两者对应的option.Value；nil为未声明。
@@ -168,6 +174,7 @@ type Props[K any] struct {
 	Selectable, DefaultExpandParent         option.Value[bool]
 	DefaultExpandAll, AutoExpandParent      bool
 	ShowIcon, BlockNode                     option.Value[bool]
+	ShowIconWhen                            state.Condition
 	ShowLine                                any
 	Icon, SwitcherIcon, SwitcherLoadingIcon content.Node
 	// TitleRender只依赖不可变数据，每个声明来源执行一次；动态内容可通过Region更新。

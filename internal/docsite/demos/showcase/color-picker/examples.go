@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -64,27 +65,14 @@ func Size() templ.Component {
 }
 
 // Demo: controlled
-func Controlled(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Controlled() templ.Component {
 	value := state.New("color-controlled", color("#1677ff"))
 	preview := state.New("color-preview", color("#1677ff"))
-	change, err := event.NewEndpoint[colorpicker.Change]("/actions/color-change", func(_ context.Context, e colorpicker.Change) (event.Result, error) {
-		return event.Result{Commands: []event.Command{event.Send(state.Set(preview, e.Value))}}, nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	complete, err := event.NewEndpoint[colorpicker.ChangeComplete]("/actions/color-complete", func(_ context.Context, e colorpicker.ChangeComplete) (event.Result, error) {
-		return event.Result{Commands: []event.Command{event.Send(state.Set(value, e.Value))}}, nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(complete.Path(), app.EventHandler(complete))
+	changed := expr.Get(expr.Values(), expr.Literal("value"))
 	return row(
-		colorpicker.New(colorpicker.Props{Bind: state.Bind(value), OnChange: change.Binding()}),
-		colorpicker.New(colorpicker.Props{Bind: state.Bind(preview), OnChangeComplete: complete.Binding()}),
-	), nil
+		colorpicker.New(colorpicker.Props{Bind: state.Bind(value), OnChange: event.Do[colorpicker.Change](state.Update(preview, changed))}),
+		colorpicker.New(colorpicker.Props{Bind: state.Bind(preview), OnChangeComplete: event.Do[colorpicker.ChangeComplete](state.Update(value, changed))}),
+	)
 }
 
 // Demo: line-gradient
@@ -141,21 +129,15 @@ func AllowClear() templ.Component {
 }
 
 // Demo: trigger
-func Trigger(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	trigger := func(e colorpicker.Change) templ.Component {
-		return element.New(
-			"span",
-			element.Props{Style: semantic.Style{"background-color": e.CSS, "color": "#fff", "padding": "7px 15px", "border-radius": "6px"}},
-			antgo.Text("Open"),
-		)
-	}
-	change, err := updateRegion(mux, app, "color-trigger-label", trigger)
-	if err != nil {
-		return nil, err
-	}
-	return colorpicker.New(colorpicker.Props{DefaultValue: option.Some(color("#1677ff")), OnChange: change, RenderTrigger: func(attrs templ.Attributes, _ templ.Component) templ.Component {
-		return element.HTML("button")(attrs, antgo.Region("color-trigger-label", trigger(colorpicker.Change{CSS: "#1677ff"})))
-	}}), nil
+func Trigger() templ.Component {
+	return colorpicker.New(colorpicker.Props{
+		DefaultValue: option.Some(color("#1677ff")),
+		RenderTrigger: func(attrs templ.Attributes, _ templ.Component) templ.Component {
+			attrs["type"] = "button"
+			attrs["class"] = templ.Classes(attrs["class"], "color-demo-open").String()
+			return element.HTML("button")(attrs, antgo.Text("Open"))
+		},
+	})
 }
 
 // Demo: trigger-event
@@ -227,15 +209,4 @@ func column(items ...templ.Component) templ.Component {
 
 func row(items ...templ.Component) templ.Component {
 	return flex.New(flex.Props{Gap: "small", Wrap: true, Align: "center"}, items...)
-}
-
-func updateRegion[E any](mux *http.ServeMux, app *antgo.App, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/"+id, func(_ context.Context, e E) (event.Result, error) {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-	}, event.WithRegions(id))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }

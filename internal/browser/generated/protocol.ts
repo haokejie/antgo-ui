@@ -1,10 +1,28 @@
 // Code generated from internal/schema/protocol.json; DO NOT EDIT.
 import { validate } from '../shared/schema';
-export const VERSION = 152;
+export const VERSION = 153;
 export type JSONValue = null | boolean | number | string | JSONValue[] | { [key: string]: JSONValue };
 export const definitions = {
-  "version": 152,
+  "version": 153,
   "types": {
+    "DelayedActions": {
+      "delay": {
+        "type": "integer"
+      },
+      "commands": {
+        "type": "[]Command"
+      }
+    },
+    "StateViewConfig": {
+      "show": {
+        "type": "Condition",
+        "optional": true
+      },
+      "text": {
+        "type": "ValueBinding",
+        "optional": true
+      }
+    },
     "Transport": {
       "headers": {
         "type": "map:string"
@@ -133,6 +151,8 @@ export const definitions = {
         "type": "string",
         "enum": [
           "model.set",
+          "model.update",
+          "event.after",
           "model.toggle",
           "component.focus",
           "theme.set",
@@ -216,6 +236,10 @@ export const definitions = {
       }
     },
     "ButtonConfig": {
+      "loadingWhen": {
+        "type": "Condition",
+        "optional": true
+      },
       "searchVariants": {
         "type": "[]string",
         "optional": true
@@ -265,6 +289,10 @@ export const definitions = {
       }
     },
     "CheckboxConfig": {
+      "indeterminateWhen": {
+        "type": "Condition",
+        "optional": true
+      },
       "events": { "type": "[]DOMListener", "optional": true },
       "semantics": { "type": "[]SemanticState", "optional": true },
       "disabled": {
@@ -3857,6 +3885,14 @@ export const definitions = {
       "binding": { "type": "Binding" }
     },
     "TooltipConfig": {
+      "arrowWhen": {
+        "type": "Condition",
+        "optional": true
+      },
+      "pointAtCenterWhen": {
+        "type": "Condition",
+        "optional": true
+      },
       "contentSource": { "type": "AsyncContent", "optional": true },
       "triggerId": {
         "type": "string"
@@ -4146,6 +4182,22 @@ export const definitions = {
       }
     },
     "ProgressConfig": {
+      "stepCountBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "stepGapBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "gapDegreeBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "gapPlacementBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "parameters": {
         "type": "ProgressParameters"
       },
@@ -4275,6 +4327,10 @@ export const definitions = {
       }
     },
     "AvatarConfig": {
+      "gapBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "kind": {
         "type": "string",
         "enum": ["avatar", "group"]
@@ -5136,6 +5192,14 @@ export const definitions = {
       }
     },
     "AffixConfig": {
+      "offsetTopBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "offsetBottomBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "target": {
         "type": "ContainerTarget",
         "optional": true
@@ -5173,6 +5237,22 @@ export const definitions = {
       "binding": { "type": "Binding" }
     },
     "SelectBoxConfig": {
+      "sizeBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "placementBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "hideSelected": {
+        "type": "boolean",
+        "optional": true
+      },
+      "optionsExpr": {
+        "type": "Expression",
+        "optional": true
+      },
       "suffixConditions": {
         "type": "[]Expression",
         "optional": true
@@ -5945,6 +6025,10 @@ export const definitions = {
       }
     },
     "StepsConfig": {
+      "itemCountBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "input": {
         "type": "StepPlanInput"
       },
@@ -6135,7 +6219,49 @@ export const definitions = {
         "type": "WatermarkFont"
       }
     },
+    "WatermarkBindings": {
+      "content": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "color": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "fontSize": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "rotate": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "zIndex": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "gapX": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "gapY": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "offsetLeft": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "offsetTop": {
+        "type": "ValueBinding",
+        "optional": true
+      }
+    },
     "WatermarkConfig": {
+      "bindings": {
+        "type": "WatermarkBindings",
+        "optional": true
+      },
       "content": {
         "type": "[]WatermarkText"
       },
@@ -6439,6 +6565,22 @@ export const definitions = {
       }
     },
     "QRCodeConfig": {
+      "binding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "sizeBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "levelBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "iconRatio": {
+        "type": "number",
+        "optional": true
+      },
       "input": {
         "type": "QRCodePlanInput"
       },
@@ -7307,6 +7449,10 @@ export const definitions = {
       }
     },
     "SplitterPanel": {
+      "resizableBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "size": {
         "type": "ComputedValue"
       },
@@ -7337,6 +7483,10 @@ export const definitions = {
       }
     },
     "SplitterConfig": {
+      "resetBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "panels": {
         "type": "[]SplitterPanel"
       },
@@ -8018,6 +8168,10 @@ export const definitions = {
       }
     },
     "SliderConfig": {
+      "handleDisabledWhen": {
+        "type": "[]Condition",
+        "optional": true
+      },
       "ariaDescribedBy": {
         "type": "json",
         "optional": true
@@ -8264,6 +8418,22 @@ export const definitions = {
       }
     },
     "TreeConfig": {
+      "showIconWhen": {
+        "type": "Condition",
+        "optional": true
+      },
+      "showLineWhen": {
+        "type": "Condition",
+        "optional": true
+      },
+      "leafIconBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "highlightBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "rootPrefix": {
         "type": "string"
       },
@@ -8829,6 +8999,10 @@ export const definitions = {
       }
     },
     "TypographyEllipsis": {
+      "rowsBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "rows": {
         "type": "number"
       },
@@ -8962,6 +9136,10 @@ export const definitions = {
       "binding": { "type": "Binding" }
     },
     "ImageConfig": {
+      "scaleStepBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "renderer": { "type": "ImageRenderer", "optional": true },
       "kind": {
         "type": "string",
@@ -9286,6 +9464,14 @@ export const definitions = {
       }
     },
     "NotificationConfig": {
+      "stackBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "thresholdBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "rootPrefix": {
         "type": "string"
       },
@@ -10083,6 +10269,10 @@ export const definitions = {
       }
     },
     "CarouselConfig": {
+      "dotPlacementBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "warnings": { "type": "[]DevWarning", "optional": true },
       "settings": {
         "type": "CarouselSettings"
@@ -10195,6 +10385,18 @@ export const definitions = {
       }
     },
     "TourGap": {
+      "radiusBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "offsetXBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "offsetYBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "offsetX": {
         "type": "number"
       },
@@ -10709,6 +10911,14 @@ export const definitions = {
       }
     },
     "DatePickerConfig": {
+      "sizeBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "placementBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "clockCursors": { "type": "[]boolean", "optional": true },
       "showWeek": { "type": "boolean", "optional": true },
       "previewValue": { "type": "boolean", "optional": true },
@@ -12865,6 +13075,14 @@ export const definitions = {
       }
     },
     "MessageConfig": {
+      "stackBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
+      "thresholdBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "rootPrefix": {
         "type": "string"
       },
@@ -13843,6 +14061,10 @@ export const definitions = {
       }
     },
     "TableFilterControl": {
+      "textBinding": {
+        "type": "ValueBinding",
+        "optional": true
+      },
       "column": {
         "type": "string"
       },
@@ -13870,7 +14092,9 @@ export type AffixConfig = {
 events: (DOMListener)[];
 hashClass: string;
 offsetBottom?: number;
+offsetBottomBinding?: ValueBinding;
 offsetTop?: number;
+offsetTopBinding?: ValueBinding;
 onChange?: Binding;
 rootClass: string;
 semantics: (SemanticState)[];
@@ -13985,6 +14209,7 @@ baseClass: string;
 context?: AvatarContext;
 events: (DOMListener)[];
 gap: number;
+gapBinding?: ValueBinding;
 hasChildren: boolean;
 hasIcon: boolean;
 iconPrefix: string;
@@ -14123,6 +14348,7 @@ disabledWhen?: Condition;
 events: (DOMListener)[];
 href?: string;
 loading: boolean;
+loadingWhen?: Condition;
 onClick?: Binding;
 searchAppearances?: (ButtonSearchAppearance)[];
 searchVariants?: (string)[];
@@ -14242,6 +14468,7 @@ asNavFor?: string;
 callerClass: string;
 dotDuration: boolean;
 dotPlacement: "top" | "bottom" | "start" | "end";
+dotPlacementBinding?: ValueBinding;
 dots: boolean;
 dotsClass: string;
 events: (DOMListener)[];
@@ -14416,6 +14643,7 @@ disabled: boolean;
 disabledWhen?: Condition;
 events?: (DOMListener)[];
 indeterminate: boolean;
+indeterminateWhen?: Condition;
 onChange?: Binding;
 semantics?: (SemanticState)[];
 };
@@ -14554,7 +14782,7 @@ export function parseColorPickerRenderer(value: unknown): ColorPickerRenderer { 
 export type Command = {
 data: JSONValue;
 target: string;
-type: "model.set" | "model.toggle" | "component.focus" | "theme.set" | "theme.token" | "theme.apply" | "model.patch" | "form.reset" | "form.submit" | "form.list" | "form.sync" | "form.fields" | "form.scroll" | "form.focus" | "form.read" | "form.validate" | "form.reset-state" | "form.change" | "form.instance" | "component.blur" | "wave.set" | "tooltip.align" | "config.variant" | "form.variant" | "input.control" | "input.otp-control" | "affix.position" | "pagination.resize" | "select.control" | "tree.scroll" | "notification.open" | "notification.destroy" | "notification.config" | "notification.render" | "transfer.control" | "carousel.control" | "calendar.control" | "datepicker.control" | "listy.scroll" | "message.open" | "message.destroy" | "message.config" | "message.render" | "modal.service.open" | "modal.service.destroy" | "modal.service.render" | "upload.control" | "upload.read" | "upload.render" | "upload.process" | "table.control" | "table.filter" | "table.read";
+type: "model.set" | "model.update" | "event.after" | "model.toggle" | "component.focus" | "theme.set" | "theme.token" | "theme.apply" | "model.patch" | "form.reset" | "form.submit" | "form.list" | "form.sync" | "form.fields" | "form.scroll" | "form.focus" | "form.read" | "form.validate" | "form.reset-state" | "form.change" | "form.instance" | "component.blur" | "wave.set" | "tooltip.align" | "config.variant" | "form.variant" | "input.control" | "input.otp-control" | "affix.position" | "pagination.resize" | "select.control" | "tree.scroll" | "notification.open" | "notification.destroy" | "notification.config" | "notification.render" | "transfer.control" | "carousel.control" | "calendar.control" | "datepicker.control" | "listy.scroll" | "message.open" | "message.destroy" | "message.config" | "message.render" | "modal.service.open" | "modal.service.destroy" | "modal.service.render" | "upload.control" | "upload.read" | "upload.render" | "upload.process" | "table.control" | "table.filter" | "table.read";
 };
 export function parseCommand(value: unknown): Command { validate(definitions.types, "Command", value); return value as Command; }
 export type CompactContext = {
@@ -14918,6 +15146,7 @@ pickerValueBinding?: ValueBinding;
 pickerValueControlled: boolean;
 placeholder: string;
 placement: "bottomLeft" | "bottomRight" | "topLeft" | "topRight";
+placementBinding?: ValueBinding;
 prefixCls: string;
 preserveInvalidOnBlur: boolean;
 presets?: (DatePickerPreset)[];
@@ -14941,6 +15170,7 @@ showNow?: boolean;
 showTime?: DatePickerTimeOptions;
 showWeek?: boolean;
 size: "small" | "middle" | "large" | "";
+sizeBinding?: ValueBinding;
 status: "" | "warning" | "error" | "success" | "validating";
 tags?: (DatePickerTagSource)[];
 time?: DatePickerTimeOptions;
@@ -15062,6 +15292,11 @@ offsetSeconds?: number;
 zone?: string;
 };
 export function parseDateValue(value: unknown): DateValue { validate(definitions.types, "DateValue", value); return value as DateValue; }
+export type DelayedActions = {
+commands: (Command)[];
+delay: number;
+};
+export function parseDelayedActions(value: unknown): DelayedActions { validate(definitions.types, "DelayedActions", value); return value as DelayedActions; }
 export type DescriptionsCell = {
 index: number;
 span: number;
@@ -15759,6 +15994,7 @@ renderer?: ImageRenderer;
 rootPrefix: string;
 rtl: boolean;
 scaleStep: number;
+scaleStepBinding?: ValueBinding;
 semantics: (SemanticState)[];
 src: string;
 valueCodec?: Codec;
@@ -16334,7 +16570,9 @@ rtl: boolean;
 semantics: SemanticState;
 sources: (MessageArgs)[];
 stack: boolean;
+stackBinding?: ValueBinding;
 threshold: number;
+thresholdBinding?: ValueBinding;
 top: ComputedValue;
 transitionName?: string;
 zeroRuntime: boolean;
@@ -16544,7 +16782,9 @@ semantics: SemanticState;
 showProgress: boolean;
 sources: (NotificationArgs)[];
 stack: boolean;
+stackBinding?: ValueBinding;
 threshold: number;
+thresholdBinding?: ValueBinding;
 top?: number;
 zeroRuntime: boolean;
 };
@@ -16736,11 +16976,15 @@ events: (DOMListener)[];
 formatHTML: string;
 formatTemplate?: string;
 formatTitle?: string;
+gapDegreeBinding?: ValueBinding;
+gapPlacementBinding?: ValueBinding;
 gradientId: string;
 iconPrefix: string;
 icons: Record<string,string>;
 parameters: ProgressParameters;
 semantics: (SemanticState)[];
+stepCountBinding?: ValueBinding;
+stepGapBinding?: ValueBinding;
 successBinding?: ValueBinding;
 warnings: (DevWarning)[];
 };
@@ -16802,13 +17046,17 @@ valid: boolean;
 export function parseProgressStop(value: unknown): ProgressStop { validate(definitions.types, "ProgressStop", value); return value as ProgressStop; }
 export type QRCodeConfig = {
 bgColor: string;
+binding?: ValueBinding;
 color?: string;
 events: (DOMListener)[];
 hashClass: string;
 icon: string;
+iconRatio?: number;
 input: QRCodePlanInput;
+levelBinding?: ValueBinding;
 onRefresh?: Binding;
 semantics: (SemanticState)[];
+sizeBinding?: ValueBinding;
 status: string;
 type: string;
 warnings?: (DevWarning)[];
@@ -17028,6 +17276,7 @@ filterSort?: Expression;
 forceArrow?: boolean;
 hasFeedback: boolean;
 hashClass: string;
+hideSelected?: boolean;
 labelInValue: boolean;
 listHeight: number;
 listItemHeight: number;
@@ -17054,9 +17303,11 @@ optionFilterProp: (string)[];
 optionLabelProp: string;
 optionMetadata: (SelectOptionMetadata)[];
 options: JSONValue;
+optionsExpr?: Expression;
 optionsSource?: SelectOptionsSource;
 ownsPresentationContent: boolean;
 placement: string;
+placementBinding?: ValueBinding;
 popupAlign?: TooltipAlign;
 popupClassName: string;
 popupContainer: string;
@@ -17075,6 +17326,7 @@ searchValue: string;
 semantics: (SemanticState)[];
 showArrow: boolean;
 showScrollBar?: boolean;
+sizeBinding?: ValueBinding;
 status: "" | "error" | "warning" | "success" | "validating";
 suffixConditions?: (Expression)[];
 tokenSeparatorExpr?: Expression;
@@ -17275,6 +17527,7 @@ dots: boolean;
 draggableTrack: boolean;
 editable: boolean;
 events: (DOMListener)[];
+handleDisabledWhen?: (Condition)[];
 handleStyles: (SemanticStyle)[];
 hashClass: string;
 iconPrefix: string;
@@ -17389,6 +17642,7 @@ onResizeEnd?: Binding;
 onResizeStart?: Binding;
 orientation: "horizontal" | "vertical";
 panels: (SplitterPanel)[];
+resetBinding?: ValueBinding;
 rootPrefix: string;
 rtl: boolean;
 semantics: (SemanticState)[];
@@ -17405,10 +17659,16 @@ destroyOnHidden: boolean;
 max: ComputedValue;
 min: ComputedValue;
 resizable: boolean;
+resizableBinding?: ValueBinding;
 showCollapseIcon: "auto" | "true" | "false";
 size: ComputedValue;
 };
 export function parseSplitterPanel(value: unknown): SplitterPanel { validate(definitions.types, "SplitterPanel", value); return value as SplitterPanel; }
+export type StateViewConfig = {
+show?: Condition;
+text?: ValueBinding;
+};
+export function parseStateViewConfig(value: unknown): StateViewConfig { validate(definitions.types, "StateViewConfig", value); return value as StateViewConfig; }
 export type StatisticConfig = {
 events: (DOMListener)[];
 hashClass: string;
@@ -17456,6 +17716,7 @@ ellipsis: boolean;
 events: (DOMListener)[];
 hashClass: string;
 input: StepPlanInput;
+itemCountBinding?: ValueBinding;
 itemTag: string;
 items: (StepsItem)[];
 offset: number;
@@ -17685,6 +17946,7 @@ closeDropdown?: boolean;
 column: string;
 confirm?: boolean;
 keys?: (JSONValue)[];
+textBinding?: ValueBinding;
 };
 export function parseTableFilterControl(value: unknown): TableFilterControl { validate(definitions.types, "TableFilterControl", value); return value as TableFilterControl; }
 export type TableFilterDropdownProps = {
@@ -18091,6 +18353,7 @@ adjust: boolean;
 afterChange?: Binding;
 align: TooltipAlign;
 antPrefix: string;
+arrowWhen?: Condition;
 binding?: ValueBinding;
 color: string;
 container: string;
@@ -18116,6 +18379,7 @@ overlay?: PopoverOverlay;
 placement: string;
 placements: Record<string,TooltipAlign>;
 pointAtCenter: boolean;
+pointAtCenterWhen?: Condition;
 popconfirm?: PopconfirmConfig;
 popupId: string;
 prefix: string;
@@ -18194,8 +18458,11 @@ semantic: SemanticDefaults;
 export function parseTourDefaults(value: unknown): TourDefaults { validate(definitions.types, "TourDefaults", value); return value as TourDefaults; }
 export type TourGap = {
 offsetX: number;
+offsetXBinding?: ValueBinding;
 offsetY: number;
+offsetYBinding?: ValueBinding;
 radius: number;
+radiusBinding?: ValueBinding;
 };
 export function parseTourGap(value: unknown): TourGap { validate(definitions.types, "TourGap", value); return value as TourGap; }
 export type TourScroll = {
@@ -18364,12 +18631,14 @@ filterTreeNode?: Expression;
 focusable: boolean;
 hashClass: string;
 height?: number;
+highlightBinding?: ValueBinding;
 iconKind: "none" | "custom" | "directory";
 iconPrefix: string;
 itemHeight?: number;
 itemScrollOffset?: number;
 keyCodec: Codec;
 leafIcon: "none" | "line" | "file" | "custom";
+leafIconBinding?: ValueBinding;
 listStyle: SemanticStyle;
 loadData?: Binding;
 motion: boolean;
@@ -18406,7 +18675,9 @@ scrollWidth?: number;
 selectable: boolean;
 semantics: (SemanticState)[];
 showIcon: boolean;
+showIconWhen?: Condition;
 showLine: boolean;
+showLineWhen?: Condition;
 sources: (TreeKeySource)[];
 switcherKind: "default" | "false" | "null" | "custom";
 tabIndex: number;
@@ -18633,6 +18904,7 @@ expanded: boolean;
 onEllipsis?: Binding;
 onExpand?: Binding;
 rows: number;
+rowsBinding?: ValueBinding;
 suffix?: string;
 symbols: (ComputedValue)[];
 tooltip: boolean;
@@ -18855,12 +19127,25 @@ export type WarningConfig = {
 strict?: boolean;
 };
 export function parseWarningConfig(value: unknown): WarningConfig { validate(definitions.types, "WarningConfig", value); return value as WarningConfig; }
+export type WatermarkBindings = {
+color?: ValueBinding;
+content?: ValueBinding;
+fontSize?: ValueBinding;
+gapX?: ValueBinding;
+gapY?: ValueBinding;
+offsetLeft?: ValueBinding;
+offsetTop?: ValueBinding;
+rotate?: ValueBinding;
+zIndex?: ValueBinding;
+};
+export function parseWatermarkBindings(value: unknown): WatermarkBindings { validate(definitions.types, "WatermarkBindings", value); return value as WatermarkBindings; }
 export type WatermarkColorStop = {
 color: string;
 offset: number;
 };
 export function parseWatermarkColorStop(value: unknown): WatermarkColorStop { validate(definitions.types, "WatermarkColorStop", value); return value as WatermarkColorStop; }
 export type WatermarkConfig = {
+bindings?: WatermarkBindings;
 content: (WatermarkText)[];
 events: (DOMListener)[];
 font: WatermarkFont;

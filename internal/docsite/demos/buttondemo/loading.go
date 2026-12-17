@@ -1,23 +1,20 @@
 package buttondemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/event"
-	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
+	"github.com/haokejie/antgo-ui/state"
 	"strconv"
 	"time"
 )
 
-// Loading 在注册路由时调用一次。最后两个按钮共享同一个更新区域。
-func Loading(mux *http.ServeMux, app *antgo.App, power, syncIcon templ.Component) (templ.Component, error) {
-	example := func(label string, active bool, click event.Binding[button.Click]) templ.Component {
-		p := button.Props{Type: button.Primary, Loading: button.LoadingConfig{Active: active}, OnClick: click}
+// 最后两个按钮共享同一份加载状态。
+func Loading(power, syncIcon templ.Component) templ.Component {
+	example := func(label string, active state.Ref[bool], click event.Binding[button.Click]) templ.Component {
+		p := button.Props{Type: button.Primary, LoadingWhen: state.Truth(active), OnClick: click}
 		switch label {
 		case "Icon End":
 			p.IconPlacement = button.End
@@ -37,38 +34,11 @@ func Loading(mux *http.ServeMux, app *antgo.App, power, syncIcon templ.Component
 	groups := [][]string{{"Icon Start"}, {"Icon End"}, {"Icon Replace"}, {"", "Loading Icon"}}
 	for i, labels := range groups {
 		id := "button-task-" + strconv.Itoa(i)
-		var click event.Binding[button.Click]
-		buttons := func(active bool) templ.Component {
-			var items []templ.Component
-			for _, label := range labels {
-				items = append(items, example(label, active, click))
-			}
-			return antgo.Group(items...)
+		active := state.New(id, false)
+		click := event.Do[button.Click](state.Set(active, true), event.After(3*time.Second, state.Set(active, false)))
+		for _, label := range labels {
+			controls = append(controls, example(label, active, click))
 		}
-		done, err := event.NewEndpoint[struct{}]("/actions/"+id+"/finish",
-			func(context.Context, struct{}) (event.Result, error) {
-				return event.Result{Fragments: []event.Fragment{event.Replace(id, buttons(false))}}, nil
-			}, event.WithRegions(id))
-		if err != nil {
-			return nil, err
-		}
-		start, err := event.NewEndpoint[button.Click]("/actions/"+id+"/start",
-			func(context.Context, button.Click) (event.Result, error) {
-				// 用计时器模拟耗时任务，到时只恢复这一组按钮。
-				timer := statistic.Timer(statistic.TimerProps{
-					Props: statistic.Props{Value: time.Now().Add(3 * time.Second).UnixMilli(),
-						Style: semantic.Style{"display": "none"}},
-					Type: statistic.CountDown, OnFinish: done.Binding(),
-				})
-				return event.Result{Fragments: []event.Fragment{event.Replace(id, buttons(true), timer)}}, nil
-			}, event.WithRegions(id))
-		if err != nil {
-			return nil, err
-		}
-		click = start.Binding()
-		mux.Handle(start.Path(), app.EventHandler(start))
-		mux.Handle(done.Path(), app.EventHandler(done))
-		controls = append(controls, antgo.Region(id, buttons(false)))
 	}
 	active := button.LoadingConfig{Active: true}
 	return flex.New(flex.Props{Gap: "small", Orientation: flex.Vertical},
@@ -79,5 +49,5 @@ func Loading(mux *http.ServeMux, app *antgo.App, power, syncIcon templ.Component
 			button.New(button.Props{Type: button.Primary, Loading: button.LoadingConfig{Active: true, Icon: syncIcon}}, antgo.Text("Loading Icon")),
 		),
 		flex.New(flex.Props{Class: "button-loading-tasks", Gap: "small", Wrap: true}, controls...),
-	), nil
+	)
 }

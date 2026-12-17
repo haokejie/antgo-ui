@@ -82,6 +82,7 @@ function read(root: HTMLElement, context: ComponentContext) {
   const icons = source.nextElementSibling;
   if (!(icons instanceof HTMLTemplateElement) || icons.dataset.antgoTreeIcons !== root.id)
     throw Error("tree: missing default icon source");
+  if (c.highlightBinding) context.models.read(c.highlightBinding, "string");
   for (const name of ["expanded", "selected", "checked", "loaded"])
     if (c.sources.filter((s) => s.kind === name).length !== 1)
       throw Error("tree: invalid key sources");
@@ -305,7 +306,7 @@ export const mount: Mount = (root, context) =>
         const node = part(row, "switcher");
         if (node && !view.loading) ownSlot(view.index, "switcher", node);
       }
-      if (c.leafIcon === "custom" && view.leaf) {
+      if (c.showLine && c.leafIcon === "custom" && view.leaf) {
         const node = part(row, "switcher");
         if (node) ownSlot(view.index, "leaf", node);
       }
@@ -327,6 +328,7 @@ export const mount: Mount = (root, context) =>
       if (!slot) throw Error(`tree: missing prepared ${index}-${name}`);
       if (slot.host === host) return;
       park(host);
+      delete host.dataset.antgoTreeBuiltin;
       host.replaceChildren(slot.template.content);
       slot.host = host;
       hosts.set(host, slot);
@@ -585,7 +587,17 @@ export const mount: Mount = (root, context) =>
           throw Error("tree: title data is not a renderable scalar; use Node.Title");
         };
         const text = textOf(scalar);
-        if (title.textContent !== text) title.textContent = text;
+        const term = c.highlightBinding
+          ? (context.models.read(c.highlightBinding, "string") as string)
+          : "";
+        const start = term ? text.indexOf(term) : -1;
+        if (start < 0) {
+          if (title.textContent !== text || title.childElementCount) title.textContent = text;
+        } else if (title.textContent !== text || title.firstElementChild?.textContent !== term) {
+          const match = document.createElement("mark");
+          match.textContent = term;
+          title.replaceChildren(text.slice(0, start), match, text.slice(start + term.length));
+        }
       }
       let switcher = part(row, "switcher");
       const nodeSwitcher = !!data.switcherIcon && c.nodes[view.index]?.customSwitcher;
@@ -780,6 +792,14 @@ export const mount: Mount = (root, context) =>
             else throw Error("tree: invalid original parent dimension");
           }
         }
+        if (c.showIconWhen) c.showIcon = context.models.condition(c.showIconWhen);
+        if (c.showLineWhen) c.showLine = context.models.condition(c.showLineWhen);
+        if (c.leafIconBinding) {
+          const kind = context.models.read(c.leafIconBinding, "string");
+          if (kind !== "line" && kind !== "file" && kind !== "custom")
+            throw Error("tree: invalid leaf icon");
+          c.leafIcon = kind;
+        }
         model.disabled(off());
         model.sync();
         const result = model.result(),
@@ -788,6 +808,8 @@ export const mount: Mount = (root, context) =>
         root.dataset.antgoSemanticState = sem.key;
         root.className = [
           root.dataset.antgoTreeBaseclass ?? "",
+          c.showLineWhen && c.showLine ? `${prefix}-show-line` : "",
+          c.showIconWhen && !c.showIcon ? `${prefix}-icon-hide` : "",
           treeSelectParent ? "" : hash,
           treeSelectParent ? "" : (root.dataset.antgoCssVar ?? ""),
           sem.classNames.root ?? "",

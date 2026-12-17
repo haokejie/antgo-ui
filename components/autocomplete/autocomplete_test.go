@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"html"
@@ -194,6 +195,22 @@ func TestAutoCompleteClearProviderIndependentlyMergesLocalFields(t *testing.T) {
 		}
 		if tc.enabled && (wire["clearTabIndex"] != float64(-1) || wire["clearLabel"] != tc.label || !strings.Contains(body, ">CLR</button>")) {
 			t.Fatalf("clear fields did not merge for %v", tc.local)
+		}
+	}
+}
+
+func TestLocalOptionExpressionsAreExclusiveAndChecked(t *testing.T) {
+	exprOptions := expr.Array(expr.Value())
+	wire, _, err := renderAutoComplete(t, autocomplete.New(autocomplete.Props[string]{OptionsExpr: exprOptions}), config.Props{})
+	if err != nil || wire["optionsExpr"] == nil || wire["optionsSource"] != nil {
+		t.Fatalf("local options missing: %v", err)
+	}
+	for _, invalid := range []autocomplete.Props[string]{
+		{OptionsExpr: exprOptions, Options: []autocomplete.Option{{Value: "static"}}},
+		{OptionsExpr: expr.Previous()},
+	} {
+		if _, _, err = renderAutoComplete(t, autocomplete.New(invalid), config.Props{}); err == nil {
+			t.Fatal("invalid options expression accepted")
 		}
 	}
 }

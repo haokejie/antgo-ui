@@ -9,6 +9,7 @@ import {
   type Mount,
 } from "../../internal/browser/runtime/lifecycle";
 import { activateAffixStyle } from "../../internal/browser/shared/affix-style";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import {
   resolveContainerTarget,
@@ -57,6 +58,12 @@ type Generation = {
   lazyOrder: number;
 };
 
+function readOffsets(config: AffixConfig, context: ComponentContext) {
+  if (config.offsetTopBinding)
+    config.offsetTop = readNumberBinding(context.models, config.offsetTopBinding);
+  if (config.offsetBottomBinding)
+    config.offsetBottom = readNumberBinding(context.models, config.offsetBottomBinding);
+}
 function read(root: HTMLElement, context: ComponentContext) {
   const prefix = componentPrefix(root);
   const config = parseAffixConfig(JSON.parse(root.dataset.antgoProps ?? ""));
@@ -94,6 +101,7 @@ function read(root: HTMLElement, context: ComponentContext) {
     throw Error("affix: offsetTop must be finite");
   if (config.offsetBottom !== undefined && !Number.isFinite(config.offsetBottom))
     throw Error("affix: offsetBottom must be finite");
+  readOffsets(config, context);
   validateContainerTarget(config.target);
   validateContainerTarget(
     context.themes.graph.require(root.dataset.antgoTheme ?? "").settings.targetContainer,
@@ -729,6 +737,17 @@ export const mount: Mount = (root, context) =>
       synchronizeTarget();
       queueUpdate(paintGeneration);
     };
+    if (config.offsetTopBinding || config.offsetBottomBinding)
+      owner.cleanup(
+        context.models.subscribe(() => {
+          const { offsetTop, offsetBottom } = config;
+          readOffsets(config, context);
+          if (config.offsetTop !== offsetTop || config.offsetBottom !== offsetBottom) {
+            updateTrack();
+            queueUpdate(paintGeneration);
+          }
+        }),
+      );
     document.addEventListener("antgo:theme-change", () => guard(update), { signal: owner.signal });
     updateTheme();
     paint();

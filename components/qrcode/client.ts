@@ -1,9 +1,16 @@
-import { type JSONValue, parseQRCodeConfig } from "../../internal/browser/generated/protocol";
+import {
+  type JSONValue,
+  parseQRCodeConfig,
+  type QRCodeConfig,
+  type QRCodePlan,
+  type QRCodePlanInput,
+} from "../../internal/browser/generated/protocol";
 import {
   type ComponentContext,
   lifecycle,
   type Mount,
 } from "../../internal/browser/runtime/lifecycle";
+import { readNumberBinding } from "../../internal/browser/shared/binding";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { mountDOMEvents, validateDOMEvents } from "../../internal/browser/shared/dom-events";
 import { imageURL } from "../../internal/browser/shared/image-url";
@@ -15,7 +22,66 @@ import rules from "../../internal/schema/qrcodestyles/rules.json";
 import { draw } from "./canvas";
 import { plan } from "./logic";
 
-function read(root: HTMLElement) {
+function inputFor(config: QRCodeConfig, context: ComponentContext): QRCodePlanInput {
+  const input = { ...config.input };
+  if (config.binding) input.value = context.models.read(config.binding, "string") as string;
+  if (config.levelBinding) {
+    const level = context.models.read(config.levelBinding, "string");
+    if (level !== "L" && level !== "M" && level !== "Q" && level !== "H")
+      throw Error("qrcode: invalid bound error level");
+    input.level = level;
+  }
+  if (config.sizeBinding) {
+    input.size = readNumberBinding(context.models, config.sizeBinding);
+    if (input.size <= 0) throw Error("qrcode: bound size must be positive");
+    if (config.iconRatio !== undefined) {
+      if (!(config.iconRatio > 0 && config.iconRatio <= 1))
+        throw Error("qrcode: invalid icon ratio");
+      input.iconWidth = input.iconHeight = input.size * config.iconRatio;
+    }
+  }
+  return input;
+}
+
+function styleFor(root: HTMLElement, config: QRCodeConfig, size: number) {
+  const states = config.semantics;
+  let current = states;
+  if (config.sizeBinding && size !== config.input.size) {
+    current = structuredClone(states);
+    const parts = current[0]?.styles;
+    const rootStyle = parts?.find((style) => style.part === "root")?.properties;
+    const codeStyle = parts?.find((style) => style.part === "code")?.properties;
+    if (!rootStyle || !codeStyle) throw Error("qrcode: missing size styles");
+    // An explicit width or height in Style also applies to the code element.
+    for (const name of ["width", "height"])
+      if (!Object.hasOwn(codeStyle, name)) rootStyle[name] = `${size}px`;
+  }
+  return prepareSemanticStyle(root.id, current, ["root", "cover", "code", "image"], {
+    ownedParts: true,
+    ownerWeight: 4,
+  });
+}
+
+function svgGeometry(svg: SVGSVGElement, input: QRCodePlanInput, data: QRCodePlan) {
+  const n = data.numCells;
+  svg.setAttribute("width", String(input.size));
+  svg.setAttribute("height", String(input.size));
+  svg.setAttribute("viewBox", `0 0 ${n} ${n}`);
+  const paths = svg.querySelectorAll(":scope > path");
+  paths[0]?.setAttribute("d", `M0,0 h${n}v${n}H0z`);
+  paths[1]?.setAttribute("d", data.svgPath);
+  if (data.image) {
+    const image = svg.querySelector(":scope > image");
+    if (!image) throw Error("qrcode: missing SVG icon");
+    const { x, y, w, h } = data.image;
+    image.setAttribute("x", String(x + data.margin));
+    image.setAttribute("y", String(y + data.margin));
+    image.setAttribute("width", String(w));
+    image.setAttribute("height", String(h));
+  }
+}
+
+function read(root: HTMLElement, context: ComponentContext) {
   const prefix = componentPrefix(root),
     config = parseQRCodeConfig(JSON.parse(root.dataset.antgoProps ?? ""));
   if (
@@ -33,7 +99,8 @@ function read(root: HTMLElement) {
   if (config.input.icon !== Boolean(config.icon)) throw Error("qrcode: inconsistent icon geometry");
   validateDOMEvents(config.events);
   if (config.icon) imageURL(config.icon, true);
-  const data = plan(config.input);
+  const input = inputFor(config, context);
+  const data = plan(input);
   const code = root.querySelector<SVGSVGElement | HTMLCanvasElement>(
     ":scope > [data-antgo-qrcode-code]",
   );
@@ -62,14 +129,12 @@ function read(root: HTMLElement) {
     data,
     code,
     image,
-    styles: prepareSemanticStyle(root.id, config.semantics, ["root", "cover", "code", "image"], {
-      ownedParts: true,
-      ownerWeight: 4,
-    }),
+    input,
+    styles: styleFor(root, config, input.size),
   };
 }
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  read(root, context);
 };
 export const project = (
   root: HTMLElement,
@@ -88,8 +153,10 @@ export const project = (
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { config, prefix, data, code, image, styles } = read(root);
-    owner.cleanup(styles.mount(root));
+    const current = read(root, context);
+    const { config, prefix, code, image } = current;
+    const styles = current.styles.own(root);
+    owner.cleanup(styles.dispose);
     mountDOMEvents(root, config.events, context, owner.signal);
     context.events.devWarning(root, config.warnings);
     const preserved = root.dataset.antgoQrcodeZeroPreserved;
@@ -104,6 +171,7 @@ export const mount: Mount = (root, context) =>
     delete root.dataset.antgoQrcodeZeroPreserved;
     const paint = () => {
       if (owner.signal.aborted) return;
+      const { input, data } = current;
       const scope = context.themes.graph.require(root.dataset.antgoTheme ?? "");
       const next = styleHashClass(
         scope.namespace.prefix,
@@ -126,8 +194,7 @@ export const mount: Mount = (root, context) =>
         );
       const color = config.color ?? scope.result.token.colorText;
       if (typeof color !== "string") throw Error("qrcode: missing theme foreground");
-      if (code instanceof HTMLCanvasElement)
-        draw(code, config.input, data, config.bgColor, color, image);
+      if (code instanceof HTMLCanvasElement) draw(code, input, data, config.bgColor, color, image);
       else {
         const paths = code.querySelectorAll(":scope > path");
         if (paths.length !== 2) throw Error("qrcode: invalid SVG paths");
@@ -135,6 +202,30 @@ export const mount: Mount = (root, context) =>
         paths[1]?.setAttribute("fill", color);
       }
     };
+    const sources = [config.binding, config.sizeBinding, config.levelBinding];
+    const live = sources.some(Boolean);
+    const update = (force: boolean) => {
+      if (live) {
+        const next = inputFor(config, context);
+        const prior = current.input;
+        if (next.value !== prior.value || next.size !== prior.size || next.level !== prior.level) {
+          const nextPlan = plan(next);
+          if (next.size !== prior.size) styles.write(styleFor(root, config, next.size));
+          current.input = next;
+          current.data = nextPlan;
+        } else if (!force) return;
+        if (config.binding) root.hidden = current.input.value === "";
+        if (code instanceof SVGSVGElement) svgGeometry(code, current.input, current.data);
+      }
+      paint();
+    };
+    if (live)
+      owner.cleanup(
+        context.models.subscribe((changes) => {
+          if (!changes.size || sources.some((binding) => binding && changes.has(binding.model)))
+            update(false);
+        }),
+      );
     if (image) image.addEventListener("load", paint, { signal: owner.signal });
     document.addEventListener("antgo:theme-change", paint, { signal: owner.signal });
     const bound = new WeakSet<Element>();
@@ -158,9 +249,9 @@ export const mount: Mount = (root, context) =>
         );
       }
     };
-    paint();
+    update(true);
     return {
-      update: paint,
+      update: () => update(true),
       afterMount: bind,
       snapshot: () => ({ zeroRuntime: zero }),
       restore(raw: JSONValue) {
@@ -171,7 +262,7 @@ export const mount: Mount = (root, context) =>
         )
           throw Error("qrcode: invalid snapshot");
         zero = raw.zeroRuntime;
-        paint();
+        update(true);
       },
     };
   });

@@ -6,6 +6,7 @@ import (
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/internal/configuration"
+	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/icons"
 	"github.com/haokejie/antgo-ui/internal/protocol"
@@ -174,6 +175,9 @@ func NewHolder(props HolderProps) templ.Component {
 				return err
 			}
 			wire["renderer"] = r
+		}
+		if err := control.StackBindings(ctx, wire, p.Stack, p.BindStack, p.BindThreshold); err != nil {
+			return err
 		}
 		payload, e := protocol.Marshal("MessageConfig", wire)
 		if e != nil {

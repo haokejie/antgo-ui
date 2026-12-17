@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
+	"github.com/haokejie/antgo-ui/state"
 	"net/http"
 	"strconv"
 	"strings"
@@ -140,26 +141,14 @@ func ResetFilter(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: custom-filter-panel
-func CustomFilterPanel(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func CustomFilterPanel() templ.Component {
 	cols := columns()
 	ref := table.NewRef("demo-table-custom-filter")
 	for i := range cols {
 		key := cols[i].Key
 		filter := ref.Filter(key)
-		change, err := event.NewEndpoint[input.Change](
-			"/actions/table/filter/"+key,
-			func(_ context.Context, e input.Change) (event.Result, error) {
-				keys := []string{}
-				if e.Value != "" {
-					keys = append(keys, e.Value)
-				}
-				return event.Result{Commands: []event.Command{event.Send(filter.SetSelectedKeys(keys))}}, nil
-			},
-		)
-		if err != nil {
-			return nil, err
-		}
-		mux.Handle(change.Path(), app.EventHandler(change))
+		text := state.New("table-search-"+key, "")
+		draft := filter.SetSearchText(state.Bind(text))
 		cols[i].FilterIcon = content.Text("⌕")
 		cols[i].OnFilter = expr.Call(
 			"includes",
@@ -170,17 +159,20 @@ func CustomFilterPanel(mux *http.ServeMux, app *antgo.App) (templ.Component, err
 			"div",
 			element.Props{Style: semantic.Style{"padding": "8px", "max-width": "300px"}},
 			stack(
-				input.New(input.Props{Placeholder: "Search " + key, OnChange: change.Binding()}),
+				input.New(input.Props{Placeholder: "Search " + key, Bind: state.Bind(text),
+					OnPressEnter:      event.Do[input.PressEnter](draft, filter.Confirm()),
+					PressEnterOptions: input.PressEnterOptions{PreventDefault: true, StopPropagation: true},
+				}),
 				row(
-					buttonFor("Search", filter.Confirm()),
-					buttonFor("Reset", filter.ClearFilters(table.FilterResetOptions{Confirm: option.Some(true)})),
-					buttonFor("Filter", filter.Confirm(table.FilterConfirmOptions{CloseDropdown: option.Some(false)})),
+					buttonFor("Search", draft, filter.Confirm()),
+					buttonFor("Reset", state.Set(text, ""), filter.ClearFilters(table.FilterResetOptions{Confirm: option.Some(true)})),
+					buttonFor("Filter", draft, filter.Confirm(table.FilterConfirmOptions{CloseDropdown: option.Some(false)})),
 					buttonFor("close", filter.Close()),
 				),
 			),
 		))
 	}
-	return renderTable(mux, app, "custom-filter", table.Props[person]{Ref: ref, DataSource: records(), Columns: cols})
+	return table.New(table.Props[person]{Ref: ref, DataSource: records(), Columns: cols})
 }
 
 func buttonFor(label string, actions ...event.Action) templ.Component {

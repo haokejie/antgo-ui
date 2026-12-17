@@ -1,23 +1,21 @@
 package griddemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
-	"github.com/haokejie/antgo-ui/components/form"
 	"github.com/haokejie/antgo-ui/components/grid"
 	"github.com/haokejie/antgo-ui/components/slider"
 	"github.com/haokejie/antgo-ui/components/tag"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
-	"slices"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 func cell(i int, p grid.ColProps, text string, height int) templ.Component {
@@ -343,110 +341,39 @@ func ResponsiveFlex() templ.Component {
 }
 
 // Demo: useBreakpoint
-func UseBreakpoint(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "grid-active-screens"
-	changed, err := update(
-		mux,
-		app,
-		id,
-		id,
-		func(screens grid.Screens) templ.Component {
-			var tags []templ.Component
-			for _, size := range []grid.Breakpoint{grid.XS, grid.SM, grid.MD, grid.LG, grid.XL, grid.XXL, grid.XXXL} {
-				if screens[size] {
-					tags = append(tags, tag.New(tag.Props{Color: option.Some("blue")}, antgo.Text(string(size))))
-				}
-			}
-			return antgo.Group(tags...)
-		},
-	)
-	if err != nil {
-		return nil, err
+func UseBreakpoint() templ.Component {
+	var tags []templ.Component
+	var changes []event.Action
+	for _, size := range []grid.Breakpoint{grid.XS, grid.SM, grid.MD, grid.LG, grid.XL, grid.XXL, grid.XXXL} {
+		shown := state.New("grid-breakpoint-"+string(size), false)
+		match := expr.Get(expr.Values(), expr.Literal(string(size)))
+		changes = append(changes, state.Update(shown, expr.Call("coalesce", match, expr.Literal(false))))
+		tags = append(tags, antgo.ShowWhen(state.Truth(shown), tag.New(tag.Props{Color: option.Some("blue")}, antgo.Text(string(size)))))
 	}
-	return antgo.Group(grid.Observe(grid.ObserveProps{OnChange: changed}), antgo.Text("Current break point: "), antgo.Region(id)), nil
+	return antgo.Group(grid.Observe(grid.ObserveProps{OnChange: event.Do[grid.Screens](changes...)}), antgo.Text("Current break point: "), antgo.Group(tags...))
 }
 
 // Demo: playground
-func Playground(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	marked := func(values ...float64) templ.Component {
+func Playground() templ.Component {
+	marked := func(label string, initial float64, values ...float64) templ.Component {
 		var marks []slider.Mark
 		for _, v := range values {
 			marks = append(marks, slider.Mark{Value: v, Label: content.Text(fmt.Sprint(v))})
 		}
-		return slider.New(slider.Props[float64]{
-			Min:   option.Some(values[0]),
-			Max:   option.Some(values[len(values)-1]),
-			Step:  option.Null[float64](),
-			Marks: marks,
-		})
+		return antgo.Group(antgo.Text(label), slider.New(slider.Props[float64]{
+			AriaLabelForHandle: label, DefaultValue: option.Some(initial),
+			Min: option.Some(values[0]), Max: option.Some(values[len(values)-1]), Step: option.Null[float64](), Marks: marks,
+		}))
 	}
-
-	type options struct {
-		Horizontal float64 `json:"horizontal"`
-		Vertical   float64 `json:"vertical"`
-		Count      float64 `json:"count"`
+	// 保留最多两行的列节点，滑动时仅调整间距和宽度。
+	var cols []templ.Component
+	for i := range 24 {
+		cols = append(cols, cell(0, grid.ColProps{Flex: "0 0 var(--demo-column-width, 25%)", Attrs: templ.Attributes{"hidden": i >= 8}}, "Column", 120))
 	}
-	const id = "grid-playground"
-	initial := options{Horizontal: 16, Vertical: 16, Count: 4}
-	preview := func(v options) templ.Component {
-		n := int(v.Count)
-		if !slices.Contains([]int{2, 3, 4, 6, 8, 12}, n) {
-			return antgo.Text("Unsupported column count")
-		}
-		var cols []templ.Component
-		for range n * 2 {
-			cols = append(cols, cell(0, grid.ColProps{Span: 24 / n}, "Column", 120))
-		}
-		return antgo.Group(
-			grid.Row(grid.RowProps{Gutter: []any{v.Horizontal, v.Vertical}}, cols...),
-			element.New(
-				"code",
-				element.Props{},
-				antgo.Text(fmt.Sprintf("Gutter: [%g, %g] · Span: %d", v.Horizontal, v.Vertical, 24/n)),
-			),
-		)
-	}
-	change, err := event.NewEndpoint[form.ValuesChange](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e form.ValuesChange) (event.Result, error) {
-			var values options
-			if err := e.AllValues.Decode(&values); err != nil {
-				return event.Result{}, err
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, preview(values))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return antgo.Group(
-		form.New(
-			form.Props[options]{
-				Layout:         "vertical",
-				Ref:            form.NewRef(id+"-controls", option.Some(initial)),
-				OnValuesChange: change.Binding(),
-			},
-			form.Item(form.ItemProps{Name: form.Path("horizontal"), Label: "Horizontal Gutter (px)"}, marked(8, 16, 24, 32, 40, 48)),
-			form.Item(form.ItemProps{Name: form.Path("vertical"), Label: "Vertical Gutter (px)"}, marked(8, 16, 24, 32, 40, 48)),
-			form.Item(form.ItemProps{Name: form.Path("count"), Label: "Column Count"}, marked(2, 3, 4, 6, 8, 12)),
-		),
-		antgo.Region(id, preview(initial)),
-	), nil
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
+	return element.New("div", element.Props{ID: "grid-playground"},
+		marked("Horizontal Gutter (px)", 16, 8, 16, 24, 32, 40, 48),
+		marked("Vertical Gutter (px)", 16, 8, 16, 24, 32, 40, 48),
+		marked("Column Count", 4, 2, 3, 4, 6, 8, 12),
+		grid.Row(grid.RowProps{Class: "grid-playground-row", Gutter: []any{"var(--demo-gutter-x, 16px)", "var(--demo-gutter-y, 16px)"}}, cols...),
+		element.New("code", element.Props{}, antgo.Text("Gutter: [16, 16] · Span: 6")))
 }

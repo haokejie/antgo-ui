@@ -1,8 +1,6 @@
 package stepsdemo
 
 import (
-	"context"
-	"errors"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -14,10 +12,10 @@ import (
 	"github.com/haokejie/antgo-ui/components/typography"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 )
 
 func stages() []steps.Item {
@@ -119,90 +117,32 @@ func TitlePlacement() templ.Component {
 }
 
 // Demo: max-count
-func MaxCount(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "steps-count"
+func MaxCount() templ.Component {
+	count := state.New("steps-total", 7.0)
 	current := state.New("steps-index", 3.0)
-	controls := map[int]func(int) []templ.Component{}
-	nav := func(count, index int) []event.Fragment {
-		arrows := controls[count](index)
-		return []event.Fragment{event.Replace(id+"Previous", arrows[0]), event.Replace(id+"Next", arrows[1])}
+	items := make([]steps.Item, 7)
+	var atEnd []state.Condition
+	for i := range items {
+		items[i].Title = content.Text(fmt.Sprintf("Step %d", i+1))
+		if i >= 2 {
+			atEnd = append(atEnd, state.All(state.Is(count, float64(i+1)), state.Is(current, float64(i))))
+		}
 	}
-	panels := map[int]templ.Component{}
-	for count := 3; count <= 7; count++ {
-		actions := make([]event.Binding[button.Click], count)
-		controls[count] = func(index int) []templ.Component {
-			arrow := func(label, glyph string, target int) templ.Component {
-				disabled := target < 0 || target >= count
-				var click event.Binding[button.Click]
-				if !disabled {
-					click = actions[target]
-				}
-				return button.New(button.Props{
-					Disabled: option.Some(disabled), OnClick: click, Attrs: templ.Attributes{"aria-label": label},
-				}, antgo.Text(glyph))
-			}
-			return []templ.Component{arrow("Previous", "‹", index-1), arrow("Next", "›", index+1)}
-		}
-		for index := range count {
-			endpoint, err := event.NewEndpoint[button.Click](fmt.Sprintf("/actions/showcase/steps-%d-%d", count, index),
-				func(context.Context, button.Click) (event.Result, error) {
-					return event.Result{Commands: []event.Command{event.Send(state.Set(current, float64(index)))}, Fragments: nav(count, index)}, nil
-				}, event.WithRegions(id+"Previous", id+"Next"))
-			if err != nil {
-				return nil, err
-			}
-			mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-			actions[index] = endpoint.Binding()
-		}
-		change, err := event.NewEndpoint[float64](fmt.Sprintf("/actions/showcase/steps-pick-%d", count),
-			func(_ context.Context, index float64) (event.Result, error) {
-				if index < 0 || index >= float64(count) || float64(int(index)) != index {
-					return event.Result{}, errors.New("invalid step")
-				}
-				return event.Result{Fragments: nav(count, int(index))}, nil
-			}, event.WithRegions(id+"Previous", id+"Next"))
-		if err != nil {
-			return nil, err
-		}
-		mux.Handle(change.Path(), app.EventHandler(change))
-		items := make([]steps.Item, count)
-		for i := range items {
-			items[i].Title = content.Text(fmt.Sprintf("Step %d", i+1))
-		}
-		panels[count] = steps.New(steps.Props{Bind: state.Bind(current), MaxCount: option.Some(5.0), Items: items, OnChange: change.Binding()})
+	arrow := func(label, glyph string, offset float64, disabled state.Condition) templ.Component {
+		move := state.Update(current, expr.Call("add", expr.Value(), expr.Literal(offset)))
+		return button.New(button.Props{DisabledWhen: disabled, OnClick: event.Do[button.Click](move), Attrs: templ.Attributes{"aria-label": label}}, antgo.Text(glyph))
 	}
-	countChanged, err := event.NewEndpoint[inputnumber.Change[*float64]]("/actions/showcase/steps-count",
-		func(_ context.Context, e inputnumber.Change[*float64]) (event.Result, error) {
-			if e.Value == nil {
-				return event.Result{}, nil
-			}
-			count := int(*e.Value)
-			if count < 3 || count > 7 || *e.Value != float64(count) {
-				return event.Result{}, errors.New("step count must be an integer between 3 and 7")
-			}
-			index := (count - 1) / 2
-			return event.Result{
-				Commands:  []event.Command{event.Send(state.Set(current, float64(index)))},
-				Fragments: append(nav(count, index), event.Replace(id, panels[count])),
-			}, nil
-		}, event.WithRegions(id, id+"Previous", id+"Next"))
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(countChanged.Path(), app.EventHandler(countChanged))
-	initial := 7.0
-	initialControls := controls[7](3)
+	value := expr.Get(expr.Values(), expr.Literal("value"))
+	valid := expr.Call("includes", expr.Literal([]int{3, 4, 5, 6, 7}), value)
+	center := expr.Call("floor", expr.Call("divide", expr.Call("subtract", value, expr.Literal(1)), expr.Literal(2)))
+	change := event.Do[inputnumber.Change[*float64]](state.Update(count, expr.If(valid, value, expr.Value())), state.Update(current, expr.If(valid, center, expr.Value())))
 	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "middle"},
 		typography.Title(typography.TitleProps{Level: option.Some(5.0)}, antgo.Text("Number of Steps")),
-		antgo.Region(id, panels[7]),
+		steps.New(steps.Props{ID: "steps-count", Bind: state.Bind(current), BindItemCount: state.Bind(count), MaxCount: option.Some(5.0), Items: items}),
 		flex.New(flex.Props{Align: "center", Justify: "center", Gap: "small"},
-			antgo.Region(id+"Previous", initialControls[0]),
-			inputnumber.New(inputnumber.Props[*float64]{
-				Attrs: templ.Attributes{"aria-label": "Number of Steps"}, Min: 3, Max: 7, Mode: "spinner", DefaultValue: option.Some(&initial),
-				OnChange: countChanged.Binding(), Style: semantic.Style{"width": "120px"},
-			}),
-			antgo.Region(id+"Next", initialControls[1]),
-		)), nil
+			arrow("Previous", "‹", -1, state.Is(current, 0.0)),
+			inputnumber.New(inputnumber.Props[*float64]{Attrs: templ.Attributes{"aria-label": "Number of Steps"}, Min: 3, Max: 7, Mode: "spinner", Precision: option.Some(0.0), DefaultValue: option.Some(new(7.0)), OnChange: change, Style: semantic.Style{"width": "120px"}}),
+			arrow("Next", "›", 1, state.Any(atEnd...))))
 }
 
 // Demo: progress-dot

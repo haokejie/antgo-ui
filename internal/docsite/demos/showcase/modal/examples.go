@@ -9,7 +9,6 @@ import (
 	"github.com/haokejie/antgo-ui/components/flex"
 	"github.com/haokejie/antgo-ui/components/modal"
 	"github.com/haokejie/antgo-ui/components/skeleton"
-	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
@@ -18,7 +17,6 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"net/http"
-	"strconv"
 	"time"
 )
 
@@ -49,100 +47,37 @@ func Basic() templ.Component {
 }
 
 // Demo: async
-func Async(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return confirmDialog(mux, app, "modal-confirm-async", "Open Modal with async logic", false)
+func Async() templ.Component {
+	return confirmDialog("modal-confirm-async", "Open Modal with async logic", false)
 }
 
 // Demo: footer
-func Footer(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return confirmDialog(mux, app, "modal-footer", "Open Modal with customized footer", true)
+func Footer() templ.Component {
+	return confirmDialog("modal-footer", "Open Modal with customized footer", true)
 }
 
-// 保留对话框及触发按钮，只更新内容和底部操作。
-func confirmDialog(mux *http.ServeMux, app *antgo.App, id, label string, custom bool) (templ.Component, error) {
-	open := state.New(id+"-open", false)
-	body, footer := id+"-body", id+"-footer"
-	var submit, cancel event.Binding[button.Click]
-	var done event.Binding[struct{}]
-	contentFor := func(busy bool) templ.Component {
-		var text templ.Component = antgo.Text("Content of the modal")
-		delay := 2 * time.Second
-		if custom {
-			text = paragraphs()
-			delay = 3 * time.Second
-		} else if busy {
-			text = antgo.Text("The modal will be closed after two seconds")
-		}
-		if !busy {
-			return text
-		}
-		return antgo.Group(text, countdown(delay, done))
+func confirmDialog(id, label string, custom bool) templ.Component {
+	open, busy := state.New(id+"-open", false), state.New(id+"-busy", false)
+	close, reset := state.Set(open, false), state.Set(busy, false)
+	back, confirm, delay := "取消", "确定", 2*time.Second
+	body := antgo.Group(antgo.ShowWhen(state.Not(busy), antgo.Text("Content of the modal")), antgo.ShowWhen(state.Truth(busy), antgo.Text("The modal will be closed after two seconds")))
+	if custom {
+		back, confirm, delay = "Return", "Submit", 3*time.Second
+		body = paragraphs()
 	}
-	actions := func(busy bool) templ.Component {
-		back, confirm := "取消", "确定"
-		if custom {
-			back, confirm = "Return", "Submit"
-		}
-		action := button.Props{Type: button.Primary, OnClick: submit, Loading: button.LoadingConfig{Active: busy}}
-		buttons := []templ.Component{
-			button.New(button.Props{OnClick: cancel}, antgo.Text(back)),
-			button.New(action, antgo.Text(confirm)),
-		}
-		if custom {
-			action.Href = "https://google.com"
-			action.Target = "_blank"
-			buttons = append(buttons, button.New(action, antgo.Text("Search on Google")))
-		}
-		return antgo.Group(buttons...)
+	submit := event.Do[button.Click](state.Set(busy, true), event.After(delay, close, reset))
+	action := button.Props{Type: button.Primary, OnClick: submit, LoadingWhen: state.Truth(busy)}
+	buttons := []templ.Component{
+		button.New(button.Props{OnClick: event.Do[button.Click](close, reset)}, antgo.Text(back)),
+		button.New(action, antgo.Text(confirm)),
 	}
-	render := func(busy bool) event.Result {
-		result := event.Result{Fragments: []event.Fragment{
-			event.Replace(body, contentFor(busy)), event.Replace(footer, actions(busy)),
-		}}
-		if !busy {
-			result.Commands = []event.Command{event.Send(state.Set(open, false))}
-		}
-		return result
-	}
-	var err error
-	done, err = bind[struct{}](mux, app, id+"-done", func() event.Result { return render(false) }, body, footer)
-	if err != nil {
-		return nil, err
-	}
-	submit, err = bind[button.Click](mux, app, id+"-ok", func() event.Result { return render(true) }, body, footer)
-	if err != nil {
-		return nil, err
-	}
-	cancel, err = bind[button.Click](mux, app, id+"-cancel", func() event.Result { return render(false) }, body, footer)
-	if err != nil {
-		return nil, err
-	}
-	dismiss, err := bind[event.DOMEvent](mux, app, id+"-dismiss", func() event.Result { return render(false) }, body, footer)
-	if err != nil {
-		return nil, err
+	if custom {
+		action.Href, action.Target = "https://google.com", "_blank"
+		buttons = append(buttons, button.New(action, antgo.Text("Search on Google")))
 	}
 	return antgo.Group(trigger(label, state.Set(open, true)), modal.New(modal.Props{
-		Title: content.Text("Title"), Bind: state.Bind(open), OnCancel: dismiss,
-		Footer: content.View(antgo.Region(footer, actions(false))),
-	}, antgo.Region(body, contentFor(false)))), nil
-}
-
-func countdown(delay time.Duration, done event.Binding[struct{}]) templ.Component {
-	return statistic.Timer(statistic.TimerProps{
-		Props: statistic.Props{Value: time.Now().Add(delay).UnixMilli(), Style: semantic.Style{"display": "none"}},
-		Type:  statistic.CountDown, OnFinish: done,
-	})
-}
-
-func bind[E any](mux *http.ServeMux, app *antgo.App, path string, run func() event.Result, regions ...string) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E]("/actions/showcase/"+path, func(context.Context, E) (event.Result, error) {
-		return run(), nil
-	}, event.WithRegions(regions...))
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
+		Title: content.Text("Title"), Bind: state.Bind(open), OnCancel: event.Do[event.DOMEvent](close, reset), DestroyOnHidden: option.Some(true),
+		Footer: content.View(antgo.Group(buttons...))}, body))
 }
 
 // Demo: mask
@@ -217,53 +152,17 @@ func Locale() templ.Component {
 }
 
 // Demo: manual
-func Manual(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "modal-countdown"
+func Manual() templ.Component {
 	k := key.String("countdown")
-	tick := make([]event.Binding[struct{}], 6)
-	render := func(seconds int) templ.Component {
-		if seconds == 0 {
-			return templ.NopComponent
-		}
-		return statistic.Timer(statistic.TimerProps{
-			Props:    statistic.Props{Value: time.Now().Add(time.Second).UnixMilli(), Style: semantic.Style{"display": "none"}},
-			Type:     statistic.CountDown,
-			OnFinish: tick[seconds-1],
-		})
+	notice := func(seconds int) event.Command {
+		return modal.Success(modal.MethodProps{Key: k, Props: modal.Props{Title: content.Text("This is a notification message")}, Content: content.Text(fmt.Sprintf("This modal will be destroyed after %d second.", seconds))})
 	}
-	step := func(seconds int) event.Result {
-		command := modal.Destroy(k)
-		if seconds > 0 {
-			command = modal.Success(modal.MethodProps{
-				Key:     k,
-				Props:   modal.Props{Title: content.Text("This is a notification message")},
-				Content: content.Text(fmt.Sprintf("This modal will be destroyed after %d second.", seconds)),
-			})
-		}
-		return event.Result{Commands: []event.Command{command}, Fragments: []event.Fragment{event.Replace(id, render(seconds))}}
+	actions := []event.Action{notice(5)}
+	for tick := 1; tick < 5; tick++ {
+		actions = append(actions, event.After(time.Duration(tick)*time.Second, notice(5-tick)))
 	}
-	for i := range 5 {
-		endpoint, err := event.NewEndpoint[struct{}](
-			"/actions/showcase/"+id+"-"+strconv.Itoa(i),
-			func(context.Context, struct{}) (event.Result, error) { return step(i), nil },
-			event.WithRegions(id),
-		)
-		if err != nil {
-			return nil, err
-		}
-		mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-		tick[i] = endpoint.Binding()
-	}
-	start, err := event.NewEndpoint[button.Click](
-		"/actions/showcase/"+id,
-		func(context.Context, button.Click) (event.Result, error) { return step(5), nil },
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(start.Path(), app.EventHandler(start))
-	return antgo.Group(button.New(button.Props{OnClick: start.Binding()}, antgo.Text("Open modal to close in 5s")), antgo.Region(id)), nil
+	actions = append(actions, event.After(5*time.Second, modal.Destroy(k)))
+	return button.New(button.Props{OnClick: event.Do[button.Click](actions...)}, antgo.Text("Open modal to close in 5s"))
 }
 
 // Demo: position
@@ -433,32 +332,16 @@ func StyleClass() templ.Component {
 }
 
 // Demo: loading
-func Loading(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Loading() templ.Component {
 	const id = "modal-loading-preview"
 	open := state.New(id+"-open", false)
-	var start event.Binding[button.Click]
-	done, err := bind[struct{}](mux, app, id+"-done", func() event.Result {
-		return event.Result{Fragments: []event.Fragment{event.Replace(id, antgo.Group(paragraphs(),
-			flex.New(flex.Props{Justify: "flex-end"}, button.New(button.Props{Type: button.Primary, OnClick: start}, antgo.Text("Reload"))),
-		))}}
-	}, id)
-	if err != nil {
-		return nil, err
-	}
-	start, err = bind[button.Click](mux, app, id+"-start", func() event.Result {
-		placeholder := skeleton.New(skeleton.Props{Active: true, Title: false, Paragraph: skeleton.ParagraphConfig{Rows: option.Some(4)}})
-		return event.Result{
-			Commands:  []event.Command{event.Send(state.Set(open, true))},
-			Fragments: []event.Fragment{event.Replace(id, antgo.Group(placeholder, countdown(2*time.Second, done)))},
-		}
-	}, id)
-	if err != nil {
-		return nil, err
-	}
+	first, again := state.New(id+"-pending", false), state.New(id+"-reloading", false)
+	load := event.Do[button.Click](state.Set(open, true), state.Set(again, false), state.Set(first, true), event.After(2*time.Second, state.Set(first, false)))
+	reload := event.Do[button.Click](state.Set(again, true), event.After(2*time.Second, state.Set(again, false)))
+	placeholder := skeleton.New(skeleton.Props{Active: true, Title: false, Paragraph: skeleton.ParagraphConfig{Rows: option.Some(4)}})
 	return antgo.Group(
-		button.New(button.Props{Type: button.Primary, OnClick: start}, antgo.Text("Open Modal")),
-		modal.New(modal.Props{Title: content.Text("Loading Modal"), Bind: state.Bind(open), ForceRender: true,
-			Footer: content.Null(), OnCancel: event.Do[event.DOMEvent](state.Set(open, false)),
-		}, antgo.Region(id)),
-	), nil
+		button.New(button.Props{Type: button.Primary, OnClick: load}, antgo.Text("Open Modal")),
+		modal.New(modal.Props{Title: content.Text("Loading Modal"), Bind: state.Bind(open), ForceRender: true, Footer: content.Null(), OnCancel: event.Do[event.DOMEvent](state.Set(open, false))},
+			antgo.ShowWhen(state.Any(state.Truth(first), state.Truth(again)), placeholder),
+			antgo.ShowWhen(state.All(state.Not(first), state.Not(again)), paragraphs(), flex.New(flex.Props{Justify: "flex-end"}, button.New(button.Props{Type: button.Primary, OnClick: reload}, antgo.Text("Reload"))))))
 }

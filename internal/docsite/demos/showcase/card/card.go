@@ -1,7 +1,6 @@
 package carddemo
 
 import (
-	"context"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/avatar"
@@ -13,10 +12,9 @@ import (
 	"github.com/haokejie/antgo-ui/components/tabs"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
-	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
-	"net/http"
+	"github.com/haokejie/antgo-ui/state"
 )
 
 func example(p card.Props) templ.Component {
@@ -83,13 +81,13 @@ func portrait() content.Node {
 }
 
 // Demo: loading
-func Loading(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
+func Loading() templ.Component {
 	const id = "card-loading-preview"
-	render := func(e switcher.Change) templ.Component {
+	render := func(checked bool) templ.Component {
 		text := element.New("p", element.Props{}, antgo.Text("This is the description"))
 		item := card.New(
 			card.Props{
-				Loading: !e.Checked,
+				Loading: !checked,
 				Actions: []content.Node{content.Text("✎"), content.Text("⚙"), content.Text("•••")},
 				Style:   semantic.Style{"width": "300px", "max-width": "100%"},
 			},
@@ -97,18 +95,15 @@ func Loading(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		)
 		return stack(item, item)
 	}
-	change, err := update(mux, app, id, render)
-	if err != nil {
-		return nil, err
-	}
+	enabled := state.New(id, false)
 	return stack(
 		switcher.New(switcher.Props{
-			OnChange: change,
-			Attrs:    templ.Attributes{"aria-label": "Show card content"},
-			Style:    semantic.Style{"align-self": "flex-start"},
+			Bind:  state.Bind(enabled),
+			Attrs: templ.Attributes{"aria-label": "Show card content"},
+			Style: semantic.Style{"align-self": "flex-start"},
 		}),
-		antgo.Region(id, render(switcher.Change{})),
-	), nil
+		antgo.ShowWhen(state.Truth(enabled), render(true)), antgo.ShowWhen(state.Not(enabled), render(false)),
+	)
 }
 
 // Demo: grid-card
@@ -192,21 +187,6 @@ func StyleClass() templ.Component {
 	}
 	meta.Styles = semantic.Styles{"title": {"color": "#A7AAE1"}, "description": {"color": "#A7AAE1"}}
 	return row(object, card.New(p, card.Meta(meta)))
-}
-
-func update[T any](mux *http.ServeMux, app *antgo.App, id string, render func(T) templ.Component) (event.Binding[T], error) {
-	change, err := event.NewEndpoint[T](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e T) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[T]{}, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return change.Binding(), nil
 }
 
 func stack(items ...templ.Component) templ.Component {

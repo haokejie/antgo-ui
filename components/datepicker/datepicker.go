@@ -304,6 +304,14 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
+		if (p.BindSize.IsSet() || p.BindPlacement.IsSet()) && (p.ResolveSemantic != nil || defaults.Resolve.IsSet()) {
+			return fmt.Errorf("datepicker: bound appearance cannot execute Go semantic callbacks")
+		}
+		size, sizeBinding, err := control.Appearance(ctx, "datepicker", "Size", p.Size, p.BindSize, "small", "medium", "middle", "large")
+		if err != nil {
+			return err
+		}
+		p.Size = size
 		if p.Size == config.Medium {
 			p.Size = config.Middle
 		}
@@ -398,7 +406,10 @@ func New(props Props) templ.Component {
 		if index, ok := clearConfig.TabIndex.Get(); ok {
 			clearTabIndex = &index
 		}
-		placement := p.Placement
+		placement, placementBinding, err := control.Appearance(ctx, "datepicker", "Placement", p.Placement, p.BindPlacement, "topLeft", "topRight", "bottomLeft", "bottomRight")
+		if err != nil {
+			return err
+		}
 		if placement == "" {
 			placement = "bottomLeft"
 			if settings.Direction == config.RTL {
@@ -410,6 +421,12 @@ func New(props Props) templ.Component {
 			caller = templ.Classes(caller, settings.RangePicker.Class).String()
 		}
 		wire := map[string]any{"value": values.Value, "controlled": values.ValueControlled, "pickerValue": values.PickerValue, "pickerValueControlled": values.PickerControlled, "mode": values.Mode, "modeControlled": values.ModeControlled, "open": values.Open, "openControlled": values.OpenControlled, "now": now, "clock": clock, "valueKind": kind, "valueKindExplicit": p.ValueKind != "", "valueOffsetSeconds": 0, "valueOffsetExplicit": p.ValueOffsetSeconds.IsSet(), "locale": localeWire, "formats": fs, "disabled": disabled, "inputReadOnly": p.InputReadOnly, "preserveInvalidOnBlur": p.PreserveInvalidOnBlur, "picker": picker, "needConfirm": needConfirm, "showNow": p.ShowNow.Or(true), "autoFocus": p.AutoFocus, "placeholder": p.Placeholder, "autoComplete": p.AutoComplete, "required": p.Required, "allowClear": clear, "placement": placement, "size": p.Size, "status": status, "variant": p.Variant, "variantSource": variantSource, "prefixCls": prefix, "callerClass": caller, "rootClass": p.RootClass, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "zeroRuntime": zero, "rtl": settings.Direction == config.RTL, "hasFeedback": hasFeedback, "semantics": states, "cells": []any{}}
+		if sizeBinding != nil {
+			wire["sizeBinding"] = sizeBinding
+		}
+		if placementBinding != nil {
+			wire["placementBinding"] = placementBinding
+		}
 		if p.ValueZone != "" {
 			wire["valueZone"] = p.ValueZone
 		} else if kind == date.KindZonedInstant && p.renderer != nil && p.renderer.request != nil && p.renderer.request.ValueZone != "" && len(values.Values) == 0 && !hasRangeValue(values.RangeValues) {

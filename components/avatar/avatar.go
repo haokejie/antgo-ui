@@ -63,6 +63,7 @@ type Props struct {
 	// Size accepts a native preset, a finite number (including zero), or Responsive.
 	Size                          any
 	Gap                           option.Value[float64]
+	BindGap                       state.Binding[float64]
 	Src, Icon, Body               content.Node
 	SrcSet, Alt, CrossOrigin      option.Value[string]
 	Draggable                     option.Value[bool]
@@ -168,7 +169,16 @@ func (a avatarNode) render(ctx context.Context, w io.Writer) error {
 	if p.Gap.IsNull() || p.Draggable.IsNull() || p.HasChildren.IsNull() {
 		return fmt.Errorf("avatar: null scalar prop")
 	}
-	if !avatarcontext.Safe(p.Gap.Or(4)) {
+	gap, _, gapBinding, err := control.Resolve(control.WithoutField(ctx), p.Gap, option.Value[float64]{}, p.BindGap, 4)
+	if err != nil {
+		return err
+	}
+	if gapBinding != nil {
+		if err = control.ValidateNumberBinding(ctx, gapBinding, "avatar"); err != nil {
+			return err
+		}
+	}
+	if !avatarcontext.Safe(gap) {
 		return fmt.Errorf("avatar: gap must be finite and safe")
 	}
 	if p.Shape != "" && p.Shape != Circle && p.Shape != Square {
@@ -331,7 +341,7 @@ func (a avatarNode) render(ctx context.Context, w io.Writer) error {
 	if p.Icon.Kind() == "text" && len(utf16.Encode([]rune(p.Icon.TextValue()))) > 2 {
 		warnings = append(warnings, devwarning.Add(ctx, "Avatar", "breaking", "`icon` is using ReactNode instead of string naming in v4. Please check `"+p.Icon.TextValue()+"` at https://ant.design/components/icon", true)...)
 	}
-	wire := protocol.AvatarConfig{Kind: "avatar", RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, BaseClass: base, Size: size, Shape: shape, Gap: p.Gap.Or(4), SrcKind: srcKind, Src: src, SrcSet: srcSet, SrcSetPresent: p.BindSrcSet.IsSet() || p.SrcSet.IsSet() && !p.SrcSet.IsNull(), SrcIdentity: sourceIdentity(p.Src), SrcTruthy: truth, HasIcon: hasIcon, HasChildren: hasChildren, PreserveImage: p.PreserveImageOnError, PreserveImageWhen: preserve, SrcBinding: srcBind, SrcSetBinding: setBind, TextBinding: textBind, OnError: onError, OnClick: onClick, Events: events, Styles: styles, Context: parent, Warnings: warnings}
+	wire := protocol.AvatarConfig{Kind: "avatar", RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, BaseClass: base, Size: size, Shape: shape, Gap: gap, GapBinding: gapBinding, SrcKind: srcKind, Src: src, SrcSet: srcSet, SrcSetPresent: p.BindSrcSet.IsSet() || p.SrcSet.IsSet() && !p.SrcSet.IsNull(), SrcIdentity: sourceIdentity(p.Src), SrcTruthy: truth, HasIcon: hasIcon, HasChildren: hasChildren, PreserveImage: p.PreserveImageOnError, PreserveImageWhen: preserve, SrcBinding: srcBind, SrcSetBinding: setBind, TextBinding: textBind, OnError: onError, OnClick: onClick, Events: events, Styles: styles, Context: parent, Warnings: warnings}
 	classes := avatarClasses(prefix, wire)
 	css, e := avatarCSS(id, prefix, wire, false, 1)
 	if e != nil {

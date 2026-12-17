@@ -11,6 +11,7 @@ var buttonPropsAPI = []apiField{
 	{Name: "Icon", Type: "templ.Component", Description: "在按钮内显示图标。只有图标时，请用 Attrs 提供 aria-label。", Default: ""},
 	{Name: "IconPlacement", Type: "button.IconPlacement", Description: "将图标放在文字前面或后面。", Default: "start"},
 	{Name: "Loading", Type: "button.LoadingConfig", Description: "控制加载状态、显示延迟和加载图标。", Default: "Active = false"},
+	{Name: "LoadingWhen", Type: "state.Condition", Description: "条件为真时显示加载状态，支持自定义 Loading.Icon，不能同时设置 Active 或 Delay。", Default: ""},
 	{Name: "Disabled", Type: "option.Value[bool]", Description: "禁用按钮。用 option.Some(false) 可覆盖 Provider 的禁用设置。", Default: "false"},
 	{Name: "DisabledWhen", Type: "state.Condition", Description: "条件成立时禁用按钮，与 Disabled 共同生效。", Default: ""},
 	{Name: "OnClick", Type: "event.Binding[button.Click]", Description: "绑定点击事件，可执行本地操作或调用 Go 端点。", Default: ""},

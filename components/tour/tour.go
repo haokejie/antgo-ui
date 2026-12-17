@@ -112,7 +112,7 @@ func New(props Props) templ.Component {
 				return e
 			}
 		}
-		g, e := gapOptions(p.Gap)
+		g, e := gapOptions(ctx, p.Gap)
 		if e != nil {
 			return e
 		}

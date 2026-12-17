@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Locator = ReturnType<Page["locator"]>;
 
@@ -359,3 +360,64 @@ for (const viewport of [
     });
   });
 }
+
+test("Showcase ColorPicker repaints the custom trigger locally without remounting", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/color-picker?example=color-picker-demo-trigger",
+  );
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const stage = page.locator(".demo-stage");
+  const button = stage.getByRole("button", { name: "Open" });
+  const color = () => button.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const start = await color();
+  const node = await button.elementHandle();
+  await button.click();
+  await page
+    .locator(".ant-color-picker-select")
+    .first()
+    .click({ position: { x: 170, y: 70 } });
+  await expect.poll(color).not.toBe(start);
+  expect(await node.evaluate((el) => el.isConnected)).toBe(true);
+  expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("Showcase ColorPicker mirrors live changes from the first control and committed changes from the second", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/color-picker?example=color-picker-demo-controlled",
+  );
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") requests.push(request.url());
+  });
+  const controls = page.locator(".demo-stage .ant-color-picker-trigger");
+  const color = (i: number) =>
+    controls
+      .nth(i)
+      .locator("[data-antgo-colorpicker-trigger-color]")
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+  const palette = page.locator(".ant-color-picker-select:visible");
+  const start = await color(0);
+  await controls.first().click();
+  await palette.click({ position: { x: 100, y: 80 } });
+  await expect.poll(() => color(0)).not.toBe(start);
+  const next = await color(0);
+  await expect.poll(() => color(1)).toBe(next);
+  await controls.first().click();
+  await expect(palette).toHaveCount(0);
+  await controls.nth(1).click();
+  await palette.click({ position: { x: 50, y: 20 } });
+  await expect.poll(() => color(1)).not.toBe(next);
+  await expect.poll(() => color(0)).toBe(await color(1));
+  expect(requests).toEqual([]);
+  await healthy();
+});

@@ -6,7 +6,10 @@ import (
 	"fmt"
 	"github.com/haokejie/antgo-ui/components/dropdown"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/internal/control"
+	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
 )
 
@@ -63,6 +66,12 @@ func (r FilterRef) SetSelectedKeys(keys any) event.Action {
 	return filterAction{ref: r, data: map[string]any{"action": "keys", "keys": json.RawMessage(raw)}, err: err}
 }
 
+// SetSearchText reads the current search term when the action runs. An
+// empty term clears the draft. Combine it with Confirm to apply the filter.
+func (r FilterRef) SetSearchText(text state.Binding[string]) event.Action {
+	return filterAction{ref: r, data: map[string]any{"action": "keys"}, text: text}
+}
+
 func (r FilterRef) Confirm(options ...FilterConfirmOptions) event.Action {
 	data := map[string]any{"action": "confirm"}
 	var err error
@@ -104,6 +113,7 @@ func filterActionBool(data map[string]any, name string, value option.Value[bool]
 
 type filterAction struct {
 	ref  FilterRef
+	text state.Binding[string]
 	data map[string]any
 	err  error
 }
@@ -121,6 +131,22 @@ func (a filterAction) JSON(ctx context.Context) (json.RawMessage, error) {
 	data := make(map[string]any, len(a.data)+1)
 	for key, value := range a.data {
 		data[key] = value
+	}
+	if a.text.IsSet() {
+		raw, _, err := a.text.Source(ctx)
+		if err != nil {
+			return nil, err
+		}
+		b, err := protocol.Decode[protocol.ValueBinding]("ValueBinding", raw)
+		if err != nil {
+			return nil, err
+		}
+		if err = control.ValidateStringBinding(ctx, &b, "table: filter text"); err != nil {
+			return nil, err
+		}
+		data["textBinding"] = b
+	} else if data["action"] == "keys" && data["keys"] == nil {
+		return nil, fmt.Errorf("table: filter text binding required")
 	}
 	data["column"] = a.ref.column
 	return event.NewCommand("table.filter", a.ref.owner, data).JSON(ctx)

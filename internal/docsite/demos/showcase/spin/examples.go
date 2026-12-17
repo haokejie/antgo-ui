@@ -1,7 +1,6 @@
 package spindemo
 
 import (
-	"context"
 	"fmt"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
@@ -18,7 +17,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
 )
 
 // Demo: basic
@@ -121,8 +119,8 @@ func source(id string, initial float64) (form.Ref[loadingState], templ.Component
 }
 
 // Demo: percent
-func Percent(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	const id = "spin-percent"
+func Percent() templ.Component {
+	automatic := state.New("spin-automatic", false)
 	render := func(auto bool) templ.Component {
 		var items []templ.Component
 		ref, hidden := source("spin-cycle", -50)
@@ -131,21 +129,18 @@ func Percent(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		}
 		for _, size := range []spin.Size{"small", "default", "large"} {
 			p := spin.Props{Size: size, AutoPercent: auto}
-			if !auto {
+			if auto {
+				p.Bind = state.Bind(automatic)
+			} else {
 				p.BindPercent = state.Field[float64](ref.Values(), form.Path("Percent"))
 			}
 			items = append(items, spin.New(p))
 		}
 		return flex.New(flex.Props{Wrap: true, Align: "center", Gap: "medium"}, items...)
 	}
-	toggle, err := update(mux, app, id, id, func(e switcher.Change) templ.Component { return render(e.Checked) })
-	if err != nil {
-		return nil, err
-	}
 	return flex.New(flex.Props{Gap: "medium", Align: "center"},
-		switcher.New(switcher.Props{CheckedChildren: antgo.Text("Auto"), UncheckedChildren: antgo.Text("Auto"), OnChange: toggle}),
-		antgo.Region(id, render(false)),
-	), nil
+		switcher.New(switcher.Props{CheckedChildren: antgo.Text("Auto"), UncheckedChildren: antgo.Text("Auto"), Bind: state.Bind(automatic)}),
+		antgo.ShowWhen(state.Not(automatic), render(false)), antgo.ShowWhen(state.Truth(automatic), render(true)))
 }
 
 // Demo: style-class
@@ -174,19 +169,4 @@ func Fullscreen() templ.Component {
 			Fullscreen:  true,
 		}),
 	)
-}
-
-func update[E any](mux *http.ServeMux, app *antgo.App, path, id string, render func(E) templ.Component) (event.Binding[E], error) {
-	endpoint, err := event.NewEndpoint[E](
-		"/actions/showcase/"+path,
-		func(_ context.Context, e E) (event.Result, error) {
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(e))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return event.Binding[E]{}, err
-	}
-	mux.Handle(endpoint.Path(), app.EventHandler(endpoint))
-	return endpoint.Binding(), nil
 }

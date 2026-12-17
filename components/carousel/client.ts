@@ -1,5 +1,6 @@
 import type {
   Binding,
+  CarouselConfig,
   CarouselControl,
   JSONValue,
 } from "../../internal/browser/generated/protocol";
@@ -72,12 +73,42 @@ type Task = {
   handle: ReturnType<typeof setTimeout> | ReturnType<typeof setInterval>;
 };
 const json = (value: unknown): JSONValue => JSON.parse(JSON.stringify(value));
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+function placement(config: CarouselConfig, context: ComponentContext): CarouselConfig {
+  if (!config.dotPlacementBinding) return config;
+  const dotPlacement = context.models.read(config.dotPlacementBinding, "string");
+  if (
+    dotPlacement !== "start" &&
+    dotPlacement !== "end" &&
+    dotPlacement !== "top" &&
+    dotPlacement !== "bottom"
+  )
+    throw Error("carousel: invalid bound dot placement");
+  if (dotPlacement === config.dotPlacement) return config;
+  const vertical = dotPlacement === "start" || dotPlacement === "end";
+  const reverseLabels = config.settings.rtl && vertical !== config.settings.vertical;
+  return {
+    ...config,
+    dotPlacement,
+    prevLabel: reverseLabels ? config.nextLabel : config.prevLabel,
+    nextLabel: reverseLabels ? config.prevLabel : config.nextLabel,
+    dotsClass: config.dotsClass.replace(
+      `slick-dots-${config.dotPlacement}`,
+      `slick-dots-${dotPlacement}`,
+    ),
+    settings: {
+      ...config.settings,
+      vertical,
+      verticalSwiping: vertical,
+    },
+  };
+}
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  placement(read(root).c, context);
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c: base, prefix } = read(root);
+    const { c: declared, prefix } = read(root);
+    let base = placement(declared, context);
     const breakpoints = [...(base.responsive ?? [])].sort((a, b) => a.maxWidth - b.maxWidth);
     let c = base;
     const child = (tree: HTMLElement, selector: string) => {
@@ -377,6 +408,8 @@ export const mount: Mount = (root, context) =>
           `:scope > [data-antgo-carousel-arrow="${direction}"]`,
         );
         if (v.arrows && !arrow) throw Error("carousel: missing arrow");
+        if (arrow && declared.dotPlacementBinding)
+          arrow.setAttribute("aria-label", direction === "next" ? c.nextLabel : c.prevLabel);
         if (arrow?.dataset.antgoCarouselCustomArrow) {
           arrow.setAttribute(
             "aria-disabled",
@@ -391,6 +424,12 @@ export const mount: Mount = (root, context) =>
         );
       }
       const dots = inner.querySelector<HTMLElement>(":scope > [data-antgo-carousel-dots]");
+      if (dots && declared.dotPlacementBinding) {
+        for (const side of ["start", "end", "top", "bottom"]) {
+          if (side !== c.dotPlacement)
+            dots.classList.replace(`slick-dots-${side}`, `slick-dots-${c.dotPlacement}`);
+        }
+      }
       const pages = paging?.visible() ?? dots?.children;
       if ((pages?.length ?? 0) !== v.dots.length) throw Error("carousel: dots frontier changed");
       v.dots.forEach((dot, i) => {
@@ -576,10 +615,22 @@ export const mount: Mount = (root, context) =>
         }
       }
     }
+    function keepSlide(previousRTL: boolean) {
+      if (previousRTL === p.rtl) return;
+      const count = slideCount(c);
+      if (!count) return;
+      // Slick numbers the same physical slides in reverse when switching to RTL.
+      const reversed = count - 1 - (((state.currentSlide % count) + count) % count);
+      state.currentSlide = p.infinite
+        ? reversed
+        : Math.min(reversed, Math.max(0, count - p.slidesToShow));
+      state.targetSlide = state.currentSlide;
+    }
     function snapshot(): JSONValue {
       return {
         version: 1,
         vertical: p.vertical,
+        rtl: p.rtl,
         state: json(state),
         clickable,
         measured: [list.offsetWidth, list.offsetHeight],
@@ -638,6 +689,8 @@ export const mount: Mount = (root, context) =>
       c = bp ? responsiveConfig(base, bp) : base;
       p = settings(c);
       state.slideCount = slideCount(c);
+      if (remount && declared.dotPlacementBinding && typeof saved.rtl === "boolean")
+        keepSlide(saved.rtl);
       clickable = saved.clickable;
       nextTask = saved.nextTask;
       adaptive = typeof saved.adaptive === "number" ? saved.adaptive : undefined;
@@ -996,6 +1049,22 @@ export const mount: Mount = (root, context) =>
     });
     observer.observe(list);
     window.addEventListener("resize", () => scheduleResize(), { signal: owner.signal });
+    if (declared.dotPlacementBinding) {
+      owner.cleanup(
+        context.models.subscribe(() => {
+          const next = placement(declared, context);
+          if (next.dotPlacement === base.dotPlacement) return;
+          base = next;
+          const bp = breakpoints.find((row) => row.maxWidth === currentBreakpoint);
+          c = bp ? responsiveConfig(base, bp) : base;
+          const previousRTL = p.rtl;
+          p = settings(c);
+          keepSlide(previousRTL);
+          paint();
+          measure();
+        }),
+      );
+    }
     owner.cleanup(context.themes.registerComponentVariables(root, "Carousel", prefix));
     owner.cleanup(
       registerCarousel(root, {

@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Entry = {
   path: string;
@@ -433,4 +434,95 @@ test.describe("Table Go filter desktop", () => {
     await healthy(page, run);
     await capture(page, "custom");
   });
+});
+
+async function localShowcase(page: Page, example: string) {
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const healthy = await openComponent(page, `/components/table?example=table-demo-${example}`);
+  return {
+    stage: page.locator(".demo-stage"),
+    async verify() {
+      expect(posts).toEqual([]);
+      await healthy();
+    },
+  };
+}
+
+test("Showcase Table custom search keeps the draft and filters rows locally", async ({ page }) => {
+  const { stage, verify } = await localShowcase(page, "custom-filter-panel");
+  const trigger = stage.locator('[data-antgo-table-header="name"] .ant-table-filter-trigger');
+  const records = stage.locator("[data-antgo-table-row]");
+  await trigger.click();
+  const search = page.getByPlaceholder("Search name");
+  await search.pressSequentially("Jim");
+  await expect(search).toBeFocused();
+  await expect(records).toHaveCount(4);
+  await search.press("Enter");
+  await expect(records).toHaveCount(2);
+  await expect(records).toContainText(["Jim Green", "Jim Red"]);
+  await expect(search).toBeHidden();
+  await trigger.click();
+  await expect(search).toHaveValue("Jim");
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(records).toHaveCount(4);
+  await verify();
+});
+
+test("Showcase Table keeps selection count and reset on the current page", async ({ page }) => {
+  const { stage, verify } = await localShowcase(page, "row-selection-and-operation");
+  const reload = stage.getByRole("button", { name: "Reload" });
+  const choice = stage.locator('tbody input[type="checkbox"]').first();
+  await expect(reload).toBeDisabled();
+  await choice.check();
+  await expect(stage).toContainText("Selected 1 items");
+  await reload.click();
+  await expect(reload).toBeDisabled();
+  await expect(choice).not.toBeChecked();
+  await expect(stage).not.toContainText("Selected");
+  await verify();
+});
+
+test("Showcase Table local custom menu selects odd and even rows on the current page", async ({
+  page,
+}) => {
+  const { stage, verify } = await localShowcase(page, "row-selection-custom");
+  const trigger = stage.getByRole("button", { name: "选择菜单" });
+  const rows = stage.locator('tbody input[type="checkbox"]');
+  await expect(rows).toHaveCount(10);
+  for (const [index, kind] of ["Odd", "Even"].entries()) {
+    await trigger.press("Enter");
+    await page.getByRole("menuitem", { name: `Select ${kind} Row` }).click();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect
+      .poll(() =>
+        rows.evaluateAll((inputs) => inputs.map((input) => (input as HTMLInputElement).checked)),
+      )
+      .toEqual(Array.from({ length: 10 }, (_, i) => i % 2 === index));
+  }
+  await verify();
+});
+
+test("Showcase Table changes selection type locally", async ({ page }) => {
+  const { stage, verify } = await localShowcase(page, "row-selection");
+  await expect(stage.locator('tbody input[type="checkbox"]:visible')).toHaveCount(4);
+  await stage.getByText("Radio", { exact: true }).click();
+  const radios = stage.locator('tbody input[type="radio"]:visible');
+  await expect(radios).toHaveCount(4);
+  await expect(radios.last()).toBeDisabled();
+  await verify();
+});
+
+test("Showcase Table toggles a short or paginated data set locally", async ({ page }) => {
+  const { stage, verify } = await localShowcase(page, "auto-height");
+  const toggle = stage.getByRole("switch");
+  const records = stage.locator("[data-antgo-table-row]:visible");
+  await expect(records).toHaveCount(10);
+  await toggle.click();
+  await expect(records).toHaveCount(2);
+  await toggle.click();
+  await expect(records).toHaveCount(10);
+  await verify();
 });

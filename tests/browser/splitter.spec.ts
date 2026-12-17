@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Profile = "basic" | "lazy" | "collapse" | "model" | "motion";
 type Entry = { name: string; data: unknown };
@@ -710,3 +711,39 @@ for (const profile of ["basic", "lazy"] as const)
       profile === "lazy" ? ["start", "end"] : ["start", "resize", "resize", "resize", "end"],
     );
   });
+
+test("Showcase Splitter retains sizes when disabled and resets locally", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/splitter");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") requests.push(request.url());
+  });
+  for (const demo of ["control", "reset"]) {
+    const sample = page.locator(`#splitter-demo-${demo} .demo-stage`);
+    const dragger = sample.getByRole("separator").first();
+    await dragger.scrollIntoViewIfNeeded();
+    const width = () =>
+      sample
+        .locator(".ant-splitter-panel")
+        .first()
+        .evaluate((el) => el.getBoundingClientRect().width);
+    const before = await width();
+    await dragger.hover();
+    const rect = await dragger.boundingBox();
+    if (!rect) throw Error("missing splitter dragger");
+    await page.mouse.down();
+    await page.mouse.move(rect.x + rect.width / 2 + 60, rect.y + rect.height / 2, { steps: 3 });
+    await page.mouse.up();
+    await expect.poll(width).toBeGreaterThan(before + 35);
+    if (demo === "control") {
+      await sample.getByRole("switch").click();
+      await expect(dragger).toHaveAttribute("aria-disabled", "true");
+      expect(await width()).toBeGreaterThan(before + 35);
+      await sample.getByText("Reset", { exact: true }).click();
+      await expect(dragger).toHaveAttribute("aria-disabled", "true");
+    } else await dragger.dblclick();
+    await expect.poll(width).toBeCloseTo(before, 0);
+  }
+  expect(requests).toEqual([]);
+  await healthy();
+});

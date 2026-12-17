@@ -16,7 +16,7 @@ import {
   mountDOMEvents,
   validateDOMEvents,
 } from "../../internal/browser/shared/dom-events";
-import { fieldChange, normalize } from "../../internal/browser/shared/fields";
+import { fieldChange, fieldValidate, normalize } from "../../internal/browser/shared/fields";
 import { captureFocus, isRestoringFocus, restoreFocus } from "../../internal/browser/shared/focus";
 import { registerFocusControl } from "../../internal/browser/shared/focus-control";
 import { equalJSON } from "../../internal/browser/shared/json";
@@ -56,6 +56,7 @@ function read(root: HTMLElement, context: ComponentContext) {
     )
   )
     throw Error("slider: invalid disabled flags");
+  for (const condition of raw.handleDisabledWhen ?? []) context.models.condition(condition);
   const c = { ...raw, disabled };
   const source = root.nextElementSibling;
   if (
@@ -97,7 +98,12 @@ export const mount: Mount = (root, context) =>
     const off = () =>
       root.hasAttribute("data-antgo-form-pending") ||
       !!(c.disabledWhen && context.models.condition(c.disabledWhen));
-    const disabled = () => (off() ? true : c.disabled);
+    const disabled = () => {
+      if (off() || c.disabled === true) return true;
+      if (c.handleDisabledWhen)
+        return c.handleDisabledWhen.map((condition) => context.models.condition(condition));
+      return c.disabled;
+    };
     let dragChange: SliderDragChange | undefined;
     const parentClasses = new WeakMap<HTMLElement, string[]>();
     const state = createSliderState(
@@ -644,6 +650,7 @@ export const mount: Mount = (root, context) =>
             value,
           });
         }
+        if (event.kind === "change" && !readSliderParent(root)) fieldValidate(root);
       }
     };
     const delay = (name: "hover" | "focused" | "locked", value: boolean, immediately = false) => {

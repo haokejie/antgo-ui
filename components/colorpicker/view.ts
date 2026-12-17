@@ -143,6 +143,8 @@ export function paintView(view: View): string {
     );
     body(view);
     text(view);
+  } else if (trigger) {
+    css.push(`#${CSS.escape(trigger.id)}{--ant-color-picker-value:${cssValue(ui.trigger.css)};}`);
   }
   if (content) {
     for (const node of content.querySelectorAll<HTMLElement>(

@@ -1,8 +1,6 @@
 package popoverdemo
 
 import (
-	"context"
-	"errors"
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -15,19 +13,17 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
-	"net/http"
-	"slices"
 )
 
-func compass(arrow string) templ.Component {
+func compass(show, center state.Condition) templ.Component {
 	trigger := func(side popover.Placement, label string) templ.Component {
 		p := popover.Props{
-			Title:         content.Text("Title"),
-			Content:       paragraphs(),
-			Placement:     side,
-			Arrow:         option.Some(arrow != "Hide"),
-			PointAtCenter: option.Some(arrow == "Center"),
-			Trigger:       []string{"click"},
+			Title:             content.Text("Title"),
+			Content:           paragraphs(),
+			Placement:         side,
+			ArrowWhen:         show,
+			PointAtCenterWhen: center,
+			Trigger:           []string{"click"},
 		}
 		return popover.New(p, button.New(button.Props{Style: semantic.Style{"width": "80px"}}, antgo.Text(label)))
 	}
@@ -56,12 +52,19 @@ func compass(arrow string) templ.Component {
 
 // Demo: placement
 func Placement() templ.Component {
-	return compass("Show")
+	return compass(state.Condition{}, state.Condition{})
 }
 
 // Demo: arrow
-func Arrow(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return selectPreview(mux, app, "popover-arrow", []string{"Show", "Hide", "Center"}, compass)
+func Arrow() templ.Component {
+	modes := []string{"Show", "Hide", "Center"}
+	selected := state.New("popover-arrow", new("Show"))
+	var options []radio.GroupOption[string]
+	for _, mode := range modes {
+		options = append(options, radio.GroupOption[string]{Value: mode, Label: antgo.Text(mode)})
+	}
+	center := state.Is(selected, new("Center"))
+	return stack(radio.Group(radio.GroupProps[string]{OptionType: radio.ButtonOption, Bind: state.Bind(selected), Options: options}), compass(state.Any(state.Is(selected, new("Show")), center), center))
 }
 
 // Demo: shift
@@ -168,36 +171,6 @@ func HoverWithClick() templ.Component {
 			button.New(button.Props{}, antgo.Text("Hover and click")),
 		),
 	)
-}
-
-func selectPreview(mux *http.ServeMux, app *antgo.App, id string, labels []string, render func(string) templ.Component) (templ.Component, error) {
-	var options []radio.GroupOption[string]
-	for _, label := range labels {
-		options = append(options, radio.GroupOption[string]{Value: label, Label: antgo.Text(label)})
-	}
-	change, err := event.NewEndpoint[radio.GroupChange[string]](
-		"/actions/showcase/"+id,
-		func(_ context.Context, e radio.GroupChange[string]) (event.Result, error) {
-			if e.Value == nil || !slices.Contains(labels, *e.Value) {
-				return event.Result{}, errors.New("invalid option")
-			}
-			return event.Result{Fragments: []event.Fragment{event.Replace(id, render(*e.Value))}}, nil
-		},
-		event.WithRegions(id),
-	)
-	if err != nil {
-		return nil, err
-	}
-	mux.Handle(change.Path(), app.EventHandler(change))
-	return stack(
-		radio.Group(radio.GroupProps[string]{
-			OptionType:   radio.ButtonOption,
-			DefaultValue: option.Some(&labels[0]),
-			Options:      options,
-			OnChange:     change.Binding(),
-		}),
-		antgo.Region(id, render(labels[0])),
-	), nil
 }
 
 func stack(items ...templ.Component) templ.Component {
