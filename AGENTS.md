@@ -1,14 +1,8 @@
-# Repository Guidelines
+# AntGo UI 协作入口
 
-项目开发规范见 [CONVENTIONS.md](CONVENTIONS.md)。相关开发前读取；改动使已记录的稳定约定变化时，同步更新对应章节。
+开发前读 [日常开发](CONVENTIONS.md#日常开发)，按改动查阅[源码入口](CONVENTIONS.md#源码入口)和[检查范围](CONVENTIONS.md#选择检查)。稳定约定变化时只更新对应章节。组件用法和示例见 [README](README.md)。交付前按[交付检查](CONVENTIONS.md#交付检查)核对改动。
 
-## Agent 操作说明
+## 操作边界
 
-- 独立的 `ant-design` 上游源码目录仅供只读参考，版本以 `tests/conformance/upstream.json` 为准。本项目代码应放在当前工作目录。
-- 提交和推送均须获得明确授权。项目初始化、依赖安装和公共 API 变更须获得明确授权。
-
-## 长任务接续
-
-- 本地完整实现任务入口见 [.task/workflows/antgo-ui/WORKFLOW.md](.task/workflows/antgo-ui/WORKFLOW.md)。继续该任务时先读入口及其当前子任务，再核实 Git 与源码；历史附录按需读取。
-- `.task/`、`.design/` 沿用本地忽略策略，不会随 Git 自动带入其他机器或 worktree；资料缺失时先说明，不能假设已恢复原会话上下文。
-- 协作 worktree 缺少资料时，用 `git worktree list` 核对已有集成 checkout 的同名入口并读取原件，不复制一套任务正文或重新初始化任务树；确实无法定位时再请用户提供入口。
+- 在当前工作区修改项目。独立的 `ant-design` 上游源码目录仅供只读参考，按[固定提交](tests/conformance/upstream.json)查阅源码。
+- 项目初始化、安装依赖、变更公共 API、提交、推送和发布均需用户明确授权。沿用已获授权，提交、推送和发布分别判断。

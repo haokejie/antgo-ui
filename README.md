@@ -6,13 +6,13 @@ Go + templ 服务端渲染组件库，以 Ant Design **6.7.4**（`f7d669e065e0d1
 
 ## 安装
 
-在已有的 Go 模块中使用 Go 1.26.0 或更高版本安装。
+在使用 Go 1.26.0 或更高版本的业务项目中运行以下命令。组件库已包含生成代码和浏览器资源，接入时只需 Go。
 
 ```sh
 go get github.com/haokejie/antgo-ui@latest
 ```
 
-根包名为 `antgo`，各组件单独导入。可直接参考 [net/http 示例](examples/nethttp/main.go) 或 [templ 示例](examples/templ/page.templ)。
+根包名为 `antgo`，按需导入组件。例如，使用 Button 需要以下两个包。
 
 ```go
 import (
@@ -20,6 +20,10 @@ import (
     "github.com/haokejie/antgo-ui/components/button"
 )
 ```
+
+下文示例使用公开模块路径。完整的资源挂载和页面渲染代码见 [net/http 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/nethttp/main.go)和 [templ 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/templ/page.templ)。
+
+[运行示例](#本地运行) · [接入严格 CSP](#接入严格-csp) · [状态与事件](#声明式状态与事件) · [表单](#类型化表单) · [开发组件](CONVENTIONS.md)
 
 ## 从 6.6.7 升级
 
@@ -33,21 +37,19 @@ React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/
 
 ## 本地运行
 
-以下命令在仓库根目录执行。维护者使用的 Go 版本见 [`.tool-versions`](.tool-versions)。生成代码与浏览器产物均随源码提供。
+在仓库根目录启动文档站，访问 <http://127.0.0.1:8080>。
 
 ```sh
 go run ./cmd/docs
 ```
 
-访问 <http://127.0.0.1:8080>。普通消费只需 Go，不运行 npm、templ 或前端构建。
+也可以按接入方式选择一个示例。文档站和 net/http 示例共用 8080 端口，请分开运行。
 
-```sh
-go run ./examples/nethttp
-go run ./examples/templ
-go run ./examples/csp
-```
-
-三个示例分别监听 8080、8081 和 8082。templ 示例已生成，只有修改自己的 `.templ` 文件才需要生成工具。
+| 示例 | 根目录命令 | 地址 |
+| --- | --- | --- |
+| [net/http](examples/nethttp/main.go) | `go run ./examples/nethttp` | <http://127.0.0.1:8080> |
+| [templ](examples/templ/page.templ) | `go run ./examples/templ` | <http://127.0.0.1:8081> |
+| [严格 CSP](examples/csp/main.go) | `go run ./examples/csp` | <http://127.0.0.1:8082> |
 
 ## 接入严格 CSP
 
@@ -970,23 +972,7 @@ AutoFocus 在初次与实际新挂载时聚焦可用按钮；重复 mount 不抢
 
 ## 维护者
 
-```sh
-npm ci --prefix tools/web
-go run ./tools/dev
-```
-
-开发入口执行生成、TS 类型和格式检查、资源打包、Go 构建并启动文档站；保存源码后重建，已连接页面自动刷新。错误显示在终端及开发页面。
-
-```sh
-go run ./tools/generate
-go run ./tools/generate -check
-go test -race ./...
-go vet ./...
-npm --prefix tools/web exec -- playwright install chromium
-npm test --prefix tools/web
-```
-
-项目布局、生成边界与完整命令见 [CONVENTIONS.md](CONVENTIONS.md)。不会由开发或验证命令自动发布、推送。
+在库内开发时，导入路径跟随当前 [go.mod](go.mod)。先看[开发入口](CONVENTIONS.md#日常开发)，再按[改动范围选择检查](CONVENTIONS.md#选择检查)。开发和验证命令不会自动提交、推送或发布。
 
 
 ## 全局 Wave 与声明效果
