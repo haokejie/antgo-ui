@@ -762,7 +762,7 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	warningApp, warningScenarios, err := warningDemo(app, mux)
+	developmentApp, warningScenarios, err := warningDemo(app, mux)
 	if err != nil {
 		return nil, err
 	}
@@ -3056,11 +3056,17 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 				scenarios = tokenWarningScenarios(development, r.URL.Query().Get("initial"), r.URL.Query().Get("view"))
 			}
+			if route == "/configuration/csp" {
+				title = "CSP 接入"
+				if r.URL.Query().Get("mode") != "production" {
+					pageApp = developmentApp
+				}
+			}
 			if route == "/configuration/warnings" {
 				title = "开发诊断"
 				development := r.URL.Query().Get("mode") != "production"
 				if development {
-					pageApp = warningApp
+					pageApp = developmentApp
 				}
 				initial := r.URL.Query().Get("initial")
 				if initial != "medium" {
@@ -3361,8 +3367,9 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				scenarios = []demos.Scenario{scene}
 			}
 			nonce := ""
-			if csp := r.URL.Query().Get("csp"); csp == "1" || csp == "strict" {
+			if csp := r.URL.Query().Get("csp"); route == "/configuration/csp" || csp == "1" || csp == "strict" {
 				nonce = rand.Text()
+				w.Header().Set("Cache-Control", "no-store")
 				imageSources := "'self' data:"
 				if route == "/components/upload" {
 					imageSources += " blob:"

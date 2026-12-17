@@ -28,6 +28,7 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 			<p class="sidebar-label">开始使用</p>
 			<a class={ templ.KV("active", route == "/") } href="/">概览<span>Overview</span></a>
 			<a class={ templ.KV("active", route == "/getting-started") } href="/getting-started">快速开始</a>
+			<a class={ templ.KV("active", route == "/configuration/csp") } href="/configuration/csp">CSP 接入</a>
 			<a class={ templ.KV("active", route == "/runtime") } href="/runtime">状态与事件<span>Runtime</span></a>
 			<a class={ templ.KV("active", route == "/regions") } href="/regions">局部更新<span>Region</span></a>
 			<a class={ templ.KV("active", route == "/themes" || route == "/themes/region" || route == "/themes/go" || route == "/themes/css-vars") } href="/themes">主题与配置<span>Theme</span></a>
@@ -69,6 +70,10 @@ templ layoutContent(route string, title string, catalog catalog, scenarios []dem
 				<h2>使用 templ</h2>
 				<p>组件库自带生成代码。只有自己的 .templ 页面需要运行 templ 生成工具。</p>
 				<pre><code>go run ./examples/templ</code></pre>
+				<h2>使用内容安全策略</h2>
+				<p>查看<a href="/configuration/csp">严格 CSP 接入指南</a>，运行独立示例并验证资源加载。</p>
+			} else if route == "/configuration/csp" {
+				@cspGuide()
 			} else if isComponentPage(route) || route == "/runtime" || route == "/regions" || route == "/themes" || route == "/themes/region" || route == "/themes/go" || route=="/themes/css-vars" || route == "/configuration" || route == "/configuration/variants" || route == "/configuration/components" || route=="/configuration/warnings" || route=="/configuration/token-warnings" {
                 if route == "/components/pagination" {
 <h1>Pagination 分页</h1><p class="lead">按页浏览数据，支持页码与每页条数模型、快速跳转、简洁和响应式模式。</p>

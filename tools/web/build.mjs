@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { build } from "esbuild";
+import { build, transform } from "esbuild";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const dist = path.join(root, "internal/assets/dist");
@@ -165,6 +165,13 @@ const result = await build({
   write: false,
 });
 const outputs = new Map(result.outputFiles.map((f) => [path.basename(f.path), f.contents]));
+// The development listener must run before the parser encounters the first stylesheet.
+const diagnostics = await transform(
+  await readFile(path.join(root, "internal/browser/runtime/csp-diagnostics.ts"), "utf8"),
+  { loader: "ts", format: "iife", target: "es2022", minify: true },
+);
+const cspDiagnostics = `csp-diagnostics-${sha(diagnostics.code).slice(0, 12)}.js`;
+outputs.set(cspDiagnostics, diagnostics.code);
 const resources = {};
 function staticImports(file, seen = new Set()) {
   if (seen.has(file)) return [];
@@ -290,6 +297,7 @@ const manifest = {
   protocol: JSON.parse(await readFile(path.join(root, "internal/schema/protocol.json"), "utf8"))
     .version,
   runtime: path.basename(entry[0]),
+  cspDiagnostics,
   resources,
   files: Object.fromEntries(
     [...outputs].sort(([a], [b]) => a.localeCompare(b)).map(([name, data]) => [name, sha(data)]),

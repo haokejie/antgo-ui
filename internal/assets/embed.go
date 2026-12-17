@@ -26,11 +26,12 @@ type Resource struct {
 	Imports []string `json:"imports"`
 }
 type Manifest struct {
-	Build     string              `json:"build"`
-	Protocol  int                 `json:"protocol"`
-	Runtime   string              `json:"runtime"`
-	Resources map[string]Resource `json:"resources"`
-	Files     map[string]string   `json:"files"`
+	Build          string              `json:"build"`
+	Protocol       int                 `json:"protocol"`
+	Runtime        string              `json:"runtime"`
+	CSPDiagnostics string              `json:"cspDiagnostics"`
+	Resources      map[string]Resource `json:"resources"`
+	Files          map[string]string   `json:"files"`
 }
 type Bundle struct {
 	manifest Manifest
@@ -69,6 +70,9 @@ func Load() (*Bundle, error) {
 	if _, ok := b.files[m.Runtime]; !ok {
 		return nil, fmt.Errorf("antgo: missing runtime")
 	}
+	if _, ok := b.files[m.CSPDiagnostics]; !ok {
+		return nil, fmt.Errorf("antgo: missing CSP diagnostics")
+	}
 	for id, resource := range m.Resources {
 		for _, name := range append(append([]string{}, resource.JS...), resource.CSS...) {
 			if _, ok := b.files[name]; !ok {
@@ -93,8 +97,9 @@ func allResourceIDs(m Manifest) []string {
 	}
 	return ids
 }
-func (b *Bundle) Build() string   { return b.manifest.Build }
-func (b *Bundle) Runtime() string { return b.manifest.Runtime }
+func (b *Bundle) Build() string          { return b.manifest.Build }
+func (b *Bundle) Runtime() string        { return b.manifest.Runtime }
+func (b *Bundle) CSPDiagnostics() string { return b.manifest.CSPDiagnostics }
 func (b *Bundle) Resolve(ids []string) ([]string, error) {
 	var ordered []string
 	seen := map[string]bool{}

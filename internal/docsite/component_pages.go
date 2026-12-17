@@ -96,7 +96,7 @@ func isComponentPage(route string) bool {
 }
 
 func documentRoutes() []string {
-	routes := []string{"/", "/getting-started", "/runtime", "/regions", "/themes", "/themes/region", "/themes/go", "/themes/css-vars", "/configuration", "/configuration/variants", "/configuration/components", "/configuration/warnings", "/configuration/token-warnings", "/configuration/style-precision", "/components/spin/defaults", "/conformance"}
+	routes := []string{"/", "/getting-started", "/runtime", "/regions", "/themes", "/themes/region", "/themes/go", "/themes/css-vars", "/configuration", "/configuration/variants", "/configuration/components", "/configuration/warnings", "/configuration/csp", "/configuration/token-warnings", "/configuration/style-precision", "/components/spin/defaults", "/conformance"}
 	for _, page := range componentPages {
 		routes = append(routes, page.Path)
 	}

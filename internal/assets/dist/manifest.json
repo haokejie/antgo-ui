@@ -1,7 +1,8 @@
 {
-  "build": "084c941dafa9bb68",
+  "build": "1b6eadfccdffec5c",
   "protocol": 151,
-  "runtime": "runtime-6PP4VEVR.js",
+  "runtime": "runtime-5AFBH2NV.js",
+  "cspDiagnostics": "csp-diagnostics-6b3c01ba5ba2.js",
   "resources": {
     "base": {
       "js": [],
@@ -2815,6 +2816,7 @@
     "collapse-static-787626dca889.css": "787626dca889c09043cb2e743a0bcc677b0ba36269a649b6a91a39707ed821e9",
     "colorpicker-e72f3058fddd.css": "e72f3058fddd2ab957a188fd5c9cb24ad7b27afddcf5ee1cdecc737b430f0d2d",
     "colorpicker-static-c977fdf06d90.css": "c977fdf06d90a3575439e34fcdaa0497fb025d10324753952f8629293898e785",
+    "csp-diagnostics-6b3c01ba5ba2.js": "6b3c01ba5ba2db9c5820c2ba35d9f202086e67195442b3b02571c57917e1acba",
     "datepicker-da2037eedbba.css": "da2037eedbba53d89fdc792d491f3778e6508d1d35a7ae3acaa7c2e4ff4e7fa2",
     "datepicker-static-c63d0c56eed5.css": "c63d0c56eed5434697278654dcada4a8df8169594006780b8bd59f69a5de6b16",
     "descriptions-e30258dd40b2.css": "e30258dd40b212b5a197e1e6eedb91164ef8005f1fdd0eed3295a88c07210568",
@@ -2868,7 +2870,7 @@
     "rate-static-9366a9a8de8c.css": "9366a9a8de8cd36418d37eed1dc5c3f66cd227b156acdcc9be9500b2f48e14f9",
     "result-8d30a8fb2905.css": "8d30a8fb29059be18fbc28a5c7953c44a684f9818816e14a36e814ce7a719037",
     "result-static-5087fe8c3be0.css": "5087fe8c3be060ecb339dc34319f85f44379efdafb41259aa826819146f88c68",
-    "runtime-6PP4VEVR.js": "9b03eefa3b306637ac436104d6c2120db1b9706967af7e32259542ab25b1546b",
+    "runtime-5AFBH2NV.js": "284ec44e0999f4a125f6c96fbd8bd0302f7ce65c46d2ac2ad1dc3703c4993821",
     "segmented-cb0f1793668c.css": "cb0f1793668ccf31c58f138adc4ed6daf9157e6840ceb952f1756f999fb192a4",
     "segmented-static-2ce1e3efc098.css": "2ce1e3efc098382c8884fb2784be5f9a6b2fcb1a8becb41de12728b301ecf25d",
     "selectbox-2aa3c7b51f82.css": "2aa3c7b51f82ca192bc72ee972d2b196ce559b82e98c1d712ea9c7bfb465133d",

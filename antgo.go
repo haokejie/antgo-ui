@@ -58,8 +58,10 @@ type App struct {
 	themeEndpoint      string
 }
 type PageProps struct {
-	Title     string
-	Lang      string
+	Title string
+	Lang  string
+	// Nonce is supplied by the host for this HTML response. The host sets
+	// the matching CSP header and handles any custom elements in Head.
 	Nonce     string
 	Head      templ.Component
 	Transport Transport
@@ -176,6 +178,11 @@ func (a *App) Prepare(ctx context.Context, props PageProps, body templ.Component
 	nonce := ""
 	if props.Nonce != "" {
 		nonce = ` nonce="` + html.EscapeString(props.Nonce) + `"`
+	}
+	if a.development {
+		// A deferred module would miss policy violations during HTML parsing.
+		name := a.bundle.CSPDiagnostics()
+		fmt.Fprintf(&head, `<script src="%s" integrity="%s"%s></script>`, html.EscapeString(a.bundle.URL(a.prefix, name)), a.bundle.Integrity(name), nonce)
 	}
 	for _, id := range ids {
 		for _, name := range a.bundle.Resource(id).CSS {

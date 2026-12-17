@@ -37,6 +37,7 @@ test("asset names and bytes track production inputs independently of workspace l
       "internal/schema/modalstyles/rules.json": '{"component": ".__PREFIX__{}"}\n',
       "internal/schema/sharedlinkstyles/rules.json": '{"component": ""}\n',
       "internal/browser/base.css": "body { margin: 0; }\n",
+      "internal/browser/runtime/csp-diagnostics.ts": 'console.log("diagnostics");',
       "internal/browser/runtime/index.ts":
         "export function boot(build, registry) { globalThis.fixture = { build, registry }; } export function mount() {} export function destroy() {}",
       "components/widget/client.ts":
@@ -59,6 +60,7 @@ test("asset names and bytes track production inputs independently of workspace l
     const manifest = JSON.parse(output["manifest.json"]);
     assert.equal(manifest.resources.widget.js.length, 1);
     assert.ok(output[manifest.runtime]);
+    assert.match(output[manifest.cspDiagnostics], /diagnostics/);
     return output;
   }
 

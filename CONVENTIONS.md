@@ -17,7 +17,7 @@ AntGo UI 使用单一 Go module、Go + templ 和 SSR。普通 Go 与 templ 接�
 - `internal/schema/theme/source/` 保存固定上游的主题/色板规则与明确的颜色算子适配；`tools/web/theme.mjs` 生成受限 Go 指令、`theme/algorithms_gen.go`、浏览器代码与 token 类型元数据。高层派生规则不能另写两套；`internal/themeengine/` 只实现生成规则使用的算子。上游期望 fixture 独立保存，常规生成不能改写。
 - `internal/browser/` 放共享 TS 与基础样式。虚拟列表的范围、尺寸缓存和滚动计算统一在 `shared/virtual-list.ts`，各组件负责自己的 DOM 测量、调度与渲染。`internal/assets/dist/` 包含生产 ESM、CSS、manifest 与许可，必须提交并随库分发，不能被通用 dist 忽略规则漏掉。
 - `internal/docsite/` 是文档站；`demos/` 场景由站点和浏览器测试共用。组件页面入口统一在 `component_pages.go` 登记，路由、侧栏和首页组件清单共用该登记；新增演示必须同时提供可访问入口。组件不能反向依赖文档站。
-- `examples/nethttp/`、`examples/templ/` 只使用公共 API。`tests/conformance/` 记录唯一上游基准与覆盖清单，站点 `content/catalog.json` 为其生成副本，不手改。
+- `examples/nethttp/`、`examples/templ/`、`examples/csp/` 只使用公共 API。`tests/conformance/` 记录唯一上游基准与覆盖清单，站点 `content/catalog.json` 为其生成副本，不手改。
 - `tests/browser/` 放 Playwright；维护者 Node 依赖与配置统一在 `tools/web/`。`tools/generate/` 统一生成，`tools/dev/` 编排重建和 SSE 页面刷新。
 - `.task/`、`.design/` 是本地需求、方案和进度，沿用 Git 忽略策略。
 
@@ -30,7 +30,7 @@ AntGo UI 使用单一 Go module、Go + templ 和 SSR。普通 Go 与 templ 接�
 | 命令（根目录） | 用途 |
 | --- | --- |
 | `go run ./cmd/docs` | 直接运行已有生成产物，默认 127.0.0.1:8080 |
-| `go run ./examples/nethttp` / `go run ./examples/templ` | 公共 API 示例，分别监听 8080/8081 |
+| `go run ./examples/nethttp` / `go run ./examples/templ` / `go run ./examples/csp` | 普通 Go、templ 和严格 CSP 示例，分别监听 8080、8081、8082 |
 | `npm ci --prefix tools/web` | 安装维护者依赖 |
 | `go run ./tools/generate` | 协议类型、templ 与站点清单生成、TS/Biome 检查、esbuild 资源生成 |
 | `go run ./tools/generate -protocol-only` | 开发中先生成 schema 对应 Go/TS 类型，供新组件编译；功能组收口仍运行统一生成 |
@@ -354,6 +354,8 @@ root opacity 快照区分静态值、活跃过渡与未渲染状态；断开节�
 共享 animation-clock 对真正 pending play、startTime=null 且本地时间为 0 的 CSS transition 直接保存该精确原点，不为采样替换原生 effect；重复快照不能重排其 ready 任务。零倍速暂停在 ready 之前可保留原生 startTime。该时间只随同页原生模型传递，序列化快照仍用本地时间表示零倍速。
 
 ## 开发诊断
+
+宿主设置 CSP 响应头，每份 HTML 的随机值通过 PageProps.Nonce 传给组件库。仅 Development=true 时，Head 在首批样式之前同步加载独立的 CSP 诊断脚本，沿用页面 nonce、构建指纹和 SRI。该脚本只根据浏览器实际强制执行的 securitypolicyviolation 事件提示可归因的拦截，按页面、指令与原因去重，不记录完整策略、nonce 或请求参数。它不依赖 runtime 挂载成功，不触发 antgo:error 或 Go WarningHandler。接入和排查见 [README](README.md#接入严格-csp)。
 
 App.Options.Development 显式启用开发诊断，默认 false，生产页面和片段不输出诊断描述。WarningHandler 接收成功 Prepare/事件响应渲染后的 antgo.Warning；省略时写标准 Go 日志。回调可能由不同请求并发调用，调用者负责共享接收端同步。Go 去重和弃用聚合按请求隔离，handler 收到完整独立快照；SSR 失败不发布。浏览器按当前页面实例去重，挂载/Region publication 成功后写 console.error，strict=false 的 deprecated 仅首次 console.warn，后续更新同一聚合对象。浏览器挂载回滚不发布或占用去重记录。Go 成功响应的诊断不表示浏览器已提交；两端分别诊断，不跨请求保存全局 mutable list。
 

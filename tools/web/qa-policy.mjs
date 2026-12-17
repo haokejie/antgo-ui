@@ -64,6 +64,7 @@ export const firefoxFiles = new Set([
   "button-styles.spec.ts",
   "configuration.spec.ts",
   "foundation.spec.ts",
+  "csp.spec.ts",
   "go-theme.spec.ts",
   "grid.spec.ts",
   "grid-ordered.spec.ts",
@@ -106,7 +107,7 @@ export const chromiumTags = /@chromium-(?:fixture|quantization|only)/;
 export const smokeTag = /@smoke/;
 export const extraSpecs = {
   runtime: ["protocol.spec.ts", "region-rejection.spec.ts", "empty-ack.spec.ts"],
-  configuration: ["configuration.spec.ts", "go-theme.spec.ts"],
+  configuration: ["configuration.spec.ts", "go-theme.spec.ts", "csp.spec.ts"],
 };
 
 export const sharedGroups = {
@@ -120,6 +121,7 @@ export const sharedGroups = {
   assets: {
     files: [
       "foundation.spec.ts",
+      "csp.spec.ts",
       "protocol.spec.ts",
       "runtime.spec.ts",
       "regions.spec.ts",

@@ -34,9 +34,27 @@ go run ./cmd/docs
 ```sh
 go run ./examples/nethttp
 go run ./examples/templ
+go run ./examples/csp
 ```
 
-两条示例分别监听 8080 与 8081。templ 示例已生成；只有修改自己的 `.templ` 文件才需要生成工具。
+三个示例分别监听 8080、8081 和 8082。templ 示例已生成，只有修改自己的 `.templ` 文件才需要生成工具。
+
+## 接入严格 CSP
+
+启动文档站后打开 [CSP 接入指南](http://127.0.0.1:8080/configuration/csp)，可以直接切换主色验证动态样式。也可以运行 [独立 net/http 示例](examples/csp/main.go)，在 <http://127.0.0.1:8082> 点击“获取服务器时间”，验证 Go 请求、Region 局部更新和 Alert 资源按需加载。
+
+宿主决定策略并设置 `Content-Security-Policy` 响应头。每次生成 HTML 时，用标准库 `crypto/rand` 的 `rand.Text()` 生成一个随机值，将它同时用于响应头中的脚本和样式 nonce，以及 `antgo.PageProps{Nonce: nonce}`。传给 Go 的是原始值，省略 `nonce-` 前缀。不要让共享缓存复用这份 HTML，示例使用 `Cache-Control: no-store`。带指纹的静态资源仍可缓存。
+
+| 使用场景 | 示例策略与适用范围 |
+| --- | --- |
+| 入口脚本和模块 | `script-src 'nonce-<本次随机值>' 'strict-dynamic'` 允许受信任的入口加载后续模块。 |
+| 样式表、主题和组件样式 | `style-src 'self' 'nonce-<本次随机值>'` 允许同源 CSS 和受管 style 元素，可保留 `style-src-attr 'none'`。 |
+| 资源校验、事件和局部更新 | `connect-src 'self'` 允许同源请求。即使没有业务端点，首屏也会通过 fetch 校验 CSS。跨域上传按需增加目标源。 |
+| 图片、预览和水印 | `img-src` 按实际图片来源配置。Upload 本地缩略图可能使用 `blob:` 和 `data:`，Watermark 生成的图片使用 `data:`。 |
+
+`Document` 和 `Prepare` 使用同一个 nonce 入口。宿主自定义的 `PageProps.Head` 内容需单独处理。Region 进入现有页面后沿用页面 nonce。若已配置 `script-src-elem` 或 `style-src-elem`，也要检查这些元素指令。完整响应头见[示例源码](examples/csp/main.go)，策略语义见 [MDN 内容安全策略](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CSP)。
+
+启用 `antgo.Options{Development: true}` 时，浏览器在加载样式前执行独立诊断脚本。控制台的 `[antgo: CSP]` 会指出能归因到 AntGo UI 的实际拦截、相关指令和检查建议。生产模式不加载该脚本。若它也被策略阻止，先查浏览器原生 CSP 错误和 HTML 最终响应头，再核对页面源码中的 nonce、模块和 fetch 请求。HTTP 错误、校验失败或 Report-Only 报告本身不会触发这条提示。
 
 ## Button 按钮
 
