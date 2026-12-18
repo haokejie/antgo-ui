@@ -2,6 +2,8 @@ RangePicker adapts RangePicker, RangeSelector, range value/focus/disabled hooks 
 
 # Third-party notices
 
+The AntGo UI documentation homepage displays the [Go logo](https://go.dev/images/go-logo-blue.svg) to identify Go code. The logo is copyright the Go authors. See the [Go brand guidelines](https://go.dev/brand).
+
 DatePicker multiple adapts the same pinned SinglePicker hooks, SingleSelector/MultipleDates and useToggleDates from @rc-component/picker 1.17.0. Tag ordering, nullable values, selection/removal timing and Overflow 1.0.1 rendering retain their original source authority. Go tag content uses finite prepared sources or explicit HTTP renderers with the existing typed model owner; it does not run Go callbacks in the browser or add another date engine. The complete MIT notices below apply.
 
 TimePicker and DatePicker showTime share the pinned picker single-input state machine and DatePicker style domain. TimePanelBody, TimeColumn, DateTimePanel, time validation and scroll scheduling adapt @rc-component/picker 1.17.0. The public Go TimePicker declaration delegates to the same input, popup, resource and date engine; it does not ship a second picker implementation or a React runtime. ClockCircleOutlined comes from icons-svg 4.6.0. The complete MIT notices below apply.

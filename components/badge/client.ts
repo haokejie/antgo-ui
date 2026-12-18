@@ -908,7 +908,12 @@ export const mount: Mount = (root, context) =>
         paint();
       });
     };
-    owner.cleanup(context.models.subscribe(updateNow));
+    // 静态徽标已经由首轮 paint 渲染。其他组件挂载或写入无关模型时，
+    // 不需要为它重复创建包含整页控件的回滚快照。
+    const bindings = [c.binding, c.textBinding, c.dotBinding, c.zeroBinding].filter(
+      (binding) => binding !== undefined,
+    );
+    if (bindings.length) owner.cleanup(context.models.subscribe(updateNow, bindings));
     owner.cleanup(() => {
       const token = crypto.randomUUID();
       root.dataset.antgoBadgeCache = token;
@@ -945,8 +950,9 @@ export const mount: Mount = (root, context) =>
       update: updateNow,
       snapshot,
       afterMount: () => {
+        if (ready) return;
         ready = true;
-        updateNow();
+        if (bindings.length) updateNow();
       },
       restore: (saved) => {
         loadSnapshot(saved);

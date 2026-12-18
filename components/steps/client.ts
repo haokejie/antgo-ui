@@ -524,8 +524,9 @@ export const mountWithStyle = (
     };
     theme();
     mounted = true;
-    if (config.binding || config.itemCountBinding) owner.cleanup(context.models.subscribe(render));
-    document.addEventListener("antgo:theme-change", theme, { signal: owner.signal });
+    if (config.binding || config.itemCountBinding)
+      owner.cleanup(context.models.subscribe(render, [config.binding, config.itemCountBinding]));
+    context.themes.observe(root, theme, { signal: owner.signal });
     context.events.devWarning(root, config.warnings);
     return {
       update: render,

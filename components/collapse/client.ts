@@ -644,8 +644,8 @@ export const mount: Mount = (root, context) =>
     delete root.dataset.antgoCollapsePreserved;
     if (preserved) load(JSON.parse(preserved), false);
     else refresh();
-    if (config.binding) owner.cleanup(context.models.subscribe(refresh));
-    document.addEventListener("antgo:theme-change", refresh, { signal: owner.signal });
+    if (config.binding) owner.cleanup(context.models.subscribe(refresh, [config.binding]));
+    context.themes.observe(root, refresh, { signal: owner.signal });
     owner.cleanup(() => {
       for (const record of records) record.motion.dispose();
     });

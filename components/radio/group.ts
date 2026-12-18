@@ -205,7 +205,7 @@ export const mountGroup: Mount = (root, context) =>
       members.clear();
     });
     owner.cleanup(observeRadioGroupParent(root, update));
-    if (config.binding) owner.cleanup(context.models.subscribe(update));
+    if (config.binding) owner.cleanup(context.models.subscribe(update, [config.binding]));
     root.addEventListener("focusout", () => fieldChange(root, "blur"), { signal: owner.signal });
     return {
       update,

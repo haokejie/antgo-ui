@@ -450,7 +450,7 @@ export const mount: Mount = (root, context) =>
       theme();
       if (syncTarget()) handleScroll();
     };
-    document.addEventListener("antgo:theme-change", update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal });
     context.events.devWarning(root, config.warnings);
     return {
       update,

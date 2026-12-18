@@ -219,15 +219,9 @@ export const mount: Mount = (root, context) =>
       }
       paint();
     };
-    if (live)
-      owner.cleanup(
-        context.models.subscribe((changes) => {
-          if (!changes.size || sources.some((binding) => binding && changes.has(binding.model)))
-            update(false);
-        }),
-      );
+    if (live) owner.cleanup(context.models.subscribe(() => update(false), sources));
     if (image) image.addEventListener("load", paint, { signal: owner.signal });
-    document.addEventListener("antgo:theme-change", paint, { signal: owner.signal });
+    context.themes.observe(root, paint, { signal: owner.signal });
     const bound = new WeakSet<Element>();
     const bind = () => {
       for (const target of root.querySelectorAll<HTMLElement>("[data-antgo-qrcode-refresh]")) {

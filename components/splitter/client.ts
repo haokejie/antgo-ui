@@ -786,10 +786,10 @@ export const mount: Mount = (root, context) =>
           if (busy) {
             if (c.resetBinding && reset !== flag(context, c.resetBinding)) paint();
           } else transact(paint);
-        }),
+        }, [c.binding, c.resetBinding, ...c.panels.map((panel) => panel.resizableBinding)]),
       );
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         if (ready) run(paint);
       },

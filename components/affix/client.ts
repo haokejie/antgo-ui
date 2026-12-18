@@ -746,9 +746,9 @@ export const mount: Mount = (root, context) =>
             updateTrack();
             queueUpdate(paintGeneration);
           }
-        }),
+        }, [config.offsetTopBinding, config.offsetBottomBinding]),
       );
-    document.addEventListener("antgo:theme-change", () => guard(update), { signal: owner.signal });
+    context.themes.observe(root, () => guard(update), { signal: owner.signal });
     updateTheme();
     paint();
     synchronizeTarget();

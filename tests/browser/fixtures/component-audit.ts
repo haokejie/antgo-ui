@@ -213,6 +213,16 @@ export function createComponentAudit(options: ComponentAuditOptions) {
           "text-align",
         ].map((name) => [name, inherited.getPropertyValue(name)]),
       );
+      // The reference host inherits the same documentation palette. Read
+      // only the page shell, never the component's own CSS variables.
+      const site = host.closest(".docsite");
+      if (site) {
+        const shell = getComputedStyle(site);
+        for (const name of shell) {
+          if (name.startsWith("--") && !name.startsWith("--ant-"))
+            css[name] = shell.getPropertyValue(name);
+        }
+      }
       return {
         bodyCSS,
         css,

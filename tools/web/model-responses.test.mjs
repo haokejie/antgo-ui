@@ -128,7 +128,7 @@ test("response projection and rollback preserve write provenance without publish
     newer = models.snapshotVersions(2),
     original = models.snapshot(),
     notifications = [];
-  models.subscribe((changes) => notifications.push([...changes]));
+  models.subscribe((changes) => notifications.push([...changes]), [{ model: "reply" }]);
   const batch = models.batch(),
     operation = plan([{ type: "model.set", target: "reply", data: "failed response" }], newer);
   operation.commit();
@@ -226,7 +226,7 @@ test("exact model tags, text and presence survive patches; invalid writes never 
   const models = new api.Models([{ name: "order", codec, initial: { id, amount } }]);
   const binding = { model: "order", path: ["amount"] };
   let changes = 0;
-  models.subscribe(() => changes++);
+  models.subscribe(() => changes++, [{ model: "order" }]);
   for (const wrong of [
     0,
     1.5,
@@ -262,4 +262,111 @@ test("exact model tags, text and presence survive patches; invalid writes never 
   models.write(binding, amount);
   assert.deepEqual(models.get("order"), { id, amount });
   assert.equal(changes, 3);
+});
+
+test("model subscribers follow bound fields, nested conditions and explicit refresh", () => {
+  const { models } = environment();
+  const updates = [];
+  const stop = models.subscribe(
+    (changes) => updates.push([...changes.keys()]),
+    [
+      { model: "record", path: ["text"] },
+      {
+        op: "and",
+        args: [
+          { op: "not", args: [{ op: "ref", model: "enabled" }] },
+          { op: "eq", model: "reply", value: "initial" },
+        ],
+      },
+      undefined,
+    ],
+  );
+  models.set("other", "dragging");
+  assert.deepEqual(updates, []);
+  models.set("enabled", true);
+  models.set("reply", "next");
+  models.write({ model: "record", path: ["text"] }, "updated");
+  assert.deepEqual(updates, [["enabled"], ["reply"], ["record"]]);
+  const batch = models.batch();
+  models.set("other", "changed");
+  models.refresh();
+  batch.commit();
+  assert.deepEqual(updates.at(-1), ["other"]);
+  const outer = models.batch();
+  models.set("other", "again");
+  const inner = models.batch();
+  models.refresh();
+  inner.rollback();
+  outer.commit();
+  assert.equal(updates.length, 4);
+  models.refresh();
+  assert.deepEqual(updates.at(-1), []);
+  stop();
+  models.set("enabled", false);
+  assert.equal(updates.length, 5);
+});
+
+test("path subscriptions distinguish sibling indices, dotted keys, null and missing values", () => {
+  const text = { kind: "string", nullable: true };
+  const codec = {
+    kind: "object",
+    properties: { rows: { kind: "array", items: text }, "rows.0": text },
+  };
+  const models = new api.Models([{ name: "prefs", codec, initial: { rows: ["a", "b"] } }]);
+  const first = { model: "prefs", path: ["rows", 0] };
+  const literal = { model: "prefs", path: ["rows.0"] };
+  const values = [];
+  models.subscribe(() => values.push(models.source(first).value), [first]);
+  const copy = models.source({ model: "prefs", path: ["rows"] }).value;
+  copy[0] = "mutated copy";
+  assert.equal(models.source(first).value, "a");
+  models.write(literal, "other");
+  models.write({ model: "prefs", path: ["rows", 1] }, "changed");
+  const batch = models.batch();
+  models.write(first, "temporary");
+  models.write(first, "a");
+  batch.commit();
+  assert.deepEqual(values, []);
+  models.set("prefs", { rows: [null] });
+  models.set("prefs", { rows: [] });
+  models.write(first, "restored");
+  assert.deepEqual(values, [null, undefined, "restored"]);
+});
+
+test("a batch publishes each subscriber once in mount order and skips removed owners", () => {
+  const { models } = environment();
+  const calls = [];
+  const reply = { model: "reply" };
+  const enabled = { model: "enabled" };
+  models.subscribe(() => {
+    calls.push("parent");
+    stop();
+  }, [reply]);
+  models.subscribe(() => calls.push("both"), [enabled, reply, enabled]);
+  const stop = models.subscribe(() => calls.push("removed"), [enabled]);
+  models.subscribe(() => calls.push("explicit"), []);
+  const batch = models.batch();
+  models.set("enabled", true);
+  models.set("reply", "changed");
+  batch.commit();
+  assert.deepEqual(calls, ["parent", "both"]);
+  calls.length = 0;
+  models.refresh();
+  assert.deepEqual(calls, ["parent", "both", "explicit"]);
+});
+
+test("a private mount initializes new owners and coalesces writes with the surrounding batch", () => {
+  const { models } = environment();
+  const calls = [];
+  models.subscribe(() => calls.push("sibling"), []);
+  models.subscribe(() => calls.push("existing"), [{ model: "enabled" }]);
+  const outer = models.batch();
+  const mount = models.batch({ mount: true });
+  models.subscribe(() => calls.push("new"), []);
+  models.subscribe(() => calls.push("bound"), [{ model: "enabled" }]);
+  mount.commit();
+  models.set("enabled", true);
+  assert.deepEqual(calls, []);
+  outer.commit();
+  assert.deepEqual(calls, ["existing", "new", "bound"]);
 });

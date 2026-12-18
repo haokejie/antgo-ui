@@ -130,7 +130,8 @@ export const mount: Mount = (root, context) => {
         }),
       );
     } else update();
-    if (config.binding || config.disabledWhen) owner.cleanup(context.models.subscribe(update));
+    if (config.binding || config.disabledWhen)
+      owner.cleanup(context.models.subscribe(update, [config.binding, config.disabledWhen]));
     owner.cleanup(observeRadioParent(root, update));
     const native = registerNative(input, () => value);
     owner.cleanup(native.destroy);

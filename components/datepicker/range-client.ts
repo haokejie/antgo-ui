@@ -1150,7 +1150,15 @@ export const mountRange: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (!busy && !restoring) run(() => perform({ type: "sync" }));
-      }),
+      }, [
+        c.binding,
+        c.openBinding,
+        c.modeBinding,
+        c.pickerValueBinding,
+        c.disabledWhen,
+        c.sizeBinding,
+        c.placementBinding,
+      ]),
     );
     owner.cleanup(
       context.themes.registerComponentVariables(root, "DatePicker", `${prefix}-css-var`),

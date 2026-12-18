@@ -271,15 +271,18 @@ export const mount: Mount = (root, context) =>
       }
     };
     owner.cleanup(
-      context.models.subscribe((changes) => {
-        if (
-          (c.currentBinding && changes.has(c.currentBinding.model)) ||
-          (c.pageSizeBinding && changes.has(c.pageSizeBinding.model))
-        ) {
-          refresh();
-          scheduleQuery();
-        }
-      }),
+      context.models.subscribe(
+        (changes) => {
+          if (
+            (c.currentBinding && changes.has(c.currentBinding.model)) ||
+            (c.pageSizeBinding && changes.has(c.pageSizeBinding.model))
+          ) {
+            refresh();
+            scheduleQuery();
+          }
+        },
+        [c.currentBinding, c.pageSizeBinding],
+      ),
     );
     owner.cleanup(() => {
       request++;
@@ -299,8 +302,8 @@ export const mount: Mount = (root, context) =>
       },
     );
     owner.cleanup(media.dispose);
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         media.start();
         refresh();

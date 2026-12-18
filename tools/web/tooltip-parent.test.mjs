@@ -55,6 +55,7 @@ before(async () => {
     "drawTitle",
     "syncParent",
     "change",
+    "showArrow",
     "paint",
   ])
     assert.ok(arrows.has(name), `missing actual Tooltip ${name}`);
@@ -101,6 +102,7 @@ before(async () => {
     const displayed=()=>true,popupProps=()=>c,state=()=>({key:'static',classNames:{}}),
       family=()=>"popover",styleHashClass=()=>'',part=()=>{},writeTooltipVariables=()=>{},
       loadContent=()=>{};
+    const showArrow=${arrows.get("showArrow")};
     const paint=${arrows.get("paint")};
     return {paint,finish(){phase='';paint()}};
   }`,

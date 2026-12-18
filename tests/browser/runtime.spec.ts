@@ -1,4 +1,5 @@
 import { expect, recordConsoleError, test } from "../../tools/web/testing";
+import { watchDOMWrites } from "./component-interaction";
 
 test("shared models drive controls and disabled conditions without HTTP", async ({ page }) => {
   const requests: string[] = [];
@@ -66,6 +67,24 @@ test("typed Go endpoint responds with model update and owned feedback", async ({
   await expect(page.locator("#server-reply")).toHaveValue("Go 端点已响应");
   await expect(page.locator('[data-antgo-message-key][role="alert"]')).toHaveText("服务端事件成功");
   expect(errors).toEqual([]);
+});
+
+test("a model-only Go reply updates both inputs without touching the checkbox demo", async ({
+  page,
+}) => {
+  await page.route("**/actions/runtime", async (route) => {
+    const response = await route.fetch();
+    const result = await response.json();
+    result.operations = [{ type: "model.set", target: "runtime-name", data: "new name" }];
+    await route.fulfill({ response, json: result });
+  });
+  await page.goto("/runtime");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const writes = await watchDOMWrites(page.locator("#runtime-local"));
+  await page.locator("#server-action").click();
+  await expect(page.locator("#name")).toHaveValue("new name");
+  await expect(page.locator("#name-mirror")).toHaveValue("new name");
+  expect(await writes()).toBe(0);
 });
 
 test("new user edits survive an older server model assignment", async ({ page }) => {

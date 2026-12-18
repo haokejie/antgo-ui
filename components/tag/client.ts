@@ -114,7 +114,7 @@ export const mount: Mount = (root, context) => {
       }
     };
     update();
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config.binding, config.cancelCloseWhen]));
     mountDOMEvents(
       root,
       config.events.filter((e) => !config.disabled || e.type !== "click" || e.capture),

@@ -117,7 +117,7 @@ export function styledLifecycle(
     });
     return {
       ...component,
-      snapshot: () => ({ style: mode?.snapshot() ?? null, state: component.snapshot() }),
+      snapshot: (kind) => ({ style: mode?.snapshot() ?? null, state: component.snapshot(kind) }),
       restore: (value, replacedRoot) => {
         const { style, state } = saved(value);
         if (mode && style !== null && style !== undefined) mode.restore(style);

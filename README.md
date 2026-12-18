@@ -211,7 +211,9 @@ button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(enabled))},
 
 ### 本地联动与延时操作
 
-输入、拖动和预览优先共享同一个 `state.Bind`。需要计算新值时，使用 `event.Do` 和 `state.Update`。例如，输入时在本地更新预览，停止输入一秒后隐藏提示。
+输入、拖动和预览优先共享同一个 `state.Bind`。多个控件使用同一对象的不同字段时，用 `state.Field[float64](settings, state.Path("Percent"))` 绑定具体字段。这样调整进度时，绑定同一字段的 Slider 和 Progress 会一起更新，绑定其他字段的控件可以跳过这次更新。独立的高频状态也可以单独用 `state.New` 保存。
+
+需要计算新值时，使用 `event.Do` 和 `state.Update`。例如，输入时在本地更新预览，停止输入一秒后隐藏提示。
 
 ```go
 label := state.New("preview-text", "")

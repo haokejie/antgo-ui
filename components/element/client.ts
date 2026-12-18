@@ -44,7 +44,7 @@ export const mount: Mount = (root, context) =>
           (config.disabledWhen !== undefined && context.models.condition(config.disabledWhen));
     };
     update();
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config.disabledWhen]));
     const searchControl = prepareSearchControl(root, owner.signal);
     mountDOMEvents(root, config.events, context, owner.signal);
     searchControl.attach();

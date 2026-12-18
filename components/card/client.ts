@@ -143,7 +143,7 @@ export const mount: Mount = (root, context) =>
       root.dataset.antgoProps = JSON.stringify(c);
     };
     update();
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, []));
     return {
       update,
       snapshot: () => null,

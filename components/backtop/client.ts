@@ -429,8 +429,8 @@ export const mount: Mount = (root, context) =>
       }
       throttle.request(next);
     });
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () =>
         safe(() => {
           theme();

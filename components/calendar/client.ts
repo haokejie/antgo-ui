@@ -576,7 +576,7 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (!busy && !restoring) paint();
-      }),
+      }, [c.binding, c.modeBinding]),
     );
     owner.cleanup(
       context.themes.registerComponentVariables(root, "Calendar", `${prefix}-calendar`),

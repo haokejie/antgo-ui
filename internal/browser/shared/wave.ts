@@ -348,12 +348,12 @@ export function mountWave(
     root.addEventListener(trigger, captured, true);
   };
   bind();
-  document.addEventListener("antgo:theme-change", bind);
+  const stopTheme = context.themes.observe(scopeRoot, bind, { signal });
   return () => {
     if (disposed) return;
     disposed = true;
     root.removeEventListener(trigger, captured, true);
-    document.removeEventListener("antgo:theme-change", bind);
+    stopTheme();
     cancelAnimationFrame(pending);
     for (const clear of [...active]) clear();
   };

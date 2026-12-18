@@ -460,16 +460,7 @@ export const mount: Mount = (root, context) =>
       c.gapDegreeBinding,
       c.gapPlacementBinding,
     ];
-    owner.cleanup(
-      context.models.subscribe((changes) => {
-        if (
-          !changes.size ||
-          parent() ||
-          sources.some((binding) => binding && changes.has(binding.model))
-        )
-          update();
-      }),
-    );
+    owner.cleanup(context.models.subscribe(update, sources));
     owner.cleanup(observeProgressParent(root, update));
     return {
       update,

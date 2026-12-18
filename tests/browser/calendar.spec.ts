@@ -186,6 +186,15 @@ async function native(page: Page, profile: Profile) {
         "text-align",
       ].map((name) => [name, inherited.getPropertyValue(name)]),
     );
+    // Match the palette inherited from the documentation shell without copying component tokens.
+    const site = host.closest(".docsite");
+    if (site) {
+      const shell = getComputedStyle(site);
+      for (const name of shell) {
+        if (name.startsWith("--") && !name.startsWith("--ant-"))
+          css[name] = shell.getPropertyValue(name);
+      }
+    }
     return {
       bodyCSS,
       css,

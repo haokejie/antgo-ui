@@ -1793,7 +1793,7 @@ export const mount: Mount = (root, context) => {
     );
     if (config.fields) applyFieldMeta(config.fields.fields);
     update();
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config]));
     owner.cleanup(() => {
       submitSequence++;
       for (const status of statuses.values()) invalidate(status);
@@ -1979,6 +1979,7 @@ export const mount: Mount = (root, context) => {
         };
       },
       afterMount: (tree) => {
+        if (!tree.contains(root) && !formContains(root, tree)) return;
         styles.update();
         for (const node of inactive) {
           if (!formContains(root, node)) {

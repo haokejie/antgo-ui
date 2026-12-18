@@ -121,9 +121,9 @@ export const mount: Mount = (root, context) =>
     // Mounting another subtree also publishes a model refresh. Track the
     // actual reads of tableSpec, including filters on nested columns, so a
     // refresh with identical inputs does not rebuild the entire virtual grid.
-    const modelVersions = new Map<string, number>();
-    function modelsChanged(versions: ReadonlyMap<string, number>) {
-      for (const [name, version] of versions)
+    const modelVersions = new Map<ValueBinding, number>();
+    function modelsChanged(versions: ReadonlyMap<ValueBinding, number>) {
+      for (const [{ model: name }, version] of versions)
         if (context.models.version(name) !== version) return true;
       return false;
     }
@@ -131,7 +131,7 @@ export const mount: Mount = (root, context) =>
       models: {
         source(binding: ValueBinding) {
           const source = context.models.source(binding);
-          modelVersions.set(binding.model, context.models.version(binding.model));
+          modelVersions.set(binding, context.models.version(binding.model));
           return source;
         },
       },
@@ -2029,7 +2029,7 @@ export const mount: Mount = (root, context) =>
         if (busy || restoring || disposed) return;
         if (paintedTheme === currentTheme() && !modelsChanged(modelVersions)) return;
         run(() => perform({ type: "sync" }));
-      }),
+      }, [...modelVersions.keys()]),
     );
     owner.cleanup(
       registerTable(root, {

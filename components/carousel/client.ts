@@ -1062,7 +1062,7 @@ export const mount: Mount = (root, context) =>
           keepSlide(previousRTL);
           paint();
           measure();
-        }),
+        }, [declared.dotPlacementBinding]),
       );
     }
     owner.cleanup(context.themes.registerComponentVariables(root, "Carousel", prefix));

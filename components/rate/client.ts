@@ -576,9 +576,9 @@ export const mount: Mount = (root, context) =>
       theme();
       refresh();
     };
-    const unsubscribe = context.models.subscribe(update);
+    const unsubscribe = context.models.subscribe(update, [config.binding, config.disabledWhen]);
     owner.cleanup(unsubscribe);
-    document.addEventListener("antgo:theme-change", update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal });
     update();
     return {
       update,

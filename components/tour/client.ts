@@ -738,11 +738,24 @@ export const mount: Mount = (root, context) =>
       { signal: owner.signal },
     );
     win.addEventListener("resize", schedule, { signal: owner.signal });
-    win.addEventListener("scroll", schedule, { signal: owner.signal });
+    // An inline, untargeted panel moves with its container when the window scrolls.
+    win.addEventListener(
+      "scroll",
+      () => {
+        if (group && (!c.inline || step()?.target)) schedule();
+      },
+      { signal: owner.signal },
+    );
     owner.cleanup(
       context.models.subscribe(() => {
         if (!busy && !restoring) paint();
-      }),
+      }, [
+        c.currentBinding,
+        c.openBinding,
+        c.gap.radiusBinding,
+        c.gap.offsetXBinding,
+        c.gap.offsetYBinding,
+      ]),
     );
     owner.cleanup(() => {
       disposed = true;

@@ -886,10 +886,10 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (ready && !busy) run(paint);
-      }),
+      }, [c.targetBinding, c.selectedBinding]),
     );
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         if (ready) run(paint);
       },

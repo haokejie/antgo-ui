@@ -42,7 +42,7 @@ export const mount: Mount = (root, context) =>
         );
     };
     update();
-    document.addEventListener("antgo:theme-change", update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal });
     return {
       update,
       snapshot: () => null,

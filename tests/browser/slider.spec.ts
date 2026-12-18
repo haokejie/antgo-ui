@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
-import { openComponent } from "./component-interaction";
+import { openComponent, watchDOMWrites } from "./component-interaction";
 import { sliderNativeFactory } from "./fixtures/slider-native";
 
 type Profile = "interaction" | "range" | "model";
@@ -846,5 +846,20 @@ test("Showcase Slider changes individual disabled handles without resetting the 
   await expect(first).toHaveAttribute("aria-disabled", "false");
   await expect(first).toHaveAttribute("aria-valuenow", "21");
   expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("Showcase Slider updates its bound input without repainting another example", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/slider");
+  const demo = page.locator("#slider-demo-input-number .demo-stage");
+  const handle = demo.getByRole("slider").first();
+  await handle.focus();
+  const writes = await watchDOMWrites(page.locator("#slider-demo-basic .demo-stage"));
+  await handle.press("ArrowRight");
+  await expect(handle).toHaveAttribute("aria-valuenow", "2");
+  await expect(demo.locator(".ant-input-number-input").first()).toHaveValue("2");
+  expect(await writes()).toBe(0);
   await healthy();
 });

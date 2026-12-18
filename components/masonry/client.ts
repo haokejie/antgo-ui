@@ -141,7 +141,7 @@ export const mount: Mount = (root, context) =>
           c.iconPrefix,
         );
     };
-    const makeRow = (index: number, itemClass: string): Row => {
+    const makeRow = (index: number, itemClass: string) => {
       const source = sources.get(index),
         key = keys[index];
       if (!source || key === undefined) throw Error("masonry: missing item source");
@@ -164,10 +164,7 @@ export const mount: Mount = (root, context) =>
       root.append(node);
       const resize = c.fresh ? createTargetResize(node, owner.signal, schedule) : undefined;
       resize?.sync(true);
-      const row = { node, motion, resize };
-      rows.set(String(key), row);
-      if (ready) context.mountOwned(node);
-      return row;
+      rows.set(String(key), { node, motion, resize });
     };
     const paint = () => {
       theme();
@@ -185,9 +182,13 @@ export const mount: Mount = (root, context) =>
       root.toggleAttribute("data-antgo-masonry-vars", root.classList.contains(`${prefix}-css-var`));
       // 首次连接时就具备原生 start 类与几何，不能先暴露 opacity:1 的裸节点。
       sheet.write(view().prepared);
-      if (shown)
-        for (const index of c.items.keys())
+      if (shown && rows.size < c.items.length) {
+        for (const index of c.items.keys()) {
           if (!rows.has(String(keys[index]))) makeRow(index, semantic.classNames.item ?? "");
+        }
+        // 同一轮绘制中的项目一起挂载，避免每一项都触发全页的快照与模型刷新。
+        if (ready) context.mountOwned(root);
+      }
       const result = view();
       sheet.write(result.prepared);
       for (const item of result.rows) {
@@ -473,8 +474,8 @@ export const mount: Mount = (root, context) =>
     root.addEventListener("load", schedule, { capture: true, signal: owner.signal });
     root.addEventListener("error", schedule, { capture: true, signal: owner.signal });
     mountDOMEvents(root, c.events, context, owner.signal);
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         if (ready && !restoring)
           report(() => {

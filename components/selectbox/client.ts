@@ -4064,8 +4064,16 @@ const mountSelect: Mount = (root, context) =>
     document.addEventListener("scroll", schedule, { signal: owner.signal, capture: true });
     globalThis.addEventListener("resize", schedule, { signal: owner.signal });
 
-    owner.cleanup(context.models.subscribe(refresh));
-    document.addEventListener("antgo:theme-change", refresh, { signal: owner.signal });
+    owner.cleanup(
+      context.models.subscribe(refresh, [
+        c.binding,
+        c.optionsSource,
+        c.disabledWhen,
+        c.sizeBinding,
+        c.placementBinding,
+      ]),
+    );
+    context.themes.observe(root, refresh, { signal: owner.signal });
     owner.cleanup(() => {
       activeTask = undefined;
       compositionSearch = undefined;

@@ -860,17 +860,17 @@ const mountMember: Mount = (root, context) =>
       let fragment: DocumentFragment | undefined;
       if (p.overlay) fragment = overlayFragment(cacheHTML, p, cacheText, container);
       else if (cacheText === null) fragment = prepare(cacheHTML, true, container);
-      const snapshots = context.captureTree(container);
-      context.destroyOwned(container);
+      // A text-only title (for example a Slider value) owns no components.
+      // Do not checkpoint every control on the page when replacing a text node.
+      const snapshots = container.childElementCount ? context.captureTree(container) : undefined;
+      if (snapshots) context.destroyOwned(container);
       if (cacheText !== null && !p.overlay) container.textContent = cacheText;
       else if (fragment) container.replaceChildren(fragment);
       titleSignature = signature;
       if (popup) prepareTooltipParentContent(root, container, popup);
-      // Plain text (for example, a Slider value) has no components to mount.
-      // Mounting an empty tree would re-run every owner's afterMount on each move.
       if (container.childElementCount) {
         context.mountOwned(container);
-        context.restoreTree(container, snapshots);
+        if (snapshots) context.restoreTree(container, snapshots);
       }
       confirmation?.bind(popup);
     };
@@ -1764,8 +1764,8 @@ const mountMember: Mount = (root, context) =>
     };
     watchPopupScroll(trigger, realign, owner.signal, () => popup);
     window.addEventListener("resize", realign, { passive: true, signal: owner.signal });
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         if (c.popconfirm)
           run(() => {
@@ -1809,7 +1809,14 @@ const mountMember: Mount = (root, context) =>
         )
           return;
         update();
-      }),
+      }, [
+        c.binding,
+        c.titleBinding,
+        c.overlay?.titleBinding,
+        c.overlay?.contentBinding,
+        c.arrowWhen,
+        c.pointAtCenterWhen,
+      ]),
     );
     const listen = (name: string, handler: (e: Event) => void) =>
       trigger.addEventListener(name, handler, { signal: owner.signal });

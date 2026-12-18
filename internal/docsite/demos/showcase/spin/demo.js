@@ -7,18 +7,22 @@
   const input = document.getElementById("spin-cycle-percent");
   const cycle = input?.closest('[data-antgo-component="stateview"]');
   if (cycle) {
-    let timer;
+    let timer, value = -50, visible = false;
     function sync() {
       clearInterval(timer);
-      if (cycle.hidden) return;
-      let value = -50;
+      if (cycle.hidden) value = -50;
+      if (cycle.hidden || !visible || document.hidden) return;
       timer = setInterval(() => {
         value = value >= 150 ? -50 : value + 5;
         write(input, value);
       }, 100);
     }
     new MutationObserver(sync).observe(cycle, { attributeFilter: ["hidden"] });
-    sync();
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(cycle);
+    document.addEventListener("visibilitychange", sync);
   }
 
   const show = document.getElementById("spin-show-fullscreen");

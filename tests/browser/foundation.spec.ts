@@ -1,6 +1,6 @@
 import { parsePageConfig } from "../../internal/browser/generated/protocol";
 import { expect, test } from "../../tools/web/testing";
-import { openComponent } from "./component-interaction";
+import { openComponent, watchDOMWrites } from "./component-interaction";
 
 test("docs render meaningful SSR HTML and only their required resources", {
   tag: "@smoke",
@@ -15,8 +15,51 @@ test("docs render meaningful SSR HTML and only their required resources", {
   const configText = /<script\b[^>]*\bid="antgo-config"[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1];
   if (!configText) throw Error("missing SSR PageConfig");
   const config = parsePageConfig(JSON.parse(configText));
-  const styles = ["base", "button", "slider", "tooltip", "switcher", "progress"];
-  expect(config.resources).toEqual([...styles, "message"]);
+  const resources = [
+    "base",
+    "button",
+    "avatar",
+    "space",
+    "input",
+    "empty",
+    "selectbox",
+    "grid",
+    "form",
+    "segmented",
+    "stateview",
+    "colorpicker",
+    "inputnumber",
+    "slider",
+    "tooltip",
+    "popover",
+    "datepicker",
+    "checkbox",
+    "radio",
+    "switcher",
+    "steps",
+    "progress",
+    "badge",
+    "qrcode",
+    "rate",
+    "tag",
+    "popconfirm",
+    "notification",
+    "modal",
+    "alert",
+    "flex",
+    "card",
+    "statistic",
+    "skeleton",
+    "tour",
+    "floatbutton",
+    "splitter",
+    "masonry",
+    "message",
+  ];
+  expect(config.resources).toEqual(resources);
+  const styles = resources.filter(
+    (name) => !["empty", "flex", "skeleton", "message"].includes(name),
+  );
   await page.goto("/");
   await expect(page).toHaveTitle("概览 · AntGo UI");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -37,41 +80,50 @@ test("docs render meaningful SSR HTML and only their required resources", {
   expect(errors).toEqual([]);
 });
 
-test("homepage samples use the default component sizes and reset together under CSP", async ({
+test("homepage uses default buttons and validates invitations locally under CSP", async ({
   page,
 }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
   });
-  await page.goto("/?csp=strict");
-  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
-  const confirm = page.getByRole("button", { name: "确定", exact: true });
-  const slider = page.getByRole("slider", { name: "滑动输入条示例" });
-  const first = page.getByRole("switch", { name: "第一个开关" });
-  const second = page.getByRole("switch", { name: "第二个开关" });
-  const progress = page.getByRole("progressbar", { name: "示例进度" });
-  await expect(confirm).toHaveCSS("height", "32px");
-  await expect(first).toHaveCSS("height", "22px");
-  await expect(first).toHaveCSS("transition-property", "all");
-  await expect(confirm).toHaveCSS("transition-property", /box-shadow/);
-  await expect(progress).toHaveAttribute("aria-valuenow", "75");
-  await slider.press("ArrowRight");
-  await expect(page.getByRole("tooltip")).toHaveText("61");
-  await first.click();
-  await second.click();
-  await expect(first).not.toBeChecked();
-  await expect(second).toBeChecked();
-  await confirm.click();
-  await expect(progress).toHaveAttribute("aria-valuenow", "100");
-  await expect(page.getByText("已确认，进度已完成")).toBeVisible();
-  await page.getByRole("button", { name: "取消", exact: true }).click();
-  await expect(progress).toHaveAttribute("aria-valuenow", "75");
-  await expect(slider).toHaveAttribute("aria-valuenow", "60");
-  await expect(first).toBeChecked();
-  await expect(second).not.toBeChecked();
-  expect(errors).toEqual([]);
+  const healthy = await openComponent(page, "/");
+  const main = page.getByRole("main");
+  const start = main.getByRole("link", { name: "快速开始", exact: true });
+  await expect(start).toHaveAttribute("href", "/getting-started");
+  const send = main.getByRole("button", { name: "发送邀请" });
+  for (const button of [start, main.getByRole("button", { name: "浏览组件" }), send]) {
+    await expect(button).toHaveCSS("height", "32px");
+    await expect(button).toHaveCSS("font-size", "14px");
+    await expect(button).toHaveCSS("transition-property", /box-shadow/);
+  }
+  const email = main.getByRole("textbox", { name: "邮箱地址" });
+  await main.getByRole("button", { name: "添加成员" }).click();
+  await expect(email).toBeFocused();
+  await send.click();
+  await expect(main.getByText("请输入邮箱地址")).toBeVisible();
+  await email.fill("invalid");
+  await expect(main.getByText("请输入有效的邮箱地址")).toBeVisible();
+  await email.fill("demo@example.com");
+  const roles = main.getByRole("combobox", { name: "成员角色" });
+  await roles.click();
+  await page.getByText("管理员", { exact: true }).filter({ visible: true }).click();
+  const selected = main
+    .getByRole("form", { name: "邀请成员示例" })
+    .locator('[data-antgo-part="select-content"]');
+  await expect(selected).toHaveText("管理员");
+  await send.click();
+  await expect(page.getByText("邀请演示完成，未发送邮件")).toBeVisible();
+  await expect(email).toHaveValue("");
+  await expect(selected).toHaveText("成员");
+  await email.fill("sample@example.com");
+  await main.getByRole("button", { name: "关闭邀请示例" }).click();
+  await expect(email).toBeHidden();
+  await main.getByRole("button", { name: "邀请成员", exact: true }).click();
+  await expect(email).toBeFocused();
+  await expect(email).toHaveValue("");
+  expect(posts).toEqual([]);
+  await healthy();
 });
 
 test("homepage directory filters components, searches guides and supports narrow screens", async ({
@@ -104,6 +156,167 @@ function captureClipboard() {
     },
   });
 }
+
+test("homepage copies the visible Go code, install command and example link", async ({ page }) => {
+  await page.addInitScript(captureClipboard);
+  const healthy = await openComponent(page, "/");
+  const preview = page.getByRole("region", { name: "组件速览" });
+  await expect(preview.getByRole("link", { name: "Button 按钮" })).toHaveAttribute(
+    "href",
+    "/components/button",
+  );
+  const snippet = (await preview.locator("code").allTextContents()).join("\n");
+  expect(snippet).toBe(
+    'button.New(button.Props{\n\tType:     button.Primary,\n\tHTMLType: button.Submit,\n}, antgo.Text("发送邀请"))',
+  );
+  await preview.getByRole("button", { name: "复制 Go 代码" }).click();
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-copied", snippet);
+  await page.getByRole("button", { name: "复制安装命令" }).click();
+  await expect(html).toHaveAttribute("data-copied", "go get github.com/haokejie/antgo-ui@latest");
+  await preview.getByRole("button", { name: "复制链接" }).click();
+  await expect(html).toHaveAttribute("data-copied", new URL("#invite", page.url()).href);
+  await healthy();
+});
+
+test("homepage theme preview switches locally without resetting fields or the page theme", async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") posts.push(r.url());
+  });
+  const healthy = await openComponent(page, "/");
+  const studio = page.locator(".home-studio");
+  const field = studio.getByRole("textbox", { name: "示例邮箱" });
+  const sample = studio.getByRole("button", { name: "主要按钮" });
+  const install = page.getByRole("link", { name: "快速开始", exact: true });
+  const preset = (name: string) => studio.getByRole("button", { name, exact: true });
+  await expect(sample).toHaveCSS("height", "32px");
+  await field.fill("demo@example.com");
+  const tourWrites = await watchDOMWrites(page.locator(".gallery-tour"));
+  await preset("暗色").click();
+  await expect(preset("暗色")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".studio-surface")).toHaveCSS("background-color", "rgb(20, 20, 20)");
+  await expect(page.locator(".home")).toHaveClass("home");
+  expect(await tourWrites()).toBe(0);
+  await preset("紧凑").click();
+  await expect(sample).toHaveCSS("height", "28px");
+  await expect(install).toHaveCSS("height", "32px");
+  await preset("自定义").click();
+  await expect(sample).toHaveCSS("background-color", "rgb(114, 46, 209)");
+  await expect(install).toHaveCSS("background-color", "rgb(22, 119, 255)");
+  await preset("默认").click();
+  await studio.locator("#home-color").click();
+  await page.locator("#home-color-hex").fill("f06344");
+  await page.locator("#home-color-hex").press("Enter");
+  await page.locator("#home-theme-title").click();
+  await expect(sample).toHaveCSS("background-color", "rgb(240, 99, 68)");
+  await expect(preset("自定义")).toHaveAttribute("aria-pressed", "true");
+  await studio.getByText("仪表盘", { exact: true }).click();
+  await expect(studio.getByText("项目概览")).toBeVisible();
+  await studio.getByText("近 30 天").click();
+  await expect(studio.getByText("80%", { exact: true })).toBeVisible();
+  await studio.getByText("组件", { exact: true }).click();
+  await expect(field).toHaveValue("demo@example.com");
+  await studio.getByRole("button", { name: "危险按钮" }).click();
+  const dialog = page.getByRole("dialog", { name: "删除记录" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  const login = studio.getByRole("form", { name: "登录演示" });
+  await login.getByRole("textbox", { name: "登录邮箱" }).fill("sample@example.com");
+  await login.getByLabel("演示密码").fill("local-example");
+  await login.getByRole("button", { name: /登\s*录/ }).click();
+  await expect(page.getByText("登录演示完成，未提交账号信息")).toBeVisible();
+  expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("homepage palette drag previews locally and leaves the gallery alone until release", async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const healthy = await openComponent(page, "/");
+  const trigger = page.locator("#home-color");
+  const sample = page.getByRole("button", { name: "主要按钮" });
+  await trigger.click();
+  const palette = page.locator(".ant-color-picker-palette:visible");
+  await expect(palette).toBeVisible();
+  const box = await palette.boundingBox();
+  if (!box) throw Error("Missing picker palette");
+  const calendar = page.locator(".gallery-calendar");
+  const color = await sample.evaluate((el) => getComputedStyle(el).backgroundColor);
+  await page.mouse.move(box.x + 16, box.y + 16);
+  await page.mouse.down();
+  const readColor = async () => {
+    const text = (await trigger.textContent())?.trim();
+    if (!text || !/^#[0-9A-F]{6}$/i.test(text)) throw Error(`Invalid picker color: ${text}`);
+    return text;
+  };
+  const first = await readColor();
+  const writes = await watchDOMWrites(calendar);
+  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.6, { steps: 10 });
+  const last = await readColor();
+  expect(last).not.toBe(first);
+  await expect(sample).toHaveCSS("background-color", color);
+  await page.mouse.up();
+  const rgb = [1, 3, 5].map((i) => Number.parseInt(last.slice(i, i + 2), 16));
+  await expect(sample).toHaveCSS("background-color", `rgb(${rgb.join(", ")})`);
+  await expect(trigger).toHaveText(last);
+  expect(await writes()).toBe(0);
+  expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("homepage gallery confines live demos to the scroll rail", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const healthy = await openComponent(page, "/");
+  const rail = page.getByRole("region", { name: "横向浏览组件" });
+  const calendar = rail.locator(".gallery-calendar");
+  // Wait for the initial scale animation before targeting a specific date row.
+  await expect(calendar).toBeVisible();
+  await expect(calendar).not.toHaveClass(/\bant-slide-up-(?:appear|enter)\b/);
+  await calendar.getByText("19", { exact: true }).click();
+  await expect(rail.getByLabel("日历日期")).toHaveValue("2026-12-19");
+  await expect(calendar).toBeVisible();
+  const tour = rail.locator(".gallery-tour");
+  await tour.getByRole("button", { name: "下一步" }).click();
+  await expect(tour.getByText("在日历中选择日期，试试切换月份。")).toBeVisible();
+  await tour.getByRole("button", { name: "上一步" }).click();
+  await expect(tour.getByText("点击标题查看组件的 Go 代码。")).toBeVisible();
+  await rail.press("ArrowRight");
+  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
+  const split = rail.locator("#home-splitter");
+  const top = split.locator('[data-antgo-splitter-panel="0"]');
+  const before = await top.evaluate((el) => el.clientHeight);
+  const handle = await split.locator(".ant-splitter-bar-dragger").boundingBox();
+  if (!handle) throw Error("Missing resize handle");
+  const x = handle.x + handle.width / 2,
+    y = handle.y + handle.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 36, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(() => top.evaluate((el) => el.clientHeight)).toBeGreaterThan(before + 20);
+  const tile = rail.locator("#home-masonry .ant-masonry-item").first();
+  expect(await tile.evaluate((el) => el.clientWidth)).toBeGreaterThan(60);
+  const height = await tile.evaluate((el) => el.clientHeight);
+  await tile.getByRole("button").click();
+  await expect.poll(() => tile.evaluate((el) => el.clientHeight)).toBeGreaterThan(height);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".home-guides a")).toHaveCount(6);
+  await expect(page.locator(".home-guides a").nth(1)).toHaveAttribute(
+    "href",
+    "/getting-started#templates",
+  );
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await healthy();
+});
 
 test("Button examples expose their Go source and keep interactive previews working", async ({
   page,

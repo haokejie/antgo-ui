@@ -1853,7 +1853,16 @@ export const mount: Mount = (root, context) =>
     resize.observe(holder);
     resize.observe(inner);
     owner.cleanup(() => resize.disconnect());
-    owner.cleanup(context.models.subscribe(refresh));
+    owner.cleanup(
+      context.models.subscribe(refresh, [
+        c.highlightBinding,
+        c.disabledWhen,
+        c.showIconWhen,
+        c.showLineWhen,
+        c.leafIconBinding,
+        ...c.sources.map((source) => source.binding),
+      ]),
+    );
     if (parent)
       owner.cleanup(
         observeTreeParent(root, {
@@ -1864,7 +1873,7 @@ export const mount: Mount = (root, context) =>
           scrollTo: (value) => transaction(() => scroll(value)),
         }),
       );
-    document.addEventListener("antgo:theme-change", refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, { signal: owner.signal });
     owner.cleanup(() => {
       if (frame) cancelAnimationFrame(frame);
       if (loadFrame) cancelAnimationFrame(loadFrame);

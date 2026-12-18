@@ -657,11 +657,22 @@ export const mount: Mount = (root, context) =>
       );
     }
     paint();
+    const update = () => {
+      perform({ type: "sync" });
+      paint();
+    };
+    // The parent owns external value/open/search changes. BaseSelect has
+    // separate size and placement bindings and receives this frame via sync.
+    owner.cleanup(
+      context.models.subscribe(
+        (changes) => {
+          if (changes.size && !disposed && !painting) update();
+        },
+        [c.binding, c.searchBinding, c.openBinding, c.disabledWhen],
+      ),
+    );
     return {
-      update: () => {
-        perform({ type: "sync" });
-        paint();
-      },
+      update,
       snapshot,
       restore: load,
       native: {

@@ -514,7 +514,7 @@ export const mount: Mount = (root, context) =>
       });
     const unsubscribe = context.models.subscribe(() => {
       if (actual() !== lastOpen) refresh();
-    });
+    }, [config.binding]);
     owner.cleanup(unsubscribe);
     owner.cleanup(
       observeDropdownParent(root, () => {
@@ -525,7 +525,7 @@ export const mount: Mount = (root, context) =>
         else transaction(() => {});
       }),
     );
-    document.addEventListener("antgo:theme-change", refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, { signal: owner.signal });
     owner.cleanup(() => {
       cancelDelay();
       cancelFocus();

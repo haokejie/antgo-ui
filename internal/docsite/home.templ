@@ -1,64 +1,117 @@
 package docsite
 
+import (
+	antgo "github.com/haokejie/antgo-ui"
+	"github.com/haokejie/antgo-ui/components/button"
+	"github.com/haokejie/antgo-ui/components/form"
+	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
+)
+
 templ homeHead(nonce string, nav siteNav) {
 	@siteHead(nonce, nav)
 	<link rel="stylesheet" href="/static/home/home.css"/>
+	<link rel="stylesheet" href="/static/home/sections.css"/>
+	<script defer src="/static/home/wave.js" if nonce != "" { nonce={ nonce } }></script>
+	<script defer src="/static/home/invite.js" if nonce != "" { nonce={ nonce } }></script>
+	<script defer src="/static/home/sections.js" if nonce != "" { nonce={ nonce } }></script>
 }
 
 templ homePage(nav siteNav) {
 	<div class={ "home", templ.KV("dark", nav.Dark) }>
 		@siteHeader(nav)
 		<main id="main">
-			<section class="hero" aria-labelledby="product-name">
-				<img class="hero-art" src="/static/home/hero.webp" width="1511" height="1041" fetchpriority="high" alt=""/>
-				<div class="intro">
-					<h1 id="product-name">Ant<span>Go</span> UI</h1>
-					<h2>用 Go 构建 Ant Design 界面</h2>
-					<p>基于 Go 和 templ，服务端渲染，组件按需加载。</p>
-					<div class="actions">
-						<a href="/getting-started">
-							快速开始
-							@siteGlyph("arrow")
-						</a>
-						<button type="button" data-search="components" aria-haspopup="dialog">
-							@siteGlyph("grid")
-							浏览组件
-						</button>
+			<div class="home-lead">
+				<canvas class="home-wave" aria-hidden="true"></canvas>
+				<section class="hero" aria-labelledby="product-name">
+					<div class="intro">
+						<h1 id="product-name" aria-label="用 Go 构建 Ant Design 界面">用 Go 构建<br/><span>Ant Design</span> 界面</h1>
+						<p>AntGo UI 基于 Go 和 templ，支持服务端渲染。</p>
+						<div class="actions stage">
+							@button.New(button.Props{
+								Type: button.Primary, Href: "/getting-started",
+								Attrs: templ.Attributes{"aria-label": "快速开始"},
+								Icon:  icons.ArrowRightOutlined(), IconPlacement: button.End,
+							}, antgo.Text("快速开始"))
+							@button.New(button.Props{
+								Type: button.Text, Icon: icons.ArrowRightOutlined(), IconPlacement: button.End,
+								Attrs: templ.Attributes{"aria-label": "浏览组件", "data-search": "components", "aria-haspopup": "dialog"},
+							}, antgo.Text("浏览组件"))
+						</div>
+						<div class="install stage">
+							<span aria-hidden="true">$</span>
+							<code>{ installCommand }</code>
+							@button.New(button.Props{Type: button.Text, Icon: icons.CopyOutlined(), Attrs: templ.Attributes{"aria-label": "复制安装命令"}})
+							<output aria-live="polite"></output>
+						</div>
 					</div>
-					<div class="install">
-						<span aria-hidden="true">$</span>
-						<code>{ installCommand }</code>
-						<button type="button" aria-label="复制安装命令">
-							@siteGlyph("copy")
-						</button>
-						<output aria-live="polite"></output>
-					</div>
-				</div>
-			</section>
-			<section class="showcase" aria-labelledby="showcase-title">
-				<div class="section-heading">
-					<h2 id="showcase-title">组件速览</h2>
-					<a href={ overviewRoute }>
-						全部组件
-						@siteGlyph("arrow")
-					</a>
-				</div>
-				<div class="samples">
-					for _, sample := range homeSamples() {
-						<article class="sample" aria-label={ sample.name + " 示例" }>
-							<div class="stage">
-								@sample.control
+					<section class="invite-demo stage" aria-label="组件速览" id="invite">
+						<div class="invite-panel">
+							@homeInviteForm()
+							<div class="invite-reopen" hidden>
+								@button.New(button.Props{
+									ID: "invite-open", Type: button.Primary, Icon: icons.TeamOutlined(),
+									Attrs: templ.Attributes{"aria-label": "邀请成员"},
+								}, antgo.Text("邀请成员"))
 							</div>
-							<a class="caption" href={ templ.SafeURL(sample.path) }>
-								<strong>{ sample.name }</strong>
-								{ sample.label }
-								@siteGlyph("arrow")
-							</a>
-						</article>
-					}
-				</div>
-			</section>
+						</div>
+						@homeInviteSource()
+					</section>
+				</section>
+			</div>
+			@homeSections(nav.Dark)
 		</main>
 		@siteDirectory()
 	</div>
+}
+
+templ homeInviteDetails(ref form.Ref[homeInvitation]) {
+	<div class="invite-heading">
+		<h2><span aria-hidden="true">@icons.TeamOutlined()</span>邀请成员</h2>
+		@button.New(button.Props{
+			ID: "invite-close", Type: button.Text, HTMLType: button.Reset, Icon: icons.CloseOutlined(),
+			Attrs: templ.Attributes{"aria-label": "关闭邀请示例"},
+		})
+	</div>
+	<div class="invite-members">
+		@homeMembers()
+		@button.New(button.Props{
+			Shape: button.Circle, Color: "primary", Variant: button.Filled, Icon: icons.PlusOutlined(),
+			Attrs:   templ.Attributes{"aria-label": "添加成员"},
+			OnClick: event.Do[button.Click](ref.FocusField(form.Path("Email"))),
+		})
+	</div>
+	@homeInviteFields()
+	<div class="invite-actions">
+		@button.New(button.Props{
+			ID: "invite-link", Type: button.Link, Icon: icons.LinkOutlined(),
+			Attrs: templ.Attributes{"aria-label": "复制链接", "title": "复制此示例的链接"},
+		}, antgo.Text("复制链接"))
+		@button.New(button.Props{
+			Type:     button.Primary,
+			HTMLType: button.Submit,
+		}, antgo.Text("发送邀请"))
+	</div>
+}
+
+templ homeInviteSource() {
+	<div class="invite-code">
+		<div class="invite-toolbar">
+			<a href="/components/button" aria-label="Button 按钮" title="查看 Button 文档">
+				<img src="/static/home/go-logo-blue.svg" width="44" height="17" alt="Go"/>
+				invite.go
+			</a>
+			@button.New(button.Props{
+				ID: "invite-copy", Type: button.Text, Icon: icons.CopyOutlined(),
+				Attrs: templ.Attributes{"aria-label": "复制 Go 代码"},
+			})
+		</div>
+		<ol aria-label="发送邀请按钮的 Go 代码">
+			<li><code><span class="pkg">button</span>.<span class="fn">New</span>(<span class="pkg">button</span>.Props{ "{" }</code></li>
+			<li><code>{ "\t" }<span class="field">Type:</span>{ "     button.Primary," }</code></li>
+			<li><code>{ "\t" }<span class="field">HTMLType:</span> button.Submit,</code></li>
+			<li><code>{ "}" }, <span class="pkg">antgo</span>.<span class="fn">Text</span>(<span class="str">"发送邀请"</span>))</code></li>
+		</ol>
+	</div>
+	<output class="invite-notice" aria-live="polite"></output>
 }

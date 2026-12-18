@@ -249,7 +249,15 @@ export const mount: Mount = (root, context) =>
         state = synced.state;
         ui = synced.presentation;
         effects(synced.effects);
-        paint();
+        // During a color drag the popup stays mounted. Its ResizeObserver
+        // handles size changes without remeasuring placement on every move.
+        const dragging =
+          "type" in action &&
+          (action.type === "palette" || action.type === "hue" || action.type === "alpha");
+        // Open proposals come from the Popover itself. It applies the result
+        // after this callback, so syncing it here would lay it out twice.
+        const proposing = "type" in action && action.type === "open";
+        paint(proposing || (dragging && !!popup && ui.open));
         batch.commit();
       } catch (error) {
         const errors = [error];
@@ -500,7 +508,7 @@ export const mount: Mount = (root, context) =>
         }) || "/* ColorPicker presentation */",
       );
     }
-    function paint() {
+    function paint(keepPopup = false) {
       if (disposed || painting) return;
       painting = true;
       try {
@@ -526,11 +534,18 @@ export const mount: Mount = (root, context) =>
           replaceFormat();
           replaceGradient();
           mountControls();
-          for (const child of children.values()) child.sync();
+          for (const [node, child] of children) {
+            // Channel drags do not change the format or single/gradient mode.
+            const kind = node.dataset.antgoComponent;
+            if (keepPopup && (kind === "selectbox" || kind === "segmented")) continue;
+            child.sync();
+          }
         }
-        if (popup) clearPopupView(popup);
-        if (content) clearPopupView(content);
-        popover.sync();
+        if (!keepPopup) {
+          if (popup) clearPopupView(popup);
+          if (content) clearPopupView(content);
+          popover.sync();
+        }
         paintPresentation();
         if (sources.has("text") && signature(ui.encodedColor) !== preparedFrame && c.renderer) {
           const key = signature(ui.encodedColor);
@@ -678,9 +693,9 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (!busy) transact({ type: "sync" }, false);
-      }),
+      }, [c.binding, c.openBinding, c.disabledWhen]),
     );
-    document.addEventListener("antgo:theme-change", () => run({ type: "sync" }), {
+    context.themes.observe(root, () => run({ type: "sync" }), {
       signal: owner.signal,
     });
     owner.cleanup(() => {

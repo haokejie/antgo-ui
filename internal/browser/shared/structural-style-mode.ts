@@ -58,7 +58,7 @@ export function mountStructuralStyleMode(
   };
   const start = () => {
     update();
-    document.addEventListener("antgo:theme-change", update, { signal });
+    context.themes.observe(root, update, { signal });
   };
   if (!afterChildren) start();
   return {

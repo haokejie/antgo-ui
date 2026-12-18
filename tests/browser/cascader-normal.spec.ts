@@ -176,3 +176,13 @@ for (const mode of ["hover", "custom-render"]) {
     await healthy();
   });
 }
+
+test("Showcase Cascader opens from an external binding", async ({ page }) => {
+  const healthy = await openComponent(
+    page,
+    "/components/cascader?example=cascader-demo-custom-trigger",
+  );
+  await page.getByRole("button", { name: "Change city" }).click();
+  await expect(page.locator(".ant-cascader-dropdown:visible")).toHaveCount(1);
+  await healthy();
+});

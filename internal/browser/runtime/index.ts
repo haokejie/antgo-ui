@@ -21,11 +21,12 @@ function mountKnown(
   manager: Regions,
   tree: ParentNode,
   retained?: ReadonlySet<HTMLElement>,
+  owned = false,
 ): void {
   const undo = manager.checkpoint(tree);
   try {
     manager.register(tree);
-    runtime.mountKnown(tree, retained);
+    runtime.mountKnown(tree, retained, owned);
   } catch (error) {
     undo();
     throw error;
@@ -36,11 +37,12 @@ function destroyKnown(
   manager: Regions,
   tree: ParentNode,
   retained?: ReadonlySet<HTMLElement>,
+  owned = false,
 ): void {
   const undo = manager.checkpoint(tree);
   try {
     manager.invalidate(tree);
-    runtime.destroy(tree, retained);
+    runtime.destroy(tree, retained, owned);
   } catch (error) {
     undo();
     throw error;
@@ -118,7 +120,7 @@ export async function boot(
     throw new Error("antgo: HTML and runtime protocol/build mismatch");
   const resources = new Resources(configuration);
   await resources.initial();
-  const themes = new Themes(configuration, (run) => runtime.changeNative(run));
+  const themes = new Themes(configuration, (run, scopes) => runtime.changeNative(run, scopes));
   themes.validate(document);
   const models = new Models(configuration.models);
   const events = new Events(configuration, models, report, themes, () =>
@@ -131,8 +133,8 @@ export async function boot(
       themes,
       report,
       resetFields: (form, names) => runtime.resetFields(form, manager, names),
-      mountOwned: (tree) => mountKnown(runtime, manager, tree),
-      destroyOwned: (tree) => destroyKnown(runtime, manager, tree),
+      mountOwned: (tree) => mountKnown(runtime, manager, tree, undefined, true),
+      destroyOwned: (tree) => destroyKnown(runtime, manager, tree, undefined, true),
       replaceOwnedInputs: (tree, content) => replaceOwnedInputs(runtime, manager, tree, content),
       releaseContent: (owner) => {
         const previous = themes.graph;

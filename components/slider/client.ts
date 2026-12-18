@@ -934,6 +934,8 @@ export const mount: Mount = (root, context) =>
       { signal: owner.signal },
     );
     const queueDocumentUp = () => {
+      // Releasing the mouse elsewhere cannot clear an already idle handle.
+      if (!focused && !pendingDelay.get("focused")) return;
       const key = "document-up",
         previous = delayed.get(key);
       if (previous !== undefined) cancelAnimationFrame(previous);
@@ -979,8 +981,14 @@ export const mount: Mount = (root, context) =>
         transaction(() => paint());
       }),
     );
-    owner.cleanup(context.models.subscribe(refresh));
-    document.addEventListener("antgo:theme-change", refresh, { signal: owner.signal });
+    owner.cleanup(
+      context.models.subscribe(refresh, [
+        c.binding,
+        c.disabledWhen,
+        ...(c.handleDisabledWhen ?? []),
+      ]),
+    );
+    context.themes.observe(root, refresh, { signal: owner.signal });
     return {
       beforeMount() {
         if (!ready) {

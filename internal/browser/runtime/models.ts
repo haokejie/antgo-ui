@@ -7,7 +7,14 @@ import type {
   ModelPatch,
   ValueBinding,
 } from "../generated/protocol";
-import { at, bindingPath, namePath, patchValue, unsetValue } from "../shared/binding";
+import {
+  at,
+  bindingPath,
+  type NamePath,
+  namePath,
+  patchValue,
+  unsetValue,
+} from "../shared/binding";
 import { readComputed } from "../shared/computed";
 import { isExact, readExact } from "../shared/exact";
 import { equalJSON } from "../shared/json";
@@ -99,6 +106,16 @@ export function validateValue(codec: Codec, value: unknown, depth = 0): asserts 
   }
 }
 
+type ModelDependency = { model: string; path?: JSONValue[] } | Condition | undefined;
+type Origin = "internal" | "external";
+type ModelListener = (changes: ReadonlyMap<string, Origin>) => void;
+type Subscription = {
+  notify: ModelListener;
+  order: number;
+  // An empty list observes the whole model, including conditions on its root.
+  paths: Map<string, NamePath[]>;
+};
+
 export class Models {
   private readonly values = new Map<string, JSONValue>();
   private readonly codecs = new Map<string, Codec>();
@@ -108,10 +125,13 @@ export class Models {
   private readonly localVersions = new Map<string, number>();
   private readonly responses = new Map<string, number>();
   private response: ModelVersions | undefined;
-  private readonly listeners = new Set<
-    (changes: ReadonlyMap<string, "internal" | "external">) => void
-  >();
-  private readonly changes = new Map<string, "internal" | "external">();
+  private readonly subscriptions = new Set<Subscription>();
+  private readonly byModel = new Map<string, Set<Subscription>>();
+  private nextOrder = 0;
+  // A private subtree still needs the first refresh of its new controls.
+  // Zero includes all owners, undefined only publishes changed model values.
+  private refreshFrom: number | undefined;
+  private readonly changes = new Map<string, { origin: Origin; before: JSONValue }>();
   private batching = 0;
   private dirty = false;
 
@@ -138,7 +158,10 @@ export class Models {
   source(binding: ValueBinding): { codec: Codec; value: JSONValue | undefined } {
     const codec = this.codecs.get(binding.model);
     if (!codec) throw new Error(`state: unknown binding model ${binding.model}`);
-    return at(codec, this.get(binding.model), bindingPath(binding));
+    // Clone the selected value only. Sibling fields can be large and callers
+    // must still be free to mutate the returned data without changing the store.
+    const selected = at(codec, this.values.get(binding.model), bindingPath(binding));
+    return { codec: selected.codec, value: structuredClone(selected.value) };
   }
   read(binding: ValueBinding, kind: "string" | "boolean"): string | boolean {
     const source = this.source(binding);
@@ -174,30 +197,72 @@ export class Models {
       "internal",
     );
   }
-  set(name: string, value: JSONValue, source: "internal" | "external" = "external"): void {
+  set(name: string, value: JSONValue, source: Origin = "external"): void {
     this.validate(name, value);
     if (this.response?.request !== undefined) {
       // Even an unchanged answer supersedes older HTTP assignments to this model.
       this.responses.set(name, Math.max(this.responses.get(name) ?? 0, this.response.request));
     }
-    if (JSON.stringify(this.values.get(name)) === JSON.stringify(value)) return;
+    const before = this.values.get(name) as JSONValue;
+    if (equalJSON(before, value)) return;
     this.values.set(name, structuredClone(value));
     this.versions.set(name, this.version(name) + 1);
     if (this.response?.request === undefined) this.localVersions.set(name, this.version(name));
-    this.changes.set(name, this.changes.get(name) === "external" ? "external" : source);
+    const pending = this.changes.get(name);
+    this.changes.set(name, {
+      origin: pending?.origin === "external" ? "external" : source,
+      before: pending ? pending.before : before,
+    });
     this.dirty = true;
     if (!this.batching) this.flush();
   }
   private flush(): void {
     if (!this.dirty) return;
     this.dirty = false;
-    const changes = new Map(this.changes);
+    const changes = new Map<string, Origin>();
+    const from = this.refreshFrom;
+    const all = from === 0 || (from === undefined && !this.changes.size);
+    const selected = new Set<Subscription>();
+    for (const [name, { origin, before }] of this.changes) {
+      changes.set(name, origin);
+      if (all) continue;
+      const subscribers = this.byModel.get(name);
+      if (!subscribers) continue;
+      const codec = this.codecs.get(name) as Codec;
+      const after = this.values.get(name);
+      for (const subscriber of subscribers) {
+        if (selected.has(subscriber)) continue;
+        const paths = subscriber.paths.get(name) as NamePath[];
+        if (
+          !paths.length ||
+          paths.some(
+            (path) => !equalJSON(at(codec, before, path).value, at(codec, after, path).value),
+          )
+        )
+          selected.add(subscriber);
+      }
+    }
+    if (!all && from !== undefined)
+      for (const subscriber of this.subscriptions)
+        if (subscriber.order >= from) selected.add(subscriber);
     this.changes.clear();
-    for (const listener of this.listeners) listener(changes);
+    this.refreshFrom = undefined;
+    // A batch can touch a child before its parent. Publish once in mount order,
+    // and do not call an owner that a preceding listener just unmounted.
+    const targets = all ? this.subscriptions : selected;
+    const ordered =
+      !all && (changes.size > 1 || (from !== undefined && changes.size > 0))
+        ? [...targets].sort((a, b) => a.order - b.order)
+        : targets;
+    for (const subscriber of ordered) {
+      if (this.subscriptions.has(subscriber)) subscriber.notify(changes);
+    }
   }
-  batch(): { commit: () => void; rollback: () => void } {
+  batch(options?: { mount?: boolean }): { commit: () => void; rollback: () => void } {
     const depth = ++this.batching,
       dirty = this.dirty,
+      refreshFrom = this.refreshFrom,
+      first = this.nextOrder,
       changes = new Map(this.changes);
     let closed = false;
     const close = () => {
@@ -210,17 +275,23 @@ export class Models {
     return {
       commit: () => {
         if (!close()) return;
+        if (options?.mount && first < this.nextOrder) {
+          this.refreshFrom = Math.min(this.refreshFrom ?? first, first);
+          this.dirty = true;
+        }
         if (!this.batching) this.flush();
       },
       rollback: () => {
         if (!close()) return;
         this.dirty = dirty;
+        this.refreshFrom = refreshFrom;
         this.changes.clear();
         for (const [name, source] of changes) this.changes.set(name, source);
       },
     };
   }
   refresh(): void {
+    this.refreshFrom = 0;
     this.dirty = true;
     if (!this.batching) this.flush();
   }
@@ -267,8 +338,9 @@ export class Models {
     return preview;
   }
   version(name: string): number {
-    this.get(name);
-    return this.versions.get(name) as number;
+    const version = this.versions.get(name);
+    if (version === undefined) throw new Error(`antgo: unknown model ${name}`);
+    return version;
   }
   snapshotVersions(request?: number): ModelVersions {
     if (request !== undefined && (!Number.isSafeInteger(request) || request < 1))
@@ -295,9 +367,37 @@ export class Models {
       this.response = previous;
     }
   }
-  subscribe(listener: (changes: ReadonlyMap<string, "internal" | "external">) => void): () => void {
-    this.listeners.add(listener);
-    return () => this.listeners.delete(listener);
+  // Explicit refreshes (mount, rollback, provider changes) still reach every
+  // subscriber, even when batched with writes to unrelated models.
+  subscribe(notify: ModelListener, dependencies: readonly ModelDependency[]): () => void {
+    const paths = new Map<string, NamePath[]>();
+    const collect = (dependency: ModelDependency) => {
+      if (!dependency) return;
+      if ("args" in dependency) dependency.args?.forEach(collect);
+      const name = dependency.model;
+      if (!name) return;
+      const parts = "path" in dependency && dependency.path ? namePath(dependency.path) : [];
+      const fields = paths.get(name);
+      if (!parts.length) paths.set(name, []);
+      else if (!fields) paths.set(name, [parts]);
+      else if (fields.length) fields.push(parts);
+    };
+    dependencies.forEach(collect);
+    const subscription = { notify, order: this.nextOrder++, paths };
+    this.subscriptions.add(subscription);
+    for (const name of paths.keys()) {
+      const group = this.byModel.get(name) ?? new Set<Subscription>();
+      group.add(subscription);
+      this.byModel.set(name, group);
+    }
+    return () => {
+      if (!this.subscriptions.delete(subscription)) return;
+      for (const name of paths.keys()) {
+        const group = this.byModel.get(name);
+        group?.delete(subscription);
+        if (!group?.size) this.byModel.delete(name);
+      }
+    };
   }
   condition(condition: Condition, depth = 0): boolean {
     if (depth > 64) throw new Error("antgo: condition nesting limit");

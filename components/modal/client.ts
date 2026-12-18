@@ -761,10 +761,10 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (ready && !busy) transact(paint);
-      }),
+      }, [c.binding]),
     );
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         if (ready) run(paint);
       },

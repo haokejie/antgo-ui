@@ -661,7 +661,7 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(registerListyScroll(root, { scrollTo: scroll, checkpoint }));
     mountDOMEvents(root, c.events, context, owner.signal);
     owner.cleanup(context.themes.registerComponentVariables(root, "Listy", `${c.prefix}-css-var`));
-    document.addEventListener("antgo:theme-change", () => attempt(paint), { signal: owner.signal });
+    context.themes.observe(root, () => attempt(paint), { signal: owner.signal });
     owner.cleanup(() => {
       disposed = true;
       if (frame) cancelAnimationFrame(frame);

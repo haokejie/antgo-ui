@@ -720,7 +720,13 @@ export const mount: Mount = (root, context) => {
     update();
     if (config.textArea) input.setSelectionRange(0, 0, "none");
     owner.cleanup(observeInputParent(root, update));
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(
+      context.models.subscribe(update, [
+        config.binding,
+        config.password?.binding,
+        config.disabledWhen,
+      ]),
+    );
     if (otpSelection)
       owner.cleanup(
         ownOTPRepaint(

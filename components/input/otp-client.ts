@@ -454,7 +454,7 @@ export const mountOTP: Mount = (root, context) =>
       { signal: owner.signal },
     );
     update();
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config.binding, config.disabledWhen]));
     context.events.devWarning(root, config.warnings);
     activateInputComponentStyle(prefix, context, "otp");
     return {

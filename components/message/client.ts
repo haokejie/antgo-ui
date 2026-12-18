@@ -965,10 +965,10 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (ready && !busy) report(paint);
-      }),
+      }, [c.stackBinding, c.thresholdBinding]),
     );
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         if (ready) report(paint);
       },

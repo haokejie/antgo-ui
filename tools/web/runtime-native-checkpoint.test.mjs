@@ -152,3 +152,24 @@ test("a native rollback error is preserved and other surviving instances still r
   });
   assert.deepEqual(calls, ["other"]);
 });
+
+test("nested captures use native rollback mode only for the lifetime of the checkpoint", () => {
+  const { runtime, instances } = environment();
+  const root = { id: "button", isConnected: true, dataset: { antgoComponent: "button" } };
+  runtime.modules.set("button", {});
+  const modes = [];
+  const capture = () => runtime.capture(root);
+  instances.set(root, {
+    snapshot: (mode) => modes.push(mode),
+    native: {
+      snapshot: () => null,
+      checkpoint: () => {
+        capture();
+        throw Error("capture failed");
+      },
+    },
+  });
+  assert.throws(() => runtime.checkpointNative(), /capture failed/);
+  capture();
+  assert.deepEqual(modes, ["native", undefined]);
+});

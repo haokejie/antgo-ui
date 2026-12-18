@@ -697,9 +697,9 @@ export const mount: Mount = (root, context) =>
       stop();
       if (correctionFrame) cancelAnimationFrame(correctionFrame);
     });
-    owner.cleanup(context.models.subscribe(refresh));
+    owner.cleanup(context.models.subscribe(refresh, [c.binding, c.disabledWhen]));
     owner.cleanup(observeInputNumberParent(root, refresh));
-    document.addEventListener("antgo:theme-change", refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, { signal: owner.signal });
     refresh();
     context.events.devWarning(root, c.warnings);
     return {

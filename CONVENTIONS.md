@@ -63,6 +63,8 @@
 **先确定谁保存值。** 一个字段只用一份业务状态。静态受控值由调用方更新，默认值用于初始化，`state.Bind` 连接模型，命名的 Form.Item 经 [internal/control](internal/control/) 接管字段。受控值和默认值能否并存按组件契约判断，避免用统一的互斥规则改变既有行为。输入草稿、展开状态和滚动位置按各自生命周期管理。
 
 - [state.New](state/state.go) 保存初值快照。同一模型复用同一个 Ref，不同 Ref 不得同名。组件共享值或响应命令时，更新受影响的节点，保留未变化控件的焦点、选区和编辑状态。
+- 浏览器组件用 `context.models.subscribe(update, [binding, condition])` 声明读取的绑定和条件，包括嵌套配置。只用一个字段时按路径绑定。空列表只接收显式刷新。用 `owner.cleanup` 注销订阅，局部主题变化用 `context.themes.observe(root, update, { signal: owner.signal })` 监听。
+- 验证高频交互时，同时检查目标控件和无关控件。输入、拖动和弹层开关应保留联动效果，避免无关示例重复写入 DOM 或请求服务端。
 - [字段路径和编码](internal/codec/) 同时用于绑定、提交和局部更新。固定数组验证长度，普通切片保持连续，空位用 `state.Sparse` 表达。区分字段缺失、空槽、null 和零值。Form 提交只投影已选路径，不能直接发送整份模型。
 - 既有字段值优先于默认展示。显示默认值不能改写源模型的缺失或 null。动态列表重排时保留业务身份，删除字段时遵守 `Preserve`，不要为填洞而改变兄弟项索引。见[表单投影](components/form/projection.go)和[重置测试](components/form/reset_test.go)。
 - [日期](date/README.md)、[精确数值](README.md#大整数与高精度小数)和[颜色](components/colorpicker/README.md)保留各自的类型和原始值。原子值不允许按内部路径更新。大整数和十进制文本不经过 `float64`。

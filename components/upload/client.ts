@@ -835,7 +835,7 @@ export const mount: Mount = (root, context) =>
       }
       report(() => {});
     };
-    owner.cleanup(context.models.subscribe(refresh));
+    owner.cleanup(context.models.subscribe(refresh, [c.binding, c.disabledWhen]));
     const theme = () => {
       const active = scope();
       hash = styleHashClass(
@@ -861,7 +861,7 @@ export const mount: Mount = (root, context) =>
       }
       refresh();
     };
-    document.addEventListener("antgo:theme-change", theme, { signal: owner.signal });
+    context.themes.observe(root, theme, { signal: owner.signal });
     theme();
     paint();
     ready = true;

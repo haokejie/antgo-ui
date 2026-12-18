@@ -224,7 +224,7 @@ export const mount: Mount = (root, context) =>
       apply(current);
     };
     update();
-    document.addEventListener("antgo:theme-change", update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal });
     return {
       update,
       snapshot: () => ({ zeroRuntime: zero, queries: media.snapshot() }),

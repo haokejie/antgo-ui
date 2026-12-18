@@ -492,12 +492,7 @@ export const mount: Mount = (root, context) =>
       render(next);
     }
     if (config.bindings) {
-      const models = Object.values(config.bindings).map((binding) => binding.model);
-      owner.cleanup(
-        context.models.subscribe((changes) => {
-          if (!changes.size || models.some((name) => changes.has(name))) update();
-        }),
-      );
+      owner.cleanup(context.models.subscribe(() => update(), Object.values(config.bindings)));
     }
     connect();
     if (config.inherit)
@@ -528,8 +523,8 @@ export const mount: Mount = (root, context) =>
       marks.clear();
       targets.clear();
     });
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         try {
           update();

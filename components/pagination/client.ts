@@ -1007,13 +1007,16 @@ export const mount: Mount = (root, context) =>
     );
     owner.cleanup(registerFocusControl(root, { focus: () => ul?.focus(), blur: () => ul?.blur() }));
     owner.cleanup(
-      context.models.subscribe((changes) => {
-        if (
-          (c.binding && changes.has(c.binding.model)) ||
-          (c.pageSizeBinding && changes.has(c.pageSizeBinding.model))
-        )
-          update();
-      }),
+      context.models.subscribe(
+        (changes) => {
+          if (
+            (c.binding && changes.has(c.binding.model)) ||
+            (c.pageSizeBinding && changes.has(c.pageSizeBinding.model))
+          )
+            update();
+        },
+        [c.binding, c.pageSizeBinding],
+      ),
     );
     const media = mountedScreens(
       context.themes,
@@ -1026,8 +1029,8 @@ export const mount: Mount = (root, context) =>
     );
     owner.cleanup(media.dispose);
     media.start();
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      root,
       () => {
         media.start();
         syncStyles();

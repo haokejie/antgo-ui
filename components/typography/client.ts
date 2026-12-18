@@ -1085,8 +1085,8 @@ export const mount: Mount = (source, context) =>
       copyTasks.clear();
       for (const unlink of unlinks) unlink();
     });
-    document.addEventListener(
-      "antgo:theme-change",
+    context.themes.observe(
+      source,
       () => {
         if (ready)
           report(() => {
@@ -1102,7 +1102,7 @@ export const mount: Mount = (source, context) =>
             report(() => {
               paint();
             });
-        }),
+        }, [c.edit?.binding, c.ellipsis?.binding, c.ellipsis?.rowsBinding]),
       );
     return {
       beforeMount() {

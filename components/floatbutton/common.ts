@@ -65,7 +65,7 @@ export function styleOwner(
     }
   };
   update();
-  document.addEventListener("antgo:theme-change", update, { signal });
+  context.themes.observe(root, update, { signal });
   return {
     update,
     snapshot: () => zero,

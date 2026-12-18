@@ -796,7 +796,7 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (!busy && !restoring) paint();
-      }),
+      }, [c.binding, c.disabledWhen]),
     );
     owner.cleanup(context.themes.registerComponentVariables(root, "Mentions", `${prefix}-css-var`));
     owner.cleanup(() => {

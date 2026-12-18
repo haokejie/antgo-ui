@@ -284,6 +284,23 @@ export type ThemeSnapshot = PreparedThemes & {
   nodes: Map<string, HTMLStyleElement>;
   order: ChildNode[];
 };
+function themeChanges(previous: ThemeGraph, current: ThemeGraph) {
+  const changed = new Set<string>();
+  for (const [id, record] of previous.records)
+    if (current.records.get(id)?.revision !== record.revision) changed.add(id);
+  for (const id of current.records.keys()) if (!previous.records.has(id)) changed.add(id);
+  const keys = new Set<string>();
+  for (const id of changed) {
+    const old = previous.records.get(id);
+    const next = current.records.get(id);
+    if (old) keys.add(old.namespace.key);
+    if (next) keys.add(next.namespace.key);
+  }
+  const affected = new Set(changed);
+  for (const [id, record] of current.records) if (keys.has(record.namespace.key)) affected.add(id);
+  return { changed, affected };
+}
+
 export class Themes {
   readonly development: boolean;
   readonly computer: ThemeComputer;
@@ -300,6 +317,16 @@ export class Themes {
     HTMLElement,
     Map<string, { component: string; prefix: string }>
   >();
+  // Keep the public event's revision list exact. CSS-variable namespaces can
+  // also be shared by otherwise independent providers.
+  private readonly affected = new WeakMap<Event, ReadonlySet<string>>();
+  observe(root: HTMLElement, update: () => void, options: AddEventListenerOptions): () => void {
+    const onChange = (event: Event) => {
+      if (this.affected.get(event)?.has(root.dataset.antgoTheme ?? "")) update();
+    };
+    document.addEventListener("antgo:theme-change", onChange, options);
+    return () => document.removeEventListener("antgo:theme-change", onChange);
+  }
   private refreshSurfaces(): void {
     for (const surface of this.surfaces.values()) surface.publish(this.graph);
   }
@@ -404,7 +431,7 @@ export class Themes {
   }
   constructor(
     config: PageConfig,
-    private readonly changeNative: (run: () => void) => void,
+    private readonly changeNative: (run: () => void, scopes?: ReadonlySet<string>) => void,
   ) {
     this.development = config.development ?? false;
     const node = document.getElementById("antgo-config");
@@ -488,12 +515,12 @@ export class Themes {
     };
   }
   install(plan: PreparedThemes): void {
-    if (
-      plan.graph === this.graph &&
+    const sameResources =
       plan.resources.size === this.resources.size &&
-      [...plan.resources].every((id) => this.resources.has(id))
-    )
-      return;
+      [...plan.resources].every((id) => this.resources.has(id));
+    if (plan.graph === this.graph && sameResources) return;
+    // Installing a new stylesheet can also affect components outside a changed scope.
+    const scopes = sameResources ? themeChanges(this.graph, plan.graph).affected : undefined;
     const before = this.snapshot();
     try {
       this.changeNative(() => {
@@ -504,7 +531,7 @@ export class Themes {
           node.dataset.antgoThemeStyle = id;
           if (this.nonce) node.nonce = this.nonce;
           const changed = this.css.get(id) !== css;
-          node.textContent = css;
+          if (changed || node.textContent !== css) node.textContent = css;
           if (!node.isConnected || changed) document.head.append(node);
           nodes.set(id, node);
           this.ready(node, css);
@@ -515,7 +542,7 @@ export class Themes {
         this.apply(document, true);
         this.resources = plan.resources;
         this.css = new Map(plan.css);
-      });
+      }, scopes);
     } catch (error) {
       try {
         this.restore(before);
@@ -627,20 +654,17 @@ export class Themes {
         delete node.dataset.antgoCssVar;
         continue;
       }
-      node.classList.add(key);
-      node.dataset.antgoCssVar = key;
+      if (!node.classList.contains(key)) node.classList.add(key);
+      if (old !== key) node.dataset.antgoCssVar = key;
     }
   }
   publish(previous: ThemeGraph): void {
     this.apply(document);
-    const changed = new Set<string>();
-    for (const [id, record] of previous.records)
-      if (this.graph.records.get(id)?.revision !== record.revision) changed.add(id);
-    for (const id of this.graph.records.keys()) if (!previous.records.has(id)) changed.add(id);
-    if (changed.size)
-      document.dispatchEvent(
-        new CustomEvent("antgo:theme-change", { detail: { scopes: [...changed] } }),
-      );
+    const { changed, affected } = themeChanges(previous, this.graph);
+    if (!changed.size) return;
+    const event = new CustomEvent("antgo:theme-change", { detail: { scopes: [...changed] } });
+    this.affected.set(event, affected);
+    document.dispatchEvent(event);
   }
   validate(tree: ParentNode, graph = this.graph): void {
     const nodes = queryLogical<HTMLElement>(tree, "[data-antgo-theme]");

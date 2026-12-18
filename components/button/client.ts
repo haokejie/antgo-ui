@@ -333,7 +333,7 @@ export const mount: Mount = (root, context) =>
     rootTransition.finish();
     owner.cleanup(observeButtonParent(root, update));
     root.addEventListener("antgo:button-refresh", update, { signal: owner.signal });
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config.disabledWhen, config.loadingWhen]));
     const acceptsClick = (event: Event) => {
       if (root.dataset.antgoSearchControl !== undefined) return searchControl.accepts(event);
       return !disabled && !visibleLoading;
@@ -384,18 +384,24 @@ export const mount: Mount = (root, context) =>
       // Local loading tasks and model actions share the native transaction
       // checkpoint. Restore only presentation here, without reentering loading.
       native: {
-        snapshot: rootTransition.snapshot,
-        restore: (value) => rootTransition.restore(value, () => {}),
+        snapshot: rootTransition.nativeSnapshot,
+        restore: rootTransition.nativeRestore,
       },
-      snapshot: () => ({
-        loadingState: loading.snapshot(),
-        rootTransition: rootTransition.snapshot(),
-      }),
+      // An overlay's native rollback already restores the original button and
+      // its active curves. Only a portable snapshot needs exact static opacity.
+      snapshot: (mode): JSONValue => {
+        const loadingState = loading.snapshot();
+        if (mode === "native") return { loadingState, nativeRoot: true };
+        return { loadingState, rootTransition: rootTransition.snapshot() };
+      },
       restore: (state) => {
-        if (!isRecord(state) || !("loadingState" in state) || !("rootTransition" in state))
+        if (!isRecord(state) || !("loadingState" in state))
           throw new Error("antgo: invalid button snapshot");
         const loadingState = state.loadingState;
-        rootTransition.restore(state.rootTransition, () => loading.restore(loadingState));
+        if (state.nativeRoot === true) loading.restore(loadingState);
+        else if ("rootTransition" in state)
+          rootTransition.restore(state.rootTransition, () => loading.restore(loadingState));
+        else throw new Error("antgo: missing button transition snapshot");
         mountButtonParentSlots(root, context);
       },
     };

@@ -125,7 +125,7 @@ export function mountRootTransition(root: HTMLElement) {
     if (snapshot.presentation === "unrendered") return !visible;
     return visible && transitions.read(root, "opacity").value === snapshot.opacity;
   };
-  return {
+  const controller = {
     change,
     dispose: () => {
       transitions.clear(root);
@@ -138,6 +138,35 @@ export function mountRootTransition(root: HTMLElement) {
       }
       ready = true;
       applied = projection?.previous;
+    },
+    // Native rollback runs after DOM and CSS have been restored on this node.
+    // Only an in-flight curve needs to travel with the checkpoint. Region
+    // replacements still need snapshot()'s exact, portable static endpoint.
+    nativeSnapshot: (): JSONValue => {
+      const active = transitions.capture(root);
+      if (!active.length) return null;
+      return { tag: root.tagName, presentation: "transition", opacity: null, transitions: active };
+    },
+    nativeRestore: (value: JSONValue) => {
+      if (value !== null) {
+        controller.restore(value, () => {});
+        return;
+      }
+      applied = undefined;
+      try {
+        for (const animation of root.getAnimations()) {
+          if (
+            animation instanceof CSSTransition &&
+            animation.transitionProperty === "opacity" &&
+            animation.effect instanceof KeyframeEffect &&
+            animation.effect.target === root &&
+            animation.effect.pseudoElement === null
+          )
+            animation.cancel();
+        }
+      } finally {
+        transitions.clear(root);
+      }
     },
     snapshot: (): JSONValue => {
       const active = transitions.capture(root);
@@ -187,4 +216,5 @@ export function mountRootTransition(root: HTMLElement) {
       }
     },
   };
+  return controller;
 }

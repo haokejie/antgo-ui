@@ -1,157 +1,215 @@
-.home { isolation: isolate; }
-.home:not(.dark) main {
-  --ink: #01091f;
-  --accent: #0066ff;
+.home main {
+  --brand: #0865f7;
+  --panel: var(--surface);
+  --elevation: 0 12px 32px -8px rgb(25 59 107 / 16%), 0 2px 5px rgb(25 59 107 / 3%);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.home.dark main {
+  --brand: var(--accent);
+  --panel: #151f31;
+  --elevation: 0 12px 32px rgb(0 4 15 / 24%);
+}
+.home-lead {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(32px, 3.5vw, 56px) clamp(80px, 7vw, 110px);
+}
+.home-wave {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.home .hero {
+  width: min(1210px, 86vw);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 54fr);
+  gap: 4%;
+  align-items: center;
+}
+.home .intro h1 {
+  font-size: clamp(40px, 4vw, 62px);
+  line-height: 1.24;
+  font-weight: 750;
+  letter-spacing: -.018em;
+}
+.home .intro h1 span { color: var(--brand); }
+.home .intro p {
+  margin-block: 22px 36px;
+  font-size: clamp(15px, 1.35vw, 20px);
+  color: var(--muted);
+}
+.home .actions { display: flex; align-items: center; gap: 12px; }
+.home .actions [data-search] .anticon { transform: rotate(-45deg); }
+.home .install {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 28px;
+  border: 1px solid var(--doc-border);
+  border-radius: 7px;
+  padding: 3px 5px 3px 14px;
+  gap: 10px;
+  background: var(--wash);
+}
+.home .install, .home .install code, .home .invite-code {
+  font: 14px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+.home .install > span { color: var(--muted); }
+.home .install code { letter-spacing: -.02em; overflow-wrap: anywhere; }
+.home .install button { flex: none; margin-left: 8px; }
+
+.home .invite-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  align-items: start;
+}
+.home .invite-demo [hidden] { display: none; }
+.home .invite-panel, .home .invite-code {
+  background: var(--panel);
+  border: 1px solid var(--doc-border);
+  box-shadow: var(--elevation);
+  border-radius: 18px;
+  width: 100%;
+}
+.home .invite-panel {
+  max-width: min(80%, 500px);
+  padding: 24px 24px 40px;
+  min-height: 280px;
+  display: grid;
+  align-items: center;
+}
+.home .invite-heading, .home .invite-actions, .home .invite-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.home .invite-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
   color: var(--ink);
 }
-.home main {
-  width: min(100%, 1536px);
-  margin: auto;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  line-height: 1.4;
+.home .invite-heading h2 span { display: inline-flex; color: var(--brand); font-size: 24px; }
+.home .invite-heading { margin-right: -6px; }
+.home .invite-members { display: flex; gap: 8px; align-items: center; margin-block: 24px; }
+.home .invite-actions { margin-left: -15px; }
+.home .invite-reopen { text-align: center; }
+.home .invite-code {
+  z-index: 1;
+  justify-self: end;
+  max-width: min(89%, 550px);
+  min-width: 0;
+  margin-top: -24px;
+  color: var(--ink);
 }
-.actions > *, .section-heading a, .caption { display: flex; align-items: center; }
-.home .section-heading a:hover, .install button:hover { color: var(--accent); }
-.hero { position: relative; overflow-x: clip; }
-.hero-art {
-  position: absolute;
-  z-index: -1;
-  width: 58%;
-  height: auto;
-  top: -2.4%;
-  left: 42.8%;
-  pointer-events: none;
+.home .invite-toolbar {
+  margin: 0;
+  padding: 10px 17px 10px 24px;
+  border-bottom: 1px solid var(--doc-border);
 }
-.dark .hero-art { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
-.intro { width: 40.75%; margin-left: 4.4%; padding: 5.25% 0 5.95%; box-sizing: content-box; }
-.intro h1 {
-  font: 700 min(7.55vw, 116px)/1.08 "Avenir Next", -apple-system, "Segoe UI", sans-serif;
-  letter-spacing: -.012em;
-  white-space: nowrap;
+.home .invite-toolbar a {
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 16px;
 }
-.intro h1 span { color: var(--accent); }
-.intro h2 {
-  font-size: min(3.13vw, 48px);
-  font-weight: 720;
-  letter-spacing: .006em;
-  line-height: 1.25;
-  margin-top: min(.27vw, 4px);
+.home .invite-toolbar a:hover { color: var(--brand); }
+.home .invite-code ol {
+  margin: 0;
+  padding: 20px 22px 30px;
+  font-size: clamp(14px, 1.08vw, 17px);
+  line-height: 1.72;
+  counter-reset: line;
+  list-style: none;
 }
-.intro p {
+.home .invite-code li::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2em;
   color: var(--muted);
-  font-size: min(1.61vw, 24.75px);
-  letter-spacing: .02em;
-  margin-top: min(.8vw, 12px);
+  opacity: .7;
+  user-select: none;
 }
-.actions { display: flex; gap: 3%; margin: 5.35% 0 5.2%; font-size: min(1.57vw, 24px); font-weight: 550; }
-.home .actions > * {
-  justify-content: center;
-  gap: .5em;
-  border: 1px solid var(--line);
-  border-radius: .4em;
-  background: var(--surface);
-  height: 2.4em;
-  width: 33%;
-}
-.home .actions a { background: var(--accent); border-color: var(--accent); color: white; width: 34.4%; }
-.dark .actions a { background: #1668dc; border-color: #1668dc; }
-.home .actions a:hover { background: #3080ff; border-color: #3080ff; }
-.home .actions button:hover { color: var(--accent); border-color: var(--accent); }
-.actions .icon { font-size: 1.1em; }
-.install {
-  display: flex;
-  align-items: center;
-  padding-left: .95em;
-  position: relative;
-  height: 2.6em;
-  gap: .7em;
-  font-size: min(1.21vw, 18.6px);
-  background: var(--mono);
-  border: 1px solid var(--line);
-  border-radius: .48em;
-}
-.install > span { color: var(--muted); }
-.install code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: -.023em; }
-.install button { display: grid; place-items: center; width: 3.15em; margin-left: auto; height: 100%; }
-.install .icon { font-size: 1.14em; }
-.install output:not(:empty) {
+.home .invite-code code { display: inline-block; font: inherit; white-space: pre; tab-size: 4; }
+.home .invite-code :is(.pkg, .field) { color: var(--brand); }
+.home .invite-code .fn { color: #9d1687; }
+.home .invite-code .str { color: #13763e; }
+.home.dark .invite-code .fn { color: #f4a2e3; }
+.home.dark .invite-code .str { color: #73dca1; }
+.home-lead output:not(:empty) {
   position: absolute;
+  z-index: 2;
+  top: calc(100% + 8px);
   right: 0;
-  top: calc(100% + 6px);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--surface);
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.showcase { padding: 0 3% 2%; }
-.section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.8%; }
-.section-heading h2 { font-size: min(2.47vw, 38px); font-weight: 750; }
-.home .section-heading a { color: var(--accent); gap: .35em; font-size: min(1.34vw, 20.6px); }
-.samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4%; }
-.sample { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.stage {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5.5%;
-  background: var(--wash);
-  height: clamp(150px, 12.7vw, 195px);
+@media (max-width: 1270px) {
+  .home .hero { width: 90vw; }
+  .home .invite-panel { max-width: 86%; }
+  .home .invite-code { max-width: 92%; }
+  .home .install { padding-left: 10px; gap: 6px; }
+  .home .install code { font-size: 13px; }
+  .home .install button { margin-left: 0; }
 }
-.caption {
-  height: min(3.91vw, 60px);
-  border-top: 1px solid var(--line);
-  font-size: min(1.37vw, 21px);
-  gap: .48em;
-  padding-inline: 6.4%;
+@media (max-width: 1050px) {
+  .home .hero { gap: 3%; }
+  .home .install code { font-size: 12px; letter-spacing: -.04em; }
+  .home .invite-code ol { padding: 16px 20px 22px; }
+  .home .invite-panel { max-width: 92%; }
 }
-.home .caption { color: var(--muted); }
-.caption strong { color: var(--ink); font-size: 1.07em; font-weight: 700; }
-.caption .arrow-icon { margin-left: auto; }
-.home .caption:hover, .caption:hover strong { color: var(--accent); }
-.stage .ant-slider { width: 78%; margin: 24px 0 0; }
-
-
-@media (max-width: 1000px) {
-  .section-heading h2 { font-size: 28px; }
-  .home .section-heading a { font-size: 16px; }
-  .samples { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
-  .stage { height: 172px; }
-  .caption { height: 50px; font-size: 18px; }
-  .intro { width: 45%; margin-left: 3%; }
-  .intro p { font-size: 1.8vw; }
-  .actions { font-size: 1.9vw; }
-  .install { font-size: 1.39vw; }
-  .hero-art { left: 45%; }
+@media (max-width: 900px) {
+  .home-lead { padding-block: 32px 70px; }
+  .home .hero { grid-template-columns: 100%; gap: 52px; width: min(540px, 92vw); }
+  .home .intro { text-align: center; }
+  .home .intro p { margin-block: 14px 22px; }
+  .home .actions { justify-content: center; }
+  .home .install { margin: 18px auto 0; }
+  .home .invite-demo { padding: 0; }
+  .home-wave { top: auto; height: 65%; }
 }
-
-@media (max-width: 760px) {
-  .intro { width: auto; margin: 0; padding: 42px 5% 0; text-align: center; }
-  .intro h1 { font-size: clamp(48px, 14vw, 86px); }
-  .intro h2 { font-size: min(6.45vw, 35px); margin-top: 10px; }
-  .intro p { font-size: min(3.8vw, 18px); margin-top: 12px; }
-  .actions { justify-content: center; font-size: 17px; gap: 14px; margin: 24px 0 18px; }
-  .home .actions :is(a,button) { width: min(43%, 160px); height: 44px; }
-  .install { font-size: clamp(11px, 2.92vw, 15px); min-height: 40px; height: auto; padding-block: 6px; margin: auto; max-width: 500px; padding-left: .65em; gap: .4em; }
-  .install code { overflow-wrap: anywhere; text-align: left; }
-  .install button { flex-shrink: 0; width: 2.6em; min-height: 30px; font-size: 15px; }
-  .hero { display: flex; flex-direction: column; }
-  .hero-art { position: static; order: 1; width: min(95%,450px); margin: 8px auto 0; }
-  .showcase { padding: 0 5% 26px; }
-  .section-heading h2 { font-size: 24px; }
-  .home .section-heading a { font-size: 15px; }
-  .section-heading { margin: 12px 0 16px; }
-  .samples { gap: 12px; }
-  .caption { padding: 0 5%; font-size: 15px; }
-  .stage { height: 146px; }
+@media (max-width: 540px) {
+  .home .hero { gap: 38px; }
+  .home .intro h1 { font-size: clamp(32px, 9vw, 40px); }
+  .home .intro p { font-size: clamp(13px, 3.6vw, 15px); }
+  .home .invite-panel, .home .invite-code { max-width: 100%; border-radius: 14px; }
+  .home .invite-panel { padding: 16px; min-height: 218px; }
+  .home .invite-heading h2 { font-size: 17px; }
+  .home .invite-members { margin-block: 16px; }
+  .home .invite-code { margin-top: 14px; }
+  .home .invite-toolbar { padding: 6px 10px 6px 16px; }
+  .home .invite-toolbar a { font-size: 14px; gap: 12px; }
+  .home .invite-code ol { font-size: clamp(11.5px, 3.3vw, 14px); padding: 14px; }
+  .home .install code { font-size: clamp(11px, 3vw, 13px); }
 }
-
-@media (max-width: 530px) {
-  .samples { gap: 10px; }
-  .caption { font-size: clamp(12px,3.35vw,15px); gap: .32em; height: 44px; }
+@media (max-width: 430px), (min-width: 901px) and (max-width: 970px) {
+  .home .install { padding-left: 6px; gap: 3px; }
+  .home .install > span { display: none; }
+  .home .install code { letter-spacing: -.055em; }
 }
-
-@media (max-width: 360px) {
-  .samples { grid-template-columns: 1fr; }
-  .caption { font-size: 15px; }
-  .actions { font-size: 15px; }
+@media (max-width: 390px) {
+  .home .invite-code li::before { display: none; }
+  .home .invite-code ol { padding-inline: 10px; }
+  .home .invite-code code { tab-size: 2; }
+}
+@media (max-width: 345px) {
+  .home .install code { letter-spacing: -.08em; }
 }

@@ -426,9 +426,10 @@ export const mount: Mount = (root, context) =>
         { signal: owner.signal },
       );
     }
-    if (config.binding || config.disabledWhen) owner.cleanup(context.models.subscribe(refresh));
+    if (config.binding || config.disabledWhen)
+      owner.cleanup(context.models.subscribe(refresh, [config.binding, config.disabledWhen]));
     owner.cleanup(observeSegmentedParent(root, refresh));
-    document.addEventListener("antgo:theme-change", theme, { signal: owner.signal });
+    context.themes.observe(root, theme, { signal: owner.signal });
     theme();
     refresh();
     return {

@@ -532,7 +532,7 @@ test("actual Progress Success.Bind drives renderer input and stale derived param
     parameters = progressParameters({ rounding: "custom", stepsKind: "number", stepsCount: 5 }),
     progressConfig = { parameters, successBinding: { model: "success", path: [] } },
     read = () => readProgressParameters(child, context, progressConfig),
-    unsubscribe = models.subscribe(read);
+    unsubscribe = models.subscribe(read, [progressConfig.successBinding]);
   t.after(() => {
     unsubscribe();
     parent.dispose();
@@ -3401,34 +3401,35 @@ test("UID and lossless SSR share native clock, preserve default-file presence an
     prepareContent = runInNewContext(
       `${bundle.outputFiles[0].text};s=>{const p=JSON.parse(s);return U.readComputed(U.prepare({props:U.computedValue(p.props),context:U.computedValue(p.context)}))}`,
     ),
-    contentPlan = prepareContent(
-      JSON.stringify({
-        props: {
-          listType: "picture-card",
-          children: true,
-          contentRoles: roles,
-          defaultFileList: [{ uid: "u", name: "f", status: "done", url: "/f.png" }],
-          showUploadList: { showDownloadIcon: true },
-          showRemoveIconResolve: { op: "literal", value: true },
+    input = {
+      props: {
+        listType: "picture-card",
+        children: true,
+        contentRoles: roles,
+        defaultFileList: [{ uid: "u", name: "f", status: "done", url: "/f.png" }],
+        showUploadList: { showDownloadIcon: true },
+        showRemoveIconResolve: { op: "literal", value: true },
+      },
+      context: {
+        contents: {
+          u: Object.fromEntries(
+            roles.map((role) => [
+              role,
+              native.node("AntgoUploadContent", { source: `u-${role}`, role }),
+            ]),
+          ),
         },
-        context: {
-          contents: {
-            u: Object.fromEntries(
-              roles.map((role) => [
-                role,
-                native.node("AntgoUploadContent", { source: `u-${role}`, role }),
-              ]),
-            ),
-          },
-        },
-      }),
-    );
+      },
+    },
+    contentPlan = prepareContent(JSON.stringify(input));
   assert.equal(contentPlan.pendingContents.length, 0);
   assert.equal(contentPlan.renderCalls.length, 6);
   assert.equal(contentPlan.items[0].extra.props.children.props.source, "u-extra");
   assert.equal(contentPlan.items[0].previewLink.children.props.source, "u-previewIcon");
   assert.equal(contentPlan.items[0].itemContent.type, "AntgoUploadContent");
-  assert.equal(contentPlan.items[0].structure.props.children.type, "div");
+  const fullPlan = native.nativePrepare(input.props, input.context);
+  assert.equal(fullPlan.items[0].structure.props.children.type, "div");
+  assert.equal(Object.hasOwn(contentPlan.items[0], "structure"), false);
   const uidBundle = await build({
       absWorkingDir: root,
       entryPoints: ["components/upload/native_gen.mjs"],

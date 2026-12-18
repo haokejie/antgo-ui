@@ -89,11 +89,15 @@ async function drag(
 }
 async function fullTail(page: Page, oracle: Page, id: string, stage: string) {
   await alignAuditViewport(page, oracle, "#colorpicker-audit-host");
+  // Hiding carets writes inline styles to unrelated inputs during CSP checks.
   for (const [name, side] of [
     ["go", page],
     ["native", oracle],
   ] as const)
-    await side.screenshot({ path: test.info().outputPath(`${stage}-${name}.png`) });
+    await side.screenshot({
+      caret: "initial",
+      path: test.info().outputPath(`${stage}-${name}.png`),
+    });
   const view = await presentation(page, oracle, id, stage);
   if (id === "cp-gradient" || id === "cp-content-form-region") {
     // Collapse generates an ID for the open preset panel in each renderer.

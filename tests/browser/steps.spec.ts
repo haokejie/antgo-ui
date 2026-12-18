@@ -46,7 +46,7 @@ function View({profile}){
  return h(ConfigProvider,provider,body);
 }
 let root;
-function host(env){document.documentElement.lang=env.lang;Object.assign(document.getElementById('holder').style,env.css,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});}
+function host(env){document.documentElement.lang=env.lang;const style=document.getElementById('holder').style;for(const [name,value] of Object.entries(env.css))style.setProperty(name,value);Object.assign(style,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});}
 globalThis.stepsOracle={events,errors,host,mount(profile,env){host(env);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},refresh(){flushSync(()=>changeVersion('refresh'));},theme(){flushSync(()=>changeTheme(true));}};
 `;
 let bundle: Promise<string> | undefined;

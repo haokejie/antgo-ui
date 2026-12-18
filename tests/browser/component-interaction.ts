@@ -31,3 +31,29 @@ export async function openComponent(page: Page, url: string) {
     expect(await page.evaluate(() => Reflect.get(window, "componentErrors"))).toEqual([]);
   };
 }
+
+// Count DOM writes, including repeated assignments of the same attribute.
+export async function watchDOMWrites(target: ReturnType<Page["locator"]>) {
+  const read = await target.evaluateHandle((root) => {
+    let writes = 0;
+    const observer = new MutationObserver((records) => {
+      writes += records.length;
+    });
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true,
+    });
+    return () => {
+      writes += observer.takeRecords().length;
+      observer.disconnect();
+      return writes;
+    };
+  });
+  return async () => {
+    const writes = await read.evaluate((stop) => stop());
+    await read.dispose();
+    return writes;
+  };
+}

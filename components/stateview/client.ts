@@ -5,8 +5,10 @@ import {
   type Mount,
 } from "../../internal/browser/runtime/lifecycle";
 
-function reader(root: HTMLElement, context: ComponentContext) {
-  const { show, text } = parseStateViewConfig(JSON.parse(root.dataset.antgoProps ?? ""));
+function descriptor(root: HTMLElement) {
+  return parseStateViewConfig(JSON.parse(root.dataset.antgoProps ?? ""));
+}
+function reader(root: HTMLElement, context: ComponentContext, { show, text } = descriptor(root)) {
   if (show && !text && root instanceof HTMLDivElement) return () => context.models.condition(show);
   if (text && !show && root instanceof HTMLSpanElement && !root.childElementCount) {
     return () => {
@@ -23,14 +25,15 @@ export function validate(root: HTMLElement, context: ComponentContext) {
 }
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const read = reader(root, context);
+    const config = descriptor(root);
+    const read = reader(root, context, config);
     function update() {
       const value = read();
       if (typeof value === "boolean") {
         if (root.hidden === value) root.hidden = !value;
       } else if (root.textContent !== value) root.textContent = value;
     }
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config.show, config.text]));
     update();
     return { update, snapshot: () => null, restore: update };
   });

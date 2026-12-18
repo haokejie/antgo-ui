@@ -150,7 +150,7 @@ export const mountGroup: Mount = (root, context) =>
       groups.delete(root);
       active.clear();
     });
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config.binding]));
     const choose = (item: HTMLElement) => {
       if (config.disabled || !active.has(item)) return;
       const option = config.options[Number(item.dataset.antgoTagItemIndex)];

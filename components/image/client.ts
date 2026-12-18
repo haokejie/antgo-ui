@@ -484,7 +484,7 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (ready && !busy) transact(paint);
-      }),
+      }, [c.binding, c.currentBinding, c.scaleStepBinding]),
     );
     return {
       update: () => {

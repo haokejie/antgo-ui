@@ -1342,6 +1342,9 @@ const mountSingle: Mount = (root, context) =>
     document.addEventListener(
       "pointerdown",
       (e) => {
+        // An always-open controlled panel cannot accept or report an outside
+        // close. Avoid repainting it twice (pointerdown and the delayed close).
+        if (c.openControlled && c.open && !c.openBinding && !c.onOpenChange) return;
         if (state.open && !attached(e.target)) run(() => perform({ type: "open", open: false }), e);
       },
       { signal: owner.signal, capture: true },
@@ -1387,7 +1390,15 @@ const mountSingle: Mount = (root, context) =>
     owner.cleanup(
       context.models.subscribe(() => {
         if (!busy && !restoring) run(() => perform({ type: "sync" }));
-      }),
+      }, [
+        c.binding,
+        c.openBinding,
+        c.modeBinding,
+        c.pickerValueBinding,
+        c.disabledWhen,
+        c.sizeBinding,
+        c.placementBinding,
+      ]),
     );
     owner.cleanup(
       context.themes.registerComponentVariables(root, "DatePicker", `${prefix}-css-var`),

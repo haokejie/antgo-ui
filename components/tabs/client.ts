@@ -1537,13 +1537,16 @@ export const mount: Mount = (root, context) =>
       });
     };
     owner.cleanup(
-      context.models.subscribe((changes) => {
-        if (
-          (c.binding && changes.has(c.binding.model)) ||
-          (c.more.binding && changes.has(c.more.binding.model))
-        )
-          update();
-      }),
+      context.models.subscribe(
+        (changes) => {
+          if (
+            (c.binding && changes.has(c.binding.model)) ||
+            (c.more.binding && changes.has(c.more.binding.model))
+          )
+            update();
+        },
+        [c.binding, c.more.binding],
+      ),
     );
     effective();
     panePaint();

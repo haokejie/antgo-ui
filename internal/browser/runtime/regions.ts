@@ -167,6 +167,12 @@ export class Regions {
     // and Region generation still govern whether completion is published.
     if (!response.fragments.length && !response.operations.length && !response.resources.length)
       return current() && validOrigin();
+    // A model-only response commits through the same indexed subscriptions as
+    // local writes. Restoring its projected values first would hide the change.
+    const modelOnly =
+      !response.fragments.length &&
+      !response.resources.length &&
+      response.operations.every((op) => op.type.startsWith("model."));
     const plans: Plan[] = [];
     const seen = new Set<string>();
     for (const fragment of response.fragments) {
@@ -481,7 +487,7 @@ export class Regions {
             transition.commit();
             for (const { plan, swap } of snapshots)
               this.runtime.destroyPrepared(plan.target, swap?.retained);
-            this.models.restore(preview.snapshot());
+            if (!modelOnly) this.models.restore(preview.snapshot());
             for (const snapshot of snapshots) {
               const { plan, swap } = snapshot;
               if (swap) swap.commit();
@@ -520,10 +526,10 @@ export class Regions {
             restorePosition(preservedScroll, preservedFocus, viewport);
             this.events.autoFocus(autoFocus);
             operations.commit();
-            this.models.refresh();
+            if (!modelOnly) this.models.refresh();
             batch.commit();
             lease.commit();
-            this.themes.publish(originalThemes.graph);
+            if (!modelOnly) this.themes.publish(originalThemes.graph);
           } catch (error) {
             const errors: unknown[] = [error];
             try {

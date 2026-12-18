@@ -8,7 +8,7 @@ import { logicalContains, logicalParent, queryLogical } from "../shared/logical-
 import type { ThemeGraph, Themes } from "../theme/scopes";
 import type { Events } from "./events";
 import { type InputSwap, nativeInputDeclaration, prepareInputSwap } from "./input-swap";
-import type { Models } from "./models";
+import type { ModelState, Models } from "./models";
 import type { Regions } from "./regions";
 import { TokenConsumers } from "./token-consumers";
 
@@ -16,7 +16,7 @@ export type Mounted = {
   autoFocus?: HTMLElement | undefined;
   update: () => void;
   destroy: () => void;
-  snapshot: () => JSONValue;
+  snapshot: (mode?: "native") => JSONValue;
   restore: (value: JSONValue, replacedRoot?: boolean) => void;
   native?: {
     snapshot: () => JSONValue;
@@ -131,11 +131,24 @@ export type InstanceSnapshot = {
   data: JSONValue;
   token?: string | undefined;
 };
+// Replacing a component's private content (a slider label, popup or spinner)
+// does not invalidate other controls. Field registration and reconciled model
+// changes still require publication even when the owning element survives.
+function needsRefresh(tree: ParentNode, owned: boolean, before: ModelState, preview: Models) {
+  if (!owned) return true;
+  const fields =
+    "[data-antgo-form-item],[data-antgo-field-control],[data-antgo-item-content],[data-antgo-form-sync]";
+  if ((tree instanceof Element && tree.matches(fields)) || tree.querySelector(fields)) return true;
+  for (const [name, version] of before.versions) if (preview.version(name) !== version) return true;
+  return false;
+}
+
 export class Runtime {
   private readonly instances = new Map<HTMLElement, Mounted>();
   private readonly inputDeclarations = new WeakMap<HTMLElement, Element>();
   private readonly modules = new Map<string, ClientModule>();
   private readonly tokenConsumers: TokenConsumers;
+  private snapshotMode: "native" | undefined;
   private retired = new Map<string, Pick<InstanceSnapshot, "type" | "data">>();
   constructor(
     readonly context: ComponentContext,
@@ -208,7 +221,7 @@ export class Runtime {
     this.mountKnown(tree);
   }
   // For declared, already-loaded finite content. Reuses the normal atomic mount.
-  mountKnown(tree: ParentNode, retained?: ReadonlySet<HTMLElement>): void {
+  mountKnown(tree: ParentNode, retained?: ReadonlySet<HTMLElement>, owned = false): void {
     const focus = captureFocus();
     const styleOrder = this.context.themes.styleOrder();
     const restoreDOM = checkpointDOM(tree, () => restoreFocus(focus));
@@ -218,13 +231,13 @@ export class Runtime {
     const transition = this.prepareChange({ removed: [], added: [tree] }, preview);
     this.validate(tree, preview);
     const restoreNative = this.checkpointNative();
-    const batch = models.batch();
+    const batch = models.batch({ mount: owned });
     const publication = this.context.events.publication();
     try {
       transition.commit();
       models.restore(preview.snapshot());
       const autoFocus = this.mountPrepared(tree, retained);
-      models.refresh();
+      if (needsRefresh(tree, owned, original, preview)) models.refresh();
       this.context.events.autoFocus(autoFocus);
       batch.commit();
     } catch (error) {
@@ -421,11 +434,12 @@ export class Runtime {
 
   // Theme CSS can retarget a surviving native effect before model observers
   // paint. Enter its change boundary before writing any of those declarations.
-  changeNative(action: () => void): void {
+  changeNative(action: () => void, scopes?: ReadonlySet<string>): void {
     let run = action;
     for (const [root, instance] of this.instances) {
       const change = instance.native?.change;
       if (!root.isConnected || !change) continue;
+      if (scopes && !scopes.has(root.dataset.antgoTheme ?? "")) continue;
       const next = run;
       run = () => change(next);
     }
@@ -435,18 +449,7 @@ export class Runtime {
   // Native form state can differ from a component's logical value. Capture it
   // once at the transaction boundary and restore only after all model observers.
   checkpointNative(): () => void {
-    const saved = [...this.instances].flatMap(([root, instance]) =>
-      instance.native
-        ? [
-            {
-              root,
-              instance,
-              value: instance.native.snapshot(),
-              content: instance.native.checkpoint?.(),
-            },
-          ]
-        : [],
-    );
+    const saved = this.nativeSnapshots();
     return () => {
       const errors: unknown[] = [];
       for (const snapshot of saved) {
@@ -461,6 +464,28 @@ export class Runtime {
       if (errors.length) throw new AggregateError(errors, "antgo: native rollback failed");
     };
   }
+  private nativeSnapshots() {
+    // An overlay may capture its children again while saving its own content.
+    // Those checkpoints restore the original DOM, never a replacement tree.
+    const previous = this.snapshotMode;
+    this.snapshotMode = "native";
+    try {
+      return [...this.instances].flatMap(([root, instance]) =>
+        instance.native
+          ? [
+              {
+                root,
+                instance,
+                value: instance.native.snapshot(),
+                content: instance.native.checkpoint?.(),
+              },
+            ]
+          : [],
+      );
+    } finally {
+      this.snapshotMode = previous;
+    }
+  }
   capture(tree: ParentNode): Map<string, InstanceSnapshot> {
     const snapshots = new Map<string, InstanceSnapshot>();
     for (const [root, instance] of this.instances) {
@@ -472,7 +497,7 @@ export class Runtime {
         type: root.dataset.antgoComponent ?? "",
         key: root.dataset.antgoStateKey ?? "",
         token: root.dataset.antgoInstance,
-        data: instance.snapshot(),
+        data: instance.snapshot(this.snapshotMode),
       });
     }
     return snapshots;
@@ -612,7 +637,7 @@ export class Runtime {
       },
     };
   }
-  destroy(tree: ParentNode, retained?: ReadonlySet<HTMLElement>): void {
+  destroy(tree: ParentNode, retained?: ReadonlySet<HTMLElement>, owned = false): void {
     const models = this.context.models;
     const original = models.snapshot();
     const styleOrder = this.context.themes.styleOrder();
@@ -627,7 +652,7 @@ export class Runtime {
       transition.commit();
       this.destroyPrepared(tree, retained);
       models.restore(preview.snapshot());
-      models.refresh();
+      if (needsRefresh(tree, owned, original, preview)) models.refresh();
       batch.commit();
     } catch (error) {
       const errors: unknown[] = [error];

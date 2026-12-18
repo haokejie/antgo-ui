@@ -416,7 +416,7 @@ export const mount: Mount = (root, context) =>
         }
       });
     };
-    owner.cleanup(context.models.subscribe(updateNow));
+    owner.cleanup(context.models.subscribe(updateNow, [c.binding, c.percentBinding]));
     paint();
     return {
       update,

@@ -227,10 +227,11 @@ export const mountGroup: Mount = (root, context) =>
       { signal: owner.signal },
     );
     update();
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config.binding]));
     return {
       update,
       afterMount: (tree) => {
+        if (!tree.contains(root) && !root.contains(tree)) return;
         for (const node of inactive)
           if (!root.contains(node) || node === tree || tree.contains(node)) inactive.delete(node);
         update();

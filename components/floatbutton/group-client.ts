@@ -312,7 +312,7 @@ export const mount: Mount = (root, context) =>
       );
     paint();
     first = false;
-    if (config.binding) owner.cleanup(context.models.subscribe(() => mutate()));
+    if (config.binding) owner.cleanup(context.models.subscribe(() => mutate(), [config.binding]));
     const restore = (raw: JSONValue) => {
       exact(raw);
       const prop = c.currentProp();

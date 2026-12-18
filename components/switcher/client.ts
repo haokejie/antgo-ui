@@ -86,7 +86,7 @@ export const mount: Mount = (element, context) =>
       });
     };
     update();
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(context.models.subscribe(update, [config.binding, config.disabledWhen]));
     const trigger = (proposed: boolean, nativeEvent: MouseEvent | KeyboardEvent): boolean => {
       if (root.disabled || proposed === value) return false;
       let changed = false;

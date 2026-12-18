@@ -486,13 +486,21 @@ export const mount: Mount = (root, context) =>
       },
     );
     owner.cleanup(media.dispose);
-    document.addEventListener("antgo:theme-change", media.start, { signal: owner.signal });
+    context.themes.observe(root, media.start, { signal: owner.signal });
     media.start();
     mounted = true;
     update();
     watch();
     if (c.srcBinding || c.srcSetBinding || c.textBinding || c.gapBinding)
-      owner.cleanup(context.models.subscribe(update));
+      owner.cleanup(
+        context.models.subscribe(update, [
+          c.srcBinding,
+          c.srcSetBinding,
+          c.textBinding,
+          c.gapBinding,
+          c.preserveImageWhen,
+        ]),
+      );
     if (original?.complete && original.naturalWidth === 0 && src)
       queueMicrotask(() => {
         if (!owner.signal.aborted && mode === "image") original.dispatchEvent(new Event("error"));

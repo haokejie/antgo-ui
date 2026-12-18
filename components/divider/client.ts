@@ -72,7 +72,7 @@ export const mount: Mount = (root, context) =>
       if (!zero) activateDividerStyle(prefix, hash, scope.namespace.prefix, context);
     };
     update();
-    document.addEventListener("antgo:theme-change", update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal });
     return {
       update,
       snapshot: () => ({ zeroRuntime: zero }),

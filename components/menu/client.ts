@@ -1594,7 +1594,10 @@ export const mount: Mount = (root, context) =>
       { capture: true, signal: owner.signal },
     );
     mountDOMEvents(root, config.events, context, owner.signal);
-    const unsubscribe = context.models.subscribe(() => report(refresh));
+    const unsubscribe = context.models.subscribe(
+      () => report(refresh),
+      [config.selectedBinding, config.openBinding, config.disabledWhen],
+    );
     owner.cleanup(unsubscribe);
     if (config.primitive)
       owner.cleanup(
@@ -1609,7 +1612,7 @@ export const mount: Mount = (root, context) =>
         }),
       );
     else owner.cleanup(observeMenuControlledParent(root, () => transaction(() => {}, true)));
-    document.addEventListener("antgo:theme-change", () => report(refresh), {
+    context.themes.observe(root, () => report(refresh), {
       signal: owner.signal,
     });
     owner.cleanup(() => {

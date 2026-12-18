@@ -70,7 +70,13 @@ export const mount: Mount = (root, context) => {
     };
     update();
     owner.cleanup(observeCheckboxParent(root, update));
-    owner.cleanup(context.models.subscribe(update));
+    owner.cleanup(
+      context.models.subscribe(update, [
+        config.binding,
+        config.disabledWhen,
+        config.indeterminateWhen,
+      ]),
+    );
     input.addEventListener(
       "change",
       () => {
