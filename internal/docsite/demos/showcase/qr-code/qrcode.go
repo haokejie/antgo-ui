@@ -83,7 +83,7 @@ func CustomStatusRender() templ.Component {
 func Type() templ.Component {
 	return row(
 		qrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),
-		qrcode.New(qrcode.Props{Type: qrcode.SVG, Value: target}),
+		qrcode.New(qrcode.Props{RenderMode: qrcode.Server, Type: qrcode.SVG, Value: target}),
 	)
 }
 

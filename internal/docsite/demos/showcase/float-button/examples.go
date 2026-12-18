@@ -103,12 +103,13 @@ func GroupMenu() templ.Component {
 // Demo: controlled
 func Controlled() templ.Component {
 	open := state.New("float-button-open", true)
-	group := func(right int, shape floatbutton.Shape) templ.Component {
+	group := func(right string, shape floatbutton.Shape) templ.Component {
+		style := semantic.Style{"position": "absolute", "inset-inline-end": right}
 		return floatbutton.Group(
 			floatbutton.GroupProps{
-				Props:   floatbutton.Props{Style: at(right), Shape: shape, Icon: content.View(icons.CustomerServiceOutlined())},
-				Trigger: "click",
-				Bind:    state.Bind(open),
+				Props:    floatbutton.Props{Style: style, Shape: shape, Icon: content.View(icons.CustomerServiceOutlined())},
+				Trigger:  "click",
+				OpenWhen: state.Truth(open),
 			},
 			floatbutton.New(floatbutton.Props{}),
 			floatbutton.New(floatbutton.Props{}),
@@ -117,8 +118,8 @@ func Controlled() templ.Component {
 	}
 	return stage(
 		switcher.New(switcher.Props{Bind: state.Bind(open), Style: semantic.Style{"margin": "16px"}}),
-		group(24, "circle"),
-		group(88, "square"),
+		group("24px", "circle"),
+		group("88px", "square"),
 	)
 }
 

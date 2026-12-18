@@ -110,6 +110,25 @@ heart := icons.HeartTwoTone(icons.Props{TwoToneColor: "#eb2f96"})
 
 按函数名调用时，Go 链接器可以剔除未使用的图标。需要按字符串选择时使用 `icons.Lookup("SmileOutlined")` 或 `icons.New("SmileOutlined")`，两者会把整套图标链接进 Go 程序。浏览器只接收页面实际渲染的 SVG，无需加载图标字体。
 
+## QRCode 二维码
+
+默认由浏览器编码和绘制。Go 校验参数和容量，输出控件及配置。页面首次显示就要能扫码、打印或在禁用 JavaScript 时使用，可让 Go 输出完整的内联 SVG。
+
+```go
+// 浏览器绘制 Canvas
+qrcode.New(qrcode.Props{Value: link})
+
+// 浏览器生成 SVG
+qrcode.New(qrcode.Props{Value: link, Type: qrcode.SVG})
+
+// Go 生成首屏 SVG
+qrcode.New(qrcode.Props{Value: link, RenderMode: qrcode.Server})
+```
+
+`RenderMode` 只决定首屏编码位置。服务端模式可省略 `Type` 或指定 `qrcode.SVG`，与显式 `qrcode.Canvas` 组合会报错。页面启动后，`Bind`、`BindSize` 和 `BindErrorLevel` 的变化由浏览器处理。
+
+从 v0.0.7 升级时，原来仅指定 `Type: qrcode.SVG` 的页面会改由浏览器生成 SVG。如需保留原来的首屏图案，补上 `RenderMode: qrcode.Server`。两种模式都会将二维码内容交给浏览器。
+
 ## Flex 弹性布局
 
 ```go

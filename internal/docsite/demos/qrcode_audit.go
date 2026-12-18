@@ -51,6 +51,7 @@ func qrcodeAuditRender() templ.Component {
 				p.Type = qrcode.Canvas
 			}
 		case "colors":
+			p.RenderMode = qrcode.Server
 			p.Color = option.Some("#722ed1")
 			p.BgColor = option.Some("#f0f0f0")
 			p.Bordered = option.Some(false)
@@ -79,7 +80,7 @@ func qrcodeAuditRegion(updated bool, refresh event.Binding[qrcode.Refresh]) temp
 	p := qrcode.Props{ID: "qrcode-region", Key: key.String("qrcode-region"), Value: "initial", Status: qrcode.Expired, OnRefresh: refresh, StatusRender: qrcodeAuditCustom}
 	if updated {
 		p.Value = []string{"Updated", "QRCode"}
-		p.Type = qrcode.SVG
+		p.RenderMode = qrcode.Server
 		p.Icon = qrcodeAuditIcon
 		p.IconSize = qrcode.IconSize{Width: 32, Height: 24}
 		p.Size = option.Some(180.0)

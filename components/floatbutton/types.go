@@ -74,8 +74,10 @@ type Props struct {
 
 type GroupProps struct {
 	Props
-	Trigger      Trigger
-	Open         option.Value[bool]
+	Trigger Trigger
+	Open    option.Value[bool]
+	// OpenWhen reads a condition without writing the requested state back to its models.
+	OpenWhen     state.Condition
 	Bind         state.Binding[bool]
 	OnOpenChange event.Binding[bool]
 	CloseIcon    content.Node

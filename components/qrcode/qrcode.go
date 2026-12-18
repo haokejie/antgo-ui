@@ -1,4 +1,4 @@
-// Package qrcode renders QR codes with the encoder shared by the browser and SSR.
+// Package qrcode draws on a browser canvas by default and supports server-rendered SVG.
 package qrcode
 
 import (
@@ -36,8 +36,20 @@ import (
 type Type string
 
 const (
+	// Canvas 使用浏览器画布，是默认输出格式。
 	Canvas Type = "canvas"
-	SVG    Type = "svg"
+	// SVG 输出内联矢量图，支持浏览器和服务端渲染。
+	SVG Type = "svg"
+)
+
+// RenderMode selects where the initial QR code is encoded.
+type RenderMode string
+
+const (
+	// Browser 由浏览器编码和绘制，是默认渲染模式。
+	Browser RenderMode = "browser"
+	// Server 在首屏 HTML 中输出完整 SVG，后续绑定更新仍由浏览器处理。
+	Server RenderMode = "server"
 )
 
 type ErrorLevel string
@@ -99,6 +111,7 @@ type Props struct {
 	BindErrorLevel       state.Binding[string]
 	IconSizeRatio        option.Value[float64]
 	Type                 Type
+	RenderMode           RenderMode
 	Size, MarginSize     option.Value[float64]
 	Icon                 string
 	IconSize             any
@@ -146,18 +159,24 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if err := resolveBindings(ctx, &p, &wire); err != nil {
 			return err
 		}
-		value, present, err := validate(p)
-		if err != nil {
-			return err
+		if p.RenderMode == "" {
+			p.RenderMode = Browser
 		}
 		if p.Type == "" {
 			p.Type = Canvas
+			if p.RenderMode == Server {
+				p.Type = SVG
+			}
 		}
 		if p.ErrorLevel == "" {
 			p.ErrorLevel = M
 		}
 		if p.Status == "" {
 			p.Status = Active
+		}
+		value, present, err := validate(p)
+		if err != nil {
+			return err
 		}
 		settings, err := config.CurrentConfig(ctx)
 		if err != nil {
@@ -232,9 +251,12 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			return err
 		}
 		input := protocol.QRCodePlanInput{Value: value, Size: p.Size.Or(160), Level: string(p.ErrorLevel), MarginSize: number(p.MarginSize), BoostLevel: boolean(p.BoostLevel), Icon: p.Icon != "", IconWidth: width, IconHeight: height}
-		plan, err := qrcodeeval.Plan(ctx, input)
-		if err != nil {
-			return err
+		var plan protocol.QRCodePlan
+		if p.RenderMode == Server {
+			plan, err = qrcodeeval.Plan(ctx, input)
+			if err != nil {
+				return err
+			}
 		}
 		foreground, ok := p.Color.Get()
 		if !ok {
@@ -259,6 +281,8 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			return err
 		}
 		wire.Input, wire.Type, wire.Status = input, string(p.Type), string(p.Status)
+		mode := string(p.RenderMode)
+		wire.RenderMode = &mode
 		wire.Icon, wire.Color, wire.BgColor = p.Icon, text(p.Color), p.BgColor.Or("transparent")
 		wire.Semantics, wire.HashClass, wire.ZeroRuntime = []protocol.SemanticState{state}, hash, zero
 		wire.Events, wire.Warnings, wire.OnRefresh = events, warnings, refresh
@@ -277,6 +301,9 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			attrs["hidden"] = true
 		}
 		codeAttrs := templ.Attributes{"role": "img"}
+		if p.RenderMode == Server {
+			codeAttrs["viewBox"] = "0 0 " + numeral(plan.NumCells) + " " + numeral(plan.NumCells)
+		}
 		for name, value := range attrs {
 			if name == "role" || strings.HasPrefix(name, "aria-") {
 				codeAttrs[name] = value

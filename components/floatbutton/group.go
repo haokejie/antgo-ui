@@ -75,8 +75,9 @@ func Group(props GroupProps, children ...templ.Component) templ.Component {
 		if err := validateProps(p.Props); err != nil {
 			return err
 		}
-		if p.Open.IsNull() || p.Bind.IsSet() && p.Open.IsSet() {
-			return fmt.Errorf("floatbutton: Group Open and Bind are exclusive non-null owners")
+		dynamic := p.Bind.IsSet() || p.OpenWhen.IsSet()
+		if p.Open.IsNull() || (dynamic && p.Open.IsSet()) || (p.Bind.IsSet() && p.OpenWhen.IsSet()) {
+			return fmt.Errorf("floatbutton: Group Open, OpenWhen and Bind are mutually exclusive and cannot be null")
 		}
 		if p.Trigger != "" && p.Trigger != ClickTrigger && p.Trigger != HoverTrigger {
 			return fmt.Errorf("floatbutton: invalid Group trigger")
@@ -108,10 +109,14 @@ func Group(props GroupProps, children ...templ.Component) templ.Component {
 		if closeIcon.IsNullish() {
 			closeIcon = content.View(icons.Builtin("close", nil))
 		}
-		if p.Bind.IsSet() && (p.ResolveSemantic != nil || defaults.Resolve.IsSet()) {
-			return fmt.Errorf("floatbutton: Group Bind cannot execute Go semantic callbacks; use Open with a Go Region")
+		if dynamic && (p.ResolveSemantic != nil || defaults.Resolve.IsSet()) {
+			return fmt.Errorf("floatbutton: Group Bind and OpenWhen cannot execute Go semantic callbacks; use Open with a Go Region")
 		}
-		open := p.Open.Or(false)
+		openWhen, open, err := control.Condition(ctx, p.OpenWhen)
+		if err != nil {
+			return err
+		}
+		open = p.Open.Or(open)
 		var binding *protocol.ValueBinding
 		if p.Bind.IsSet() {
 			raw, value, err := p.Bind.Source(ctx)
@@ -174,14 +179,15 @@ func Group(props GroupProps, children ...templ.Component) templ.Component {
 			return err
 		}
 		warnings := []protocol.DevWarning{}
-		if !menu && (p.Open.IsSet() || p.Bind.IsSet()) {
+		controlled := p.Open.IsSet() || dynamic
+		if !menu && controlled {
 			warnings = devwarning.Add(ctx, "FloatButton.Group", "usage", "`open` need to be used together with `trigger`", true)
 		}
 		triggerID := ""
 		if menu {
 			triggerID = id + "-trigger"
 		}
-		wire := protocol.FloatGroupConfig{Prefix: prefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: zero, Shape: string(p.Shape), Type: string(p.Type), Placement: string(p.Placement), Trigger: string(p.Trigger), Disabled: disabled, Controlled: p.Open.IsSet() || binding != nil, Open: open, Binding: binding, OnOpenChange: change, OnClick: click, Semantics: []protocol.SemanticState{state}, Warnings: warnings, TriggerID: stringPointer(triggerID)}
+		wire := protocol.FloatGroupConfig{Prefix: prefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: zero, Shape: string(p.Shape), Type: string(p.Type), Placement: string(p.Placement), Trigger: string(p.Trigger), Disabled: disabled, Controlled: controlled, Open: open, OpenWhen: openWhen, Binding: binding, OnOpenChange: change, OnClick: click, Semantics: []protocol.SemanticState{state}, Warnings: warnings, TriggerID: stringPointer(triggerID)}
 		encoded, err := protocol.Marshal("FloatGroupConfig", wire)
 		if err != nil {
 			return err
@@ -194,15 +200,18 @@ func Group(props GroupProps, children ...templ.Component) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
 			return err
 		}
-		ctx, nodes := render.Children(ctx, children)
+		// Let Compact collect the templ slot separately. An absent slot is a
+		// no-op component and must not displace the last explicit button.
+		slot := templ.GetChildren(ctx)
+		ctx = templ.ClearChildren(ctx)
 		listID := id + "-list"
 		vertical := p.Placement == Top || p.Placement == Bottom
 		listClass := templ.Classes(prefix+"-group-list", state.ClassNames["list"]).String()
 		var list templ.Component
 		if individual {
-			list = flex.New(flex.Props{ID: listID, Class: listClass, Vertical: option.Some(vertical)}, nodes...)
+			list = flex.New(flex.Props{ID: listID, Class: listClass, Vertical: option.Some(vertical)}, children...)
 		} else {
-			list = space.Compact(space.CompactProps{ID: listID, Class: listClass, Vertical: option.Some(vertical)}, nodes...)
+			list = space.Compact(space.CompactProps{ID: listID, Class: listClass, Vertical: option.Some(vertical)}, children...)
 		}
 		listPlan := partStyle(state.Styles, "list")
 		listPlan.Part = "root"
@@ -215,7 +224,7 @@ func Group(props GroupProps, children ...templ.Component) templ.Component {
 			if menu && !open {
 				defer scope.DeferStyles()()
 			}
-			call = withGroup(call, childFrame(p.Shape, individual, state, false))
+			call = withGroup(templ.WithChildren(call, slot), childFrame(p.Shape, individual, state, false))
 			return listBody.Render(layoutfamily.With(call, layoutfamily.Frame{OrderedStyles: []protocol.SemanticStyle{listPlan}, Attributes: templ.Attributes{"data-antgo-float-list-base": listBase}}), out)
 		})
 		v := groupView{ID: id, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(p.ID, p.Key), Config: string(encoded), Classes: templ.Classes(prefix+"-group", defaults.Class, state.ClassNames["root"], p.Class, p.RootClass, templ.KV(prefix+"-group-rtl", settings.Direction == config.RTL), templ.KV(prefix+"-group-individual", individual), templ.KV(prefix+"-group-menu-mode", menu), templ.KV(prefix+"-group-"+string(p.Placement), menu)).String(), Menu: menu, Open: open, List: list, TriggerID: triggerID, Semantics: state}

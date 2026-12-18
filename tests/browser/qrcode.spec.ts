@@ -225,6 +225,24 @@ async function healthy(page: Page, errors: string[]) {
 }
 
 test.use({ deviceScaleFactor: 2 });
+test.describe("QRCode initial HTML", () => {
+  test.use({ javaScriptEnabled: false });
+  test("only server mode provides a complete QR code before scripts run", async ({ page }) => {
+    const response = await page.goto("/components/qr-code?csp=strict");
+    expect(response?.ok()).toBe(true);
+    const type = page.locator("#qr-code-demo-type .demo-stage");
+    await expect(type.locator("canvas[data-antgo-qrcode-code]")).toBeVisible();
+    const server = type.locator("svg[data-antgo-qrcode-code]");
+    await expect(server).toBeVisible();
+    await expect(server).toHaveAttribute("viewBox", /^0 0 \d+ \d+$/);
+    await expect(server.locator("path[d]")).toHaveCount(2);
+    await expect(server.locator("path").last()).toHaveAttribute("d", /^M.{100,}/);
+    const browser = page.locator("#qr-code-demo-download .demo-stage svg[data-antgo-qrcode-code]");
+    await expect(browser).toHaveCount(1);
+    await expect(browser.locator("path[d]")).toHaveCount(0);
+  });
+});
+
 test("QRCode @smoke real SVG paths, DPR canvas, icon excavation and segments match native", async ({
   page,
 }) => {
@@ -409,7 +427,12 @@ test("Showcase QRCode responds locally to typing, size, refresh and download for
   }
   const download = stage("download");
   await download.getByText("svg", { exact: true }).click();
-  await expect(download.locator("svg[data-antgo-qrcode-code]")).toBeVisible();
+  const svg = download.locator("svg[data-antgo-qrcode-code]");
+  await expect(svg).toBeVisible();
+  const server = stage("type").locator("svg[data-antgo-qrcode-code]");
+  const path = await server.locator("path").last().getAttribute("d");
+  expect(path).toMatch(/^M.{100,}/);
+  expect(await svg.locator("path").last().getAttribute("d")).toBe(path);
   await expect(download.locator("canvas")).toBeHidden();
   expect(posts).toEqual([]);
   await healthy();

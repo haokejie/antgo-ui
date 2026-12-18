@@ -50,7 +50,7 @@ func TestSSRValuePresenceAndSegmentSnapshots(t *testing.T) {
 	}
 	values := []string{"123456789", "lower"}
 	style := semantic.Style{"width": "180px"}
-	node := New(Props{ID: "segments", Type: SVG, Value: values, Style: style, Attrs: templ.Attributes{"aria-label": "encoded", "title": "root title", "data-business": "root"}})
+	node := New(Props{ID: "segments", Type: SVG, RenderMode: Server, Value: values, Style: style, Attrs: templ.Attributes{"aria-label": "encoded", "title": "root title", "data-business": "root"}})
 	values[0] = "mutated"
 	style["width"] = "1px"
 	body, wire, err := prepare(t, node)
@@ -68,9 +68,80 @@ func TestSSRValuePresenceAndSegmentSnapshots(t *testing.T) {
 	if start < 0 || strings.Contains(body[:start], `aria-label="encoded"`) || !strings.Contains(body[:start], `title="root title"`) || !strings.Contains(body[:start], `data-business="root"`) {
 		t.Fatal("native attribute routing changed")
 	}
-	empty, _, err := prepare(t, New(Props{Value: []string{}, Type: SVG}))
+	empty, _, err := prepare(t, New(Props{Value: []string{}, RenderMode: Server}))
 	if err != nil || !strings.Contains(empty, "<svg") {
 		t.Fatal("an empty segment array is truthy", err)
+	}
+}
+
+func TestQRCodeRenderModes(t *testing.T) {
+	for _, test := range []struct {
+		name     string
+		mode     RenderMode
+		format   Type
+		wantMode RenderMode
+		wantType Type
+	}{
+		{"default", "", "", Browser, Canvas},
+		{"browser-canvas", Browser, Canvas, Browser, Canvas},
+		{"browser-svg", "", SVG, Browser, SVG},
+		{"explicit-browser-svg", Browser, SVG, Browser, SVG},
+		{"server", Server, "", Server, SVG},
+		{"server-svg", Server, SVG, Server, SVG},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			body, wire, err := prepare(t, New(Props{Value: "https://example.com", Icon: "/logo.png", Type: test.format, RenderMode: test.mode}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if wire.RenderMode == nil || *wire.RenderMode != string(test.wantMode) || wire.Type != string(test.wantType) {
+				t.Fatalf("wrong initial mode or type: %v / %s", wire.RenderMode, wire.Type)
+			}
+			if !strings.Contains(body, "<"+wire.Type+" ") {
+				t.Fatal("missing code element")
+			}
+			server := test.wantMode == Server
+			if strings.Contains(body, `viewBox="0 0 `) != server || strings.Contains(body, ` d="M`) != server {
+				t.Fatal("only server rendering should emit encoded SVG geometry")
+			}
+			if test.wantType == SVG && !strings.Contains(body, `<image href="/logo.png"`) {
+				t.Fatal("missing SVG icon")
+			}
+		})
+	}
+	for _, props := range []Props{
+		{Value: "x", RenderMode: Server, Type: Canvas},
+		{Value: "x", RenderMode: "unknown"},
+	} {
+		if _, _, err := prepare(t, New(props)); err == nil {
+			t.Fatal("invalid render mode accepted")
+		}
+	}
+}
+
+func TestBrowserCapacityMatchesVersion40(t *testing.T) {
+	// Maximum lengths for each mode in the pinned rc-qrcode encoder.
+	for _, v := range []struct {
+		level                 ErrorLevel
+		numeric, alpha, bytes int
+	}{
+		{L, 7089, 4296, 2953}, {M, 5596, 3391, 2331}, {Q, 3993, 2420, 1663}, {H, 3057, 1852, 1273},
+	} {
+		for char, n := range map[string]int{"1": v.numeric, "A": v.alpha, "x": v.bytes, "汉": v.bytes / 3} {
+			full := strings.Repeat(char, n)
+			if !fitsCapacity([]string{full}, v.level) || fitsCapacity([]string{full + char}, v.level) {
+				t.Errorf("wrong capacity for %s %q", v.level, char)
+			}
+		}
+	}
+	text := strings.Repeat("x", 2331)
+	if !fitsCapacity([]string{"", text}, M) || fitsCapacity([]string{text[:1], text[1:]}, M) {
+		t.Fatal("segment boundaries were lost")
+	}
+	for _, format := range []Type{Canvas, SVG} {
+		if _, _, err := prepare(t, New(Props{Type: format, Value: text + "x"})); err == nil || !strings.Contains(err.Error(), "Data too long") {
+			t.Fatalf("expected a capacity error for %s, got %v", format, err)
+		}
 	}
 }
 func TestStatusRenderRunsOnceOnlyForVisibleStatus(t *testing.T) {

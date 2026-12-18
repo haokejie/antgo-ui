@@ -6388,6 +6388,10 @@ export const definitions = {
         "type": "string",
         "enum": ["", "click", "hover"]
       },
+      "openWhen": {
+        "type": "Condition",
+        "optional": true
+      },
       "disabled": {
         "type": "boolean"
       },
@@ -6583,6 +6587,11 @@ export const definitions = {
       },
       "input": {
         "type": "QRCodePlanInput"
+      },
+      "renderMode": {
+        "type": "string",
+        "enum": ["browser", "server"],
+        "optional": true
       },
       "type": {
         "type": "string"
@@ -15552,6 +15561,7 @@ iconPrefix: string;
 onClick?: Binding;
 onOpenChange?: Binding;
 open: boolean;
+openWhen?: Condition;
 placement: "top" | "bottom" | "left" | "right";
 prefix: string;
 rootPrefix: string;
@@ -17055,6 +17065,7 @@ iconRatio?: number;
 input: QRCodePlanInput;
 levelBinding?: ValueBinding;
 onRefresh?: Binding;
+renderMode?: "browser" | "server";
 semantics: (SemanticState)[];
 sizeBinding?: ValueBinding;
 status: string;

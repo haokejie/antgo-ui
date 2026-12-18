@@ -93,7 +93,7 @@ func TestGroupPreparesChildrenOnceAndKeepsControlOwnersExplicit(t *testing.T) {
 	if calls != 1 || wire.Controlled || wire.Open || wire.TriggerID == nil || *wire.TriggerID != "group-trigger" {
 		t.Fatal(calls, wire)
 	}
-	if !strings.Contains(body, `data-antgo-float-list-source="true"`) || !strings.Contains(body, "ant-btn-compact-vertical-first-item") {
+	if !strings.Contains(body, `data-antgo-float-list-source="true"`) || !strings.Contains(body, "ant-btn-compact-vertical-first-item") || !strings.Contains(body, "ant-btn-compact-vertical-last-item") {
 		t.Fatal("missing native Compact child context")
 	}
 	bound := state.New("float-open", true)
@@ -120,6 +120,41 @@ func TestGroupPreparesChildrenOnceAndKeepsControlOwnersExplicit(t *testing.T) {
 	frame, err := protocol.Decode[protocol.LayoutContext]("LayoutContext", []byte(html.UnescapeString(layoutMatch[1])))
 	if err != nil || frame.FloatGroup == nil || frame.FloatGroup.Shape != "square" || frame.FloatGroup.ClassNames["icon"] != "group-icon" || frame.FloatGroup.Styles[0].Properties["color"] != "red" {
 		t.Fatal("nested Region did not capture group presentation", frame.FloatGroup, err)
+	}
+}
+
+func TestGroupOpenWhenOwnsInitialStateWithoutABinding(t *testing.T) {
+	enabled := state.New("enabled", true)
+	for _, tc := range []struct {
+		condition state.Condition
+		open      bool
+	}{
+		{state.Truth(enabled), true},
+		{state.Not(enabled), false},
+	} {
+		body, _, err := prepareFloat(t, Group(GroupProps{Trigger: ClickTrigger, OpenWhen: tc.condition}, New(Props{ID: "entry"})))
+		if err != nil {
+			t.Fatal(err)
+		}
+		wire := groupWire(t, body)
+		if !wire.Controlled || wire.Open != tc.open || wire.OpenWhen == nil || wire.Binding != nil {
+			t.Fatalf("unexpected open state: %+v", wire)
+		}
+		before, _, found := strings.Cut(body, `<template data-antgo-float-list-source="true"`)
+		if !found || strings.Contains(before, `id="entry"`) != tc.open {
+			t.Fatal("SSR menu visibility does not match the controlling condition")
+		}
+	}
+	for _, p := range []GroupProps{
+		{Open: option.Some(false), OpenWhen: state.Truth(enabled)},
+		{Bind: state.Bind(enabled), OpenWhen: state.Truth(enabled)},
+		{Open: option.Some(true), Bind: state.Bind(enabled)},
+		{OpenWhen: state.Truth(enabled), Props: Props{ResolveSemantic: func(semantic.Info) semantic.Slots { t.Fatal("rejected callback ran"); return semantic.Slots{} }}},
+	} {
+		p.Trigger = ClickTrigger
+		if _, _, err := prepareFloat(t, Group(p)); err == nil {
+			t.Fatal("invalid control owners accepted")
+		}
 	}
 }
 

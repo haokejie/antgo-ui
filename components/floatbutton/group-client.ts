@@ -71,7 +71,10 @@ function read(root: HTMLElement, context: ComponentContext) {
     ownedParts: true,
     ownerWeight: 4,
   });
+  if (config.openWhen && (config.binding || !config.controlled))
+    throw Error("floatbutton: invalid Group OpenWhen owner");
   const currentProp = (): boolean | undefined => {
+    if (config.openWhen) return context.models.condition(config.openWhen);
     if (!config.binding) return config.controlled ? config.open : undefined;
     const source = context.models.source(config.binding);
     if (
@@ -270,9 +273,10 @@ export const mount: Mount = (root, context) =>
       } while (pending);
     }
     const request = (next: boolean) => {
-      if (config.disabled || rawOpen() === next) return;
+      if (config.disabled || (config.openWhen && !config.onOpenChange) || rawOpen() === next)
+        return;
       mutate(() => {
-        inner = next;
+        if (!config.openWhen) inner = next;
         if (config.binding) context.models.write(config.binding, next);
         if (config.onOpenChange)
           context.events.emit(root, "floatbutton.openChange", config.onOpenChange, next);
@@ -312,7 +316,8 @@ export const mount: Mount = (root, context) =>
       );
     paint();
     first = false;
-    if (config.binding) owner.cleanup(context.models.subscribe(() => mutate(), [config.binding]));
+    if (config.binding || config.openWhen)
+      owner.cleanup(context.models.subscribe(() => mutate(), [config.binding, config.openWhen]));
     const restore = (raw: JSONValue) => {
       exact(raw);
       const prop = c.currentProp();

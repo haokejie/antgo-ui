@@ -1,0 +1,35 @@
+import{a as g,b as p}from"./chunk-KUH577XD.js";import{c as l,e as d}from"./chunk-ZAMHLQDN.js";import{k as f}from"./chunk-I6KI4USE.js";import"./chunk-2ZWUMS27.js";import"./chunk-DTSW67BT.js";import"./chunk-7NNBHM3I.js";import"./chunk-2334ZS3I.js";import"./chunk-EC6HM55A.js";import"./chunk-Q47K6636.js";import"./chunk-EBORMEGA.js";import{s as o,u as r}from"./chunk-XON7YELX.js";import"./chunk-HQCHCZME.js";import{Ec as i,P as _}from"./chunk-TH5SS5SR.js";var x={component:`/*! AntGo UI; adapted from Ant Design 6.7.4 Flex. MIT; see THIRD_PARTY_NOTICES.md. */
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__{display:flex;margin:0;padding:0}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-vertical="true"]){flex-direction:column}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([dir="rtl"]){direction:rtl}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:empty{display:none}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-gap="small"]){gap:var(--ant-padding-xs)}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-gap="medium"]){gap:var(--ant-padding)}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-gap="middle"]){gap:var(--ant-padding)}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-gap="large"]){gap:var(--ant-padding-lg)}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-wrap="wrap"]){flex-wrap:wrap}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-wrap="nowrap"]){flex-wrap:nowrap}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-wrap="wrap-reverse"]){flex-wrap:wrap-reverse}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="center"]){align-items:center}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="start"]){align-items:start}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="end"]){align-items:end}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="flex-start"]){align-items:flex-start}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="flex-end"]){align-items:flex-end}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="self-start"]){align-items:self-start}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="self-end"]){align-items:self-end}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="baseline"]){align-items:baseline}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="normal"]){align-items:normal}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-align="stretch"]){align-items:stretch}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="flex-start"]){justify-content:flex-start}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="flex-end"]){justify-content:flex-end}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="start"]){justify-content:start}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="end"]){justify-content:end}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="center"]){justify-content:center}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="space-between"]){justify-content:space-between}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="space-around"]){justify-content:space-around}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="space-evenly"]){justify-content:space-evenly}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="stretch"]){justify-content:stretch}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="normal"]){justify-content:normal}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="left"]){justify-content:left}
+[data-antgo-component="flex"]:where([data-antgo-prefix="__PREFIX__"])__HASH__:where([data-antgo-flex-justify="right"]){justify-content:right}
+`};function s(e){if(f(e),!(e instanceof HTMLElement)||e.dataset.antgoReset!=="false"||e.dataset.antgoSemanticOwner!==e.id||e.dataset.antgoSemanticState!=="static")throw Error("flex: invalid native root ownership");let a=_(JSON.parse(e.dataset.antgoProps??""));if(a.semantics.length!==1||a.semantics[0]?.key!=="static")throw Error("flex: invalid semantic state");return l(a.events),{config:a,css:o(e.id,a.semantics,["root"])}}var y=(e,a)=>{s(e)},A=g,P=(e,a)=>i(t=>{let{config:n,css:c}=s(e);return t.cleanup(r(e,c)),d(e,n.events,a,t.signal),{autoFocus:n.autoFocus?e:void 0,...p(e,a,"flex",x.component,t.signal)}});export{P as mount,A as project,y as validate};

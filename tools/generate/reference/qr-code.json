@@ -30,7 +30,7 @@
     {
       "Key": "type",
       "Title": "自定义渲染类型",
-      "Description": "通过设置 Type 自定义渲染结果，提供 canvas 和 svg 两个选项。"
+      "Description": "左侧由浏览器绘制 Canvas，右侧由 Go 在首屏输出完整 SVG。只设置 Type 为 qrcode.SVG 时，SVG 也由浏览器生成。"
     },
     {
       "Key": "customSize",
@@ -79,7 +79,8 @@
     "BindErrorLevel": "绑定纠错等级，可选 L、M、Q、H。与 ErrorLevel 互斥。",
     "IconSizeRatio": "图标边长与二维码边长的比例，尺寸变化时同步缩放。与 IconSize 互斥。",
     "Value": "扫描后的文本。",
-    "Type": "渲染类型。",
+    "Type": "输出格式。浏览器支持 qrcode.Canvas 和 qrcode.SVG。服务端只支持 SVG，可省略 Type。",
+    "RenderMode": "首屏编码位置。默认 qrcode.Browser 在浏览器中生成，qrcode.Server 由 Go 直接输出完整 SVG。后续绑定更新在浏览器中完成。",
     "Size": "二维码大小。",
     "MarginSize": "留白（安静区）大小（单位为模块数），0 表示无留白。",
     "Icon": "二维码中图片的地址（目前只支持图片地址）。",
@@ -94,6 +95,7 @@
   },
   "Defaults": {
     "Props.Type": "canvas",
+    "Props.RenderMode": "browser",
     "Props.Size": "160",
     "Props.MarginSize": "0",
     "Props.IconSize": "40",
@@ -108,6 +110,10 @@
     "QRCodeCoverBackgroundColor": "二维码遮罩背景色"
   },
   "FAQ": [
+    {
+      "Question": "如何让二维码在 JavaScript 启动前就能扫描？",
+      "Answer": "设置 RenderMode 为 qrcode.Server。此时 Type 可以省略，也可以显式指定 qrcode.SVG。原来只设置 Type 为 qrcode.SVG 的页面，如需保留服务端首屏输出，请补上 RenderMode。"
+    },
     {
       "Question": "图标会影响扫码吗？",
       "Answer": "图标会覆盖部分编码区域。控制图标尺寸并保留四周的留白，发布前用目标设备验证识别效果。"

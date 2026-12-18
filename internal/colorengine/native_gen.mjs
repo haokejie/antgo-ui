@@ -7486,6 +7486,10 @@ var definitions = {
         type: "string",
         enum: ["", "click", "hover"],
       },
+      openWhen: {
+        type: "Condition",
+        optional: true,
+      },
       disabled: {
         type: "boolean",
       },
@@ -7681,6 +7685,11 @@ var definitions = {
       },
       input: {
         type: "QRCodePlanInput",
+      },
+      renderMode: {
+        type: "string",
+        enum: ["browser", "server"],
+        optional: true,
       },
       type: {
         type: "string",

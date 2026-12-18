@@ -13,6 +13,7 @@ import (
 	"math"
 	"reflect"
 	"slices"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -80,8 +81,17 @@ func validate(p Props) (json.RawMessage, bool, error) {
 			return nil, false, fmt.Errorf("qrcode: Value must be valid UTF-8")
 		}
 	}
-	if !slices.Contains([]Type{"", Canvas, SVG}, p.Type) || !slices.Contains([]ErrorLevel{"", L, M, Q, H}, p.ErrorLevel) || !slices.Contains([]Status{"", Active, Expired, Loading, Scanned}, p.Status) {
+	if !slices.Contains([]Type{Canvas, SVG}, p.Type) || !slices.Contains([]ErrorLevel{L, M, Q, H}, p.ErrorLevel) || !slices.Contains([]Status{Active, Expired, Loading, Scanned}, p.Status) {
 		return nil, false, fmt.Errorf("qrcode: invalid Type, ErrorLevel or Status")
+	}
+	if p.RenderMode != Browser && p.RenderMode != Server {
+		return nil, false, fmt.Errorf("qrcode: invalid RenderMode")
+	}
+	if p.RenderMode == Server && p.Type != SVG {
+		return nil, false, fmt.Errorf("qrcode: server rendering requires SVG, omit Type or use qrcode.SVG")
+	}
+	if p.RenderMode == Browser && !fitsCapacity(values, p.ErrorLevel) {
+		return nil, false, fmt.Errorf("qrcode: Data too long")
 	}
 	if p.Size.IsNull() || p.MarginSize.IsNull() || p.Color.IsNull() || p.BgColor.IsNull() || p.BoostLevel.IsNull() || p.Bordered.IsNull() {
 		return nil, false, fmt.Errorf("qrcode: declarations cannot be null")
@@ -103,6 +113,34 @@ func validate(p Props) (json.RawMessage, bool, error) {
 		return nil, false, err
 	}
 	return raw, present, nil
+}
+
+// Check capacity without starting the SSR encoder. rc-qrcode's makeSegments
+// selects one mode per nonempty string. Version 40 has the largest capacity.
+func fitsCapacity(values []string, level ErrorLevel) bool {
+	remaining := 8 * map[ErrorLevel]int{L: 2956, M: 2334, Q: 1666, H: 1276}[level]
+	for _, value := range values {
+		n := len(value)
+		if n == 0 {
+			continue
+		}
+		if n > remaining {
+			return false
+		}
+		// Each segment has a 4-bit mode, a character count, and its data.
+		switch {
+		case strings.Trim(value, "0123456789") == "":
+			remaining -= 4 + 14 + (10*n+2)/3
+		case strings.Trim(value, "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:") == "":
+			remaining -= 4 + 13 + (11*n+1)/2
+		default:
+			remaining -= 4 + 16 + 8*n
+		}
+		if remaining < 0 {
+			return false
+		}
+	}
+	return true
 }
 func semanticState(ctx context.Context, p, raw Props, defaults *semantic.Config) (protocol.SemanticState, error) {
 	provider, local := semantic.Slots{}, semantic.Slots{}

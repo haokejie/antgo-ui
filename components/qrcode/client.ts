@@ -20,7 +20,7 @@ import { activateStructuralStyle } from "../../internal/browser/shared/structura
 import { styleHashClass } from "../../internal/browser/theme/style-mode";
 import rules from "../../internal/schema/qrcodestyles/rules.json";
 import { draw } from "./canvas";
-import { plan } from "./logic";
+import { plan, segments } from "./logic";
 
 function inputFor(config: QRCodeConfig, context: ComponentContext): QRCodePlanInput {
   const input = { ...config.input };
@@ -81,6 +81,14 @@ function svgGeometry(svg: SVGSVGElement, input: QRCodePlanInput, data: QRCodePla
   }
 }
 
+function sameValue(a: QRCodePlanInput, b: QRCodePlanInput) {
+  return a.value === b.value && a.size === b.size && a.level === b.level;
+}
+
+// Validation and mount can see different model snapshots during a Region update.
+// Keep a plan only for the matching element and input, until its mount consumes it.
+const prepared = new WeakMap<HTMLElement, { key: string; data: QRCodePlan }>();
+
 function read(root: HTMLElement, context: ComponentContext) {
   const prefix = componentPrefix(root),
     config = parseQRCodeConfig(JSON.parse(root.dataset.antgoProps ?? ""));
@@ -97,10 +105,11 @@ function read(root: HTMLElement, context: ComponentContext) {
   )
     throw Error("qrcode: invalid root");
   if (config.input.icon !== Boolean(config.icon)) throw Error("qrcode: inconsistent icon geometry");
+  if (config.renderMode === "server" && config.type !== "svg")
+    throw Error("qrcode: server rendering requires SVG");
   validateDOMEvents(config.events);
   if (config.icon) imageURL(config.icon, true);
   const input = inputFor(config, context);
-  const data = plan(input);
   const code = root.querySelector<SVGSVGElement | HTMLCanvasElement>(
     ":scope > [data-antgo-qrcode-code]",
   );
@@ -123,18 +132,27 @@ function read(root: HTMLElement, context: ComponentContext) {
       image.crossOrigin !== "anonymous")
   )
     throw Error("qrcode: invalid image source");
+  // Pages predating renderMode always included a complete SVG.
+  const serverSVG = code instanceof SVGSVGElement && config.renderMode !== "browser";
+  if (serverSVG) {
+    segments(config.input);
+    if (!code.hasAttribute("viewBox") || code.querySelectorAll(":scope > path[d]").length !== 2)
+      throw Error("qrcode: missing server SVG geometry");
+  }
   return {
     config,
     prefix,
-    data,
     code,
     image,
     input,
+    needsPlan: !serverSVG || !sameValue(input, config.input),
     styles: styleFor(root, config, input.size),
   };
 }
 export const validate = (root: HTMLElement, context: ComponentContext): void => {
-  read(root, context);
+  const { input, needsPlan } = read(root, context);
+  if (!needsPlan) return;
+  prepared.set(root, { key: JSON.stringify(input), data: plan(input) });
 };
 export const project = (
   root: HTMLElement,
@@ -155,6 +173,12 @@ export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
     const current = read(root, context);
     const { config, prefix, code, image } = current;
+    const cached = prepared.get(root);
+    prepared.delete(root);
+    let data: QRCodePlan | undefined;
+    if (current.needsPlan) {
+      data = cached?.key === JSON.stringify(current.input) ? cached.data : plan(current.input);
+    }
     const styles = current.styles.own(root);
     owner.cleanup(styles.dispose);
     mountDOMEvents(root, config.events, context, owner.signal);
@@ -171,7 +195,7 @@ export const mount: Mount = (root, context) =>
     delete root.dataset.antgoQrcodeZeroPreserved;
     const paint = () => {
       if (owner.signal.aborted) return;
-      const { input, data } = current;
+      const { input } = current;
       const scope = context.themes.graph.require(root.dataset.antgoTheme ?? "");
       const next = styleHashClass(
         scope.namespace.prefix,
@@ -194,8 +218,10 @@ export const mount: Mount = (root, context) =>
         );
       const color = config.color ?? scope.result.token.colorText;
       if (typeof color !== "string") throw Error("qrcode: missing theme foreground");
-      if (code instanceof HTMLCanvasElement) draw(code, input, data, config.bgColor, color, image);
-      else {
+      if (code instanceof HTMLCanvasElement) {
+        if (!data) throw Error("qrcode: missing canvas plan");
+        draw(code, input, data, config.bgColor, color, image);
+      } else {
         const paths = code.querySelectorAll(":scope > path");
         if (paths.length !== 2) throw Error("qrcode: invalid SVG paths");
         paths[0]?.setAttribute("fill", config.bgColor);
@@ -208,15 +234,15 @@ export const mount: Mount = (root, context) =>
       if (live) {
         const next = inputFor(config, context);
         const prior = current.input;
-        if (next.value !== prior.value || next.size !== prior.size || next.level !== prior.level) {
+        if (!sameValue(next, prior)) {
           const nextPlan = plan(next);
           if (next.size !== prior.size) styles.write(styleFor(root, config, next.size));
           current.input = next;
-          current.data = nextPlan;
+          data = nextPlan;
         } else if (!force) return;
         if (config.binding) root.hidden = current.input.value === "";
-        if (code instanceof SVGSVGElement) svgGeometry(code, current.input, current.data);
       }
+      if (code instanceof SVGSVGElement && data) svgGeometry(code, current.input, data);
       paint();
     };
     if (live) owner.cleanup(context.models.subscribe(() => update(false), sources));

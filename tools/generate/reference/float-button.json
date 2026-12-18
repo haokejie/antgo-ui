@@ -45,7 +45,7 @@
     {
       "Key": "controlled",
       "Title": "受控模式",
-      "Description": "通过 Open 设置组件为受控模式，需要配合 Trigger 一起使用。"
+      "Description": "两组菜单通过 OpenWhen 读取同一个开关。只有切换开关才会展开或收起菜单，点击悬浮按钮或空白处不会改变开关状态。"
     },
     {
       "Key": "placement",
@@ -126,8 +126,10 @@
     "Duration": "回到顶部所需时间（ms）。开启“减弱动态效果”（prefers-reduced-motion: reduce）时不生效。",
     "ShowProgress": "在 BackTop 按钮边缘展示当前滚动进度环。",
     "Trigger": "触发方式（有触发方式为菜单模式）。",
-    "Open": "受控展开，需配合 trigger 一起使用。",
-    "OnOpenChange": "展开收起时的回调，需配合 trigger 一起使用。",
+    "Open": "固定菜单的展开状态，需配合 Trigger 使用。与 OpenWhen、Bind 互斥。",
+    "OpenWhen": "按条件控制菜单展开。只读取条件，点击或悬停时可通过 OnOpenChange 接收展开或收起请求。与 Open、Bind 互斥。",
+    "GroupProps.Bind": "双向绑定菜单展开状态。触发按钮和外部点击可以更新绑定值。与 Open、OpenWhen 互斥。",
+    "OnOpenChange": "菜单请求展开或收起时的回调，参数为期望的展开状态。需配合 Trigger 使用。",
     "CloseIcon": "自定义关闭按钮。",
     "Placement": "自定义菜单弹出位置。",
     "Type": "设置按钮类型。",

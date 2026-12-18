@@ -13136,8 +13136,8 @@
       {
         "Key": "controlled",
         "Title": "受控模式",
-        "Description": "通过 Open 设置组件为受控模式，需要配合 Trigger 一起使用。",
-        "Code": "package example\n\nimport (\n\t\"fmt\"\n\t\"github.com/a-h/templ\"\n\t\"github.com/haokejie/antgo-ui/components/floatbutton\"\n\t\"github.com/haokejie/antgo-ui/components/switcher\"\n\t\"github.com/haokejie/antgo-ui/content\"\n\t\"github.com/haokejie/antgo-ui/element\"\n\t\"github.com/haokejie/antgo-ui/icons\"\n\t\"github.com/haokejie/antgo-ui/semantic\"\n\t\"github.com/haokejie/antgo-ui/state\"\n)\n\nfunc Controlled() templ.Component {\n\topen := state.New(\"float-button-open\", true)\n\tgroup := func(right int, shape floatbutton.Shape) templ.Component {\n\t\treturn floatbutton.Group(\n\t\t\tfloatbutton.GroupProps{\n\t\t\t\tProps:   floatbutton.Props{Style: at(right), Shape: shape, Icon: content.View(icons.CustomerServiceOutlined())},\n\t\t\t\tTrigger: \"click\",\n\t\t\t\tBind:    state.Bind(open),\n\t\t\t},\n\t\t\tfloatbutton.New(floatbutton.Props{}),\n\t\t\tfloatbutton.New(floatbutton.Props{}),\n\t\t\tfloatbutton.New(floatbutton.Props{Icon: content.View(icons.CommentOutlined())}),\n\t\t)\n\t}\n\treturn stage(\n\t\tswitcher.New(switcher.Props{Bind: state.Bind(open), Style: semantic.Style{\"margin\": \"16px\"}}),\n\t\tgroup(24, \"circle\"),\n\t\tgroup(88, \"square\"),\n\t)\n}\n\nfunc at(right int) semantic.Style {\n\treturn semantic.Style{\"position\": \"absolute\", \"inset-inline-end\": fmt.Sprintf(\"%dpx\", right), \"bottom\": \"24px\"}\n}\n\nfunc Shape() templ.Component {\n\treturn stage(\n\t\tfloatbutton.New(floatbutton.Props{Style: at(94), Icon: content.View(icons.CustomerServiceOutlined()), Type: \"primary\", Shape: \"circle\"}),\n\t\tfloatbutton.New(floatbutton.Props{Style: at(24), Icon: content.View(icons.CustomerServiceOutlined()), Type: \"primary\", Shape: \"square\"}),\n\t)\n}\n\nfunc stage(items ...templ.Component) templ.Component {\n\treturn element.New(\n\t\t\"div\",\n\t\telement.Props{Style: semantic.Style{\"height\": \"320px\", \"position\": \"relative\", \"width\": \"100%\"}},\n\t\titems...,\n\t)\n}\n\nfunc Type() templ.Component {\n\treturn stage(\n\t\tfloatbutton.New(floatbutton.Props{Style: at(24), Icon: content.View(icons.QuestionCircleOutlined()), Type: \"primary\"}),\n\t\tfloatbutton.New(floatbutton.Props{Style: at(94), Icon: content.View(icons.QuestionCircleOutlined())}),\n\t)\n}\n"
+        "Description": "两组菜单通过 OpenWhen 读取同一个开关。只有切换开关才会展开或收起菜单，点击悬浮按钮或空白处不会改变开关状态。",
+        "Code": "package example\n\nimport (\n\t\"fmt\"\n\t\"github.com/a-h/templ\"\n\t\"github.com/haokejie/antgo-ui/components/floatbutton\"\n\t\"github.com/haokejie/antgo-ui/components/switcher\"\n\t\"github.com/haokejie/antgo-ui/content\"\n\t\"github.com/haokejie/antgo-ui/element\"\n\t\"github.com/haokejie/antgo-ui/icons\"\n\t\"github.com/haokejie/antgo-ui/semantic\"\n\t\"github.com/haokejie/antgo-ui/state\"\n)\n\nfunc Controlled() templ.Component {\n\topen := state.New(\"float-button-open\", true)\n\tgroup := func(right string, shape floatbutton.Shape) templ.Component {\n\t\tstyle := semantic.Style{\"position\": \"absolute\", \"inset-inline-end\": right}\n\t\treturn floatbutton.Group(\n\t\t\tfloatbutton.GroupProps{\n\t\t\t\tProps:    floatbutton.Props{Style: style, Shape: shape, Icon: content.View(icons.CustomerServiceOutlined())},\n\t\t\t\tTrigger:  \"click\",\n\t\t\t\tOpenWhen: state.Truth(open),\n\t\t\t},\n\t\t\tfloatbutton.New(floatbutton.Props{}),\n\t\t\tfloatbutton.New(floatbutton.Props{}),\n\t\t\tfloatbutton.New(floatbutton.Props{Icon: content.View(icons.CommentOutlined())}),\n\t\t)\n\t}\n\treturn stage(\n\t\tswitcher.New(switcher.Props{Bind: state.Bind(open), Style: semantic.Style{\"margin\": \"16px\"}}),\n\t\tgroup(\"24px\", \"circle\"),\n\t\tgroup(\"88px\", \"square\"),\n\t)\n}\n\nfunc Shape() templ.Component {\n\treturn stage(\n\t\tfloatbutton.New(floatbutton.Props{Style: at(94), Icon: content.View(icons.CustomerServiceOutlined()), Type: \"primary\", Shape: \"circle\"}),\n\t\tfloatbutton.New(floatbutton.Props{Style: at(24), Icon: content.View(icons.CustomerServiceOutlined()), Type: \"primary\", Shape: \"square\"}),\n\t)\n}\n\nfunc stage(items ...templ.Component) templ.Component {\n\treturn element.New(\n\t\t\"div\",\n\t\telement.Props{Style: semantic.Style{\"height\": \"320px\", \"position\": \"relative\", \"width\": \"100%\"}},\n\t\titems...,\n\t)\n}\n\nfunc at(right int) semantic.Style {\n\treturn semantic.Style{\"position\": \"absolute\", \"inset-inline-end\": fmt.Sprintf(\"%dpx\", right), \"bottom\": \"24px\"}\n}\n\nfunc Type() templ.Component {\n\treturn stage(\n\t\tfloatbutton.New(floatbutton.Props{Style: at(24), Icon: content.View(icons.QuestionCircleOutlined()), Type: \"primary\"}),\n\t\tfloatbutton.New(floatbutton.Props{Style: at(94), Icon: content.View(icons.QuestionCircleOutlined())}),\n\t)\n}\n"
       },
       {
         "Key": "placement",
@@ -13512,12 +13512,12 @@
           {
             "Name": "Open",
             "Type": "option.Value[bool]",
-            "Description": "受控展开，需配合 trigger 一起使用。"
+            "Description": "固定菜单的展开状态，需配合 Trigger 使用。与 OpenWhen、Bind 互斥。"
           },
           {
             "Name": "Bind",
             "Type": "state.Binding[bool]",
-            "Description": "绑定组件值与页面状态。"
+            "Description": "双向绑定菜单展开状态。触发按钮和外部点击可以更新绑定值。与 Open、OpenWhen 互斥。"
           },
           {
             "Name": "Placement",
@@ -13555,6 +13555,11 @@
             "Type": "floatbutton.Trigger",
             "Description": "触发方式（有触发方式为菜单模式）。",
             "Target": "#enum-Trigger"
+          },
+          {
+            "Name": "OpenWhen",
+            "Type": "state.Condition",
+            "Description": "按条件控制菜单展开。只读取条件，点击或悬停时可通过 OnOpenChange 接收展开或收起请求。与 Open、Bind 互斥。"
           },
           {
             "Name": "CloseIcon",
@@ -13600,7 +13605,7 @@
           {
             "Name": "OnOpenChange",
             "Type": "event.Binding[bool]",
-            "Description": "展开收起时的回调，需配合 trigger 一起使用。"
+            "Description": "菜单请求展开或收起时的回调，参数为期望的展开状态。需配合 Trigger 使用。"
           },
           {
             "Name": "OnClick",
@@ -25927,13 +25932,13 @@
         "Key": "customStatusRender",
         "Title": "自定义状态渲染器",
         "Description": "可以通过 StatusRender 的值控制二维码不同状态的渲染逻辑。",
-        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\tantgo \"github.com/haokejie/antgo-ui\"\n\t\"github.com/haokejie/antgo-ui/components/button\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n\t\"github.com/haokejie/antgo-ui/components/spin\"\n\t\"github.com/haokejie/antgo-ui/content\"\n\t\"github.com/haokejie/antgo-ui/element\"\n\t\"github.com/haokejie/antgo-ui/event\"\n\t\"github.com/haokejie/antgo-ui/icons\"\n\t\"github.com/haokejie/antgo-ui/semantic\"\n\t\"github.com/haokejie/antgo-ui/state\"\n)\n\nfunc CustomStatusRender() templ.Component {\n\treturn states(\n\t\t\"qr-custom-status\",\n\t\tfunc(info qrcode.StatusRenderInfo) content.Node {\n\t\t\tswitch info.Status {\n\t\t\tcase qrcode.Loading:\n\t\t\t\treturn content.View(stack(spin.New(spin.Props{}), antgo.Text(\"Loading...\")))\n\t\t\tcase qrcode.Expired:\n\t\t\t\treturn content.View(stack(\n\t\t\t\t\tantgo.Group(icons.CloseCircleOutlined(), antgo.Text(\" \"+info.Locale.Expired)),\n\t\t\t\t\tinfo.RefreshButton(button.Props{Type: button.Link, Icon: icons.ReloadOutlined()}, antgo.Text(info.Locale.Refresh)),\n\t\t\t\t))\n\t\t\tcase qrcode.Scanned:\n\t\t\t\treturn content.View(element.New(\"span\", element.Props{Style: semantic.Style{\"color\": \"green\"}}, icons.CheckCircleOutlined(), antgo.Text(\" \"+info.Locale.Scanned)))\n\t\t\t}\n\t\t\treturn content.Null()\n\t\t},\n\t)\n}\n\nfunc states(id string, render func(qrcode.StatusRenderInfo) content.Node) templ.Component {\n\trefreshed := state.New(id, false)\n\texample := func(status qrcode.Status) templ.Component {\n\t\treturn qrcode.New(qrcode.Props{Value: target, Status: status, StatusRender: render, OnRefresh: event.Do[qrcode.Refresh](state.Set(refreshed, true))})\n\t}\n\treturn row(example(qrcode.Loading),\n\t\tantgo.ShowWhen(state.Not(refreshed), example(qrcode.Expired)),\n\t\tantgo.ShowWhen(state.Truth(refreshed), example(qrcode.Active)),\n\t\texample(qrcode.Scanned),\n\t)\n}\n\nconst target = \"https://ant.design/\"\n\nfunc Status() templ.Component {\n\treturn states(\"qr-status\", nil)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nfunc stack(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Orientation: flex.Vertical, Gap: 16}, items...)\n}\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc Icon() templ.Component {\n\treturn qrcode.New(qrcode.Props{Value: target, Icon: icon, ErrorLevel: qrcode.H})\n}\n\nconst icon = \"/static/docs/samples/avatar.svg\"\n"
+        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\tantgo \"github.com/haokejie/antgo-ui\"\n\t\"github.com/haokejie/antgo-ui/components/button\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n\t\"github.com/haokejie/antgo-ui/components/spin\"\n\t\"github.com/haokejie/antgo-ui/content\"\n\t\"github.com/haokejie/antgo-ui/element\"\n\t\"github.com/haokejie/antgo-ui/event\"\n\t\"github.com/haokejie/antgo-ui/icons\"\n\t\"github.com/haokejie/antgo-ui/semantic\"\n\t\"github.com/haokejie/antgo-ui/state\"\n)\n\nfunc CustomStatusRender() templ.Component {\n\treturn states(\n\t\t\"qr-custom-status\",\n\t\tfunc(info qrcode.StatusRenderInfo) content.Node {\n\t\t\tswitch info.Status {\n\t\t\tcase qrcode.Loading:\n\t\t\t\treturn content.View(stack(spin.New(spin.Props{}), antgo.Text(\"Loading...\")))\n\t\t\tcase qrcode.Expired:\n\t\t\t\treturn content.View(stack(\n\t\t\t\t\tantgo.Group(icons.CloseCircleOutlined(), antgo.Text(\" \"+info.Locale.Expired)),\n\t\t\t\t\tinfo.RefreshButton(button.Props{Type: button.Link, Icon: icons.ReloadOutlined()}, antgo.Text(info.Locale.Refresh)),\n\t\t\t\t))\n\t\t\tcase qrcode.Scanned:\n\t\t\t\treturn content.View(element.New(\"span\", element.Props{Style: semantic.Style{\"color\": \"green\"}}, icons.CheckCircleOutlined(), antgo.Text(\" \"+info.Locale.Scanned)))\n\t\t\t}\n\t\t\treturn content.Null()\n\t\t},\n\t)\n}\n\nfunc states(id string, render func(qrcode.StatusRenderInfo) content.Node) templ.Component {\n\trefreshed := state.New(id, false)\n\texample := func(status qrcode.Status) templ.Component {\n\t\treturn qrcode.New(qrcode.Props{Value: target, Status: status, StatusRender: render, OnRefresh: event.Do[qrcode.Refresh](state.Set(refreshed, true))})\n\t}\n\treturn row(example(qrcode.Loading),\n\t\tantgo.ShowWhen(state.Not(refreshed), example(qrcode.Expired)),\n\t\tantgo.ShowWhen(state.Truth(refreshed), example(qrcode.Active)),\n\t\texample(qrcode.Scanned),\n\t)\n}\n\nconst target = \"https://ant.design/\"\n\nfunc Status() templ.Component {\n\treturn states(\"qr-status\", nil)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nfunc stack(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Orientation: flex.Vertical, Gap: 16}, items...)\n}\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{RenderMode: qrcode.Server, Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc Icon() templ.Component {\n\treturn qrcode.New(qrcode.Props{Value: target, Icon: icon, ErrorLevel: qrcode.H})\n}\n\nconst icon = \"/static/docs/samples/avatar.svg\"\n"
       },
       {
         "Key": "type",
         "Title": "自定义渲染类型",
-        "Description": "通过设置 Type 自定义渲染结果，提供 canvas 和 svg 两个选项。",
-        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n)\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nconst target = \"https://ant.design/\"\n"
+        "Description": "左侧由浏览器绘制 Canvas，右侧由 Go 在首屏输出完整 SVG。只设置 Type 为 qrcode.SVG 时，SVG 也由浏览器生成。",
+        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n)\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{RenderMode: qrcode.Server, Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nconst target = \"https://ant.design/\"\n"
       },
       {
         "Key": "customSize",
@@ -25951,7 +25956,7 @@
         "Key": "download",
         "Title": "下载二维码",
         "Description": "下载二维码的简单实现。",
-        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\tantgo \"github.com/haokejie/antgo-ui\"\n\t\"github.com/haokejie/antgo-ui/components/button\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n\t\"github.com/haokejie/antgo-ui/components/segmented\"\n\t\"github.com/haokejie/antgo-ui/option\"\n\t\"github.com/haokejie/antgo-ui/state\"\n)\n\nfunc Download() templ.Component {\n\tkind := state.New(\"qr-download-format\", \"canvas\")\n\tpreview := func(format string) templ.Component {\n\t\treturn antgo.ShowWhen(state.Is(kind, format), stack(\n\t\t\tqrcode.New(qrcode.Props{Type: qrcode.Type(format), Value: target, BgColor: option.Some(\"rgba(255,255,255,0.5)\")}),\n\t\t\tbutton.New(button.Props{Type: button.Primary, Class: \"qr-download-button\"}, antgo.Text(\"Download\")),\n\t\t))\n\t}\n\treturn stack(\n\t\tsegmented.New(segmented.Props[string]{Options: segmented.Values(\"canvas\", \"svg\"), Bind: state.Bind(kind)}),\n\t\tpreview(\"canvas\"), preview(\"svg\"),\n\t)\n}\n\nfunc stack(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Orientation: flex.Vertical, Gap: 16}, items...)\n}\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nconst target = \"https://ant.design/\"\n"
+        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\tantgo \"github.com/haokejie/antgo-ui\"\n\t\"github.com/haokejie/antgo-ui/components/button\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n\t\"github.com/haokejie/antgo-ui/components/segmented\"\n\t\"github.com/haokejie/antgo-ui/option\"\n\t\"github.com/haokejie/antgo-ui/state\"\n)\n\nfunc Download() templ.Component {\n\tkind := state.New(\"qr-download-format\", \"canvas\")\n\tpreview := func(format string) templ.Component {\n\t\treturn antgo.ShowWhen(state.Is(kind, format), stack(\n\t\t\tqrcode.New(qrcode.Props{Type: qrcode.Type(format), Value: target, BgColor: option.Some(\"rgba(255,255,255,0.5)\")}),\n\t\t\tbutton.New(button.Props{Type: button.Primary, Class: \"qr-download-button\"}, antgo.Text(\"Download\")),\n\t\t))\n\t}\n\treturn stack(\n\t\tsegmented.New(segmented.Props[string]{Options: segmented.Values(\"canvas\", \"svg\"), Bind: state.Bind(kind)}),\n\t\tpreview(\"canvas\"), preview(\"svg\"),\n\t)\n}\n\nfunc stack(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Orientation: flex.Vertical, Gap: 16}, items...)\n}\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{RenderMode: qrcode.Server, Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nconst target = \"https://ant.design/\"\n"
       },
       {
         "Key": "errorlevel",
@@ -25963,13 +25968,13 @@
         "Key": "Popover",
         "Title": "高级用法",
         "Description": "带气泡卡片的例子。",
-        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\tantgo \"github.com/haokejie/antgo-ui\"\n\t\"github.com/haokejie/antgo-ui/components/button\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/popover\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n\t\"github.com/haokejie/antgo-ui/content\"\n\t\"github.com/haokejie/antgo-ui/option\"\n)\n\nfunc Popover() templ.Component {\n\treturn popover.New(\n\t\tpopover.Props{Content: content.View(qrcode.New(qrcode.Props{Value: \"https://ant.design\", Bordered: option.Some(false)}))},\n\t\tbutton.New(button.Props{Type: button.Primary}, antgo.Text(\"Hover me\")),\n\t)\n}\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nconst target = \"https://ant.design/\"\n"
+        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\tantgo \"github.com/haokejie/antgo-ui\"\n\t\"github.com/haokejie/antgo-ui/components/button\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/popover\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n\t\"github.com/haokejie/antgo-ui/content\"\n\t\"github.com/haokejie/antgo-ui/option\"\n)\n\nfunc Popover() templ.Component {\n\treturn popover.New(\n\t\tpopover.Props{Content: content.View(qrcode.New(qrcode.Props{Value: \"https://ant.design\", Bordered: option.Some(false)}))},\n\t\tbutton.New(button.Props{Type: button.Primary}, antgo.Text(\"Hover me\")),\n\t)\n}\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{RenderMode: qrcode.Server, Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nconst target = \"https://ant.design/\"\n"
       },
       {
         "Key": "style-class",
         "Title": "自定义语义结构的样式和类",
         "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。",
-        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n\t\"github.com/haokejie/antgo-ui/semantic\"\n)\n\nfunc StyleClass() templ.Component {\n\tborder := func(color, bg string) semantic.Styles {\n\t\treturn semantic.Styles{\"root\": {\"border\": \"2px solid \" + color, \"background-color\": bg, \"border-radius\": \"8px\", \"padding\": \"16px\"}}\n\t}\n\tresolve := func(info semantic.Info) semantic.Slots {\n\t\tif info.Props.(qrcode.Props).Type == qrcode.Canvas {\n\t\t\treturn semantic.Slots{Styles: border(\"#ff4d4f\", \"rgba(255,77,79,0.1)\")}\n\t\t}\n\t\treturn semantic.Slots{}\n\t}\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Value: target, Styles: border(\"#1890ff\", \"rgba(24,144,255,0.1)\")}),\n\t\tqrcode.New(qrcode.Props{Value: target, Type: qrcode.Canvas, Icon: icon, ResolveSemantic: resolve}),\n\t)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nconst target = \"https://ant.design/\"\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc Icon() templ.Component {\n\treturn qrcode.New(qrcode.Props{Value: target, Icon: icon, ErrorLevel: qrcode.H})\n}\n\nconst icon = \"/static/docs/samples/avatar.svg\"\n"
+        "Code": "package example\n\nimport (\n\t\"github.com/a-h/templ\"\n\t\"github.com/haokejie/antgo-ui/components/flex\"\n\t\"github.com/haokejie/antgo-ui/components/qrcode\"\n\t\"github.com/haokejie/antgo-ui/semantic\"\n)\n\nfunc StyleClass() templ.Component {\n\tborder := func(color, bg string) semantic.Styles {\n\t\treturn semantic.Styles{\"root\": {\"border\": \"2px solid \" + color, \"background-color\": bg, \"border-radius\": \"8px\", \"padding\": \"16px\"}}\n\t}\n\tresolve := func(info semantic.Info) semantic.Slots {\n\t\tif info.Props.(qrcode.Props).Type == qrcode.Canvas {\n\t\t\treturn semantic.Slots{Styles: border(\"#ff4d4f\", \"rgba(255,77,79,0.1)\")}\n\t\t}\n\t\treturn semantic.Slots{}\n\t}\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Value: target, Styles: border(\"#1890ff\", \"rgba(24,144,255,0.1)\")}),\n\t\tqrcode.New(qrcode.Props{Value: target, Type: qrcode.Canvas, Icon: icon, ResolveSemantic: resolve}),\n\t)\n}\n\nfunc row(items ...templ.Component) templ.Component {\n\treturn flex.New(flex.Props{Wrap: true, Gap: 16, Align: \"center\"}, items...)\n}\n\nconst target = \"https://ant.design/\"\n\nfunc Type() templ.Component {\n\treturn row(\n\t\tqrcode.New(qrcode.Props{Type: qrcode.Canvas, Value: target}),\n\t\tqrcode.New(qrcode.Props{RenderMode: qrcode.Server, Type: qrcode.SVG, Value: target}),\n\t)\n}\n\nfunc Icon() templ.Component {\n\treturn qrcode.New(qrcode.Props{Value: target, Icon: icon, ErrorLevel: qrcode.H})\n}\n\nconst icon = \"/static/docs/samples/avatar.svg\"\n"
       }
     ],
     "Parts": [
@@ -25983,6 +25988,10 @@
       }
     ],
     "FAQ": [
+      {
+        "Question": "如何让二维码在 JavaScript 启动前就能扫描？",
+        "Answer": "设置 RenderMode 为 qrcode.Server。此时 Type 可以省略，也可以显式指定 qrcode.SVG。原来只设置 Type 为 qrcode.SVG 的页面，如需保留服务端首屏输出，请补上 RenderMode。"
+      },
       {
         "Question": "图标会影响扫码吗？",
         "Answer": "图标会覆盖部分编码区域。控制图标尺寸并保留四周的留白，发布前用目标设备验证识别效果。"
@@ -26009,7 +26018,7 @@
           {
             "Name": "Type",
             "Type": "qrcode.Type",
-            "Description": "渲染类型。",
+            "Description": "输出格式。浏览器支持 qrcode.Canvas 和 qrcode.SVG。服务端只支持 SVG，可省略 Type。",
             "Default": "canvas",
             "Target": "#enum-Type"
           },
@@ -26040,6 +26049,13 @@
             "Name": "IconSizeRatio",
             "Type": "option.Value[float64]",
             "Description": "图标边长与二维码边长的比例，尺寸变化时同步缩放。与 IconSize 互斥。"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "qrcode.RenderMode",
+            "Description": "首屏编码位置。默认 qrcode.Browser 在浏览器中生成，qrcode.Server 由 Go 直接输出完整 SVG。后续绑定更新在浏览器中完成。",
+            "Default": "browser",
+            "Target": "#enum-RenderMode"
           },
           {
             "Name": "MarginSize",
@@ -26251,6 +26267,21 @@
         ]
       },
       {
+        "Name": "qrcode.RenderMode",
+        "Values": [
+          {
+            "Name": "qrcode.Browser",
+            "Value": "browser",
+            "Description": "由浏览器编码和绘制，是默认渲染模式。"
+          },
+          {
+            "Name": "qrcode.Server",
+            "Value": "server",
+            "Description": "在首屏 HTML 中输出完整 SVG，后续绑定更新仍由浏览器处理。"
+          }
+        ]
+      },
+      {
         "Name": "qrcode.Status",
         "Values": [
           {
@@ -26276,11 +26307,13 @@
         "Values": [
           {
             "Name": "qrcode.Canvas",
-            "Value": "canvas"
+            "Value": "canvas",
+            "Description": "使用浏览器画布，是默认输出格式。"
           },
           {
             "Name": "qrcode.SVG",
-            "Value": "svg"
+            "Value": "svg",
+            "Description": "输出内联矢量图，支持浏览器和服务端渲染。"
           }
         ]
       }

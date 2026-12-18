@@ -10,7 +10,19 @@ templ status(v view) {
 }
 templ code(v view) {
  if v.Props.Type==SVG {
-<svg height={numeral(v.Props.Size.Or(160))} width={numeral(v.Props.Size.Or(160))} viewBox={"0 0 "+numeral(v.Plan.NumCells)+" "+numeral(v.Plan.NumCells)} data-antgo-qrcode-code="svg" data-antgo-semantic-part="code" data-antgo-semantic-part-owner={v.ID} {v.CodeAttrs...}><path fill={v.Background} d={"M0,0 h"+numeral(v.Plan.NumCells)+"v"+numeral(v.Plan.NumCells)+"H0z"} shape-rendering="crispEdges"/><path fill={v.Foreground} d={v.Plan.SvgPath} shape-rendering="crispEdges"/>@svgImage(v)</svg>
+<svg height={numeral(v.Props.Size.Or(160))} width={numeral(v.Props.Size.Or(160))} data-antgo-qrcode-code="svg" data-antgo-semantic-part="code" data-antgo-semantic-part-owner={v.ID} {v.CodeAttrs...}>
+ if v.Props.RenderMode == Server {
+  <path fill={v.Background} d={"M0,0 h"+numeral(v.Plan.NumCells)+"v"+numeral(v.Plan.NumCells)+"H0z"} shape-rendering="crispEdges"/>
+  <path fill={v.Foreground} d={v.Plan.SvgPath} shape-rendering="crispEdges"/>
+  @svgImage(v)
+ } else {
+  <path fill={v.Background} shape-rendering="crispEdges"/>
+  <path fill={v.Foreground} shape-rendering="crispEdges"/>
+  if v.Props.Icon!="" {
+   <image href={v.Props.Icon} width="0" height="0" preserveAspectRatio="none" opacity="1" crossorigin="anonymous"/>
+  }
+ }
+</svg>
  } else {
 <canvas height={numeral(v.Props.Size.Or(160))} width={numeral(v.Props.Size.Or(160))} data-antgo-qrcode-code="canvas" data-antgo-semantic-part="code" data-antgo-semantic-part-owner={v.ID} {v.CodeAttrs...}></canvas>@canvasImage(v)
  }

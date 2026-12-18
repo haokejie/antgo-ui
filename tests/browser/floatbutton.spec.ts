@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Profile = "buttons" | "groups" | "backtop";
 const auditNamespace = "float-audit";
@@ -269,6 +270,57 @@ test("FloatButton @smoke composes native Button, Tooltip, badge and numeric cont
   await expect(page.locator("#float-disabled")).not.toHaveAttribute("href");
 });
 
+for (const [label, suffix, width] of [
+  ["full page", "", 1440],
+  ["standalone mobile demo", "?example=float-button-demo-controlled", 390],
+] as const) {
+  test(`FloatButton controlled groups only follow the switch in the ${label}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 940 });
+    const posts: string[] = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST") posts.push(request.url());
+    });
+    const healthy = await openComponent(page, `/components/float-button${suffix}`);
+    const stage = page.locator("#float-button-demo-controlled .demo-stage");
+    const toggle = stage.getByRole("switch");
+    const triggers = stage.locator(".ant-float-btn-group-trigger");
+    const lists = stage.locator(".ant-float-btn-group-list");
+    const check = async (open: boolean) => {
+      await expect(toggle).toHaveAttribute("aria-checked", String(open));
+      await expect(stage.locator(`[data-antgo-float-open="${open}"]`)).toHaveCount(2);
+      await expect(lists).toHaveCount(open ? 2 : 0);
+      if (open) {
+        await expect(lists.locator("button")).toHaveCount(6);
+        await expect(lists.first()).toHaveCSS("opacity", "1");
+      }
+    };
+
+    await check(true);
+    await stage.click({ position: { x: 110, y: 100 } });
+    await check(true);
+    await triggers.first().click();
+    await triggers.last().click();
+    await lists.first().locator("button").first().click();
+    await check(true);
+    await toggle.click();
+    await check(false);
+    await triggers.first().click();
+    await check(false);
+    await triggers.last().click();
+    await check(false);
+    await toggle.press("Space");
+    await check(true);
+
+    const square = lists.last().locator("button");
+    await expect(square.first()).toHaveCSS("border-bottom-left-radius", "0px");
+    await expect(square.nth(1)).toHaveCSS("border-radius", "0px");
+    await expect(square.last()).toHaveCSS("border-top-left-radius", "0px");
+    await expect(square.last()).not.toHaveCSS("border-bottom-left-radius", "0px");
+    expect(posts).toEqual([]);
+    await healthy();
+  });
+}
+
 test("FloatButton menus retain native click, hover, controlled bindings and disabled children", async ({
   page,
 }) => {
@@ -412,7 +464,9 @@ test("FloatButton BackTop follows the real element target and releases scroll li
   }
   await comparedEvents(page, oracle, sent);
   await page.evaluate(async () => {
-    const script = document.querySelector<HTMLScriptElement>('script[type="module"][src]'),
+    const script = document.querySelector<HTMLScriptElement>(
+        'script[type="module"][src*="/runtime-"]',
+      ),
       owner = document.getElementById("float-back-backtop");
     if (!script || !owner) throw Error("missing BackTop owner");
     await (await import(script.src)).destroy(owner);
@@ -430,8 +484,8 @@ test("FloatButton BackTop follows the real element target and releases scroll li
 
 for (const { label, query, scrollID, buttonID, top } of [
   {
-    label: "documentation demo",
-    query: "csp=strict",
+    label: "documentation fixture",
+    query: "fixtures=1&csp=strict",
     scrollID: "float-normal-scroll",
     buttonID: "float-normal-backtop",
     top: 90,
