@@ -651,7 +651,7 @@ func InputSearchConfiguration(searched event.Binding[input.SearchEvent]) Scenari
 	row := func(nodes ...templ.Component) templ.Component {
 		return flex.New(flex.Props{Orientation: flex.Vertical, Gap: 12, Style: semantic.Style{"width": "100%"}}, nodes...)
 	}
-	provider := config.Provider(config.Props{ID: "search70-demo-scope", Input: &config.InputConfig{Variant: config.Filled}, InputSearch: &config.InputSearchConfig{Config: semantic.Config{Class: "search70-provider", Styles: semantic.Styles{"button.icon": {"color": "inherit"}}}, SearchIcon: content.Text("⌕")}}, row(
+	provider := config.Provider(config.Props{ID: "search70-demo-scope", Input: &config.InputConfig{Variant: config.Filled}, InputSearch: &config.InputSearchConfig{Config: semantic.Config{Class: "search70-provider", Styles: semantic.Styles{"button.icon": {"color": "inherit"}}}, SearchIcon: providerIcon("search")}}, row(
 		checkbox.New(checkbox.Props{ID: "search70-toggle-disabled", Bind: state.Bind(disabled)}, antgo.Text("禁用语义状态")),
 		input.Search(input.SearchProps{Props: input.Props{ID: "search70-demo", Placeholder: "Provider 图标与有限语义", AllowClear: true, DisabledWhen: state.Truth(disabled), ResolveSemantic: search70Resolver(true, false), Styles: semantic.Styles{"root": {"--marker-literal": `"data-antgo-semantic-owner"`}, "button.root": {"border-radius": "0 10px 10px 0"}}}, EnterButton: true, OnSearch: searched}),
 		input.Search(input.SearchProps{Props: input.Props{ID: "search70-loading-owner", Placeholder: "原生 loading 类不被语义切换移除", ResolveSemantic: func(info semantic.Info) semantic.Slots {

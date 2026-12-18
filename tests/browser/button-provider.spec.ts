@@ -32,12 +32,13 @@ function nativeBundle() {
       loader: "js",
       contents: `
 import React from 'react';
+import { ReloadOutlined, InfoCircleOutlined } from '@ant-design/icons';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { Button, ConfigProvider, Input, theme } from 'antd';
 let root;
 const h = React.createElement;
-const defaults = { color: 'purple', variant: 'filled', shape: 'round', autoInsertSpace: false, loadingIcon: '↻' };
+const defaults = { color: 'purple', variant: 'filled', shape: 'round', autoInsertSpace: false, loadingIcon: h(ReloadOutlined) };
 const provider = ({props:p}) => ({root: 'provider78-'+[p.color,p.variant,p.shape,p.size ?? 'middle',!!p.disabled,!!p.loading].join('-'),icon:'provider78-icon',content:'provider78-content'});
 const styles = ({props:p}) => ({root:{borderColor:'red',padding:'12px',fontWeight:p.disabled?'600':'500'},icon:{opacity:'0.7'},content:{letterSpacing:'0.2px'}});
 const clear = {root:{borderTopColor:'',paddingLeft:''}};
@@ -53,7 +54,7 @@ globalThis.buttonProviderOracle = (disabled=false, mode='default', searchVariant
  ];
  const items=cases.map(([id,p])=>h(Button,{...p,key:id,id:'btn78-'+id},'保存'));
  items.push(h(ConfigProvider,{key:'reset',button:{}},h(Button,{id:'btn78-reset'},'保存')));
- items.push(h(ConfigProvider,{key:'clear',button:{styles:{root:{background:'red'},icon:{border:'2px solid red'},content:{font:'italic 700 20px serif'}}}},h(Button,{id:'btn78-clear-parts',icon:'i',styles:{root:{backgroundColor:''},icon:{borderLeftColor:''},content:{fontWeight:''}}},'Clear')));
+ items.push(h(ConfigProvider,{key:'clear',button:{styles:{root:{background:'red'},icon:{border:'2px solid red'},content:{font:'italic 700 20px serif'}}}},h(Button,{id:'btn78-clear-parts',icon:h(InfoCircleOutlined),styles:{root:{backgroundColor:''},icon:{borderLeftColor:''},content:{fontWeight:''}}},'Clear')));
  const algorithms={default:theme.defaultAlgorithm,dark:theme.darkAlgorithm,compact:theme.compactAlgorithm,'dark-compact':[theme.darkAlgorithm,theme.compactAlgorithm],custom:theme.defaultAlgorithm,rtl:theme.defaultAlgorithm};
  const settings={algorithm:algorithms[mode],...(mode==='custom'?{token:{colorPrimary:'#8752b8',controlHeight:36}}:{})};
  const live=h(ConfigProvider,{variant:searchVariant,button:{...defaults,classNames:provider,styles}},[
@@ -151,9 +152,9 @@ test("Button Provider complete defaults follow fixed native priority and content
     "data-antgo-btn-spaced",
     "true",
   );
-  await expect(page.locator("#btn78-loading [data-antgo-part~='button-loading-icon']")).toHaveText(
-    "↻",
-  );
+  await expect(
+    page.locator("#btn78-loading [data-antgo-part~='button-loading-icon'] svg[data-icon='reload']"),
+  ).toHaveCount(1);
   await expect(
     page.locator("#btn78-loading-local [data-antgo-part~='button-loading-icon']"),
   ).toHaveText("LOCAL");
@@ -243,9 +244,9 @@ test("Button callback selects delayed loading and survives real HTTP Region rest
   await expect(page.locator("#btn78-region")).toHaveClass(
     /provider78-purple-filled-round-middle-false-true/,
   );
-  await expect(page.locator("#btn78-region [data-antgo-part~='button-loading-icon']")).toHaveText(
-    "↻",
-  );
+  await expect(
+    page.locator("#btn78-region [data-antgo-part~='button-loading-icon'] svg[data-icon='reload']"),
+  ).toHaveCount(1);
   expect(await page.locator('style[data-antgo-component-style="btn78-region"]').count()).toBe(1);
   expect(errors).toEqual([]);
 });

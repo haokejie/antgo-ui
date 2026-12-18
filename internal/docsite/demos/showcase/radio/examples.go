@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -81,7 +82,7 @@ func Radiogroup() templ.Component {
 		symbol := element.New(
 			"span",
 			element.Props{Style: semantic.Style{"font-size": "18px"}},
-			[]templ.Component{lineChartIcon(), dotChartIcon(), barChartIcon(), pieChartIcon()}[i],
+			[]templ.Component{icons.LineChartOutlined(), icons.DotChartOutlined(), icons.BarChartOutlined(), icons.PieChartOutlined()}[i],
 		)
 		label := flex.New(flex.Props{Orientation: flex.Vertical, Gap: "small", Align: "center"}, symbol, antgo.Text(name))
 		items = append(items, radio.GroupOption[int]{Value: i + 1, Label: label, Class: fmt.Sprintf("option-%d", i+1)})
@@ -175,22 +176,6 @@ func StyleClass() templ.Component {
 			radio.Props{Value: option.Some[any]("classNames"), ResolveSemantic: highlight},
 			antgo.Text("Function classNames"),
 		))
-}
-
-func lineChartIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l4-6 4 3 7-8"/></svg></span>`)
-}
-
-func dotChartIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 14a2 2 0 1 0 0 .1M15 8a2 2 0 1 0 0 .1M18 14a1 1 0 1 0 0 .1"/></svg></span>`)
-}
-
-func barChartIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 17v-6m5 6V4m5 13V8"/></svg></span>`)
-}
-
-func pieChartIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v11h11a9.5 9.5 0 1 1-11-11Zm4 0v7h7a8 8 0 0 0-7-7Z"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -54,7 +55,7 @@ func receiver(mux *http.ServeMux, id string) string {
 	return path
 }
 func picker(p upload.Props, label string) templ.Component {
-	return upload.New(p, button.New(button.Props{Icon: uploadIcon()}, antgo.Text(label)))
+	return upload.New(p, button.New(button.Props{Icon: icons.UploadOutlined()}, antgo.Text(label)))
 }
 func file(index int, name string, status upload.Status) upload.File {
 	images := []string{
@@ -99,7 +100,7 @@ func gallery(path string, kind upload.ListType, count int) templ.Component {
 			DefaultFileList: option.Some(items),
 			Class:           "showcase-upload-gallery",
 		},
-		column(plusIcon(), antgo.Text("Upload")),
+		column(icons.PlusOutlined(), antgo.Text("Upload")),
 	)
 }
 
@@ -126,7 +127,7 @@ func Avatar(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 				Accept:       "image/png,image/jpeg",
 				MaxCount:     option.Some(1.0),
 			},
-			column(plusIcon(), antgo.Text("Upload")),
+			column(icons.PlusOutlined(), antgo.Text("Upload")),
 		)
 	}
 	return row(image(upload.PictureCard), image(upload.PictureCircle)), nil
@@ -167,7 +168,7 @@ func Drag(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		element.New(
 			"p",
 			element.Props{Class: "ant-upload-drag-icon", Style: semantic.Style{"font-size": "38px", "color": "#1677ff"}},
-			inboxIcon(),
+			icons.InboxOutlined(),
 		),
 		element.New("p", element.Props{Class: "ant-upload-text"}, antgo.Text("Click or drag file to this area to upload")),
 		element.New(
@@ -233,7 +234,7 @@ func UploadPngOnly(mux *http.ServeMux, app *antgo.App) (templ.Component, error) 
 func PictureStyle(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	return upload.New(
 		upload.Props{Action: receiver(mux, "picture-style"), ListType: upload.Picture, DefaultFileList: option.Some(sample())},
-		button.New(button.Props{Type: button.Primary, Icon: uploadIcon()}, antgo.Text("Upload")),
+		button.New(button.Props{Type: button.Primary, Icon: icons.UploadOutlined()}, antgo.Text("Upload")),
 	), nil
 }
 
@@ -282,22 +283,25 @@ func UploadWithAliyunOss(mux *http.ServeMux, app *antgo.App) (templ.Component, e
 
 // Demo: upload-custom-action-icon
 func UploadCustomActionIcon(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	icons := upload.ListConfig{
+	list := upload.ListConfig{
 		ShowDownloadIcon: option.Some(true),
-		RemoveIcon:       upload.ActionIcon{Node: content.Text("移除")},
-		DownloadIcon:     upload.ActionIcon{Node: content.Text("下载")},
+		RemoveIcon:       upload.ActionIcon{Node: content.View(icons.StarOutlined())},
+		DownloadIcon:     upload.ActionIcon{Node: content.Text("Download")},
 		Extra:            content.Text(" "),
 	}
-	items := []upload.File{file(1, "xxx.png", upload.Done), file(2, "yyy.png", upload.Done), file(3, "zzz.png", upload.Done)}
-	return picker(
-		upload.Props{
-			Class:                "showcase-upload-details",
-			Action:               receiver(mux, "icons"),
-			DefaultFileList:      option.Some(items),
-			ShowUploadListConfig: &icons,
-		},
-		"Upload",
-	), nil
+	p := upload.Props{
+		ID:                   "showcase-upload-actions",
+		Class:                "showcase-upload-details",
+		Action:               receiver(mux, "icons"),
+		DefaultFileList:      option.Some([]upload.File{file(1, "xxx.png", upload.Done), file(2, "yyy.png", upload.Done), file(3, "zzz.png", upload.Error)}),
+		ShowUploadListConfig: &list,
+	}
+	renderer, err := upload.NewRenderer("/queries/showcase-upload/actions", p, upload.RendererConfig{Version: "actions@1"})
+	if err != nil {
+		return nil, err
+	}
+	mux.Handle(renderer.Path(), app.EventHandler(renderer))
+	return renderer.Upload(button.New(button.Props{Icon: icons.UploadOutlined()}, antgo.Text("Upload"))), nil
 }
 
 // Demo: drag-sorting
@@ -328,7 +332,7 @@ func CropImage(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			Accept:          "image/png,image/jpeg",
 			DefaultFileList: option.Some([]upload.File{file(1, "image.png", upload.Done)}),
 		},
-		antgo.Text("+ Upload"),
+		column(icons.PlusOutlined(), antgo.Text("Upload")),
 	), nil
 }
 
@@ -371,18 +375,6 @@ func StyleClass(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			"Upload",
 		),
 	), nil
-}
-
-func uploadIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v5h18v-5M12 16V3m-6 6 6-6 6 6"/></svg></span>`)
-}
-
-func inboxIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l3-6h12l3 6v10H3zM3 10h5a4 4 0 0 0 8 0h5"/></svg></span>`)
-}
-
-func plusIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M12 3v18"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

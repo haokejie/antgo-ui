@@ -41,6 +41,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -74,8 +75,8 @@ func listDemo[A any](mux *http.ServeMux, app *antgo.App, name string, initial A,
 }
 func add(label string, command event.Command) templ.Component {
 	return button.New(
-		button.Props{Type: button.Dashed, Block: true, OnClick: event.Do[button.Click](command)},
-		antgo.Text("＋ "+label),
+		button.Props{Type: button.Dashed, Block: true, Icon: icons.PlusOutlined(), OnClick: event.Do[button.Click](command)},
+		antgo.Text(label),
 	)
 }
 func memberList(mux *http.ServeMux, app *antgo.App, id string, people []person, sortable bool) (templ.Component, error) {
@@ -91,7 +92,7 @@ func memberList(mux *http.ServeMux, app *antgo.App, id string, people []person, 
 						element.New(
 							"span",
 							element.Props{Class: "showcase-member-handle", Attrs: templ.Attributes{"draggable": "true", "title": "Drag to reorder"}},
-							gripIcon(),
+							icons.HolderOutlined(),
 						),
 					)
 					for i := range fields {
@@ -123,7 +124,7 @@ func memberList(mux *http.ServeMux, app *antgo.App, id string, people []person, 
 						antgo.Group(handles...),
 						cell("First"),
 						cell("Last"),
-						action("−", ops.Remove(f.Index)),
+						remove(icons.MinusCircleOutlined(), ops.Remove(f.Index)),
 					)))
 			}
 			return column(append(rows, add("Add field", ops.Add(person{})))...)
@@ -142,6 +143,9 @@ func submit(label string) templ.Component {
 }
 func reset() templ.Component {
 	return button.New(button.Props{HTMLType: button.Reset}, antgo.Text("Reset"))
+}
+func remove(icon templ.Component, action event.Action) templ.Component {
+	return button.New(button.Props{Type: button.Text, Icon: icon, Attrs: templ.Attributes{"aria-label": "Remove"}, OnClick: event.Do[button.Click](action)})
 }
 func action(label string, actions ...event.Action) templ.Component {
 	return button.New(button.Props{OnClick: event.Do[button.Click](actions...)}, antgo.Text(label))
@@ -179,7 +183,7 @@ func signIn(id, layout string, showLabels bool) templ.Component {
 		name, password = "Username", "Password"
 		p.LabelCol, p.WrapperCol = formColumns()
 	} else {
-		prefix, lock = content.View(userIcon()), content.View(lockIcon())
+		prefix, lock = content.View(icons.UserOutlined()), content.View(icons.LockOutlined())
 	}
 	username := field(
 		"Username",
@@ -286,7 +290,7 @@ func controls(p form.Props[struct{}], extra bool) templ.Component {
 			"Upload",
 			upload.New(
 				upload.Props{ListType: upload.PictureCard, BeforeUpload: upload.BeforeRule{Decision: upload.Keep}},
-				antgo.Text("＋ Upload"),
+				antgo.Group(icons.PlusOutlined(), antgo.Text(" Upload")),
 			),
 		)
 	}
@@ -587,7 +591,7 @@ func DynamicFormItem(mux *http.ServeMux, app *antgo.App) (templ.Component, error
 							form.ItemProps{Name: f.Path(), Label: label, Rules: []form.Rule{required("passenger's name")}},
 							input.New(input.Props{Placeholder: "passenger name"}),
 						),
-						action("−", ops.Remove(f.Index)),
+						remove(icons.MinusCircleOutlined(), ops.Remove(f.Index)),
 					),
 				)
 			}
@@ -632,14 +636,14 @@ func DynamicFormItemsComplex(mux *http.ServeMux, app *antgo.App) (templ.Componen
 							row(
 								form.Item(form.ItemProps{Name: child.Path("First")}, input.New(input.Props{Placeholder: "first", Style: width("120px")})),
 								form.Item(form.ItemProps{Name: child.Path("Last")}, input.New(input.Props{Placeholder: "second", Style: width("120px")})),
-								action("−", nested.Remove(child.Index)),
+								remove(icons.MinusCircleOutlined(), nested.Remove(child.Index)),
 							),
 						)
 					}
 					return column(append(rows, add("Add Sub Item", nested.Add(person{})))...)
 				})
 				cards = append(cards, element.New("section", element.Props{Style: semantic.Style{"border": "1px solid var(--ant-color-border)", "border-radius": "8px", "padding": "16px"}},
-					row(antgo.Text(fmt.Sprintf("Item %d", f.Index+1)), action("×", ops.Remove(f.Index))), form.Item(form.ItemProps{Name: f.Path("Name"), Label: "Name"}, input.New(input.Props{})), antgo.Text("List"), members))
+					row(antgo.Text(fmt.Sprintf("Item %d", f.Index+1)), remove(icons.CloseOutlined(), ops.Remove(f.Index))), form.Item(form.ItemProps{Name: f.Path("Name"), Label: "Name"}, input.New(input.Props{})), antgo.Text("List"), members))
 			}
 			return column(append(cards, add("Add Item", ops.Add(empty)))...)
 		})
@@ -1078,7 +1082,7 @@ func ValidateStatic() templ.Component {
 			"Warning",
 			form.StatusWarning,
 			"",
-			input.New(input.Props{Placeholder: "Warning", Prefix: content.View(smileIcon())}),
+			input.New(input.Props{Placeholder: "Warning", Prefix: content.View(icons.SmileOutlined())}),
 		),
 		item(
 			"Validating",
@@ -1108,7 +1112,7 @@ func ValidateStatic() templ.Component {
 			form.ItemProps{Label: "Success", ValidateStatus: option.Some(form.StatusSuccess)},
 			inputnumber.New(inputnumber.Props[*float64]{
 				Style:  width("100%"),
-				Suffix: content.View(element.New("span", element.Props{Style: semantic.Style{"color": "var(--ant-color-success)"}}, checkIcon())),
+				Suffix: content.View(element.New("span", element.Props{Style: semantic.Style{"color": "var(--ant-color-success)"}}, icons.CheckOutlined())),
 			}),
 		),
 		item("Warning", form.StatusWarning, "", mentions.New(mentions.Props{})),
@@ -1255,7 +1259,7 @@ func ValidateOther() templ.Component {
 			upload.NewDragger(
 				upload.DraggerProps{Props: upload.Props{BeforeUpload: keep}},
 				column(
-					inboxIcon(),
+					icons.InboxOutlined(),
 					antgo.Text("Click or drag file to this area to upload"),
 					antgo.Text("Support for a single or bulk upload."),
 				),
@@ -1313,30 +1317,6 @@ func GetValuePropsNormalize(mux *http.ServeMux, app *antgo.App) (templ.Component
 	}
 	return column(form.New(form.Props[values]{ID: "form-normalize-date", InitialValues: option.Some(values{Date: initial}), OnFinish: finish},
 		field("Date", "Date", datepicker.New(datepicker.Props{ValueKind: date.KindDateOnly}), required("date")), submit("Submit")), antgo.Region("date-milliseconds")), nil
-}
-
-func userIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 21a8.5 8.5 0 0 0-17 0M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg></span>`)
-}
-
-func lockIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></span>`)
-}
-
-func smileIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 14q4 5 8 0"/></svg></span>`)
-}
-
-func checkIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l6 6L21 5"/></svg></span>`)
-}
-
-func inboxIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l3-6h12l3 6v10H3zM3 10h5a4 4 0 0 0 8 0h5"/></svg></span>`)
-}
-
-func gripIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v.5m6-.5v.5M9 12v.5m6-.5v.5M9 19v.5m6-.5v.5"/></svg></span>`)
 }
 
 func column(items ...templ.Component) templ.Component {

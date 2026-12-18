@@ -19,8 +19,8 @@ func RootComponentConfig() config.Props {
 	return config.Props{
 		Radio:  &semantic.Config{Class: "root-radio-default", Styles: semantic.Styles{"label": {"font-weight": "600"}}},
 		Result: &semantic.Config{Class: "root-result-default", Style: semantic.Style{"padding": "20px"}, Styles: semantic.Styles{"title": {"color": "#0958d9"}}},
-		Tag:    &config.TagConfig{Config: semantic.Config{Class: "root-tag-default"}, Variant: "filled", Closable: option.Some(true), CloseIcon: content.Text("×"), CloseAttrs: map[string]string{"aria-label": "关闭根标签"}},
-		Alert:  &config.AlertConfig{Config: semantic.Config{Class: "root-alert-default", Styles: semantic.Styles{"title": {"font-weight": "600"}}}, Variant: "outlined", InfoIcon: content.Text("i"), Close: &config.AlertCloseConfig{Icon: content.Text("×"), Attrs: map[string]string{"aria-label": "关闭根提示"}}},
+		Tag:    &config.TagConfig{Config: semantic.Config{Class: "root-tag-default"}, Variant: "filled", Closable: option.Some(true), CloseIcon: providerIcon("close"), CloseAttrs: map[string]string{"aria-label": "关闭根标签"}},
+		Alert:  &config.AlertConfig{Config: semantic.Config{Class: "root-alert-default", Styles: semantic.Styles{"title": {"font-weight": "600"}}}, Variant: "outlined", InfoIcon: providerIcon("info-circle"), Close: &config.AlertCloseConfig{Icon: providerIcon("close"), Attrs: map[string]string{"aria-label": "关闭根提示"}}},
 	}
 }
 func rootComponentGroup(prefix string) templ.Component {

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/config"
-	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/icons"
@@ -235,10 +234,8 @@ func resolveClear(local, provider any, label string) (enabled bool, icon templ.C
 	if v, ok := clear.TabIndex.Get(); ok {
 		tabIndex = &v
 	}
-	if !clear.Icon.IsSet() {
+	if !clear.Icon.Renderable() {
 		icon = icons.Builtin("close-circle", nil)
-	} else if !clear.Icon.Renderable() {
-		icon = contents.Render(content.Text("✖"), nil)
 	} else {
 		icon = contents.Render(clear.Icon, nil)
 	}

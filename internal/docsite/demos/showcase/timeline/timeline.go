@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"slices"
@@ -54,11 +55,11 @@ func Alternate() templ.Component {
 	items = append(items, items[0], items[2])
 	items[1].Color = "green"
 	items[2] = timeline.Item{
-		Icon:    content.Text("◷"),
+		Icon:    content.View(icons.ClockCircleOutlined()),
 		Content: content.Text("Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."),
 	}
 	items[3].Color = "red"
-	items[5].Icon = content.Text("◷")
+	items[5].Icon = content.View(icons.ClockCircleOutlined())
 	return timeline.New(timeline.Props{Items: items, Mode: timeline.Alternate})
 }
 
@@ -92,7 +93,7 @@ func Custom() templ.Component {
 	items[2].Icon = content.View(element.New(
 		"span",
 		element.Props{Style: semantic.Style{"font-size": "20px", "background": "var(--ant-color-bg-container)"}},
-		antgo.Text("◷"),
+		icons.ClockCircleOutlined(),
 	))
 	return timeline.New(timeline.Props{Items: items})
 }
@@ -101,7 +102,7 @@ func Custom() templ.Component {
 func End() templ.Component {
 	items := events()
 	items[2].Color = "red"
-	items[2].Icon = content.Text("◷")
+	items[2].Icon = content.View(icons.ClockCircleOutlined())
 	return timeline.New(timeline.Props{Items: items, Mode: timeline.End})
 }
 

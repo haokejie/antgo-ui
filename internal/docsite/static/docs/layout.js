@@ -150,7 +150,9 @@
     }
     try {
       await navigator.clipboard.writeText(text);
-      notify("已复制");
+      const status = button.closest("dialog")?.querySelector("[role=status]");
+      if (status) status.textContent = "已复制";
+      else notify("已复制");
     } catch {
       window.prompt("请手动复制", text);
     }

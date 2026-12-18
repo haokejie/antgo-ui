@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/menu"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -30,9 +31,9 @@ func Basic() templ.Component {
 // Demo: withIcon
 func WithIcon() templ.Component {
 	return breadcrumb.New(breadcrumb.Props{Items: []breadcrumb.ItemType{
-		{Href: option.Some(""), Title: "⌂"},
-		{Href: option.Some(""), Title: "♙ Application List"},
-		{Href: option.Some(""), Title: "⌁ Dashboard"},
+		{Href: option.Some(""), Title: icons.HomeOutlined()},
+		{Href: option.Some(""), Title: antgo.Group(icons.UserOutlined(), antgo.Text(" Application List"))},
+		{Href: option.Some(""), Title: antgo.Group(icons.LineChartOutlined(), antgo.Text(" Dashboard"))},
 		{Title: "Application"},
 	}})
 }

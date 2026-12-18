@@ -17,6 +17,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -189,7 +190,7 @@ func CustomRender(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		if err := info.Option.Decode(&opt); err != nil {
 			return content.Node{}, err
 		}
-		return content.View(row(antgo.Text(opt.Label), smileIcon())), nil
+		return content.View(row(antgo.Text(opt.Label), icons.SmileOutlined())), nil
 	}
 	return rendered(
 		mux,
@@ -256,11 +257,11 @@ func Suffix() templ.Component {
 		return cascader.New[string](p)
 	}
 	return stack(
-		field(cascader.Props[string]{Suffix: content.View(smileIcon())}),
+		field(cascader.Props[string]{Suffix: content.View(icons.SmileOutlined())}),
 		field(cascader.Props[string]{Suffix: content.Text("ab")}),
-		field(cascader.Props[string]{ExpandIcon: content.View(smileIcon())}),
+		field(cascader.Props[string]{ExpandIcon: content.View(icons.SmileOutlined())}),
 		field(cascader.Props[string]{ExpandIcon: content.Text("ab")}),
-		field(cascader.Props[string]{Prefix: content.View(smileIcon())}),
+		field(cascader.Props[string]{Prefix: content.View(icons.SmileOutlined())}),
 	)
 }
 
@@ -319,13 +320,13 @@ func StyleClass() templ.Component {
 		cascader.New[string](cascader.Props[string]{
 			Options:     locations(),
 			Placeholder: "Object styles",
-			Prefix:      content.Text("✅"),
+			Prefix:      content.View(icons.CheckCircleFilled(icons.Props{Color: "#52c41a"})),
 			Styles:      semantic.Styles{"root": {"border-radius": "8px", "border-color": "#1677ff"}},
 		}),
 		cascader.New[string](cascader.Props[string]{
 			Options:         locations(),
 			Placeholder:     "Function styles",
-			Prefix:          content.Text("✅"),
+			Prefix:          content.View(icons.CheckCircleFilled(icons.Props{Color: "#52c41a"})),
 			Variant:         config.Filled,
 			ResolveSemantic: resolve,
 		}),
@@ -341,10 +342,6 @@ func Panel() templ.Component {
 		cascader.MultiplePanel[string](cascader.MultiplePanelProps[string]{Options: locations(), DisabledWhen: state.Truth(disabled)}),
 		cascader.Panel[string](cascader.PanelProps[string]{}),
 	)
-}
-
-func smileIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 14q4 5 8 0"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

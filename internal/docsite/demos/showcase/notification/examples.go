@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -111,9 +112,11 @@ func WithBtn() templ.Component {
 // Demo: custom-icon
 func CustomIcon() templ.Component {
 	args := notice()
-	args.Icon = content.Text("☺")
+	ref := notification.NewRef("notification-smile")
+	args.Key = key.String("custom-icon")
+	args.Icon = content.View(icons.SmileOutlined())
 	args.Styles = semantic.Styles{"icon": {"color": "#108ee9", "font-size": "28px"}}
-	return trigger("Open the notification box", notification.Open(args))
+	return antgo.Group(notification.NewHolder(notification.HolderProps{Ref: ref, Sources: []notification.Args{args}}), trigger("Open the notification box", ref.OpenSource(args.Key)))
 }
 
 // Demo: update

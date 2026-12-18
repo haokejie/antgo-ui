@@ -1,12 +1,14 @@
 package demos
 
 import (
+	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/dropdown"
 	"github.com/haokejie/antgo-ui/components/input"
 	"github.com/haokejie/antgo-ui/components/menu"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -38,7 +40,7 @@ func dropdownNormalMenu() *menu.Props {
 func DropdownScenarios() []Scenario {
 	return []Scenario{
 		{ID: "dropdown-basic", Title: "点击菜单", Description: "点击按钮展开，支持子菜单、禁用项和箭头定位。", Content: dropdown.New(dropdown.Props{ID: "dropdown-normal-basic", Child: content.Text("操作菜单"), RenderTrigger: dropdown.ButtonTrigger(button.Props{}), Trigger: []dropdown.Trigger{dropdown.Click}, Arrow: option.Some(true), Menu: dropdownNormalMenu()})},
-		{ID: "dropdown-hover", Title: "悬停展开", Description: "将鼠标移到文字上展开菜单，也可以使用键盘聚焦后按方向键。", Content: dropdown.New(dropdown.Props{ID: "dropdown-normal-hover", Child: content.Text("悬停查看操作 ▾"), TriggerAttrs: map[string]any{"tabindex": "0"}, Menu: dropdownNormalMenu()})},
+		{ID: "dropdown-hover", Title: "悬停展开", Description: "将鼠标移到文字上展开菜单，也可以使用键盘聚焦后按方向键。", Content: dropdown.New(dropdown.Props{ID: "dropdown-normal-hover", Child: content.View(antgo.Group(antgo.Text("悬停查看操作 "), icons.DownOutlined())), TriggerAttrs: map[string]any{"tabindex": "0"}, Menu: dropdownNormalMenu()})},
 		{ID: "dropdown-context", Title: "右键菜单", Description: "在文字区域点击鼠标右键，菜单跟随实际指针位置。", Wide: true, Content: element.New("div", element.Props{Style: semantic.Style{"width": "100%", "padding": "28px", "border": "1px dashed var(--ant-color-border)", "border-radius": "6px"}}, dropdown.New(dropdown.Props{ID: "dropdown-normal-context", RenderTrigger: element.HTML("div"), Child: content.Text("在这里点击鼠标右键"), Trigger: []dropdown.Trigger{dropdown.ContextMenu}, Menu: dropdownNormalMenu()}))},
 		{ID: "dropdown-custom", Title: "自定义浮层", Description: "菜单与真实 Go 输入框组合；关闭后再次展开保留同一个输入框和草稿。", Content: dropdown.New(dropdown.Props{ID: "dropdown-normal-custom", Child: content.Text("菜单与输入框"), RenderTrigger: dropdown.ButtonTrigger(button.Props{}), Trigger: []dropdown.Trigger{dropdown.Click}, Menu: dropdownNormalMenu(), PopupRender: func(origin content.Node) content.Node {
 			return content.View(element.New("div", element.Props{Style: semantic.Style{"background": "var(--ant-color-bg-elevated)", "border-radius": "8px", "box-shadow": "var(--ant-box-shadow-secondary)"}}, origin.Component(), element.New("div", element.Props{Style: semantic.Style{"padding": "8px"}}, input.New(input.Props{ID: "dropdown-normal-input", DefaultValue: option.Some("可编辑的 Go 内容"), Attrs: map[string]any{"aria-label": "菜单备注"}}))))

@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -222,13 +223,13 @@ func StyleClass() templ.Component {
 		treeselect.New(treeselect.Props[*string]{
 			TreeData:    tree(),
 			Placeholder: "Object styles",
-			Prefix:      content.Text("✅"),
+			Prefix:      content.View(icons.CheckCircleFilled(icons.Props{Color: "#52c41a"})),
 			Styles:      semantic.Styles{"root": {"border-radius": "8px", "border-color": "#1677ff"}},
 		}),
 		treeselect.New(treeselect.Props[*string]{
 			TreeData:        tree(),
 			Placeholder:     "Function styles",
-			Prefix:          content.Text("✅"),
+			Prefix:          content.View(icons.CheckCircleFilled(icons.Props{Color: "#52c41a"})),
 			Variant:         config.Filled,
 			ResolveSemantic: resolve,
 		}),

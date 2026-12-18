@@ -16,6 +16,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 )
@@ -50,8 +51,17 @@ func Customize() templ.Component {
 	)
 }
 
+// 将这个定义加入传给 antgo.Options.Contents 的内容注册表。
+func EmptyContent() content.Definition {
+	return content.Definition{Name: "go:empty-smile@1", Content: antgo.Group(icons.SmileOutlined(), antgo.Text(" Data Not Found"))}
+}
+
 // Demo: config-provider
-func ConfigProvider() templ.Component {
+func ConfigProvider(registry *content.Registry) (templ.Component, error) {
+	ref, err := registry.Ref(EmptyContent().Name)
+	if err != nil {
+		return nil, err
+	}
 	type record struct {
 		Name string `json:"name"`
 		Age  int    `json:"age"`
@@ -60,7 +70,7 @@ func ConfigProvider() templ.Component {
 	render := func(checked bool) templ.Component {
 		p := config.Props{}
 		if checked {
-			p.RenderEmpty = map[string]content.Node{"*": content.Text("☺ Data Not Found")}
+			p.RenderEmpty = map[string]content.Node{"*": content.Use(ref)}
 		}
 		width := semantic.Style{"width": "200px", "max-width": "100%"}
 		return config.Provider(
@@ -89,7 +99,7 @@ func ConfigProvider() templ.Component {
 		}),
 		divider.New(divider.Props{}),
 		antgo.ShowWhen(state.Truth(enabled), render(true)), antgo.ShowWhen(state.Not(enabled), render(false)),
-	)
+	), nil
 }
 
 // Demo: style-class

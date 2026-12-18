@@ -145,7 +145,7 @@ func TestSSRPresentationSlotsPreserveFalsyAndSingleRenderSources(t *testing.T) {
 	}
 	config := selectConfig(t, body)
 	slots := config["presentation"].(map[string]any)
-	if slots["prefix"].(map[string]any)["number"] != float64(0) || slots["suffix"].(map[string]any)["number"] != float64(0) || slots["clear"].(map[string]any)["text"] != "×" {
+	if slots["prefix"].(map[string]any)["number"] != float64(0) || slots["suffix"].(map[string]any)["number"] != float64(0) || slots["clear"].(map[string]any)["kind"] != "element" || !strings.Contains(body, `data-icon="close-circle"`) {
 		t.Fatal(slots)
 	}
 	_, body, err = renderSelect(t, selectbox.New(selectbox.Props[*string]{ID: "no-arrow", SuffixIcon: content.Null()}))

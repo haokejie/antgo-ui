@@ -2960,12 +2960,20 @@ spin.New(spin.Props{
     Description: content.Text("正在加载…"),
 }, antgo.Text("正文始终保留"))`
 
-const rootConfigurationExample = `defaults := config.Props{
+const rootConfigurationExample = `registry, err := content.NewRegistry(content.Definition{
+    Name: "go:close@1", Content: icons.CloseOutlined(),
+})
+if err != nil { return err }
+closeIcon, err := registry.Ref("go:close@1")
+if err != nil { return err }
+app, err := antgo.New(antgo.Options{Contents: registry})
+if err != nil { return err }
+defaults := config.Props{
     Radio: &semantic.Config{Class: "radio-default"},
     Result: &semantic.Config{Style: semantic.Style{"padding": "20px"}},
     Tag: &config.TagConfig{Closable: option.Some(true)},
     Alert: &config.AlertConfig{Close: &config.AlertCloseConfig{
-        Icon: content.Text("×"),
+        Icon: content.Use(closeIcon),
         Attrs: map[string]string{"aria-label": "关闭提示"},
     }},
 }

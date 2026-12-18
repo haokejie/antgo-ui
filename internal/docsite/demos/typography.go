@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -78,7 +79,7 @@ func TypographyScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error)
 		content.View(element.HTML("strong")(nil, antgo.Text("复制项目编号"))),
 		content.View(element.HTML("em")(nil, antgo.Text("已复制项目编号"))),
 	}}
-	richCopy.Editable = typography.EditConfig{EnterIcon: content.View(element.HTML("span")(templ.Attributes{"aria-hidden": "true"}, antgo.Text("↵")))}
+	richCopy.Editable = typography.EditConfig{EnterIcon: content.View(element.HTML("span")(templ.Attributes{"aria-hidden": "true"}, icons.EnterOutlined()))}
 	decorations := []typography.BlockProps{
 		{Props: typography.Props{Content: content.Text("Strong")}, Strong: true},
 		{Props: typography.Props{Content: content.Text("Italic")}, Italic: true},

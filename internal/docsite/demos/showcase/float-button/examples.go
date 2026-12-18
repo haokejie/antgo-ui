@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -39,25 +40,25 @@ func Basic() templ.Component {
 // Demo: type
 func Type() templ.Component {
 	return stage(
-		floatbutton.New(floatbutton.Props{Style: at(24), Icon: content.Text("?"), Type: "primary"}),
-		floatbutton.New(floatbutton.Props{Style: at(94), Icon: content.Text("?")}),
+		floatbutton.New(floatbutton.Props{Style: at(24), Icon: content.View(icons.QuestionCircleOutlined()), Type: "primary"}),
+		floatbutton.New(floatbutton.Props{Style: at(94), Icon: content.View(icons.QuestionCircleOutlined())}),
 	)
 }
 
 // Demo: shape
 func Shape() templ.Component {
 	return stage(
-		floatbutton.New(floatbutton.Props{Style: at(94), Icon: content.Text("☏"), Type: "primary", Shape: "circle"}),
-		floatbutton.New(floatbutton.Props{Style: at(24), Icon: content.Text("☏"), Type: "primary", Shape: "square"}),
+		floatbutton.New(floatbutton.Props{Style: at(94), Icon: content.View(icons.CustomerServiceOutlined()), Type: "primary", Shape: "circle"}),
+		floatbutton.New(floatbutton.Props{Style: at(24), Icon: content.View(icons.CustomerServiceOutlined()), Type: "primary", Shape: "square"}),
 	)
 }
 
 // Demo: content
 func Content() templ.Component {
 	return stage(
-		floatbutton.New(floatbutton.Props{Style: at(24), Shape: "square", Icon: content.Text("▤"), Content: content.Text("HELP INFO")}),
+		floatbutton.New(floatbutton.Props{Style: at(24), Shape: "square", Icon: content.View(icons.FileTextOutlined()), Content: content.Text("HELP INFO")}),
 		floatbutton.New(floatbutton.Props{Style: at(94), Shape: "square", Content: content.Text("HELP INFO")}),
-		floatbutton.New(floatbutton.Props{Style: at(164), Shape: "square", Icon: content.Text("▤"), Content: content.Text("HELP")}),
+		floatbutton.New(floatbutton.Props{Style: at(164), Shape: "square", Icon: content.View(icons.FileTextOutlined()), Content: content.Text("HELP")}),
 	)
 }
 
@@ -77,9 +78,9 @@ func Tooltip() templ.Component {
 // Demo: group
 func Group() templ.Component {
 	pair := func(shape floatbutton.Shape, right int) templ.Component {
-		items := []templ.Component{floatbutton.New(floatbutton.Props{Icon: content.Text("?")}), floatbutton.New(floatbutton.Props{})}
+		items := []templ.Component{floatbutton.New(floatbutton.Props{Icon: content.View(icons.QuestionCircleOutlined())}), floatbutton.New(floatbutton.Props{})}
 		if shape == "square" {
-			items = append(items, floatbutton.New(floatbutton.Props{Icon: content.Text("↻")}))
+			items = append(items, floatbutton.New(floatbutton.Props{Icon: content.View(icons.SyncOutlined())}))
 		}
 		items = append(items, floatbutton.BackTop(floatbutton.BackTopProps{VisibilityHeight: option.Some(0.0)}))
 		return floatbutton.Group(floatbutton.GroupProps{Props: floatbutton.Props{Shape: shape, Style: at(right)}}, items...)
@@ -88,14 +89,14 @@ func Group() templ.Component {
 }
 
 func actions(p floatbutton.GroupProps) templ.Component {
-	return floatbutton.Group(p, floatbutton.New(floatbutton.Props{}), floatbutton.New(floatbutton.Props{Icon: content.Text("✉")}))
+	return floatbutton.Group(p, floatbutton.New(floatbutton.Props{}), floatbutton.New(floatbutton.Props{Icon: content.View(icons.CommentOutlined())}))
 }
 
 // Demo: group-menu
 func GroupMenu() templ.Component {
 	return stage(
-		actions(floatbutton.GroupProps{Props: floatbutton.Props{Style: at(24), Icon: content.Text("☏"), Type: "primary"}, Trigger: "click"}),
-		actions(floatbutton.GroupProps{Props: floatbutton.Props{Style: at(94), Icon: content.Text("☏"), Type: "primary"}, Trigger: "hover"}),
+		actions(floatbutton.GroupProps{Props: floatbutton.Props{Style: at(24), Icon: content.View(icons.CustomerServiceOutlined()), Type: "primary"}, Trigger: "click"}),
+		actions(floatbutton.GroupProps{Props: floatbutton.Props{Style: at(94), Icon: content.View(icons.CustomerServiceOutlined()), Type: "primary"}, Trigger: "hover"}),
 	)
 }
 
@@ -105,13 +106,13 @@ func Controlled() templ.Component {
 	group := func(right int, shape floatbutton.Shape) templ.Component {
 		return floatbutton.Group(
 			floatbutton.GroupProps{
-				Props:   floatbutton.Props{Style: at(right), Shape: shape, Icon: content.Text("☏")},
+				Props:   floatbutton.Props{Style: at(right), Shape: shape, Icon: content.View(icons.CustomerServiceOutlined())},
 				Trigger: "click",
 				Bind:    state.Bind(open),
 			},
 			floatbutton.New(floatbutton.Props{}),
 			floatbutton.New(floatbutton.Props{}),
-			floatbutton.New(floatbutton.Props{Icon: content.Text("✉")}),
+			floatbutton.New(floatbutton.Props{Icon: content.View(icons.CommentOutlined())}),
 		)
 	}
 	return stage(
@@ -127,9 +128,9 @@ func Placement() templ.Component {
 	for i, direction := range []floatbutton.Placement{"top", "right", "bottom", "left"} {
 		style := at([]int{30, -20, 30, 80}[i])
 		style["bottom"] = []string{"80px", "30px", "-20px", "30px"}[i]
-		icon := []string{"↑", "→", "↓", "←"}[i]
+		icon := []icons.Component{icons.UpOutlined, icons.RightOutlined, icons.DownOutlined, icons.LeftOutlined}[i]
 		groups = append(groups, actions(floatbutton.GroupProps{
-			Props:     floatbutton.Props{Style: style, Icon: content.Text(icon)},
+			Props:     floatbutton.Props{Style: style, Icon: content.View(icon())},
 			Trigger:   "click",
 			Placement: direction,
 		}))
@@ -207,7 +208,7 @@ func Badge() templ.Component {
 		),
 		floatbutton.Group(
 			floatbutton.GroupProps{Props: floatbutton.Props{Style: at(24)}},
-			floatbutton.New(floatbutton.Props{Icon: content.Text("?"), Badge: &badge.Props{Count: content.Number(12)}}),
+			floatbutton.New(floatbutton.Props{Icon: content.View(icons.QuestionCircleOutlined()), Badge: &badge.Props{Count: content.Number(12)}}),
 			floatbutton.New(floatbutton.Props{Badge: &badge.Props{Count: content.Number(123), OverflowCount: option.Some(999.0)}}),
 			floatbutton.BackTop(floatbutton.BackTopProps{VisibilityHeight: option.Some(0.0)}),
 		),
@@ -225,6 +226,6 @@ func StyleClass() templ.Component {
 				return semantic.Slots{Styles: semantic.Styles{"root": {"background-color": "#171717"}, "content": {"color": "#fff"}}}
 			},
 		}),
-		floatbutton.New(floatbutton.Props{Icon: content.Text("?"), Styles: semantic.Styles{"root": {"box-shadow": "0 1px 2px 0 rgba(0,0,0,.05)"}}}),
+		floatbutton.New(floatbutton.Props{Icon: content.View(icons.QuestionCircleOutlined()), Styles: semantic.Styles{"root": {"box-shadow": "0 1px 2px 0 rgba(0,0,0,.05)"}}}),
 	))
 }

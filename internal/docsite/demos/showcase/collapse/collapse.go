@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -103,9 +104,9 @@ func Custom() templ.Component {
 		Style:            semantic.Style{"background": "var(--ant-color-bg-container)"},
 		ExpandIcon: func(info collapse.ExpandIconInfo) content.Node {
 			if info.IsActive {
-				return content.Text("▼")
+				return content.View(icons.CaretRightOutlined(icons.Props{Rotate: 90}))
 			}
-			return content.Text("▶")
+			return content.View(icons.CaretRightOutlined())
 		},
 	})
 }
@@ -113,7 +114,7 @@ func Custom() templ.Component {
 // Demo: icon
 func Icon() templ.Component {
 	items := panels()[:2]
-	items[0].Label = content.Text("☺ Panel with an Ant Design icon")
+	items[0].Label = content.View(antgo.Group(icons.SmileOutlined(), antgo.Text(" Panel with an Ant Design icon")))
 	items[1].Label = content.View(antgo.Group(
 		templ.Raw(`<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg>`),
 		antgo.Text(" Panel with a third-party icon"),
@@ -142,7 +143,7 @@ func Extra() templ.Component {
 				Attrs:  templ.Attributes{"type": "button", "aria-label": "Expand Icon Placement"},
 				Style:  semantic.Style{"background": "transparent", "border": "0", "color": "inherit", "cursor": "pointer"},
 				Events: event.DOMEvents{{Type: "click", StopPropagation: true, Binding: event.Do[event.DOMEvent](placement.Focus())}},
-			}, antgo.Text("⚙")))
+			}, icons.SettingOutlined()))
 		}
 		return collapse.New(collapse.Props{
 			Items:               items,

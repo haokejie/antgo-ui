@@ -195,7 +195,7 @@ func datepickerRangeScenarios(mux *http.ServeMux, app *antgo.App, now date.Value
 	limited := makeProps("limited")
 	limited.MinDate, limited.MaxDate, limited.DisabledDate = days[5], days[25], datepickerRangeFromLimit()
 	constraints := datepickerNormalColumn(datepickerNormalLabel("开始日期锁定，结束日期可空", datepicker.Range(partial)), datepickerNormalLabel("11月5日至25日，另一端距起选日期最多六天", datepicker.Range(limited)))
-	constraints = config.Provider(config.Props{ID: "datepicker-normal-range-provider", DatePicker: &config.DatePickerConfig{Config: semantic.Config{Style: semantic.Style{"letter-spacing": "5px"}, ClassNames: semantic.ClassNames{"popup": "range-date-popup"}}, SuffixIcon: content.Text("D"), AllowClear: config.InputClearOptions{ClearIcon: content.Text("C")}}, RangePicker: &config.RangePickerConfig{Class: "range-provider", Style: semantic.Style{"letter-spacing": "0.35px"}, Variant: config.Underlined, Separator: content.Text("至")}}, constraints)
+	constraints = config.Provider(config.Props{ID: "datepicker-normal-range-provider", DatePicker: &config.DatePickerConfig{Config: semantic.Config{Style: semantic.Style{"letter-spacing": "5px"}, ClassNames: semantic.ClassNames{"popup": "range-date-popup"}}, SuffixIcon: providerIcon("calendar"), AllowClear: config.InputClearOptions{ClearIcon: providerIcon("close-circle")}}, RangePicker: &config.RangePickerConfig{Class: "range-provider", Style: semantic.Style{"letter-spacing": "0.35px"}, Variant: config.Underlined, Separator: content.Text("至")}}, constraints)
 
 	formRef := form.NewRef("datepicker-normal-range-form", option.Some(datepickerRangeFormValues{Period: datepickerRangePair(days[12], days[17])}))
 	finish, err := event.NewEndpoint[form.Submit[datepickerRangeFormValues]]("/actions/datepicker/normal/range-finish", func(_ context.Context, data form.Submit[datepickerRangeFormValues]) (event.Result, error) {
@@ -233,7 +233,7 @@ func datepickerRangeScenarios(mux *http.ServeMux, app *antgo.App, now date.Value
 	contentDemo := datepickerNormalFrame(datepickerNormalColumn(element.New("div", element.Props{Style: semantic.Style{"display": "flex", "flex-wrap": "wrap", "gap": "8px"}}, button.New(button.Props{ID: "datepicker-normal-range-refresh", OnClick: refresh.Binding()}, antgo.Text("刷新同身份内容")), button.New(button.Props{ID: "datepicker-normal-range-remove", OnClick: remove.Binding()}, antgo.Text("移除表单"))), antgo.Region("datepicker-normal-range-region", body("0")), antgo.Region("datepicker-normal-range-form-result", element.New("output", element.Props{ID: "datepicker-normal-range-form-output"}, antgo.Text("尚未提交")))))
 	return []Scenario{
 		{ID: "datepicker-range-basic", Title: "日期范围、时间与双面板", Description: "两个真实输入共享范围模型；纯日期默认完成两端后提交。时间范围默认逐端确认：改完一端确定后，切到另一端再确定提交。示例保留 local-datetime 日期锚点，窄屏可横向滚动面板。", Content: basicContent},
-		{ID: "datepicker-range-constraints", Title: "可空端点、单侧禁用与范围限制", Description: "AllowEmpty 分别控制两端是否可空；锁定开始日期时清除仅移除可编辑的结束日期。另一示例按 info.from 限制间距。局部 RangePicker 配置提供下划线、分隔符和字距；语义及 D/C 图标继续取自 DatePicker。", Content: constraints},
+		{ID: "datepicker-range-constraints", Title: "可空端点、单侧禁用与范围限制", Description: "AllowEmpty 分别控制两端是否可空；锁定开始日期时清除仅移除可编辑的结束日期。另一示例按 info.from 限制间距。局部 RangePicker 配置提供下划线、分隔符和字距；语义及日历、清除图标继续取自 DatePicker。", Content: constraints},
 		{ID: "datepicker-range-content", Title: "双面板 Go 内容、Form 与 Region", Description: "30日出现在相邻面板时，各有独立 Go Input 身份；页脚也由 Go 渲染。Form 将完整范围解码为 *RangeValue，同身份 Region 更新保留草稿，移除时释放浮层。", Content: contentDemo},
 	}, nil
 }

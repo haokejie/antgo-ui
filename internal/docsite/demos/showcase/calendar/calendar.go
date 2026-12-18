@@ -16,6 +16,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -234,9 +235,9 @@ func CustomizeHeader(mux *http.ServeMux, app *antgo.App) (templ.Component, error
 			element.Props{Style: semantic.Style{"padding": "8px"}},
 			element.New("h4", element.Props{}, antgo.Text("Custom header")),
 			row(
-				buttonFor("‹", info.Change(prevValue)),
+				button.New(button.Props{Icon: icons.LeftOutlined(), Attrs: templ.Attributes{"aria-label": "上个月"}, OnClick: event.Do[button.Click](info.Change(prevValue))}),
 				antgo.Text(current.Format("January 2006")),
-				buttonFor("›", info.Change(nextValue)),
+				button.New(button.Props{Icon: icons.RightOutlined(), Attrs: templ.Attributes{"aria-label": "下个月"}, OnClick: event.Do[button.Click](info.Change(nextValue))}),
 			),
 			row(buttonFor("Month", info.ChangeMode(calendar.Month)), buttonFor("Year", info.ChangeMode(calendar.Year))),
 		), nil

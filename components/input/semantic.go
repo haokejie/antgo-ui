@@ -70,11 +70,8 @@ func resolveClear(local any, defaults *config.InputConfig) (*configuration.Input
 	if err != nil || clear == nil || !clear.Enabled {
 		return nil, nil, err
 	}
-	if !clear.Icon.IsSet() {
-		return clear, icons.Builtin("close-circle", nil), nil
-	}
 	if !clear.Icon.Renderable() {
-		return clear, contents.Render(content.Text("✖"), nil), nil
+		return clear, icons.Builtin("close-circle", nil), nil
 	}
 	return clear, contents.Render(clear.Icon, nil), nil
 }

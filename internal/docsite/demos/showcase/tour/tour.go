@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -56,7 +57,7 @@ func guide(id, label string, p tour.Props) templ.Component {
 			button.New(button.Props{ID: id + "-save", Type: button.Primary}, antgo.Text("Save")),
 			button.New(
 				button.Props{ID: id + "-more", Attrs: templ.Attributes{"aria-label": "Other Actions"}},
-				antgo.Text("•••"),
+				icons.EllipsisOutlined(),
 			),
 		),
 		tour.New(p),
@@ -157,7 +158,7 @@ func ActionsRender() templ.Component {
 		row(
 			button.New(button.Props{ID: id + "-upload"}, antgo.Text("Upload")),
 			button.New(button.Props{ID: id + "-save", Type: button.Primary}, antgo.Text("Save")),
-			button.New(button.Props{ID: id + "-more"}, antgo.Text("•••")),
+			button.New(button.Props{ID: id + "-more"}, icons.EllipsisOutlined()),
 		),
 		tour.New(tour.Props{
 			ID:            id,

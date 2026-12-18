@@ -244,11 +244,11 @@ test("Tabs, Menu, Tooltip and Popover activate prepared Go content", async ({ pa
   expect(requests).toEqual(["pane"]);
 
   const menu = page.locator("#workflow-menu");
-  await expect(menu.getByText("✓", { exact: true })).toBeVisible();
+  await expect(menu.locator('svg[data-icon="check-circle"]:visible')).toBeVisible();
   await menu.getByText("工作区", { exact: true }).click();
-  await expect(menu.getByText("−", { exact: true })).toBeVisible();
+  await expect(menu.locator('svg[data-icon="minus"]:visible')).toBeVisible();
   await menu.getByText("记录", { exact: true }).click();
-  await expect(menu.getByText("○", { exact: true })).toBeVisible();
+  await expect(menu.locator('svg[data-icon="minus-circle"]:visible')).toBeVisible();
   await page.locator("#workflow-tooltip-trigger").click();
   await expect(page.locator("#workflow-hint-ready")).toBeVisible();
   await page.locator("#workflow-popover-trigger").click();

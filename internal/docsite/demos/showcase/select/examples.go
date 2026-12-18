@@ -18,6 +18,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -317,7 +318,7 @@ func SelectUsers(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 func Suffix() templ.Component {
 	var fields []templ.Component
 	for _, multiple := range []bool{false, true} {
-		for i, suffix := range []content.Node{{}, content.View(smileIcon()), content.View(frownIcon())} {
+		for i, suffix := range []content.Node{{}, content.View(icons.SmileOutlined()), content.View(icons.FrownOutlined())} {
 			var prefix content.Node
 			size := "120px"
 			if i == 0 {
@@ -405,7 +406,7 @@ func CustomDropdownMenu(mux *http.ServeMux, app *antgo.App) (templ.Component, er
 		editor := form.New(form.Props[draft]{Ref: ref, Layout: "inline", OnFinish: add.Binding(), Style: semantic.Style{"padding": "8px", "border-top": "1px solid var(--ant-color-border-secondary)"}},
 			form.Item(form.ItemProps{Name: form.Path("Items"), Hidden: true}, selectbox.New(selectbox.Props[[]string]{Mode: selectbox.Tags})),
 			form.Item(form.ItemProps{Name: form.Path("Item"), NoStyle: true}, input.New(input.Props{Ref: text, Placeholder: "Please enter item", Style: semantic.Style{"flex": "1", "min-width": "120px"}})),
-			button.New(button.Props{Type: button.Text, HTMLType: button.Submit}, antgo.Text("+ Add item")))
+			button.New(button.Props{Type: button.Text, HTMLType: button.Submit, Icon: icons.PlusOutlined()}, antgo.Text("Add item")))
 		return content.View(element.New("div", element.Props{}, info.Origin(), antgo.Region("select-extra-options"), editor)), nil
 	}
 	return rendered(mux, app, "extend", selectbox.Props[*string]{
@@ -451,7 +452,7 @@ func CustomTagRender(mux *http.ServeMux, app *antgo.App) (templ.Component, error
 		if info.Closable {
 			close = button.New(
 				button.Props{Type: button.Text, Size: button.Small, OnClick: event.Do[button.Click](info.OnClose)},
-				closeIcon(),
+				icons.CloseOutlined(),
 			)
 		}
 		return content.View(tag.New(tag.Props{Color: option.Some(color)}, antgo.Text(color), close)), nil
@@ -579,7 +580,7 @@ func MaxCount() templ.Component {
 		Mode:         selectbox.Multiple,
 		MaxCount:     option.Some(3),
 		DefaultValue: option.Some([]string{"Ava Swift"}),
-		Suffix:       content.View(row(antgo.TextBind(state.Bind(label)), downIcon())),
+		Suffix:       content.View(row(antgo.TextBind(state.Bind(label)), icons.DownOutlined())),
 		Placeholder:  "Please select",
 		Options: options(
 			"Ava Swift",
@@ -609,36 +610,20 @@ func StyleClass() templ.Component {
 	return column(
 		selectbox.New(selectbox.Props[*string]{
 			Options:     items,
-			Prefix:      content.View(smileIcon()),
+			Prefix:      content.View(icons.SmileOutlined()),
 			Placeholder: "Object",
 			Style:       width("300px"),
 			Styles:      semantic.Styles{"prefix": {"color": "#1677ff"}, "root": {"border-radius": "8px"}},
 		}),
 		selectbox.New(selectbox.Props[*string]{
 			Options:         items,
-			Prefix:          content.View(smileIcon()),
+			Prefix:          content.View(icons.SmileOutlined()),
 			Variant:         config.Filled,
 			Placeholder:     "Function",
 			Style:           width("300px"),
 			ResolveSemantic: resolve,
 		}),
 	)
-}
-
-func smileIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 14q4 5 8 0"/></svg></span>`)
-}
-
-func frownIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 17q4-5 8 0"/></svg></span>`)
-}
-
-func closeIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></span>`)
-}
-
-func downIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9 10 9-10"/></svg></span>`)
 }
 
 func column(items ...templ.Component) templ.Component {

@@ -68,9 +68,9 @@ func select86Provider(profile string, audit bool) templ.Component {
 	if !audit {
 		// Ordinary examples use glyphs that fit the native icon slots. The
 		// full text markers remain in audit inputs to verify slot identity.
-		defaults.SuffixIcon, defaults.ClearIcon = content.Text("↓"), content.Text("×")
-		defaults.LoadingIcon, defaults.SearchIcon = content.Text("…"), content.Text("查")
-		defaults.MenuItemSelectedIcon, defaults.RemoveIcon = content.Text("✓"), content.Text("×")
+		defaults.SuffixIcon, defaults.ClearIcon = providerIcon("down"), providerIcon("close")
+		defaults.LoadingIcon, defaults.SearchIcon = providerIcon("loading"), providerIcon("search")
+		defaults.MenuItemSelectedIcon, defaults.RemoveIcon = providerIcon("check"), providerIcon("close")
 	}
 	settings := config.Props{ID: "select86-provider-scope", Select: defaults}
 	var child templ.Component

@@ -42,7 +42,11 @@ func typeArgs(st *ast.TypeSpec) []string {
 }
 
 func (p *referenceSpec) collectAPI(common map[string]string) error {
-	fs, types, constants, err := readAPISource(filepath.Join("components", p.Package), p.Package)
+	dir := filepath.Join("components", p.Package)
+	if p.Package == "icons" {
+		dir = "icons"
+	}
+	fs, types, constants, err := readAPISource(dir, p.Package)
 	if err != nil {
 		return err
 	}

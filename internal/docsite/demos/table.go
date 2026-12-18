@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -214,8 +215,8 @@ func TableScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	sortIcons.Columns = tableDemoDataColumns()
 	sortIcons.Columns[1].ShowSorterTooltip = table.SorterTooltipOptions{Target: "sorter-icon"}
 	sortIcons.Columns[1].SortIcon = func(order table.SortOrder) content.Node {
-		labels := map[table.SortOrder]string{table.NoSort: "↕", table.Ascend: "↑", table.Descend: "↓"}
-		return content.View(element.New("span", element.Props{Class: "age-direction", Style: semantic.Style{"font-size": "18px", "color": "#1558a5"}}, antgo.Text(labels[order])))
+		symbols := map[table.SortOrder]templ.Component{table.NoSort: icons.ColumnHeightOutlined(), table.Ascend: icons.ArrowUpOutlined(), table.Descend: icons.ArrowDownOutlined()}
+		return content.View(element.New("span", element.Props{Class: "age-direction", Style: semantic.Style{"font-size": "18px", "color": "#1558a5"}}, symbols[order]))
 	}
 	result := state.New("table-normal-data-result", "尚未操作")
 	changed, err := event.NewEndpoint[table.Change[tableDemoRow]]("/events/table/normal/data", func(_ context.Context, data table.Change[tableDemoRow]) (event.Result, error) {

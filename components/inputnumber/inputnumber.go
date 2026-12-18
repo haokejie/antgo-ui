@@ -586,10 +586,8 @@ func New[T any](props Props[T]) templ.Component {
 			suffix := []templ.Component{}
 			if clearEnabled {
 				icon := clear.Icon
-				if !icon.IsSet() {
+				if !icon.IsSet() || icon.Kind() == "null" {
 					icon = content.View(icons.Builtin("close-circle", nil))
-				} else if icon.Kind() == "null" {
-					icon = content.Text("✖")
 				}
 				suffix = append(suffix, clearTemplate(v, clearLabel, clearTab, disabled || p.ReadOnly || number.Input == "", hasSuffix, renderNode(rootID, "clear", icon)))
 			}

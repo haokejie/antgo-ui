@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
@@ -324,5 +325,23 @@ func TestRendererPreparedCommandRetainsMetadataAndOwnedInput(t *testing.T) {
 	encoded, err := json.Marshal(files[0])
 	if err != nil || !bytes.Contains(encoded, []byte(`"response"`)) {
 		t.Fatal("render context lost the original response")
+	}
+}
+
+func TestSSRCustomActionInsideErrorTooltip(t *testing.T) {
+	file, err := NewFile(FileInfo{UID: "failed", Name: "failed.txt", Status: option.Some(Error)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := NewRenderer("/failed", Props{ID: "failed-upload", DefaultFileList: option.Some([]File{file}), ShowUploadListConfig: &ListConfig{RemoveIcon: ActionIcon{Node: content.View(icons.StarOutlined())}}}, RendererConfig{Version: "1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _, err := renderUpload(t, r.Upload())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(body, `data-icon="star"`) || !strings.Contains(body, "failed.txt") {
+		t.Fatal("missing custom action or filename")
 	}
 }

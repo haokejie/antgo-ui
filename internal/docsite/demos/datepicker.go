@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -224,9 +225,9 @@ func DatePickerScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error)
 	return append(append([]Scenario{
 		{ID: "datepicker-basic", Title: "单日期输入与模型", Description: "初始不选日期，点击面板或输入 YYYY-MM-DD 后确认。清空会把模型设为 null。此例显式使用 2026-11-12 快照作为今天；未指定 Now/Clock 时，本库采用 UTC calendar 域，与原生浏览器当地时间默认值不同。", Content: basicContent},
 		{ID: "datepicker-display", Title: "周数、悬停与导航图标", Description: "日期模式显示周数。悬停时保留原输入，点击后再选择日期。可切换月份或年份，范围选择器的两侧使用相同的自定义图标。", Content: datepickerNormalColumn(
-			datepickerNormalLabel("按日选择", datepicker.New(datepicker.Props{ID: "date-display", Now: now, DefaultValue: now, ShowWeek: option.Some(true), PreviewValue: option.Some(false), PrevIcon: content.Text("前月"), NextIcon: content.Text("后月"), SuperPrevIcon: content.Text("«"), SuperNextIcon: content.Text("»")})),
+			datepickerNormalLabel("按日选择", datepicker.New(datepicker.Props{ID: "date-display", Now: now, DefaultValue: now, ShowWeek: option.Some(true), PreviewValue: option.Some(false), PrevIcon: content.Text("前月"), NextIcon: content.Text("后月"), SuperPrevIcon: content.View(icons.DoubleLeftOutlined()), SuperNextIcon: content.View(icons.DoubleRightOutlined())})),
 			datepickerNormalLabel("按周选择，隐藏周数", datepicker.New(datepicker.Props{ID: "date-week", Now: now, Picker: datepicker.Week, ShowWeek: option.Some(false)})),
-			datepickerNormalLabel("日期范围", datepicker.Range(datepicker.RangeProps{ID: "date-range-display", Now: now, ShowWeek: option.Some(true), PreviewValue: option.Some(false), PrevIcon: content.Text("‹"), NextIcon: content.Text("›"), SuperPrevIcon: content.Text("«"), SuperNextIcon: content.Text("»")})),
+			datepickerNormalLabel("日期范围", datepicker.Range(datepicker.RangeProps{ID: "date-range-display", Now: now, ShowWeek: option.Some(true), PreviewValue: option.Some(false), PrevIcon: content.View(icons.LeftOutlined()), NextIcon: content.View(icons.RightOutlined()), SuperPrevIcon: content.View(icons.DoubleLeftOutlined()), SuperNextIcon: content.View(icons.DoubleRightOutlined())})),
 			datepickerNormalLabel("多选日期", datepicker.Multiple(datepicker.MultipleProps{ID: "date-multiple-display", Now: now, ShowWeek: option.Some(true), PreviewValue: option.Some(false)})),
 		)},
 		{ID: "datepicker-clock", Title: "不同时区的今天", Description: "面板按浏览器所在时区或指定业务时区计算今天。选择的日期保持原值。", Content: datepickerNormalColumn(

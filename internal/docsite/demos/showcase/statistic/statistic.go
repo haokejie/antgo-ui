@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/statistic"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
@@ -41,7 +42,7 @@ func Basic() templ.Component {
 // Demo: unit
 func Unit() templ.Component {
 	return columns(
-		statistic.New(statistic.Props{Title: content.Text("Feedback"), Value: 1128, Prefix: content.Text("♡")}),
+		statistic.New(statistic.Props{Title: content.Text("Feedback"), Value: 1128, Prefix: content.View(icons.LikeOutlined())}),
 		statistic.New(statistic.Props{Title: content.Text("Unmerged"), Value: 93, Suffix: content.Text("/ 100")}),
 	)
 }
@@ -63,7 +64,7 @@ func Animated() templ.Component {
 
 // Demo: card
 func Card() templ.Component {
-	metric := func(title, prefix, color string, value float64) templ.Component {
+	metric := func(title string, prefix templ.Component, color string, value float64) templ.Component {
 		return card.New(
 			card.Props{Variant: card.Borderless},
 			statistic.New(statistic.Props{
@@ -71,12 +72,12 @@ func Card() templ.Component {
 				Value:     value,
 				Precision: option.Some(2.0),
 				Styles:    semantic.Styles{"content": {"color": color}},
-				Prefix:    content.Text(prefix),
+				Prefix:    content.View(prefix),
 				Suffix:    content.Text("%"),
 			}),
 		)
 	}
-	return columns(metric("Active", "↑", "#3f8600", 11.28), metric("Idle", "↓", "#cf1322", 9.3))
+	return columns(metric("Active", icons.ArrowUpOutlined(), "#3f8600", 11.28), metric("Idle", icons.ArrowDownOutlined(), "#cf1322", 9.3))
 }
 
 // Demo: timer
@@ -128,7 +129,7 @@ func StyleClass() templ.Component {
 		statistic.New(statistic.Props{
 			Title:  content.Text("Monthly Active Users"),
 			Value:  93241,
-			Prefix: content.Text("↑"),
+			Prefix: content.View(icons.ArrowUpOutlined()),
 			Suffix: content.Text("users"),
 			Style:  border,
 			Styles: semantic.Styles{
@@ -140,7 +141,7 @@ func StyleClass() templ.Component {
 			Title:           content.Text("Yearly Loss"),
 			Value:           -18.7,
 			Precision:       option.Some(1.0),
-			Prefix:          content.Text("↑"),
+			Prefix:          content.View(icons.ArrowUpOutlined()),
 			Suffix:          content.Text("%"),
 			Style:           border,
 			ResolveSemantic: resolve,

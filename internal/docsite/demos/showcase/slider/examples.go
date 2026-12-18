@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -57,9 +58,9 @@ func InputNumber() templ.Component {
 // Demo: icon-slider
 func IconSlider() templ.Component {
 	return flex.New(flex.Props{Class: "slider-demo-icons", Align: "center", Gap: "small"},
-		frownIcon(),
+		icons.FrownOutlined(),
 		slider.New(slider.Props[float64]{Min: option.Some(0.0), Max: option.Some(20.0), Style: semantic.Style{"flex": "1"}}),
-		smileIcon(),
+		icons.SmileOutlined(),
 	)
 }
 
@@ -220,14 +221,6 @@ func StyleClass() templ.Component {
 			ResolveSemantic: resolve,
 		}),
 	)
-}
-
-func smileIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 14q4 5 8 0"/></svg></span>`)
-}
-
-func frownIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 17q4-5 8 0"/></svg></span>`)
 }
 
 func column(items ...templ.Component) templ.Component {

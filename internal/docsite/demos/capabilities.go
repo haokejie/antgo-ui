@@ -26,6 +26,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -103,11 +104,11 @@ func QueryAndEdit(mux *http.ServeMux, app *antgo.App) (Scenario, error) {
 		Scroll:         &table.ScrollConfig{X: 720, Y: 245},
 		Expandable: table.Expandable[projectRecord, string]{
 			ExpandIcon: func(_ context.Context, info table.ExpandIconInfo[projectRecord]) (content.Node, error) {
-				label := "＋"
+				icon := icons.PlusOutlined()
 				if info.Expanded {
-					label = "−"
+					icon = icons.MinusOutlined()
 				}
-				return content.Text(label), nil
+				return content.View(icon), nil
 			},
 			ExpandedRowClassName: func(projectRecord, int, int) string { return "project-edit-detail" },
 			ExpandedRowRender: func(_ context.Context, record projectRecord, _, _ int, _ bool) (content.Node, error) {

@@ -1,5 +1,5 @@
 package icons
 
 templ iconTemplate(name, class string, attrs templ.Attributes, content templ.Component) {
- <span class={class} data-antgo-icon={name} data-antgo-icon-spin?={name=="loading"} {attrs...}>@content</span>
+ <span class={class} data-antgo-icon={name} {attrs...}>@content</span>
 }

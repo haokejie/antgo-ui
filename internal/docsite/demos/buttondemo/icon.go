@@ -7,10 +7,11 @@ import (
 	"github.com/haokejie/antgo-ui/components/flex"
 	"github.com/haokejie/antgo-ui/components/tooltip"
 	"github.com/haokejie/antgo-ui/content"
+	"github.com/haokejie/antgo-ui/icons"
 )
 
-// search 传入项目使用的搜索图标。place 为空时沿用默认位置。
-func Icon(search templ.Component, place button.IconPlacement) templ.Component {
+func Icon(place button.IconPlacement) templ.Component {
+	search := icons.SearchOutlined()
 	circle := func(kind button.Type) templ.Component {
 		return tooltip.New(tooltip.Props{Title: content.Text("search")},
 			button.New(button.Props{Type: kind, Shape: button.Circle, Icon: search,

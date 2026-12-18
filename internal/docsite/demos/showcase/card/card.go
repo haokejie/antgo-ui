@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/tabs"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -88,7 +89,7 @@ func Loading() templ.Component {
 		item := card.New(
 			card.Props{
 				Loading: !checked,
-				Actions: []content.Node{content.Text("✎"), content.Text("⚙"), content.Text("•••")},
+				Actions: []content.Node{content.View(icons.EditOutlined()), content.View(icons.SettingOutlined()), content.View(icons.EllipsisOutlined())},
 				Style:   semantic.Style{"width": "300px", "max-width": "100%"},
 			},
 			card.Meta(card.MetaProps{Avatar: portrait(), Title: content.Text("Card title"), Description: content.View(antgo.Group(text, text))}),
@@ -156,7 +157,7 @@ func Meta() templ.Component {
 		card.Props{
 			Style:   semantic.Style{"width": "300px", "max-width": "100%"},
 			Cover:   cover("/static/card-cover.svg"),
-			Actions: []content.Node{content.Text("⚙"), content.Text("✎"), content.Text("•••")},
+			Actions: []content.Node{content.View(icons.SettingOutlined()), content.View(icons.EditOutlined()), content.View(icons.EllipsisOutlined())},
 		},
 		card.Meta(card.MetaProps{Avatar: portrait(), Title: content.Text("Card title"), Description: content.Text("This is the description")}),
 	)
@@ -168,7 +169,7 @@ func StyleClass() templ.Component {
 		Title:   content.Text("Object Card"),
 		Extra:   content.View(link("More")),
 		Variant: card.Borderless,
-		Actions: []content.Node{content.Text("♡"), content.Text("↗"), content.Text("✎")},
+		Actions: []content.Node{content.View(icons.HeartOutlined()), content.View(icons.ShareAltOutlined()), content.View(icons.EditOutlined())},
 		Style:   semantic.Style{"width": "300px", "max-width": "100%"},
 		Styles: semantic.Styles{
 			"root":  {"box-shadow": "0 2px 8px rgba(0,0,0,0.06)", "border-radius": "8px"},

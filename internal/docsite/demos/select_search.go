@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"net/http"
@@ -119,7 +120,7 @@ func select87Target[T any](profile string, c select87Callbacks[T], audit bool) t
 		if profile == "provider-local-bool" {
 			p.ShowSearch = true
 		}
-		icon := content.Text("⌕")
+		icon := content.View(icons.SearchOutlined())
 		if audit {
 			icon = content.Text("FIND")
 		}

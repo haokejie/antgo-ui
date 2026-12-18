@@ -479,10 +479,23 @@ export function createUploadContents(options: Options) {
       return result;
     },
     signature: () => signature([...entries.values()].map(({ content }) => content)),
-    sync(plan: Plan, themeStamp: string) {
+    sync(plan: Plan, themeStamp: string, hydrating: boolean) {
       if (disposed || !config.renderer) return;
       theme = themeStamp;
       const key = inputKey();
+      // Unbound lists already have their initial file slots in the SSR output.
+      // A changed list, theme, or callback input still needs the Go renderer.
+      if (
+        hydrating &&
+        !config.binding &&
+        !config.disabledWhen &&
+        !config.renderer.progress &&
+        initial.size === plan.renderCalls.length &&
+        plan.renderCalls.every(({ uid, role }) => initial.has(keyOf(uid, role)))
+      ) {
+        prepared = key;
+        return;
+      }
       if (prepared === key || requested === key) return;
       if (!Number.isSafeInteger(++requestSerial))
         throw Error("upload: Renderer request sequence exhausted");

@@ -114,11 +114,17 @@ async function defaultsApply(page: Page, prefix: string) {
   await expect(root(page, `${prefix}-result`)).toHaveCSS("padding", "20px");
   await expect(part(page, `${prefix}-result`, "title")).toHaveCSS("color", "rgb(9, 88, 217)");
   await expect(part(page, `${prefix}-alert`, "title")).toHaveCSS("font-weight", "600");
-  await expect(part(page, `${prefix}-alert`, "icon")).toHaveText("i");
+  await expect(
+    part(page, `${prefix}-alert`, "icon").locator('svg[data-icon="info-circle"]'),
+  ).toHaveCount(1);
   await expect(part(page, `${prefix}-tag`, "close")).toHaveAttribute("aria-label", "关闭根标签");
-  await expect(part(page, `${prefix}-tag`, "close")).toHaveText("×");
+  await expect(part(page, `${prefix}-tag`, "close").locator('svg[data-icon="close"]')).toHaveCount(
+    1,
+  );
   await expect(part(page, `${prefix}-alert`, "close")).toHaveAttribute("aria-label", "关闭根提示");
-  await expect(part(page, `${prefix}-alert`, "close")).toHaveText("×");
+  await expect(
+    part(page, `${prefix}-alert`, "close").locator('svg[data-icon="close"]'),
+  ).toHaveCount(1);
   await expect(root(page, `${prefix}-alert`)).toHaveAttribute(
     "data-antgo-alert-variant",
     "outlined",

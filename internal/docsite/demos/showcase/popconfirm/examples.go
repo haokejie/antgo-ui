@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -44,7 +45,7 @@ func Locale() templ.Component {
 // Demo: icon
 func Icon() templ.Component {
 	p := prompt()
-	p.Icon = content.View(element.New("span", element.Props{Style: semantic.Style{"color": "red"}}, antgo.Text("?")))
+	p.Icon = content.View(icons.QuestionCircleOutlined(icons.Props{Color: "red"}))
 	return popconfirm.New(p, button.New(button.Props{Danger: true}, antgo.Text("Delete")))
 }
 

@@ -1031,10 +1031,12 @@ test("Showcase Tree toggles icons and connector lines in place", async ({ page }
   await stage.getByRole("switch").first().click();
   await expect(tree).not.toHaveClass(/ant-tree-show-line/);
   await stage.getByRole("switch").last().click();
-  await expect(tree.locator(".ant-tree-iconEle").first()).toHaveText("▣");
+  await expect(
+    tree.locator(".ant-tree-iconEle").first().locator('svg[data-icon="carry-out"]'),
+  ).toHaveCount(1);
   await stage.getByRole("switch").first().click();
   await stage.getByText("Custom icon").click();
-  await expect(tree.getByText("✓").first()).toBeVisible();
+  await expect(tree.locator('svg[data-icon="check"]').first()).toBeVisible();
   await stage.getByText("False").click();
   await expect(tree.locator(".ant-tree-switcher-leaf-line").first()).toBeVisible();
   await stage.getByText("True").click();

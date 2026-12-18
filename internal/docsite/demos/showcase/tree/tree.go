@@ -16,6 +16,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -185,8 +186,8 @@ func Line() templ.Component {
 			form.Item(form.ItemProps{Label: "showLine"}, switcher.New(switcher.Props{Bind: state.Bind(line)})),
 			form.Item(form.ItemProps{Label: "showIcon"}, switcher.New(switcher.Props{Bind: state.Bind(icon)})),
 			form.Item(form.ItemProps{Label: "showLeafIcon"}, segmented.New(segmented.Props[string]{Bind: state.Bind(leaf), Options: options}))),
-		tree.New(tree.Props[string]{TreeData: family(), Icon: content.Text("▣"), ShowIconWhen: state.Truth(icon),
-			ShowLine:            tree.LineConfig{VisibleWhen: state.Truth(line), BindLeafIcon: state.Bind(leaf), ShowLeafIcon: content.Text("✓")},
+		tree.New(tree.Props[string]{TreeData: family(), Icon: content.View(icons.CarryOutOutlined()), ShowIconWhen: state.Truth(icon),
+			ShowLine:            tree.LineConfig{VisibleWhen: state.Truth(line), BindLeafIcon: state.Bind(leaf), ShowLeafIcon: content.View(icons.CheckOutlined())},
 			DefaultExpandedKeys: option.Some([]string{"0-0-0"})}))
 }
 
@@ -195,10 +196,10 @@ func CustomizedIcon() templ.Component {
 	nodes := []tree.Node{{
 		Key:   "0-0",
 		Title: content.Text("parent 1"),
-		Icon:  content.Text("☺"),
+		Icon:  content.View(icons.SmileOutlined()),
 		Children: []tree.Node{
-			{Key: "0-0-0", Title: content.Text("leaf"), Icon: content.Text("☻")},
-			{Key: "0-0-1", Title: content.Text("leaf"), Icon: content.Text("☹")},
+			{Key: "0-0-0", Title: content.Text("leaf"), Icon: content.View(icons.MehOutlined())},
+			{Key: "0-0-1", Title: content.Text("leaf"), Icon: content.View(icons.FrownOutlined())},
 		},
 	}}
 	return tree.New(tree.Props[string]{
@@ -206,7 +207,7 @@ func CustomizedIcon() templ.Component {
 		TreeData:            nodes,
 		DefaultExpandAll:    true,
 		DefaultSelectedKeys: option.Some([]string{"0-0-0"}),
-		SwitcherIcon:        content.Text("⌄"),
+		SwitcherIcon:        content.View(icons.DownOutlined()),
 	})
 }
 
@@ -234,7 +235,7 @@ func Directory() templ.Component {
 func SwitcherIcon() templ.Component {
 	return tree.New(tree.Props[string]{
 		TreeData:            family(),
-		SwitcherIcon:        content.Text("⌄"),
+		SwitcherIcon:        content.View(icons.DownOutlined()),
 		ShowLine:            true,
 		DefaultExpandedKeys: option.Some([]string{"0-0-0"}),
 	})

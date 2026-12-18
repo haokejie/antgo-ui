@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/typography"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -117,7 +118,7 @@ func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 					Attrs: templ.Attributes{"data-number": label, "aria-label": "Remove " + label},
 					Style: semantic.Style{"position": "absolute", "right": "8px", "top": "8px"},
 				},
-				antgo.Text("×"),
+				icons.CloseOutlined(),
 			)
 			items = append(
 				items,

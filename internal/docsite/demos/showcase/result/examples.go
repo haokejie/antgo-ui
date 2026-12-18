@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/typography"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
@@ -87,7 +88,7 @@ func issue(text, action string) templ.Component {
 		element.New(
 			"span",
 			element.Props{Style: semantic.Style{"color": "#ff4d4f", "margin-inline-end": "8px"}},
-			antgo.Text("⊗"),
+			icons.CloseCircleOutlined(),
 		),
 		antgo.Text(text),
 		element.New("a", element.Props{}, antgo.Text(action)),
@@ -117,7 +118,7 @@ func CustomIcon() templ.Component {
 	return result.New(result.Props{
 		Title: content.Text("Great, we have done all the operations!"),
 		Extra: primary("Next"),
-		Icon:  content.Text("☺"),
+		Icon:  content.View(icons.SmileOutlined()),
 	})
 }
 

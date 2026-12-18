@@ -7,9 +7,9 @@ import (
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/input"
 	"github.com/haokejie/antgo-ui/config"
-	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -40,7 +40,7 @@ func ButtonProvider(refreshed event.Binding[button.Click]) ([]Scenario, error) {
 		return nil, err
 	}
 	disabled := state.New("button-provider-disabled", false)
-	defaults := &config.ButtonConfig{Color: "purple", Variant: button.Filled, Shape: button.Round, AutoInsertSpace: option.Some(false), LoadingIcon: content.Text("↻")}
+	defaults := &config.ButtonConfig{Color: "purple", Variant: button.Filled, Shape: button.Round, AutoInsertSpace: option.Some(false), LoadingIcon: providerIcon("reload")}
 	variants := []templ.Component{}
 	for _, item := range []struct {
 		id    string
@@ -58,9 +58,9 @@ func ButtonProvider(refreshed event.Binding[button.Click]) ([]Scenario, error) {
 		variants = append(variants, button.New(item.props, antgo.Text("保存")))
 	}
 	variants = append(variants, config.Provider(config.Props{Button: &config.ButtonConfig{}}, button.New(button.Props{ID: "btn78-reset"}, antgo.Text("保存"))))
-	variants = append(variants, config.Provider(config.Props{Button: &config.ButtonConfig{Styles: semantic.Styles{"root": {"background": "red"}, "icon": {"border": "2px solid red"}, "content": {"font": "italic 700 20px serif"}}}}, button.New(button.Props{ID: "btn78-clear-parts", Icon: antgo.Text("i"), Styles: semantic.Styles{"root": {"background-color": ""}, "icon": {"border-left-color": ""}, "content": {"font-weight": ""}}}, antgo.Text("Clear"))))
+	variants = append(variants, config.Provider(config.Props{Button: &config.ButtonConfig{Styles: semantic.Styles{"root": {"background": "red"}, "icon": {"border": "2px solid red"}, "content": {"font": "italic 700 20px serif"}}}}, button.New(button.Props{ID: "btn78-clear-parts", Icon: icons.InfoCircleOutlined(), Styles: semantic.Styles{"root": {"background-color": ""}, "icon": {"border-left-color": ""}, "content": {"font-weight": ""}}}, antgo.Text("Clear"))))
 	result := []Scenario{{ID: "button-provider-defaults", Title: "Provider 默认值与局部覆盖", Description: "Provider 同时提供颜色、外观、形状、中文间距与加载图标。局部参数按优先级覆盖；空对象整体恢复默认。", Wide: true, Content: config.Provider(config.Props{ID: "btn78-default-scope", Button: defaults}, antgo.Group(variants...))}}
-	callbackDefaults := &config.ButtonConfig{Resolve: ref, Color: "purple", Variant: button.Filled, Shape: button.Round, LoadingIcon: content.Text("↻"), Styles: semantic.Styles{"root": {"padding": "12px", "border-color": "red"}}}
+	callbackDefaults := &config.ButtonConfig{Resolve: ref, Color: "purple", Variant: button.Filled, Shape: button.Round, LoadingIcon: providerIcon("reload"), Styles: semantic.Styles{"root": {"padding": "12px", "border-color": "red"}}}
 	clear := semantic.Styles{"root": {"padding-left": "", "border-top-color": ""}}
 	result = append(result, Scenario{ID: "button-provider-callback", Title: "语义回调与样式清除", Description: "纯 Go 回调接收合并后的 Props；禁用和延迟 loading 在浏览器选择预备结果。空样式值通过 CSSOM 清除继承的 shorthand/longhand 声明。", Wide: true, Content: antgo.Group(
 		button.New(button.Props{ID: "btn78-variant-filled", OnClick: event.Do[button.Click](config.SetVariant("btn78-live-scope", config.Filled))}, antgo.Text("填充搜索外观")),

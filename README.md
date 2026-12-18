@@ -85,6 +85,31 @@ Color / Variant 显式成对声明时优先于 Type / Danger；单独 `Variant: 
 
 `/components/button` 展示完整颜色/外观矩阵及暗色、紧凑、组合、自定义主题。Provider、延迟加载、Region 与紧凑布局的验证范围见[兼容性清单](tests/conformance/coverage.json)。
 
+## Icon 图标
+
+[图标列表](http://127.0.0.1:8080/components/icon)提供 848 个 Ant Design 图标，可按名称和风格搜索。点击图标复制 Go 调用，开启「预览」后可以调整颜色、大小和旋转角度。
+
+```go
+import (
+    "github.com/haokejie/antgo-ui/components/button"
+    "github.com/haokejie/antgo-ui/content"
+    "github.com/haokejie/antgo-ui/icons"
+)
+
+// 接收 templ.Component 的位置可直接传入图标。
+button.New(button.Props{Icon: icons.SearchOutlined()})
+
+// 接收 content.Node 的位置使用 content.View。
+help := content.View(icons.CustomerServiceOutlined(icons.Props{Size: 20}))
+heart := icons.HeartTwoTone(icons.Props{TwoToneColor: "#eb2f96"})
+```
+
+图标默认继承字号和文字颜色。通过 `Spin` 开启动画，`Rotate` 指定角度。双色图标会根据主色推算辅色，也可以传入 `SecondaryColor`。自有 SVG 用 `icons.Custom` 包装，页面内的 SVG symbol 用 `icons.Symbol("my-logo")` 引用。
+
+需要 `element.Renderer` 时使用 `icons.Renderer(icons.LoadingOutlined)`。Provider 中的图标和其他 Go 内容一样，先用 `content.Definition` 注册到 `antgo.Options.Contents`，再传入 `content.Use(ref)`。
+
+按函数名调用时，Go 链接器可以剔除未使用的图标。需要按字符串选择时使用 `icons.Lookup("SmileOutlined")` 或 `icons.New("SmileOutlined")`，两者会把整套图标链接进 Go 程序。浏览器只接收页面实际渲染的 SVG，无需加载图标字体。
+
 ## Flex 弹性布局
 
 ```go

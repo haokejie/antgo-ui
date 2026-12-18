@@ -227,7 +227,9 @@ test("Provider whole-object reset and explicit error-state display keep their do
   const log = await open(page);
   await expect(page.locator("#alert-provider-item")).toHaveClass(/alert-provider-class/);
   await expect(page.locator("#alert-provider-item")).toHaveClass(/ant-alert-filled/);
-  await expect(part(page, "alert-provider-item", "icon")).toHaveText("i");
+  await expect(
+    part(page, "alert-provider-item", "icon").locator('svg[data-icon="info-circle"]'),
+  ).toHaveCount(1);
   await expect(part(page, "alert-provider-item", "title")).toHaveCSS("font-weight", "600");
   await expect(page.locator("#alert-provider-reset")).toHaveClass(/ant-alert-outlined/);
   await expect(page.locator("#alert-provider-reset")).not.toHaveClass(/alert-provider-class/);

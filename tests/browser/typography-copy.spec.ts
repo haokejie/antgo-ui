@@ -403,6 +403,8 @@ test("copy switches real Go tooltip content and the edit confirmation uses its d
   await expect(page.locator("[role=tooltip] strong")).toHaveText("复制项目编号");
   await expect(page.locator("[role=tooltip] em")).toHaveCount(0);
   await page.locator("#typography-rich-copy .ant-typography-edit").click();
-  await expect(page.locator("span.ant-typography-edit-content-confirm")).toHaveText("↵");
+  await expect(
+    page.locator("span.ant-typography-edit-content-confirm").locator('svg[data-icon="enter"]'),
+  ).toHaveCount(1);
   expect(errors).toEqual([]);
 });

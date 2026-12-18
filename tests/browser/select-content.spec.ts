@@ -995,7 +995,7 @@ test("Showcase Select adds an option inside the popup and closes when it is chos
   const editor = page.getByPlaceholder("Please enter item");
   await select.click();
   await editor.fill("Sample option");
-  await page.getByRole("button", { name: "+ Add item" }).click();
+  await page.getByRole("button", { name: "Add item" }).click();
   await expect(editor).toBeFocused();
   await expect(editor).toHaveValue("");
   const choice = page.getByRole("button", { name: "Sample option" });

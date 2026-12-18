@@ -3278,6 +3278,7 @@ export {
   compute,
   derive,
   emptyColors,
+  generateColorPalettes,
   merge,
   progressBright,
   progressLayout,

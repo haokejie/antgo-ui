@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/haokejie/antgo-ui/icons"
 	"image"
 	"image/color"
 	"image/png"
@@ -148,8 +149,7 @@ func UploadContentScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, 
 	scalar.DefaultFileList = option.Some([]upload.File{photo, locked, noDownload})
 	scalar.OnPreview, scalar.OnDownload = preview, download
 	scalar.ShowUploadListConfig = &upload.ListConfig{
-		Extra: content.Text("本地计算"), PreviewIcon: content.Text("预"),
-		RemoveIcon: upload.ActionIcon{Node: content.Text("删")}, DownloadIcon: upload.ActionIcon{Node: content.Text("下")},
+		Extra:                   content.Text("本地计算"),
 		ShowPreviewIconResolve:  expr.Call("includes", name, expr.Literal("photo")),
 		ShowRemoveIconResolve:   expr.Call("not", expr.Call("equal", name, expr.Literal("locked.txt"))),
 		ShowDownloadIconResolve: expr.Call("not", expr.Call("equal", name, expr.Literal("no-download.txt"))),
@@ -172,21 +172,21 @@ func UploadContentScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, 
 			return content.View(element.New("span", element.Props{ID: role.PhysicalOwner + "-status", Attrs: templ.Attributes{"data-upload-content-status": string(status)}}, antgo.Text("Go："+string(status)))), nil
 		},
 		PreviewIconRender: func(ctx context.Context, _ upload.File) (content.Node, error) {
-			return uploadContentGlyph(ctx, "看")
+			return uploadContentGlyph(ctx, icons.EyeOutlined())
 		},
 		RemoveIconRender: func(ctx context.Context, _ upload.File) (upload.ActionIcon, error) {
-			node, err := uploadContentGlyph(ctx, "删")
+			node, err := uploadContentGlyph(ctx, icons.DeleteOutlined())
 			return upload.ActionIcon{Node: node, OnClick: removeClick}, err
 		},
 		DownloadIconRender: func(ctx context.Context, _ upload.File) (upload.ActionIcon, error) {
-			node, err := uploadContentGlyph(ctx, "下")
+			node, err := uploadContentGlyph(ctx, icons.DownloadOutlined())
 			return upload.ActionIcon{Node: node, OnClick: downloadClick}, err
 		},
 	}
 	slots.IconRender = func(ctx context.Context, data upload.IconRenderInfo) (content.Node, error) {
-		return uploadContentGlyph(ctx, "Go 文件")
+		return uploadContentGlyph(ctx, icons.FileOutlined())
 	}
-	slotsRenderer, err := upload.NewRenderer("/queries/upload-content/slots", slots, upload.RendererConfig{Version: "upload-content-slots-v1"})
+	slotsRenderer, err := upload.NewRenderer("/queries/upload-content/slots", slots, upload.RendererConfig{Version: "upload-content-slots-v2"})
 	if err != nil {
 		return nil, err
 	}
@@ -237,18 +237,18 @@ func UploadContentScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, 
 	}
 	mux.Handle(unmount.Path(), server.EventHandler(unmount))
 	return []Scenario{
-		{ID: "upload-content-scalar", Title: "Scalar 内容与逐文件显示规则", Description: "文字图标与附加说明直接在浏览器显示，不使用 Renderer。photo.svg 显示预览；locked.txt 隐藏删除；no-download.txt 隐藏下载。三个规则读取当前文件元信息。", Content: uploadColumn(uploadPicker(scalar, "选择文件"), resultField("upload-content-scalar-result", feedback, "Scalar 文件动作结果"))},
+		{ID: "upload-content-scalar", Title: "Scalar 内容与逐文件显示规则", Description: "默认图标与附加说明直接在浏览器显示，不使用 Renderer。photo.svg 显示预览；locked.txt 隐藏删除；no-download.txt 隐藏下载。三个规则读取当前文件元信息。", Content: uploadColumn(uploadPicker(scalar, "选择文件"), resultField("upload-content-scalar-result", feedback, "Scalar 文件动作结果"))},
 		{ID: "upload-content-slots", Title: "Go 槽位、上传状态与图标点击", Description: "Extra、文件图标和三个动作图标由显式 Renderer 生成真实 Go 内容。新增文件和状态变化触发内容更新；自定义下载、删除图标的点击回调保留完整文件记录与实际 Button 事件。", Content: uploadColumn(slotsRenderer.Upload(button.New(button.Props{ID: slots.ID + "-choose"}, antgo.Text("新增文件"))), resultField("upload-content-slots-result", feedback, "Go 槽位文件动作结果"), resultField("upload-content-slots-icon-result", iconFeedback, "Go 图标点击结果"))},
 		{ID: "upload-content-item", Title: "ItemRender、真实备注与 Region", Description: "每项保留一次原始 Origin，包括默认列表动作和 Tooltip；下方 Input 与三个按钮是真实 Go 组件。新增文件与同身份 Region 刷新保留绑定备注，卸载时清理内容与上传能力。", Content: uploadColumn(antgo.Region("upload-content-item-region", itemBody("0")), button.New(button.Props{ID: "upload-content-item-refresh", OnClick: refresh.Binding()}, antgo.Text("刷新同身份区域")), button.New(button.Props{ID: "upload-content-item-unmount", OnClick: unmount.Binding()}, antgo.Text("卸载列表")), resultField("upload-content-item-result", feedback, "条目文件动作结果"))},
 	}, nil
 }
 
-func uploadContentGlyph(ctx context.Context, text string) (content.Node, error) {
+func uploadContentGlyph(ctx context.Context, glyph templ.Component) (content.Node, error) {
 	role, ok := upload.ContentRole(ctx)
 	if !ok {
 		return content.Node{}, fmt.Errorf("upload content demo: missing icon role")
 	}
-	return content.View(element.New("span", element.Props{ID: role.PhysicalOwner + "-glyph", Attrs: templ.Attributes{"data-upload-content-glyph": role.Part}}, antgo.Text(text))), nil
+	return content.View(element.New("span", element.Props{ID: role.PhysicalOwner + "-glyph", Attrs: templ.Attributes{"data-upload-content-glyph": role.Part}}, glyph)), nil
 }
 
 const UploadInputExample = `name := expr.Get(expr.Value(), expr.Literal("name"))

@@ -2296,7 +2296,7 @@ const mountSelect: Mount = (root, context) =>
             }
             labelsToFill.push({
               target: view.remove,
-              label: slotValue(c.presentation.remove) ?? "×",
+              label: slotValue(c.presentation.remove),
               role: "selection",
             });
             if (!removeBindings.has(view.remove)) {

@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -64,7 +65,7 @@ func Clear() templ.Component {
 // Demo: character
 func Character() templ.Component {
 	return stack(
-		rate.New(rate.Props{Character: content.View(heartIcon()), AllowHalf: true}),
+		rate.New(rate.Props{Character: content.View(icons.HeartOutlined()), AllowHalf: true}),
 		rate.New(rate.Props{Character: content.Text("A"), AllowHalf: true, Style: semantic.Style{"font-size": "36px"}}),
 		rate.New(rate.Props{Character: content.Text("好"), AllowHalf: true}),
 	)
@@ -72,7 +73,7 @@ func Character() templ.Component {
 
 // Demo: character-function
 func CharacterFunction(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	faces := []templ.Component{frownIcon(), frownIcon(), neutralIcon(), smileIcon(), smileIcon()}
+	faces := []templ.Component{icons.FrownOutlined(), icons.FrownOutlined(), icons.MehOutlined(), icons.SmileOutlined(), icons.SmileOutlined()}
 	numbers, err := rate.NewRenderer(
 		"/queries/rate-numbers",
 		rate.Props{
@@ -100,22 +101,6 @@ func CharacterFunction(mux *http.ServeMux, app *antgo.App) (templ.Component, err
 	mux.Handle(numbers.Path(), app.EventHandler(numbers))
 	mux.Handle(icons.Path(), app.EventHandler(icons))
 	return stack(numbers.Rate(), icons.Rate()), nil
-}
-
-func heartIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.5 12C-2 4 7-1 12 6c5-7 14-2 8.5 6Z"/></svg></span>`)
-}
-
-func smileIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 14q4 5 8 0"/></svg></span>`)
-}
-
-func frownIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 17q4-5 8 0"/></svg></span>`)
-}
-
-func neutralIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 15h8"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

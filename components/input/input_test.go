@@ -153,8 +153,8 @@ func TestProviderClearFallbackCountAndAutoComplete(t *testing.T) {
 		icon  string
 	}{
 		{"inherit", nil, false, ""}, {"false", false, false, ""}, {"true", true, false, ""},
-		{"override-disabled", input.ClearOptions{Disabled: option.Some(false)}, true, "PROVIDER"},
-		{"null-icon", input.ClearOptions{ClearIcon: content.Null(), Disabled: option.Some(false)}, true, "✖"},
+		{"override-disabled", input.ClearOptions{Disabled: option.Some(false)}, true, ">PROVIDER</button>"},
+		{"null-icon", input.ClearOptions{ClearIcon: content.Null(), Disabled: option.Some(false)}, true, `data-icon="close-circle"`},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			s, wire, err := prepare(t, antgo.Options{}, config.Props{Input: &config.InputConfig{AllowClear: config.InputClearOptions{ClearIcon: content.Text("PROVIDER"), Disabled: option.Some(true)}, AutoComplete: option.Some("email")}}, input.New(input.Props{AllowClear: tc.local, ShowCount: true, MaxLength: option.Some(3), DefaultValue: option.Some("A😀B")}))
@@ -164,7 +164,7 @@ func TestProviderClearFallbackCountAndAutoComplete(t *testing.T) {
 			if wire.AllowClear != tc.clear || strings.Contains(s, `data-antgo-part="input-clear-icon"`) != tc.clear || !strings.Contains(s, `autocomplete="email"`) || !strings.Contains(s, `>4 / 3</span>`) {
 				t.Fatal(s)
 			}
-			if tc.icon != "" && !strings.Contains(s, ">"+tc.icon+"</button>") {
+			if tc.icon != "" && !strings.Contains(s, tc.icon) {
 				t.Fatal(s)
 			}
 		})

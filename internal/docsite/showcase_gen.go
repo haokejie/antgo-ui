@@ -30,6 +30,7 @@ import (
 	demofloatbutton "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/float-button"
 	demoform "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/form"
 	demogrid "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/grid"
+	demoicon "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/icon"
 	demoimage "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/image"
 	demoinput "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/input"
 	demoinputnumber "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/input-number"
@@ -301,7 +302,7 @@ var showcaseFactories = map[string]exampleFactory{
 	"empty-demo-basic":                          {render: demoempty.Basic},
 	"empty-demo-simple":                         {render: demoempty.Simple},
 	"empty-demo-customize":                      {render: demoempty.Customize},
-	"empty-demo-config-provider":                {render: demoempty.ConfigProvider},
+	"empty-demo-config-provider":                {withContents: demoempty.ConfigProvider},
 	"empty-demo-style-class":                    {render: demoempty.StyleClass},
 	"empty-demo-description":                    {render: demoempty.Description},
 	"flex-demo-basic":                           {render: demoflex.Basic},
@@ -373,6 +374,11 @@ var showcaseFactories = map[string]exampleFactory{
 	"grid-demo-responsive-more":                 {render: demogrid.ResponsiveMore},
 	"grid-demo-playground":                      {render: demogrid.Playground},
 	"grid-demo-useBreakpoint":                   {render: demogrid.UseBreakpoint},
+	"icon-demo-basic":                           {render: demoicon.Basic},
+	"icon-demo-two-tone":                        {render: demoicon.TwoTone},
+	"icon-demo-custom":                          {render: demoicon.Custom},
+	"icon-demo-iconfont":                        {render: demoicon.Iconfont},
+	"icon-demo-scriptUrl":                       {render: demoicon.Multiple},
 	"image-demo-basic":                          {render: demoimage.Basic},
 	"image-demo-placeholder":                    {render: demoimage.Placeholder},
 	"image-demo-fallback":                       {render: demoimage.Fallback},

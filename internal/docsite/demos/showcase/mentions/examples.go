@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -166,7 +167,7 @@ func AllowClear() templ.Component {
 	value := state.New("mentions-clear-value", "hello world")
 	return column(
 		mentions.New(mentions.Props{Bind: state.Bind(value), AllowClear: true}),
-		mentions.New(mentions.Props{Bind: state.Bind(value), AllowClear: mentions.ClearOptions{ClearIcon: content.View(clearIcon())}}),
+		mentions.New(mentions.Props{Bind: state.Bind(value), AllowClear: mentions.ClearOptions{ClearIcon: content.View(icons.CloseCircleFilled())}}),
 		mentions.New(mentions.Props{Bind: state.Bind(value), AllowClear: true, Rows: option.Some(3)}),
 	)
 }
@@ -207,10 +208,6 @@ func StyleClass() templ.Component {
 			ResolveSemantic: resolve,
 		}),
 	)
-}
-
-func clearIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM8 8l8 8m0-8l-8 8"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

@@ -6,13 +6,15 @@ import (
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/state"
 	"strconv"
 	"time"
 )
 
 // 最后两个按钮共享同一份加载状态。
-func Loading(power, syncIcon templ.Component) templ.Component {
+func Loading() templ.Component {
+	power, syncIcon := icons.PoweroffOutlined(), icons.SyncOutlined(icons.Props{Spin: true})
 	example := func(label string, active state.Ref[bool], click event.Binding[button.Click]) templ.Component {
 		p := button.Props{Type: button.Primary, LoadingWhen: state.Truth(active), OnClick: click}
 		switch label {

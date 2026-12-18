@@ -7,7 +7,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
-	"github.com/haokejie/antgo-ui/internal/icons"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -23,9 +23,9 @@ func ButtonAppearance() []Scenario {
 			button.New(button.Props{ID: "btn77-small", Size: button.Small}, antgo.Text("Small")),
 			button.New(button.Props{ID: "btn77-large", Size: button.Large}, antgo.Text("Large")),
 			button.New(button.Props{ID: "btn77-round", Shape: button.Round}, antgo.Text("Round")),
-			button.New(button.Props{ID: "btn77-circle", Shape: button.Circle, Icon: buttonSearchIcon(), Attrs: templ.Attributes{"aria-label": "圆形搜索"}}),
-			button.New(button.Props{ID: "btn77-icon-only", Icon: buttonSearchIcon(), Attrs: templ.Attributes{"aria-label": "搜索"}}),
-			button.New(button.Props{ID: "btn77-icon-end", Icon: buttonSearchIcon(), IconPlacement: button.End}, antgo.Text("Search")),
+			button.New(button.Props{ID: "btn77-circle", Shape: button.Circle, Icon: icons.SearchOutlined(), Attrs: templ.Attributes{"aria-label": "圆形搜索"}}),
+			button.New(button.Props{ID: "btn77-icon-only", Icon: icons.SearchOutlined(), Attrs: templ.Attributes{"aria-label": "搜索"}}),
+			button.New(button.Props{ID: "btn77-icon-end", Icon: icons.SearchOutlined(), IconPlacement: button.End}, antgo.Text("Search")),
 			button.New(button.Props{ID: "btn77-loading-only", Loading: button.LoadingConfig{Active: true, Delay: 300}, Attrs: templ.Attributes{"aria-label": "加载中"}}),
 			button.New(button.Props{ID: "btn77-block", Block: true, Type: button.Primary}, antgo.Text("Block")),
 		)},
@@ -52,7 +52,7 @@ func ButtonAppearance() []Scenario {
 		case "rtl":
 			settings.Direction = config.RTL
 		}
-		result = append(result, Scenario{ID: "button-theme-" + name, Title: map[string]string{"dark": "暗色主题", "compact": "紧凑主题", "dark-compact": "暗色与紧凑组合", "custom": "自定义主题变量", "rtl": "RTL 配置"}[name], Description: "局部 Provider 使用相同的公开 Button 参数；主题变量按作用域继承。", Wide: true, Content: config.Provider(settings, themePanel("button-appearance-panel-"+name, "Button · "+name, buttonColorMatrix("theme77-"+name, []string{"default", "primary", "danger", "blue"}), button.New(button.Props{ID: "theme77-" + name + "-icon", Icon: buttonSearchIcon(), Attrs: templ.Attributes{"aria-label": "主题图标按钮"}})))})
+		result = append(result, Scenario{ID: "button-theme-" + name, Title: map[string]string{"dark": "暗色主题", "compact": "紧凑主题", "dark-compact": "暗色与紧凑组合", "custom": "自定义主题变量", "rtl": "RTL 配置"}[name], Description: "局部 Provider 使用相同的公开 Button 参数；主题变量按作用域继承。", Wide: true, Content: config.Provider(settings, themePanel("button-appearance-panel-"+name, "Button · "+name, buttonColorMatrix("theme77-"+name, []string{"default", "primary", "danger", "blue"}), button.New(button.Props{ID: "theme77-" + name + "-icon", Icon: icons.SearchOutlined(), Attrs: templ.Attributes{"aria-label": "主题图标按钮"}})))})
 	}
 	return result
 }
@@ -67,7 +67,4 @@ func buttonColorMatrix(prefix string, colors []string) templ.Component {
 		rows = append(rows, element.New("div", element.Props{Class: "button-color-row", Style: semantic.Style{"display": "flex", "flex-wrap": "wrap", "gap": "8px", "align-items": "center", "margin-block": "8px"}}, items...))
 	}
 	return element.New("div", element.Props{Style: semantic.Style{"width": "100%"}}, rows...)
-}
-func buttonSearchIcon() templ.Component {
-	return icons.Builtin("search", templ.Attributes{})
 }

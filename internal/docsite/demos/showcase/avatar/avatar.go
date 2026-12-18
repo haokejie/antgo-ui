@@ -16,25 +16,18 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 )
-
-func userIcon() content.Node {
-	return content.View(templ.Raw(`<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M3 22a9 9 0 0118 0"/></svg>`))
-}
-
-func logo() content.Node {
-	return content.View(templ.Raw(`<svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 0 8 8-2 2-6-6-8 8 8 8 8-8 2-2 2 2-12 12L0 12z"/><circle cx="12" cy="12" r="3"/></svg>`))
-}
 
 // Demo: basic
 func Basic() templ.Component {
 	shapes := func(shape avatar.Shape) templ.Component {
 		var items []templ.Component
 		for _, size := range []any{64, "large", nil, "small", 14} {
-			items = append(items, avatar.New(avatar.Props{Shape: shape, Size: size, Icon: userIcon()}))
+			items = append(items, avatar.New(avatar.Props{Shape: shape, Size: size, Icon: content.View(icons.UserOutlined())}))
 		}
 		return row(items...)
 	}
@@ -46,13 +39,13 @@ const picture = "/static/docs/samples/avatar.svg"
 // Demo: type
 func Type() templ.Component {
 	return row(
-		avatar.New(avatar.Props{Icon: userIcon()}),
+		avatar.New(avatar.Props{Icon: content.View(icons.UserOutlined())}),
 		avatar.New(avatar.Props{Body: content.Text("U")}),
 		avatar.New(avatar.Props{Size: 40, Body: content.Text("USER")}),
 		avatar.New(avatar.Props{Src: content.Text(picture)}),
 		avatar.New(avatar.Props{Src: content.Text(picture), Draggable: option.Some(false), Alt: option.Some("avatar")}),
 		avatar.New(avatar.Props{Style: semantic.Style{"background-color": "#fde3cf", "color": "#f56a00"}, Body: content.Text("U")}),
-		avatar.New(avatar.Props{Style: semantic.Style{"background-color": "#87d068"}, Icon: userIcon()}),
+		avatar.New(avatar.Props{Style: semantic.Style{"background-color": "#87d068"}, Icon: content.View(icons.UserOutlined())}),
 	)
 }
 
@@ -77,7 +70,7 @@ func Dynamic() templ.Component {
 
 // Demo: badge
 func Badge() templ.Component {
-	square := avatar.New(avatar.Props{Shape: avatar.Square, Icon: userIcon()})
+	square := avatar.New(avatar.Props{Shape: avatar.Square, Icon: content.View(icons.UserOutlined())})
 	return flex.New(
 		flex.Props{Gap: 24},
 		badge.New(badge.Props{Count: content.Number(1)}, square),
@@ -98,9 +91,9 @@ func Group() templ.Component {
 			avatar.New(avatar.Props{Body: content.Text("K"), Style: semantic.Style{"background-color": "#f56a00"}}),
 			tooltip.New(
 				tooltip.Props{Title: content.Text("Ant User")},
-				avatar.New(avatar.Props{Icon: userIcon(), Style: semantic.Style{"background-color": "#87d068"}}),
+				avatar.New(avatar.Props{Icon: content.View(icons.UserOutlined()), Style: semantic.Style{"background-color": "#87d068"}}),
 			),
-			avatar.New(avatar.Props{Icon: logo(), Style: semantic.Style{"background-color": "#1677ff"}}),
+			avatar.New(avatar.Props{Icon: content.View(icons.AntDesignOutlined()), Style: semantic.Style{"background-color": "#1677ff"}}),
 		)
 	}
 	limit := avatar.Max{Count: option.Some(2.0), Style: semantic.Style{"color": "#f56a00", "background-color": "#fde3cf"}}
@@ -160,7 +153,7 @@ func MaxCount() templ.Component {
 
 // Demo: responsive
 func Responsive() templ.Component {
-	return avatar.New(avatar.Props{Size: avatar.Responsive{"xs": 24, "sm": 32, "md": 40, "lg": 64, "xl": 80, "xxl": 100}, Icon: logo()})
+	return avatar.New(avatar.Props{Size: avatar.Responsive{"xs": 24, "sm": 32, "md": 40, "lg": 64, "xl": 80, "xxl": 100}, Icon: content.View(icons.AntDesignOutlined())})
 }
 
 func stack(items ...templ.Component) templ.Component {

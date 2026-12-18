@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -125,15 +126,15 @@ func CarouselScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	grouped.Infinite = option.Some(false)
 	grouped.LazyLoad = carousel.LazyOnDemand
 	grouped.Speed = option.Some(120.0)
-	grouped.PrevArrow = content.Text("←")
+	grouped.PrevArrow = content.View(icons.ArrowLeftOutlined())
 	grouped.NextArrow = element.Renderer(func(attrs templ.Attributes, _ templ.Component) templ.Component {
 		attrs["data-navigation"] = "forward"
-		return element.HTML("button")(attrs, antgo.Text("→"))
+		return element.HTML("button")(attrs, icons.ArrowRightOutlined())
 	})
 	grouped.Responsive = []carousel.Breakpoint{{MaxWidth: 520, Unslick: true}, {MaxWidth: 860, Arrows: option.Some(false)}}
 	adaptive := carouselNormalProps("responsive")
 	adaptive.Arrows = false
-	adaptive.PrevArrow, adaptive.NextArrow = content.Text("‹"), content.Text("›")
+	adaptive.PrevArrow, adaptive.NextArrow = content.View(icons.LeftOutlined()), content.View(icons.RightOutlined())
 	adaptive.Slides = carouselNormalSlides(7, 112)
 	adaptive.Rows, adaptive.SlidesPerRow = option.Some(2), option.Some(2)
 	adaptive.Responsive = []carousel.Breakpoint{{MaxWidth: 520, Unslick: true}, {MaxWidth: 960, Arrows: option.Some(true)}}

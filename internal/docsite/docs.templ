@@ -27,6 +27,10 @@ templ docsHead(nonce string, nav siteNav) {
    <script defer src={ "/showcase/" + page.Slug + "/demo.js" } if nonce != "" { nonce={ nonce } }></script>
   }
  }
+ if nav.Route == "/components/icon" {
+  <link rel="stylesheet" href="/static/docs/icons.css"/>
+  <script defer src="/static/docs/icons.js" if nonce != "" { nonce={ nonce } }></script>
+ }
  if nav.Route == "/components/button" {
 		<link rel="stylesheet" href="/static/docs/button.css"/>
 		<script defer src="/static/docs/button.js" if nonce != "" { nonce={ nonce } }></script>
@@ -80,11 +84,11 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 					</div>
 					if d.Package != "" {
 						<div class="package-tools">
-							<button type="button" class="doc-tool" data-copy={ "github.com/haokejie/antgo-ui/components/" + d.Package } title="复制 Go 包路径">
+							<button type="button" class="doc-tool" data-copy={ "github.com/haokejie/antgo-ui/" + d.packagePath() } title="复制 Go 包路径">
 								@siteGlyph("copy")
 								复制包路径
 							</button>
-							<a class="doc-tool" href={ repositoryURL + "/tree/main/components/" + d.Package } target="_blank" rel="noopener noreferrer">
+							<a class="doc-tool" href={ repositoryURL + "/tree/main/" + d.packagePath() } target="_blank" rel="noopener noreferrer">
 								@siteGlyph("github")
 								源码
 							</a>

@@ -614,13 +614,13 @@ test("Showcase Calendar custom header navigates by month and year", async ({ pag
   const month = (await sample.textContent())?.match(/[A-Z][a-z]+ \d{4}/)?.[0];
   if (!month) throw Error("Missing calendar month");
   const move = (name: string) => sample.getByRole("button", { name, exact: true }).click();
-  await move("‹");
+  await move("上个月");
   await expect(sample).not.toContainText(month);
-  await move("›");
+  await move("下个月");
   await expect(sample).toContainText(month);
   await move("Year");
   await expect(sample.locator(".ant-picker-month-panel")).toBeVisible();
-  await move("›");
+  await move("下个月");
   await expect(sample).toContainText(month.replace(/\d{4}/, (year) => String(Number(year) + 1)));
   await healthy();
 });

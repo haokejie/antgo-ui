@@ -252,8 +252,8 @@ test("dynamic Progress animates both existing tracks on increase and decrease", 
 }) => {
   const errors = await openProgressExamples(page);
   const demo = page.locator("#progress-demo-dynamic .demo-stage");
-  const less = demo.getByRole("button", { name: "−", exact: true });
-  const more = demo.getByRole("button", { name: "+", exact: true });
+  const less = demo.getByRole("button", { name: "减少进度", exact: true });
+  const more = demo.getByRole("button", { name: "增加进度", exact: true });
   const bars = demo.getByRole("progressbar");
   await expect(bars).toHaveCount(2);
   await expect(less).toBeDisabled();

@@ -91,11 +91,8 @@ func normalizeClear(local, provider any, legacy, providerIcon content.Node, labe
 	if legacy.IsSet() && (own == nil || !own.ClearIcon.IsSet()) {
 		out.icon = legacy
 	}
-	if !out.icon.IsSet() {
-		out.icon = content.View(icons.Builtin("close-circle", nil))
-	}
 	if !out.icon.Renderable() {
-		out.icon = content.Text("×")
+		out.icon = content.View(icons.Builtin("close-circle", nil))
 	}
 	return out, out.icon.Validate()
 }
@@ -370,11 +367,8 @@ func defaultPresentation(ctx context.Context, prefix, suffix, loading, search, r
 	if !search.IsSet() {
 		search = content.View(icons.Builtin("search", templ.Attributes{"aria-hidden": "true"}))
 	}
-	if !remove.IsSet() {
+	if !remove.IsSet() || remove.Kind() == "null" {
 		remove = content.View(icons.Builtin("close", nil))
-	}
-	if remove.Kind() == "null" {
-		remove = content.Text("×")
 	}
 	if !selected.IsSet() {
 		selected = content.Null()

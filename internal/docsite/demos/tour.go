@@ -114,7 +114,7 @@ func TourScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	}
 	custom.ClassNames = semantic.ClassNames{"title": "tour-demo-title"}
 	custom.Styles = semantic.Styles{"section": {"border": "1px solid #91caff"}}
-	customContent := config.Provider(config.Props{ID: "tour-normal-provider", Direction: config.RTL, Tour: &config.TourConfig{Config: semantic.Config{Class: "tour-demo-provider", ClassNames: semantic.ClassNames{"section": "tour-demo-section"}, Styles: semantic.Styles{"section": {"border-radius": "12px"}}}, CloseIcon: content.Text("×")}}, tourNormalColumn(openButton(custom.ID, "编辑引导备注", customOpen), button.New(button.Props{ID: "tour-normal-set-current", OnClick: event.Do[button.Click](state.Set(current, 1))}, antgo.Text("将当前步骤设为第 2 步")), tourNormalTargets(custom.ID), tour.New(custom)))
+	customContent := config.Provider(config.Props{ID: "tour-normal-provider", Direction: config.RTL, Tour: &config.TourConfig{Config: semantic.Config{Class: "tour-demo-provider", ClassNames: semantic.ClassNames{"section": "tour-demo-section"}, Styles: semantic.Styles{"section": {"border-radius": "12px"}}}, CloseIcon: providerIcon("close")}}, tourNormalColumn(openButton(custom.ID, "编辑引导备注", customOpen), button.New(button.Props{ID: "tour-normal-set-current", OnClick: event.Do[button.Click](state.Set(current, 1))}, antgo.Text("将当前步骤设为第 2 步")), tourNormalTargets(custom.ID), tour.New(custom)))
 
 	region, regionOpen := makeProps("region")
 	region.Steps = region.Steps[:1]

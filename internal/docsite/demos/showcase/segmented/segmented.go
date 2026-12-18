@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -23,7 +24,7 @@ func periods() []segmented.Option[string] {
 }
 
 func views() []segmented.Option[string] {
-	return []segmented.Option[string]{{Value: "List", Icon: content.Text("☷")}, {Value: "Kanban", Icon: content.Text("⊞")}}
+	return []segmented.Option[string]{{Value: "List", Icon: content.View(icons.BarsOutlined())}, {Value: "Kanban", Icon: content.View(icons.AppstoreOutlined())}}
 }
 
 // Demo: basic
@@ -50,7 +51,7 @@ func Shape() templ.Component {
 			Size:    config.Size(size),
 			Shape:   segmented.Round,
 			Bind:    state.Bind(selected),
-			Options: []segmented.Option[string]{{Value: "light", Icon: content.Text("☀")}, {Value: "dark", Icon: content.Text("☾")}},
+			Options: []segmented.Option[string]{{Value: "light", Icon: content.View(icons.SunOutlined())}, {Value: "dark", Icon: content.View(icons.MoonOutlined())}},
 		})
 	}
 	size := state.New(id, "medium")
@@ -89,7 +90,7 @@ func Custom() templ.Component {
 	for i, p := range []avatar.Props{
 		{Src: content.Text("/static/docs/samples/avatar.svg")},
 		{Style: semantic.Style{"background-color": "#f56a00"}, Body: content.Text("K")},
-		{Style: semantic.Style{"background-color": "#87d068"}, Icon: content.Text("♙")},
+		{Style: semantic.Style{"background-color": "#87d068"}, Icon: content.View(icons.UserOutlined())},
 	} {
 		id := strconv.Itoa(i + 1)
 		users = append(
@@ -154,9 +155,9 @@ func WithName() templ.Component {
 // Demo: style-class
 func StyleClass() templ.Component {
 	options := []segmented.Option[string]{
-		{Value: "boost", Label: content.Text("Boost"), Icon: content.Text("↗")},
-		{Value: "stream", Label: content.Text("Stream"), Icon: content.Text("ϟ")},
-		{Value: "cloud", Label: content.Text("Cloud"), Icon: content.Text("☁")},
+		{Value: "boost", Label: content.Text("Boost"), Icon: content.View(icons.RocketOutlined())},
+		{Value: "stream", Label: content.Text("Stream"), Icon: content.View(icons.ThunderboltOutlined())},
+		{Value: "cloud", Label: content.Text("Cloud"), Icon: content.View(icons.CloudOutlined())},
 	}
 	resolve := func(info semantic.Info) semantic.Slots {
 		if info.Props.(segmented.Props[string]).Orientation == segmented.Vertical {

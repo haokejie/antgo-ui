@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -22,7 +23,7 @@ import (
 )
 
 func link(label string, p dropdown.Props) templ.Component {
-	p.Child = content.Text(label + " ⌄")
+	p.Child = content.View(antgo.Group(antgo.Text(label+" "), icons.DownOutlined()))
 	p.RenderTrigger = dropdown.ButtonTrigger(button.Props{Type: button.Link})
 	return dropdown.New(p)
 }
@@ -47,7 +48,7 @@ func Basic() templ.Component {
 					element.Props{Attrs: templ.Attributes{"target": "_blank", "rel": "noopener noreferrer", "href": "https://www.aliyun.com"}},
 					antgo.Text("2nd menu item (disabled)"),
 				)),
-				Icon:     content.Text("☺"),
+				Icon:     content.View(icons.SmileOutlined()),
 				Disabled: true,
 			},
 			{
@@ -76,7 +77,7 @@ func Extra() templ.Component {
 			{
 				Key:   key.String("4"),
 				Label: content.Text("Settings"),
-				Icon:  content.Text("⚙"),
+				Icon:  content.View(icons.SettingOutlined()),
 				Extra: content.Text("⌘S"),
 			},
 		}}},
@@ -343,13 +344,13 @@ func CustomDropdown() templ.Component {
 func DropdownButton() templ.Component {
 	list := &menu.Props{
 		Items: []menu.Item{
-			{Label: content.Text("1st menu item"), Key: key.String("1"), Icon: content.Text("♙")},
-			{Label: content.Text("2nd menu item"), Key: key.String("2"), Icon: content.Text("♙")},
-			{Label: content.Text("3rd menu item"), Key: key.String("3"), Icon: content.Text("♙"), Danger: true},
+			{Label: content.Text("1st menu item"), Key: key.String("1"), Icon: content.View(icons.UserOutlined())},
+			{Label: content.Text("2nd menu item"), Key: key.String("2"), Icon: content.View(icons.UserOutlined())},
+			{Label: content.Text("3rd menu item"), Key: key.String("3"), Icon: content.View(icons.UserOutlined()), Danger: true},
 			{
 				Label:    content.Text("4rd menu item"),
 				Key:      key.String("4"),
-				Icon:     content.Text("♙"),
+				Icon:     content.View(icons.UserOutlined()),
 				Danger:   true,
 				Disabled: true,
 			},
@@ -369,7 +370,7 @@ func DropdownButton() templ.Component {
 				dropdown.New(dropdown.Props{
 					Menu:          list,
 					RenderTrigger: dropdown.ButtonTrigger(trigger),
-					Child:         content.Text("•••"),
+					Child:         content.View(icons.EllipsisOutlined()),
 					Disabled:      p.Disabled,
 				}),
 			),
@@ -391,7 +392,7 @@ func Loading() templ.Component {
 		if i == 3 {
 			p.Type = button.Default
 		}
-		trigger := dropdown.New(dropdown.Props{Menu: list, RenderTrigger: dropdown.ButtonTrigger(p), Child: content.Text("•••")})
+		trigger := dropdown.New(dropdown.Props{Menu: list, RenderTrigger: dropdown.ButtonTrigger(p), Child: content.View(icons.EllipsisOutlined())})
 		if i < 2 {
 			p.Loading.Active = true
 		} else {
@@ -477,9 +478,9 @@ func Selection() templ.Component {
 func StyleClass() templ.Component {
 	list := &menu.Props{Items: []menu.Item{
 		{Key: key.String("1"), Label: content.Text("Profile")},
-		{Key: key.String("2"), Label: content.Text("Settings"), Icon: content.Text("⚙")},
+		{Key: key.String("2"), Label: content.Text("Settings"), Icon: content.View(icons.SettingOutlined())},
 		{Type: "divider"},
-		{Key: key.String("3"), Label: content.Text("Logout"), Icon: content.Text("◇"), Danger: true},
+		{Key: key.String("3"), Label: content.Text("Logout"), Icon: content.View(icons.LogoutOutlined()), Danger: true},
 	}}
 	return flex.New(
 		flex.Props{Orientation: flex.Vertical, Align: "start", Gap: "large"},
@@ -487,7 +488,7 @@ func StyleClass() templ.Component {
 			Placement:     "bottomLeft",
 			Menu:          list,
 			RenderTrigger: dropdown.ButtonTrigger(button.Props{}),
-			Child:         content.Text("Object Style ⌄"),
+			Child:         content.View(antgo.Group(antgo.Text("Object Style "), icons.DownOutlined())),
 			Styles:        semantic.Styles{"root": {"border": "1px solid #ccc", "padding": "8px"}},
 		}),
 		dropdown.New(dropdown.Props{
@@ -495,7 +496,7 @@ func StyleClass() templ.Component {
 			Menu:          list,
 			Trigger:       []dropdown.Trigger{dropdown.Click},
 			RenderTrigger: dropdown.ButtonTrigger(button.Props{Type: button.Primary}),
-			Child:         content.Text("Function Style ⌄"),
+			Child:         content.View(antgo.Group(antgo.Text("Function Style "), icons.DownOutlined())),
 			ResolveSemantic: func(info semantic.Info) semantic.Slots {
 				return semantic.Slots{Styles: semantic.Styles{"root": {"border": "1px solid #1890ff", "border-radius": "8px"}}}
 			},

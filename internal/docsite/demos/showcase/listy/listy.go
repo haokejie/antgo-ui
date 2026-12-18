@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/value"
@@ -185,7 +186,7 @@ func DragSorting() templ.Component {
 				Style: semantic.Style{"cursor": "move"},
 				Attrs: templ.Attributes{"draggable": "true"},
 			},
-			antgo.Text("☰  "+r.Label),
+			icons.HolderOutlined(), antgo.Text(" "+r.Label),
 		)), nil
 	}
 	return listy.New(p)

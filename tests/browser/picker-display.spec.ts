@@ -32,8 +32,12 @@ test("DatePicker shows selectable week numbers, custom navigation and persistent
     next = panel.locator('[data-antgo-datepicker-header="next"]');
   await expect(prev).toHaveText("前月");
   await expect(next).toHaveText("后月");
-  await expect(panel.locator('[data-antgo-datepicker-header="superPrev"]')).toHaveText("«");
-  await expect(panel.locator('[data-antgo-datepicker-header="superNext"]')).toHaveText("»");
+  await expect(
+    panel.locator('[data-antgo-datepicker-header="superPrev"] svg[data-icon="double-left"]'),
+  ).toHaveCount(1);
+  await expect(
+    panel.locator('[data-antgo-datepicker-header="superNext"] svg[data-icon="double-right"]'),
+  ).toHaveCount(1);
   await next.click();
   await expect(panel.locator('td[title="2026-12-15"]')).toBeVisible();
   await prev.click();
@@ -68,7 +72,9 @@ test("DatePicker range and multiple keep the week column independent of input pr
   await start.click();
   await expect(panel.locator(".ant-picker-cell-week")).toHaveCount(12);
   await expect(panel.locator("thead th")).toHaveCount(16);
-  await expect(panel.locator('[data-antgo-datepicker-header="next"]')).toHaveText(["›", "›"]);
+  await expect(
+    panel.locator('[data-antgo-datepicker-header="next"] svg[data-icon="right"]'),
+  ).toHaveCount(2);
   const date = panel.locator('td[title="2026-11-17"]').first();
   await date.hover();
   await expect(start).toHaveValue("");

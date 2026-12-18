@@ -221,11 +221,15 @@ test.describe("Upload content desktop", () => {
       locked = row(page, id, "locked.txt"),
       noDownload = row(page, id, "no-download.txt");
     await expect(locked.locator(".ant-upload-list-item-extra")).toHaveText("本地计算");
-    await expect(photo.locator(".ant-upload-list-item-actions a")).toHaveText("预");
+    await expect(photo.locator('.ant-upload-list-item-actions a svg[data-icon="eye"]')).toHaveCount(
+      1,
+    );
     await expect(locked.locator(".ant-upload-list-item-actions a")).toHaveCount(0);
     await expect(locked.locator("[data-antgo-upload-control=remove]")).toHaveCount(0);
     await expect(noDownload.locator("[data-antgo-upload-control=download]")).toHaveCount(0);
-    await expect(photo.locator("[data-antgo-upload-control=download]")).toHaveText("下");
+    await expect(
+      photo.locator('[data-antgo-upload-control=download] svg[data-icon="download"]'),
+    ).toHaveCount(1);
     await photo.hover();
     await photo.locator(".ant-upload-list-item-actions a").click();
     expect(await feedback(page, "Scalar 文件动作结果", "preview")).toMatchObject({
@@ -272,7 +276,9 @@ test.describe("Upload content desktop", () => {
       await expect(selected.locator("[data-upload-content-status=uploading]")).toHaveText(
         "Go：uploading",
       );
-      await expect(selected.locator("[data-upload-content-glyph=icon]")).toHaveText("Go 文件");
+      await expect(
+        selected.locator('[data-upload-content-glyph=icon] svg[data-icon="file"]'),
+      ).toHaveCount(1);
       release();
       await done(page, id, ["photo.svg", file.name]);
       await expect(selected.locator("[data-upload-content-status=done]")).toHaveText("Go：done");

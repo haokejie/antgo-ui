@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -310,16 +311,16 @@ func CircleSteps() templ.Component {
 // Demo: dynamic
 func Dynamic() templ.Component {
 	percent := state.New("progress-dynamic-percent", 0.0)
-	adjust := func(label string, delta, limit float64) templ.Component {
+	adjust := func(icon templ.Component, label string, delta, limit float64) templ.Component {
 		return button.New(button.Props{
-			DisabledWhen: state.Is(percent, limit),
-			OnClick:      event.Do[button.Click](state.Update(percent, expr.Call("add", expr.Value(), expr.Literal(delta)))),
-		}, antgo.Text(label))
+			Icon: icon, Attrs: templ.Attributes{"aria-label": label}, DisabledWhen: state.Is(percent, limit),
+			OnClick: event.Do[button.Click](state.Update(percent, expr.Call("add", expr.Value(), expr.Literal(delta)))),
+		})
 	}
 	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "small", Align: "start"},
 		progress.New(progress.Props{Bind: state.Bind(percent)}),
 		progress.New(progress.Props{Type: progress.Circle, Bind: state.Bind(percent)}),
-		space.Compact(space.CompactProps{}, adjust("−", -10, 0), adjust("+", 10, 100)),
+		space.Compact(space.CompactProps{}, adjust(icons.MinusOutlined(), "减少进度", -10, 0), adjust(icons.PlusOutlined(), "增加进度", 10, 100)),
 	)
 }
 

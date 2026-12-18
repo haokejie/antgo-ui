@@ -9,10 +9,12 @@ import (
 	"github.com/haokejie/antgo-ui/components/menu"
 	"github.com/haokejie/antgo-ui/components/space"
 	"github.com/haokejie/antgo-ui/content"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 )
 
-func Multiple(ellipsis templ.Component) templ.Component {
+func Multiple() templ.Component {
+	ellipsis := icons.EllipsisOutlined()
 	items := []menu.Item{
 		{Key: key.String("1"), Label: content.Text("1st item")},
 		{Key: key.String("2"), Label: content.Text("2nd item")},

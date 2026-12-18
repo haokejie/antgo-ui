@@ -26,9 +26,9 @@ test("Slick groups rows, displays custom arrows, loads each row and navigates a 
   );
   expect(positions[0]?.y).toBe(positions[1]?.y);
   expect(positions[2]?.y).toBeGreaterThan(positions[0]?.y ?? Infinity);
-  await expect(previous).toHaveText("←");
+  await expect(previous.locator('svg[data-icon="arrow-left"]')).toHaveCount(1);
   await expect(previous).toHaveAttribute("aria-disabled", "true");
-  await expect(next).toHaveText("→");
+  await expect(next.locator('svg[data-icon="arrow-right"]')).toHaveCount(1);
   await expect(next).toHaveAttribute("data-navigation", "forward");
   await expect(next).toHaveAttribute("aria-label", /.+/);
   await next.click();
@@ -58,7 +58,7 @@ test("Unslick removes the track, clones, dots and arrows, then restores the inpu
   await expect(other.locator(".slick-cloned")).toHaveCount(2);
   await expect(other.locator(".slick-next")).toHaveCount(0);
   await page.setViewportSize({ width: 750, height: 970 });
-  await expect(other.locator(".slick-next")).toHaveText("›");
+  await expect(other.locator('.slick-next svg[data-icon="right"]')).toHaveCount(1);
   await expect(main.locator(".slick-next")).toHaveCount(0);
   for (const width of [390, 520]) {
     await page.setViewportSize({ width, height: 840 });
@@ -83,7 +83,7 @@ test("Unslick removes the track, clones, dots and arrows, then restores the inpu
     await expect(input).toBeVisible();
     await expect(main.locator('[data-antgo-carousel-child="0"]')).toHaveCSS("margin-bottom", "8px");
     await page.setViewportSize({ width: 1300, height: 970 });
-    await expect(main.locator(".slick-next")).toHaveText("→");
+    await expect(main.locator('.slick-next svg[data-icon="arrow-right"]')).toHaveCount(1);
     await expect(current).toHaveAttribute("data-index", "1");
     await expect(other.locator(".slick-cloned")).toHaveCount(2);
   }
@@ -101,7 +101,7 @@ test("A narrow initial viewport starts with the plain original children, then at
   const root = page.locator("#carousel-normal-responsive");
   await expect(root.locator(".regular.slider > div")).toHaveCount(7);
   await page.setViewportSize({ width: 820, height: 950 });
-  await expect(root.locator(".slick-next")).toHaveText("›");
+  await expect(root.locator('.slick-next svg[data-icon="right"]')).toHaveCount(1);
   await root.locator(".slick-next").click();
   await expect(root.locator(".slick-current:not(.slick-cloned)")).toHaveAttribute(
     "data-index",

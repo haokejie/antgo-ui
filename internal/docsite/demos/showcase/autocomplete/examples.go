@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -67,7 +68,7 @@ func CertainCategory() templ.Component {
 	item := func(name string, count int) autocomplete.Option {
 		return autocomplete.Option{
 			Value: name,
-			Label: content.View(flex.New(flex.Props{Justify: "space-between"}, antgo.Text(name), row(userIcon(), antgo.Text(strconv.Itoa(count))))),
+			Label: content.View(flex.New(flex.Props{Justify: "space-between"}, antgo.Text(name), row(icons.UserOutlined(), antgo.Text(strconv.Itoa(count))))),
 		}
 	}
 	groups := []autocomplete.Option{
@@ -89,7 +90,7 @@ func CertainCategory() templ.Component {
 			PrepareContent:        true,
 			Virtual:               option.Some(false),
 		},
-		input.New(input.Props{Placeholder: "input here", Size: "large", Suffix: content.View(searchIcon())}),
+		input.New(input.Props{Placeholder: "input here", Size: "large", Suffix: content.View(icons.SearchOutlined())}),
 	)
 }
 
@@ -101,7 +102,7 @@ func UncertainCategory() templ.Component {
 		"value": category, "label": expr.Call("concat", text, expr.Literal(" in "), category, expr.Literal(" · "), expr.Item(), expr.Literal(" results")),
 	}))
 	return autocomplete.New(autocomplete.Props[string]{Style: width("300px"), PopupMatchSelectWidth: 500, OptionsExpr: expr.If(expr.Boolean(text), suggestions, expr.Array())},
-		input.New(input.Props{Placeholder: "input here", Size: "large", Suffix: content.View(searchIcon())}))
+		input.New(input.Props{Placeholder: "input here", Size: "large", Suffix: content.View(icons.SearchOutlined())}))
 }
 
 // Demo: status
@@ -125,7 +126,7 @@ func AllowClear() templ.Component {
 		autocomplete.Props[string]{Placeholder: "UnClearable", AllowClear: false},
 		autocomplete.Props[string]{
 			Placeholder: "Customized clear icon",
-			AllowClear:  autocomplete.ClearOptions{ClearIcon: content.View(clearIcon())},
+			AllowClear:  autocomplete.ClearOptions{ClearIcon: content.View(icons.CloseCircleFilled())},
 		},
 	)
 }
@@ -153,18 +154,6 @@ func StyleClass() templ.Component {
 			Style:           width("260px"),
 			ResolveSemantic: resolve,
 		}))
-}
-
-func userIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 21a8.5 8.5 0 0 0-17 0M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg></span>`)
-}
-
-func searchIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15"/></svg></span>`)
-}
-
-func clearIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM8 8l8 8m0-8l-8 8"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

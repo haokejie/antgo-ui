@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -167,9 +168,9 @@ func Actions() templ.Component {
 	p := props("actions")
 	p.RenderAction = func(info transfer.ActionInfo) content.Node {
 		if info.Direction == transfer.Right {
-			return info.Render(button.Props{Type: button.Primary}, antgo.Text("Add →"))
+			return info.Render(button.Props{Type: button.Primary, Icon: icons.RightOutlined(), IconPlacement: button.End}, antgo.Text("Add"))
 		}
-		return info.Render(button.Props{}, antgo.Text("← Remove"))
+		return info.Render(button.Props{Icon: icons.LeftOutlined()}, antgo.Text("Remove"))
 	}
 	return viewport(transfer.New(p))
 }

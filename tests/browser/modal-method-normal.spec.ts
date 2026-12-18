@@ -232,7 +232,9 @@ for (const width of [1440, 390]) {
         1,
       );
       await expect(local).toHaveClass(/sample-modal-confirm-rtl/);
-      await expect(local.locator(".sample-modal-confirm-body")).toContainText("◆");
+      await expect(
+        local.locator('.sample-modal-confirm-body svg[data-icon="warning"]'),
+      ).toHaveCount(1);
       await expect(local.locator(".modal-method-normal-body")).toHaveCSS(
         "color",
         "rgb(9, 88, 217)",

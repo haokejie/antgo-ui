@@ -583,7 +583,9 @@ test("Showcase Badge toggles counts in place and animates hidden indicators", as
     .poll(() => motion.evaluate((state) => state.leaving && state.node.isConnected))
     .toBe(true);
   await expect(badges).toHaveText(["0", "", "", ""]);
+  await expect(badges.nth(2).locator('svg[data-icon="clock-circle"]')).toBeHidden();
   await toggle.click();
-  await expect(badges).toHaveText(["11", "25", "◷", "99+"]);
+  await expect(badges).toHaveText(["11", "25", "", "99+"]);
+  await expect(badges.nth(2).locator('svg[data-icon="clock-circle"]')).toBeVisible();
   await healthy();
 });

@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -29,7 +30,7 @@ func Basic() templ.Component {
 // Demo: size
 func Size() templ.Component {
 	field := func(size string, placeholder string) templ.Component {
-		return input.New(input.Props{Size: size, Placeholder: placeholder, Prefix: content.View(userIcon())})
+		return input.New(input.Props{Size: size, Placeholder: placeholder, Prefix: content.View(icons.UserOutlined())})
 	}
 	return column(field("large", "large size"), field("", "default size"), field("small", "small size"))
 }
@@ -76,7 +77,7 @@ func CompactStyle() templ.Component {
 		),
 		space.Compact(
 			space.CompactProps{Size: config.Large},
-			space.Addon(space.AddonProps{}, searchIcon()),
+			space.Addon(space.AddonProps{}, icons.SearchOutlined()),
 			input.New(input.Props{Placeholder: "large size"}),
 			input.New(input.Props{Placeholder: "another input"}),
 		))
@@ -97,7 +98,7 @@ func SearchInput() templ.Component {
 		space.Compact(space.CompactProps{}, space.Addon(space.AddonProps{}, antgo.Text("https://")), search(true, nil, "", empty)),
 		search(false, true, "", empty),
 		search(true, content.Text("Search"), "large", empty),
-		search(false, content.Text("Search"), "large", content.View(micIcon())),
+		search(false, content.Text("Search"), "large", content.View(icons.AudioOutlined())),
 	)
 }
 
@@ -173,12 +174,12 @@ func Tooltip() templ.Component {
 
 // Demo: presuffix
 func Presuffix() templ.Component {
-	info := tooltip.New(tooltip.Props{Title: content.Text("Extra information")}, element.New("span", element.Props{}, infoIcon()))
+	info := tooltip.New(tooltip.Props{Title: content.Text("Extra information")}, element.New("span", element.Props{}, icons.InfoCircleOutlined()))
 	return column(
-		input.New(input.Props{Placeholder: "Enter your username", Prefix: content.View(userIcon()), Suffix: info}),
+		input.New(input.Props{Placeholder: "Enter your username", Prefix: content.View(icons.UserOutlined()), Suffix: info}),
 		input.New(input.Props{Prefix: content.Text("￥"), Suffix: content.Text("RMB")}),
 		input.New(input.Props{Prefix: content.Text("￥"), Suffix: content.Text("RMB"), Disabled: option.Some(true)}),
-		input.Password(input.PasswordProps{Props: input.Props{Placeholder: "input password support suffix", Suffix: content.View(lockIcon())}}),
+		input.Password(input.PasswordProps{Props: input.Props{Placeholder: "input password support suffix", Suffix: content.View(icons.LockOutlined())}}),
 	)
 }
 
@@ -189,9 +190,9 @@ func PasswordInput() templ.Component {
 	return column(input.Password(input.PasswordProps{Props: base}),
 		input.Password(input.PasswordProps{Props: base, IconRender: func(show bool) content.Node {
 			if show {
-				return content.View(eyeIcon())
+				return content.View(icons.EyeOutlined())
 			}
-			return content.View(invisibleIcon())
+			return content.View(icons.EyeInvisibleOutlined())
 		}}),
 		flex.New(flex.Props{Class: "input-demo-visibility", Gap: "small", Align: "center"},
 			input.Password(input.PasswordProps{Props: base, VisibilityToggle: input.VisibilityToggle{Bind: state.Bind(visible)}}),
@@ -244,8 +245,8 @@ func Status() templ.Component {
 	return column(
 		input.New(input.Props{Status: "error", Placeholder: "Error"}),
 		input.New(input.Props{Status: "warning", Placeholder: "Warning"}),
-		input.New(input.Props{Status: "error", Prefix: content.View(clockIcon()), Placeholder: "Error with prefix"}),
-		input.New(input.Props{Status: "warning", Prefix: content.View(clockIcon()), Placeholder: "Warning with prefix"}),
+		input.New(input.Props{Status: "error", Prefix: content.View(icons.ClockCircleOutlined()), Placeholder: "Error with prefix"}),
+		input.New(input.Props{Status: "warning", Prefix: content.View(icons.ClockCircleOutlined()), Placeholder: "Warning with prefix"}),
 	)
 }
 
@@ -282,38 +283,6 @@ func StyleClass() templ.Component {
 		input.Password(input.PasswordProps{Props: input.Props{DefaultValue: option.Some("Password"), Styles: semantic.Styles{"input": {"color": "#4DA8DA"}}}}),
 		input.OTP(input.OTPProps{Size: "medium", Length: option.Some(6.0), Separator: content.Text("*")}),
 		input.Search(input.SearchProps{Props: input.Props{Placeholder: "Search", Size: "large"}, ButtonStyle: semantic.Style{"color": "#4DA8DA"}}))
-}
-
-func userIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 21a8.5 8.5 0 0 0-17 0M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg></span>`)
-}
-
-func searchIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15"/></svg></span>`)
-}
-
-func infoIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 7v.6M12 11v6"/></svg></span>`)
-}
-
-func clockIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 6v6l4 3"/></svg></span>`)
-}
-
-func lockIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></span>`)
-}
-
-func eyeIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12-4 22 12 12 28 2 12ZM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg></span>`)
-}
-
-func invisibleIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M8 5a12 12 0 0 1 14 7l-3 4M16 19a12 12 0 0 1-14-7l3-4M9 9a4 4 0 0 0 6 6"/></svg></span>`)
-}
-
-func micIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5a3.5 3.5 0 1 1 7 0v5a3.5 3.5 0 0 1-7 0ZM5 10a7 7 0 0 0 14 0M12 17v5"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

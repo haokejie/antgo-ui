@@ -80,6 +80,8 @@ func documentation(nav siteNav) documentNav {
 	if nav.Section == "组件" && d.Category != "" {
 		d.Package = strings.ToLower(d.Current.Name())
 		switch d.Package {
+		case "icon":
+			d.Package = "icons"
 		case "select":
 			d.Package = "selectbox"
 		case "switch":
@@ -98,6 +100,13 @@ func documentation(nav siteNav) documentNav {
 		}
 	}
 	return d
+}
+
+func (d documentNav) packagePath() string {
+	if d.Package == "icons" {
+		return d.Package
+	}
+	return "components/" + d.Package
 }
 
 func (d documentNav) exampleURL(id string) string {

@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -100,10 +101,10 @@ func Panel() templ.Component {
 // Demo: icon
 func Icon() templ.Component {
 	return steps.New(steps.Props{Items: []steps.Item{
-		{Title: content.Text("Login"), Status: "finish", Icon: content.Text("♙")},
-		{Title: content.Text("Verification"), Status: "finish", Icon: content.Text("▤")},
-		{Title: content.Text("Pay"), Status: "process", Icon: content.Text("◴")},
-		{Title: content.Text("Done"), Status: "wait", Icon: content.Text("☺")},
+		{Title: content.Text("Login"), Status: "finish", Icon: content.View(icons.UserOutlined())},
+		{Title: content.Text("Verification"), Status: "finish", Icon: content.View(icons.SolutionOutlined())},
+		{Title: content.Text("Pay"), Status: "process", Icon: content.View(icons.LoadingOutlined())},
+		{Title: content.Text("Done"), Status: "wait", Icon: content.View(icons.SmileOutlined())},
 	}})
 }
 
@@ -128,9 +129,9 @@ func MaxCount() templ.Component {
 			atEnd = append(atEnd, state.All(state.Is(count, float64(i+1)), state.Is(current, float64(i))))
 		}
 	}
-	arrow := func(label, glyph string, offset float64, disabled state.Condition) templ.Component {
+	arrow := func(label string, glyph templ.Component, offset float64, disabled state.Condition) templ.Component {
 		move := state.Update(current, expr.Call("add", expr.Value(), expr.Literal(offset)))
-		return button.New(button.Props{DisabledWhen: disabled, OnClick: event.Do[button.Click](move), Attrs: templ.Attributes{"aria-label": label}}, antgo.Text(glyph))
+		return button.New(button.Props{DisabledWhen: disabled, OnClick: event.Do[button.Click](move), Attrs: templ.Attributes{"aria-label": label}}, glyph)
 	}
 	value := expr.Get(expr.Values(), expr.Literal("value"))
 	valid := expr.Call("includes", expr.Literal([]int{3, 4, 5, 6, 7}), value)
@@ -140,9 +141,9 @@ func MaxCount() templ.Component {
 		typography.Title(typography.TitleProps{Level: option.Some(5.0)}, antgo.Text("Number of Steps")),
 		steps.New(steps.Props{ID: "steps-count", Bind: state.Bind(current), BindItemCount: state.Bind(count), MaxCount: option.Some(5.0), Items: items}),
 		flex.New(flex.Props{Align: "center", Justify: "center", Gap: "small"},
-			arrow("Previous", "‹", -1, state.Is(current, 0.0)),
+			arrow("Previous", icons.LeftOutlined(), -1, state.Is(current, 0.0)),
 			inputnumber.New(inputnumber.Props[*float64]{Attrs: templ.Attributes{"aria-label": "Number of Steps"}, Min: 3, Max: 7, Mode: "spinner", Precision: option.Some(0.0), DefaultValue: option.Some(new(7.0)), OnChange: change, Style: semantic.Style{"width": "120px"}}),
-			arrow("Next", "›", 1, state.Any(atEnd...))))
+			arrow("Next", icons.RightOutlined(), 1, state.Any(atEnd...))))
 }
 
 // Demo: progress-dot

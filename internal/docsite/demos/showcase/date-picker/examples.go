@@ -17,6 +17,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -429,14 +430,10 @@ func Placement() templ.Component {
 // Demo: suffix
 func Suffix() templ.Component {
 	return stack(
-		datepicker.New(datepicker.Props{Suffix: content.View(smileIcon())}),
-		datepicker.New(datepicker.Props{Prefix: content.View(smileIcon())}),
-		datepicker.Range(datepicker.RangeProps{Prefix: content.View(smileIcon())}),
+		datepicker.New(datepicker.Props{Suffix: content.View(icons.SmileOutlined())}),
+		datepicker.New(datepicker.Props{Prefix: content.View(icons.SmileOutlined())}),
+		datepicker.Range(datepicker.RangeProps{Prefix: content.View(icons.SmileOutlined())}),
 	)
-}
-
-func smileIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M8.5 9v.6m7-.6v.6M8 14q4 5 8 0"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

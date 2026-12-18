@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/state"
 	"io"
@@ -31,14 +32,14 @@ func RateScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 			if err != nil {
 				return content.View(templ.ComponentFunc(func(context.Context, io.Writer) error { return err }))
 			}
-			symbol := "♡"
+			symbol := icons.HeartOutlined()
 			if float64(info.Index) < value {
-				symbol = "♥"
+				symbol = icons.HeartFilled()
 			}
 			attrs := templ.Attributes{"data-score": strconv.FormatFloat(value, 'f', -1, 64), "data-focused": strconv.FormatBool(info.Focused), "aria-hidden": "true"}
-			return content.View(element.HTML("span")(attrs, antgo.Text(symbol)))
+			return content.View(element.HTML("span")(attrs, symbol))
 		}),
-	}, rate.RendererConfig{Version: "hearts@1"})
+	}, rate.RendererConfig{Version: "hearts@2"})
 	if err != nil {
 		return nil, err
 	}

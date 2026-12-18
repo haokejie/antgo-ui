@@ -27,6 +27,7 @@
 | 页面、事件和局部更新 | [App](antgo.go)、[event](event/)、[Region](region.go) | [请求作用域](internal/render/)、[浏览器运行时](internal/browser/runtime/) |
 | 通用配置、主题和语言 | [config](config/)、[theme](theme/)、[locale](locale/) | [配置编解码](internal/configuration/)、[主题规则](internal/schema/theme/)、[语言源](internal/schema/locales.json) |
 | 数据结构和跨端字段 | [协议定义](internal/schema/protocol.json)、[应用数据编码](internal/codec/) | [Go 校验](internal/protocol/validate.go)、[浏览器校验](internal/browser/shared/schema.ts) |
+| 图标 | 公开的 [icons](icons/icons.go) 和 [图标生成器](tools/web/icons.mjs) 共用锁定的 Ant Design Icons 数据。组件内部需要为 SVG 传递受管属性时使用 [internal/icons](internal/icons/)。 |
 | 文档站与导航 | [首页](internal/docsite/home.templ)、[全站导航](internal/docsite/navigation.templ)、[文档布局与组件总览](internal/docsite/docs.templ) | [快速开始](internal/docsite/start.templ)、[正文](internal/docsite/pages.templ)、[站点样式与交互](internal/docsite/static/) |
 | 组件演示和测试场景 | [页面登记](internal/docsite/component_pages.go)、[路由](internal/docsite/routes.go)、[演示](internal/docsite/demos/) | [覆盖清单](tests/conformance/coverage.json)、[浏览器测试](tests/browser/) |
 
@@ -98,6 +99,8 @@
 
 ### 文档示例的样式与验证
 
+- 示例按官方示例的图标名调用 `icons.XxxOutlined()` 等函数。参数为 `content.Node` 时用 `content.View` 包装，原生根渲染器用 `icons.Renderer`。Provider 中的 Go 内容需注册后用 `content.Use` 引用。保留纯文本和特殊字符输入用例，避免用文字或符号模拟操作图标。
+
 - 组件页共用[示例卡片](internal/docsite/docs.templ)和 [API 模板](internal/docsite/reference.templ)。按[固定版本](tests/conformance/upstream.json)的中文文档登记公开示例，保留顺序、交互和单栏或双栏布局。示例说明要写清 Go 中的实际操作，标明本地模拟数据和规模差异。语义结构单独展示，回归测试通过 `?fixtures=1` 或对应的 audit 参数访问。
 - 在 [showcase](internal/docsite/demos/showcase/) 的组件目录中编写独立的 Go 示例。给导出函数添加 `// Demo: basic` 这样的注释，标识与[组件清单](tools/generate/reference/)的 `Examples[].Key` 一致。普通示例返回 `templ.Component`，需要注册端点时参考 [Masonry](internal/docsite/demos/showcase/masonry/) 的写法，接收 mux 和 app，返回组件和错误。生成器从真实函数提取代码和依赖。示例专用的 `demo.css` 和 `demo.js` 仅在对应页面加载。Button 沿用[独立示例文件](internal/docsite/demos/buttondemo/)与[源码登记](internal/docsite/demo_sources.go)。
 - [API 生成器](tools/generate/reference.go)读取公开 Go 结构体、类型、枚举和注释。中文说明和有效默认值在组件清单中维护，重名字段可写成 `结构体.字段`。通用说明放在 [common.json](tools/generate/reference/common.json)。Button 使用 [Go 字段注释](components/button/button.go)和[显式顺序与默认值](tools/generate/docapi.go)。组件 Token 的默认值由站点调用 `theme.Resolve` 读取。
@@ -130,7 +133,7 @@
 
 ## 生成文件
 
-交付前用 `go run ./tools/generate`。它生成语言、主题、协议、组件计算代码、站点清单和 templ，再执行 TS 类型检查、Biome 检查及 esbuild 打包。发布用的 JS 和 CSS 会压缩到 [分发目录](internal/assets/dist/)，由 Go 嵌入。浏览器按页面和局部更新所需的组件动态加载资源。
+交付前用 `go run ./tools/generate`。它生成图标、语言、主题、协议、组件计算代码、站点清单和 templ，再执行 TS 类型检查、Biome 检查及 esbuild 打包。发布用的 JS 和 CSS 会压缩到 [分发目录](internal/assets/dist/)，由 Go 嵌入。浏览器按页面和局部更新所需的组件动态加载资源。
 
 `go run ./tools/dev` 首次启动时执行生成和检查，将开发资源写入 `.tmp/antgo-assets/`。开发期间 templ 用 `-lazy` 跳过未更新的模板。只改组件 `client.ts`、`*-client.ts`、`style.css` 或基础样式时，保存后仅重新打包浏览器资源并重启已有文档服务。共享逻辑可能参与 Go 端渲染，改动后仍执行完整开发构建。开发服务不会更新分发目录。
 

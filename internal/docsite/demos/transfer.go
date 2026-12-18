@@ -114,7 +114,7 @@ func TransferScenarios(_ *http.ServeMux, _ *antgo.App) ([]Scenario, error) {
 	configured.Status, configured.ShowSearch = "warning", true
 	configured.Titles = []content.Node{content.Text("可选功能"), content.Text("已启用")}
 	configured.Styles = semantic.Styles{"target.title": {"font-weight": "600"}}
-	provider := config.Provider(config.Props{Direction: config.RTL, Transfer: &config.TransferConfig{Config: semantic.Config{Styles: semantic.Styles{"header": {"background": "var(--ant-color-fill-alter)"}, "source.title": {"color": "var(--ant-color-primary)"}}}, SelectionsIcon: content.Text("⋯")}}, transferViewport(configured.Ref.ID(), transfer.New(configured)))
+	provider := config.Provider(config.Props{Direction: config.RTL, Transfer: &config.TransferConfig{Config: semantic.Config{Styles: semantic.Styles{"header": {"background": "var(--ant-color-fill-alter)"}, "source.title": {"color": "var(--ant-color-primary)"}}}, SelectionsIcon: providerIcon("ellipsis")}}, transferViewport(configured.Ref.ID(), transfer.New(configured)))
 
 	return []Scenario{
 		{ID: "transfer-basic", Title: "基本穿梭与模型", Description: "勾选项目后，使用中间按钮移入或移出；目标和勾选项分别绑定模型。窄屏可在双栏区域横向滚动。", Content: basicContent},

@@ -9,7 +9,7 @@ test("Table custom sort icon follows mouse and keyboard changes with a working t
     header = root.locator('th[data-antgo-table-header="age"]'),
     icon = header.locator(".age-direction"),
     first = root.locator(".ant-table-tbody > tr[data-row-key]").first();
-  await expect(icon).toHaveText("↕");
+  await expect(icon.locator('svg[data-icon="column-height"]')).toHaveCount(1);
   await expect(first).toHaveAttribute("data-row-key", "a");
   await expect(header).toHaveAttribute("aria-description", "可排序");
   await expect(header.locator(".ant-table-column-sorter-up")).toHaveCount(0);
@@ -18,14 +18,14 @@ test("Table custom sort icon follows mouse and keyboard changes with a working t
   await icon.click();
   await expect(header).toHaveAttribute("aria-sort", "ascending");
   await expect(first).toHaveAttribute("data-row-key", "e");
-  await expect(icon).toHaveText("↑");
+  await expect(icon.locator('svg[data-icon="arrow-up"]')).toHaveCount(1);
   await expect(icon).toHaveCSS("color", "rgb(21, 88, 165)");
   await header.press("Enter");
   await expect(header).toHaveAttribute("aria-sort", "descending");
   await expect(first).toHaveAttribute("data-row-key", "f");
-  await expect(icon).toHaveText("↓");
+  await expect(icon.locator('svg[data-icon="arrow-down"]')).toHaveCount(1);
   await header.click();
-  await expect(icon).toHaveText("↕");
+  await expect(icon.locator('svg[data-icon="column-height"]')).toHaveCount(1);
   await expect(header).not.toHaveAttribute("aria-sort", /.+/);
   await expect(first).toHaveAttribute("data-row-key", "a");
   await health();

@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -27,8 +28,13 @@ func SelectPresentation(audit bool) []Scenario {
 	}
 	p := basic("select85-adornments")
 	p.Prefix = content.Text("城市")
-	p.SuffixIcon = content.Text("↓")
-	p.AllowClear = selectbox.ClearOptions{ClearIcon: content.Text("×"), Label: option.Some("清空城市")}
+	p.SuffixIcon = content.View(icons.DownOutlined())
+	p.AllowClear = selectbox.ClearOptions{ClearIcon: content.View(icons.CloseCircleFilled()), Label: option.Some("清空城市")}
+	if audit {
+		// This fixture compares literal text slots with the React reference.
+		p.SuffixIcon = content.Text("↓")
+		p.AllowClear = selectbox.ClearOptions{ClearIcon: content.Text("×"), Label: option.Some("清空城市")}
+	}
 	n := multi("select85-numeric")
 	n.MaxTagCount = 2
 	n.MaxTagTextLength = option.Some(6.0)

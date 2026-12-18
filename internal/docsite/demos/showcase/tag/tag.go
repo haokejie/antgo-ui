@@ -9,8 +9,8 @@ import (
 	"github.com/haokejie/antgo-ui/components/selectbox"
 	"github.com/haokejie/antgo-ui/components/tag"
 	"github.com/haokejie/antgo-ui/content"
-	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -27,11 +27,11 @@ func Basic() templ.Component {
 		tag.New(tag.Props{}, antgo.Text("Tag 1")),
 		tag.New(tag.Props{Href: "https://github.com/ant-design/ant-design/issues/1862", Target: "_blank"}, antgo.Text("Link")),
 		tag.New(tag.Props{Closable: option.Some(true), CancelClose: true}, antgo.Text("Prevent Default")),
-		tag.New(tag.Props{Closable: option.Some(true), CloseIcon: content.Text("⊗")}, antgo.Text("Tag 2")),
+		tag.New(tag.Props{Closable: option.Some(true), CloseIcon: content.View(icons.CloseCircleOutlined())}, antgo.Text("Tag 2")),
 		tag.New(
 			tag.Props{
 				Closable:   option.Some(true),
-				CloseIcon:  content.Text("⌫"),
+				CloseIcon:  content.View(icons.DeleteOutlined()),
 				CloseAttrs: templ.Attributes{"aria-label": "Close Button"},
 			},
 			antgo.Text("Tag 3"),
@@ -39,12 +39,12 @@ func Basic() templ.Component {
 	)
 }
 
-func palette(title string, variant tag.Variant, colors []string, icons []string) templ.Component {
+func palette(title string, variant tag.Variant, colors []string, glyphs []icons.Component) templ.Component {
 	var tags []templ.Component
 	for i, color := range colors {
 		p := tag.Props{Color: option.Some(color), Variant: variant}
-		if len(icons) > 0 {
-			p.Icon = symbol(icons[i])
+		if len(glyphs) > 0 {
+			p.Icon = icons.Renderer(glyphs[i])
 		}
 		tags = append(tags, tag.New(p, antgo.Text(color)))
 	}
@@ -140,29 +140,27 @@ func Animation(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	return editor(mux, app, "tag-animated-editor", "tag-demo-animated", []string{"Tag 1", "Tag 2", "Tag 3"})
 }
 
-func symbol(icon string) element.Renderer {
-	return func(attrs templ.Attributes, _ templ.Component) templ.Component {
-		return element.HTML("span")(attrs, antgo.Text(icon))
-	}
-}
-
 // Demo: icon
 func Icon() templ.Component {
 	var labels, checks []templ.Component
-	for i, social := range []struct{ name, icon, color string }{
-		{"Twitter", "✦", "#55acee"},
-		{"Youtube", "▶", "#cd201f"},
-		{"Facebook", "f", "#3b5999"},
-		{"LinkedIn", "in", "#55acee"},
+	for i, social := range []struct {
+		name  string
+		icon  icons.Component
+		color string
+	}{
+		{"Twitter", icons.TwitterOutlined, "#55acee"},
+		{"Youtube", icons.YoutubeOutlined, "#cd201f"},
+		{"Facebook", icons.FacebookOutlined, "#3b5999"},
+		{"LinkedIn", icons.LinkedinOutlined, "#55acee"},
 	} {
 		labels = append(
 			labels,
-			tag.New(tag.Props{Icon: symbol(social.icon), Color: option.Some(social.color)}, antgo.Text(social.name)),
+			tag.New(tag.Props{Icon: icons.Renderer(social.icon), Color: option.Some(social.color)}, antgo.Text(social.name)),
 		)
 		checked := state.New("tag-social-"+social.name, i == 0)
 		checks = append(
 			checks,
-			tag.Checkable(tag.CheckableProps{Icon: symbol(social.icon), Bind: state.Bind(checked)}, antgo.Text(social.name)),
+			tag.Checkable(tag.CheckableProps{Icon: icons.Renderer(social.icon), Bind: state.Bind(checked)}, antgo.Text(social.name)),
 		)
 	}
 	return antgo.Group(
@@ -170,11 +168,11 @@ func Icon() templ.Component {
 		pack(labels...),
 		divider.New(divider.Props{TitlePlacement: divider.Start}, antgo.Text("CheckableTag with icon")),
 		pack(checks...),
-		divider.New(divider.Props{TitlePlacement: divider.Start}, antgo.Text("Tag with third-party icon")),
+		divider.New(divider.Props{TitlePlacement: divider.Start}, antgo.Text("Tag with custom icon")),
 		pack(
-			tag.New(tag.Props{Icon: symbol("★"), Color: option.Some("#f50")}, antgo.Text("Star (em)")),
-			tag.New(tag.Props{Icon: symbol("♥"), Color: option.Some("#eb2f96")}, antgo.Text("Heart (px)")),
-			tag.New(tag.Props{Icon: symbol("♥"), Closable: option.Some(true)}, antgo.Text("Closable")),
+			tag.New(tag.Props{Icon: icons.Renderer(icons.StarFilled), Color: option.Some("#f50")}, antgo.Text("Star (em)")),
+			tag.New(tag.Props{Icon: icons.Renderer(icons.HeartFilled, icons.Props{Size: 14}), Color: option.Some("#eb2f96")}, antgo.Text("Heart (px)")),
+			tag.New(tag.Props{Icon: icons.Renderer(icons.HeartFilled, icons.Props{Size: 14}), Closable: option.Some(true)}, antgo.Text("Closable")),
 		),
 	)
 }
@@ -187,7 +185,7 @@ func Status() templ.Component {
 		groups = append(
 			groups,
 			palette("Without icon", variant, statuses, nil),
-			palette("With icon", variant, statuses, []string{"✓", "↻", "!", "⊗", "◷"}),
+			palette("With icon", variant, statuses, []icons.Component{icons.CheckCircleOutlined, icons.SyncOutlined, icons.ExclamationCircleOutlined, icons.CloseCircleOutlined, icons.ClockCircleOutlined}),
 		)
 	}
 	return antgo.Group(groups...)
@@ -224,12 +222,12 @@ func StyleClass() templ.Component {
 		pack(
 			tag.New(
 				tag.Props{
-					Icon:   symbol("✓"),
+					Icon:   icons.Renderer(icons.CheckOutlined),
 					Styles: semantic.Styles{"root": {"background-color": "#e6f7ff"}, "icon": {"color": "#52c41a"}, "content": {"color": "#262626"}},
 				},
 				antgo.Text("Object"),
 			),
-			tag.New(tag.Props{Variant: tag.Filled, Icon: symbol("⊗"), ResolveSemantic: resolve}, antgo.Text("Function")),
+			tag.New(tag.Props{Variant: tag.Filled, Icon: icons.Renderer(icons.CloseCircleOutlined), ResolveSemantic: resolve}, antgo.Text("Function")),
 		),
 		tag.Group(tag.GroupProps[string]{
 			Options: interests(),

@@ -464,7 +464,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 			close = remove
 		}
 		if !close.Renderable() {
-			close = content.Text("×")
+			close = content.View(icons.Builtin("close", nil))
 		}
 		closeView := contents.Render(close, nil)
 		var menuBytes bytes.Buffer

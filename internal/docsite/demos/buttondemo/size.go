@@ -5,10 +5,12 @@ import (
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/flex"
+	"github.com/haokejie/antgo-ui/icons"
 	"strings"
 )
 
-func Size(icon templ.Component) templ.Component {
+func Size() templ.Component {
+	icon := icons.DownloadOutlined()
 	return preview("size", "Large", []string{"Large", "Medium", "Small"},
 		func(label string) templ.Component {
 			size := button.Size(strings.ToLower(label))

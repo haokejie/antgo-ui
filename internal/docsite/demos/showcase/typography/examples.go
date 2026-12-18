@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -203,7 +204,7 @@ func Editable(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		{"This is a loooooooooooooooooooooooooooooooong editable text with suffix.", typography.EditConfig{}},
 		{
 			"Custom Edit icon and replace tooltip text.",
-			typography.EditConfig{Icon: content.Text("✎"), Tooltip: content.Text("click to edit text")},
+			typography.EditConfig{Icon: content.View(icons.HighlightOutlined()), Tooltip: content.Text("click to edit text")},
 		},
 		{
 			"Text or icon as trigger - click to start editing.",
@@ -211,7 +212,7 @@ func Editable(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		},
 		{
 			"Editable text with a custom enter icon in edit field.",
-			typography.EditConfig{EnterIcon: content.Text("✓")},
+			typography.EditConfig{EnterIcon: content.View(icons.CheckOutlined())},
 		},
 		{"Editable text with no enter icon in edit field.", typography.EditConfig{EnterIcon: content.Null()}},
 		{"Hide Edit tooltip.", typography.EditConfig{Tooltip: content.Bool(false)}},
@@ -271,7 +272,7 @@ func Copyable(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		paragraph(
 			"Custom Copy icon and replace tooltips text.",
 			typography.CopyConfig{
-				Icon:     []content.Node{content.Text("☺"), content.Text("☻")},
+				Icon:     []content.Node{content.View(icons.SmileOutlined()), content.View(icons.SmileFilled())},
 				Tooltips: []content.Node{content.Text("click here"), content.Text("you clicked!!")},
 			},
 		),

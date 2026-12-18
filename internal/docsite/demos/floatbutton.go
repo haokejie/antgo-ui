@@ -7,6 +7,7 @@ import (
 	"github.com/haokejie/antgo-ui/container"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 )
@@ -34,7 +35,7 @@ func FloatButtonScenarios() []Scenario {
 	scroll := element.New("div", element.Props{ID: scrollID, Style: semantic.Style{"height": "200px", "width": "100%", "overflow-y": "auto", "padding": "12px", "border": "1px solid #f0f0f0"}}, rows...)
 	return []Scenario{
 		{ID: "float-buttons", Title: "基础悬浮按钮", Description: "提供便捷的辅助操作，悬停可查看提示。", Wide: true, Content: floatButtonPreview(floatbutton.New(floatbutton.Props{ID: "float-normal-default", Tooltip: "帮助", Style: inline}), floatbutton.New(floatbutton.Props{ID: "float-normal-primary", Type: floatbutton.Primary, Tooltip: "反馈", Style: inline}))},
-		{ID: "float-square", Title: "方形与文字", Description: "短文字可以配合方形按钮使用。", Wide: true, Content: floatButtonPreview(floatbutton.New(floatbutton.Props{ID: "float-normal-square", Shape: floatbutton.Square, Content: content.Text("反馈"), Icon: content.Text("?"), Style: inline}))},
+		{ID: "float-square", Title: "方形与文字", Description: "短文字可以配合方形按钮使用。", Wide: true, Content: floatButtonPreview(floatbutton.New(floatbutton.Props{ID: "float-normal-square", Shape: floatbutton.Square, Content: content.Text("反馈"), Icon: content.View(icons.QuestionCircleOutlined()), Style: inline}))},
 		{ID: "float-menu", Title: "点击展开", Description: "点击主按钮展开或收起操作菜单。", Wide: true, Content: floatButtonPreview(floatbutton.Group(floatbutton.GroupProps{Props: floatbutton.Props{ID: "float-normal-menu", Type: floatbutton.Primary, Style: group}, Trigger: floatbutton.ClickTrigger}, floatbutton.New(floatbutton.Props{Tooltip: "帮助"}), floatbutton.New(floatbutton.Props{Tooltip: "反馈"})))},
 		{ID: "float-group", Title: "方形按钮组", Description: "将关联操作排列在同一组内。", Wide: true, Content: floatButtonPreview(floatbutton.Group(floatbutton.GroupProps{Props: floatbutton.Props{ID: "float-normal-group", Shape: floatbutton.Square, Style: group}}, floatbutton.New(floatbutton.Props{Content: content.Text("分享")}), floatbutton.New(floatbutton.Props{Content: content.Text("下载")})))},
 		{ID: "float-backtop", Title: "返回顶部", Description: "滚动下方内容，点击按钮回到容器顶部。", Wide: true, Content: floatButtonPreview(scroll, floatbutton.BackTop(floatbutton.BackTopProps{Props: floatbutton.Props{ID: "float-normal-backtop", Style: group, Tooltip: "返回顶部"}, Target: container.Element(scrollID), VisibilityHeight: option.Some(50.0), ShowProgress: true}))},

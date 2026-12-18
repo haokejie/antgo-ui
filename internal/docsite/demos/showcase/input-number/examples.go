@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -155,7 +156,7 @@ func Presuffix() templ.Component {
 	}
 	return column(
 		field(false),
-		space.Compact(space.CompactProps{Block: true}, space.Addon(space.AddonProps{}, userIcon()), field(false)),
+		space.Compact(space.CompactProps{Block: true}, space.Addon(space.AddonProps{}, icons.UserOutlined()), field(false)),
 		field(true),
 		inputnumber.New(inputnumber.Props[*float64]{Suffix: content.Text("RMB"), Style: width("100%")}),
 	)
@@ -169,8 +170,8 @@ func Status() templ.Component {
 	return column(
 		field("error", content.Node{}),
 		field("warning", content.Node{}),
-		field("error", content.View(clockIcon())),
-		field("warning", content.View(clockIcon())),
+		field("error", content.View(icons.ClockCircleOutlined())),
+		field("warning", content.View(icons.ClockCircleOutlined())),
 	)
 }
 
@@ -208,18 +209,6 @@ func StyleClass() templ.Component {
 		}),
 		inputnumber.New(inputnumber.Props[*float64]{Placeholder: "Function", Size: config.Large, Style: width("200px"), ResolveSemantic: styles}),
 	)
-}
-
-func userIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 21a8.5 8.5 0 0 0-17 0M12 3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9"/></svg></span>`)
-}
-
-func clockIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 6v6l4 3"/></svg></span>`)
-}
-
-func lockIcon() templ.Component {
-	return templ.Raw(`<span class="anticon" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v11H4zM7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg></span>`)
 }
 
 func stack(items ...templ.Component) templ.Component {

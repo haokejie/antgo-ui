@@ -19,6 +19,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"net/http"
@@ -119,7 +120,7 @@ func Vertical(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 				extra := image.New(image.Props{Width: 272, Src: "/static/card-cover.svg", Alt: option.Some("example"), Preview: false})
 				return list.Item(
 					list.ItemProps{
-						Actions: []content.Node{content.Text("☆ 156"), content.Text("♡ 156"), content.Text("◌ 2")},
+						Actions: []content.Node{content.View(antgo.Group(icons.StarOutlined(), antgo.Text(" 156"))), content.View(antgo.Group(icons.LikeOutlined(), antgo.Text(" 156"))), content.View(antgo.Group(icons.MessageOutlined(), antgo.Text(" 2")))},
 						Extra:   content.View(extra),
 					},
 					meta(title, description+"."),
@@ -238,7 +239,7 @@ func sortable(grid, handle bool) templ.Component {
 				element.New(
 					"span",
 					element.Props{Attrs: templ.Attributes{"draggable": "true", "aria-label": "Drag"}, Style: semantic.Style{"cursor": "move"}},
-					antgo.Text("☰  "),
+					icons.HolderOutlined(),
 				),
 				label,
 			)

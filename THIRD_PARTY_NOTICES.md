@@ -69,6 +69,8 @@ Button color/variant templates, preset palettes, ghost and disabled states, geom
 
 ## Ant Design 6.7.4
 
+The icon gallery uses the category order and search keywords in `.dumi/theme/builtins/IconSearch`. The Go examples follow `components/icon/demo`.
+
 Descriptions row allocation, responsive column/span matching, cell structure, semantic/provider style precedence and component tokens/styles are adapted from `components/descriptions/{index.tsx,Row.tsx,Cell.tsx,hooks/useItems.ts,hooks/useRow.ts,style/index.ts}` at the fixed commit below. Go renders each declared content source once and precomputes finite breakpoint profiles; the browser reuses existing nodes and AntGo's managed styles and lifecycle.
 
 Segmented structural styles and token preparer are adapted from Ant Design 6.7.4 `components/segmented/style` under the same MIT license. Behaviour references `@rc-component/segmented` 1.4.0 (MIT); the implementation is compiled and distributed with this Go package.
@@ -493,6 +495,8 @@ SOFTWARE.
 ## Ant Design Icons SVG 4.6.0
 
 Source: https://github.com/ant-design/ant-design-icons/tree/%40ant-design%2Ficons-svg%404.6.0/packages/icons-svg
+
+The public `icons` package uses the complete set of SVG definitions from this version. `tools/web/icons.mjs` generates Go constructors, reusing the existing templates in `internal/icons` for shared component glyphs.
 
 Form label tooltips use QuestionCircleOutlined from @ant-design/icons-svg 4.6.0 (lib/asn/QuestionCircleOutlined.js), covered by the same license below.
 

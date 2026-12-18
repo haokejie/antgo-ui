@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -27,17 +28,17 @@ func Horizontal() templ.Component {
 		Mode:                "horizontal",
 		DefaultSelectedKeys: option.Some([]string{"mail"}),
 		Items: []menu.Item{
-			{Label: content.Text("Navigation One"), Key: key.String("mail"), Icon: content.Text("✉")},
+			{Label: content.Text("Navigation One"), Key: key.String("mail"), Icon: content.View(icons.MailOutlined())},
 			{
 				Label:    content.Text("Navigation Two"),
 				Key:      key.String("app"),
-				Icon:     content.Text("▦"),
+				Icon:     content.View(icons.AppstoreOutlined()),
 				Disabled: true,
 			},
 			{
 				Label: content.Text("Navigation Three - Submenu"),
 				Key:   key.String("SubMenu"),
-				Icon:  content.Text("⚙"),
+				Icon:  content.View(icons.SettingOutlined()),
 				Children: []menu.Item{
 					{
 						Type:  "group",
@@ -80,7 +81,7 @@ func Inline() templ.Component {
 			{
 				Key:   key.String("sub1"),
 				Label: content.Text("Navigation One"),
-				Icon:  content.Text("✉"),
+				Icon:  content.View(icons.MailOutlined()),
 				Children: []menu.Item{
 					{
 						Key:   key.String("g1"),
@@ -105,7 +106,7 @@ func Inline() templ.Component {
 			{
 				Key:   key.String("sub2"),
 				Label: content.Text("Navigation Two"),
-				Icon:  content.Text("▦"),
+				Icon:  content.View(icons.AppstoreOutlined()),
 				Children: []menu.Item{
 					{Key: key.String("5"), Label: content.Text("Option 5")},
 					{Key: key.String("6"), Label: content.Text("Option 6")},
@@ -123,7 +124,7 @@ func Inline() templ.Component {
 			{
 				Key:   key.String("sub4"),
 				Label: content.Text("Navigation Three"),
-				Icon:  content.Text("⚙"),
+				Icon:  content.View(icons.SettingOutlined()),
 				Children: []menu.Item{
 					{Key: key.String("9"), Label: content.Text("Option 9")},
 					{Key: key.String("10"), Label: content.Text("Option 10")},
@@ -152,7 +153,7 @@ func Vertical() templ.Component {
 		Items: []menu.Item{
 			{
 				Key:   key.String("sub1"),
-				Icon:  content.Text("✉"),
+				Icon:  content.View(icons.MailOutlined()),
 				Label: content.Text("Navigation One"),
 				Children: []menu.Item{
 					{
@@ -177,7 +178,7 @@ func Vertical() templ.Component {
 			},
 			{
 				Key:   key.String("sub2"),
-				Icon:  content.Text("▦"),
+				Icon:  content.View(icons.AppstoreOutlined()),
 				Label: content.Text("Navigation Two"),
 				Children: []menu.Item{
 					{Key: key.String("5"), Label: content.Text("Option 5")},
@@ -195,7 +196,7 @@ func Vertical() templ.Component {
 			{
 				Key:   key.String("sub4"),
 				Label: content.Text("Navigation Three"),
-				Icon:  content.Text("⚙"),
+				Icon:  content.View(icons.SettingOutlined()),
 				Children: []menu.Item{
 					{Key: key.String("9"), Label: content.Text("Option 9")},
 					{Key: key.String("10"), Label: content.Text("Option 10")},
@@ -209,13 +210,13 @@ func Vertical() templ.Component {
 
 func collapsedItems() []menu.Item {
 	return []menu.Item{
-		{Key: key.String("1"), Icon: content.Text("◔"), Label: content.Text("Option 1")},
-		{Key: key.String("2"), Icon: content.Text("▣"), Label: content.Text("Option 2")},
-		{Key: key.String("3"), Icon: content.Text("▤"), Label: content.Text("Option 3")},
+		{Key: key.String("1"), Icon: content.View(icons.PieChartOutlined()), Label: content.Text("Option 1")},
+		{Key: key.String("2"), Icon: content.View(icons.DesktopOutlined()), Label: content.Text("Option 2")},
+		{Key: key.String("3"), Icon: content.View(icons.ContainerOutlined()), Label: content.Text("Option 3")},
 		{
 			Key:   key.String("sub1"),
 			Label: content.Text("Navigation One"),
-			Icon:  content.Text("✉"),
+			Icon:  content.View(icons.MailOutlined()),
 			Children: []menu.Item{
 				{Key: key.String("5"), Label: content.Text("Option 5")},
 				{Key: key.String("6"), Label: content.Text("Option 6")},
@@ -226,7 +227,7 @@ func collapsedItems() []menu.Item {
 		{
 			Key:   key.String("sub2"),
 			Label: content.Text("Navigation Two"),
-			Icon:  content.Text("▦"),
+			Icon:  content.View(icons.AppstoreOutlined()),
 			Children: []menu.Item{
 				{Key: key.String("9"), Label: content.Text("Option 9")},
 				{Key: key.String("10"), Label: content.Text("Option 10")},
@@ -256,7 +257,7 @@ func toggleMenu(collapsed state.Ref[bool]) templ.Component {
 	return button.New(button.Props{Type: button.Primary,
 		OnClick: event.Do[button.Click](state.Toggle(collapsed)),
 		Attrs:   templ.Attributes{"aria-label": "Toggle menu"},
-	}, antgo.Text("☰"))
+	}, antgo.ShowWhen(state.Truth(collapsed), icons.MenuUnfoldOutlined()), antgo.ShowWhen(state.Not(collapsed), icons.MenuFoldOutlined()))
 }
 
 // Demo: inline-collapsed
@@ -293,7 +294,7 @@ func SiderCurrent() templ.Component {
 		Items: []menu.Item{
 			{
 				Key:   key.String("1"),
-				Icon:  content.Text("✉"),
+				Icon:  content.View(icons.MailOutlined()),
 				Label: content.Text("Navigation One"),
 				Children: []menu.Item{
 					{Key: key.String("11"), Label: content.Text("Option 1")},
@@ -304,7 +305,7 @@ func SiderCurrent() templ.Component {
 			},
 			{
 				Key:   key.String("2"),
-				Icon:  content.Text("▦"),
+				Icon:  content.View(icons.AppstoreOutlined()),
 				Label: content.Text("Navigation Two"),
 				Children: []menu.Item{
 					{Key: key.String("21"), Label: content.Text("Option 1")},
@@ -331,7 +332,7 @@ func SiderCurrent() templ.Component {
 			},
 			{
 				Key:   key.String("3"),
-				Icon:  content.Text("⚙"),
+				Icon:  content.View(icons.SettingOutlined()),
 				Label: content.Text("Navigation Three"),
 				Children: []menu.Item{
 					{Key: key.String("31"), Label: content.Text("Option 1")},
@@ -362,7 +363,7 @@ func Theme() templ.Component {
 					{
 						Key:   key.String("sub1"),
 						Label: content.Text("Navigation One"),
-						Icon:  content.Text("✉"),
+						Icon:  content.View(icons.MailOutlined()),
 						Children: []menu.Item{
 							{Key: key.String("1"), Label: content.Text("Option 1")},
 							{Key: key.String("2"), Label: content.Text("Option 2")},
@@ -373,7 +374,7 @@ func Theme() templ.Component {
 					{
 						Key:   key.String("sub2"),
 						Label: content.Text("Navigation Two"),
-						Icon:  content.Text("▦"),
+						Icon:  content.View(icons.AppstoreOutlined()),
 						Children: []menu.Item{
 							{Key: key.String("5"), Label: content.Text("Option 5")},
 							{Key: key.String("6"), Label: content.Text("Option 6")},
@@ -390,7 +391,7 @@ func Theme() templ.Component {
 					{
 						Key:   key.String("sub4"),
 						Label: content.Text("Navigation Three"),
-						Icon:  content.Text("⚙"),
+						Icon:  content.View(icons.SettingOutlined()),
 						Children: []menu.Item{
 							{Key: key.String("9"), Label: content.Text("Option 9")},
 							{Key: key.String("10"), Label: content.Text("Option 10")},
@@ -414,7 +415,7 @@ func SubmenuTheme() templ.Component {
 			list := []menu.Item{{
 				Key:   key.String("sub1"),
 				Label: content.Text("Navigation One"),
-				Icon:  content.Text("✉"),
+				Icon:  content.View(icons.MailOutlined()),
 				Theme: menu.Theme(value),
 				Children: []menu.Item{
 					{Key: key.String("1"), Label: content.Text("Option 1")},
@@ -441,12 +442,12 @@ func SwitchMode() templ.Component {
 			BindSelectedKeys: state.Bind(selected),
 			Style:            semantic.Style{"width": "256px"},
 			Items: []menu.Item{
-				{Key: key.String("1"), Icon: content.Text("✉"), Label: content.Text("Navigation One")},
-				{Key: key.String("2"), Icon: content.Text("◇"), Label: content.Text("Navigation Two")},
+				{Key: key.String("1"), Icon: content.View(icons.MailOutlined()), Label: content.Text("Navigation One")},
+				{Key: key.String("2"), Icon: content.View(icons.AppstoreOutlined()), Label: content.Text("Navigation Two")},
 				{
 					Key:   key.String("sub1"),
 					Label: content.Text("Navigation Two"),
-					Icon:  content.Text("▦"),
+					Icon:  content.View(icons.AppstoreOutlined()),
 					Children: []menu.Item{
 						{Key: key.String("3"), Label: content.Text("Option 3")},
 						{Key: key.String("4"), Label: content.Text("Option 4")},
@@ -463,7 +464,7 @@ func SwitchMode() templ.Component {
 				{
 					Key:   key.String("sub2"),
 					Label: content.Text("Navigation Three"),
-					Icon:  content.Text("⚙"),
+					Icon:  content.View(icons.SettingOutlined()),
 					Children: []menu.Item{
 						{Key: key.String("7"), Label: content.Text("Option 7")},
 						{Key: key.String("8"), Label: content.Text("Option 8")},
@@ -473,7 +474,7 @@ func SwitchMode() templ.Component {
 				},
 				{
 					Key:  key.String("link"),
-					Icon: content.Text("◇"),
+					Icon: content.View(icons.AppstoreOutlined()),
 					Label: content.View(element.New(
 						"a",
 						element.Props{Attrs: templ.Attributes{"target": "_blank", "rel": "noopener noreferrer", "href": "https://ant.design"}},

@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -92,8 +93,8 @@ func Customize() templ.Component {
 	return config.Provider(
 		config.Props{Theme: &theme.Config{Components: map[string]theme.Component{"Splitter": {Token: theme.Token{"splitBarSize": 1, "splitTriggerSize": 16}}}}},
 		split(splitter.Props{
-			DraggerIcon: content.Text("↔"),
-			Collapsible: &splitter.CollapseConfig{Icon: &splitter.CollapseIcons{Start: content.Text("◂"), End: content.Text("▸")}},
+			DraggerIcon: content.View(icons.SwapOutlined()),
+			Collapsible: &splitter.CollapseConfig{Icon: &splitter.CollapseIcons{Start: content.View(icons.CaretLeftOutlined()), End: content.View(icons.CaretRightOutlined())}},
 			Items: []splitter.PanelProps{
 				{Content: panel("Panel 1"), DefaultSize: "40%", Min: "20%", Max: "70%", Collapsible: true},
 				{Content: panel("Panel 2"), Collapsible: true},

@@ -285,12 +285,16 @@ for (const viewport of [
             await expect(root(page, "partial").locator(".ant-picker-range-separator")).toHaveText(
               "至",
             );
-            await expect(root(page, "partial").locator(".ant-picker-suffix")).toHaveText("D");
+            await expect(
+              root(page, "partial").locator('.ant-picker-suffix svg[data-icon="calendar"]'),
+            ).toHaveCount(1);
             await openPicker("partial", 1);
             await activate(cell("partial", "2026-11-17"));
             await pairIs("partial", "2026-11-12", "2026-11-17");
             await root(page, "partial").hover();
-            await expect(root(page, "partial").locator(".ant-picker-clear")).toHaveText("C");
+            await expect(
+              root(page, "partial").locator('.ant-picker-clear svg[data-icon="close-circle"]'),
+            ).toHaveCount(1);
             await activate(root(page, "partial").locator(".ant-picker-clear"));
             await pairIs("partial", "2026-11-12", "");
             await openPicker("limited", 0);

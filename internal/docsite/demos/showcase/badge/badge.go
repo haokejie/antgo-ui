@@ -17,6 +17,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -31,10 +32,8 @@ func square(p badge.Props) templ.Component {
 
 func clock() badge.Props {
 	return badge.Props{
-		CountStyle: semantic.Style{"color": "#f5222d", "font-size": "20px"},
-		RenderCount: func(a templ.Attributes, _ templ.Component) templ.Component {
-			return element.HTML("span")(a, antgo.Text("◷"))
-		},
+		CountStyle:  semantic.Style{"color": "#f5222d", "font-size": "20px"},
+		RenderCount: icons.Renderer(icons.ClockCircleOutlined),
 	}
 }
 
@@ -50,28 +49,26 @@ func Basic() templ.Component {
 // Demo: no-wrapper
 func NoWrapper() templ.Component {
 	type counters struct {
-		Gold  float64 `json:"gold"`
-		Red   float64 `json:"red"`
-		Clock string  `json:"clock"`
+		Gold float64 `json:"gold"`
+		Red  float64 `json:"red"`
+
 		Green float64 `json:"green"`
 	}
-	shown := counters{11, 25, "◷", 109}
+	shown := counters{11, 25, 109}
+	showClock := state.New("badge-standalone-clock", true)
 	counts := state.New("badge-standalone-counts", shown)
 	change := event.Do[switcher.Change](state.Update(counts, expr.If(
 		expr.Get(expr.Values(), expr.Literal("checked")), expr.Literal(shown), expr.Literal(counters{}))))
 	number := func(name string) badge.Binding { return badge.Bind(state.Field[float64](counts, state.Path(name))) }
 	return row(
 		switcher.New(switcher.Props{
-			DefaultChecked: option.Some(true),
-			OnChange:       change,
-			Attrs:          templ.Attributes{"aria-label": "Show badge counts"},
+			Bind:     state.Bind(showClock),
+			OnChange: change,
+			Attrs:    templ.Attributes{"aria-label": "Show badge counts"},
 		}),
 		badge.New(badge.Props{BindCount: number("gold"), ShowZero: option.Some(true), Color: option.Some("#faad14")}),
 		badge.New(badge.Props{BindCount: number("red")}),
-		badge.New(badge.Props{
-			BindCount: badge.Bind(state.Field[string](counts, state.Path("clock"))),
-			Styles:    semantic.Styles{"indicator": {"background": "transparent", "box-shadow": "none", "font-size": "20px", "color": "#f5222d"}},
-		}),
+		antgo.ShowWhen(state.Truth(showClock), badge.New(clock())),
 		badge.New(badge.Props{BindCount: number("green"), Style: semantic.Style{"background-color": "#52c41a"}}),
 	)
 }
@@ -90,7 +87,7 @@ func Overflow() templ.Component {
 // Demo: dot
 func Dot() templ.Component {
 	dot := badge.Props{Dot: option.Some(true)}
-	return row(badge.New(dot, antgo.Text("♧")), badge.New(dot, link("Link something")))
+	return row(badge.New(dot, icons.NotificationOutlined()), badge.New(dot, link("Link something")))
 }
 
 // Demo: change
@@ -119,7 +116,7 @@ func Change(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 					Bind:      state.Bind(count),
 					Attrs:     templ.Attributes{"aria-label": "Count"},
 				}),
-				button.New(button.Props{OnClick: random.Binding()}, antgo.Text("?")),
+				button.New(button.Props{OnClick: random.Binding()}, icons.QuestionOutlined()),
 			),
 		),
 		row(

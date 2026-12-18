@@ -28,6 +28,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -205,15 +206,15 @@ func WorkflowActivation(mux *http.ServeMux, app *antgo.App) (Scenario, error) {
 		menu.New(menu.Props{ID: "workflow-menu", Mode: menu.Inline, BindSelectedKeys: state.Bind(selected), BindOpenKeys: state.Bind(opened), Items: []menu.Item{
 			{Key: key.String("plan"), Label: content.Text("规划"), ItemIcon: menu.IconFunc(func(info menu.IconInfo) content.Node {
 				if info.IsSelected {
-					return content.Text("✓")
+					return content.View(icons.CheckCircleOutlined())
 				}
-				return content.Text("○")
+				return content.View(icons.MinusCircleOutlined())
 			})},
 			{Key: key.String("work"), Type: menu.SubMenu, Label: content.Text("工作区"), ExpandIcon: menu.IconFunc(func(info menu.IconInfo) content.Node {
 				if info.IsOpen {
-					return content.Text("−")
+					return content.View(icons.MinusOutlined())
 				}
-				return content.Text("＋")
+				return content.View(icons.PlusOutlined())
 			}), Children: []menu.Item{{Key: key.String("record"), Label: content.Text("记录")}}},
 		}}),
 		tooltip.New(tooltip.Props{ID: "workflow-tooltip", TriggerID: "workflow-tooltip-trigger", Trigger: []string{"click"}, ContentSource: hint}, antgo.Text("加载提示")),

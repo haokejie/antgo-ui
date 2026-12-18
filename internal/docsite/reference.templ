@@ -10,6 +10,9 @@ templ componentArticle(d documentNav, scenarios []demos.Scenario) {
 	<p class="lead">{ page.Description }</p>
 	<h2 id="when-to-use">何时使用</h2>
 	<p>{ page.When }</p>
+	if page.Slug == "icon" && len(scenarios) == len(page.Examples) {
+		@iconExplorer()
+	}
 	@gallery(d, scenarios)
 	if page.CSS != "" || page.JS != "" {
 		<details class="example-assets">

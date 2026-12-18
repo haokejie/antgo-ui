@@ -152,7 +152,7 @@ func TestShowcaseGeneratedData(t *testing.T) {
 		}
 	}
 	// The fixed 6.7.4 catalogue, excluding Button and non-gallery debug/semantic entries.
-	if len(pages) != 70 || examples != 826 {
-		t.Fatalf("expected 70 pages and 826 demos, got %d and %d", len(pages), examples)
+	if len(pages) != 71 || examples != 831 {
+		t.Fatalf("expected 71 pages and 831 demos, got %d and %d", len(pages), examples)
 	}
 }

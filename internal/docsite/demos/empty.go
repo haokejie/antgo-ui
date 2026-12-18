@@ -9,17 +9,27 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	emptydemo "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/empty"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/theme"
+	"sync"
 )
 
 const EmptyContentName = "go:empty-illustration@1"
 
-func DocContentRegistry() (*content.Registry, error) {
+var docContentRegistry = sync.OnceValues(newDocContentRegistry)
+
+func DocContentRegistry() (*content.Registry, error) { return docContentRegistry() }
+
+func newDocContentRegistry() (*content.Registry, error) {
 	definitions := []content.Definition{tabsProviderDefinition("addIcon", "PADD"), tabsProviderDefinition("removeIcon", "PDEL"), tabsProviderDefinition("moreIcon", "PMORE"), tabsProviderDefinition("more", "PMORE"), content.Definition{Name: spinRootName, Root: SpinRegisteredIndicator}, content.Definition{Name: EmptyContentName, Content: emptyRegisteredImage()}, content.Definition{Name: tagCloseRootName, Root: tagRegisteredClose}, inputProviderIconDefinition()}
+	definitions = append(definitions, emptydemo.EmptyContent())
+	for name, icon := range providerIcons {
+		definitions = append(definitions, content.Definition{Name: "go:icon-" + name + "@1", Content: icon()})
+	}
 	textareaDefinitions, err := textarea73ContentDefinitions()
 	if err != nil {
 		return nil, err

@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -149,7 +150,7 @@ func CustomFilterPanel() templ.Component {
 		filter := ref.Filter(key)
 		text := state.New("table-search-"+key, "")
 		draft := filter.SetSearchText(state.Bind(text))
-		cols[i].FilterIcon = content.Text("⌕")
+		cols[i].FilterIcon = content.View(icons.SearchOutlined())
 		cols[i].OnFilter = expr.Call(
 			"includes",
 			expr.Lower(expr.String(field("record", key))),

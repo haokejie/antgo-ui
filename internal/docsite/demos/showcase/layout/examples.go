@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -70,7 +71,7 @@ func navigation(n int, mode menu.Mode) templ.Component {
 		label := strconv.Itoa(i + 1)
 		item := menu.Item{Key: key.String(label), Label: content.Text("nav " + label)}
 		if mode == menu.Inline {
-			item.Icon = content.Text([]string{"♙", "▣", "⇧", "▤"}[i%4])
+			item.Icon = content.View([]icons.Component{icons.UserOutlined, icons.VideoCameraOutlined, icons.UploadOutlined, icons.BarChartOutlined}[i%4]())
 		}
 		items = append(items, item)
 	}
@@ -142,7 +143,7 @@ func subnav() templ.Component {
 		items = append(items, menu.Item{
 			Key:      key.String(label),
 			Label:    content.Text(label),
-			Icon:     content.Text([]string{"♙", "▣", "♧"}[i]),
+			Icon:     content.View([]icons.Component{icons.UserOutlined, icons.LaptopOutlined, icons.NotificationOutlined}[i]()),
 			Children: options,
 		})
 	}
@@ -187,11 +188,11 @@ func TopSide2() templ.Component {
 // Demo: side
 func Side() templ.Component {
 	items := []menu.Item{
-		{Key: key.String("1"), Icon: content.Text("◔"), Label: content.Text("Option 1")},
-		{Key: key.String("2"), Icon: content.Text("▣"), Label: content.Text("Option 2")},
+		{Key: key.String("1"), Icon: content.View(icons.PieChartOutlined()), Label: content.Text("Option 1")},
+		{Key: key.String("2"), Icon: content.View(icons.DesktopOutlined()), Label: content.Text("Option 2")},
 	}
 	for _, group := range [][]string{{"User", "Tom", "Bill", "Alex"}, {"Team", "Team 1", "Team 2"}, {"Files"}} {
-		item := menu.Item{Key: key.String(group[0]), Icon: content.Text("▤"), Label: content.Text(group[0])}
+		item := menu.Item{Key: key.String(group[0]), Icon: content.View(icons.FileOutlined()), Label: content.Text(group[0])}
 		for _, name := range group[1:] {
 			item.Children = append(item.Children, menu.Item{Key: key.String(name), Label: content.Text(name)})
 		}
@@ -231,7 +232,7 @@ func CustomTrigger() templ.Component {
 						OnClick: event.Do[button.Click](state.Toggle(collapsed)),
 						Attrs:   templ.Attributes{"aria-label": "Toggle sider"},
 					},
-					antgo.Text("☰"),
+					antgo.ShowWhen(state.Truth(collapsed), icons.MenuUnfoldOutlined()), antgo.ShowWhen(state.Not(collapsed), icons.MenuFoldOutlined()),
 				),
 			),
 			area("Content", "280px"),

@@ -6,9 +6,11 @@ import (
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/space"
 	"github.com/haokejie/antgo-ui/config"
+	"github.com/haokejie/antgo-ui/icons"
 )
 
-func LinearGradient(logo templ.Component) templ.Component {
+func LinearGradient() templ.Component {
+	logo := icons.AntDesignOutlined()
 	return config.Provider(config.Props{Button: &config.ButtonConfig{Class: "button-gradient"}},
 		space.New(space.Props{Wrap: true},
 			button.New(button.Props{Type: button.Primary, Size: button.Large, Icon: logo}, antgo.Text("Gradient Button")),

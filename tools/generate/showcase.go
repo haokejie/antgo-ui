@@ -85,7 +85,9 @@ func generateShowcase() error {
 			}
 			delete(sources.examples, e.Key)
 			field := "render"
-			if fn.Type.Params.NumFields() != 0 {
+			if fn.Type.Params.NumFields() == 1 {
+				field = "withContents"
+			} else if fn.Type.Params.NumFields() != 0 {
 				field = "register"
 			}
 			fmt.Fprintf(&entries, "%q: {%s: %s.%s},\n", p.Slug+"-demo-"+e.Key, field, alias, fn.Name.Name)

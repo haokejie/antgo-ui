@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -131,16 +132,16 @@ func ControlledPreview() templ.Component {
 // Demo: toolbarRender
 func ToolbarRender() templ.Component {
 	actions := func(info image.ActionsInfo) content.Node {
-		action := func(name, label string) templ.Component {
-			return element.HTML("button")(info.Attributes(name), antgo.Text(label))
+		action := func(name string, icon templ.Component) templ.Component {
+			return element.HTML("button")(info.Attributes(name), icon)
 		}
 		return content.View(row(
-			action("flipY", "↕"),
-			action("flipX", "↔"),
-			action("rotateLeft", "↶"),
-			action("rotateRight", "↷"),
-			action("zoomOut", "−"),
-			action("zoomIn", "+"),
+			action("flipY", icons.SwapOutlined(icons.Props{Rotate: 90})),
+			action("flipX", icons.SwapOutlined()),
+			action("rotateLeft", icons.RotateLeftOutlined()),
+			action("rotateRight", icons.RotateRightOutlined()),
+			action("zoomOut", icons.ZoomOutOutlined()),
+			action("zoomIn", icons.ZoomInOutlined()),
 			element.New(
 				"a",
 				element.Props{Attrs: templ.Attributes{"href": photo, "download": "landscape.svg"}},

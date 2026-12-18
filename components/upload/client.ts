@@ -390,6 +390,8 @@ export const mount: Mount = (root, context) =>
       });
     function paint() {
       if (disposed) return;
+      // afterCommit may run after mount has already marked the component ready.
+      const initialFiles = ready ? undefined : inner;
       const painting = signature();
       const plan = prepare();
       root.className = plan.root.className ?? "";
@@ -430,7 +432,7 @@ export const mount: Mount = (root, context) =>
         const live = new Set(current().map((file) => file.uid));
         for (const uid of xhrs.keys()) if (!live.has(uid)) xhrs.delete(uid);
         thumbnails.sync(plan.listType, plan.list.enabled === true);
-        contents.sync(plan, themeStamp);
+        contents.sync(plan, themeStamp, initialFiles === inner);
       });
     }
     function snapshot(): JSONValue {

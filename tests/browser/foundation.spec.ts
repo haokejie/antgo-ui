@@ -338,7 +338,7 @@ test("component catalog links, local filtering and dark mode preserve the select
   await page.goto("/components/overview");
   const main = page.getByRole("main");
   const query = main.getByRole("searchbox");
-  await expect(main.locator(".catalog-grid a")).toHaveCount(71);
+  await expect(main.locator(".catalog-grid a")).toHaveCount(72);
   await query.fill("不存在的组件");
   await expect(main.locator(".no-results")).toBeVisible();
   await query.fill("滑动输入条");
@@ -491,6 +491,11 @@ test("the upload gallery sends files locally only after manual start or crop con
     mimeType: "image/png",
     buffer: await page.locator("#examples").screenshot(),
   };
+  await expect(
+    page.locator(
+      '#showcase-upload-actions-root [data-antgo-upload-control="remove"] svg[data-icon="star"]',
+    ),
+  ).toHaveCount(3);
   const start = page.locator("#upload-start");
   await expect(start).toBeDisabled();
   await page.locator("#upload-demo-upload-manually input[type=file]").setInputFiles(file);
@@ -508,4 +513,62 @@ test("the upload gallery sends files locally only after manual start or crop con
   expect((await cropped).ok()).toBe(true);
   await expect(crop).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test("icon gallery filters, previews and copies Go icons without server requests", async ({
+  page,
+}) => {
+  await page.addInitScript(captureClipboard);
+  const healthy = await openComponent(page, "/components/icon");
+  const updates: string[] = [];
+  page.on("request", (req) => {
+    if (req.method() === "POST") updates.push(req.url());
+  });
+  const gallery = page.locator(".icon-explorer");
+  const icons = gallery.locator(".icon-grid button:visible");
+  await expect(icons).toHaveCount(848);
+  await expect(gallery.locator(".icon-grid button > [data-antgo-icon] > svg")).toHaveCount(848);
+  const search = gallery.getByRole("searchbox");
+  await search.fill("客服");
+  await expect(icons).toHaveCount(3);
+  await icons.first().click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-copied",
+    "icons.CustomerServiceOutlined()",
+  );
+  await gallery.getByRole("button", { name: "双色风格" }).click();
+  await expect(icons).toHaveCount(1);
+  await search.fill("heart-two-tone");
+  await gallery.getByRole("button", { name: "预览", exact: true }).click();
+  await gallery.getByRole("button", { name: "HeartTwoTone", exact: true }).click();
+  const dialog = gallery.getByRole("dialog");
+  await dialog.locator("[name=rotate]").press("ArrowRight");
+  await dialog.getByRole("checkbox").check();
+  await expect(dialog.locator(".icon-sample [data-antgo-icon-spin]")).toBeVisible();
+  await dialog.getByRole("button", { name: "复制 Go 代码" }).click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-copied",
+    /icons\.HeartTwoTone\(icons\.Props\{.*Rotate: 15, Spin: true/,
+  );
+  await page.keyboard.press("Escape");
+  await search.fill("no-such-icon");
+  await gallery.getByRole("button", { name: "清空筛选" }).click();
+  await expect(icons).toHaveCount(848);
+  expect(updates).toEqual([]);
+  await healthy();
+});
+
+test("FloatButton uses the same customer service SVG as the icon gallery", async ({ page }) => {
+  const healthy = await openComponent(
+    page,
+    "/components/float-button?example=float-button-demo-shape",
+  );
+  const stage = page.locator("#float-button-demo-shape .demo-stage");
+  await expect(stage.locator('svg[data-icon="customer-service"]')).toHaveCount(2);
+  await expect(stage).not.toContainText("☏");
+  await page.locator("#float-button-demo-shape .demo-code-toggle").click();
+  await expect(page.locator("#float-button-demo-shape .demo-source")).toContainText(
+    "icons.CustomerServiceOutlined()",
+  );
+  await healthy();
 });

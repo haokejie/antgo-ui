@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -53,8 +54,8 @@ func Centered() templ.Component {
 // Demo: icon
 func Icon() templ.Component {
 	items := panes(3)
-	for i, icon := range []string{"●", "♟", "♥"} {
-		items[i].Icon = content.Text(icon)
+	for i, icon := range []templ.Component{icons.AppleOutlined(), icons.AndroidOutlined(), icons.HeartOutlined()} {
+		items[i].Icon = content.View(icon)
 	}
 	return tabs.New(tabs.Props{DefaultActiveKey: option.Some("2"), Items: items})
 }

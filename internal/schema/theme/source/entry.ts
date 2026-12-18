@@ -11,3 +11,4 @@ export { tooltipContrast } from './components/tooltip';
 export { progressLayout, progressBright } from './components/progress';
 
 export { avatarSizeStyle } from './components/avatar';
+export { generateColorPalettes } from './themes/default/colors';

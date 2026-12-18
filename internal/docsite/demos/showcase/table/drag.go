@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/table"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/value"
 	"net/http"
 	"strings"
@@ -78,7 +79,7 @@ func DragSortingHandler(mux *http.ServeMux, app *antgo.App) (templ.Component, er
 			return content.View(element.New(
 				"span",
 				element.Props{Attrs: templ.Attributes{"draggable": "true", "data-table-drag": "tr", "aria-label": "Drag row"}},
-				antgo.Text("☰"),
+				icons.HolderOutlined(),
 			)), nil
 		},
 	}

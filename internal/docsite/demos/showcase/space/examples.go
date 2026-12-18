@@ -21,6 +21,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/upload"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"strconv"
@@ -34,7 +35,7 @@ func Base() templ.Component {
 		button.New(button.Props{Type: button.Primary}, antgo.Text("Button")),
 		upload.New(
 			upload.Props{BeforeUpload: upload.BeforeRule{Decision: upload.Keep}},
-			button.New(button.Props{Icon: antgo.Text("⇧")}, antgo.Text("Click to Upload")),
+			button.New(button.Props{Icon: icons.UploadOutlined()}, antgo.Text("Click to Upload")),
 		),
 		popconfirm.New(
 			popconfirm.Props{
@@ -148,7 +149,7 @@ func Compact() templ.Component {
 		row(field("calc(100% - 200px)", "https://ant.design"), submit),
 		row(
 			field("65%", "git@github.com:ant-design/ant-design.git"),
-			tooltip.New(tooltip.Props{Title: content.Text("copy git url")}, button.New(button.Props{}, antgo.Text("⧉"))),
+			tooltip.New(tooltip.Props{Title: content.Text("copy git url")}, button.New(button.Props{}, icons.CopyOutlined())),
 		),
 		row(region(), field("50%", "Xihu District, Hangzhou")),
 		row(search("30%", "0571"), search("50%", "26888888"), search("20%", "+1")),
@@ -185,18 +186,18 @@ func buttons(kind button.Type, prefix string, count int) []templ.Component {
 
 // Demo: compact-buttons
 func CompactButtons() templ.Component {
-	var icons []templ.Component
+	var iconButtons []templ.Component
 	for i, label := range []string{"Like", "Comment", "Star", "Heart", "Share", "Download", "More"} {
-		glyph := []string{"♧", "▤", "☆", "♡", "↗", "↓", "•••"}[i]
-		icons = append(
-			icons,
+		glyph := []icons.Component{icons.LikeOutlined, icons.CommentOutlined, icons.StarOutlined, icons.HeartOutlined, icons.ShareAltOutlined, icons.DownloadOutlined, icons.EllipsisOutlined}[i]
+		iconButtons = append(
+			iconButtons,
 			tooltip.New(
 				tooltip.Props{Title: content.Text(label)},
-				button.New(button.Props{Attrs: templ.Attributes{"aria-label": label}, Icon: antgo.Text(glyph)}),
+				button.New(button.Props{Attrs: templ.Attributes{"aria-label": label}, Icon: glyph()}),
 			),
 		)
 	}
-	var rows = []templ.Component{space.Compact(space.CompactProps{}, icons...)}
+	var rows = []templ.Component{space.Compact(space.CompactProps{}, iconButtons...)}
 	for _, kind := range []button.Type{button.Primary, button.Default} {
 		items := buttons(kind, "Button ", 4)
 		for _, disabled := range []bool{true, false} {
@@ -204,7 +205,7 @@ func CompactButtons() templ.Component {
 				items,
 				tooltip.New(
 					tooltip.Props{Title: content.Text("Tooltip")},
-					button.New(button.Props{Type: kind, Disabled: option.Some(disabled), Icon: antgo.Text("↓")}),
+					button.New(button.Props{Type: kind, Disabled: option.Some(disabled), Icon: icons.DownloadOutlined()}),
 				),
 			)
 		}

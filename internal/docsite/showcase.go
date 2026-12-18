@@ -11,14 +11,16 @@ import (
 
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
+	doccontent "github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/docsite/demos"
 	"github.com/haokejie/antgo-ui/internal/docsite/reference"
 	"github.com/haokejie/antgo-ui/theme"
 )
 
 type exampleFactory struct {
-	render   func() templ.Component
-	register func(*http.ServeMux, *antgo.App) (templ.Component, error)
+	render       func() templ.Component
+	withContents func(*doccontent.Registry) (templ.Component, error)
+	register     func(*http.ServeMux, *antgo.App) (templ.Component, error)
 }
 
 type showcase struct {
@@ -52,6 +54,16 @@ func loadShowcases(mux *http.ServeMux, app *antgo.App) (map[string]*showcase, er
 				return nil, fmt.Errorf("missing %s, regenerate component examples", id)
 			}
 			scene := demos.Scenario{ID: id, Title: e.Title, Description: e.Description, Wide: e.Wide, Source: []demos.SourceFile{{Name: strings.ReplaceAll(e.Key, "-", "_") + ".go", Code: e.Code}}}
+			if factory.withContents != nil {
+				registry, err := demos.DocContentRegistry()
+				if err != nil {
+					return nil, err
+				}
+				scene.Content, err = factory.withContents(registry)
+				if err != nil {
+					return nil, fmt.Errorf("%s: %w", id, err)
+				}
+			}
 			if factory.register != nil {
 				scene.Content, err = factory.register(mux, app)
 				if err != nil {
@@ -164,6 +176,15 @@ func apiTarget(id string, f apiField) string {
 // The short usage examples also appear on the detailed integration pages.
 var usageExamples = map[string]string{
 	"float-button": demos.FloatButtonExample,
+	"icon": `import (
+    "github.com/haokejie/antgo-ui/icons"
+    "github.com/haokejie/antgo-ui/components/button"
+    antgo "github.com/haokejie/antgo-ui"
+)
+
+button.New(button.Props{
+    Icon: icons.SearchOutlined(),
+}, antgo.Text("搜索"))`,
 	"typography":   demos.TypographyExample,
 	"divider":      dividerExample,
 	"flex":         flexExample,

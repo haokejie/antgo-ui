@@ -71,6 +71,19 @@ func nativeGraphicsColor(color string) string {
 	return input
 }
 
+// IconSecondary uses the first swatch of the Ant Design two-tone palette.
+func IconSecondary(color string) (string, error) {
+	palette, err := execute(nil, "generateColorPalettes", color)
+	if err != nil {
+		return "", err
+	}
+	secondary, ok := palette["1"].(string)
+	if !ok {
+		return "", fmt.Errorf("icons: invalid color palette")
+	}
+	return secondary, nil
+}
+
 func ProgressBright(color string) (map[string]any, error) {
 	return execute(nil, "progressBright", nativeGraphicsColor(color))
 }

@@ -20,5 +20,9 @@ export function prepare(input: {
   }
   if (input.dragState !== undefined) context.dragState = input.dragState;
   const plan = nativePrepare(props, context);
-  return computedValue(plan);
+  // The Go renderer consumes the projected fields. The duplicate source tree
+  // is used only by native-plan tests and can exceed the wire depth when an
+  // error tooltip encloses a custom action icon.
+  const items = plan.items.map(({ structure: _structure, ...item }) => item);
+  return computedValue({ ...plan, items });
 }

@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -468,7 +469,7 @@ func InputSearchClones(b InputSearchCloneBindings) Scenario {
 		buttons = append(buttons, button.New(button.Props{ID: "search71-" + string(v), OnClick: event.Do[button.Click](config.SetVariant("search71-demo-scope", v))}, antgo.Text(string(v))))
 	}
 	native := element.New("button", element.Props{Class: "search71-native-button", Attrs: templ.Attributes{"type": "button"}, Style: semantic.Style{"padding": "4px 12px", "white-space": "nowrap", "flex-shrink": "0", "color": "inherit", "border": "1px solid #8c8c8c", "border-radius": "0 6px 6px 0", "background": "transparent"}, Events: event.DOMEvents{{Type: event.DOMType("click"), Binding: event.Do[event.DOMEvent](state.Set(nativeValue, "原按钮先改值"))}}}, antgo.Text("原生按钮"))
-	antd := button.New(button.Props{Color: "danger", Variant: button.Outlined, Size: button.Large, Icon: antgo.Text("→"), IconPlacement: button.End, ResolveSemantic: func(info semantic.Info) semantic.Slots {
+	antd := button.New(button.Props{Color: "danger", Variant: button.Outlined, Size: button.Large, Icon: icons.ArrowRightOutlined(), IconPlacement: button.End, ResolveSemantic: func(info semantic.Info) semantic.Slots {
 		p := info.Props.(button.Props)
 		opacity := "1"
 		if p.Disabled.Or(false) {

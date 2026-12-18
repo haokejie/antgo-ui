@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -89,9 +90,8 @@ func CustomIndicator() templ.Component {
 		items = append(
 			items,
 			spin.New(spin.Props{
-				Indicator:      content.Text("◴"),
-				IndicatorStyle: semantic.Style{"font-size": fmt.Sprintf("%dpx", size)},
-				Class:          "showcase-spin-indicator",
+				RenderIndicator: icons.Renderer(icons.LoadingOutlined),
+				IndicatorStyle:  semantic.Style{"font-size": fmt.Sprintf("%dpx", size)},
 			}),
 		)
 	}

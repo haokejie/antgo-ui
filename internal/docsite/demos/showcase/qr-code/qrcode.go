@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -67,11 +68,11 @@ func CustomStatusRender() templ.Component {
 				return content.View(stack(spin.New(spin.Props{}), antgo.Text("Loading...")))
 			case qrcode.Expired:
 				return content.View(stack(
-					antgo.Text("⊗ "+info.Locale.Expired),
-					info.RefreshButton(button.Props{Type: button.Link}, antgo.Text("↻ "+info.Locale.Refresh)),
+					antgo.Group(icons.CloseCircleOutlined(), antgo.Text(" "+info.Locale.Expired)),
+					info.RefreshButton(button.Props{Type: button.Link, Icon: icons.ReloadOutlined()}, antgo.Text(info.Locale.Refresh)),
 				))
 			case qrcode.Scanned:
-				return content.View(element.New("span", element.Props{Style: semantic.Style{"color": "green"}}, antgo.Text("✓ "+info.Locale.Scanned)))
+				return content.View(element.New("span", element.Props{Style: semantic.Style{"color": "green"}}, icons.CheckCircleOutlined(), antgo.Text(" "+info.Locale.Scanned)))
 			}
 			return content.Null()
 		},
@@ -89,16 +90,16 @@ func Type() templ.Component {
 // Demo: customSize
 func CustomSize() templ.Component {
 	size := state.New("qrcode-size", 160.0)
-	adjust := func(label string, delta, limit float64, comparison string) templ.Component {
+	adjust := func(glyph templ.Component, label string, delta, limit float64, comparison string) templ.Component {
 		next := expr.Call("add", expr.Value(), expr.Literal(delta))
 		limited := expr.If(expr.Call(comparison, next, expr.Literal(limit)), expr.Literal(limit), next)
 		return button.New(button.Props{
-			DisabledWhen: state.Is(size, limit),
-			OnClick:      event.Do[button.Click](state.Update(size, limited)),
+			Icon: glyph, DisabledWhen: state.Is(size, limit),
+			OnClick: event.Do[button.Click](state.Update(size, limited)),
 		}, antgo.Text(label))
 	}
 	return stack(
-		space.Compact(space.CompactProps{}, adjust("− Smaller", -10, 48, "less"), adjust("+ Larger", 10, 300, "greater")),
+		space.Compact(space.CompactProps{}, adjust(icons.MinusOutlined(), "Smaller", -10, 48, "less"), adjust(icons.PlusOutlined(), "Larger", 10, 300, "greater")),
 		qrcode.New(qrcode.Props{
 			Value: target, ErrorLevel: qrcode.H, Icon: icon,
 			BindSize: state.Bind(size), IconSizeRatio: option.Some(0.25),

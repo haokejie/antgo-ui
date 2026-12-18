@@ -15,6 +15,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
@@ -56,7 +57,7 @@ func Element(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			skeleton.Avatar(skeleton.ElementProps{Active: v.Active, Size: v.Size, Shape: v.Avatar}),
 			skeleton.Input(p),
 			skeleton.Image(skeleton.ElementProps{Active: v.Active}),
-			skeleton.Node(skeleton.ElementProps{Active: v.Active}, antgo.Text("▥")),
+			skeleton.Node(skeleton.ElementProps{Active: v.Active}, icons.DotChartOutlined()),
 		)
 	}
 	change, err := event.NewEndpoint[form.ValuesChange](
@@ -148,7 +149,7 @@ func List() templ.Component {
 					card.New(
 						card.Props{
 							Title: content.Text(fmt.Sprintf("ant design part %d", i+1)),
-							Extra: content.Text("☆ 156   ♡ 156   ✉ 2"),
+							Extra: content.View(antgo.Group(icons.StarOutlined(), antgo.Text(" 156 "), icons.LikeOutlined(), antgo.Text(" 156 "), icons.MessageOutlined(), antgo.Text(" 2"))),
 						},
 						antgo.Text("Ant Design, a design language for background applications, is refined by Ant UED Team."),
 						element.New(

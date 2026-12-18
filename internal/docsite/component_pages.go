@@ -43,6 +43,7 @@ var componentGroups = []pageGroup{
 	{"通用", []componentPage{
 		{"/components/button", "Button 按钮"},
 		{"/components/float-button", "FloatButton 悬浮按钮"},
+		{"/components/icon", "Icon 图标"},
 		{"/components/typography", "Typography 排版"},
 	}},
 	{"布局", []componentPage{
