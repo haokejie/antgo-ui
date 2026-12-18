@@ -90,7 +90,8 @@ function text(view: View): void {
     semantic(node, root.id, "description");
     trigger.append(node);
   }
-  node.className = classes(`${c.prefix}-trigger-text`, state.classNames.description);
+  const className = classes(`${c.prefix}-trigger-text`, state.classNames.description);
+  if (node.className !== className) node.className = className;
   if (customText) return;
   const gradient = ui.color.colors !== undefined && !ui.color.cleared,
     frame = JSON.stringify([gradient, ui.trigger.text]);
@@ -115,33 +116,35 @@ function text(view: View): void {
 
 // This painter updates source projections only. Child controls keep their own
 // controllers, DOM, subscriptions and input drafts.
-export function paintView(view: View): string {
+export function paintView(view: View, colorsOnly = false): string {
   const { root, trigger, content, popup, c, ui, state } = view,
     owner = `[data-antgo-colorpicker-owner="${quote(c.triggerId)}"]`,
     css: string[] = [geometryStyle(c.triggerId, ui)];
   if (trigger?.hasAttribute("data-antgo-colorpicker-trigger")) {
-    const status = trigger.dataset.antgoFieldStatus ?? "";
-    if (status && !["success", "warning", "error", "validating"].includes(status))
-      throw Error("colorpicker: invalid inherited Form status");
-    trigger.dataset.antgoSemanticOwner = root.id;
-    trigger.dataset.antgoSemanticState = state.key;
-    trigger.className = classes(
-      `${c.prefix}-trigger`,
-      status && `${c.prefix}-status-${status}`,
-      c.size === "small" && `${c.prefix}-sm`,
-      c.size === "large" && `${c.prefix}-lg`,
-      trigger.dataset.antgoColorpickerProviderClass,
-      c.rootClass,
-      root.dataset.antgoCssVar,
-      `${c.prefix}-css-var`,
-      c.rtl && `${c.prefix}-rtl`,
-      c.callerClass,
-      c.hashClass,
-      state.classNames.root,
-      ui.open && `${c.prefix}-trigger-active`,
-      state.key === "disabled" && `${c.prefix}-trigger-disabled`,
-    );
-    body(view);
+    if (!colorsOnly) {
+      const status = trigger.dataset.antgoFieldStatus ?? "";
+      if (status && !["success", "warning", "error", "validating"].includes(status))
+        throw Error("colorpicker: invalid inherited Form status");
+      trigger.dataset.antgoSemanticOwner = root.id;
+      trigger.dataset.antgoSemanticState = state.key;
+      trigger.className = classes(
+        `${c.prefix}-trigger`,
+        status && `${c.prefix}-status-${status}`,
+        c.size === "small" && `${c.prefix}-sm`,
+        c.size === "large" && `${c.prefix}-lg`,
+        trigger.dataset.antgoColorpickerProviderClass,
+        c.rootClass,
+        root.dataset.antgoCssVar,
+        `${c.prefix}-css-var`,
+        c.rtl && `${c.prefix}-rtl`,
+        c.callerClass,
+        c.hashClass,
+        state.classNames.root,
+        ui.open && `${c.prefix}-trigger-active`,
+        state.key === "disabled" && `${c.prefix}-trigger-disabled`,
+      );
+      body(view);
+    }
     text(view);
   } else if (trigger) {
     css.push(`#${CSS.escape(trigger.id)}{--ant-color-picker-value:${cssValue(ui.trigger.css)};}`);
@@ -173,32 +176,34 @@ export function paintView(view: View): string {
     }
   }
   if (popup) {
-    clearPopupView(popup);
-    const names = tokens(
-      classes(
-        c.prefix,
-        c.hashClass,
-        c.rootClass,
-        root.dataset.antgoCssVar,
-        `${c.prefix}-css-var`,
-        c.rtl && `${c.prefix}-rtl`,
-        state.classNames["popup.root"],
-      ),
-    );
-    const added = applyPopupClasses(popup, names);
-    // rc-trigger appends placement after the composed overlay classes.
-    const placement = [...popup.classList].find((name) =>
-      name.startsWith(`${popup.classList.item(0)}-placement-`),
-    );
-    if (placement && added) {
-      popup.classList.remove(placement);
-      popup.classList.add(placement);
-    }
-    popup.dataset.antgoColorpickerPopupOwner = c.triggerId;
-    if (content) {
-      clearPopupView(content);
-      applyPopupClasses(content, tokens(state.classNames["popup.container"] ?? ""));
-      content.dataset.antgoColorpickerContainerOwner = c.triggerId;
+    if (!colorsOnly) {
+      clearPopupView(popup);
+      const names = tokens(
+        classes(
+          c.prefix,
+          c.hashClass,
+          c.rootClass,
+          root.dataset.antgoCssVar,
+          `${c.prefix}-css-var`,
+          c.rtl && `${c.prefix}-rtl`,
+          state.classNames["popup.root"],
+        ),
+      );
+      const added = applyPopupClasses(popup, names);
+      // rc-trigger appends placement after the composed overlay classes.
+      const placement = [...popup.classList].find((name) =>
+        name.startsWith(`${popup.classList.item(0)}-placement-`),
+      );
+      if (placement && added) {
+        popup.classList.remove(placement);
+        popup.classList.add(placement);
+      }
+      popup.dataset.antgoColorpickerPopupOwner = c.triggerId;
+      if (content) {
+        clearPopupView(content);
+        applyPopupClasses(content, tokens(state.classNames["popup.container"] ?? ""));
+        content.dataset.antgoColorpickerContainerOwner = c.triggerId;
+      }
     }
     for (const style of state.styles) {
       if (style.part !== "popup.root" && style.part !== "popup.container") continue;

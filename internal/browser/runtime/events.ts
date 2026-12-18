@@ -1357,7 +1357,14 @@ export class Events {
             );
             const previousModels = this.models.snapshot();
             const previousTheme = this.themes.snapshot();
-            const restoreNative = this.checkpointNative();
+            // An intermediate value read only by a later action cannot
+            // affect mounted controls. Patches can also write Form metadata.
+            const dataOnly = immediate.every(
+              ({ type, target }) =>
+                (type === "model.set" || type === "model.update" || type === "model.toggle") &&
+                !this.models.hasSubscribers(target),
+            );
+            const restoreNative = dataOnly ? undefined : this.checkpointNative();
             const batch = this.models.batch();
             const publication = this.publication();
             try {
@@ -1385,7 +1392,7 @@ export class Events {
                 for (const restore of [
                   () => publication.rollback(),
                   () => this.themes.restoreStyleOrder(previousTheme.order),
-                  restoreNative,
+                  () => restoreNative?.(),
                 ]) {
                   try {
                     restore();

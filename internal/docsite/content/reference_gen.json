@@ -16972,7 +16972,7 @@
         ]
       }
     ],
-    "CSS": ".image-demo-video {\n  max-width: 90vw;\n  max-height: 80vh;\n}\n"
+    "CSS": ".image-demo-video {\n  max-width: 90vw;\n  max-height: 80vh;\n}\n\n/* The preview covers the demo. Keep its progress text but skip the moving blur layers. */\nbody:has([data-antgo-image-preview]) #image-demo-placeholder .ant-image-progress-wrapper {\n  backdrop-filter: none;\n}\n\nbody:has([data-antgo-image-preview]) #image-demo-placeholder\n  :is(.ant-image-progress-ink-1, .ant-image-progress-ink-2) {\n  display: none;\n}\n"
   },
   {
     "Slug": "input-number",

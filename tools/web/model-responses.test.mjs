@@ -370,3 +370,47 @@ test("a private mount initializes new owners and coalesces writes with the surro
   outer.commit();
   assert.deepEqual(calls, ["existing", "new", "bound"]);
 });
+
+test("local intermediate values only checkpoint native controls when observed", async () => {
+  const { models } = environment();
+  const graph = {};
+  const themes = {
+    graph,
+    resources: new Set(),
+    computer: { settle: (run) => run([]) },
+    prepare: () => ({ graph }),
+    snapshot: () => ({ graph }),
+    install() {},
+  };
+  let checkpoints = 0;
+  const events = new api.Events({ development: false }, models, assert.fail, themes, () => {
+    checkpoints++;
+    return () => {};
+  });
+  const write = (css) =>
+    events.request(
+      { isConnected: true },
+      "colorpicker.change",
+      {
+        kind: "local",
+        commands: [
+          {
+            type: "model.update",
+            target: "reply",
+            data: { op: "get", args: [{ op: "values" }, { op: "literal", value: "css" }] },
+          },
+        ],
+      },
+      { css },
+      () => true,
+    );
+  await write("#1677ff");
+  assert.equal(models.get("reply"), "#1677ff");
+  assert.equal(checkpoints, 0);
+  const stop = models.subscribe(() => {}, [{ model: "reply" }]);
+  await write("#ffffff");
+  assert.equal(checkpoints, 1);
+  stop();
+  await write("#000000");
+  assert.equal(checkpoints, 1);
+});

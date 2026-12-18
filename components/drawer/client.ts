@@ -312,9 +312,12 @@ export const mount: Mount = (root, context) =>
       dragEvents = events;
       document.addEventListener(
         "mousemove",
-        (event) =>
-          run(() => {
-            if (!gesture) return;
+        (event) => {
+          if (!gesture || busy || disposed) return;
+          // The portal, motion, focus lock and descendants remain mounted
+          // throughout a resize. Only the wrapper dimension changes.
+          const previous = current;
+          try {
             current = resized(
               gesture.size,
               gesture.position,
@@ -322,9 +325,21 @@ export const mount: Mount = (root, context) =>
               c.placement,
               c.maxSize,
             );
-            paint();
+            semantic.write(plan());
             emit("resize", c.onResize, current);
-          }),
+          } catch (error) {
+            current = previous;
+            try {
+              semantic.write(plan());
+            } catch (rollback) {
+              context.report(
+                new AggregateError([error, rollback], "drawer: resize rollback failed"),
+              );
+              return;
+            }
+            context.report(error);
+          }
+        },
         { signal: events.signal },
       );
       document.addEventListener(

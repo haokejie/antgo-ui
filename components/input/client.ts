@@ -799,12 +799,16 @@ export const mount: Mount = (root, context) => {
       }
       const previousValue = value;
       const previousModels = config.binding ? context.models.snapshot() : undefined;
-      const restoreNative = context.checkpointNative();
+      let restoreNative: (() => void) | undefined;
       const focus = captureFocus();
       const publication = context.events.publication();
       const batch = config.binding ? context.models.batch() : undefined;
       try {
         const parent = readInputParentValue(root);
+        // A standalone edit updates this input only. Actions delivered after
+        // commit own their rollback, so they don't need a page-wide snapshot here.
+        if (config.binding || parent || root.dataset.antgoForm)
+          restoreNative = context.checkpointNative();
         // Search observes the original clear proposal before Form normalizes it.
         // The existing publication savepoint still discards it on rollback.
         if (clearEvent) search(proposed, "clear", clearEvent);
@@ -871,7 +875,7 @@ export const mount: Mount = (root, context) => {
         });
         attempt(() => restoreFocus(focus));
         attempt(() => publication.rollback());
-        attempt(restoreNative);
+        if (restoreNative) attempt(restoreNative);
         // The checkpoint was taken after the tentative browser edit. Do not
         // let that edit become the next change event's comparison value.
         if (config.textArea) trackedValue = input.value;

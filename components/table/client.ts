@@ -69,6 +69,7 @@ import {
   type Metrics,
   type Plan,
   plan,
+  prepareVirtualPresentation,
   readState,
   recordValue,
   recordValues,
@@ -250,6 +251,7 @@ export const mount: Mount = (root, context) =>
       stickyScrollbarSize: number | undefined,
       stickyController: ReturnType<typeof createStickyScrollController> | undefined,
       lastGeometry = "",
+      layoutCSS = "",
       pendingScroll: { left: number; top: number } | undefined;
     let virtualScroller: ReturnType<typeof createVirtualScroller> | undefined,
       pendingVirtual: VirtualMetrics | undefined = c.renderContext?.virtual
@@ -312,12 +314,9 @@ export const mount: Mount = (root, context) =>
       const spec = sp(),
         native = layout(p, spec, metrics),
         summary = c.summary && summaryLayout(p, spec, c.summary, metrics),
-        presentation = presented(),
-        css =
-          paintNativeLayout(root, c, prefix, p, native, summary) +
-          presentedCSS(root, presentation) +
-          virtualCSS +
-          [...virtualBars.values()].join("");
+        presentation = presented();
+      layoutCSS =
+        paintNativeLayout(root, c, prefix, p, native, summary) + presentedCSS(root, presentation);
       paintPresentationHeaders(presentation);
       if (native.fixColumn && !virtualScroller && body instanceof HTMLTableSectionElement) {
         const classes = new Map<string, string>();
@@ -332,6 +331,10 @@ export const mount: Mount = (root, context) =>
           }
       }
       paintHeaders(p);
+      writeGeometry();
+    }
+    function writeGeometry() {
+      const css = layoutCSS + virtualCSS + [...virtualBars.values()].join("");
       if (css !== lastGeometry) {
         lastGeometry = css;
         geometry.write(css || "/* Table measured layout */");
@@ -850,6 +853,18 @@ export const mount: Mount = (root, context) =>
       !!c.expandable?.expandedRowRender ||
       !!c.selection?.renderCell ||
       flatColumns(c.columns).some((column) => column.render || column.onCell);
+    // Plain virtual rows have no Go content or child controllers to mount.
+    const scalarGrid = c.virtual && !virtualGo && !c.selection && !c.expandable;
+    const virtualKeys = new WeakMap<Plan, Key[]>();
+    function rowKeys() {
+      const rows = current();
+      let keys = virtualKeys.get(rows);
+      if (!keys) {
+        keys = rows.flatRows.map((row) => row.key);
+        virtualKeys.set(rows, keys);
+      }
+      return keys;
+    }
     function virtualMetrics(): VirtualMetrics {
       return {
         ...metrics,
@@ -857,21 +872,33 @@ export const mount: Mount = (root, context) =>
       };
     }
     let cachedVirtual:
-      | { spec: Spec; state: typeof state; metrics: string; plan: VirtualPresentation }
+      | {
+          spec: Spec;
+          state: typeof state;
+          width: number | undefined;
+          metrics: string;
+          plan: VirtualPresentation;
+          project: ReturnType<typeof prepareVirtualPresentation>;
+        }
       | undefined;
     function viewportVirtual(): VirtualPresentation | undefined {
       if (!c.virtual) return undefined;
       const spec = sp(),
         measured = virtualMetrics(),
+        width = measured.componentWidth,
         key = canonical(measured);
-      if (
-        cachedVirtual?.spec === spec &&
-        cachedVirtual.state === state &&
-        cachedVirtual.metrics === key
-      )
-        return cachedVirtual.plan;
-      const result = virtualPresentation(state, spec, measured, cellSemantics(semantics(c)));
-      cachedVirtual = { spec, state, metrics: key, plan: result };
+      const cached =
+        cachedVirtual?.spec === spec && cachedVirtual.state === state ? cachedVirtual : undefined;
+      if (cached?.metrics === key) return cached.plan;
+      // Selection, expansion and Go callbacks can change a row independently
+      // of the viewport. Reuse the source only for a fixed scalar grid.
+      let project = scalarGrid && cached && cached.width === width ? cached.project : undefined;
+      if (!project) {
+        const source = scalarGrid ? presentationSpec(c, spec) : spec;
+        project = prepareVirtualPresentation(state, source, width);
+      }
+      const result = project(measured, cellSemantics(semantics(c)));
+      cachedVirtual = { spec, state, width, metrics: key, plan: result, project };
       return result;
     }
     function windowFrame(value: { start: number; end: number; rows: Key[] }) {
@@ -1460,15 +1487,20 @@ export const mount: Mount = (root, context) =>
               : meta?.props,
           );
         },
-        retire,
+        retire: (node) => {
+          if (scalarGrid) node.remove();
+          else retire(node);
+        },
         mount: (node) => {
+          if (scalarGrid) return;
           wireSelection(current());
           context.mountOwned(node);
         },
         place: placeVirtual,
         styles: (css) => {
           virtualCSS = css;
-          paintGeometry();
+          if (scalarGrid && layoutCSS) writeGeometry();
+          else paintGeometry();
         },
       });
       virtualCSS = rendered.css;
@@ -1481,7 +1513,7 @@ export const mount: Mount = (root, context) =>
         scroller = createVirtualScroller({
           root: grid,
           holder,
-          keys: () => current().flatRows.map((row) => row.key),
+          keys: rowKeys,
           presentation: () => {
             const plan = viewportVirtual();
             if (plan?.bodyKind !== "virtual") throw Error("table: stale virtual scroll owner");
@@ -1491,7 +1523,7 @@ export const mount: Mount = (root, context) =>
             if (!restoring && grid.isConnected && !virtualFrame)
               virtualFrame = requestAnimationFrame(() => {
                 virtualFrame = 0;
-                if (!disposed && grid.isConnected) run(() => {});
+                if (!disposed && grid.isConnected) run(() => {}, scalarGrid);
               });
           },
           onScroll: ({ x, event }) => {
@@ -1502,7 +1534,7 @@ export const mount: Mount = (root, context) =>
           },
           paintScrollbar: (axis, value) => {
             virtualBars.set(axis, paintVirtualScrollbar(root, axis, value));
-            paintGeometry();
+            writeGeometry();
           },
           report: context.report,
         });
@@ -1682,12 +1714,14 @@ export const mount: Mount = (root, context) =>
     let publishedPage = pagers.length ? pageSignature(current()) : undefined;
     function paintCurrentRows(p: Plan, virtual: VirtualPresentation | undefined) {
       if (virtual?.bodyKind === "virtual") {
-        const projection = virtualPresentation(
-          state,
-          presentationSpec(c, sp()),
-          virtualMetrics(),
-          cellSemantics(semantics(c)),
-        );
+        const projection = scalarGrid
+          ? virtual
+          : virtualPresentation(
+              state,
+              presentationSpec(c, sp()),
+              virtualMetrics(),
+              cellSemantics(semantics(c)),
+            );
         paintVirtualRows(projection);
       } else {
         ordinaryBody();
@@ -1892,7 +1926,7 @@ export const mount: Mount = (root, context) =>
         }
       };
     }
-    function transaction(work: () => void) {
+    function transaction(work: () => void, viewportOnly = false) {
       if (disposed) return;
       if (busy) {
         work();
@@ -1904,7 +1938,10 @@ export const mount: Mount = (root, context) =>
       busy = true;
       try {
         work();
-        paint();
+        // Scroll offsets do not change columns, sort, pagination or row data.
+        const viewport = viewportOnly && viewportVirtual();
+        if (viewport && viewport.bodyKind === "virtual") paintVirtualRows(viewport);
+        else paint();
         batch.commit();
       } catch (error) {
         const errors = [error];
@@ -1920,9 +1957,9 @@ export const mount: Mount = (root, context) =>
       }
       publication.commit();
     }
-    function run(work: () => void) {
+    function run(work: () => void, viewportOnly = false) {
       try {
-        transaction(work);
+        transaction(work, viewportOnly);
       } catch (e) {
         context.report(e);
       }

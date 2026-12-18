@@ -344,7 +344,7 @@ func New(props Props) templ.Component {
 				for name, value := range v.Field {
 					attrs[name] = value
 				}
-				classes := []any{prefix + "-trigger"}
+				classes := []string{prefix + "-trigger"}
 				attrs["data-antgo-prefix"] = prefix
 				attrs["data-antgo-colorpicker-provider-class"] = defaults.Class
 				if status := control.CurrentStatus(ctx); status != nil {

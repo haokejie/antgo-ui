@@ -240,6 +240,8 @@ test("homepage palette drag previews locally and leaves the gallery alone until 
   page.on("request", (request) => {
     if (request.method() === "POST") posts.push(request.url());
   });
+  await page.setViewportSize({ width: 1680, height: 1345 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   const healthy = await openComponent(page, "/");
   const trigger = page.locator("#home-color");
   const sample = page.getByRole("button", { name: "主要按钮" });
@@ -250,6 +252,19 @@ test("homepage palette drag previews locally and leaves the gallery alone until 
   if (!box) throw Error("Missing picker palette");
   const calendar = page.locator(".gallery-calendar");
   const color = await sample.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const frames = await page.locator(".home-wave").evaluateHandle((node) => {
+    const ctx = (node as HTMLCanvasElement).getContext("2d");
+    if (!ctx) throw Error("Missing wave canvas");
+    const clear = ctx.clearRect.bind(ctx);
+    let count = 0;
+    ctx.clearRect = (...args) => {
+      count++;
+      clear(...args);
+    };
+    return () => count;
+  });
+  const frameCount = () => frames.evaluate((read) => read());
+  await expect.poll(frameCount).toBeGreaterThan(0);
   await page.mouse.move(box.x + 16, box.y + 16);
   await page.mouse.down();
   const readColor = async () => {
@@ -258,8 +273,16 @@ test("homepage palette drag previews locally and leaves the gallery alone until 
     return text;
   };
   const first = await readColor();
+  const paused = await frameCount();
   const writes = await watchDOMWrites(calendar);
-  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.6, { steps: 10 });
+  const x = Math.floor(box.x + box.width * 0.8);
+  const y = Math.floor(box.y + box.height * 0.6);
+  await page.mouse.move(x, y, { steps: 10 });
+  const handle = await palette.locator("[data-antgo-colorpicker-transform]").boundingBox();
+  if (!handle) throw Error("Missing color handle");
+  expect(Math.abs(handle.x + handle.width / 2 - x)).toBeLessThan(1);
+  expect(Math.abs(handle.y + handle.height / 2 - y)).toBeLessThan(1);
+  expect(await frameCount()).toBe(paused);
   const last = await readColor();
   expect(last).not.toBe(first);
   await expect(sample).toHaveCSS("background-color", color);
@@ -268,6 +291,8 @@ test("homepage palette drag previews locally and leaves the gallery alone until 
   await expect(sample).toHaveCSS("background-color", `rgb(${rgb.join(", ")})`);
   await expect(trigger).toHaveText(last);
   expect(await writes()).toBe(0);
+  await expect.poll(frameCount).toBeGreaterThan(paused);
+  await frames.dispose();
   expect(posts).toEqual([]);
   await healthy();
 });
@@ -317,6 +342,30 @@ test("homepage gallery confines live demos to the scroll rail", async ({ page })
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await healthy();
 });
+
+for (const [slug, demo, holder, first] of [
+  ["table", "virtual-list", ".ant-table-tbody-virtual-holder", "First_0"],
+  ["tree", "virtual-scroll", ".ant-tree-list-holder", "0-0"],
+]) {
+  test(`${slug} virtual scroll changes the visible rows without rewriting other examples`, async ({
+    page,
+  }) => {
+    const healthy = await openComponent(page, `/components/${slug}`);
+    const viewport = page.locator(`#${slug}-demo-${demo} ${holder}`);
+    await viewport.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const top = viewport.getByText(first, { exact: true });
+    await expect(top).toBeVisible();
+    await viewport.hover();
+    const writes = await watchDOMWrites(page.locator(`#${slug}-demo-basic .demo-stage`));
+    await page.mouse.wheel(0, 600);
+    await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+    await expect(top).toHaveCount(0);
+    await page.mouse.wheel(0, -600);
+    await expect(top).toBeVisible();
+    expect(await writes()).toBe(0);
+    await healthy();
+  });
+}
 
 test("Button examples expose their Go source and keep interactive previews working", async ({
   page,

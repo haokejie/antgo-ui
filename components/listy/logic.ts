@@ -128,15 +128,19 @@ export function stylePlan(owner: string, c: ListyConfig) {
     ownerWeight: 8,
   });
 }
+export function listRows(c: ListyConfig) {
+  const groups = groupSegments(c.items, c.grouped ? (item) => key(item.groupKey) : undefined);
+  const flattened = flattenRows(c.items, groups, (item) => key(item.key), c.grouped);
+  return { ...flattened, groups, keys: flattened.rows.map((row) => row.taggedKey) };
+}
 export function plan(
   c: ListyConfig,
   scrollTop = 0,
   heights: ReadonlyMap<unknown, number> = new Map(),
   token = c.token,
   holderWidth = 0,
+  flattened = listRows(c),
 ) {
-  const groups = groupSegments(c.items, c.grouped ? (item) => key(item.groupKey) : undefined);
-  const flattened = flattenRows(c.items, groups, (item) => key(item.key), c.grouped);
   const options = resolveOptions({
     token: token as OptionsInput["token"],
     ...(c.virtual === undefined ? {} : { virtual: c.virtual }),
@@ -150,9 +154,9 @@ export function plan(
     ...(c.height === undefined ? {} : { height: c.height }),
     ...(c.scrollWidth === undefined ? {} : { scrollWidth: c.scrollWidth, holderWidth }),
     heights,
-    itemKeys: flattened.rows.map((row) => row.taggedKey),
+    itemKeys: flattened.keys,
   });
-  return { ...flattened, options, range, groups };
+  return { ...flattened, options, range };
 }
 export type Plan = ReturnType<typeof plan>;
 export function declarations(style: Record<string, unknown>): string {

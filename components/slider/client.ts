@@ -130,6 +130,7 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(style.dispose);
     let ready = false,
       busy = false,
+      publishingVersion: number | undefined,
       painting = false,
       repaint = false,
       hash = c.hashClass;
@@ -577,6 +578,7 @@ export const mount: Mount = (root, context) =>
       try {
         action();
         paint();
+        publishingVersion = c.binding ? context.models.version(c.binding.model) : undefined;
         batch.commit();
       } catch (error) {
         const errors: unknown[] = [error],
@@ -607,6 +609,7 @@ export const mount: Mount = (root, context) =>
         repaint = false;
         throw errors.length === 1 ? error : new AggregateError(errors, "slider: rollback failed");
       } finally {
+        publishingVersion = undefined;
         busy = false;
       }
       publication.commit();
@@ -978,15 +981,26 @@ export const mount: Mount = (root, context) =>
           paint();
           return;
         }
-        transaction(() => paint());
+        // The transaction itself paints after applying the parent state.
+        transaction(() => {});
       }),
     );
     owner.cleanup(
-      context.models.subscribe(refresh, [
-        c.binding,
-        c.disabledWhen,
-        ...(c.handleDisabledWhen ?? []),
-      ]),
+      context.models.subscribe(
+        (changes) => {
+          // The transaction painted its normalized value before publication.
+          // A follow-up write by another listener must still be reflected.
+          if (
+            c.binding &&
+            changes.size === 1 &&
+            changes.get(c.binding.model) === "internal" &&
+            publishingVersion === context.models.version(c.binding.model)
+          )
+            return;
+          refresh();
+        },
+        [c.binding, c.disabledWhen, ...(c.handleDisabledWhen ?? [])],
+      ),
     );
     context.themes.observe(root, refresh, { signal: owner.signal });
     return {

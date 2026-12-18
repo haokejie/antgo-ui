@@ -146,6 +146,9 @@ export class Models {
       this.localVersions.set(model.name, 0);
     }
   }
+  hasSubscribers(name: string): boolean {
+    return this.byModel.has(name);
+  }
   get(name: string): JSONValue {
     if (!this.values.has(name)) throw new Error(`antgo: unknown model ${name}`);
     return structuredClone(this.values.get(name) as JSONValue);

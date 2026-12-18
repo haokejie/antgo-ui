@@ -363,6 +363,7 @@ export const mount: Mount = (root, context) =>
       return node;
     };
     const firstResult = model.result();
+    let lastResult = firstResult;
     const currentItemHeight = () => {
       if (c.itemHeight !== undefined) return c.itemHeight;
       const scope = context.themes.graph.require(root.dataset.antgoTheme ?? ""),
@@ -386,21 +387,27 @@ export const mount: Mount = (root, context) =>
       });
       return Object.fromEntries(Object.entries(raw).map(([name, value]) => [name, `${value}px`]));
     };
-    const presentation = () =>
-      treePresentation(root.id, c, { ...model.result(), rows: displayRows() }, off(), {
-        nodeStyles: model.nodeStyles,
-        top,
-        left,
-        itemHeight: currentItemHeight(),
-        holderWidth: holder.offsetWidth,
-        holderHeight: holder.offsetHeight,
-        fillerHeight: filler.offsetHeight,
-        heights,
-        barVisible,
-        moving: scrolling,
-        motion: motionStyle,
-        drop: dropStyle(),
-      });
+    const presentation = (result = model.result()) =>
+      treePresentation(
+        root.id,
+        c,
+        motionNode ? { ...result, rows: transitionRows } : result,
+        off(),
+        {
+          nodeStyles: model.nodeStyles,
+          top,
+          left,
+          itemHeight: currentItemHeight(),
+          holderWidth: holder.offsetWidth,
+          holderHeight: holder.offsetHeight,
+          fillerHeight: filler.offsetHeight,
+          heights,
+          barVisible,
+          moving: scrolling,
+          motion: motionStyle,
+          drop: dropStyle(),
+        },
+      );
     let motionStyle: Record<string, string> = {},
       previousRows = firstResult.rows,
       previousExpanded = model.native.state.expandedKeys;
@@ -410,7 +417,6 @@ export const mount: Mount = (root, context) =>
       motion: ReturnType<typeof createHeightMotion> | undefined,
       motionStart: boolean | undefined,
       transitionRows: NodeView[] = [];
-    const displayRows = () => (motionNode ? transitionRows : model.result().rows);
     const initial = treePresentation(root.id, c, firstResult, off(), {
       nodeStyles: model.nodeStyles,
       top: 0,
@@ -754,7 +760,7 @@ export const mount: Mount = (root, context) =>
         );
     };
     const clearMotion = () => finishMotion(false);
-    const paint = () => {
+    const paint = (viewportOnly = false) => {
       if (painting) {
         repaint = true;
         return;
@@ -800,9 +806,12 @@ export const mount: Mount = (root, context) =>
             throw Error("tree: invalid leaf icon");
           c.leafIcon = kind;
         }
-        model.disabled(off());
-        model.sync();
-        const result = model.result(),
+        if (!viewportOnly) {
+          model.disabled(off());
+          model.sync();
+          lastResult = model.result();
+        }
+        const result = lastResult,
           sem = c.semantics.find((s) => s.key === (off() ? "disabled" : "normal"));
         if (!sem) throw Error("tree: missing semantics");
         root.dataset.antgoSemanticState = sem.key;
@@ -866,13 +875,20 @@ export const mount: Mount = (root, context) =>
             }
           }
         }
-        const plan = presentation();
+        const plan = presentation(result);
         scrollRange = plan.range;
         top = keepInRange(top, (plan.range.scrollHeight ?? Number.NaN) - (c.height ?? Number.NaN));
-        const visible = displayRows().slice(plan.range.start, plan.range.end + 1);
+        const visible = (motionNode ? transitionRows : result.rows).slice(
+          plan.range.start,
+          plan.range.end + 1,
+        );
         // Filtered parent sources retain their Go content in templates. Only
         // actual visible rows participate in TreeSelect's render-time rules.
-        for (const row of treeSelectParent ? visible : result.all) if (row.index !== -1) draw(row);
+        // The last full paint already prepared the detached rows. A scroll
+        // only moves those rows into and out of the visible window.
+        if (!viewportOnly)
+          for (const row of treeSelectParent ? visible : result.all)
+            if (row.index !== -1) draw(row);
         let order: HTMLElement[] = visible.map((view) => {
           const row = view.index === -1 ? motionNode : rows.get(view.index);
           if (!row) throw Error("tree: missing visible row");
@@ -938,7 +954,7 @@ export const mount: Mount = (root, context) =>
         measureQueued = false;
         if (owner.signal.aborted) return;
         let changed = false;
-        const all = model.result().all;
+        const all = lastResult.all;
         for (const row of [...inner.children])
           if (row instanceof HTMLElement && row.offsetParent) {
             const index = Number(row.dataset.antgoTreeNode);
@@ -958,7 +974,7 @@ export const mount: Mount = (root, context) =>
               changed = true;
             }
           }
-        if (changed) report(() => {});
+        if (changed) viewport(() => {});
         if (scrollTarget) settleScroll();
         if (c.loadData && !loadFrame)
           loadFrame = requestAnimationFrame(() => {
@@ -999,7 +1015,7 @@ export const mount: Mount = (root, context) =>
       barTimer = setTimeout(() => {
         barTimer = undefined;
         barUntil = 0;
-        report(() => {
+        viewport(() => {
           barVisible = false;
         });
       }, 3000);
@@ -1064,14 +1080,14 @@ export const mount: Mount = (root, context) =>
       if (frame) cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         frame = 0;
-        report(() =>
+        viewport(() =>
           barScroll(current.axis, current.start + (horizontal && c.rtl ? -delta : delta)),
         );
       });
     };
     const barUp = () => {
       if (barDrag)
-        report(() => {
+        viewport(() => {
           barDrag = undefined;
           scrolling = false;
         });
@@ -1228,7 +1244,7 @@ export const mount: Mount = (root, context) =>
         restoring = false;
       }
     };
-    function transaction(action: () => void) {
+    function transaction(action: () => void, viewportOnly = false) {
       if (owner.signal.aborted) return;
       if (busy) {
         action();
@@ -1237,7 +1253,7 @@ export const mount: Mount = (root, context) =>
       }
       const saved = snapshot(),
         dom = checkpointDOM(root),
-        inactive = checkpointDOM(source.content),
+        inactive = viewportOnly ? checkpointRowOrder() : checkpointDOM(source.content),
         childState = context.captureTree(inner),
         regions = context.checkpointRegions(inner),
         slotHosts = new Map([...slots].map(([name, slot]) => [name, slot.host])),
@@ -1250,8 +1266,9 @@ export const mount: Mount = (root, context) =>
       busy = true;
       try {
         const apply = () => {
-          model.run(action);
-          paint();
+          if (viewportOnly) action();
+          else model.run(action);
+          paint(viewportOnly);
         };
         if (motion) motion.change(apply);
         else apply();
@@ -1301,9 +1318,27 @@ export const mount: Mount = (root, context) =>
         refresh();
       }
     }
-    const report = (action: () => void) => {
+    function checkpointRowOrder() {
+      // No dormant row is edited during a scroll. Only its parent/order can change.
+      const nodes = [...source.content.childNodes];
+      return () => {
+        for (const node of nodes) source.content.append(node);
+      };
+    }
+    function viewport(action: () => void) {
+      const simple =
+        ready &&
+        !parent &&
+        !motionNode &&
+        !restoring &&
+        !c.loadData &&
+        scrollRange.useVirtual &&
+        !model.native.state.draggingNodeKey;
+      report(action, simple);
+    }
+    const report = (action: () => void, viewportOnly = false) => {
       try {
-        transaction(action);
+        transaction(action, viewportOnly);
       } catch (error) {
         context.report(error);
       }
@@ -1686,7 +1721,7 @@ export const mount: Mount = (root, context) =>
         restoredTop = undefined;
         if (holder.scrollTop === restored || (holder.scrollTop === top && !parent && !c.onScroll))
           return;
-        report(() => {
+        viewport(() => {
           top = holder.scrollTop;
           barShow();
           if (parent) parent.event("Scroll", [eventData(event, holder)]);
@@ -1712,7 +1747,7 @@ export const mount: Mount = (root, context) =>
       vertical: (next, limit) => {
         const value = keepInRange(next, limit);
         if (value !== top)
-          report(() => {
+          viewport(() => {
             top = value;
             barShow();
           });
@@ -1726,7 +1761,7 @@ export const mount: Mount = (root, context) =>
                 holder.clientWidth,
               );
               if (value !== left)
-                report(() => {
+                viewport(() => {
                   left = value;
                   barShow();
                 });
@@ -1848,7 +1883,7 @@ export const mount: Mount = (root, context) =>
     }
     mountDOMEvents(list, c.events, context, owner.signal);
     const resize = new ResizeObserver(() => {
-      if (ready) report(() => {});
+      if (ready) viewport(() => {});
     });
     resize.observe(holder);
     resize.observe(inner);

@@ -248,6 +248,38 @@ function comparable(presentation) {
   return { rows: presentation.rows.map(row), extraRows: presentation.extraRows.map(row) };
 }
 
+test("reuse scalar virtual rows across measured heights, both scroll axes and reverse scroll", () => {
+  const spec = {
+    virtual: true,
+    rows: rows(100),
+    columns: [
+      { key: "first", dataIndex: ["record", "text"], width: 80, fixed: "start" },
+      { key: "second" },
+    ],
+    pagination: false,
+    scroll: { x: 600, y: 180 },
+  };
+  const state = table.initial(spec);
+  const project = table.prepareVirtualPresentation(state, spec, 350);
+  for (const position of [
+    { scrollTop: 0 },
+    {
+      scrollTop: 512,
+      scrollLeft: 90,
+      heights: [
+        ["r1", 35],
+        ["r22", 50],
+      ],
+    },
+    { scrollTop: 60, scrollLeft: 120 },
+    { scrollTop: 0 },
+  ]) {
+    const metrics = { componentWidth: 350, holderWidth: 340, ...position };
+    assert.deepEqual(project(metrics, {}), table.virtualPresentation(state, spec, metrics));
+  }
+  assert.throws(() => project({ componentWidth: 360 }, {}), /width changed/);
+});
+
 test("real virtual BodyGrid/BodyLine/Cell preserves filled widths, spans and variable-height range", () => {
   const spec = {
       virtual: true,

@@ -21,11 +21,15 @@ const { open, native, healthy, presentation, closeOracle } = createComponentAudi
 const root = (page: Page, id: string) => page.locator(`.ant-listy.${id}-root`);
 const holder = (page: Page, id: string) => root(page, id).locator(".ant-listy-holder");
 async function exact(page: Page, oracle: Page, id: string, stage: string) {
+  // Hiding carets injects inline styles on every input, including the site search.
   for (const [name, side] of [
     ["go", page],
     ["native", oracle],
   ] as const)
-    await side.screenshot({ path: test.info().outputPath(`${stage}-${name}.png`) });
+    await side.screenshot({
+      path: test.info().outputPath(`${stage}-${name}.png`),
+      caret: "initial",
+    });
   return presentation(page, oracle, id, stage);
 }
 function precision(actual: unknown, expected: unknown, stage: string) {

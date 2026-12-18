@@ -75,15 +75,24 @@ export const mount: Mount = (root, context) =>
     const yBar = makeBar(false),
       xBar = makeBar(true);
     const scope = () => context.themes.graph.require(root.dataset.antgoTheme ?? "");
+    let measured:
+      | { theme: ReturnType<typeof scope>; top: number; width: number; plan: Plan }
+      | undefined;
     const current = () => {
-      const theme = scope();
-      return plan(
+      const theme = scope(),
+        width = holder.clientWidth;
+      if (measured && measured.theme === theme && measured.top === top && measured.width === width)
+        return measured.plan;
+      const value = plan(
         c,
         top,
         heights,
         tokenInput(theme.result.token, theme.result.components.Listy ?? {}),
-        holder.clientWidth,
+        width,
+        initial,
       );
+      measured = { theme, top, width, plan: value };
+      return value;
     };
     for (const node of inner.querySelectorAll<HTMLElement>("[data-antgo-listy-row]")) {
       if (node.dataset.antgoListyOwner !== root.id) continue;
@@ -146,12 +155,13 @@ export const mount: Mount = (root, context) =>
         if (heights.get(tagged) !== height) {
           changes.set(tagged, heights.get(tagged));
           heights.set(tagged, height);
+          measured = undefined;
         }
       }
       const correction = getHeightCorrection({
         start: p.range.start,
         itemCount: p.rows.length,
-        itemKeys: p.rows.map((row) => row.taggedKey),
+        itemKeys: p.keys,
         itemHeight: p.options.itemHeight,
         heights,
         changes,
@@ -234,11 +244,7 @@ export const mount: Mount = (root, context) =>
             schedule();
           }
         }
-        const getSize = createSizeGetter(
-            p.rows.map((row) => row.taggedKey),
-            heights,
-            p.options.itemHeight,
-          ),
+        const getSize = createSizeGetter(p.keys, heights, p.options.itemHeight),
           header = stickyHeader({
             enabled: c.sticky,
             grouped: c.grouped,
@@ -296,7 +302,7 @@ export const mount: Mount = (root, context) =>
         if (scrollTarget) {
           const result = calculateScrollTarget({
             state: scrollTarget,
-            itemKeys: p.rows.map((row) => row.taggedKey),
+            itemKeys: p.keys,
             heights,
             itemHeight: p.options.itemHeight,
             height: holder.clientHeight,
@@ -328,6 +334,7 @@ export const mount: Mount = (root, context) =>
         !Array.isArray(saved.heights)
       )
         throw Error("listy: invalid viewport snapshot");
+      measured = undefined;
       heights.clear();
       for (const entry of saved.heights) {
         if (

@@ -6924,12 +6924,24 @@ function elementPlan(node) {
   };
 }
 export function virtualPresentation(state, spec, metrics = {}, semantics = {}, onRow) {
+  return prepareVirtualPresentation(state, spec, metrics.componentWidth)(metrics, semantics, onRow);
+}
+// A scalar table can keep its validated row and column projection across scroll offsets.
+export function prepareVirtualPresentation(state, spec, componentWidth) {
   if (!spec.virtual) throw Error("table: virtual presentation requires virtual");
   const memory = inputMemory(state, spec, presentationShape(spec)),
     h = host(memory);
   h.selectionPresentation = true;
-  const api = renderSource(memory, spec, h, [], false, metrics),
-    p = layoutPlan(api),
+  const api = renderSource(memory, spec, h, [], false, { componentWidth }),
+    itemKeys = api.flatData.map((item) => item.rowKey);
+  return (metrics, semantics, onRow) => {
+    if (metrics.componentWidth !== componentWidth)
+      throw Error("table: virtual column width changed");
+    return virtualWindow(spec, api, h, itemKeys, metrics, semantics, onRow);
+  };
+}
+function virtualWindow(spec, api, h, itemKeys, metrics, semantics, onRow) {
+  const p = layoutPlan(api),
     options = sourceVirtualOptions(spec),
     scrollX = api.filledScrollX ?? options.scroll.x,
     scrollY = options.scrollY,
@@ -6971,7 +6983,7 @@ export function virtualPresentation(state, spec, metrics = {}, semantics = {}, o
       height: scrollY,
       itemHeight,
       scrollTop: metrics.scrollTop || 0,
-      itemKeys: api.flatData.map((item) => item.rowKey),
+      itemKeys,
       heights,
       scrollWidth: scrollX,
       holderWidth: metrics.holderWidth || 0,
@@ -7571,11 +7583,7 @@ export function virtualPresentation(state, spec, metrics = {}, semantics = {}, o
     throw Error("table: invalid original BodyGrid");
   Object.assign(GridContext, grid.props.value);
   const list = grid.props.children.props,
-    getSize = createSizeGetter(
-      api.flatData.map((item) => item.rowKey),
-      heights,
-      itemHeight,
-    ),
+    getSize = createSizeGetter(itemKeys, heights, itemHeight),
     extra = list.extraRender({
       start: range.start,
       end: range.end,

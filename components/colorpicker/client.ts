@@ -210,14 +210,17 @@ export const mount: Mount = (root, context) =>
       ui = current();
       paint();
     }
-    function checkpoint(withModels = true) {
+    function checkpoint(withModels: boolean, channels?: HTMLElement[]) {
       const saved = snapshot(),
         oldRequest = requested,
         models = withModels ? context.models.snapshot() : undefined,
         domTrigger = checkpointDOM(trigger),
         oldPopup = popup,
         domPopup = oldPopup ? checkpointDOM(oldPopup) : undefined,
-        owned = context.captureTree(source),
+        // A channel move leaves the Popover, format selector and mode
+        // selector mounted. Only the input and slider controllers change.
+        owned = channels ? undefined : context.captureTree(source),
+        channelState = channels?.map((node) => ({ node, saved: context.captureTree(node) })),
         focus = captureFocus();
       return () => {
         if (models) context.models.restore(models);
@@ -225,10 +228,12 @@ export const mount: Mount = (root, context) =>
         domTrigger();
         domPopup?.();
         restore(saved);
-        if (oldPopup?.isConnected) {
+        if (oldPopup?.isConnected && owned) {
           context.mountOwned(oldPopup);
           context.restoreTree(oldPopup, owned);
         }
+        for (const { node, saved } of channelState ?? [])
+          if (node.isConnected) context.restoreTree(node, saved);
         restoreFocus(focus);
       };
     }
@@ -238,7 +243,25 @@ export const mount: Mount = (root, context) =>
         perform(action);
         return;
       }
-      const undo = checkpoint(withModels);
+      const dragging =
+        "type" in action &&
+        (action.type === "palette" || action.type === "hue" || action.type === "alpha");
+      // Form normalization, custom renderers and conditional panels can
+      // replace children. Keep the full transaction for those cases.
+      const channels =
+        dragging &&
+        !action.complete &&
+        popup &&
+        ui.open &&
+        ui.mode === "single" &&
+        !ui.trigger.cleared &&
+        !c.renderer &&
+        !c.openBinding &&
+        !c.disabledWhen &&
+        !root.dataset.antgoForm
+          ? [...children.keys()].filter(isChannelControl)
+          : undefined;
+      const undo = checkpoint(withModels, channels);
       context.events.onRollback(undo);
       const batch = context.models.batch(),
         publication = context.events.publication();
@@ -249,15 +272,17 @@ export const mount: Mount = (root, context) =>
         state = synced.state;
         ui = synced.presentation;
         effects(synced.effects);
-        // During a color drag the popup stays mounted. Its ResizeObserver
-        // handles size changes without remeasuring placement on every move.
-        const dragging =
-          "type" in action &&
-          (action.type === "palette" || action.type === "hue" || action.type === "alpha");
-        // Open proposals come from the Popover itself. It applies the result
-        // after this callback, so syncing it here would lay it out twice.
-        const proposing = "type" in action && action.type === "open";
-        paint(proposing || (dragging && !!popup && ui.open));
+        if (channels && !synced.effects.length) {
+          // The synchronized presentation already reflects the live binding.
+          // Updating these controls does not require rebuilding the popup.
+          for (const node of channels) children.get(node)?.sync();
+          paintPresentation(true);
+        } else {
+          // The Popover applies its own open proposals. During a drag its
+          // ResizeObserver handles size changes without measuring every move.
+          const proposing = "type" in action && action.type === "open";
+          paint(proposing || (dragging && !!popup && ui.open));
+        }
         batch.commit();
       } catch (error) {
         const errors = [error];
@@ -494,18 +519,25 @@ export const mount: Mount = (root, context) =>
         }
       }
     }
-    function paintPresentation() {
+    function isChannelControl(node: HTMLElement) {
+      const kind = node.dataset.antgoComponent;
+      return kind !== "selectbox" && kind !== "segmented";
+    }
+    function paintPresentation(colorsOnly = false) {
       geometry.write(
-        paintView({
-          root,
-          trigger,
-          ...(content ? { content } : {}),
-          ...(popup ? { popup } : {}),
-          c,
-          ui,
-          state: semantics(c, !!sp().disabled),
-          customText: sources.has("text"),
-        }) || "/* ColorPicker presentation */",
+        paintView(
+          {
+            root,
+            trigger,
+            ...(content ? { content } : {}),
+            ...(popup ? { popup } : {}),
+            c,
+            ui,
+            state: semantics(c, !!sp().disabled),
+            customText: sources.has("text"),
+          },
+          colorsOnly,
+        ) || "/* ColorPicker presentation */",
       );
     }
     function paint(keepPopup = false) {
@@ -536,8 +568,7 @@ export const mount: Mount = (root, context) =>
           mountControls();
           for (const [node, child] of children) {
             // Channel drags do not change the format or single/gradient mode.
-            const kind = node.dataset.antgoComponent;
-            if (keepPopup && (kind === "selectbox" || kind === "segmented")) continue;
+            if (keepPopup && !isChannelControl(node)) continue;
             child.sync();
           }
         }

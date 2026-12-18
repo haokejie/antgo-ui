@@ -64,6 +64,7 @@ export function createVirtualScroller(options: Options): {
     moving = false,
     disposed = false,
     syncing = false,
+    barPlan: VirtualPresentation | undefined,
     collectQueued = false,
     target: ScrollToState | null = null,
     targetFrame: number | undefined,
@@ -215,8 +216,7 @@ export function createVirtualScroller(options: Options): {
   observer.observe(root);
   observer.observe(holder);
 
-  function syncBars() {
-    const plan = options.presentation();
+  function syncBars(plan: VirtualPresentation) {
     for (const axis of ["vertical", "horizontal"] as const) {
       const props = plan.scrollbars[axis],
         previous = bars.get(axis);
@@ -249,7 +249,7 @@ export function createVirtualScroller(options: Options): {
         element: () => element,
         thumb: () => thumb,
         props: () => {
-          const current = options.presentation().scrollbars[axis];
+          const current = (barPlan ?? options.presentation()).scrollbars[axis];
           if (!current) throw Error("table: virtual scrollbar lost its source props");
           return current;
         },
@@ -385,9 +385,13 @@ export function createVirtualScroller(options: Options): {
           scheduler,
         });
       else input.update();
-      syncBars();
+      // Both axes use the same measurements. Do not force layout again
+      // between writing the first thumb's CSS and reading the second.
+      barPlan = options.presentation();
+      syncBars(barPlan);
       scheduleCollect();
     } finally {
+      barPlan = undefined;
       syncing = false;
     }
   };

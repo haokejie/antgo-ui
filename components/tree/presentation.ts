@@ -135,8 +135,10 @@ export function treePresentation(
   for (let i = 0; i < c.nodes.length; i++) {
     const style = input.nodeStyles[i];
     if (!style) throw Error("tree: missing source node style");
-    add(`node-${i}-item`, style, item);
-    for (const [part, layer] of shared) add(`node-${i}-${part}`, layer);
+    if (Object.keys(style.properties).length || (item && Object.keys(item.properties).length))
+      add(`node-${i}-item`, style, item);
+    for (const [part, layer] of shared)
+      if (layer && Object.keys(layer.properties).length) add(`node-${i}-${part}`, layer);
   }
   add("motion", css("", input.motion ?? {}));
   add("drop-indicator", css("", input.drop ?? {}));

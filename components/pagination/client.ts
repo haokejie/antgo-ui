@@ -1055,7 +1055,9 @@ export const mount: Mount = (root, context) =>
         load(value, true);
         paint(false);
       },
-      afterMount: () => {
+      afterMount: (tree) => {
+        // Other owners can mount virtual rows without changing this pager.
+        if (!tree.contains(root) && !(ul && (tree.contains(ul) || ul.contains(tree)))) return;
         // A public destroy removes the live list, but preserves its source template.
         if (!ul) paint(false);
         if (readPaginationParent(root)) update();

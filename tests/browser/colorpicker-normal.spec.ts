@@ -211,9 +211,13 @@ for (const viewport of [
         await expect(picker("presets").locator(".ant-color-picker-trigger-text")).toHaveText(
           "#FF4D4F",
         );
-        await activate(
-          popup("presets").locator(".ant-collapse-header").filter({ hasText: "Gradient" }),
-        );
+        const gradient = popup("presets")
+          .locator(".ant-collapse-header")
+          .filter({ hasText: "Gradient" });
+        await activate(gradient);
+        // A popup above its trigger moves as the preset group expands.
+        await expect(gradient).toHaveAttribute("aria-expanded", "true");
+        await expect(popup("presets").locator('[class*="motion-collapse-"]')).toHaveCount(0);
         await activate(popup("presets").locator(".ant-color-picker-presets-color").last());
         await expect(
           popup("presets").locator(

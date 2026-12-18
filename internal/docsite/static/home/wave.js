@@ -10,6 +10,7 @@
     previous = null,
     frame = 0,
     phase = 0,
+    dragging = null,
     visible = false;
 
   // Each pair of y profiles bounds a ribbon. Their crossings twist the threads.
@@ -92,8 +93,25 @@
   function sync() {
     cancelAnimationFrame(frame);
     previous = null;
-    if (visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(tick);
+    if (visible && dragging === null && !document.hidden && !reduced.matches) {
+      frame = requestAnimationFrame(tick);
+    }
   }
+  // Keep the last wave frame while a continuous control is tracking the pointer.
+  window.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element)) return;
+    if (!event.target.closest('[data-antgo-colorpicker-palette], [data-antgo-component="slider"]')) return;
+    dragging = event.pointerId;
+    sync();
+  }, true);
+  function resume(event) {
+    if (dragging === null || (event.type !== "blur" && event.pointerId !== dragging)) return;
+    dragging = null;
+    sync();
+  }
+  window.addEventListener("pointerup", resume, true);
+  window.addEventListener("pointercancel", resume, true);
+  window.addEventListener("blur", resume);
   new ResizeObserver(([entry]) => {
     width = entry.contentRect.width;
     if (!width || !entry.contentRect.height) return;

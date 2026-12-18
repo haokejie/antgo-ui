@@ -1660,14 +1660,14 @@ const mountMember: Mount = (root, context) =>
           throw new AggregateError(failures, "tooltip: local restoration failed");
       };
     };
-    const transact = (action: () => void) => {
+    const transact = (action: () => void, parentUndo?: () => void) => {
       if (busy || (owner.signal.aborted && !leased)) return;
       busy = true;
       const focus = captureFocus(),
         native = context.checkpointNative(),
         models = context.models.snapshot(),
         order = context.themes.styleOrder(),
-        undo = localCheckpoint(),
+        undo = parentUndo ?? localCheckpoint(),
         escapeUndo = checkpointEscapes(root),
         uniqueUndo = group?.checkpoint(memberInstance());
       const batch = context.models.batch(),
@@ -1737,10 +1737,11 @@ const mountMember: Mount = (root, context) =>
     };
     const syncParent = () => {
       if (!ready || owner.signal.aborted) return;
-      context.events.onRollback(localCheckpoint());
+      const undo = localCheckpoint();
+      context.events.onRollback(undo);
       const apply = () => change(true);
       if (busy) apply();
-      else transact(apply);
+      else transact(apply, undo);
     };
     owner.cleanup(observeTooltipParent(root, syncParent));
     owner.cleanup(

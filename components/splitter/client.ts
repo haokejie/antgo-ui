@@ -672,11 +672,35 @@ export const mount: Mount = (root, context) =>
       stopGesture();
       paint();
     }
+    const fixedContents = baseItems.every(
+      (item) => !item.destroyOnHidden && !item.collapseStart && !item.collapseEnd,
+    );
+    function dragTo(x: number, y: number) {
+      if (!gesture || busy || owner.signal.aborted) return;
+      if (!fixedContents || c.binding || c.resetBinding) {
+        run(() => move(x, y));
+        return;
+      }
+      // Neither panel ownership nor a shared model can change. Resize only
+      // updates local geometry and emits its callback after a successful paint.
+      const saved = snapshot();
+      try {
+        move(x, y);
+      } catch (error) {
+        try {
+          load(saved);
+        } catch (rollback) {
+          context.report(new AggregateError([error, rollback], "splitter: drag rollback failed"));
+          return;
+        }
+        context.report(error);
+      }
+    }
     function bindGesture() {
       if (!gesture || !draggers[gesture.index] || owner.signal.aborted) return;
       const events = new AbortController();
       gestures = events;
-      window.addEventListener("mousemove", (event) => run(() => move(event.pageX, event.pageY)), {
+      window.addEventListener("mousemove", (event) => dragTo(event.pageX, event.pageY), {
         signal: events.signal,
       });
       window.addEventListener("mouseup", () => run(end), { signal: events.signal });
@@ -685,7 +709,7 @@ export const mount: Mount = (root, context) =>
         (event) => {
           if (event.touches.length === 1) {
             const touch = event.touches[0];
-            if (touch) run(() => move(touch.pageX, touch.pageY));
+            if (touch) dragTo(touch.pageX, touch.pageY);
           }
         },
         { signal: events.signal },
