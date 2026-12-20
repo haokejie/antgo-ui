@@ -28,7 +28,7 @@ for (const width of [1440, 390]) {
       expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
       await expect(page).toHaveTitle(/Cascader/);
       await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
-      await expect(page.locator(".demo")).toHaveCount(6);
+      await expect(page.locator(".demo-card")).toHaveCount(6);
       const tap = async (locator: ReturnType<Page["locator"]>) => {
         if (width === 390) await locator.tap();
         else await locator.click();

@@ -413,7 +413,7 @@ test("touch theme controls and strict CSP keep the page responsive and nonce sty
     "rgb(20, 20, 20)",
   );
   await page.locator("#skeleton-audit-details summary").tap();
-  const audit = page.locator(".skeleton-audit-grid");
+  const audit = page.locator(".demo-skeleton-audit-grid");
   const metrics = await audit.evaluate((node) => ({
     client: node.clientWidth,
     scroll: node.scrollWidth,

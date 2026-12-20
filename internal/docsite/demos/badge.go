@@ -18,7 +18,7 @@ import (
 )
 
 func badgeBox(label string) templ.Component {
-	return element.HTML("span")(templ.Attributes{"class": "badge-demo-box"}, antgo.Text(label))
+	return element.HTML("span")(templ.Attributes{"class": "demo-badge-box"}, antgo.Text(label))
 }
 func BadgeRegion(mode string) templ.Component {
 	p := badge.Props{ID: "badge-region-kept", Key: key.String("kept"), Count: content.Number(9)}

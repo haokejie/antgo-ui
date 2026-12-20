@@ -39,19 +39,19 @@ templ docsHead(nonce string, nav siteNav) {
 
 templ layout(d documentNav, title string, catalog catalog, scenarios []demos.Scenario) {
 	if d.Route == "/configuration/components" {
-		<div class="root-config-docs">@documentationPage(d, title, catalog, scenarios)</div>
+		<div class="docs-root-config">@documentationPage(d, title, catalog, scenarios)</div>
 	} else if d.Route == "/configuration/variants" || d.Route == "/components/input" {
-		<div class="root-config-docs variant-docs">@documentationPage(d, title, catalog, scenarios)</div>
+		<div class="docs-root-config docs-variants">@documentationPage(d, title, catalog, scenarios)</div>
 	} else {
 		@documentationPage(d, title, catalog, scenarios)
 	}
 }
 
 templ documentationPage(d documentNav, title string, catalog catalog, scenarios []demos.Scenario) {
-	<div class={ "docsite", templ.KV("dark", d.Dark) }>
+	<div class={ "docs-site", templ.KV("docs-dark", d.Dark) }>
 		@siteHeader(d.siteNav)
-		<div class="mobile-bar">
-			<button class="doc-tool" type="button" aria-controls="docs-side" aria-expanded="false">
+		<div class="docs-mobile-bar">
+			<button class="docs-tool" type="button" aria-controls="docs-side" aria-expanded="false">
 				@siteGlyph("side")
 				目录
 			</button>
@@ -60,16 +60,16 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 			} else {
 				<a href={ overviewRoute }>组件总览</a>
 			}
-			<button class="doc-tool" type="button" aria-controls="docs-outline" aria-expanded="false">
+			<button class="docs-tool" type="button" aria-controls="docs-outline" aria-expanded="false">
 				@siteGlyph("list")
 				本页
 			</button>
 		</div>
-		<div class="site-shell">
+		<div class="docs-site-shell">
 			@docSidebar(d)
-			<main class="content" id="main">
-				<div class="doc-trail">
-					<div class="breadcrumb">
+			<main class="docs-content" id="main">
+				<div class="docs-trail">
+					<div class="docs-breadcrumb">
 						if d.Section == "组件" {
 							<a href={ overviewRoute }>组件</a>
 						} else {
@@ -83,12 +83,12 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 						}
 					</div>
 					if d.Package != "" {
-						<div class="package-tools">
-							<button type="button" class="doc-tool" data-copy={ "github.com/haokejie/antgo-ui/" + d.packagePath() } title="复制 Go 包路径">
+						<div class="docs-package-tools">
+							<button type="button" class="docs-tool" data-copy={ "github.com/haokejie/antgo-ui/" + d.packagePath() } title="复制 Go 包路径">
 								@siteGlyph("copy")
 								复制包路径
 							</button>
-							<a class="doc-tool" href={ repositoryURL + "/tree/main/" + d.packagePath() } target="_blank" rel="noopener noreferrer">
+							<a class="docs-tool" href={ repositoryURL + "/tree/main/" + d.packagePath() } target="_blank" rel="noopener noreferrer">
 								@siteGlyph("github")
 								源码
 							</a>
@@ -101,7 +101,7 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
      @article(d, catalog, scenarios)
     }
 				if d.Previous.Path != "" || d.Next.Path != "" {
-					<nav class="doc-pager" aria-label="相邻页面">
+					<nav class="docs-pager" aria-label="相邻页面">
 						if d.Previous.Path != "" {
 							<a href={ templ.SafeURL(d.Previous.Path) } rel="prev">
 								@siteGlyph("prev")
@@ -116,7 +116,7 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 						}
 					</nav>
 				}
-				<footer class="site-footer">
+				<footer class="docs-site-footer">
 					<span>AntGo UI · MIT</span>
 					<a href="/conformance">
 						对照 Ant Design 6.7.4
@@ -133,17 +133,17 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 			</aside>
 		</div>
 		@siteDirectory()
-		<button class="doc-tool back-top" type="button" aria-label="回到页首" hidden>
+		<button class="docs-tool docs-back-top" type="button" aria-label="回到页首" hidden>
 			@siteGlyph("top")
 		</button>
-		<output class="doc-feedback" aria-live="polite"></output>
+		<output class="docs-feedback" aria-live="polite"></output>
 	</div>
 }
 
 templ docSidebar(d documentNav) {
-	<aside class="sidebar" id="docs-side" aria-label="文档目录">
+	<aside class="docs-sidebar" id="docs-side" aria-label="文档目录">
 		if d.Section == "组件" {
-			<a class={ "overview-link", templ.KV("active", d.Route == overviewRoute) } href={ overviewRoute }>
+			<a class={ "docs-overview-link", templ.KV("docs-active", d.Route == overviewRoute) } href={ overviewRoute }>
 				@siteGlyph("grid")
 				组件总览<span>{ fmt.Sprint(len(componentPages)) }</span>
 			</a>
@@ -152,7 +152,7 @@ templ docSidebar(d documentNav) {
 			<section>
 				<h2>{ group.Title }</h2>
 				for _, page := range group.Pages {
-					<a class={ templ.KV("active", page == d.Current) } href={ templ.SafeURL(page.Path) }>
+					<a class={ templ.KV("docs-active", page == d.Current) } href={ templ.SafeURL(page.Path) }>
 						if d.Section == "组件" {
 							{ page.Name() } <span>{ page.Subtitle() }</span>
 						} else {
@@ -166,7 +166,7 @@ templ docSidebar(d documentNav) {
 			<section>
 				<h2>参考</h2>
 				<a href={ overviewRoute }>组件总览</a>
-				<a class={ templ.KV("active", d.Route == "/conformance") } href="/conformance">兼容性覆盖</a>
+				<a class={ templ.KV("docs-active", d.Route == "/conformance") } href="/conformance">兼容性覆盖</a>
 				<a href={ repositoryURL + "/releases" } target="_blank" rel="noopener noreferrer">
 					更新日志
 					@siteGlyph("arrow")
@@ -178,18 +178,18 @@ templ docSidebar(d documentNav) {
 
 templ overview() {
 	<h1>组件总览</h1>
-	<p class="lead">按用途浏览 { fmt.Sprint(len(componentPages)) } 个组件，查看交互演示、Go 用法和参数说明。</p>
-	<div class="catalog-bar">
-		<label class="doc-filter">
+	<p class="docs-lead">按用途浏览 { fmt.Sprint(len(componentPages)) } 个组件，查看交互演示、Go 用法和参数说明。</p>
+	<div class="docs-catalog-bar">
+		<label class="docs-filter">
 			@siteGlyph("search")
 			<input type="search" placeholder="搜索组件名称" aria-label="筛选组件"/>
 		</label>
 		<output aria-live="polite"></output>
 	</div>
 	for _, group := range componentGroups {
-		<section class="catalog-group">
+		<section class="docs-catalog-group">
 			<h2>{ group.Title }<small>{ fmt.Sprint(len(group.Pages)) }</small></h2>
-			<div class="catalog-grid">
+			<div class="docs-catalog-grid">
 				for _, page := range group.Pages {
 					<a href={ templ.SafeURL(page.Path) }>
 						<div><strong>{ page.Name() }</strong> <span>{ page.Subtitle() }</span></div>
@@ -199,18 +199,18 @@ templ overview() {
 			</div>
 		</section>
 	}
-	<p class="no-results" hidden>没有找到匹配的组件，请尝试其他名称。</p>
+	<p class="docs-no-results" hidden>没有找到匹配的组件，请尝试其他名称。</p>
 }
 
 templ gallery(d documentNav, scenarios []demos.Scenario) {
 	<h2 id="examples">代码演示</h2>
 	{{ hasCode := len(scenarios) > 0 && len(scenarios[0].Source) > 0 }}
 	if d.Route == "/components/button" && !hasCode {
-		<p class="notice">此页用于 Button 回归测试，部分示例会清除边框或改变间距。<a href="/components/button#examples">返回按钮示例</a></p>
+		<p class="docs-notice">此页用于 Button 回归测试，部分示例会清除边框或改变间距。<a href="/components/button#examples">返回按钮示例</a></p>
 	}
-	<div class={ "demo-grid", templ.KV("button-gallery", d.Route == "/components/button" && hasCode), templ.KV("example-gallery",hasCode),templ.KV("single-column",hasCode && d.columns()==1) }>
+	<div class={ "demo-grid", templ.KV("docs-button-gallery", d.Route == "/components/button" && hasCode), templ.KV("docs-example-gallery",hasCode),templ.KV("docs-single-column",hasCode && d.columns()==1) }>
 		for _, scenario := range scenarios {
-			<section class={ "demo", templ.KV("demo-wide", scenario.Wide) } id={ scenario.ID }>
+			<section class={ "demo-card", templ.KV("demo-wide", scenario.Wide) } id={ scenario.ID }>
 				<div class="demo-stage">@scenario.Content</div>
 				<div class="demo-description">
 					<h3>{ scenario.Title }</h3>
@@ -218,18 +218,18 @@ templ gallery(d documentNav, scenarios []demos.Scenario) {
 				</div>
 				<div class="demo-tools">
 					if len(scenario.Source) > 0 {
-						<a class="doc-tool" href={ templ.SafeURL(d.upstreamURL(scenario.ID)) } target="_blank" rel="noopener noreferrer" aria-label={ "对照 antd · " + scenario.Title }>对照 antd @siteGlyph("export")</a>
+						<a class="docs-tool" href={ templ.SafeURL(d.upstreamURL(scenario.ID)) } target="_blank" rel="noopener noreferrer" aria-label={ "对照 antd · " + scenario.Title }>对照 antd @siteGlyph("export")</a>
 					}
-					<button type="button" class="doc-tool" data-copy-anchor={ scenario.ID } title="复制示例链接" aria-label={ "复制示例链接 · " + scenario.Title }>
+					<button type="button" class="docs-tool" data-copy-anchor={ scenario.ID } title="复制示例链接" aria-label={ "复制示例链接 · " + scenario.Title }>
 						@siteGlyph("link")
 					</button>
 					if d.Section == "组件" {
-						<a class="doc-tool" href={ templ.SafeURL(d.exampleURL(scenario.ID)) } target="_blank" rel="noopener noreferrer" title="单独查看示例" aria-label={ "单独查看 · " + scenario.Title }>
+						<a class="docs-tool" href={ templ.SafeURL(d.exampleURL(scenario.ID)) } target="_blank" rel="noopener noreferrer" title="单独查看示例" aria-label={ "单独查看 · " + scenario.Title }>
 							@siteGlyph("export")
 						</a>
 					}
 					if len(scenario.Source) > 0 {
-						<button type="button" class="doc-tool demo-code-toggle" aria-expanded="false" aria-controls={ scenario.ID + "-source" }>
+						<button type="button" class="docs-tool demo-code-toggle" aria-expanded="false" aria-controls={ scenario.ID + "-source" }>
 							@siteGlyph("code")
 							<span>展开代码</span>
 						</button>
@@ -238,10 +238,10 @@ templ gallery(d documentNav, scenarios []demos.Scenario) {
 				if len(scenario.Source) > 0 {
 					<div class="demo-source" id={ scenario.ID + "-source" } hidden>
 						for _, file := range scenario.Source {
-							<div class="code-block">
-								<div class="code-bar">
+							<div class="docs-code-block">
+								<div class="docs-code-bar">
 									<span>{ file.Name }</span>
-									<button type="button" class="doc-tool copy-code" title="复制代码" aria-label={ "复制代码 · " + file.Name }>
+									<button type="button" class="docs-tool docs-copy-code" title="复制代码" aria-label={ "复制代码 · " + file.Name }>
 										@siteGlyph("copy")
 										复制
 									</button>
@@ -257,7 +257,7 @@ templ gallery(d documentNav, scenarios []demos.Scenario) {
 }
 
 templ previewThemes() {
-	<div class="theme-preview" role="group" aria-label="预览示例主题">
+	<div class="demo-theme-preview" role="group" aria-label="预览示例主题">
 		<span>示例主题</span>
 		for _, choice := range []struct {
 			Label string

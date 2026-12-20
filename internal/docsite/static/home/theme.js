@@ -37,7 +37,7 @@
     if (event.persisted) sync();
   });
   document.addEventListener("DOMContentLoaded", () => {
-    const toggle = document.querySelector(".masthead [data-theme-choice]");
+    const toggle = document.querySelector(".docs-masthead [data-theme-choice]");
     toggle?.addEventListener("click", () => {
       if (save("antgo_theme", toggle.dataset.themeChoice, true)) location.reload();
     });

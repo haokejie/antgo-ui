@@ -475,8 +475,8 @@ test("native theme sequence keeps the local variant and the same focused Input d
 test("Variant docs root dark surface keeps headings readable", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   const errors = await open(page);
-  await expect(page.locator(".docsite")).toHaveClass(/dark/);
-  await expect(page.locator(".variant-docs")).toHaveCSS("background-color", "rgb(20, 20, 20)");
+  await expect(page.locator(".docs-site")).toHaveClass(/docs-dark/);
+  await expect(page.locator(".docs-variants")).toHaveCSS("background-color", "rgb(20, 20, 20)");
   await expect(page.locator("h1")).toHaveCSS("color", "rgba(255, 255, 255, 0.85)");
   const headings = page.getByRole("main").getByRole("heading", { level: 2 });
   await expect(headings).toHaveCount(3);
@@ -538,10 +538,10 @@ test.describe("Variant docs actual mobile layout", () => {
 
     await page.locator("#variant-unique-button").tap();
     await expect(popupInput).toBeHidden();
-    await page.locator(".variant-docs .table-scroll").scrollIntoViewIfNeeded();
+    await page.locator(".docs-variants .docs-table-scroll").scrollIntoViewIfNeeded();
     const after = await geometry();
     expect(after).toEqual(before);
-    const table = await page.locator(".variant-docs .api").boundingBox();
+    const table = await page.locator(".docs-variants .docs-api").boundingBox();
     expect(table).not.toBeNull();
     expect(table?.x ?? -1).toBeGreaterThanOrEqual(0);
     expect((table?.x ?? 0) + (table?.width ?? 0)).toBeLessThanOrEqual(390);

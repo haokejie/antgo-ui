@@ -139,7 +139,7 @@ func homePage(nav siteNav) templ.Component {
 			templ_7745c5c3_Var5 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		var templ_7745c5c3_Var6 = []any{"home", templ.KV("dark", nav.Dark)}
+		var templ_7745c5c3_Var6 = []any{"docs-home", templ.KV("docs-dark", nav.Dark)}
 		templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var6...)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -165,7 +165,7 @@ func homePage(nav siteNav) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<main id=\"main\"><div class=\"home-lead\"><canvas class=\"home-wave\" aria-hidden=\"true\"></canvas><section class=\"hero\" aria-labelledby=\"product-name\"><div class=\"intro\"><h1 id=\"product-name\" aria-label=\"用 Go 构建 Ant Design 界面\">用 Go 构建<br><span>Ant Design</span> 界面</h1><p>AntGo UI 基于 Go 和 templ，支持服务端渲染。</p><div class=\"actions stage\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<main id=\"main\"><div class=\"docs-home-lead\"><canvas class=\"docs-home-wave\" aria-hidden=\"true\"></canvas><section class=\"docs-hero\" aria-labelledby=\"product-name\"><div class=\"docs-intro\"><h1 id=\"product-name\" aria-label=\"用 Go 构建 Ant Design 界面\">用 Go 构建<br><span>Ant Design</span> 界面</h1><p>AntGo UI 基于 Go 和 templ，支持服务端渲染。</p><div class=\"docs-actions docs-stage\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -184,7 +184,7 @@ func homePage(nav siteNav) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</div><div class=\"install stage\"><span aria-hidden=\"true\">$</span> <code>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</div><div class=\"docs-install docs-stage\"><span aria-hidden=\"true\">$</span> <code>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -205,7 +205,7 @@ func homePage(nav siteNav) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<output aria-live=\"polite\"></output></div></div><section class=\"invite-demo stage\" aria-label=\"组件速览\" id=\"invite\"><div class=\"invite-panel\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<output aria-live=\"polite\"></output></div></div><section class=\"docs-invite-demo docs-stage\" aria-label=\"组件速览\" id=\"invite\"><div class=\"docs-invite-panel\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -213,7 +213,7 @@ func homePage(nav siteNav) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"invite-reopen\" hidden>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"docs-invite-reopen\" hidden>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -277,7 +277,7 @@ func homeInviteDetails(ref form.Ref[homeInvitation]) templ.Component {
 			templ_7745c5c3_Var9 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<div class=\"invite-heading\"><h2><span aria-hidden=\"true\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<div class=\"docs-invite-heading\"><h2><span aria-hidden=\"true\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -296,7 +296,7 @@ func homeInviteDetails(ref form.Ref[homeInvitation]) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</div><div class=\"invite-members\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</div><div class=\"docs-invite-members\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -320,7 +320,7 @@ func homeInviteDetails(ref form.Ref[homeInvitation]) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<div class=\"invite-actions\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<div class=\"docs-invite-actions\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -367,7 +367,7 @@ func homeInviteSource() templ.Component {
 			templ_7745c5c3_Var10 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<div class=\"invite-code\"><div class=\"invite-toolbar\"><a href=\"/components/button\" aria-label=\"Button 按钮\" title=\"查看 Button 文档\"><img src=\"/static/home/go-logo-blue.svg\" width=\"44\" height=\"17\" alt=\"Go\"> invite.go</a>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<div class=\"docs-invite-code\"><div class=\"docs-invite-toolbar\"><a href=\"/components/button\" aria-label=\"Button 按钮\" title=\"查看 Button 文档\"><img src=\"/static/home/go-logo-blue.svg\" width=\"44\" height=\"17\" alt=\"Go\"> invite.go</a>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -378,14 +378,14 @@ func homeInviteSource() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</div><ol aria-label=\"发送邀请按钮的 Go 代码\"><li><code><span class=\"pkg\">button</span>.<span class=\"fn\">New</span>(<span class=\"pkg\">button</span>.Props")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</div><ol aria-label=\"发送邀请按钮的 Go 代码\"><li><code><span class=\"docs-pkg\">button</span>.<span class=\"docs-fn\">New</span>(<span class=\"docs-pkg\">button</span>.Props")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var11 string
 		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs("{")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/home.templ`, Line: 110, Col: 115}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/home.templ`, Line: 110, Col: 130}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 		if templ_7745c5c3_Err != nil {
@@ -404,14 +404,14 @@ func homeInviteSource() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<span class=\"field\">Type:</span>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<span class=\"docs-field\">Type:</span>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var13 string
 		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs("     button.Primary,")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/home.templ`, Line: 111, Col: 77}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/home.templ`, Line: 111, Col: 82}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
 		if templ_7745c5c3_Err != nil {
@@ -430,7 +430,7 @@ func homeInviteSource() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<span class=\"field\">HTMLType:</span> button.Submit,</code></li><li><code>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<span class=\"docs-field\">HTMLType:</span> button.Submit,</code></li><li><code>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -443,7 +443,7 @@ func homeInviteSource() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, ", <span class=\"pkg\">antgo</span>.<span class=\"fn\">Text</span>(<span class=\"str\">\"发送邀请\"</span>))</code></li></ol></div><output class=\"invite-notice\" aria-live=\"polite\"></output>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, ", <span class=\"docs-pkg\">antgo</span>.<span class=\"docs-fn\">Text</span>(<span class=\"docs-str\">\"发送邀请\"</span>))</code></li></ol></div><output class=\"docs-invite-notice\" aria-live=\"polite\"></output>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

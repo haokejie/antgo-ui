@@ -246,7 +246,7 @@ func homeReport(total, done, active int) templ.Component {
 			statistic.New(statistic.Props{Title: nodes.View(badge.New(badge.Props{Status: option.Some(row.status), Text: nodes.Text(row.name)})), Value: row.count}),
 			progress.New(progress.Props{Percent: option.Some(math.Round(1000*float64(row.count)/float64(total)) / 10)})))
 	}
-	return flex.New(flex.Props{Class: "studio-report", Gap: "middle", Wrap: true}, tiles...)
+	return flex.New(flex.Props{Class: "docs-studio-report", Gap: "middle", Wrap: true}, tiles...)
 }
 
 // The inline samples stay in the layout. Open the actual overlays only on demand

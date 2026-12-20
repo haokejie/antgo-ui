@@ -1,20 +1,20 @@
-.home main {
-  --brand: #0865f7;
-  --panel: var(--surface);
-  --elevation: 0 12px 32px -8px rgb(25 59 107 / 16%), 0 2px 5px rgb(25 59 107 / 3%);
+.docs-home main {
+  --docs-brand: #0865f7;
+  --docs-panel: var(--docs-surface);
+  --docs-elevation: 0 12px 32px -8px rgb(25 59 107 / 16%), 0 2px 5px rgb(25 59 107 / 3%);
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-.home.dark main {
-  --brand: var(--accent);
-  --panel: #151f31;
-  --elevation: 0 12px 32px rgb(0 4 15 / 24%);
+.docs-home.docs-dark main {
+  --docs-brand: var(--docs-accent);
+  --docs-panel: #151f31;
+  --docs-elevation: 0 12px 32px rgb(0 4 15 / 24%);
 }
-.home-lead {
+.docs-home-lead {
   position: relative;
   isolation: isolate;
   padding-block: clamp(32px, 3.5vw, 56px) clamp(80px, 7vw, 110px);
 }
-.home-wave {
+.docs-home-wave {
   pointer-events: none;
   position: absolute;
   inset: 0;
@@ -22,7 +22,7 @@
   width: 100%;
   height: 100%;
 }
-.home .hero {
+.docs-home .docs-hero {
   width: min(1210px, 86vw);
   margin-inline: auto;
   display: grid;
@@ -30,95 +30,95 @@
   gap: 4%;
   align-items: center;
 }
-.home .intro h1 {
+.docs-home .docs-intro h1 {
   font-size: clamp(40px, 4vw, 62px);
   line-height: 1.24;
   font-weight: 750;
   letter-spacing: -.018em;
 }
-.home .intro h1 span { color: var(--brand); }
-.home .intro p {
+.docs-home .docs-intro h1 span { color: var(--docs-brand); }
+.docs-home .docs-intro p {
   margin-block: 22px 36px;
   font-size: clamp(15px, 1.35vw, 20px);
-  color: var(--muted);
+  color: var(--docs-muted);
 }
-.home .actions { display: flex; align-items: center; gap: 12px; }
-.home .actions [data-search] .anticon { transform: rotate(-45deg); }
-.home .install {
+.docs-home .docs-actions { display: flex; align-items: center; gap: 12px; }
+.docs-home .docs-actions [data-search] [data-antgo-icon] { transform: rotate(-45deg); }
+.docs-home .docs-install {
   position: relative;
   display: flex;
   align-items: center;
   width: fit-content;
   max-width: 100%;
   margin-top: 28px;
-  border: 1px solid var(--doc-border);
+  border: 1px solid var(--docs-border);
   border-radius: 7px;
   padding: 3px 5px 3px 14px;
   gap: 10px;
-  background: var(--wash);
+  background: var(--docs-wash);
 }
-.home .install, .home .install code, .home .invite-code {
+.docs-home .docs-install, .docs-home .docs-install code, .docs-home .docs-invite-code {
   font: 14px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
-.home .install > span { color: var(--muted); }
-.home .install code { letter-spacing: -.02em; overflow-wrap: anywhere; }
-.home .install button { flex: none; margin-left: 8px; }
+.docs-home .docs-install > span { color: var(--docs-muted); }
+.docs-home .docs-install code { letter-spacing: -.02em; overflow-wrap: anywhere; }
+.docs-home .docs-install button { flex: none; margin-left: 8px; }
 
-.home .invite-demo {
+.docs-home .docs-invite-demo {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   position: relative;
   align-items: start;
 }
-.home .invite-demo [hidden] { display: none; }
-.home .invite-panel, .home .invite-code {
-  background: var(--panel);
-  border: 1px solid var(--doc-border);
-  box-shadow: var(--elevation);
+.docs-home .docs-invite-demo [hidden] { display: none; }
+.docs-home .docs-invite-panel, .docs-home .docs-invite-code {
+  background: var(--docs-panel);
+  border: 1px solid var(--docs-border);
+  box-shadow: var(--docs-elevation);
   border-radius: 18px;
   width: 100%;
 }
-.home .invite-panel {
+.docs-home .docs-invite-panel {
   max-width: min(80%, 500px);
   padding: 24px 24px 40px;
   min-height: 280px;
   display: grid;
   align-items: center;
 }
-.home .invite-heading, .home .invite-actions, .home .invite-toolbar {
+.docs-home .docs-invite-heading, .docs-home .docs-invite-actions, .docs-home .docs-invite-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.home .invite-heading h2 {
+.docs-home .docs-invite-heading h2 {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
   font-size: 20px;
   font-weight: 650;
-  color: var(--ink);
+  color: var(--docs-ink);
 }
-.home .invite-heading h2 span { display: inline-flex; color: var(--brand); font-size: 24px; }
-.home .invite-heading { margin-right: -6px; }
-.home .invite-members { display: flex; gap: 8px; align-items: center; margin-block: 24px; }
-.home .invite-actions { margin-left: -15px; }
-.home .invite-reopen { text-align: center; }
-.home .invite-code {
+.docs-home .docs-invite-heading h2 span { display: inline-flex; color: var(--docs-brand); font-size: 24px; }
+.docs-home .docs-invite-heading { margin-right: -6px; }
+.docs-home .docs-invite-members { display: flex; gap: 8px; align-items: center; margin-block: 24px; }
+.docs-home .docs-invite-actions { margin-left: -15px; }
+.docs-home .docs-invite-reopen { text-align: center; }
+.docs-home .docs-invite-code {
   z-index: 1;
   justify-self: end;
   max-width: min(89%, 550px);
   min-width: 0;
   margin-top: -24px;
-  color: var(--ink);
+  color: var(--docs-ink);
 }
-.home .invite-toolbar {
+.docs-home .docs-invite-toolbar {
   margin: 0;
   padding: 10px 17px 10px 24px;
-  border-bottom: 1px solid var(--doc-border);
+  border-bottom: 1px solid var(--docs-border);
 }
-.home .invite-toolbar a {
-  color: var(--ink);
+.docs-home .docs-invite-toolbar a {
+  color: var(--docs-ink);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -126,8 +126,8 @@
   font-weight: 600;
   font-size: 16px;
 }
-.home .invite-toolbar a:hover { color: var(--brand); }
-.home .invite-code ol {
+.docs-home .docs-invite-toolbar a:hover { color: var(--docs-brand); }
+.docs-home .docs-invite-code ol {
   margin: 0;
   padding: 20px 22px 30px;
   font-size: clamp(14px, 1.08vw, 17px);
@@ -135,81 +135,81 @@
   counter-reset: line;
   list-style: none;
 }
-.home .invite-code li::before {
+.docs-home .docs-invite-code li::before {
   counter-increment: line;
   content: counter(line);
   display: inline-block;
   width: 2em;
-  color: var(--muted);
+  color: var(--docs-muted);
   opacity: .7;
   user-select: none;
 }
-.home .invite-code code { display: inline-block; font: inherit; white-space: pre; tab-size: 4; }
-.home .invite-code :is(.pkg, .field) { color: var(--brand); }
-.home .invite-code .fn { color: #9d1687; }
-.home .invite-code .str { color: #13763e; }
-.home.dark .invite-code .fn { color: #f4a2e3; }
-.home.dark .invite-code .str { color: #73dca1; }
-.home-lead output:not(:empty) {
+.docs-home .docs-invite-code code { display: inline-block; font: inherit; white-space: pre; tab-size: 4; }
+.docs-home .docs-invite-code :is(.docs-pkg, .docs-field) { color: var(--docs-brand); }
+.docs-home .docs-invite-code .docs-fn { color: #9d1687; }
+.docs-home .docs-invite-code .docs-str { color: #13763e; }
+.docs-home.docs-dark .docs-invite-code .docs-fn { color: #f4a2e3; }
+.docs-home.docs-dark .docs-invite-code .docs-str { color: #73dca1; }
+.docs-home-lead output:not(:empty) {
   position: absolute;
   z-index: 2;
   top: calc(100% + 8px);
   right: 0;
   padding: 5px 10px;
   border-radius: 6px;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--docs-ink);
+  color: var(--docs-surface);
   font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @media (max-width: 1270px) {
-  .home .hero { width: 90vw; }
-  .home .invite-panel { max-width: 86%; }
-  .home .invite-code { max-width: 92%; }
-  .home .install { padding-left: 10px; gap: 6px; }
-  .home .install code { font-size: 13px; }
-  .home .install button { margin-left: 0; }
+  .docs-home .docs-hero { width: 90vw; }
+  .docs-home .docs-invite-panel { max-width: 86%; }
+  .docs-home .docs-invite-code { max-width: 92%; }
+  .docs-home .docs-install { padding-left: 10px; gap: 6px; }
+  .docs-home .docs-install code { font-size: 13px; }
+  .docs-home .docs-install button { margin-left: 0; }
 }
 @media (max-width: 1050px) {
-  .home .hero { gap: 3%; }
-  .home .install code { font-size: 12px; letter-spacing: -.04em; }
-  .home .invite-code ol { padding: 16px 20px 22px; }
-  .home .invite-panel { max-width: 92%; }
+  .docs-home .docs-hero { gap: 3%; }
+  .docs-home .docs-install code { font-size: 12px; letter-spacing: -.04em; }
+  .docs-home .docs-invite-code ol { padding: 16px 20px 22px; }
+  .docs-home .docs-invite-panel { max-width: 92%; }
 }
 @media (max-width: 900px) {
-  .home-lead { padding-block: 32px 70px; }
-  .home .hero { grid-template-columns: 100%; gap: 52px; width: min(540px, 92vw); }
-  .home .intro { text-align: center; }
-  .home .intro p { margin-block: 14px 22px; }
-  .home .actions { justify-content: center; }
-  .home .install { margin: 18px auto 0; }
-  .home .invite-demo { padding: 0; }
-  .home-wave { top: auto; height: 65%; }
+  .docs-home-lead { padding-block: 32px 70px; }
+  .docs-home .docs-hero { grid-template-columns: 100%; gap: 52px; width: min(540px, 92vw); }
+  .docs-home .docs-intro { text-align: center; }
+  .docs-home .docs-intro p { margin-block: 14px 22px; }
+  .docs-home .docs-actions { justify-content: center; }
+  .docs-home .docs-install { margin: 18px auto 0; }
+  .docs-home .docs-invite-demo { padding: 0; }
+  .docs-home-wave { top: auto; height: 65%; }
 }
 @media (max-width: 540px) {
-  .home .hero { gap: 38px; }
-  .home .intro h1 { font-size: clamp(32px, 9vw, 40px); }
-  .home .intro p { font-size: clamp(13px, 3.6vw, 15px); }
-  .home .invite-panel, .home .invite-code { max-width: 100%; border-radius: 14px; }
-  .home .invite-panel { padding: 16px; min-height: 218px; }
-  .home .invite-heading h2 { font-size: 17px; }
-  .home .invite-members { margin-block: 16px; }
-  .home .invite-code { margin-top: 14px; }
-  .home .invite-toolbar { padding: 6px 10px 6px 16px; }
-  .home .invite-toolbar a { font-size: 14px; gap: 12px; }
-  .home .invite-code ol { font-size: clamp(11.5px, 3.3vw, 14px); padding: 14px; }
-  .home .install code { font-size: clamp(11px, 3vw, 13px); }
+  .docs-home .docs-hero { gap: 38px; }
+  .docs-home .docs-intro h1 { font-size: clamp(32px, 9vw, 40px); }
+  .docs-home .docs-intro p { font-size: clamp(13px, 3.6vw, 15px); }
+  .docs-home .docs-invite-panel, .docs-home .docs-invite-code { max-width: 100%; border-radius: 14px; }
+  .docs-home .docs-invite-panel { padding: 16px; min-height: 218px; }
+  .docs-home .docs-invite-heading h2 { font-size: 17px; }
+  .docs-home .docs-invite-members { margin-block: 16px; }
+  .docs-home .docs-invite-code { margin-top: 14px; }
+  .docs-home .docs-invite-toolbar { padding: 6px 10px 6px 16px; }
+  .docs-home .docs-invite-toolbar a { font-size: 14px; gap: 12px; }
+  .docs-home .docs-invite-code ol { font-size: clamp(11.5px, 3.3vw, 14px); padding: 14px; }
+  .docs-home .docs-install code { font-size: clamp(11px, 3vw, 13px); }
 }
 @media (max-width: 430px), (min-width: 901px) and (max-width: 970px) {
-  .home .install { padding-left: 6px; gap: 3px; }
-  .home .install > span { display: none; }
-  .home .install code { letter-spacing: -.055em; }
+  .docs-home .docs-install { padding-left: 6px; gap: 3px; }
+  .docs-home .docs-install > span { display: none; }
+  .docs-home .docs-install code { letter-spacing: -.055em; }
 }
 @media (max-width: 390px) {
-  .home .invite-code li::before { display: none; }
-  .home .invite-code ol { padding-inline: 10px; }
-  .home .invite-code code { tab-size: 2; }
+  .docs-home .docs-invite-code li::before { display: none; }
+  .docs-home .docs-invite-code ol { padding-inline: 10px; }
+  .docs-home .docs-invite-code code { tab-size: 2; }
 }
 @media (max-width: 345px) {
-  .home .install code { letter-spacing: -.08em; }
+  .docs-home .docs-install code { letter-spacing: -.08em; }
 }

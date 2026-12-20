@@ -6,7 +6,7 @@ import { ownSemanticStyle, semanticCSS } from "../../internal/browser/shared/sem
 import { sha256 } from "../../internal/browser/shared/sha256";
 import { ownSharedStyle, prefixCSS } from "../../internal/browser/shared/shared-styles";
 import rules from "../../internal/schema/popoverstyles/rules.json";
-import arrow from "../../internal/schema/popupstyles/arrow.json";
+import popupRules from "../../internal/schema/popupstyles/rules.json";
 import {
   mount as popupMount,
   project as popupProject,
@@ -50,7 +50,12 @@ export const mount: Mount = (root, context) => {
       ownSharedStyle(
         root,
         `antgo-popover-style-${sha256(new TextEncoder().encode(`${prefix}\0${ant}`))}`,
-        prefixCSS(rules.parts + arrow.parts.replaceAll("__DOMAIN__", "popover"), prefix, "", ant),
+        prefixCSS(
+          rules.parts + popupRules.parts.replaceAll("__DOMAIN__", "popover"),
+          prefix,
+          "",
+          ant,
+        ),
       ),
     );
     owner.cleanup(ownSemanticStyle(root, css));

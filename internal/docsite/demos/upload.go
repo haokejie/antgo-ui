@@ -476,7 +476,13 @@ func UploadScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) 
 	}
 	return []Scenario{
 		{ID: "upload-basic", Title: "真实 multipart 上传", Description: "选择 .txt 文件，通过标准 net/http 接口上传原始字节；下方结果由服务器计算，不从客户端文件名推算。", Content: uploadColumn(uploadPicker(basic, "选择文本文件"), input.New(input.Props{ID: "upload-normal-result", Bind: state.Bind(result), ReadOnly: true, Attrs: templ.Attributes{"aria-label": "Upload response"}, Style: semantic.Style{"width": "100%"}}))},
-		{ID: "upload-drag", Title: "点击或拖入文件", Description: "桌面可把文本文件拖入区域；触摸设备点击选择。多个文件分别发送 multipart 请求。", Content: upload.NewDragger(upload.DraggerProps{Props: drag, Height: option.Some(150.0)}, element.New("p", element.Props{Class: "ant-upload-text"}, antgo.Text("点击或拖入文本文件")), element.New("p", element.Props{Class: "ant-upload-hint"}, antgo.Text("每个文件通过独立 multipart 请求上传。")))},
+		{ID: "upload-drag", Title: "点击或拖入文件", Description: "桌面可把文本文件拖入区域；触摸设备点击选择。多个文件分别发送 multipart 请求。", Content: templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+			prefix, err := config.Prefix(ctx, "upload", drag.PrefixCls)
+			if err != nil {
+				return err
+			}
+			return upload.NewDragger(upload.DraggerProps{Props: drag, Height: option.Some(150.0)}, element.New("p", element.Props{Class: prefix + "-text"}, antgo.Text("点击或拖入文本文件")), element.New("p", element.Props{Class: prefix + "-hint"}, antgo.Text("每个文件通过独立 multipart 请求上传。"))).Render(ctx, w)
+		})},
 		{ID: "upload-limits", Title: "多文件与数量上限", Description: "第一个列表保留前两个文件；MaxCount=1 的列表用新文件替换旧文件。上传请求与可见列表数量分别处理。", Content: uploadColumn(uploadPicker(many, "最多保留两个文件"), uploadPicker(replace, "选择新文件替换旧文件"))},
 		{ID: "upload-decisions", Title: "接受、保留与忽略", Description: "普通文件上传；keep.keep.txt 只进入列表；ignore.ignore.txt 不上传也不进入列表。locked.txt 的删除被同步规则否决。", Content: uploadPicker(policy, "选择接受、保留或忽略的文件")},
 		{ID: "upload-model", Title: "Bind 与 Form 文件元信息", Description: "Bind 和 Form 保存 []upload.File 元信息，二进制仍属于浏览器 File。清空模型立即清空列表，表单提交由 Go 解码真实文件记录。", Content: uploadColumn(uploadPicker(boundProps, "上传到绑定模型"), button.New(button.Props{ID: "upload-normal-clear", OnClick: event.Do[button.Click](state.Set(bound, []upload.File{}))}, antgo.Text("清空绑定列表")), formDemo)},

@@ -958,18 +958,18 @@ test("real hover, pressed pointer and keyboard focus match the 36 independently 
 test("Showcase Tag animates only removed and newly added labels", async ({ page }) => {
   const healthy = await openComponent(page, "/components/tag?example=tag-demo-animation");
   const sample = page.locator("#tag-demo-animation .demo-stage");
-  const tags = sample.locator(".tag-demo-animated");
+  const tags = sample.locator(".demo-tag-animated");
   await expect(tags).toHaveText(["Tag 1", "Tag 2", "Tag 3"]);
   const motion = await sample.evaluateHandle((root) => {
     const state = { entered: [] as string[], left: "" };
     new MutationObserver(() => {
-      const leaving = root.querySelector(".tag-demo-leaving");
+      const leaving = root.querySelector(".demo-tag-leaving");
       if (leaving?.getAnimations().length) state.left = leaving.textContent ?? "";
     }).observe(root, { childList: true, subtree: true });
     root.addEventListener("animationstart", (event) => {
       if (
         event instanceof AnimationEvent &&
-        event.animationName === "tag-demo-entrance" &&
+        event.animationName === "demo-tag-entrance" &&
         event.target instanceof Element
       )
         state.entered.push(event.target.textContent ?? "");
@@ -979,7 +979,7 @@ test("Showcase Tag animates only removed and newly added labels", async ({ page 
   await tags.first().locator(".ant-tag-close-icon").click();
   await expect(tags).toHaveText(["Tag 2", "Tag 3"]);
   await expect.poll(() => motion.evaluate((state) => state.left)).toBe("Tag 1");
-  await expect(sample.locator(".tag-demo-leaving")).toHaveCount(0);
+  await expect(sample.locator(".demo-tag-leaving")).toHaveCount(0);
   const input = sample.locator("input");
   await input.fill("Learn Go");
   await input.press("Enter");

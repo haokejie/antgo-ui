@@ -377,7 +377,7 @@ test("Card Tabs supports the same actual controls in a simulated touch viewport"
     const menu = page.locator("#card-tabs-overflow-tabs-more-popup[role=listbox]");
     await expect(menu).toBeVisible();
     const geometry = await page.locator("#card-tabs-overflow").evaluate((card) => {
-      const demo = card.closest(".demo");
+      const demo = card.closest(".demo-card");
       const title = card.querySelector(".ant-card-head-title");
       const body = card.querySelector(".ant-card-body");
       if (!(demo instanceof HTMLElement) || !title || !body) {

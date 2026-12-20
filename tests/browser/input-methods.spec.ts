@@ -226,7 +226,7 @@ test.describe("Input methods touch", () => {
     const errors = health(page);
     await page.emulateMedia({ colorScheme: "dark" });
     await open(page);
-    await expect(page.locator(".docsite")).toHaveClass(/dark/);
+    await expect(page.locator(".docs-site")).toHaveClass(/docs-dark/);
     await page.locator("#input-focus-all").tap();
     const value = await page.locator("#input-methods").inputValue();
     await expect

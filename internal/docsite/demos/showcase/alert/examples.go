@@ -136,10 +136,11 @@ func Banner() templ.Component {
 // Demo: loop-banner
 func LoopBanner() templ.Component {
 	return alert.New(alert.Props{
-		Banner: true,
+		Banner:     true,
+		ClassNames: semantic.ClassNames{"section": "demo-alert-marquee-section"},
 		Title: content.View(element.New(
 			"div",
-			element.Props{Class: "showcase-marquee"},
+			element.Props{Class: "demo-alert-marquee"},
 			antgo.Text("I can be a React component, multiple React components, or just some text."),
 		)),
 	})

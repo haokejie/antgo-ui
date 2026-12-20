@@ -1,5 +1,5 @@
 (() => {
-  const presets = document.querySelector(".studio-presets");
+  const presets = document.querySelector(".docs-studio-presets");
   const choice = presets.querySelector("[data-active-preset]");
   function updatePreset() {
     for (const button of presets.querySelectorAll("[data-preset]")) {
@@ -9,9 +9,9 @@
   new MutationObserver(updatePreset).observe(choice, { subtree: true, childList: true, characterData: true });
 
   const color = document.getElementById("home-color");
-  const preview = color.closest(".studio-surface");
+  const preview = color.closest(".docs-studio-surface");
   new MutationObserver(() => {
-    preview.toggleAttribute("data-color-preview", color.classList.contains("ant-color-picker-trigger-active"));
+    preview.toggleAttribute("data-color-preview", Array.from(color.classList).some(name => name.endsWith("-trigger-active")));
   }).observe(color, { attributes: true, attributeFilter: ["class"] });
 
   const rail = document.getElementById("home-rail");

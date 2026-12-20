@@ -1,7 +1,7 @@
 document.addEventListener("pointerdown", (event) => {
-  const header = event.target.closest(".showcase-movable-dialog .ant-modal-header");
+  const header = event.target.closest(".demo-modal-movable .demo-modal-drag-handle");
   if (!header || !event.isPrimary || event.button !== 0) return;
-  const dialog = header.closest(".showcase-movable-dialog");
+  const dialog = header.closest(".demo-modal-movable");
   const rect = dialog.getBoundingClientRect();
   const left = Number(dialog.dataset.left ?? 0);
   const top = Number(dialog.dataset.top ?? 0);

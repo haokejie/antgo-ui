@@ -9,7 +9,7 @@ import (
 )
 
 func StyleClass() templ.Component {
-	classes := button.Semantic{Root: "button-semantic-root", Content: "button-semantic-label"}
+	classes := button.Semantic{Root: "demo-button-semantic-root", Content: "demo-button-semantic-label"}
 	styles := semantic.Styles{"root": {"box-shadow": "0 1px 2px 0 rgba(0,0,0,0.05)"}}
 	resolve := func(info semantic.Info) semantic.Slots {
 		if info.Props.(button.Props).Type != button.Primary {

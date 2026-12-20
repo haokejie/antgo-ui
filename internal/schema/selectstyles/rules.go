@@ -18,9 +18,9 @@ var rules = func() string {
 	return v.Component
 }()
 
-func ID(prefix, hash, variablePrefix, rootPrefix string) string {
-	return structuralstyles.ID("selectbox", prefix, hash, variablePrefix, rootPrefix)
+func ID(prefix, hash, variablePrefix, rootPrefix, iconPrefix string) string {
+	return structuralstyles.IDWithIcon("selectbox", prefix, hash, variablePrefix, rootPrefix, iconPrefix)
 }
-func CSS(prefix, hash, variablePrefix, rootPrefix string) string {
-	return structuralstyles.CSS(rules, prefix, hash, variablePrefix, rootPrefix)
+func CSS(prefix, hash, variablePrefix, rootPrefix, iconPrefix string) string {
+	return structuralstyles.CSSWithIcon(rules, prefix, hash, variablePrefix, rootPrefix, iconPrefix)
 }

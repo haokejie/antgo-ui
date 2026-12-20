@@ -10,7 +10,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/value"
 	"maps"
@@ -132,36 +131,6 @@ func dimension(raw any) (protocol.ComputedValue, error) {
 		return out, fmt.Errorf("drawer: invalid dimension")
 	}
 	return out, nil
-}
-func maskConfig(raw any) (MaskConfig, error) {
-	switch v := raw.(type) {
-	case nil:
-		return MaskConfig{}, nil
-	case bool:
-		return MaskConfig{Enabled: option.Some(v)}, nil
-	case MaskConfig:
-		return v, nil
-	case *MaskConfig:
-		if v != nil {
-			return *v, nil
-		}
-		return MaskConfig{}, nil
-	}
-	return MaskConfig{}, fmt.Errorf("drawer: Mask requires bool or MaskConfig")
-}
-func mergedMask(local, parent any, legacy option.Value[bool]) (enabled, blur, closable bool, err error) {
-	a, err := maskConfig(parent)
-	if err != nil {
-		return false, false, false, err
-	}
-	b, err := maskConfig(local)
-	if err != nil {
-		return false, false, false, err
-	}
-	enabled = b.Enabled.Or(a.Enabled.Or(true))
-	blur = b.Blur.Or(a.Blur.Or(false))
-	closable = b.Closable.Or(legacy.Or(a.Closable.Or(true)))
-	return
 }
 
 type closeState struct {

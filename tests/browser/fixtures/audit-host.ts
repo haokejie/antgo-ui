@@ -31,7 +31,7 @@ export async function readAuditHost(page: Page, selector: string) {
       "margin-left",
     ]);
     const css = read(host, names);
-    const site = host.closest(".docsite");
+    const site = host.closest(".docs-site");
     if (site) {
       const shell = getComputedStyle(site);
       for (const name of shell) {

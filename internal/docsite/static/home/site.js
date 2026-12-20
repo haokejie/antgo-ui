@@ -1,21 +1,21 @@
 (() => {
-  if (!document.querySelector(".masthead")) return;
+  if (!document.querySelector(".docs-masthead")) return;
   const directory = document.querySelector("#directory");
   const search = directory.querySelector("input");
-  const results = directory.querySelector(".results");
-  const guides = results.querySelector(".guide-links");
+  const results = directory.querySelector(".docs-results");
+  const guides = results.querySelector(".docs-guide-links");
   const links = Array.from(results.querySelectorAll("a"));
-  const versions = document.querySelector(".versions");
-  const menu = document.querySelector(".mobile-menu");
+  const versions = document.querySelector(".docs-versions");
+  const menu = document.querySelector(".docs-mobile-menu");
   const nav = document.querySelector("#home-nav");
 
   function toggleMenu(open) {
     menu.setAttribute("aria-expanded", String(open));
-    nav.classList.toggle("expanded", open);
+    nav.classList.toggle("docs-expanded", open);
     menu.querySelector("use").setAttribute("href", open ? "#site-icon-close" : "#site-icon-menu");
   }
 
-  menu.addEventListener("click", () => toggleMenu(!nav.classList.contains("expanded")));
+  menu.addEventListener("click", () => toggleMenu(!nav.classList.contains("docs-expanded")));
   document.addEventListener("click", (event) => {
     if (!versions.contains(event.target)) versions.open = false;
     if (!menu.contains(event.target)) toggleMenu(false);
@@ -75,13 +75,13 @@
       openDirectory(false);
     } else if (event.key === "Escape" && !directory.open) {
       if (versions.open) versions.querySelector("summary").focus();
-      if (nav.classList.contains("expanded")) menu.focus();
+      if (nav.classList.contains("docs-expanded")) menu.focus();
       versions.open = false;
       toggleMenu(false);
     }
   });
 
-  const install = document.querySelector(".install");
+  const install = document.querySelector(".docs-install");
   if (install) {
     const command = install.querySelector("code");
     const notice = install.querySelector("output");

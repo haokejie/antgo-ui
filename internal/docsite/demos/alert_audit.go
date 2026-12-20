@@ -144,6 +144,6 @@ func AlertNativeAudit(id string) templ.Component {
 		if err != nil {
 			return err
 		}
-		return element.HTML("div")(templ.Attributes{"class": "alert-audit-scroll"}, element.HTML("div")(templ.Attributes{"class": "alert-audit-host", "data-antgo-reset": "false"}, node)).Render(ctx, w)
+		return element.HTML("div")(templ.Attributes{"class": "demo-alert-audit-scroll"}, element.HTML("div")(templ.Attributes{"class": "demo-alert-audit-host", "data-antgo-reset": "false"}, node)).Render(ctx, w)
 	})
 }

@@ -3,16 +3,16 @@ package demos
 templ inputEventAuditTemplate(far bool, parent, drivers templ.Component) {
  <div id="native-host"><button id="native-before" type="button">before</button>
  if far {
-  <div class="input-events-spacer">spacer</div>
+  <div class="demo-input-events-spacer">spacer</div>
  }
  @parent
  <button id="native-after" type="button">after</button>
  if far {
-  <div class="input-events-trailing">trailing space</div>
+  <div class="demo-input-events-trailing">trailing space</div>
  }
  </div>
  <div hidden>@drivers</div>
 }
 templ InputEventsAuditHead(nonce string) {
- <style nonce={nonce}>html{font:16px "Times New Roman";color:#000}body{margin:0}#native-host{width:600px;margin:8px;font:16px "Times New Roman";color:#000}#native-parent{font:inherit;color:inherit}.input-events-spacer{height:1400px}.input-events-trailing{height:1200px}</style>
+ <style nonce={nonce}>html{font:16px "Times New Roman";color:#000}body{margin:0}#native-host{width:600px;margin:8px;font:16px "Times New Roman";color:#000}#native-parent{font:inherit;color:inherit}.demo-input-events-spacer{height:1400px}.demo-input-events-trailing{height:1200px}</style>
 }

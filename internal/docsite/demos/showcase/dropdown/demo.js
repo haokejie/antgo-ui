@@ -1,6 +1,6 @@
-for (const paragraph of document.querySelectorAll(".showcase-selection")) {
-  const trigger = paragraph.parentElement.querySelector(".showcase-selection-trigger");
-  const result = paragraph.parentElement.querySelector(".showcase-selection-result");
+for (const paragraph of document.querySelectorAll(".demo-dropdown-selection")) {
+  const trigger = paragraph.parentElement.querySelector(".demo-dropdown-selection-trigger");
+  const result = paragraph.parentElement.querySelector(".demo-dropdown-selection-result");
   let text = "";
   paragraph.addEventListener("mouseup", () => {
     requestAnimationFrame(() => {
@@ -17,7 +17,7 @@ for (const paragraph of document.querySelectorAll(".showcase-selection")) {
     });
   });
   document.addEventListener("click", (event) => {
-    const item = event.target.closest(".showcase-selection-action");
+    const item = event.target.closest(".demo-dropdown-selection-action");
     if (!item || !text) return;
     result.textContent = item.textContent.trim() + ": " + text;
     window.getSelection()?.removeAllRanges();

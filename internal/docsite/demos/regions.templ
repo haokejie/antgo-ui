@@ -9,7 +9,7 @@ import "github.com/haokejie/antgo-ui/option"
 import "github.com/haokejie/antgo-ui/state"
 
 templ regionExample(update event.Binding[input.Change], child event.Binding[input.Change], shared state.Ref[string]) {
-	<div class="region-demo">
+	<div class="demo-region">
 		<p>区域版本</p>
 		@input.New(input.Props{ID:"region-request",Placeholder:"1 / reset / controlled / lazy / reorder",OnChange:update,Attrs:templ.Attributes{"aria-label":"区域版本"}})
 		<p>外部共享字段</p>
@@ -23,7 +23,7 @@ templ regionExample(update event.Binding[input.Change], child event.Binding[inpu
 }
 
 templ RegionBody(version string, shared state.Ref[string]) {
-	<section class="region-body" data-region-generation={ version }>
+	<section class="demo-region-body" data-region-generation={ version }>
 		<p id="region-label">当前版本：{ version }</p>
 		@RegionEditor(version)
 		@input.New(input.Props{ID:"region-bound",Bind:state.Bind(shared),Attrs:templ.Attributes{"aria-label":"区域共享字段"}})
@@ -31,7 +31,7 @@ templ RegionBody(version string, shared state.Ref[string]) {
 		if version == "lazy" {
 			@checkbox.New(checkbox.Props{ID:"region-lazy"}) { 按需加载的 Checkbox }
 		}
-		<div id="region-list" class="region-fields">
+		<div id="region-list" class="demo-region-fields">
 			for _, row := range RegionRows(version) {
 				@input.New(input.Props{Key:key.String(row),DefaultValue:option.Some("列表初值 "+row),Attrs:templ.Attributes{"data-row-key":row,"aria-label":"列表项 "+row}})
 			}
@@ -43,5 +43,5 @@ templ RegionBody(version string, shared state.Ref[string]) {
 }
 
 templ ChildRegionBody(version string) {
-	<div class="region-fields"><p id="child-label">子区域版本：{ version }</p>@input.New(input.Props{ID:"child-edit",Key:key.String("child-edit"),DefaultValue:option.Some("子区域初值"),Attrs:templ.Attributes{"aria-label":"子区域草稿"}})</div>
+	<div class="demo-region-fields"><p id="child-label">子区域版本：{ version }</p>@input.New(input.Props{ID:"child-edit",Key:key.String("child-edit"),DefaultValue:option.Some("子区域初值"),Attrs:templ.Attributes{"aria-label":"子区域草稿"}})</div>
 }

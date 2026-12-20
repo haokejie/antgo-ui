@@ -33,7 +33,7 @@ func tagAuditHost(child templ.Component) templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"tag-audit-scroll\"><div class=\"tag-audit-host\" data-antgo-reset=\"false\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"demo-tag-audit-scroll\"><div class=\"demo-tag-audit-host\" data-antgo-reset=\"false\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -90,7 +90,7 @@ func tagAuditSVG(attrs templ.Attributes, _ templ.Component) templ.Component {
 	return tagAuditGlyph(attrs)
 }
 func tagAuditClose(attrs templ.Attributes, _ templ.Component) templ.Component {
-	attrs["class"] = templ.Classes(attrs["class"], "tag-custom-close").String()
+	attrs["class"] = templ.Classes(attrs["class"], "demo-tag-custom-close").String()
 	attrs["data-native-close"] = "true"
 	return element.HTML("span")(attrs, templ.ComponentFunc(func(ctx context.Context, w io.Writer) error { _, err := io.WriteString(w, "custom"); return err }))
 }
@@ -116,7 +116,7 @@ func tagRowTemplate(nodes []templ.Component) templ.Component {
 			templ_7745c5c3_Var3 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<div class=\"tag-demo-row\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<div class=\"demo-tag-row\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -2,7 +2,7 @@
 
 在业务项目中使用组件，先看[安装和示例](README.md#安装)。这份文档供修改组件库的人使用。命令均在仓库根目录执行。
 
-[日常开发](#日常开发) · [源码入口](#源码入口) · [组件实现](#组件实现) · [共享机制](#共享机制) · [生成文件](#生成文件) · [选择检查](#选择检查) · [交付检查](#交付检查)
+[日常开发](#日常开发) · [源码入口](#源码入口) · [组件实现](#组件实现) · [共享机制](#共享机制) · [样式开发规范](#样式开发规范) · [生成文件](#生成文件) · [选择检查](#选择检查) · [交付检查](#交付检查)
 
 ## 日常开发
 
@@ -24,6 +24,7 @@
 | --- | --- | --- |
 | 组件 API 和首屏 HTML | [Button 入口](components/button/element.go)、[渲染](components/button/button.go)、[模板](components/button/button.templ) | 同包的 `*_test.go` 和已有调用方 |
 | 浏览器行为 | 组件的 [client.ts](components/button/client.ts) | [生命周期](internal/browser/runtime/lifecycle.ts)、[共享能力](internal/browser/shared/) |
+| 组件和弹层样式 | [样式开发规范](#样式开发规范)、组件目录的 `style.css` 和 [结构样式模板](internal/schema/) | [Go 展开](internal/structuralstyles/styles.go)、[浏览器展开](internal/browser/shared/structural-rules.ts)、[静态打包](tools/web/build.mjs) |
 | 页面、事件和局部更新 | [App](antgo.go)、[event](event/)、[Region](region.go) | [请求作用域](internal/render/)、[浏览器运行时](internal/browser/runtime/) |
 | 通用配置、主题和语言 | [config](config/)、[theme](theme/)、[locale](locale/) | [配置编解码](internal/configuration/)、[主题规则](internal/schema/theme/)、[语言源](internal/schema/locales.json) |
 | 数据结构和跨端字段 | [协议定义](internal/schema/protocol.json)、[应用数据编码](internal/codec/) | [Go 校验](internal/protocol/validate.go)、[浏览器校验](internal/browser/shared/schema.ts) |
@@ -104,13 +105,54 @@
 - 组件描述、语义回调和算法按请求隔离。回调读取独立快照，不修改调用方或其他组件的对象。注册的 Go 能力按 App 隔离，名称带版本，语义改变时更新版本。失效的引用要报错，不能悄悄切换到另一种算法。
 - 变体复用 [variantcontext](internal/variantcontext/context.go)。通常先看组件显式值，再看 Form、组件级配置和全局 Variant。兼容旧属性或限制可用变体时，在共享解析入口处理，并覆盖不支持的继承值。
 - 预览内置主题时，优先把 `config.Props.TokenBindings` 和控件绑定到同一份标量状态。增量计算和 CSSOM 变更必须与完整主题结果一致。验证动态样式时读取生效的 CSS 规则和计算样式，`style.textContent` 只反映上一次写入的文本。
-- 主题派生只维护一份[规则源](internal/schema/theme/source/)，由[生成器](tools/web/theme.mjs)供两端使用。新增 token 时核对类型、默认值、派生规则和 CSS 变量。语言包由[固定来源](internal/schema/locales.json)提取，缺失翻译和非法类型分别处理。
-- 共享的结构样式用 `scope.RequireSharedStyle(id, build)` 注册，ID 要包含影响 CSS 的全部参数。一个请求内，同一 ID 只展开一次。实例样式继续按节点注册。内部渲染用 `configuration.CurrentStyle(ctx)` 读取样式哈希、ZeroRuntime 和当前作用域的只读 Token。不能修改其中的 map，也不能把它们传给业务回调。对外提供主题时用 `config.Current(ctx)` 返回独立副本。
+- 主题派生只维护一份[规则源](internal/schema/theme/source/)，由[生成器](tools/web/theme.mjs)供两端使用。新增 token 时核对类型、默认值、派生规则和 CSS 变量。内部渲染用 `configuration.CurrentStyle(ctx)` 读取样式哈希、ZeroRuntime 和当前作用域的只读 Token。不能修改其中的 map，也不能把它们传给业务回调。对外提供主题时用 `config.Current(ctx)` 返回独立副本。
+- 语言包由[固定来源](internal/schema/locales.json)提取，缺失翻译和非法类型分别处理。
 - 只有单独使用时完全依赖 SSR 的布局才用 `scope.RequireLayout`。同一组件带事件、自动聚焦等交互时用 `scope.Require`。测试要覆盖纯布局、混合页面和动态挂载。
 - 首屏配置通过 `resultFrom` 引用同页已出现的完整主题结果。每个 Provider 保留自己的作用域、绑定和样式。Region 返回独立结果，不能依赖初始页面里的引用。
-- 结构样式按组件前缀、主题和变量作用域复用。语义类名、样式只作用于所属节点。用 [Go 语义样式](internal/semanticstyles/)和[客户端实现](internal/browser/shared/semantic-styles.ts)处理合并，保留简写与长写顺序、清空和数值精度。
 - 资源由 manifest 和 `App.Assets()` 提供，保持按需加载、内容指纹和完整性校验。用户内容安全编码，内部属性冲突明确报错。局部片段不能带任意脚本、内联事件或未受管理的样式。宿主控制 CSP 响应头，受管样式、浮层和局部更新沿用页面 nonce。见 [严格 CSP 示例](examples/csp/main.go)。
 - 开发诊断只在 `Development` 下启用。警告去重和回滚遵守当前应用及请求边界。诊断不替代无效数据的错误处理，不记录令牌、请求正文或敏感 URL。
+
+### 样式开发规范
+
+#### 命名空间与前缀
+
+项目自定义类名用小写字母、数字和短横线，按「前缀、组件或功能、部位、状态」命名，省略不需要的段。按用途选前缀，自定义动画名和私有 CSS 变量沿用同一规则，变量名前加 `--`。
+
+| 用途 | 命名和作用范围 | 示例 |
+| --- | --- | --- |
+| Ant Design 兼容样式 | 组件默认用 `ant-`，图标默认用 `anticon`，按当前配置解析。保留上游固定类名和第三方依赖要求的名称 | `.ant-btn`、`.anticon-loading`、`.ant-wave-target` |
+| AntGo 自有扩展 | 用 `antgo-`。内部节点和状态优先复用 `data-antgo-*` 标记，选择器限定到所属组件或实例 | `.antgo-alert-error-stack`、`--antgo-spin-percent` |
+| 文档站 | 首页、导航、文档布局和站点公共控件用 `docs-`，限制在站点对应区域内 | `.docs-sidebar`、`.docs-dialog` |
+| 示例 | 演示内容用 `demo-`，独有样式放在对应示例资源中，共用样式按用途命名 | `.demo-modal-drag-handle`、`.demo-native-control` |
+
+新增和改名按表执行。修改旧名称时同步检查 Go、templ、CSS、TS、JS 和测试中的引用。调用方传入的类名、用于验证外部命名的测试数据保留原值。
+
+- 根配置或 Provider 的 `PrefixCls` 为 `ky` 时，Button 使用 `ky-btn`。支持独立前缀的组件传入 `PrefixCls: "pay"` 时，完整前缀就是 `pay`。Go 用 [config.Prefix](config/config.go)，浏览器从组件节点或作用域配置读取。图标单独读取 `IconPrefixCls`。跨组件选择器、弹层和过渡类要分别使用所属前缀，不能从父组件类名猜测或写死默认值。
+- [CSS 变量命名空间](README.md#css-变量命名空间)由 `theme.CSSVar.Prefix` 和 `Key` 控制。前者决定公开变量名，后者标识变量作用域。不同变量前缀使用不同 Key。通用结构模板用 `--ant-*` 表示主题变量，基础样式可通过[公共别名](internal/themecss/css.go)读取当前主题。上游用根前缀生成的局部变量要保留其命名规则，声明和引用一起处理，避免全局替换 `ant-`。
+
+#### 样式来源与覆盖
+
+- 颜色、字号、间距、圆角、阴影、动效和层级优先取对应的主题或组件 Token。固定上游要求的常量、测量得到的几何值和示例特意展示的配色可以保留。站点独有的视觉值在站点作用域内定义，不覆盖组件的全局 Token。
+- 全局重置和全库通用规则放在 [base.css](internal/browser/base.css)。组件专用的运行时补充规则放在本组件的 `style.css`。从上游提取的结构样式维护对应提取脚本和模板，由 SSR、浏览器和静态资源共用。
+- 共享结构样式用 `scope.RequireSharedStyle(id, build)` 注册，ID 包含影响 CSS 的前缀、哈希、变量作用域等全部参数，同一请求同一 ID 只展开一次。实例尺寸、定位和局部覆盖按节点注册并随实例清理。
+- 批量定制用 Provider 的组件默认配置，单个实例通过组件支持的 `RootClass`、`ClassNames`、`Styles` 或 `ResolveSemantic` 指定部位。遵循各组件的部位和覆盖顺序，避免依赖内部 DOM 层级。用 [Go 语义样式](internal/semanticstyles/)和[客户端实现](internal/browser/shared/semantic-styles.ts)合并，只影响所属节点。[semantic.Style](semantic/semantic.go) 用短横线分隔的 CSS 属性名和带必要单位的字符串，保留简写与长写顺序、空值清除和数值精度。
+
+#### 弹层复用
+
+先核对[固定上游](tests/conformance/upstream.json)的结构、默认值和语义部位。同一用途、同一生效条件的规则只维护一份，差异留在组件内。弹层移到容器后按[逻辑父级](internal/browser/shared/logical-tree.ts)恢复主题和布局，沿用 `zIndexPopupBase`、组件 Token 和[嵌套层级计算](internal/browser/shared/z-index.ts)，避免依赖触发器的 DOM 祖先或固定层级。
+
+| 场景 | 复用内容 | 需要保留的差异 |
+| --- | --- | --- |
+| Modal、Drawer | 遮罩颜色用 `colorBgMask`，浮层背景从 `colorBgElevated` 或对应组件 Token 取得。共享首屏遮罩规则和[尺寸处理](internal/semanticstyles/preview.go) | 居中或侧滑布局、动画、各自的容器部位和样式优先级。首屏临时样式与挂载后样式分开管理 |
+| Tooltip、Popover、Popconfirm | 沿用 [Tooltip 运行时](components/tooltip/client.ts)、[圆角箭头模板](internal/schema/popupstyles/)和[浮层测量](internal/browser/floating/)。测量期间的定位重置按相同条件复用，选择器限定到参与测量的弹层 | 各自的内容、色彩、边距、层级和语义配置。隐藏溢出或暂停动画只用于确有需要的测量阶段 |
+| 候选列表、菜单 | 复用 [Select 和 Menu 的现有分工](#组件改动时容易遗漏的行为)，通用定位走共享测量 | 列表宽度、滚动、菜单嵌套和交互分别按组件契约处理 |
+| 文档站原生对话框 | 站点内同类对话框共用 `docs-` 基础类，统一边框、背景、圆角、阴影和遮罩 | 搜索、预览等场景各自控制宽度和内容布局。示例独有的弹层样式留在示例内 |
+
+#### 样式检查
+
+- 用 `npm --prefix tools/web run test:styles` 检查自定义前缀、弹层规则和 Select、Descriptions 的上游样式。日常 `lint` 会运行其中的静态检查。
+- 按[检查范围](#选择检查)选用例。改前缀或提取脚本时，先对照默认输出，再给根、组件、图标和 CSS 变量设置互不相同的前缀。核对选择器与实际节点、变量声明与引用，参考 [Dropdown 提取检查](tools/web/dropdown-styles.mjs)。
+- 改共享弹层时，检查单独加载、同页混用和嵌套打开，核对主题切换、位置、层级和关闭清理。对能稳定复现的前缀遗漏、硬编码主题值或重复注册，在已有脚本或测试中补断言。
 
 ### 文档示例的样式与验证
 

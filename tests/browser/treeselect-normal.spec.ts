@@ -27,7 +27,7 @@ for (const width of [1440, 390]) {
       expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
       await expect(page).toHaveTitle(/TreeSelect/);
       await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
-      await expect(page.locator(".demo")).toHaveCount(6);
+      await expect(page.locator(".demo-card")).toHaveCount(6);
       const popup = () => page.locator(".ant-tree-select-dropdown:visible");
       const row = (title: string) =>
         popup()

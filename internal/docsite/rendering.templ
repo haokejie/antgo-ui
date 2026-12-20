@@ -4,7 +4,7 @@ import antgo "github.com/haokejie/antgo-ui"
 
 templ renderingGuide() {
 	<h1>渲染模式</h1>
-	<p class="lead">用 RenderMode 决定首屏由谁生成。Go 声明组件和数据，浏览器接管挂载后的交互。</p>
+	<p class="docs-lead">用 RenderMode 决定首屏由谁生成。Go 声明组件和数据，浏览器接管挂载后的交互。</p>
 	<h2 id="choose">如何选择</h2>
 	<ul>
 		<li><code>antgo.Auto</code> 是默认策略。组件根据数据量、虚拟滚动和 Go 内容回调选择合适的实现。</li>
@@ -27,7 +27,7 @@ templ renderingGuide() {
 	<p>响应中已有前两条订单。使用 Go 单元格回调、行选择、展开行、汇总或自定义结构时，也由 Go 准备首屏。</p>
 	@deliveryTable(antgo.Server)
 	<pre><code>{ tableExample }</code></pre>
-	<div class="notice">两种执行位置都会向浏览器发送本地操作所需的数据。虚拟滚动减少 DOM 数量，传输量仍取决于 DataSource。大数据集应在服务端完成权限过滤、字段裁剪和分页查询，只传当前页。</div>
+	<div class="docs-notice">两种执行位置都会向浏览器发送本地操作所需的数据。虚拟滚动减少 DOM 数量，传输量仍取决于 DataSource。大数据集应在服务端完成权限过滤、字段裁剪和分页查询，只传当前页。</div>
 	<p>翻页后需要再次执行 Go 内容回调时，使用 <code>table.NewRenderer</code>。需要重新查询数据库时，在业务端点获取数据并做<a href="/regions">局部更新</a>。单独设置 Server 不会创建请求端点。</p>
 	<h2 id="components">其他组件</h2>
 	<ul>

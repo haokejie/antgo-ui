@@ -1,5 +1,5 @@
 document.addEventListener("click", (event) => {
-  const button = event.target.closest(".qr-download-button")
+  const button = event.target.closest(".demo-qr-download-button")
   if (!button) return
   const graphic = button.parentElement.querySelector("canvas,svg")
   const link = document.createElement("a")

@@ -193,7 +193,7 @@ func Lunar(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		return content.View(element.New(
 			"time",
 			element.Props{
-				Class: "calendar-lunar-day",
+				Class: "demo-calendar-lunar-day",
 				Attrs: templ.Attributes{"datetime": day},
 				Style: semantic.Style{"font-size": "12px", "color": "var(--ant-color-text-tertiary)"},
 			},

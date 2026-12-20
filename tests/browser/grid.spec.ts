@@ -411,7 +411,7 @@ test("touch Grid demo and expanded audit scroll internally without page overflow
   const errors = await open(page);
   await page.locator("#grid-theme-compact").tap();
   await page.locator("#grid-audit-details summary").tap();
-  const scroller = page.locator(".grid-audit-scroll");
+  const scroller = page.locator(".demo-grid-audit-scroll");
   expect(await scroller.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(true);
   await scroller.evaluate((e) => (e.scrollLeft = 100));
   expect(await scroller.evaluate((e) => e.scrollLeft)).toBe(100);
@@ -733,13 +733,13 @@ test("Showcase Grid changes gutter and column count locally", async ({ page }) =
     if (r.method() === "POST") requests.push(r.url());
   });
   const sample = page.locator("#grid-playground");
-  const cells = sample.locator(".grid-playground-row > .ant-col:visible");
+  const cells = sample.locator(".demo-grid-playground-row > .ant-col:visible");
   await expect(cells).toHaveCount(8);
   const first = await cells.first().elementHandle();
   await sample.getByRole("slider", { name: "Horizontal Gutter (px)" }).press("ArrowRight");
   await expect(cells.first()).toHaveCSS("padding-left", "12px");
   await sample.getByRole("slider", { name: "Vertical Gutter (px)" }).press("ArrowRight");
-  await expect(sample.locator(".grid-playground-row")).toHaveCSS("row-gap", "24px");
+  await expect(sample.locator(".demo-grid-playground-row")).toHaveCSS("row-gap", "24px");
   await sample.getByRole("slider", { name: "Column Count" }).press("ArrowRight");
   await expect(cells).toHaveCount(12);
   await expect(sample.locator("code")).toContainText("Gutter: [24, 24] · Span: 4");

@@ -510,7 +510,7 @@ for (const theme of ["default", "dark", "compact"])
         .locator("#fields-list-panel")
         .evaluate((node) => node.scrollIntoView({ block: "start" }));
       const headerHeight = await page
-        .locator(".site-header")
+        .locator(".docs-site-header")
         .evaluate((node) => node.getBoundingClientRect().height);
       await page.evaluate((height) => window.scrollBy(0, -height - 16), headerHeight);
       const panelBox = await page.locator("#fields-list-panel").boundingBox();

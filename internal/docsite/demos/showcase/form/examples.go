@@ -91,7 +91,7 @@ func memberList(mux *http.ServeMux, app *antgo.App, id string, people []person, 
 						handles,
 						element.New(
 							"span",
-							element.Props{Class: "showcase-member-handle", Attrs: templ.Attributes{"draggable": "true", "title": "Drag to reorder"}},
+							element.Props{Class: "demo-form-member-handle", Attrs: templ.Attributes{"draggable": "true", "title": "Drag to reorder"}},
 							icons.HolderOutlined(),
 						),
 					)
@@ -103,7 +103,7 @@ func memberList(mux *http.ServeMux, app *antgo.App, id string, people []person, 
 							handles,
 							button.New(
 								button.Props{
-									Class:   "showcase-member-move",
+									Class:   "demo-form-member-move",
 									Attrs:   templ.Attributes{"data-move-to": strconv.Itoa(i)},
 									OnClick: event.Do[button.Click](ops.Move(f.Index, i)),
 								},
@@ -118,7 +118,7 @@ func memberList(mux *http.ServeMux, app *antgo.App, id string, people []person, 
 						input.New(input.Props{Placeholder: name + " Name", Style: width("135px")}),
 					)
 				}
-				rows = append(rows, element.New("div", element.Props{Class: "showcase-member", Attrs: templ.Attributes{"data-member-index": strconv.Itoa(f.Index), "data-member-key": f.Key}},
+				rows = append(rows, element.New("div", element.Props{Class: "demo-form-member", Attrs: templ.Attributes{"data-member-index": strconv.Itoa(f.Index), "data-member-key": f.Key}},
 					flex.New(
 						flex.Props{Gap: "small", Align: "baseline", Wrap: true},
 						antgo.Group(handles...),

@@ -35,6 +35,8 @@ const hash = /:where\(\.(css-dev-only-do-not-override-[\w-]+)\)/.exec(structure[
 assert.ok(hash);
 const component = structure[0][2]
   .replaceAll(`:where(.${hash})`, "__HASH__")
+  .replaceAll('[class^="ant-descriptions"]', '[class^="__PREFIX__"]')
+  .replaceAll('[class*=" ant-descriptions"]', '[class*=" __PREFIX__"]')
   .replace(/\.ant-descriptions([\w-]*)/g, (_, suffix) => `[class~="__PREFIX__${suffix}"]`);
 assert.ok(!component.includes(hash));
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");

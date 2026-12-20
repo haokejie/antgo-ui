@@ -29,7 +29,7 @@ func DragSorting(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		app,
 		"drag-rows",
 		table.Props[person]{
-			Class:      "table-demo-sort",
+			Class:      "demo-table-sort",
 			Columns:    columns(),
 			DataSource: records(),
 			Pagination: false,
@@ -61,7 +61,7 @@ func DragColumnSorting(mux *http.ServeMux, app *antgo.App) (templ.Component, err
 		app,
 		"drag-columns",
 		table.Props[user]{
-			Class:      "table-demo-sort",
+			Class:      "demo-table-sort",
 			DataSource: users,
 			Columns:    cols,
 			Pagination: false,
@@ -88,7 +88,7 @@ func DragSortingHandler(mux *http.ServeMux, app *antgo.App) (templ.Component, er
 		app,
 		"drag-handle",
 		table.Props[person]{
-			Class:      "table-demo-sort",
+			Class:      "demo-table-sort",
 			Columns:    append([]table.Column[person]{handle}, columns()...),
 			DataSource: records(),
 			Pagination: false,

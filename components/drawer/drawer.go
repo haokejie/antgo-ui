@@ -112,7 +112,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		mask, blur, maskClosable, err := mergedMask(p.Mask, defaults.Mask, p.MaskClosable)
+		mask, blur, maskClosable, err := configuration.ResolveOverlayMask("drawer", p.Mask, defaults.Mask, p.MaskClosable)
 		if err != nil {
 			return err
 		}

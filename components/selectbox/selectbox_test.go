@@ -7,10 +7,12 @@ import (
 	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/selectbox"
+	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
+	"github.com/haokejie/antgo-ui/theme"
 	"html"
 	"io"
 	"math"
@@ -345,6 +347,26 @@ func TestSSRSearchValueAndConditionalClearMatchTheInitialState(t *testing.T) {
 	for _, want := range []string{`value="query"`, `data-antgo-select-placeholder-hidden="true"`, `data-antgo-part="select-clear"`} {
 		if !strings.Contains(searching, want) {
 			t.Fatalf("initial search omitted %s", want)
+		}
+	}
+}
+
+func TestSelectStyleNamespaces(t *testing.T) {
+	pick := func(id, icon string) templ.Component {
+		return config.Provider(config.Props{ID: id, PrefixCls: "site", IconPrefixCls: icon, Theme: &theme.Config{CSSVar: &theme.CSSVar{Prefix: option.Some("brand"), Key: "brand-theme"}}}, selectbox.New(selectbox.Props[*string]{ID: id + "-select", PrefixCls: "pick"}))
+	}
+	head, body, err := renderSelect(t, antgo.Group(pick("one", "glyph"), pick("two", "symbol"), pick("three", "glyph")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{`[class^="pick"]`, `[class*=" pick"]`, ".pick-suffix .glyph", ".pick-suffix .symbol", ".site-typography", ".site-input-search", ".site-input-filled", ".site-slide-down-enter", ".site-move-up-leave", ".site-move-down-enter", "--site-select-height:", "var(--site-select-height)", "var(--brand-color-text)"} {
+		if !strings.Contains(head, want) {
+			t.Errorf("missing %q in Select styles", want)
+		}
+	}
+	for _, icon := range []string{"glyph", "symbol"} {
+		if !strings.Contains(body, icon+"-down") || strings.Count(head, ".pick-suffix ."+icon+"{") != 1 {
+			t.Errorf("expected one shared stylesheet matching %s icons", icon)
 		}
 	}
 }

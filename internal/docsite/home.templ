@@ -18,16 +18,16 @@ templ homeHead(nonce string, nav siteNav) {
 }
 
 templ homePage(nav siteNav) {
-	<div class={ "home", templ.KV("dark", nav.Dark) }>
+	<div class={ "docs-home", templ.KV("docs-dark", nav.Dark) }>
 		@siteHeader(nav)
 		<main id="main">
-			<div class="home-lead">
-				<canvas class="home-wave" aria-hidden="true"></canvas>
-				<section class="hero" aria-labelledby="product-name">
-					<div class="intro">
+			<div class="docs-home-lead">
+				<canvas class="docs-home-wave" aria-hidden="true"></canvas>
+				<section class="docs-hero" aria-labelledby="product-name">
+					<div class="docs-intro">
 						<h1 id="product-name" aria-label="用 Go 构建 Ant Design 界面">用 Go 构建<br/><span>Ant Design</span> 界面</h1>
 						<p>AntGo UI 基于 Go 和 templ，支持服务端渲染。</p>
-						<div class="actions stage">
+						<div class="docs-actions docs-stage">
 							@button.New(button.Props{
 								Type: button.Primary, Href: "/getting-started",
 								Attrs: templ.Attributes{"aria-label": "快速开始"},
@@ -38,17 +38,17 @@ templ homePage(nav siteNav) {
 								Attrs: templ.Attributes{"aria-label": "浏览组件", "data-search": "components", "aria-haspopup": "dialog"},
 							}, antgo.Text("浏览组件"))
 						</div>
-						<div class="install stage">
+						<div class="docs-install docs-stage">
 							<span aria-hidden="true">$</span>
 							<code>{ installCommand }</code>
 							@button.New(button.Props{Type: button.Text, Icon: icons.CopyOutlined(), Attrs: templ.Attributes{"aria-label": "复制安装命令"}})
 							<output aria-live="polite"></output>
 						</div>
 					</div>
-					<section class="invite-demo stage" aria-label="组件速览" id="invite">
-						<div class="invite-panel">
+					<section class="docs-invite-demo docs-stage" aria-label="组件速览" id="invite">
+						<div class="docs-invite-panel">
 							@homeInviteForm()
-							<div class="invite-reopen" hidden>
+							<div class="docs-invite-reopen" hidden>
 								@button.New(button.Props{
 									ID: "invite-open", Type: button.Primary, Icon: icons.TeamOutlined(),
 									Attrs: templ.Attributes{"aria-label": "邀请成员"},
@@ -66,14 +66,14 @@ templ homePage(nav siteNav) {
 }
 
 templ homeInviteDetails(ref form.Ref[homeInvitation]) {
-	<div class="invite-heading">
+	<div class="docs-invite-heading">
 		<h2><span aria-hidden="true">@icons.TeamOutlined()</span>邀请成员</h2>
 		@button.New(button.Props{
 			ID: "invite-close", Type: button.Text, HTMLType: button.Reset, Icon: icons.CloseOutlined(),
 			Attrs: templ.Attributes{"aria-label": "关闭邀请示例"},
 		})
 	</div>
-	<div class="invite-members">
+	<div class="docs-invite-members">
 		@homeMembers()
 		@button.New(button.Props{
 			Shape: button.Circle, Color: "primary", Variant: button.Filled, Icon: icons.PlusOutlined(),
@@ -82,7 +82,7 @@ templ homeInviteDetails(ref form.Ref[homeInvitation]) {
 		})
 	</div>
 	@homeInviteFields()
-	<div class="invite-actions">
+	<div class="docs-invite-actions">
 		@button.New(button.Props{
 			ID: "invite-link", Type: button.Link, Icon: icons.LinkOutlined(),
 			Attrs: templ.Attributes{"aria-label": "复制链接", "title": "复制此示例的链接"},
@@ -95,8 +95,8 @@ templ homeInviteDetails(ref form.Ref[homeInvitation]) {
 }
 
 templ homeInviteSource() {
-	<div class="invite-code">
-		<div class="invite-toolbar">
+	<div class="docs-invite-code">
+		<div class="docs-invite-toolbar">
 			<a href="/components/button" aria-label="Button 按钮" title="查看 Button 文档">
 				<img src="/static/home/go-logo-blue.svg" width="44" height="17" alt="Go"/>
 				invite.go
@@ -107,11 +107,11 @@ templ homeInviteSource() {
 			})
 		</div>
 		<ol aria-label="发送邀请按钮的 Go 代码">
-			<li><code><span class="pkg">button</span>.<span class="fn">New</span>(<span class="pkg">button</span>.Props{ "{" }</code></li>
-			<li><code>{ "\t" }<span class="field">Type:</span>{ "     button.Primary," }</code></li>
-			<li><code>{ "\t" }<span class="field">HTMLType:</span> button.Submit,</code></li>
-			<li><code>{ "}" }, <span class="pkg">antgo</span>.<span class="fn">Text</span>(<span class="str">"发送邀请"</span>))</code></li>
+			<li><code><span class="docs-pkg">button</span>.<span class="docs-fn">New</span>(<span class="docs-pkg">button</span>.Props{ "{" }</code></li>
+			<li><code>{ "\t" }<span class="docs-field">Type:</span>{ "     button.Primary," }</code></li>
+			<li><code>{ "\t" }<span class="docs-field">HTMLType:</span> button.Submit,</code></li>
+			<li><code>{ "}" }, <span class="docs-pkg">antgo</span>.<span class="docs-fn">Text</span>(<span class="docs-str">"发送邀请"</span>))</code></li>
 		</ol>
 	</div>
-	<output class="invite-notice" aria-live="polite"></output>
+	<output class="docs-invite-notice" aria-live="polite"></output>
 }

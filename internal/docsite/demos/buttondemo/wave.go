@@ -51,7 +51,7 @@ func Wave() templ.Component {
 	return flex.New(flex.Props{Wrap: true, Gap: "large"},
 		sample("Disabled", wave.Config{Disabled: true}), sample("Default", wave.Config{}),
 		sample("Inset", custom(inset)),
-		sample("Shake", custom(wave.Layer{Class: "button-shake", Duration: 830 * time.Millisecond})),
+		sample("Shake", custom(wave.Layer{Class: "demo-button-shake", Duration: 830 * time.Millisecond})),
 		sample("Happy Work", custom(rings...)),
 	)
 }

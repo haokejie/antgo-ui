@@ -1,26 +1,26 @@
-.showcase-upload-gallery [data-antgo-upload-list]:has([data-antgo-upload-uid]:nth-of-type(8)) [data-antgo-upload-trigger],
-.showcase-upload-avatar [data-antgo-upload-list]:has([data-antgo-upload-uid]) [data-antgo-upload-trigger] {
+.demo-upload-gallery [data-antgo-upload-list]:has([data-antgo-upload-uid]:nth-of-type(8)) [data-antgo-upload-trigger],
+.demo-upload-avatar [data-antgo-upload-list]:has([data-antgo-upload-uid]) [data-antgo-upload-trigger] {
   display: none;
 }
-.showcase-upload-sort [data-antgo-upload-uid] { cursor: grab; }
-.showcase-crop-dialog {
+.demo-upload-sort [data-antgo-upload-uid] { cursor: grab; }
+.demo-upload-crop-dialog {
   max-width: calc(100vw - 32px);
-  padding: 24px;
+  padding: var(--ant-padding-lg);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--ant-border-radius-lg);
   background: var(--ant-color-bg-elevated);
   color: var(--ant-color-text);
 }
-.showcase-crop-dialog::backdrop { background: rgb(0 0 0 / 45%); }
-.showcase-crop-dialog canvas { width: min(60vw, 320px); }
-.showcase-crop-dialog input { display: block; width: 100%; margin: 12px 0; }
-.showcase-crop-dialog div { display: flex; justify-content: flex-end; gap: 8px; }
-.showcase-crop-dialog button {
+.demo-upload-crop-dialog::backdrop { background: var(--ant-color-bg-mask); }
+.demo-upload-crop-dialog canvas { width: min(60vw, 320px); }
+.demo-upload-crop-dialog input { display: block; width: 100%; margin: 12px 0; }
+.demo-upload-crop-dialog div { display: flex; justify-content: flex-end; gap: var(--ant-margin-xs); }
+.demo-upload-crop-dialog button {
   padding: 6px 16px;
   border: 1px solid var(--ant-color-border);
   color: inherit;
   background: transparent;
-  border-radius: 6px;
+  border-radius: var(--ant-border-radius);
   cursor: pointer;
 }
-.showcase-crop-dialog button:last-child { background: var(--ant-color-primary); color: white; }
+.demo-upload-crop-dialog button:last-child { background: var(--ant-color-primary); color: var(--ant-color-text-light-solid); }

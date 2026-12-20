@@ -151,7 +151,7 @@ func Draggable() templ.Component {
 	style := at(24)
 	style["touch-action"] = "none"
 	style["cursor"] = "grab"
-	return stage(floatbutton.New(floatbutton.Props{Class: "showcase-draggable", Style: style}))
+	return stage(floatbutton.New(floatbutton.Props{Class: "demo-float-button-draggable", Style: style}))
 }
 
 func scroll(id string, progress bool) templ.Component {

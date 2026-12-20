@@ -1,14 +1,14 @@
-.image-demo-video {
+.demo-image-video {
   max-width: 90vw;
   max-height: 80vh;
 }
 
 /* The preview covers the demo. Keep its progress text but skip the moving blur layers. */
-body:has([data-antgo-image-preview]) #image-demo-placeholder .ant-image-progress-wrapper {
+body:has([data-antgo-image-preview]) #image-demo-placeholder [data-antgo-image-progress]:not([data-antgo-component]) {
   backdrop-filter: none;
 }
 
 body:has([data-antgo-image-preview]) #image-demo-placeholder
-  :is(.ant-image-progress-ink-1, .ant-image-progress-ink-2) {
+  [data-antgo-image-progress]:not([data-antgo-component]) > div:not([data-antgo-semantic-part]) {
   display: none;
 }

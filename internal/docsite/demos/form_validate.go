@@ -45,7 +45,7 @@ func ExplicitBody(check form.ValidatorRef, success event.Binding[value.Value], f
 		return button.New(button.Props{ID: id, OnClick: event.Do[button.Click](actions...)}, antgo.Text(text))
 	}
 	return antgo.Group(
-		form.New(form.Props[ExplicitValues]{Ref: ref, Layout: "vertical", Class: "validate-form", ValidateTriggers: []string{}, OnFinish: event.Do[form.Submit[ExplicitValues]](state.Set(submitted, true))},
+		form.New(form.Props[ExplicitValues]{Ref: ref, Layout: "vertical", Class: "demo-validate-form", ValidateTriggers: []string{}, OnFinish: event.Do[form.Submit[ExplicitValues]](state.Set(submitted, true))},
 			form.Item(form.ItemProps{Name: form.Path("name"), Label: "名称（初值 + Go 校验）", HasFeedback: option.Some(true), Rules: []form.Rule{form.Required("名称必填"), {Validator: check}}}, input.New(input.Props{ID: "validate-name"})),
 			form.Item(form.ItemProps{Name: form.Path("profile", "city"), Label: "城市（后代字段）", HasFeedback: option.Some(true), Rules: []form.Rule{form.Required("城市必填")}}, input.New(input.Props{ID: "validate-city"})),
 			form.Item(form.ItemProps{Name: form.Path("pristine"), Label: "未触碰的必填字段", Rules: []form.Rule{form.Required("未触碰字段必填")}}, input.New(input.Props{ID: "validate-pristine"})),

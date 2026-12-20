@@ -34,7 +34,7 @@ func cspGuide() templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h1>CSP 接入</h1><p class=\"lead\">宿主为每个 HTML 响应生成一个随机 nonce，写入 Content-Security-Policy 响应头，并把同一个值传给 PageProps.Nonce。AntGo UI 只为自己管理的脚本和样式添加 nonce。</p><section class=\"demo\"><div class=\"demo-stage\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h1>CSP 接入</h1><p class=\"docs-lead\">宿主为每个 HTML 响应生成一个随机 nonce，写入 Content-Security-Policy 响应头，并把同一个值传给 PageProps.Nonce。AntGo UI 只为自己管理的脚本和样式添加 nonce。</p><section class=\"demo-card\"><div class=\"demo-stage\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -59,7 +59,7 @@ func cspGuide() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</code></pre><p>不要在进程启动时固定 nonce，也不要让代理或 CDN 复用带 nonce 的 HTML。静态资源可继续按构建指纹缓存。使用 <code>App.Prepare</code> 时，同一次调用返回的 Head、Body、Scripts 要在同一个页面输出。自定义 Head 里的标签由宿主单独处理。</p><h2>按功能配置权限</h2><div class=\"table-scroll\"><table aria-label=\"CSP 权限\"><thead><tr><th>功能</th><th>指令</th><th>接入要求</th></tr></thead> <tbody><tr><td>入口与按需模块</td><td><code>script-src</code></td><td>用 nonce 信任入口，示例用 'strict-dynamic' 允许后续模块加载。</td></tr><tr><td>组件 CSS 与动态主题</td><td><code>style-src</code></td><td>允许同源样式表和带页面 nonce 的 style 元素。可保留 style-src-attr 'none'。</td></tr><tr><td>资源校验与 Go 请求</td><td><code>connect-src</code></td><td>允许 'self'。首屏也用 fetch 校验 CSS。跨域上传仅添加实际使用的目标源。</td></tr><tr><td>图片与预览</td><td><code>img-src</code></td><td>允许实际图片来源。生成缩略图时按需允许 blob: 和 data:，水印使用 data:。</td></tr></tbody></table></div><p>已有 <code>script-src-elem</code> 或 <code>style-src-elem</code> 时，检查对应元素指令。宿主需要核对所有生效的策略，包括反向代理追加的响应头。无需为本示例开放 <code>'unsafe-inline'</code> 或 <code>'unsafe-eval'</code>。</p><p><a href=\"/themes/region?csp=strict\">主题与局部更新</a> · <a href=\"/components/upload?csp=strict\">上传与缩略图</a></p><h2>排查被拦截的资源</h2><p>设置 <code>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</code></pre><p>不要在进程启动时固定 nonce，也不要让代理或 CDN 复用带 nonce 的 HTML。静态资源可继续按构建指纹缓存。使用 <code>App.Prepare</code> 时，同一次调用返回的 Head、Body、Scripts 要在同一个页面输出。自定义 Head 里的标签由宿主单独处理。</p><h2>按功能配置权限</h2><div class=\"docs-table-scroll\"><table aria-label=\"CSP 权限\"><thead><tr><th>功能</th><th>指令</th><th>接入要求</th></tr></thead> <tbody><tr><td>入口与按需模块</td><td><code>script-src</code></td><td>用 nonce 信任入口，示例用 'strict-dynamic' 允许后续模块加载。</td></tr><tr><td>组件 CSS 与动态主题</td><td><code>style-src</code></td><td>允许同源样式表和带页面 nonce 的 style 元素。可保留 style-src-attr 'none'。</td></tr><tr><td>资源校验与 Go 请求</td><td><code>connect-src</code></td><td>允许 'self'。首屏也用 fetch 校验 CSS。跨域上传仅添加实际使用的目标源。</td></tr><tr><td>图片与预览</td><td><code>img-src</code></td><td>允许实际图片来源。生成缩略图时按需允许 blob: 和 data:，水印使用 data:。</td></tr></tbody></table></div><p>已有 <code>script-src-elem</code> 或 <code>style-src-elem</code> 时，检查对应元素指令。宿主需要核对所有生效的策略，包括反向代理追加的响应头。无需为本示例开放 <code>'unsafe-inline'</code> 或 <code>'unsafe-eval'</code>。</p><p><a href=\"/themes/region?csp=strict\">主题与局部更新</a> · <a href=\"/components/upload?csp=strict\">上传与缩略图</a></p><h2>排查被拦截的资源</h2><p>设置 <code>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

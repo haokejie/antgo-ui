@@ -25,5 +25,5 @@ func ID(prefix, ant string) string {
 	return fmt.Sprintf("antgo-popover-style-%x", sha256.Sum256([]byte(prefix+"\x00"+ant)))
 }
 func CSS(prefix, ant string) string {
-	return strings.NewReplacer("__PREFIX__", semanticstyles.Quote(prefix), "__ANT__", semanticstyles.Quote(ant)).Replace(rules["parts"] + popupstyles.Arrow("popover"))
+	return strings.NewReplacer("__PREFIX__", semanticstyles.Quote(prefix), "__ANT__", semanticstyles.Quote(ant)).Replace(rules["parts"] + popupstyles.Common("popover"))
 }

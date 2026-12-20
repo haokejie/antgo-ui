@@ -29,7 +29,7 @@ const PopconfirmExample = `popconfirm.New(popconfirm.Props{
 
 func popconfirmNormal(id, label string, props popconfirm.Props) templ.Component {
 	props.ID, props.RenderTrigger = id, element.HTML("button")
-	props.TriggerClass = "popover-native-trigger"
+	props.TriggerClass = "demo-popup-trigger demo-popover-trigger"
 	props.TriggerAttrs = templ.Attributes{"type": "button"}
 	return popconfirm.New(props, antgo.Text(label))
 }

@@ -229,7 +229,7 @@ func sortable(grid, handle bool) templ.Component {
 		p.DataSource = entries("Title ", 6)
 	}
 	p.RenderItem = func(text string, i int) templ.Component {
-		item := list.ItemProps{Class: "list-demo-sortable"}
+		item := list.ItemProps{Class: "demo-list-sortable"}
 		label := antgo.Text(text)
 		if !grid {
 			label = antgo.Text(fmt.Sprintf("%d %s", i+1, text))
@@ -311,7 +311,7 @@ func feed(mux *http.ServeMux, app *antgo.App, id string, page int, auto bool) (t
 		if more.IsSet() {
 			class := ""
 			if auto {
-				class = "list-demo-next"
+				class = "demo-list-next"
 			}
 			p.LoadMore = content.View(button.New(button.Props{OnClick: more, Class: class}, antgo.Text("loading more")))
 		} else {

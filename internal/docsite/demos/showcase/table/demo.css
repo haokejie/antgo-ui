@@ -1,22 +1,22 @@
-.table-demo-sort [data-table-drag] {
+.demo-table-sort [data-table-drag] {
   cursor: move;
   user-select: none;
 }
 
 /* 仅调整这个示例的列位置，保留表格自带的展开与选择控件。 */
-.table-demo-ordered table,
-.table-demo-ordered thead,
-.table-demo-ordered tbody {
+.demo-table-ordered table,
+.demo-table-ordered thead,
+.demo-table-ordered tbody {
   display: block;
 }
-.table-demo-ordered tr {
+.demo-table-ordered tr {
   display: grid;
   grid-template-columns: minmax(80px, 1fr) 48px minmax(64px, 0.6fr) 48px minmax(128px, 2fr);
   min-width: 400px;
 }
-.table-demo-ordered tr > :only-child { grid-column: 1 / -1; }
-.table-demo-ordered tr > :nth-child(3) { order: -2; }
-.table-demo-ordered tr > :nth-child(1) { order: -1; }
-.table-demo-ordered tr > :nth-child(2) { order: 1; }
-.table-demo-ordered tr > :nth-child(5) { order: 2; }
-.table-demo-ordered { overflow-x: auto; }
+.demo-table-ordered tr > :only-child { grid-column: 1 / -1; }
+.demo-table-ordered tr > :nth-child(3) { order: -2; }
+.demo-table-ordered tr > :nth-child(1) { order: -1; }
+.demo-table-ordered tr > :nth-child(2) { order: 1; }
+.demo-table-ordered tr > :nth-child(5) { order: 2; }
+.demo-table-ordered { overflow-x: auto; }

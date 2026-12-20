@@ -158,6 +158,6 @@ func ResultNativeAudit(id string) templ.Component {
 		if err != nil {
 			return err
 		}
-		return element.HTML("div")(templ.Attributes{"class": "result-audit-scroll"}, element.HTML("div")(templ.Attributes{"class": "result-audit-host", "data-antgo-reset": "false"}, node)).Render(ctx, w)
+		return element.HTML("div")(templ.Attributes{"class": "demo-result-audit-scroll"}, element.HTML("div")(templ.Attributes{"class": "demo-result-audit-host", "data-antgo-reset": "false"}, node)).Render(ctx, w)
 	})
 }

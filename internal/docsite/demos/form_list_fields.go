@@ -35,7 +35,7 @@ func ListFieldsForm(bindings ListFieldsBindings) (*form.ListRenderer[ListFieldsV
 	click := func(id, text string, action event.Action) templ.Component {
 		return button.New(button.Props{ID: id, OnClick: event.Do[button.Click](action)}, antgo.Text(text))
 	}
-	renderer, err := form.NewListFieldsRenderer("/actions/form-list-fields", "fields-list-editor", form.Props[ListFieldsValues]{Ref: ref, Class: "fields-list-form", Layout: "vertical", Size: config.Small, Preserve: option.Some(false), OnFinish: bindings.Finish, OnValuesChange: bindings.Values, OnFieldsChange: bindings.Fields}, func() templ.Component {
+	renderer, err := form.NewListFieldsRenderer("/actions/form-list-fields", "fields-list-editor", form.Props[ListFieldsValues]{Ref: ref, Class: "demo-fields-list-form", Layout: "vertical", Size: config.Small, Preserve: option.Some(false), OnFinish: bindings.Finish, OnValuesChange: bindings.Values, OnFieldsChange: bindings.Fields}, func() templ.Component {
 		return form.List(form.ListProps{Name: form.Path("members")}, func(fields []form.ListField, ops form.ListOperations) templ.Component {
 			rows := []templ.Component{}
 			for _, field := range fields {

@@ -1,6 +1,7 @@
 package uploaddemo
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"github.com/a-h/templ"
@@ -99,7 +100,7 @@ func gallery(path string, kind upload.ListType, count int) templ.Component {
 			ListType:        kind,
 			MaxCount:        option.Some(8.0),
 			DefaultFileList: option.Some(items),
-			Class:           "showcase-upload-gallery",
+			Class:           "demo-upload-gallery",
 		},
 		column(icons.PlusOutlined(), antgo.Text("Upload")),
 	)
@@ -122,7 +123,7 @@ func Avatar(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		return upload.New(
 			upload.Props{
 				Action:       path,
-				Class:        "showcase-upload-avatar",
+				Class:        "demo-upload-avatar",
 				BeforeUpload: upload.BeforeRule{Resolve: rule},
 				ListType:     kind,
 				Accept:       "image/png,image/jpeg",
@@ -165,18 +166,25 @@ func FileList(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 
 // Demo: drag
 func Drag(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return upload.NewDragger(upload.DraggerProps{Props: upload.Props{Action: receiver(mux, "drag"), Multiple: option.Some(true)}},
-		element.New(
-			"p",
-			element.Props{Class: "ant-upload-drag-icon", Style: semantic.Style{"font-size": "38px", "color": "#1677ff"}},
-			icons.InboxOutlined(),
-		),
-		element.New("p", element.Props{Class: "ant-upload-text"}, antgo.Text("Click or drag file to this area to upload")),
-		element.New(
-			"p",
-			element.Props{Class: "ant-upload-hint"},
-			antgo.Text("Support for a single or bulk upload. Strictly prohibited from uploading company data or other banned files."),
-		)), nil
+	action := receiver(mux, "drag")
+	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		prefix, err := config.Prefix(ctx, "upload", "")
+		if err != nil {
+			return err
+		}
+		return upload.NewDragger(upload.DraggerProps{Props: upload.Props{Action: action, Multiple: option.Some(true)}},
+			element.New(
+				"p",
+				element.Props{Class: prefix + "-drag-icon", Style: semantic.Style{"font-size": "38px", "color": "var(--ant-color-primary)"}},
+				icons.InboxOutlined(),
+			),
+			element.New("p", element.Props{Class: prefix + "-text"}, antgo.Text("Click or drag file to this area to upload")),
+			element.New(
+				"p",
+				element.Props{Class: prefix + "-hint"},
+				antgo.Text("Support for a single or bulk upload. Strictly prohibited from uploading company data or other banned files."),
+			)).Render(ctx, w)
+	}), nil
 }
 
 // Demo: paste
@@ -196,7 +204,7 @@ func Directory(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 func UploadManually(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	files := state.New("upload-queued", "")
 	return column(picker(
-		upload.Props{Action: receiver(mux, "manual"), Class: "showcase-upload-manual", Multiple: option.Some(true)},
+		upload.Props{Action: receiver(mux, "manual"), Class: "demo-upload-manual", Multiple: option.Some(true)},
 		"Select File",
 	),
 		input.New(input.Props{ID: "upload-waiting-files", Style: semantic.Style{"display": "none"}, Bind: state.Bind(files)}), input.New(input.Props{
@@ -262,7 +270,7 @@ func TransformFile(mux *http.ServeMux, app *antgo.App) (templ.Component, error) 
 	return picker(
 		upload.Props{
 			Action:   receiver(mux, "transform"),
-			Class:    "showcase-upload-watermark",
+			Class:    "demo-upload-watermark",
 			ListType: upload.Picture,
 			Accept:   "image/png,image/jpeg",
 		},
@@ -292,7 +300,7 @@ func UploadCustomActionIcon(mux *http.ServeMux, app *antgo.App) (templ.Component
 	}
 	p := upload.Props{
 		ID:                   "showcase-upload-actions",
-		Class:                "showcase-upload-details",
+		Class:                "demo-upload-details",
 		Action:               receiver(mux, "icons"),
 		DefaultFileList:      option.Some([]upload.File{file(1, "xxx.png", upload.Done), file(2, "yyy.png", upload.Done), file(3, "zzz.png", upload.Error)}),
 		ShowUploadListConfig: &list,
@@ -319,7 +327,7 @@ func DragSorting(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	return antgo.Group(
 		input.New(input.Props{ID: "upload-sort-order", Style: semantic.Style{"display": "none"}, OnChange: event.Do[input.Change](reorder)}),
 		picker(upload.Props{
-			Action: receiver(mux, "reorder"), Class: "showcase-upload-sort",
+			Action: receiver(mux, "reorder"), Class: "demo-upload-sort",
 			Bind: state.Bind(files), Multiple: option.Some(true),
 		}, "Click to Upload"),
 	), nil
@@ -330,7 +338,7 @@ func CropImage(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	return upload.New(
 		upload.Props{
 			Action:          receiver(mux, "crop"),
-			Class:           "showcase-upload-crop",
+			Class:           "demo-upload-crop",
 			ListType:        upload.PictureCard,
 			Accept:          "image/png,image/jpeg",
 			DefaultFileList: option.Some([]upload.File{file(1, "image.png", upload.Done)}),

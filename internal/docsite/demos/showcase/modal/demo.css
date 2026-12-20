@@ -1,4 +1,4 @@
-.showcase-movable-dialog .ant-modal-header {
+.demo-modal-movable .demo-modal-drag-handle {
   cursor: move;
   touch-action: none;
   user-select: none;

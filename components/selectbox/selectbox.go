@@ -665,7 +665,9 @@ func New[T any](props Props[T]) templ.Component {
 		}
 		hash := resolved.Hash
 		if !resolved.ZeroRuntime {
-			if err = scope.RequireSharedStyle(selectstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), func() string { return selectstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls) }); err != nil {
+			if err = scope.RequireSharedStyle(selectstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return selectstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}

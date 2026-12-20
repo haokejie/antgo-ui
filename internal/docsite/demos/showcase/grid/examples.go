@@ -374,6 +374,6 @@ func Playground() templ.Component {
 		marked("Horizontal Gutter (px)", 16, 8, 16, 24, 32, 40, 48),
 		marked("Vertical Gutter (px)", 16, 8, 16, 24, 32, 40, 48),
 		marked("Column Count", 4, 2, 3, 4, 6, 8, 12),
-		grid.Row(grid.RowProps{Class: "grid-playground-row", Gutter: []any{"var(--demo-gutter-x, 16px)", "var(--demo-gutter-y, 16px)"}}, cols...),
+		grid.Row(grid.RowProps{Class: "demo-grid-playground-row", Gutter: []any{"var(--demo-gutter-x, 16px)", "var(--demo-gutter-y, 16px)"}}, cols...),
 		element.New("code", element.Props{}, antgo.Text("Gutter: [16, 16] · Span: 6")))
 }

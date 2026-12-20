@@ -7,13 +7,13 @@ import "github.com/haokejie/antgo-ui/event"
 
 templ gettingStarted() {
 	<h1>快速开始</h1>
-	<p class="lead">用 Go 和 templ 创建第一个交互页面。示例使用标准库 net/http，无需安装 Node.js。</p>
-	<div class="notice">准备好 Go 1.26.0 或更高版本，在一个已初始化的 Go 模块中运行以下示例。</div>
+	<p class="docs-lead">用 Go 和 templ 创建第一个交互页面。示例使用标准库 net/http，无需安装 Node.js。</p>
+	<div class="docs-notice">准备好 Go 1.26.0 或更高版本，在一个已初始化的 Go 模块中运行以下示例。</div>
 	<h2 id="install">安装</h2>
 	<pre><code>{ installCommand }</code></pre>
 	<h2 id="first-button">第一个按钮</h2>
 	<p>点击下面的按钮试试。Button 通过本地事件显示 Message 提示，无需额外请求。</p>
-	<section class="demo first-button">
+	<section class="demo-card docs-first-button">
 		<div class="demo-stage">
 			@button.New(button.Props{ID: "quick-hello", Type: button.Primary, OnClick: event.Do[button.Click](message.Success("你好，AntGo UI！"))}, antgo.Text("点击体验"))
 		</div>
@@ -30,7 +30,7 @@ templ gettingStarted() {
 	<p>在 AntGo UI 仓库根目录选择一种接入方式运行。</p>
 	<pre><code>{ "go run ./examples/nethttp\ngo run ./examples/templ" }</code></pre>
 	<h2 id="next">继续阅读</h2>
-	<div class="guide-next">
+	<div class="docs-guide-next">
 		<a href={ overviewRoute }>
 			@siteGlyph("grid")
 			组件总览

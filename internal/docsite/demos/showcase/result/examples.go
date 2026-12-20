@@ -162,7 +162,7 @@ func StyleClass() templ.Component {
 					color, bg = "#ff4d4f", "#fff2f0"
 				}
 				return semantic.Slots{
-					ClassNames: semantic.ClassNames{"root": "demo-result-root--" + string(status)},
+					ClassNames: semantic.ClassNames{"root": "demo-result-root-" + string(status)},
 					Styles:     semantic.Styles{"root": {"background-color": bg, "border-color": color}, "title": {"color": color}},
 				}
 			},

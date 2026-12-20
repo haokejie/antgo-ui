@@ -243,7 +243,7 @@ for (const viewport of [
           await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
         ).toBe(true);
         await demo.evaluate((element) => {
-          const header = document.querySelector(".site-header");
+          const header = document.querySelector(".docs-site-header");
           window.scrollTo(
             0,
             element.getBoundingClientRect().top +

@@ -30,10 +30,10 @@ func Basic() templ.Component {
 // Demo: hover
 func Hover() templ.Component {
 	return borderbeam.New(
-		borderbeam.Props{},
+		borderbeam.Props{Class: "demo-border-beam-effect"},
 		card.New(
 			card.Props{
-				Class: "showcase-beam-hover",
+				Class: "demo-border-beam-hover",
 				Title: content.Text("Hover over the card"),
 				Style: semantic.Style{"width": "360px", "max-width": "100%"},
 			},

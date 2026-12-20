@@ -33,7 +33,7 @@ func iconExplorer() templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h2 id=\"list-of-icons\">图标列表</h2><div class=\"icon-explorer\"><div class=\"icon-toolbar\"><div class=\"icon-styles\" role=\"group\" aria-label=\"图标风格\"><button type=\"button\" data-style=\"\" aria-pressed=\"true\">全部</button> <button type=\"button\" data-style=\"Outlined\" aria-label=\"线框风格\" aria-pressed=\"false\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h2 id=\"list-of-icons\">图标列表</h2><div class=\"docs-icon-explorer\"><div class=\"docs-icon-toolbar\"><div class=\"docs-icon-styles\" role=\"group\" aria-label=\"图标风格\"><button type=\"button\" data-style=\"\" aria-pressed=\"true\">全部</button> <button type=\"button\" data-style=\"Outlined\" aria-label=\"线框风格\" aria-pressed=\"false\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -57,7 +57,7 @@ func iconExplorer() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " 双色风格</button></div><label class=\"doc-filter\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, " 双色风格</button></div><label class=\"docs-filter\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -78,7 +78,7 @@ func iconExplorer() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\"></label> <button type=\"button\" class=\"icon-preview-toggle\" aria-label=\"预览\" aria-pressed=\"false\" title=\"开启后点击图标预览并配置代码\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\"></label> <button type=\"button\" class=\"docs-icon-preview-toggle\" aria-label=\"预览\" aria-pressed=\"false\" title=\"开启后点击图标预览并配置代码\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -86,12 +86,12 @@ func iconExplorer() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, " 预览</button></div><div class=\"icon-hint\" role=\"status\" hidden></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, " 预览</button></div><div class=\"docs-icon-hint\" role=\"status\" hidden></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, group := range iconGroups() {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<section class=\"icon-category\"><h3>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<section class=\"docs-icon-category\"><h3>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -117,7 +117,7 @@ func iconExplorer() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</small></h3><div class=\"icon-grid\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</small></h3><div class=\"docs-icon-grid\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -195,14 +195,14 @@ func iconExplorer() templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<span class=\"icon-name\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<span class=\"docs-icon-name\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var10 string
 				templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(strings.TrimSuffix(item.Name, item.Style))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/icons.templ`, Line: 31, Col: 94}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/icons.templ`, Line: 31, Col: 99}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 				if templ_7745c5c3_Err != nil {
@@ -215,7 +215,7 @@ func iconExplorer() templ.Component {
 				var templ_7745c5c3_Var11 string
 				templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(item.Style)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/icons.templ`, Line: 31, Col: 114}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/icons.templ`, Line: 31, Col: 119}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 				if templ_7745c5c3_Err != nil {
@@ -231,7 +231,7 @@ func iconExplorer() templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<div class=\"icon-empty\" hidden>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<div class=\"docs-icon-empty\" hidden>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -239,7 +239,7 @@ func iconExplorer() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<p>没有找到匹配的图标</p><button type=\"button\" class=\"doc-tool\">清空筛选</button></div><dialog class=\"icon-preview\" aria-labelledby=\"icon-preview-name\"><form method=\"dialog\"><div class=\"icon-dialog-head\"><strong id=\"icon-preview-name\"></strong> <button type=\"submit\" class=\"doc-tool\" aria-label=\"关闭预览\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<p>没有找到匹配的图标</p><button type=\"button\" class=\"docs-tool\">清空筛选</button></div><dialog class=\"docs-dialog docs-icon-preview\" aria-labelledby=\"icon-preview-name\"><form method=\"dialog\"><div class=\"docs-icon-dialog-head\"><strong id=\"icon-preview-name\"></strong> <button type=\"submit\" class=\"docs-tool\" aria-label=\"关闭预览\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -247,7 +247,7 @@ func iconExplorer() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</button></div><div class=\"icon-sample\"></div><label>大小 <input type=\"range\" name=\"size\" min=\"12\" max=\"96\" step=\"1\" value=\"48\"><output></output></label> <label>旋转 <input type=\"range\" name=\"rotate\" min=\"0\" max=\"360\" step=\"15\" value=\"0\"><output></output></label><div class=\"icon-options\"><label>颜色 <input type=\"color\" name=\"color\" value=\"#1677ff\"></label> <label hidden>辅色 <input type=\"color\" name=\"secondary\" value=\"#e6f4ff\"></label> <label><input type=\"checkbox\" name=\"spin\"> 旋转动画</label></div><code class=\"icon-call\"></code><div class=\"icon-actions\"><span role=\"status\"></span> <button type=\"button\" class=\"doc-tool\" aria-label=\"复制 Go 代码\" data-copy=\"\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</button></div><div class=\"docs-icon-sample\"></div><label>大小 <input type=\"range\" name=\"size\" min=\"12\" max=\"96\" step=\"1\" value=\"48\"><output></output></label> <label>旋转 <input type=\"range\" name=\"rotate\" min=\"0\" max=\"360\" step=\"15\" value=\"0\"><output></output></label><div class=\"docs-icon-options\"><label>颜色 <input type=\"color\" name=\"color\" value=\"#1677ff\"></label> <label hidden>辅色 <input type=\"color\" name=\"secondary\" value=\"#e6f4ff\"></label> <label><input type=\"checkbox\" name=\"spin\"> 旋转动画</label></div><code class=\"docs-icon-call\"></code><div class=\"docs-icon-actions\"><span role=\"status\"></span> <button type=\"button\" class=\"docs-tool\" aria-label=\"复制 Go 代码\" data-copy=\"\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

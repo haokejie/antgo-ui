@@ -7,7 +7,7 @@ import "github.com/haokejie/antgo-ui/option"
 import antgo "github.com/haokejie/antgo-ui"
 
 templ switchNativeForm(change event.Binding[switcher.Change]) {
- <form id="switch-native-form" class="switch-native-form">
+ <form id="switch-native-form" class="demo-switch-native-form">
   <input id="switch-native-input" value="initial" aria-label="原生输入"/>
   @switcher.New(switcher.Props{ID:"switch-native-off",OnChange:change,Attrs:templ.Attributes{"aria-label":"原生表单默认关闭"}})
   @switcher.New(switcher.Props{ID:"switch-native-on",DefaultChecked:option.Some(true),OnChange:change,Attrs:templ.Attributes{"aria-label":"原生表单默认开启"}})

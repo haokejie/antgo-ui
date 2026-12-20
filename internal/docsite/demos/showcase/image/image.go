@@ -156,7 +156,7 @@ func ToolbarRender() templ.Component {
 func ImageRender() templ.Component {
 	preview := image.Preview{
 		ImageRender: func(image.RenderInfo) content.Node {
-			return content.View(templ.Raw(`<video class="image-demo-video" width="640" controls muted playsinline preload="metadata"
+			return content.View(templ.Raw(`<video class="demo-image-video" width="640" controls muted playsinline preload="metadata"
     aria-label="山间日出" poster="/static/docs/samples/landscape.svg">
     <source src="/static/docs/samples/dawn.webm" type="video/webm">
 </video>`))

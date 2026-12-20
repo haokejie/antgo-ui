@@ -1,13 +1,13 @@
 (() => {
-  const root = document.querySelector(".icon-explorer");
+  const root = document.querySelector(".docs-icon-explorer");
   if (!root) return;
   const search = root.querySelector("input[type=search]");
-  const styles = root.querySelector(".icon-styles");
-  const toggle = root.querySelector(".icon-preview-toggle");
-  const hint = root.querySelector(".icon-hint");
-  const empty = root.querySelector(".icon-empty");
+  const styles = root.querySelector(".docs-icon-styles");
+  const toggle = root.querySelector(".docs-icon-preview-toggle");
+  const hint = root.querySelector(".docs-icon-hint");
+  const empty = root.querySelector(".docs-icon-empty");
   const normalize = (value) => value.toLowerCase().replace(/[\s_-]/g, "");
-  const groups = [...root.querySelectorAll(".icon-category")].map((group) => ({
+  const groups = [...root.querySelectorAll(".docs-icon-category")].map((group) => ({
     group,
     count: group.querySelector("small"),
     title: group.querySelector("h3").firstChild.textContent,
@@ -36,7 +36,7 @@
     empty.hidden = total > 0;
     hint.hidden = !preview && !key && !style;
     hint.textContent = `${total} 个图标 · 点击${preview ? "预览并调整图标" : "复制 Go 代码"}`;
-    if (root.getBoundingClientRect().top < root.querySelector(".icon-toolbar").getBoundingClientRect().top) {
+    if (root.getBoundingClientRect().top < root.querySelector(".docs-icon-toolbar").getBoundingClientRect().top) {
       document.getElementById("list-of-icons").scrollIntoView();
     }
   }
@@ -63,7 +63,7 @@
 
   const dialog = root.querySelector("dialog");
   const form = dialog.querySelector("form");
-  const sample = dialog.querySelector(".icon-sample");
+  const sample = dialog.querySelector(".docs-icon-sample");
   const copy = dialog.querySelector("[data-copy]");
   const feedback = dialog.querySelector("[role=status]");
   const name = dialog.querySelector("strong");
@@ -90,12 +90,12 @@
     if (spin.checked && !spin.disabled) props.push("Spin: true");
     const code = `icons.${name.textContent}(icons.Props{${props.join(", ")}})`;
     copy.dataset.copy = code;
-    dialog.querySelector(".icon-call").textContent = code;
+    dialog.querySelector(".docs-icon-call").textContent = code;
     feedback.textContent = "";
   }
   form.addEventListener("input", update);
   root.addEventListener("click", (event) => {
-    const button = event.target.closest(".icon-grid button");
+    const button = event.target.closest(".docs-icon-grid button");
     if (!button || !preview) return;
     event.stopPropagation();
     form.reset();

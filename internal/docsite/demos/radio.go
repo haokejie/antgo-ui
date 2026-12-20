@@ -24,7 +24,7 @@ import (
 )
 
 func radioRow(nodes ...templ.Component) templ.Component {
-	return element.HTML("div")(templ.Attributes{"class": "radio-demo-row"}, antgo.Group(nodes...))
+	return element.HTML("div")(templ.Attributes{"class": "demo-radio-row"}, antgo.Group(nodes...))
 }
 func radioPtr[T any](v T) *T { return &v }
 func radioOptions(id string) []radio.GroupOption[string] {

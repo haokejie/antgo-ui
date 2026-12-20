@@ -1,4 +1,4 @@
-import { measureAlign } from "../../internal/browser/floating/measure";
+import { clippedMeasurementCSS, measureAlign } from "../../internal/browser/floating/measure";
 import type { Binding, JSONValue, SemanticState } from "../../internal/browser/generated/protocol";
 import {
   type ComponentContext,
@@ -138,7 +138,7 @@ export const mount: Mount = (root, context) =>
       menuMounted = false,
       scrollFrontier = "";
     const geometrySelector = `[data-antgo-mentions-popup="${quote(root.id)}"]`.repeat(2);
-    const measurementCSS = `${geometrySelector}[data-antgo-floating-measure="start"]{left:0!important;top:0!important;right:auto!important;bottom:auto!important;overflow:hidden!important}${geometrySelector}[data-antgo-floating-measure="mirror"]{left:auto!important;top:auto!important;right:0!important;bottom:0!important;overflow:hidden!important}`;
+    const measurementCSS = clippedMeasurementCSS(geometrySelector);
     let geometryCSS = initialGeometryCSS,
       flips: Record<string, boolean> = {};
     function value() {

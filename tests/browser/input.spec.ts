@@ -372,12 +372,12 @@ test.describe("Input mobile touch", { tag: "@chromium-only" }, () => {
   test("dark documentation fits the viewport and real tap clears count input", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     const errors = await open(page);
-    await expect(page.locator(".docsite")).toHaveClass(/dark/);
+    await expect(page.locator(".docs-site")).toHaveClass(/docs-dark/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       390,
     );
-    await expect(page.locator(".notice")).toHaveCSS("background-color", "rgb(17, 26, 44)");
-    await expect(page.locator(".notice")).toHaveCSS("color", "rgba(255, 255, 255, 0.65)");
+    await expect(page.locator(".docs-notice")).toHaveCSS("background-color", "rgb(17, 26, 44)");
+    await expect(page.locator(".docs-notice")).toHaveCSS("color", "rgba(255, 255, 255, 0.65)");
     await page.locator("#input-count").tap();
     const response = page.waitForResponse(
       (r) => new URL(r.url()).pathname === "/actions/input-clear",

@@ -21,13 +21,13 @@ templ spaceCompactTempl(){
  }
 }
 templ spaceHost(){
- <div class="space-host">
+ <div class="demo-space-host">
   @space.New(space.Props{ID:"space-host"}) { @space.Child() { 宿主字体 } @space.Child() { 不重置 } }
   @space.Compact(space.CompactProps{ID:"compact-host"}) { @space.Child() { 原样继承 } }
  </div>
 }
 templ spacePresence(){
- <div class="space-presence">
+ <div class="demo-space-presence">
   @space.New(space.Props{ID:"space-presence-zero",Separator:content.Number(0)}) { @space.Child() { A } @space.Child() { B } }
   @space.New(space.Props{ID:"space-presence-true",Separator:content.Bool(true)}) { @space.Child() { A } @space.Child() { B } }
   @space.New(space.Props{ID:"space-presence-empty-first",Separator:content.Text("|")}) { @space.Child() {} @space.Child() { A } }
@@ -41,10 +41,10 @@ templ spacePresence(){
 }
 
 templ spaceAuditCell(label string,body templ.Component){
- <div class="space-audit-cell"><p>{label}</p>@body</div>
+ <div class="demo-space-audit-cell"><p>{label}</p>@body</div>
 }
 templ spaceAuditGrid(scope, title string, body templ.Component) {
- <div class="space-audit demo-local-surface" data-antgo-theme={ scope }><h4>{title}</h4><div class="space-audit-grid">@body</div></div>
+ <div class="demo-space-audit demo-local-surface" data-antgo-theme={ scope }><h4>{title}</h4><div class="demo-space-audit-grid">@body</div></div>
 }
 templ spaceAuditDetails(body templ.Component){
  <details id="space-addon-audit"><summary>展开全部 144 个附加单元状态</summary>@body</details>

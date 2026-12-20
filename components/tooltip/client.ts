@@ -59,7 +59,7 @@ import { cssValue } from "../../internal/browser/theme/css";
 import { variable } from "../../internal/browser/theme/namespace";
 import { styleHashClass } from "../../internal/browser/theme/style-mode";
 import popoverRules from "../../internal/schema/popoverstyles/rules.json";
-import arrowRules from "../../internal/schema/popupstyles/arrow.json";
+import popupRules from "../../internal/schema/popupstyles/rules.json";
 import rules from "../../internal/schema/tooltipstyles/rules.json";
 import { attachPopconfirm } from "../popconfirm/confirm";
 import { UniqueGroup, type UniqueRequest, validRequest } from "./unique";
@@ -86,7 +86,7 @@ const familyParts = (p: TooltipConfig) =>
     : ["root", "container", "arrow", "trigger"];
 const structural = (p: TooltipConfig) =>
   (family(p) === "popover" ? popoverRules : rules).parts +
-  arrowRules.parts.replaceAll("__DOMAIN__", family(p));
+  popupRules.parts.replaceAll("__DOMAIN__", family(p));
 const styleIdentity = (p: TooltipConfig) =>
   `antgo-${family(p)}-style-${sha256(new TextEncoder().encode(`${p.prefix}\0${p.antPrefix.replaceAll(".", "")}`))}`;
 

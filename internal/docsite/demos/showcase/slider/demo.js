@@ -16,8 +16,8 @@
     })
   }
 
-  follow(document.querySelector(".slider-demo-icons"), (slider, values) => {
-    slider.classList.toggle("slider-demo-upper", values[0] >= 10)
+  follow(document.querySelector(".demo-slider-icons"), (slider, values) => {
+    slider.classList.toggle("demo-slider-upper", values[0] >= 10)
   })
 
   function color(percent) {
@@ -26,7 +26,7 @@
     return `rgb(${rgb.join(",")})`
   }
 
-  follow(document.querySelector(".slider-demo-gradient"), (slider, values) => {
+  follow(document.querySelector(".demo-slider-gradient"), (slider, values) => {
     slider.style.setProperty("--slider-start", color(values[0]))
     slider.style.setProperty("--slider-end", color(values.at(-1)))
   })

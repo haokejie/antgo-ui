@@ -1,6 +1,6 @@
-.checkbox-demo-controls:has(input:checked) .when-unchecked,
-.checkbox-demo-controls:not(:has(input:checked)) .when-checked,
-.checkbox-demo-controls:has(input:disabled) .when-enabled,
-.checkbox-demo-controls:not(:has(input:disabled)) .when-disabled {
+.demo-checkbox-controls:has(input:checked) .demo-checkbox-when-unchecked,
+.demo-checkbox-controls:not(:has(input:checked)) .demo-checkbox-when-checked,
+.demo-checkbox-controls:has(input:disabled) .demo-checkbox-when-enabled,
+.demo-checkbox-controls:not(:has(input:disabled)) .demo-checkbox-when-disabled {
   display: none;
 }

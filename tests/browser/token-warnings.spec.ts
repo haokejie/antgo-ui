@@ -583,7 +583,7 @@ test("390px diagnostics keep the migration table scrollable and prepared input u
       document: document.documentElement.scrollWidth,
     })),
   ).toEqual({ viewport: 390, document: 390 });
-  const table = page.locator(".token-warning-table");
+  const table = page.locator(".docs-token-warning-table");
   await expect(table).toHaveCount(1);
   await expect(table).toHaveCSS("overflow-x", "auto");
   const scroll = await table.evaluate((node) => {

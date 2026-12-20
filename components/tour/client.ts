@@ -1,5 +1,5 @@
 import { ownEscape } from "../../internal/browser/floating/escape";
-import { measureAlign } from "../../internal/browser/floating/measure";
+import { clippedMeasurementCSS, measureAlign } from "../../internal/browser/floating/measure";
 import { nativePlacements } from "../../internal/browser/floating/placements";
 import type {
   Binding,
@@ -92,7 +92,7 @@ export const mount: Mount = (root, context) =>
       popupSelector = selector("popup"),
       maskSelector = selector("mask"),
       placeholderSelector = selector("placeholder");
-    const measurementCSS = `${popupSelector}[data-antgo-floating-measure="start"]{left:0!important;top:0!important;right:auto!important;bottom:auto!important;overflow:hidden!important}${popupSelector}[data-antgo-floating-measure="mirror"]{left:auto!important;top:auto!important;right:0!important;bottom:0!important;overflow:hidden!important}`;
+    const measurementCSS = clippedMeasurementCSS(popupSelector);
     const document = root.ownerDocument;
     const win: Window = (() => {
       const actual = document.defaultView;

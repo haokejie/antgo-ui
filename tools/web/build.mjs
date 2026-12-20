@@ -250,10 +250,10 @@ for (const id of staticComponents) {
     structural += part.replaceAll("__PREFIX__", prefix).replaceAll("__COMPONENT_PREFIX__", prefix);
   }
   if (id === "tooltip") {
-    const arrow = JSON.parse(
-      await readFile(path.join(root, "internal/schema/popupstyles/arrow.json"), "utf8"),
+    const popupRules = JSON.parse(
+      await readFile(path.join(root, "internal/schema/popupstyles/rules.json"), "utf8"),
     );
-    structural = rules.parts + arrow.parts.replaceAll("__DOMAIN__", "tooltip");
+    structural = rules.parts + popupRules.parts.replaceAll("__DOMAIN__", "tooltip");
   }
   if (
     id === "form" ||

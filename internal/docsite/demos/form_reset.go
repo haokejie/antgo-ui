@@ -41,9 +41,9 @@ func ResetForm(validator form.ValidatorRef) Scenario {
 	touched := state.New("reset-captured", false)
 	return Scenario{ID: "form-reset-fields", Title: "局部重置与控件生命周期", Description: "按精确名称恢复 Form/Item 初值并清理对应字段状态。未选控件保持节点、焦点和消息；父路径只重置其值，未注册的父路径不冒充对子字段的显式重置。NoStyle 与字段插槽中的本地状态使用相同边界。", Wide: true, Content: config.Provider(config.Props{ID: "reset-theme"}, themePanel("reset-panel", "局部重置",
 		themeButton("reset-default", "默认", config.SetTheme("reset-theme", theme.Config{})), themeButton("reset-dark", "暗色", config.SetTheme("reset-theme", theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}})), themeButton("reset-compact", "紧凑", config.SetTheme("reset-theme", theme.Config{Algorithm: []theme.Algorithm{theme.CompactAlgorithm}})),
-		form.New(form.Props[ResetValues]{Ref: ref, Layout: "vertical", Class: "reset-form"},
+		form.New(form.Props[ResetValues]{Ref: ref, Layout: "vertical", Class: "demo-reset-form"},
 			form.Item(form.ItemProps{Name: form.Path("name"), Label: "名称（含本地草稿与字段按钮）", HasFeedback: option.Some(true), Rules: []form.Rule{{Validator: validator}}},
-				input.New(input.Props{ID: "reset-name", Suffix: input.New(input.Props{ID: "reset-local", Class: "reset-local", DefaultValue: option.Some("本地初稿"), Attrs: templ.Attributes{"aria-label": "名称内的本地草稿"}})}),
+				input.New(input.Props{ID: "reset-name", Suffix: input.New(input.Props{ID: "reset-local", Class: "demo-reset-local", DefaultValue: option.Some("本地初稿"), Attrs: templ.Attributes{"aria-label": "名称内的本地草稿"}})}),
 				message.NewHolder(message.HolderProps{Ref: messageRef}), local("reset-child-message", "字段提示", messageRef.Success("局部字段提示"))),
 			form.Item(form.ItemProps{Label: "NoStyle 代码"}, form.Item(form.ItemProps{Name: form.Path("code"), NoStyle: true}, input.New(input.Props{ID: "reset-code"}))),
 			form.Item(form.ItemProps{Name: form.Path("profile", "city"), Label: "城市"}, input.New(input.Props{ID: "reset-city"})),

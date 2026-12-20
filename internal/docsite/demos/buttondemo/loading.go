@@ -50,6 +50,6 @@ func Loading() templ.Component {
 			button.New(button.Props{Type: button.Primary, Icon: power, Loading: active}),
 			button.New(button.Props{Type: button.Primary, Loading: button.LoadingConfig{Active: true, Icon: syncIcon}}, antgo.Text("Loading Icon")),
 		),
-		flex.New(flex.Props{Class: "button-loading-tasks", Gap: "small", Wrap: true}, controls...),
+		flex.New(flex.Props{Class: "demo-button-loading-tasks", Gap: "small", Wrap: true}, controls...),
 	)
 }

@@ -231,7 +231,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
 			return err
 		}
-		if err = scope.RegisterSharedStyle("antgo-menu-layout-v1", `[data-antgo-menu-bank]{display:none!important}[data-antgo-menu-popup]{position:absolute;left:0;top:0}[data-antgo-menu-popup][hidden]{display:none!important}[data-antgo-menu-placeholder]{visibility:hidden;pointer-events:none}[data-antgo-floating-measure="start"]{left:0!important;top:0!important;right:auto!important;bottom:auto!important}[data-antgo-floating-measure="mirror"]{left:auto!important;top:auto!important;right:0!important;bottom:0!important}`); err != nil {
+		if err = scope.RegisterSharedStyle("antgo-menu-layout-v1", `[data-antgo-menu-bank]{display:none!important}[data-antgo-menu-popup]{position:absolute;left:0;top:0}[data-antgo-menu-popup][hidden]{display:none!important}[data-antgo-menu-placeholder]{visibility:hidden;pointer-events:none}`); err != nil {
 			return err
 		}
 		currentSelected, currentOpen := selected.Default, opened.Default

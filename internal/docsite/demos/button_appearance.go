@@ -64,7 +64,7 @@ func buttonColorMatrix(prefix string, colors []string) templ.Component {
 		for _, variant := range []button.Variant{button.Solid, button.Outlined, button.DashedVariant, button.Filled, button.TextVariant, button.LinkVariant} {
 			items = append(items, button.New(button.Props{ID: prefix + "-" + color + "-" + string(variant), Color: color, Variant: variant}, antgo.Text(string(variant))))
 		}
-		rows = append(rows, element.New("div", element.Props{Class: "button-color-row", Style: semantic.Style{"display": "flex", "flex-wrap": "wrap", "gap": "8px", "align-items": "center", "margin-block": "8px"}}, items...))
+		rows = append(rows, element.New("div", element.Props{Class: "demo-button-color-row", Style: semantic.Style{"display": "flex", "flex-wrap": "wrap", "gap": "8px", "align-items": "center", "margin-block": "8px"}}, items...))
 	}
 	return element.New("div", element.Props{Style: semantic.Style{"width": "100%"}}, rows...)
 }

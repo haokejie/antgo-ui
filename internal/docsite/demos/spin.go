@@ -21,10 +21,10 @@ import (
 )
 
 func spinList(nodes ...templ.Component) templ.Component {
-	return element.HTML("div")(templ.Attributes{"class": "spin-demo-list"}, antgo.Group(nodes...))
+	return element.HTML("div")(templ.Attributes{"class": "demo-stack"}, antgo.Group(nodes...))
 }
 func spinCard(text string) templ.Component {
-	return element.HTML("div")(templ.Attributes{"class": "spin-demo-card"}, antgo.Text(text))
+	return element.HTML("div")(templ.Attributes{"class": "demo-panel"}, antgo.Text(text))
 }
 func SpinRegion(mode string) templ.Component {
 	return spinRegion(mode, state.New("spin-region-loading", true))

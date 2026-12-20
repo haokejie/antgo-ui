@@ -1,7 +1,7 @@
 (() => {
   const demo = document.getElementById("invite");
   const form = demo.querySelector("form");
-  const reopen = demo.querySelector(".invite-reopen");
+  const reopen = demo.querySelector(".docs-invite-reopen");
 
   demo.querySelector("#invite-close").addEventListener("click", () => {
     form.hidden = true;

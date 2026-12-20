@@ -81,7 +81,7 @@ func Horizontal() templ.Component {
 			status, color = "Active", "green"
 		}
 		return content.View(element.HTML("div")(
-			templ.Attributes{"class": "listy-demo-contact"},
+			templ.Attributes{"class": "demo-listy-contact"},
 			antgo.Group(
 				cell(fmt.Sprintf("User %d", r.ID)),
 				cell(fmt.Sprintf("user.%d@ant.design", r.ID)),
@@ -182,7 +182,7 @@ func DragSorting() templ.Component {
 		return content.View(element.New(
 			"div",
 			element.Props{
-				Class: "listy-demo-sortable",
+				Class: "demo-listy-sortable",
 				Style: semantic.Style{"cursor": "move"},
 				Attrs: templ.Attributes{"draggable": "true"},
 			},
@@ -204,7 +204,7 @@ func Infinite(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		return antgo.Group(
 			listy.New(p),
 			button.New(
-				button.Props{Type: button.Text, Block: true, Class: "listy-load-next", Disabled: option.Some(!more.IsSet()), OnClick: more},
+				button.Props{Type: button.Text, Block: true, Class: "demo-listy-load-next", Disabled: option.Some(!more.IsSet()), OnClick: more},
 				antgo.Text(fmt.Sprintf("%d items loaded", n)),
 			),
 		)

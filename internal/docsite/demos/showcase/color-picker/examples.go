@@ -107,7 +107,7 @@ func TextRender(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		colorpicker.New(colorpicker.Props{DefaultValue: blue, AllowClear: true, ShowText: true}),
 		custom.ColorPicker(),
 		colorpicker.New(colorpicker.Props{
-			DefaultValue: blue, ShowText: true, Class: "color-demo-disclosure",
+			DefaultValue: blue, ShowText: true, Class: "demo-color-picker-disclosure",
 			BindOpen: state.Bind(state.New("color-text-open", false)),
 		}),
 	), nil
@@ -134,7 +134,7 @@ func Trigger() templ.Component {
 		DefaultValue: option.Some(color("#1677ff")),
 		RenderTrigger: func(attrs templ.Attributes, _ templ.Component) templ.Component {
 			attrs["type"] = "button"
-			attrs["class"] = templ.Classes(attrs["class"], "color-demo-open").String()
+			attrs["class"] = templ.Classes(attrs["class"], "demo-color-picker-open").String()
 			return element.HTML("button")(attrs, antgo.Text("Open"))
 		},
 	})

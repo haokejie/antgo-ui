@@ -74,7 +74,7 @@ func TestRoutesAndNotFound(t *testing.T) {
 			}
 		}
 		if url == "/configuration/components" {
-			for _, markup := range []string{`class="root-config-docs"`, `<h1>根组件配置</h1>`, `id="root-inherited-radio"`, `id="root-inherited-tag"`, `id="root-inherited-alert"`, `id="root-inherited-result"`, `id="root-config-version"`, `id="root-config-editor"`, `id="root-config-example"`, `aria-label="根组件配置参数"`} {
+			for _, markup := range []string{`class="docs-root-config"`, `<h1>根组件配置</h1>`, `id="root-inherited-radio"`, `id="root-inherited-tag"`, `id="root-inherited-alert"`, `id="root-inherited-result"`, `id="root-config-version"`, `id="root-config-editor"`, `id="root-config-example"`, `aria-label="根组件配置参数"`} {
 				if !strings.Contains(rr.Body.String(), markup) {
 					t.Fatalf("root configuration route omitted actual demo %q", markup)
 				}

@@ -1,4 +1,4 @@
-for (const counter of document.querySelectorAll(".statistic-countup")) {
+for (const counter of document.querySelectorAll(".demo-statistic-countup")) {
   const end = Number(counter.dataset.end)
   const format = new Intl.NumberFormat("en-US")
   const start = performance.now()

@@ -57,7 +57,7 @@ func InputNumber() templ.Component {
 
 // Demo: icon-slider
 func IconSlider() templ.Component {
-	return flex.New(flex.Props{Class: "slider-demo-icons", Align: "center", Gap: "small"},
+	return flex.New(flex.Props{Class: "demo-slider-icons", Align: "center", Gap: "small"},
 		icons.FrownOutlined(),
 		slider.New(slider.Props[float64]{Min: option.Some(0.0), Max: option.Some(20.0), Style: semantic.Style{"flex": "1"}}),
 		icons.SmileOutlined(),
@@ -164,7 +164,7 @@ func Multiple() templ.Component {
 	return slider.New(slider.Props[[]float64]{
 		Range:        true,
 		DefaultValue: option.Some([]float64{0, 10, 20}),
-		Class:        "slider-demo-gradient",
+		Class:        "demo-slider-gradient",
 		Styles: semantic.Styles{
 			"track":  {"background": "transparent"},
 			"tracks": {"background": "linear-gradient(to right,var(--slider-start,#87d068),var(--slider-end,#9fcf7b))"},
@@ -217,7 +217,7 @@ func StyleClass() templ.Component {
 			DefaultValue:    option.Some(30.0),
 			Orientation:     slider.Vertical,
 			Reverse:         true,
-			Class:           "slider-demo-vertical",
+			Class:           "demo-slider-vertical",
 			ResolveSemantic: resolve,
 		}),
 	)

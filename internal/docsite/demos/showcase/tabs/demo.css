@@ -1,8 +1,8 @@
-.showcase-sort-tabs [role="tab"] {
+.demo-tabs-sort [role="tab"] {
   cursor: grab;
   user-select: none;
   touch-action: none;
 }
-.showcase-sort-tabs [role="tab"]:active {
+.demo-tabs-sort [role="tab"]:active {
   cursor: grabbing;
 }

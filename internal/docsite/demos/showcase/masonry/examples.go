@@ -76,12 +76,12 @@ func Responsive() templ.Component {
 		Columns: map[string]float64{"xs": 1, "sm": 2, "md": 3, "lg": 4},
 		Gutter:  map[string]float64{"xs": 8, "sm": 12, "md": 16},
 		Items:   items,
-		Class:   "masonry-demo-responsive-grid",
+		Class:   "demo-masonry-responsive-grid",
 		Style: semantic.Style{
-			"--height-xs": previewHeight(items, 1, 8),
-			"--height-sm": previewHeight(items, 2, 12),
-			"--height-md": previewHeight(items, 3, 16),
-			"--height-lg": previewHeight(items, 4, 16),
+			"--demo-masonry-height-xs": previewHeight(items, 1, 8),
+			"--demo-masonry-height-sm": previewHeight(items, 2, 12),
+			"--demo-masonry-height-md": previewHeight(items, 3, 16),
+			"--demo-masonry-height-lg": previewHeight(items, 4, 16),
 		},
 	})
 }
@@ -147,7 +147,7 @@ func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			bottoms[column] += height + gutter
 			remove := button.New(
 				button.Props{
-					Class: "showcase-remove",
+					Class: "demo-masonry-remove",
 					Size:  "small",
 					Attrs: templ.Attributes{"data-number": label, "data-column": strconv.Itoa(column), "aria-label": "Remove " + label},
 					Style: semantic.Style{"position": "absolute", "right": "8px", "top": "8px"},
@@ -183,7 +183,7 @@ func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		return nil, err
 	}
 	return flex.New(
-		flex.Props{Class: "showcase-masonry", Orientation: flex.Vertical, Gap: 16},
+		flex.Props{Class: "demo-masonry", Orientation: flex.Vertical, Gap: 16},
 		input.New(input.Props{
 			ID:           "masonry-items",
 			DefaultValue: option.Some(initial),
@@ -191,7 +191,7 @@ func Dynamic(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 			Style:        semantic.Style{"display": "none"},
 		}),
 		antgo.Region(id, render(initial)),
-		button.New(button.Props{Class: "showcase-add", Block: true}, antgo.Text("Add Item")),
+		button.New(button.Props{Class: "demo-masonry-add", Block: true}, antgo.Text("Add Item")),
 	), nil
 }
 

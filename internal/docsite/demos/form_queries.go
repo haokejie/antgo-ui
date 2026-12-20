@@ -41,7 +41,7 @@ func QueriesBody(change event.Binding[value.Value], validator form.ValidatorRef)
 	return antgo.Group(
 		// Forward registration deliberately demonstrates a watcher before its Form.
 		queryLine("名称（本地监听 + 显式 OnChange）", form.Watch(form.WatchProps[value.Value]{ID: "query-name-watch", Query: ref.GetFieldValue(form.Path("name")), Placeholder: "未定义", OnChange: change})),
-		form.New(form.Props[QueryValues]{Ref: ref, Layout: "vertical", Class: "query-form"},
+		form.New(form.Props[QueryValues]{Ref: ref, Layout: "vertical", Class: "demo-query-form"},
 			form.Item(form.ItemProps{Name: form.Path("name"), Label: "监听名称", Rules: []form.Rule{form.Required("请输入名称"), {Validator: validator}}}, input.New(input.Props{ID: "query-name", AllowClear: true})),
 			form.Item(form.ItemProps{Name: form.Path("profile", "city"), Label: "城市"}, input.New(input.Props{ID: "query-city"})),
 			button.New(button.Props{ID: "query-metadata", OnClick: event.Do[button.Click](ref.SetFields(form.FieldData{Name: form.Path("name"), Errors: []string{"手工错误"}, Warnings: []string{"手工警告"}, Touched: option.Some(true), Validating: option.Some(true)}))}, antgo.Text("设置字段 metadata")),

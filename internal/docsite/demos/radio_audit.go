@@ -257,6 +257,6 @@ func RadioNativeAudit(id string) templ.Component {
 		if err != nil {
 			return err
 		}
-		return element.HTML("div")(templ.Attributes{"class": "radio-audit-scroll"}, element.HTML("div")(templ.Attributes{"id": "radio-audit-root", "class": "radio-audit-host", "data-antgo-reset": "false"}, node)).Render(ctx, w)
+		return element.HTML("div")(templ.Attributes{"class": "demo-radio-audit-scroll"}, element.HTML("div")(templ.Attributes{"id": "radio-audit-root", "class": "demo-radio-audit-host", "data-antgo-reset": "false"}, node)).Render(ctx, w)
 	})
 }

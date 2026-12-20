@@ -1,8 +1,8 @@
-.color-demo-disclosure [data-antgo-colorpicker-trigger-text] {
+.demo-color-picker-disclosure [data-antgo-colorpicker-trigger-text] {
   font-size: 0;
 }
 
-.color-demo-disclosure [data-antgo-colorpicker-trigger-text]::before {
+.demo-color-picker-disclosure [data-antgo-colorpicker-trigger-text]::before {
   content: "";
   display: inline-block;
   width: 8px;
@@ -14,13 +14,13 @@
   transition: transform var(--ant-motion-duration-mid);
 }
 
-.color-demo-disclosure.ant-color-picker-trigger-active [data-antgo-colorpicker-trigger-text]::before {
+.demo-color-picker-disclosure[class*="-trigger-active"] [data-antgo-colorpicker-trigger-text]::before {
   transform: rotate(225deg);
 }
 
-.color-demo-open {
-  background: var(--ant-color-picker-value, #1677ff);
-  color: #fff;
+.demo-color-picker-open {
+  background: var(--ant-color-picker-value, var(--ant-color-primary));
+  color: var(--ant-color-text-light-solid);
   height: var(--ant-control-height);
   padding-inline: 15px;
   border: 0;

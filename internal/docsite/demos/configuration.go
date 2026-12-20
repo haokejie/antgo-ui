@@ -63,7 +63,7 @@ func Configuration(update event.Binding[input.Change]) ([]Scenario, error) {
 			config.Provider(config.Props{ID: "config-reset", PrefixCls: "ant", ComponentSize: config.Middle, ComponentDisabled: option.Some(false), Direction: config.LTR, Locale: locale.EnUS()}, configurationPanel("config-reset-panel", "显式重置通用配置", button.New(button.Props{ID: "config-reset-button", Type: button.Primary}, antgo.Text("Default size")), input.New(input.Props{ID: "config-reset-input", DefaultValue: option.Some("English clear"), AllowClear: true}))),
 		))
 	return []Scenario{
-		{ID: "configuration-slots", Title: "前缀中的独立输入", Description: "区号与电话号码各自管理输入与清除，嵌套插槽保持独立。", Content: input.New(input.Props{ID: "config-slot-outer", DefaultValue: option.Some("12345678"), AllowClear: true, Prefix: input.New(input.Props{ID: "config-slot-inner", Class: "config-code-input", DefaultValue: option.Some("86"), AllowClear: true})})},
+		{ID: "configuration-slots", Title: "前缀中的独立输入", Description: "区号与电话号码各自管理输入与清除，嵌套插槽保持独立。", Content: input.New(input.Props{ID: "config-slot-outer", DefaultValue: option.Some("12345678"), AllowClear: true, Prefix: input.New(input.Props{ID: "config-slot-inner", Class: "demo-config-code-input", DefaultValue: option.Some("86"), AllowClear: true})})},
 		{ID: "configuration-region", Title: "外部发起 Region 更新", Description: "输入版本新增局部设置。服务端恢复目标配置，保留字段和模型。", Content: input.New(input.Props{ID: "config-region-request", OnChange: update, Placeholder: "输入版本更新区域"})},
 		{ID: "configuration-scopes", Title: "通用配置作用域", Description: "Provider 不增加 DOM 包装；设置按字段继承，组件参数优先。主题 inherit=false 只重置主题。", Content: parent, Wide: true},
 	}, nil

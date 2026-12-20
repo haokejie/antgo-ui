@@ -52,7 +52,7 @@ func Animated() templ.Component {
 	formatter := statistic.Formatter(func(value any) content.Node {
 		return content.View(element.New(
 			"span",
-			element.Props{Class: "statistic-countup", Attrs: templ.Attributes{"data-end": fmt.Sprint(value)}},
+			element.Props{Class: "demo-statistic-countup", Attrs: templ.Attributes{"data-end": fmt.Sprint(value)}},
 			antgo.Text(fmt.Sprint(value)),
 		))
 	})

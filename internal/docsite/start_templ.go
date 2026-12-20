@@ -34,7 +34,7 @@ func gettingStarted() templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h1>快速开始</h1><p class=\"lead\">用 Go 和 templ 创建第一个交互页面。示例使用标准库 net/http，无需安装 Node.js。</p><div class=\"notice\">准备好 Go 1.26.0 或更高版本，在一个已初始化的 Go 模块中运行以下示例。</div><h2 id=\"install\">安装</h2><pre><code>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h1>快速开始</h1><p class=\"docs-lead\">用 Go 和 templ 创建第一个交互页面。示例使用标准库 net/http，无需安装 Node.js。</p><div class=\"docs-notice\">准备好 Go 1.26.0 或更高版本，在一个已初始化的 Go 模块中运行以下示例。</div><h2 id=\"install\">安装</h2><pre><code>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -47,7 +47,7 @@ func gettingStarted() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</code></pre><h2 id=\"first-button\">第一个按钮</h2><p>点击下面的按钮试试。Button 通过本地事件显示 Message 提示，无需额外请求。</p><section class=\"demo first-button\"><div class=\"demo-stage\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</code></pre><h2 id=\"first-button\">第一个按钮</h2><p>点击下面的按钮试试。Button 通过本地事件显示 Message 提示，无需额外请求。</p><section class=\"demo-card docs-first-button\"><div class=\"demo-stage\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -94,7 +94,7 @@ func gettingStarted() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</code></pre><h2 id=\"next\">继续阅读</h2><div class=\"guide-next\"><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</code></pre><h2 id=\"next\">继续阅读</h2><div class=\"docs-guide-next\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

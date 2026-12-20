@@ -24,12 +24,12 @@ import (
 func popoverTrigger(id, label string, p popover.Props) templ.Component {
 	p.ID = id
 	p.RenderTrigger = element.HTML("button")
-	p.TriggerClass = "popover-native-trigger"
+	p.TriggerClass = "demo-popup-trigger demo-popover-trigger"
 	p.TriggerAttrs = templ.Attributes{"type": "button"}
 	return popover.New(p, antgo.Text(label))
 }
 func popoverRow(nodes ...templ.Component) templ.Component {
-	return element.HTML("div")(templ.Attributes{"class": "popover-demo-row"}, antgo.Group(nodes...))
+	return element.HTML("div")(templ.Attributes{"class": "demo-popover-row"}, antgo.Group(nodes...))
 }
 func PopoverRegion(mode string) templ.Component {
 	if mode == "empty" {
@@ -77,7 +77,7 @@ func Popovers(region event.Binding[input.Change]) []Scenario {
 		{ID: "popover-destroy-demo", Title: "关闭后销毁", Content: popoverRow(popoverTrigger("popover-destroy", "销毁草稿卡片", popover.Props{Trigger: []string{"click"}, DestroyOnHidden: option.Some(true), Title: content.Text("关闭后重新开始"), Content: content.View(input.New(input.Props{ID: "popover-destroy-child", DefaultValue: option.Some("初始草稿"), Attrs: templ.Attributes{"aria-label": "销毁卡片草稿"}}))}))},
 		{ID: "popover-align-demo", Title: "主动重新定位", Content: popoverRow(popoverTrigger("popover-align-card", "Ref 定位", popover.Props{Ref: popover.NewRef("popover-align-card"), Open: option.Some(true), Trigger: []string{"click"}, Content: content.Text("仅位置改变后主动重测")}), button.New(button.Props{ID: "popover-force-align", OnClick: event.Do[button.Click](popover.NewRef("popover-align-card").ForceAlign())}, antgo.Text("重新定位")))},
 		{ID: "popover-panel-demo", Title: "静态检查面板", Description: "Panel 对应固定上游的内部调试面板，不替代交互 Popover。", Content: popover.Panel(popover.PanelProps{Props: popover.Props{ID: "popover-static-panel", Title: content.Text("静态面板"), Content: content.Text("用于主题和结构检查。"), Style: semantic.Style{"max-width": "100%"}}})},
-		{ID: "popover-unique-demo", Title: "共享提示分组中的卡片", Description: "Popover 默认保持独立。Unique 为显式互操作扩展，借用同一个共享浮层管理。", Content: tooltip.UniqueProvider(tooltip.UniqueOptions{ID: "popover-unique-owner"}, popoverRow(popoverTrigger("popover-independent", "独立卡片", popover.Props{Title: content.Text("默认独立"), Content: content.Text("不接管共享 Tooltip")}), popoverTrigger("popover-shared", "共享卡片", popover.Props{Unique: option.Some(true), Title: content.Text("显式共享"), Content: content.Text("同一分组的展示请求")}), tooltip.New(tooltip.Props{ID: "popover-sibling-tooltip", Title: content.Text("共享 Tooltip"), RenderTrigger: element.HTML("button"), TriggerClass: "popover-native-trigger", TriggerAttrs: templ.Attributes{"type": "button"}}, antgo.Text("共享提示"))))},
+		{ID: "popover-unique-demo", Title: "共享提示分组中的卡片", Description: "Popover 默认保持独立。Unique 为显式互操作扩展，借用同一个共享浮层管理。", Content: tooltip.UniqueProvider(tooltip.UniqueOptions{ID: "popover-unique-owner"}, popoverRow(popoverTrigger("popover-independent", "独立卡片", popover.Props{Title: content.Text("默认独立"), Content: content.Text("不接管共享 Tooltip")}), popoverTrigger("popover-shared", "共享卡片", popover.Props{Unique: option.Some(true), Title: content.Text("显式共享"), Content: content.Text("同一分组的展示请求")}), tooltip.New(tooltip.Props{ID: "popover-sibling-tooltip", Title: content.Text("共享 Tooltip"), RenderTrigger: element.HTML("button"), TriggerClass: "demo-popup-trigger demo-popover-trigger", TriggerAttrs: templ.Attributes{"type": "button"}}, antgo.Text("共享提示"))))},
 		{ID: "popover-theme-demo", Title: "动态主题", Description: "默认、暗色、紧凑、线框与组件 token；作用于当前卡片区域。", Wide: true, Content: config.Provider(config.Props{ID: "popover-theme-scope", Theme: &theme.Config{}}, themePanel("popover-theme-panel", "Popover · 主题", themeButton("popover-theme-default", "默认", config.SetTheme("popover-theme-scope", theme.Config{})), themeButton("popover-theme-dark", "暗色", config.SetTheme("popover-theme-scope", theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}})), themeButton("popover-theme-compact", "紧凑", config.SetTheme("popover-theme-scope", theme.Config{Algorithm: []theme.Algorithm{theme.CompactAlgorithm}})), themeButton("popover-theme-wireframe", "线框", config.SetTheme("popover-theme-scope", theme.Config{Token: theme.Token{"wireframe": true}})), themeButton("popover-theme-token", "组件 token", config.SetTheme("popover-theme-scope", theme.Config{Components: map[string]theme.Component{"Popover": {Token: theme.Token{"titleMinWidth": 220, "innerPadding": 18, "titleMarginBottom": 12, "colorBgElevated": "#f9f0ff"}}}})), popoverTrigger("popover-theme-card", "查看当前主题", popover.Props{Trigger: []string{"click"}, Title: content.Text("当前主题"), Content: content.Text("卡片使用所在 Provider 的主题。")})))},
 	}
 }
@@ -89,7 +89,7 @@ func PopoverTokenWarnings(initial bool, prepared string) []Scenario {
 			popoverTrigger("popover-token-inner-card", "内层卡片", popover.Props{Trigger: []string{"click"}, Title: content.Text("内层标题"), Content: content.Text("延后样式与诊断"), Styles: semantic.Styles{"container": {"padding": "17px"}}}),
 			popover.Panel(popover.PanelProps{Props: popover.Props{ID: "popover-token-inner-panel", Title: content.Text("内层静态面板"), Content: content.Text("实际激活时消费"), Style: semantic.Style{"padding": "3px"}}}),
 		))
-		var outer templ.Component = tooltip.New(tooltip.Props{ID: "popover-token-outer", Title: content.View(inner), Trigger: []string{"click"}, RenderTrigger: element.HTML("button"), TriggerAttrs: templ.Attributes{"type": "button"}, TriggerClass: "popover-native-trigger"}, antgo.Text("打开外层提示"))
+		var outer templ.Component = tooltip.New(tooltip.Props{ID: "popover-token-outer", Title: content.View(inner), Trigger: []string{"click"}, RenderTrigger: element.HTML("button"), TriggerAttrs: templ.Attributes{"type": "button"}, TriggerClass: "demo-popup-trigger demo-popover-trigger"}, antgo.Text("打开外层提示"))
 		if prepared == "popover" {
 			outer = popoverTrigger("popover-token-outer", "打开外层卡片", popover.Props{Content: content.View(inner), Trigger: []string{"click"}})
 		}

@@ -1,4 +1,4 @@
-import { measureAlign } from "../../internal/browser/floating/measure";
+import { clippedMeasurementCSS, measureAlign } from "../../internal/browser/floating/measure";
 import {
   type JSONValue,
   parseSelectBoxConfig,
@@ -663,6 +663,7 @@ const mountSelect: Mount = (root, context) =>
           namespace.prefix,
           context,
           rootPrefix,
+          theme.settings.iconPrefixCls,
         );
     };
     refreshStructure();
@@ -1081,7 +1082,7 @@ const mountSelect: Mount = (root, context) =>
     // while preserving author !important priority just like native inline style.
     const inputSelector = `[id="${quote(input.id)}"]`.repeat(9);
     const transBtnCSS = `[data-antgo-semantic-part-owner="${quote(root.id)}"][data-antgo-semantic-part="itemRemove"],${popupSelector} [class~="${quote(`${prefix}-item-option-state`)}"]{user-select:none;-webkit-user-select:none}`;
-    const measureCSS = `${popupSelector}[data-antgo-floating-measure="start"]{left:0!important;top:0!important;right:auto!important;bottom:auto!important;overflow:hidden!important}${popupSelector}[data-antgo-floating-measure="mirror"]{left:auto!important;top:auto!important;right:0!important;bottom:0!important;overflow:hidden!important}`;
+    const measureCSS = clippedMeasurementCSS(popupSelector);
     const geometryCSS = () => {
       if (geometry === null) return initialGeometry;
       const offset = (value: number | null) => (value === null ? "auto" : `${value}px`);

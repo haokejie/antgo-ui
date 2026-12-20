@@ -6,22 +6,22 @@ import "github.com/haokejie/antgo-ui/element"
 import "github.com/haokejie/antgo-ui/theme"
 
 templ flexItem(text string) {
- <div class="flex-demo-item" data-flex-item>{text}</div>
+ <div class="demo-flex-item" data-flex-item>{text}</div>
 }
 templ flexNativeChild() {
- <button id="flex-native-child" type="button" class="flex-native-action">原生子按钮</button>
+ <button id="flex-native-child" type="button" class="demo-flex-native-action">原生子按钮</button>
 }
 templ flexArticle(attrs templ.Attributes, child templ.Component) {
  <article {attrs...}>@child</article>
 }
 templ flexAudit(child templ.Component) {
- <details id="flex-align-audit" class="flex-audit">
+ <details id="flex-align-audit" class="demo-flex-audit">
   <summary>查看全部主轴对齐</summary>
   @child
  </details>
 }
 templ flexInheritance() {
- <div class="flex-inheritance-host">
+ <div class="demo-flex-inheritance-host">
   @config.Provider(config.Props{ID:"flex-font-scope",Theme:&theme.Config{Token:theme.Token{"fontSize":40,"colorText":"red"}}}) {
    @flex.New(flex.Props{ID:"flex-font"}) { Courier 字体继续继承 }
    @flex.New(flex.Props{ID:"flex-font-button",Component:element.HTML("button"),Attrs:templ.Attributes{"type":"button"}}) { Native button }

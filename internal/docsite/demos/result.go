@@ -22,13 +22,13 @@ import (
 )
 
 func resultList(nodes ...templ.Component) templ.Component {
-	return element.HTML("div")(templ.Attributes{"class": "result-demo-list"}, antgo.Group(nodes...))
+	return element.HTML("div")(templ.Attributes{"class": "demo-result-list"}, antgo.Group(nodes...))
 }
 func ResultRegion(mode string) templ.Component {
 	if mode == "empty" {
 		return antgo.Text("区域已卸载")
 	}
-	p := result.Props{ID: "result-region-kept", Key: key.String("kept"), Status: result.Success, Class: "result-responsive-example", Title: content.Text("区域结果"), SubTitle: content.Text("同身份更新保留子控件草稿，reset 重新创建。"), Extra: content.View(input.New(input.Props{ID: "result-region-child", Key: key.String("child"), AutoFocus: mode == "reset", DefaultValue: option.Some("内部草稿"), Attrs: templ.Attributes{"aria-label": "结果内草稿"}}))}
+	p := result.Props{ID: "result-region-kept", Key: key.String("kept"), Status: result.Success, Class: "demo-result-responsive-example", Title: content.Text("区域结果"), SubTitle: content.Text("同身份更新保留子控件草稿，reset 重新创建。"), Extra: content.View(input.New(input.Props{ID: "result-region-child", Key: key.String("child"), AutoFocus: mode == "reset", DefaultValue: option.Some("内部草稿"), Attrs: templ.Attributes{"aria-label": "结果内草稿"}}))}
 	if mode == "bad" {
 		p.Style = semantic.Style{"color": "red;display:none"}
 	}
@@ -44,7 +44,7 @@ func Results(region event.Binding[input.Change], extra event.Binding[button.Clic
 		statuses = append(statuses, Scenario{ID: "result-" + string(s) + "-demo", Title: string(s), Content: result.New(result.Props{Status: s, Title: content.Text(map[result.Status]string{result.Success: "提交成功", result.Info: "操作正在处理", result.Warning: "需要留意的事项", result.Error: "提交失败"}[s]), SubTitle: content.Text("结果状态、标题和说明由当前主题呈现。")})})
 	}
 	for _, s := range []result.Status{result.Forbidden, result.NotFound, result.ServerError} {
-		statuses = append(statuses, Scenario{ID: "result-" + string(s) + "-demo", Title: string(s) + " 异常结果", Content: result.New(result.Props{Status: s, Class: "result-responsive-example", Title: content.Text(string(s)), SubTitle: content.Text(map[result.Status]string{result.Forbidden: "抱歉，你没有权限访问此页面。", result.NotFound: "抱歉，访问的页面不存在。", result.ServerError: "抱歉，服务器出现了问题。"}[s])})})
+		statuses = append(statuses, Scenario{ID: "result-" + string(s) + "-demo", Title: string(s) + " 异常结果", Content: result.New(result.Props{Status: s, Class: "demo-result-responsive-example", Title: content.Text(string(s)), SubTitle: content.Text(map[result.Status]string{result.Forbidden: "抱歉，你没有权限访问此页面。", result.NotFound: "抱歉，访问的页面不存在。", result.ServerError: "抱歉，服务器出现了问题。"}[s])})})
 	}
 	return append(statuses,
 		Scenario{ID: "result-action-demo", Title: "操作与正文", Description: "Extra 接受 Go / templ 控件，点击操作经过真实 HTTP Endpoint。", Content: resultList(result.New(result.Props{ID: "result-action-root", Status: result.Success, Title: content.Text("报告已生成"), Extra: content.View(button.New(button.Props{ID: "result-extra-action", Type: button.Primary, OnClick: extra}, antgo.Text("再次生成")))}, antgo.Text("可以在正文中放置业务说明。")), input.New(input.Props{ID: "result-action-reply", ReadOnly: true, Bind: state.Bind(state.New("result-action-reply", "等待操作")), Attrs: templ.Attributes{"aria-label": "结果操作响应"}}))},

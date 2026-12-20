@@ -39,8 +39,8 @@ func TestSiteThemeSSR(t *testing.T) {
 		rec := httptest.NewRecorder()
 		handler.ServeHTTP(rec, req)
 		body := rec.Body.String()
-		if rec.Code != 200 || !strings.Contains(body, `class="home`) ||
-			strings.Contains(body, `class="home dark"`) != tc.dark ||
+		if rec.Code != 200 || !strings.Contains(body, `<div class="docs-home`) ||
+			strings.Contains(body, `class="docs-home docs-dark"`) != tc.dark ||
 			strings.Contains(body, `--ant-color-bg-container:#141414;`) != tc.dark ||
 			strings.Contains(body, "?theme=") {
 			t.Errorf("unexpected SSR theme for cookie %q and hint %q", tc.cookie, tc.hint)

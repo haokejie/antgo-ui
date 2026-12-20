@@ -187,7 +187,7 @@ async function native(page: Page, profile: Profile) {
       ].map((name) => [name, inherited.getPropertyValue(name)]),
     );
     // Match the palette inherited from the documentation shell without copying component tokens.
-    const site = host.closest(".docsite");
+    const site = host.closest(".docs-site");
     if (site) {
       const shell = getComputedStyle(site);
       for (const name of shell) {
@@ -631,5 +631,13 @@ test("Showcase Calendar custom header navigates by month and year", async ({ pag
   await expect(sample.locator(".ant-picker-month-panel")).toBeVisible();
   await move("下个月");
   await expect(sample).toContainText(month.replace(/\d{4}/, (year) => String(Number(year) + 1)));
+  await healthy();
+});
+
+test("Showcase Calendar fills the lunar label in every rendered date cell", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/calendar?example=calendar-demo-lunar");
+  const dates = page.locator("#calendar-lunar time[datetime]");
+  await expect(dates.first()).toHaveText(/^(?:[初十廿]|二十|三十|.+月)/);
+  await expect(page.locator("#calendar-lunar time[datetime]:empty")).toHaveCount(0);
   await healthy();
 });

@@ -1,4 +1,8 @@
-import { measureAlign, watchPopupScroll } from "../../internal/browser/floating/measure";
+import {
+  clippedMeasurementCSS,
+  measureAlign,
+  watchPopupScroll,
+} from "../../internal/browser/floating/measure";
 import type {
   Binding,
   DatePickerControl,
@@ -97,7 +101,7 @@ export const mountRange: Mount = (root, context) =>
       ] as [HTMLInputElement, HTMLInputElement],
       sheet = stylePlan(root.id, c).own(root),
       selector = `[data-antgo-datepicker-popup="${quote(root.id)}"]`.repeat(2),
-      measurement = `${selector}[data-antgo-floating-measure="start"]{left:0!important;top:0!important;right:auto!important;bottom:auto!important;overflow:hidden!important}${selector}[data-antgo-floating-measure="mirror"]{left:auto!important;top:auto!important;right:0!important;bottom:0!important;overflow:hidden!important}`,
+      measurement = clippedMeasurementCSS(selector),
       geometry = ownMutableStyle(root, "datepicker", "/* RangePicker geometry */"),
       position = ownMutableStyle(root, "range", "/* RangePicker active input */");
     owner.cleanup(sheet.dispose);

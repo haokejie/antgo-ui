@@ -159,7 +159,7 @@ func (d documentNav) upstreamURL(id string) string {
 		slug = d.Showcase.Upstream
 		id = slug + strings.TrimPrefix(id, d.Showcase.Slug)
 	}
-	if slug == "back-top" {
+	if slug == "docs-back-top" {
 		return "https://github.com/ant-design/ant-design/tree/6.7.4/components/back-top/demo"
 	}
 	return "https://ant.design/components/" + slug + "-cn#" + id
@@ -259,7 +259,7 @@ button.New(button.Props{
 	"watermark":    demos.WatermarkExample,
 	"affix":        affixExample,
 	"app":          demos.AppExample,
-	"back-top":     demos.BackTopExample,
+	"docs-back-top":     demos.BackTopExample,
 	"border-beam":  demos.BorderBeamExample,
 }
 

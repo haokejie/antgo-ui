@@ -259,7 +259,7 @@ func TransferCapabilities(mux *http.ServeMux, app *antgo.App) (Scenario, error) 
 				parts = append(parts, button.New(button.Props{ID: "cap-custom-" + string(info.Side) + "-" + key, OnClick: event.Do[button.Click](info.Select(key, true))}, antgo.Text(item.Title)))
 			}
 			parts = append(parts, element.HTML("output")(nil, antgo.Text(fmt.Sprintf("选择了 %d 项", len(info.SelectedKeys)))))
-			return content.View(element.HTML("div")(templ.Attributes{"class": "transfer-demo-actions"}, antgo.Group(parts...))), nil
+			return content.View(element.HTML("div")(templ.Attributes{"class": "demo-transfer-actions"}, antgo.Group(parts...))), nil
 		},
 	})
 	if err != nil {

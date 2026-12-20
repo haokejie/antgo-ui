@@ -272,7 +272,7 @@ for (const mode of ["dark", "compact", "dark-compact", "custom", "rtl"]) {
 test("custom Button palette keeps its light surface inside a dark document", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   const errors = await open(page);
-  await expect(page.locator(".docsite")).toHaveClass(/dark/);
+  await expect(page.locator(".docs-site")).toHaveClass(/docs-dark/);
   await expect(page.locator("#button-appearance-panel-custom")).toHaveCSS(
     "background-color",
     "rgb(255, 255, 255)",

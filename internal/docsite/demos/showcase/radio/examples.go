@@ -27,7 +27,7 @@ func highlight(info semantic.Info) semantic.Slots {
 		colors["icon"]["background-color"] = "#faad14"
 		colors["label"]["color"] = "#faad14"
 	}
-	return semantic.Slots{ClassNames: semantic.ClassNames{"root": "styled-option"}, Styles: colors}
+	return semantic.Slots{ClassNames: semantic.ClassNames{"root": "demo-styled-option"}, Styles: colors}
 }
 
 func options(names ...string) []radio.GroupOption[string] {
@@ -85,7 +85,7 @@ func Radiogroup() templ.Component {
 			[]templ.Component{icons.LineChartOutlined(), icons.DotChartOutlined(), icons.BarChartOutlined(), icons.PieChartOutlined()}[i],
 		)
 		label := flex.New(flex.Props{Orientation: flex.Vertical, Gap: "small", Align: "center"}, symbol, antgo.Text(name))
-		items = append(items, radio.GroupOption[int]{Value: i + 1, Label: label, Class: fmt.Sprintf("option-%d", i+1)})
+		items = append(items, radio.GroupOption[int]{Value: i + 1, Label: label, Class: fmt.Sprintf("demo-radio-option-%d", i+1)})
 	}
 	return radio.Group(radio.GroupProps[int]{Options: items, DefaultValue: option.Some(ptr(1))})
 }

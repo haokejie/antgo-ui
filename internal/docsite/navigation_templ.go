@@ -119,7 +119,7 @@ func siteHeader(nav siteNav) templ.Component {
 			templ_7745c5c3_Var5 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<header class=\"masthead site-header\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<header class=\"docs-masthead docs-site-header\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -127,7 +127,7 @@ func siteHeader(nav siteNav) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"header-row\"><a class=\"brand\" href=\"/\" aria-label=\"AntGo UI 首页\"><img src=\"/static/home/mark.webp\" alt=\"\" width=\"63\" height=\"45\"> AntGo UI</a> <button type=\"button\" class=\"search-trigger\" aria-label=\"搜索文档和组件\" aria-haspopup=\"dialog\" aria-controls=\"directory\" aria-keyshortcuts=\"Meta+k Control+k\" data-search=\"all\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"docs-header-row\"><a class=\"docs-brand\" href=\"/\" aria-label=\"AntGo UI 首页\"><img src=\"/static/home/mark.webp\" alt=\"\" width=\"63\" height=\"45\"> AntGo UI</a> <button type=\"button\" class=\"docs-search-trigger\" aria-label=\"搜索文档和组件\" aria-haspopup=\"dialog\" aria-controls=\"directory\" aria-keyshortcuts=\"Meta+k Control+k\" data-search=\"all\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -135,7 +135,7 @@ func siteHeader(nav siteNav) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<span class=\"search-label\">搜索文档和组件</span> <kbd>⌘ K</kbd></button><nav id=\"home-nav\" aria-label=\"主导航\"><a href=\"/\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<span class=\"docs-search-label\">搜索文档和组件</span> <kbd>⌘ K</kbd></button><nav id=\"home-nav\" aria-label=\"主导航\"><a href=\"/\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -188,7 +188,7 @@ func siteHeader(nav siteNav) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, ">兼容性</a></nav><details class=\"versions\"><summary aria-label=\"版本与更新记录\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, ">兼容性</a></nav><details class=\"docs-versions\"><summary aria-label=\"版本与更新记录\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -249,7 +249,7 @@ func siteHeader(nav siteNav) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</div></details><div class=\"tools\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</div></details><div class=\"docs-tools\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -301,7 +301,7 @@ func siteHeader(nav siteNav) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "</a> <button type=\"button\" class=\"mobile-menu\" aria-label=\"导航菜单\" aria-expanded=\"false\" aria-controls=\"home-nav\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "</a> <button type=\"button\" class=\"docs-mobile-menu\" aria-label=\"导航菜单\" aria-expanded=\"false\" aria-controls=\"home-nav\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -338,7 +338,7 @@ func siteDirectory() templ.Component {
 			templ_7745c5c3_Var11 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<dialog id=\"directory\" aria-labelledby=\"directory-title\"><header><h2 id=\"directory-title\">搜索文档和组件</h2><button type=\"button\" aria-label=\"关闭\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<dialog class=\"docs-dialog\" id=\"directory\" aria-labelledby=\"directory-title\"><header><h2 id=\"directory-title\">搜索文档和组件</h2><button type=\"button\" aria-label=\"关闭\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -346,7 +346,7 @@ func siteDirectory() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "</button></header><input autofocus type=\"search\" aria-label=\"搜索关键词\" placeholder=\"输入中文或英文名称\" autocomplete=\"off\"><div class=\"results\"><div class=\"guide-links\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "</button></header><input autofocus type=\"search\" aria-label=\"搜索关键词\" placeholder=\"输入中文或英文名称\" autocomplete=\"off\"><div class=\"docs-results\"><div class=\"docs-guide-links\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -397,7 +397,7 @@ func siteDirectory() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "\">组件总览</a> <a href=\"/conformance\">兼容性覆盖</a></div><div class=\"component-links\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "\">组件总览</a> <a href=\"/conformance\">兼容性覆盖</a></div><div class=\"docs-component-links\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

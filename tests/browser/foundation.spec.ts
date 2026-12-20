@@ -131,9 +131,9 @@ test("homepage keeps the header divider clear of the theme icon and spaces previ
 }) => {
   await page.setViewportSize({ width: 780, height: 787 });
   const healthy = await openComponent(page, "/");
-  const tools = page.locator(".site-header .tools");
+  const tools = page.locator(".docs-site-header .docs-tools");
   await expect(tools).toHaveCSS("border-left-width", "0px");
-  const gaps = await page.locator(".studio-rating .ant-tag").evaluateAll((tags) => {
+  const gaps = await page.locator(".docs-studio-rating .ant-tag").evaluateAll((tags) => {
     const boxes = tags.map((tag) => tag.getBoundingClientRect());
     return boxes.slice(1).map((box, i) => box.left - boxes[i].right);
   });
@@ -153,6 +153,7 @@ test("homepage directory filters components, searches guides and supports narrow
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole("button", { name: "浏览组件" }).click();
   const dialog = page.getByRole("dialog");
+  await expect(dialog).toHaveClass("docs-dialog");
   await expect(dialog.getByRole("link", { name: "快速开始" })).toHaveCount(0);
   const input = dialog.getByRole("searchbox");
   await input.fill("sWiTcH");
@@ -205,18 +206,21 @@ test("homepage theme preview switches locally without resetting fields or the pa
     if (r.method() === "POST") posts.push(r.url());
   });
   const healthy = await openComponent(page, "/");
-  const studio = page.locator(".home-studio");
+  const studio = page.locator(".docs-home-studio");
   const field = studio.getByRole("textbox", { name: "示例邮箱" });
   const sample = studio.getByRole("button", { name: "主要按钮" });
   const install = page.getByRole("link", { name: "快速开始", exact: true });
   const preset = (name: string) => studio.getByRole("button", { name, exact: true });
   await expect(sample).toHaveCSS("height", "32px");
   await field.fill("demo@example.com");
-  const tourWrites = await watchDOMWrites(page.locator(".gallery-tour"));
+  const tourWrites = await watchDOMWrites(page.locator(".docs-gallery-tour"));
   await preset("暗色").click();
   await expect(preset("暗色")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".studio-surface")).toHaveCSS("background-color", "rgb(20, 20, 20)");
-  await expect(page.locator(".home")).toHaveClass("home");
+  await expect(page.locator(".docs-studio-surface")).toHaveCSS(
+    "background-color",
+    "rgb(20, 20, 20)",
+  );
+  await expect(page.locator(".docs-home")).toHaveClass("docs-home");
   expect(await tourWrites()).toBe(0);
   await preset("紧凑").click();
   await expect(sample).toHaveCSS("height", "28px");
@@ -268,12 +272,12 @@ test("homepage palette drag updates the live theme without repainting unrelated 
   await expect(palette).toBeVisible();
   const box = await palette.boundingBox();
   if (!box) throw Error("Missing picker palette");
-  const calendar = page.locator(".gallery-calendar");
+  const calendar = page.locator(".docs-gallery-calendar");
   const readPrimary = () =>
     sample.evaluate((el) =>
       getComputedStyle(el).getPropertyValue("--ant-color-primary").trim().toLowerCase(),
     );
-  const qr = await page.locator(".studio-surface canvas").evaluateHandle((node) => {
+  const qr = await page.locator(".docs-studio-surface canvas").evaluateHandle((node) => {
     const ctx = (node as HTMLCanvasElement).getContext("2d");
     if (!ctx) throw Error("Missing QR canvas");
     const draw = ctx.drawImage.bind(ctx);
@@ -289,10 +293,10 @@ test("homepage palette drag updates the live theme without repainting unrelated 
     }) as typeof draw;
     return () => paints;
   });
-  const steps = await watchDOMWrites(page.locator(".studio-surface .ant-steps").first());
-  const select = await watchDOMWrites(page.locator(".studio-surface .ant-select").first());
+  const steps = await watchDOMWrites(page.locator(".docs-studio-surface .ant-steps").first());
+  const select = await watchDOMWrites(page.locator(".docs-studio-surface .ant-select").first());
   const styles = await watchDOMWrites(page.locator("#antgo-theme-style-home-theme-preview"));
-  const frames = await page.locator(".home-wave").evaluateHandle((node) => {
+  const frames = await page.locator(".docs-home-wave").evaluateHandle((node) => {
     const ctx = (node as HTMLCanvasElement).getContext("2d");
     if (!ctx) throw Error("Missing wave canvas");
     const clear = ctx.clearRect.bind(ctx);
@@ -352,14 +356,14 @@ test("homepage gallery confines live demos to the scroll rail", async ({ page })
   await page.setViewportSize({ width: 1280, height: 900 });
   const healthy = await openComponent(page, "/");
   const rail = page.getByRole("region", { name: "横向浏览组件" });
-  const calendar = rail.locator(".gallery-calendar");
+  const calendar = rail.locator(".docs-gallery-calendar");
   // Wait for the initial scale animation before targeting a specific date row.
   await expect(calendar).toBeVisible();
   await expect(calendar).not.toHaveClass(/\bant-slide-up-(?:appear|enter)\b/);
   await calendar.getByText("19", { exact: true }).click();
   await expect(rail.getByLabel("日历日期")).toHaveValue("2026-12-19");
   await expect(calendar).toBeVisible();
-  const tour = rail.locator(".gallery-tour");
+  const tour = rail.locator(".docs-gallery-tour");
   await tour.getByRole("button", { name: "下一步" }).click();
   await expect(tour.getByText("在日历中选择日期，试试切换月份。")).toBeVisible();
   await tour.getByRole("button", { name: "上一步" }).click();
@@ -384,8 +388,8 @@ test("homepage gallery confines live demos to the scroll rail", async ({ page })
   await tile.getByRole("button").click();
   await expect.poll(() => tile.evaluate((el) => el.clientHeight)).toBeGreaterThan(height);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator(".home-guides a")).toHaveCount(6);
-  await expect(page.locator(".home-guides a").nth(1)).toHaveAttribute(
+  await expect(page.locator(".docs-home-guides a")).toHaveCount(6);
+  await expect(page.locator(".docs-home-guides a").nth(1)).toHaveAttribute(
     "href",
     "/getting-started#templates",
   );
@@ -425,8 +429,8 @@ test("Button examples expose their Go source and keep interactive previews worki
   await page.addInitScript(captureClipboard);
   await page.goto("/components/button?csp=strict");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
-  const gallery = page.locator(".button-gallery");
-  await expect(gallery.locator(".demo")).toHaveCount(16);
+  const gallery = page.locator(".docs-button-gallery");
+  await expect(gallery.locator(".demo-card")).toHaveCount(16);
   await expect(page.locator("#button-appearance")).toHaveCount(0);
   await expect(gallery.locator("#button-demo-basic .demo-stage button")).toHaveText([
     "Primary Button",
@@ -474,7 +478,7 @@ test("Button examples expose their Go source and keep interactive previews worki
   await expect(search).toHaveClass(/ant-btn-icon-end/);
   await position.getByText("start", { exact: true }).click();
   await expect(search).not.toHaveClass(/ant-btn-icon-end/);
-  const loading = gallery.locator("#button-demo-loading .button-loading-tasks");
+  const loading = gallery.locator("#button-demo-loading .demo-button-loading-tasks");
   await loading.locator("button:visible").last().click();
   await expect(loading.locator('[aria-busy="true"]:visible')).toHaveCount(2);
   await expect(loading.locator('[aria-busy="true"]:visible')).toHaveCount(0);
@@ -546,7 +550,7 @@ test("Button API filters generated fields and links to types, semantic parts and
   await expect(page.locator("#button-props small")).toHaveText(String(total));
   await filter.fill("找不到的字段");
   await expect(visible).toHaveCount(0);
-  await expect(page.locator("#button-props-table + .no-results")).toBeVisible();
+  await expect(page.locator("#button-props-table + .docs-no-results")).toBeVisible();
   await filter.fill("loadingconfig");
   await expect(visible).toHaveCount(1);
   await visible.getByRole("link", { name: "button.LoadingConfig" }).click();
@@ -563,11 +567,11 @@ test("Button API filters generated fields and links to types, semantic parts and
     "dashed",
   );
   await page.locator("#button-tokens input").fill("iconGap");
-  await expect(page.locator("#button-tokens-iconGap .api-default")).toHaveText("8");
+  await expect(page.locator("#button-tokens-iconGap .docs-api-default")).toHaveText("8");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "本页", exact: true }).click();
   await page.locator('#docs-outline a[href="#button-props"]').click();
-  await expect(page.locator("#button-props-Type .api-default")).toBeInViewport();
+  await expect(page.locator("#button-props-Type .docs-api-default")).toBeInViewport();
   expect(await props.evaluate((table) => table.scrollWidth <= table.clientWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
@@ -627,7 +631,7 @@ test("documentation renders a live first example and copies its Go source", asyn
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await page.getByRole("button", { name: "点击体验" }).click();
   await expect(page.getByText("你好，AntGo UI！", { exact: true })).toBeVisible();
-  const example = page.locator(".first-button");
+  const example = page.locator(".docs-first-button");
   await example.getByRole("button", { name: "复制代码" }).click();
   const source = await example.locator("pre code").textContent();
   if (!source) throw Error("missing first example");
@@ -640,7 +644,7 @@ test("documentation renders a live first example and copies its Go source", asyn
   await search.fill("局部主题");
   await search.press("Enter");
   await expect(page).toHaveURL(/\/themes\/region$/);
-  await expect(page.locator(".sidebar .active")).toHaveText("局部主题更新");
+  await expect(page.locator(".docs-sidebar .docs-active")).toHaveText("局部主题更新");
   expect(errors).toEqual([]);
 });
 
@@ -650,11 +654,11 @@ test("component catalog links, local filtering and dark mode preserve the select
   await page.goto("/components/overview");
   const main = page.getByRole("main");
   const query = main.getByRole("searchbox");
-  await expect(main.locator(".catalog-grid a")).toHaveCount(72);
+  await expect(main.locator(".docs-catalog-grid a")).toHaveCount(72);
   await query.fill("不存在的组件");
-  await expect(main.locator(".no-results")).toBeVisible();
+  await expect(main.locator(".docs-no-results")).toBeVisible();
   await query.fill("滑动输入条");
-  await expect(main.locator(".catalog-grid a:visible")).toHaveCount(1);
+  await expect(main.locator(".docs-catalog-grid a:visible")).toHaveCount(1);
   await main.getByRole("link", { name: "Slider 滑动输入条" }).click();
   const demo = page.locator("#slider-demo-basic");
   await expect(demo.getByRole("slider").first()).toHaveAttribute("aria-valuenow", "30");
@@ -664,7 +668,7 @@ test("component catalog links, local filtering and dark mode preserve the select
   await page.goto(href);
   await page.getByRole("button", { name: "切换到深色模式" }).click();
   await expect(page).toHaveURL(href);
-  await expect(page.locator(".docsite")).toHaveClass(/dark/);
+  await expect(page.locator(".docs-site")).toHaveClass(/docs-dark/);
   await expect(page.locator(".demo-stage")).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("color", "rgb(240, 245, 255)");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
@@ -679,7 +683,7 @@ test("mobile navigation and conformance filters use the same coverage catalog", 
   await page.goto("/components/button");
   await page.getByRole("button", { name: "目录", exact: true }).click();
   await page
-    .locator(".sidebar")
+    .locator(".docs-sidebar")
     .getByRole("link", { name: /组件总览/ })
     .click();
   await expect(page).toHaveURL(/\/components\/overview$/);
@@ -688,7 +692,7 @@ test("mobile navigation and conformance filters use the same coverage catalog", 
   await expect(page.locator("#docs-outline")).toBeHidden();
   await page.getByRole("button", { name: "导航菜单" }).click();
   await page.locator("#home-nav").getByRole("link", { name: "兼容性" }).click();
-  const rows = page.locator(".coverage-table tbody tr:visible");
+  const rows = page.locator(".docs-coverage-table tbody tr:visible");
   await expect(rows).toHaveCount(75);
   await page.getByRole("searchbox", { name: "筛选兼容性清单" }).fill("selectbox");
   await expect(rows).toHaveCount(1);
@@ -698,7 +702,7 @@ test("mobile navigation and conformance filters use the same coverage catalog", 
     .getByRole("combobox", { name: "覆盖状态" })
     .selectOption(status === "partial" ? "verified" : "partial");
   await expect(rows).toHaveCount(0);
-  await expect(page.locator(".no-results")).toBeVisible();
+  await expect(page.locator(".docs-no-results")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -708,16 +712,16 @@ test("site theme follows the system until a manual choice, including on new page
 }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/?csp=strict");
-  await expect(page.locator(".home")).toHaveClass(/dark/);
+  await expect(page.locator(".docs-home")).toHaveClass(/docs-dark/);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await expect(page.locator("body")).toHaveCSS("--ant-color-bg-container", "#141414");
   await page.emulateMedia({ colorScheme: "light" });
-  await expect(page.locator(".home")).toHaveClass("home");
+  await expect(page.locator(".docs-home")).toHaveClass("docs-home");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   expect((await context.cookies()).find((cookie) => cookie.name === "antgo_theme")).toBeUndefined();
 
   await page.getByRole("button", { name: "切换到深色模式" }).click();
-  await expect(page.locator(".home")).toHaveClass(/dark/);
+  await expect(page.locator(".docs-home")).toHaveClass(/docs-dark/);
   await expect(page).toHaveURL("/?csp=strict");
   const saved = (await context.cookies()).find((cookie) => cookie.name === "antgo_theme");
   expect(saved).toMatchObject({ value: "dark", path: "/", sameSite: "Lax" });
@@ -728,15 +732,15 @@ test("site theme follows the system until a manual choice, including on new page
   await tab.emulateMedia({ colorScheme: "light" });
   await tab.goto("/themes/css-vars?theme=light&csp=strict#examples");
   await expect(tab).toHaveURL("/themes/css-vars?csp=strict#examples");
-  await expect(tab.locator(".docsite")).toHaveClass(/dark/);
+  await expect(tab.locator(".docs-site")).toHaveClass(/docs-dark/);
   await expect(tab.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await expect(tab.locator('a[href*="theme="]')).toHaveCount(0);
   await tab.getByRole("button", { name: "切换到浅色模式" }).click();
-  await expect(tab.locator(".docsite")).toHaveClass("docsite");
+  await expect(tab.locator(".docs-site")).toHaveClass("docs-site");
   await expect(tab).toHaveURL("/themes/css-vars?csp=strict#examples");
   await tab.emulateMedia({ colorScheme: "dark" });
   await tab.reload();
-  await expect(tab.locator(".docsite")).toHaveClass("docsite");
+  await expect(tab.locator(".docs-site")).toHaveClass("docs-site");
   await expect(tab.locator("body")).toHaveCSS("--ant-color-bg-container", "#ffffff");
   await tab.close();
 });
@@ -767,15 +771,15 @@ test("Go examples and API links keep the same order on narrow screens", async ({
   await expect(page.locator("#switch-type-change-Checked")).toBeVisible();
   await page.locator("#semantic-dom").scrollIntoViewIfNeeded();
   await page
-    .locator(".semantic-parts")
+    .locator(".docs-semantic-parts")
     .getByRole("button", { name: /indicator/ })
     .click();
-  await expect(page.locator(".part-preview .ant-switch-handle")).toHaveClass(/part-highlight/);
+  await expect(page.locator(".docs-part-preview .ant-switch-handle")).toHaveClass(/part-highlight/);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator(".example-gallery > .demo")).toHaveCount(6);
+  await expect(page.locator(".docs-example-gallery > .demo-card")).toHaveCount(6);
   expect(
     await page
-      .locator(".example-gallery > .demo")
+      .locator(".docs-example-gallery > .demo-card")
       .evaluateAll((cards) => cards.map((card) => card.id)),
   ).toEqual(
     ["basic", "disabled", "text", "size", "loading", "style-class"].map(
@@ -819,6 +823,16 @@ test("the upload gallery sends files locally only after manual start or crop con
   await page.locator("#upload-demo-crop-image input[type=file]").setInputFiles(file);
   const crop = page.getByRole("dialog");
   await expect(crop.locator("canvas")).toBeVisible();
+  await expect(page.locator(".demo-upload-crop > dialog")).toBeVisible();
+  expect(
+    await crop.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        radius: style.borderRadius === style.getPropertyValue("--ant-border-radius-lg").trim(),
+        backdrop: getComputedStyle(node, "::backdrop").backgroundColor,
+      };
+    }),
+  ).toEqual({ radius: true, backdrop: "rgba(0, 0, 0, 0.45)" });
   expect(submitted).toEqual(["/examples/upload/manual"]);
   const cropped = page.waitForResponse("**/examples/upload/crop");
   await crop.getByRole("button", { name: "OK" }).click();
@@ -836,10 +850,12 @@ test("icon gallery filters, previews and copies Go icons without server requests
   page.on("request", (req) => {
     if (req.method() === "POST") updates.push(req.url());
   });
-  const gallery = page.locator(".icon-explorer");
-  const icons = gallery.locator(".icon-grid button:visible");
+  const gallery = page.locator(".docs-icon-explorer");
+  const icons = gallery.locator(".docs-icon-grid button:visible");
   await expect(icons).toHaveCount(848);
-  await expect(gallery.locator(".icon-grid button > [data-antgo-icon] > svg")).toHaveCount(848);
+  await expect(gallery.locator(".docs-icon-grid button > [data-antgo-icon] > svg")).toHaveCount(
+    848,
+  );
   const search = gallery.getByRole("searchbox");
   await search.fill("客服");
   await expect(icons).toHaveCount(3);
@@ -854,9 +870,10 @@ test("icon gallery filters, previews and copies Go icons without server requests
   await gallery.getByRole("button", { name: "预览", exact: true }).click();
   await gallery.getByRole("button", { name: "HeartTwoTone", exact: true }).click();
   const dialog = gallery.getByRole("dialog");
+  await expect(dialog).toHaveClass(/\bdocs-dialog\b/);
   await dialog.locator("[name=rotate]").press("ArrowRight");
   await dialog.getByRole("checkbox").check();
-  await expect(dialog.locator(".icon-sample [data-antgo-icon-spin]")).toBeVisible();
+  await expect(dialog.locator(".docs-icon-sample [data-antgo-icon-spin]")).toBeVisible();
   await dialog.getByRole("button", { name: "复制 Go 代码" }).click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-copied",
@@ -970,7 +987,7 @@ for (const [slug, examples] of Object.entries({
       await motion.dispose();
       if (slug === "form") {
         await expect(
-          stage.locator(".showcase-member").last().getByRole("textbox").first(),
+          stage.locator(".demo-form-member").last().getByRole("textbox").first(),
         ).toHaveValue("John");
       } else {
         expect(await handles.nth(target).evaluate((item, old) => item === old, original)).toBe(
@@ -997,7 +1014,7 @@ for (const [slug, examples] of Object.entries({
 test("Showcase sorting respects reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const healthy = await openComponent(page, "/components/tag?example=tag-demo-draggable");
-  const tags = page.locator(".tag-demo-sortable");
+  const tags = page.locator(".demo-tag-sortable");
   const first = await tags.first().textContent();
   await tags.first().dragTo(tags.last());
   await expect(tags.last()).toHaveText(first ?? "");
@@ -1088,7 +1105,7 @@ test("Showcase Listy keeps the shared button stylesheet through a Region replace
   page,
 }) => {
   const healthy = await openComponent(page, "/components/listy?example=listy-demo-infinite");
-  const button = page.locator(".demo-stage .listy-load-next");
+  const button = page.locator(".demo-stage .demo-listy-load-next");
   const sheet = await page
     .locator('style[data-antgo-shared-style^="antgo-button-style-"]')
     .first()
@@ -1101,4 +1118,62 @@ test("Showcase Listy keeps the shared button stylesheet through a Region replace
   ).toBe(true);
   await sheet.dispose();
   await healthy();
+});
+
+test("site search and icon preview share the dialog surface and backdrop", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/icon");
+  const surface = () =>
+    page.getByRole("dialog").evaluate((node) => {
+      const css = getComputedStyle(node);
+      return {
+        background: css.backgroundColor,
+        border: css.border,
+        radius: css.borderRadius,
+        shadow: css.boxShadow,
+        mask: getComputedStyle(node, "::backdrop").backgroundColor,
+      };
+    });
+  await page.getByRole("button", { name: "搜索文档和组件" }).click();
+  const search = await surface();
+  expect(search.mask).not.toBe("rgba(0, 0, 0, 0)");
+  expect(search.shadow).not.toBe("none");
+  await page.keyboard.press("Escape");
+  const icons = page.locator(".docs-icon-explorer");
+  await icons.getByRole("button", { name: "预览", exact: true }).click();
+  await icons.locator(".docs-icon-grid button:visible").first().click();
+  expect(await surface()).toEqual(search);
+  await page.keyboard.press("Escape");
+  await healthy();
+});
+
+test("floating measurement resets only the intended family on a mixed page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const result = await page.evaluate(() => {
+    function measure(role: string) {
+      const popup = document.createElement("div");
+      popup.setAttribute(`data-antgo-${role}`, "test");
+      document.body.append(popup);
+      try {
+        popup.dataset.antgoFloatingMeasure = "start";
+        const { left, overflow } = getComputedStyle(popup);
+        popup.dataset.antgoFloatingMeasure = "mirror";
+        const { right } = getComputedStyle(popup);
+        return { left, right, overflow };
+      } finally {
+        popup.remove();
+      }
+    }
+    return {
+      tooltip: measure("tooltip-popup"),
+      menu: measure("menu-popup"),
+      dropdown: measure("dropdown-popup"),
+      unrelated: measure("unrelated"),
+    };
+  });
+  const reset = { left: "0px", right: "0px", overflow: "visible" };
+  expect(result.menu).toEqual(reset);
+  expect(result.dropdown).toEqual(reset);
+  expect(result.tooltip).toEqual({ ...reset, overflow: "hidden" });
+  expect(result.unrelated).toEqual({ left: "auto", right: "auto", overflow: "visible" });
 });

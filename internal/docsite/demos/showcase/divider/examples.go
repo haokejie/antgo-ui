@@ -99,9 +99,9 @@ func StyleClass() templ.Component {
 			divider.Props{
 				TitlePlacement: divider.Start,
 				ResolveSemantic: func(info semantic.Info) semantic.Slots {
-					name := "demo-divider-root--default"
+					name := "demo-divider-root-default"
 					if info.Props.(divider.Props).TitlePlacement == divider.Start {
-						name = "demo-divider-root--start"
+						name = "demo-divider-root-start"
 					}
 					return semantic.Slots{ClassNames: semantic.ClassNames{"root": name}}
 				},

@@ -1,4 +1,8 @@
-import { measureAlign, watchPopupScroll } from "../../internal/browser/floating/measure";
+import {
+  clippedMeasurementCSS,
+  measureAlign,
+  watchPopupScroll,
+} from "../../internal/browser/floating/measure";
 import type {
   Binding,
   DatePickerControl,
@@ -380,7 +384,7 @@ const mountSingle: Mount = (root, context) =>
     });
     owner.cleanup(motion.dispose);
     const selector = `[data-antgo-datepicker-popup="${quote(root.id)}"]`.repeat(2),
-      measurement = `${selector}[data-antgo-floating-measure="start"]{left:0!important;top:0!important;right:auto!important;bottom:auto!important;overflow:hidden!important}${selector}[data-antgo-floating-measure="mirror"]{left:auto!important;top:auto!important;right:0!important;bottom:0!important;overflow:hidden!important}`;
+      measurement = clippedMeasurementCSS(selector);
     function align(prepare = false) {
       if (!popup || !state.open) return;
       // Trigger measures its unscaled prepare surface, then freezes alignment

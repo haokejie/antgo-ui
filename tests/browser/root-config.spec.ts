@@ -370,8 +370,8 @@ for (const theme of ["dark", "compact"] as const) {
     ).toBeUndefined();
     const background = theme === "dark" ? "rgb(20, 20, 20)" : "rgb(255, 255, 255)";
     const foreground = theme === "dark" ? "rgba(255, 255, 255, 0.85)" : "rgba(0, 0, 0, 0.88)";
-    await expect(page.locator(".root-config-docs")).toHaveCount(1);
-    await expect(page.locator(".root-config-docs")).toHaveCSS("background-color", background);
+    await expect(page.locator(".docs-root-config")).toHaveCount(1);
+    await expect(page.locator(".docs-root-config")).toHaveCSS("background-color", background);
     const heading = page.getByRole("heading", { name: "根组件配置", exact: true });
     await expect(heading).toHaveCSS("color", foreground);
     await expect(part(page, "root-inherited-radio-root", "label")).toHaveCSS("color", foreground);

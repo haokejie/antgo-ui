@@ -1,4 +1,4 @@
-#tree-demo-search .ant-tree-title mark {
+#tree-demo-search [data-antgo-tree-part="title"] mark {
   background: transparent;
   color: #f50;
 }

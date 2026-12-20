@@ -983,7 +983,7 @@ test("Showcase Tabs keeps the dropped position while the sorted panel is in flig
     page,
     "/components/tabs?example=tabs-demo-custom-tab-bar-node",
   );
-  const tabs = page.locator(".showcase-sort-tabs [role=tab]");
+  const tabs = page.locator(".demo-tabs-sort [role=tab]");
   const start = await tabs.first().boundingBox();
   const end = await tabs.nth(2).boundingBox();
   if (!start || !end) throw Error("missing tabs");

@@ -1,4 +1,4 @@
-.button-gradient.ant-btn-primary::before {
+.demo-button-gradient.demo-button-gradient-primary::before {
   content: "";
   background: linear-gradient(135deg, #6253e1, #04befe);
   position: absolute;
@@ -6,5 +6,5 @@
   border-radius: inherit;
   transition: opacity var(--ant-motion-duration-slow);
 }
-.button-gradient.ant-btn-primary > [data-antgo-button-part] { position: relative; }
-.button-gradient.ant-btn-primary:hover::before { opacity: 0; }
+.demo-button-gradient.demo-button-gradient-primary > [data-antgo-button-part] { position: relative; }
+.demo-button-gradient.demo-button-gradient-primary:hover::before { opacity: 0; }

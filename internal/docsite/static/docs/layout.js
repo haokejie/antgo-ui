@@ -1,16 +1,16 @@
 (() => {
-  const root = document.querySelector(".docsite");
+  const root = document.querySelector(".docs-site");
   if (!root) return;
   const main = root.querySelector("#main");
   const outline = root.querySelector("#docs-outline nav");
   const sidebar = root.querySelector("#docs-side");
-  const active = sidebar.querySelector(".active");
-  const feedback = root.querySelector(".doc-feedback");
-  const goTop = root.querySelector(".back-top");
-  const panelButtons = [...root.querySelectorAll(".mobile-bar [aria-controls]")];
+  const active = sidebar.querySelector(".docs-active");
+  const feedback = root.querySelector(".docs-feedback");
+  const goTop = root.querySelector(".docs-back-top");
+  const panelButtons = [...root.querySelectorAll(".docs-mobile-bar [aria-controls]")];
   const headings = [
     ...main.querySelectorAll(
-      ":scope > h2, :scope > h3, .catalog-group > h2, .coverage-heading > h2",
+      ":scope > h2, :scope > h3, .docs-catalog-group > h2, .docs-coverage-heading > h2",
     ),
   ];
   const sections = [];
@@ -28,12 +28,12 @@
     const glyph = document.createElementNS(ns, "use");
     glyph.setAttribute("href", "#site-icon-" + name);
     node.setAttribute("aria-hidden", "true");
-    node.setAttribute("class", "icon " + name + "-icon");
+    node.setAttribute("class", "docs-icon docs-" + name + "-icon");
     node.append(glyph);
     return node;
   }
 
-  for (const notice of main.querySelectorAll(":scope > .notice")) notice.prepend(icon("info"));
+  for (const notice of main.querySelectorAll(":scope > .docs-notice")) notice.prepend(icon("info"));
 
   function orientSidebar() {
     if (!active || !sidebar.clientHeight) return;
@@ -44,11 +44,11 @@
   function setPanel(trigger) {
     for (const button of panelButtons) {
       const panel = document.getElementById(button.getAttribute("aria-controls"));
-      panel.classList.toggle("open-panel", trigger === button);
+      panel.classList.toggle("docs-open-panel", trigger === button);
       button.setAttribute("aria-expanded", String(trigger === button));
       if (trigger === button) {
         if (panel === sidebar) orientSidebar();
-        (panel.querySelector(".active, [aria-current]") ?? panel.querySelector("a"))?.focus({
+        (panel.querySelector(".docs-active, [aria-current]") ?? panel.querySelector("a"))?.focus({
           preventScroll: true,
         });
       }
@@ -61,8 +61,8 @@
     );
   }
   document.addEventListener("click", (event) => {
-    if (!root.querySelector(".open-panel")) return;
-    if (!event.target.closest(".mobile-bar, .open-panel") || event.target.closest(".open-panel a"))
+    if (!root.querySelector(".docs-open-panel")) return;
+    if (!event.target.closest(".docs-mobile-bar, .docs-open-panel") || event.target.closest(".docs-open-panel a"))
       setPanel(null);
   });
   document.addEventListener("keydown", (event) => {
@@ -77,7 +77,7 @@
 
   // Only article headings are anchors. Headings inside examples belong to the demo.
   for (const heading of headings) {
-    const label = heading.dataset.outline ?? (heading.closest(".catalog-group")
+    const label = heading.dataset.outline ?? (heading.closest(".docs-catalog-group")
       ? heading.firstChild.textContent.trim()
       : heading.textContent.trim());
     if (!heading.id) {
@@ -91,10 +91,10 @@
       for (let i = 2; document.getElementById(id); i++) id = slug + "-" + i;
       heading.id = id;
     }
-    const link = create("a", heading.tagName === "H3" ? "subsection" : "", label);
+    const link = create("a", heading.tagName === "H3" ? "docs-subsection" : "", label);
     link.href = "#" + encodeURIComponent(heading.id);
     outline.append(link);
-    const anchor = create("a", "section-link");
+    const anchor = create("a", "docs-section-link");
     anchor.href = link.href;
     anchor.title = "链接到本节";
     anchor.setAttribute("aria-label", "链接到本节 · " + label);
@@ -138,11 +138,11 @@
   }
 
   root.addEventListener("click", async (event) => {
-    const button = event.target.closest("[data-copy],[data-copy-anchor],.copy-code");
+    const button = event.target.closest("[data-copy],[data-copy-anchor],.docs-copy-code");
     if (!button) return;
     let text = button.dataset.copy;
-    if (button.classList.contains("copy-code"))
-      text = button.closest(".code-block").querySelector("code").textContent;
+    if (button.classList.contains("docs-copy-code"))
+      text = button.closest(".docs-code-block").querySelector("code").textContent;
     if (button.dataset.copyAnchor) {
       const target = new URL(location.href);
       target.hash = button.dataset.copyAnchor;
@@ -171,18 +171,18 @@
       if (word.startsWith("/")) kind = "comment";
       else if (/^["']/.test(word)) kind = "str";
       else if (/^[A-Z]/.test(word)) kind = "type";
-      fragment.append(text.slice(start, match.index), create("span", "syntax-" + kind, word));
+      fragment.append(text.slice(start, match.index), create("span", "docs-syntax-" + kind, word));
       start = match.index + word.length;
     }
     fragment.append(text.slice(start));
     code.replaceChildren(fragment);
   }
 
-  for (const code of main.querySelectorAll(":scope > pre > code, .first-button > pre > code, .example-assets > pre > code")) {
+  for (const code of main.querySelectorAll(":scope > pre > code, .docs-first-button > pre > code, .docs-example-assets > pre > code")) {
     const pre = code.parentElement;
     const shell = /^go (get|run|mod|install) /.test(code.textContent);
-    const box = create("div", shell ? "code-block shell" : "code-block");
-    const copy = create("button", "doc-tool copy-code");
+    const box = create("div", shell ? "docs-code-block docs-shell" : "docs-code-block");
+    const copy = create("button", "docs-tool docs-copy-code");
     copy.type = "button";
     copy.title = "复制代码";
     copy.setAttribute("aria-label", "复制代码");
@@ -191,7 +191,7 @@
     if (shell) {
       box.append(copy);
     } else {
-      const bar = create("div", "code-bar");
+      const bar = create("div", "docs-code-bar");
       const language = code.dataset.language ?? (/\btempl \w+\(/.test(code.textContent) ? "templ" : "Go");
       bar.append(create("span", "", language), copy);
       box.append(bar);
@@ -202,7 +202,7 @@
   const examples = main.querySelector("#examples");
   if (examples) {
     const exampleIndex = headings.indexOf(examples);
-    const cards = main.querySelectorAll(".demo-grid > .demo[id]");
+    const cards = main.querySelectorAll(".demo-grid > .demo-card[id]");
     if (cards.length > 1) {
       const index = create("details", "demo-index");
       index.append(create("summary", "", cards.length + " 个示例"));
@@ -216,7 +216,7 @@
     const usage = headings[exampleIndex + 1];
     const toggles = [...main.querySelectorAll(".demo-code-toggle")];
     if (toggles.length) {
-      const all = create("button", "doc-tool");
+      const all = create("button", "docs-tool");
       all.type = "button";
       const label = create("span", "", "展开全部代码");
       all.append(icon("code"), label);
@@ -248,13 +248,13 @@
         syncLabel();
       });
     } else if (usage) {
-      const jump = create("a", "doc-tool");
+      const jump = create("a", "docs-tool");
       jump.append(icon("code"), "查看用法");
       jump.href = "#" + encodeURIComponent(usage.id);
       examples.append(jump);
     }
   }
-  for (const heading of main.querySelectorAll(".api-heading")) {
+  for (const heading of main.querySelectorAll(".docs-api-heading")) {
     const input = heading.querySelector("input");
     const count = heading.querySelector("small");
     const table = document.getElementById(input.getAttribute("aria-controls"));
@@ -274,7 +274,7 @@
     filter();
   }
 
-  const catalog = main.querySelector(".catalog-bar");
+  const catalog = main.querySelector(".docs-catalog-bar");
   if (catalog) {
     const input = catalog.querySelector("input");
     const output = catalog.querySelector("output");
@@ -282,10 +282,10 @@
       const query = input.value.trim().toLowerCase();
       let total = 0;
       for (const { heading, link } of sections) {
-        const group = heading.closest(".catalog-group");
+        const group = heading.closest(".docs-catalog-group");
         if (!group) continue;
         let count = 0;
-        for (const card of group.querySelectorAll(".catalog-grid a")) {
+        for (const card of group.querySelectorAll(".docs-catalog-grid a")) {
           card.hidden = !card.textContent.toLowerCase().includes(query);
           if (!card.hidden) count++;
         }
@@ -295,25 +295,25 @@
         total += count;
       }
       output.textContent = query ? "找到 " + total + " 个组件" : "";
-      main.querySelector(".no-results").hidden = total !== 0;
+      main.querySelector(".docs-no-results").hidden = total !== 0;
       trackScroll();
     });
   }
 
-  const filters = main.querySelector(".coverage-filters");
+  const filters = main.querySelector(".docs-coverage-filters");
   if (filters) {
     const filter = () => {
       const query = filters.querySelector("input").value.trim().toLowerCase();
       const status = filters.querySelector("select").value;
       let count = 0;
-      for (const row of main.querySelectorAll(".coverage-table tbody tr")) {
+      for (const row of main.querySelectorAll(".docs-coverage-table tbody tr")) {
         const name = row.cells[0].textContent + " " + row.cells[1].textContent;
         row.hidden =
           (status !== "" && status !== row.dataset.status) || !name.toLowerCase().includes(query);
         if (!row.hidden) count++;
       }
       filters.querySelector("output").textContent = "共 " + count + " 项";
-      main.querySelector(".no-results").hidden = count !== 0;
+      main.querySelector(".docs-no-results").hidden = count !== 0;
     };
     filters.addEventListener("input", filter);
     filter();

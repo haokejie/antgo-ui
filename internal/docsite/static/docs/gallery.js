@@ -3,7 +3,7 @@
   function revealType() {
     if (!location.hash) return;
     const target = document.getElementById(location.hash.slice(1));
-    const group = target?.closest(".api-types details");
+    const group = target?.closest(".docs-api-types details");
     if (group && !group.open) {
       group.open = true;
       target.scrollIntoView();
@@ -33,7 +33,7 @@
     if (!targets.size) return;
     targets.set("root", targets.values().next().value);
     const preview = document.createElement("div");
-    preview.className = "part-preview";
+    preview.className = "docs-part-preview";
     preview.inert = true;
     preview.setAttribute("aria-hidden", "true");
     const controls = new Map();
@@ -45,7 +45,7 @@
           if (key.startsWith("data-antgo-") || ["id", "for", "name", "form", "autofocus", "href"].includes(key)) node.removeAttribute(key);
         }
       }
-      focus.classList.add("part-highlight");
+      focus.classList.add("docs-part-highlight");
       preview.replaceChildren(clone);
       for (const [key, control] of controls)
         control.setAttribute("aria-pressed", String(key === name));
@@ -61,13 +61,13 @@
       row.replaceWith(button);
     }
     const layout = document.createElement("div");
-    layout.className = "part-explorer";
+    layout.className = "docs-part-explorer";
     parts.before(layout);
     layout.append(preview, parts);
     highlight("root");
   }
 
-  const parts = document.querySelector(".semantic-parts");
+  const parts = document.querySelector(".docs-semantic-parts");
   if (parts) {
     const observe = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -120,7 +120,7 @@
     }).observe(region, {childList: true});
   }
 
-  const gallery = document.querySelector(".example-gallery:not(.single-column)");
+  const gallery = document.querySelector(".docs-example-gallery:not(.docs-single-column)");
   if (!gallery) return;
 
   // Keep the upstream order on narrow screens. Full-width cards split column groups.

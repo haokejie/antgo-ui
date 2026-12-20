@@ -1,4 +1,4 @@
-for (const example of document.querySelectorAll(".showcase-masonry")) {
+for (const example of document.querySelectorAll(".demo-masonry")) {
   const input = example.querySelector("input");
   const region = example.querySelector("#masonry-list");
   let next = 16;
@@ -11,8 +11,8 @@ for (const example of document.querySelectorAll(".showcase-masonry")) {
   }).observe(region, { childList: true });
 
   example.addEventListener("click", (event) => {
-    const remove = event.target.closest(".showcase-remove");
-    if (!remove && !event.target.closest(".showcase-add")) return;
+    const remove = event.target.closest(".demo-masonry-remove");
+    if (!remove && !event.target.closest(".demo-masonry-add")) return;
     const items = new Map(input.value.split(",").filter(Boolean).map(entry => entry.split(":")));
     if (remove) {
       if (!items.delete(remove.dataset.number)) return;
@@ -20,7 +20,7 @@ for (const example of document.querySelectorAll(".showcase-masonry")) {
       if (items.size >= 100) return;
       items.set(String(next++), undefined);
     }
-    for (const { dataset } of region.querySelectorAll(".showcase-remove")) {
+    for (const { dataset } of region.querySelectorAll(".demo-masonry-remove")) {
       if (items.has(dataset.number)) items.set(dataset.number, dataset.column);
     }
     input.value = Array.from(items, ([id, column]) => column === undefined ? id : id + ":" + column).join(",");

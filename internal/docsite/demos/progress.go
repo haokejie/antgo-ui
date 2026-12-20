@@ -25,7 +25,7 @@ import (
 )
 
 func progressList(nodes ...templ.Component) templ.Component {
-	return element.HTML("div")(templ.Attributes{"class": "progress-demo-list"}, antgo.Group(nodes...))
+	return element.HTML("div")(templ.Attributes{"class": "demo-progress-list"}, antgo.Group(nodes...))
 }
 func ProgressRegion(mode string) templ.Component {
 	if mode == "empty" {

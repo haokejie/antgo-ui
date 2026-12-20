@@ -215,7 +215,7 @@ async function native(page: Page, profile: Profile) {
 const portal = (page: Page, id: string) =>
   page.locator(`.ant-modal-root[data-audit-modal="${id}"]`);
 const panel = (page: Page, id: string) => portal(page, id).locator('[role="dialog"]');
-async function stable(page: Page) {
+async function stable(page: Page, selector = ".ant-modal-root[data-audit-modal]") {
   const frames = () =>
     page.evaluate(
       () =>
@@ -227,14 +227,15 @@ async function stable(page: Page) {
   await expect
     .poll(() =>
       page.evaluate(
-        () =>
-          Array.from(document.querySelectorAll(".ant-modal-root[data-audit-modal]"))
+        (scope) =>
+          Array.from(document.querySelectorAll(scope))
             .flatMap((node) => node.getAnimations({ subtree: true }))
             .filter(
               (a) =>
                 Number.isFinite(a.effect?.getComputedTiming().endTime) &&
                 (a.pending || a.playState === "running"),
             ).length,
+        selector,
       ),
     )
     .toBe(0);
@@ -838,5 +839,28 @@ test("Showcase Modal keeps the same dialog during async confirmation and plays l
   await expect(dialog).toBeHidden();
   expect(await motion.evaluate(({ leaving }) => leaving)).toBe(true);
   expect(posts).toEqual([]);
+  await healthy();
+});
+
+test("Showcase Modal uses the semantic header as its drag handle", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/modal?example=modal-demo-modal-render");
+  await page.getByRole("button", { name: "Open Draggable Modal" }).click();
+  const header = page.locator(".demo-modal-drag-handle");
+  await expect(header).toHaveCSS("cursor", "move");
+  const dialog = page.locator(".demo-modal-movable");
+  await stable(page, "[data-antgo-modal-portal]");
+  const box = await header.boundingBox();
+  if (!box) throw Error("missing drag handle");
+  const start = await dialog.evaluate((node) => node.getBoundingClientRect().x);
+  const x = box.x + box.width / 2,
+    y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 48, y + 16, { steps: 3 });
+  await page.mouse.up();
+  await expect(dialog).toHaveAttribute("data-left", "48");
+  expect(await dialog.evaluate((node) => node.getBoundingClientRect().x)).toBeCloseTo(start + 48);
+  await page.keyboard.press("Escape");
+  await expect(header).toBeHidden();
   await healthy();
 });

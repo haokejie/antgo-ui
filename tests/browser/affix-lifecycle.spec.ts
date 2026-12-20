@@ -131,18 +131,18 @@ for (const width of [1440, 390]) {
       await page.evaluate(async () => {
         for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
       });
-      const positions = await page.locator("iframe.affix-demo-frame").evaluateAll((frames) =>
+      const positions = await page.locator("iframe.demo-affix-frame").evaluateAll((frames) =>
         frames.map((node) => {
           if (!(node instanceof HTMLIFrameElement) || !node.contentDocument || !node.contentWindow)
             throw Error("missing Affix demo document");
-          const rootID = node.classList.contains("affix-demo-frame-bottom")
+          const rootID = node.classList.contains("demo-affix-frame-bottom")
             ? "affix79-doc-bottom"
             : "affix79-doc-pin";
           const targetID =
             rootID === "affix79-doc-bottom" ? "affix79-doc-bottom-scroll" : "affix79-doc-scroll";
           const fixed = node.contentDocument.getElementById(`${rootID}-fixed`);
           const target = node.contentDocument.getElementById(targetID);
-          const description = node.closest(".demo")?.querySelector(".demo-description");
+          const description = node.closest(".demo-card")?.querySelector(".demo-description");
           if (!fixed || !target || !description) throw Error("missing Affix demo bounds");
           const frameRect = node.getBoundingClientRect(),
             rect = fixed.getBoundingClientRect();

@@ -5,45 +5,45 @@ import "github.com/haokejie/antgo-ui/components/skeleton"
 import "github.com/haokejie/antgo-ui/option"
 
 templ skeletonHost(children ...templ.Component) {
- <div class="skeleton-host">@antgo.Group(children...)</div>
+ <div class="demo-skeleton-host">@antgo.Group(children...)</div>
 }
 templ skeletonBasic(){
- <div class="skeleton-columns skeleton-host">
+ <div class="demo-skeleton-columns demo-skeleton-host">
   @skeleton.New(skeleton.Props{ID:"skeleton-default"})
   @skeleton.New(skeleton.Props{ID:"skeleton-avatar",Avatar:true})
   @skeleton.New(skeleton.Props{ID:"skeleton-round",Avatar:true,Round:true,Active:true})
  </div>
 }
 templ skeletonPresence(){
- <div class="skeleton-columns skeleton-host">
+ <div class="demo-skeleton-columns demo-skeleton-host">
   @skeleton.New(skeleton.Props{ID:"skeleton-loading"}) { <span id="skeleton-hidden-child">不应执行</span> }
   @skeleton.New(skeleton.Props{ID:"skeleton-loaded-root",Loading:option.Some(false)}) { <p id="skeleton-loaded-root">数据已加载 · 没有额外包装</p> }
   @skeleton.New(skeleton.Props{ID:"skeleton-null",Loading:option.Null[bool]()}) { <span id="skeleton-null-child">显式 null 透传</span> }
  </div>
 }
 templ skeletonWidths(){
- <div class="skeleton-columns skeleton-host">
+ <div class="demo-skeleton-columns demo-skeleton-host">
   @skeleton.New(skeleton.Props{ID:"skeleton-widths",Title:skeleton.TitleConfig{Width:"calc(50% + 8px)"},Paragraph:skeleton.ParagraphConfig{Rows:option.Some(4),Width:[]any{100,"75%",0,"50%"}}})
   @skeleton.New(skeleton.Props{ID:"skeleton-zero",Avatar:skeleton.AvatarConfig{Size:0},Title:skeleton.TitleConfig{Width:0},Paragraph:skeleton.ParagraphConfig{Rows:option.Some(0)}})
   @skeleton.New(skeleton.Props{ID:"skeleton-no-content",Avatar:false,Title:false,Paragraph:false})
  </div>
 }
 templ skeletonElements(){
- <div class="skeleton-element-list skeleton-host">
+ <div class="demo-skeleton-element-list demo-skeleton-host">
   @skeleton.Avatar(skeleton.ElementProps{ID:"skeleton-element-avatar",Size:49,Shape:"square",Active:true})
   @skeleton.Button(skeleton.ElementProps{ID:"skeleton-element-button",Shape:"round",Active:true})
   @skeleton.Input(skeleton.ElementProps{ID:"skeleton-element-input",Size:"small",Active:true})
   @skeleton.Image(skeleton.ElementProps{ID:"skeleton-element-image"})
   @skeleton.Node(skeleton.ElementProps{ID:"skeleton-element-node"})
   @skeleton.Node(skeleton.ElementProps{ID:"skeleton-node-content",Active:true}) { <span>◇</span> }
-  <div class="skeleton-blocks">
+  <div class="demo-skeleton-blocks">
    @skeleton.Button(skeleton.ElementProps{ID:"skeleton-block-button",Block:true})
    @skeleton.Input(skeleton.ElementProps{ID:"skeleton-block-input",Block:true})
   </div>
  </div>
 }
 templ skeletonNestedActive(){
- <div class="skeleton-host">
+ <div class="demo-skeleton-host">
  @skeleton.Node(skeleton.ElementProps{ID:"skeleton-active-outer",Active:true,Style:map[string]string{"width":"260px","height":"120px"}}) {
   @skeleton.Button(skeleton.ElementProps{ID:"skeleton-active-same"})
   @skeleton.Button(skeleton.ElementProps{ID:"skeleton-active-other",PrefixCls:"other-skeleton"})
@@ -56,14 +56,14 @@ templ skeletonNestedActive(){
 }
 
 templ skeletonHostTypography(){
- <div class="skeleton-typography-host" dir="rtl">
+ <div class="demo-skeleton-typography-host" dir="rtl">
   @skeleton.New(skeleton.Props{ID:"skeleton-host-main",Avatar:true})
   @skeleton.Node(skeleton.ElementProps{ID:"skeleton-host-node"}){ <span>宿主</span> }
  </div>
 }
 templ skeletonAudit(){
- <details id="skeleton-audit-details"><summary>展开 66 个固定样式向量</summary><div class="skeleton-audit-grid skeleton-host">@skeletonAuditCases()</div></details>
+ <details id="skeleton-audit-details"><summary>展开 66 个固定样式向量</summary><div class="demo-skeleton-audit-grid demo-skeleton-host">@skeletonAuditCases()</div></details>
 }
 templ skeletonAuditCell(id string, node templ.Component){
- <div class="skeleton-audit-cell" data-skeleton-audit={id}><span class="skeleton-audit-label">{id}</span>@node</div>
+ <div class="demo-skeleton-audit-cell" data-skeleton-audit={id}><span class="demo-skeleton-audit-label">{id}</span>@node</div>
 }

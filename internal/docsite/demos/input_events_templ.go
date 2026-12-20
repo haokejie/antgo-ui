@@ -34,7 +34,7 @@ func inputEventAuditTemplate(far bool, parent, drivers templ.Component) templ.Co
 			return templ_7745c5c3_Err
 		}
 		if far {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"input-events-spacer\">spacer</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"demo-input-events-spacer\">spacer</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -48,7 +48,7 @@ func inputEventAuditTemplate(far bool, parent, drivers templ.Component) templ.Co
 			return templ_7745c5c3_Err
 		}
 		if far {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"input-events-trailing\">trailing space</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"demo-input-events-trailing\">trailing space</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -103,7 +103,7 @@ func InputEventsAuditHead(nonce string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\">html{font:16px \"Times New Roman\";color:#000}body{margin:0}#native-host{width:600px;margin:8px;font:16px \"Times New Roman\";color:#000}#native-parent{font:inherit;color:inherit}.input-events-spacer{height:1400px}.input-events-trailing{height:1200px}</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\">html{font:16px \"Times New Roman\";color:#000}body{margin:0}#native-host{width:600px;margin:8px;font:16px \"Times New Roman\";color:#000}#native-parent{font:inherit;color:inherit}.demo-input-events-spacer{height:1400px}.demo-input-events-trailing{height:1200px}</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

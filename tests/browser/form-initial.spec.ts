@@ -272,7 +272,7 @@ for (const device of [
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       ).toBe(true);
       await page.locator("#form-defaults").evaluate((element) => {
-        const header = document.querySelector(".site-header");
+        const header = document.querySelector(".docs-site-header");
         window.scrollTo(
           0,
           element.getBoundingClientRect().top +

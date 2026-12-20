@@ -11,9 +11,9 @@ import (
 
 func LinearGradient() templ.Component {
 	logo := icons.AntDesignOutlined()
-	return config.Provider(config.Props{Button: &config.ButtonConfig{Class: "button-gradient"}},
+	return config.Provider(config.Props{Button: &config.ButtonConfig{Class: "demo-button-gradient"}},
 		space.New(space.Props{Wrap: true},
-			button.New(button.Props{Type: button.Primary, Size: button.Large, Icon: logo}, antgo.Text("Gradient Button")),
+			button.New(button.Props{Type: button.Primary, Class: "demo-button-gradient-primary", Size: button.Large, Icon: logo}, antgo.Text("Gradient Button")),
 			button.New(button.Props{Size: button.Large}, antgo.Text("Button")),
 		),
 	)

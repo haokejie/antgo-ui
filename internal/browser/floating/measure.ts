@@ -78,6 +78,11 @@ function visible(initial: Area, list: HTMLElement[]): Area {
   }
   return out;
 }
+// Clipped popups keep their owner selector and specificity during both reads.
+export function clippedMeasurementCSS(selector: string) {
+  return `${selector}[data-antgo-floating-measure="start"]{left:0!important;top:0!important;right:auto!important;bottom:auto!important;overflow:hidden!important}${selector}[data-antgo-floating-measure="mirror"]{left:auto!important;top:auto!important;right:0!important;bottom:0!important;overflow:hidden!important}`;
+}
+
 export function measureAlign(
   popup: HTMLElement,
   target: HTMLElement | [number, number],

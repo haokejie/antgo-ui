@@ -70,7 +70,7 @@ func OrderColumn(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		app,
 		"expand-select",
 		table.Props[person]{
-			Class:        "table-demo-ordered",
+			Class:        "demo-table-ordered",
 			DataSource:   people(),
 			Columns:      columns(),
 			RowSelection: table.Selection[string]{},

@@ -49,7 +49,7 @@ func galleryDate() templ.Component {
 	}
 	return datepicker.New(datepicker.Props{
 		ID: "home-date", DefaultValue: selected, Open: option.Some(true), InputReadOnly: true, AllowClear: false,
-		PopupContainer: ".gallery-date-picker .gallery-example", PopupClassName: "gallery-calendar", Attrs: templ.Attributes{"aria-label": "日历日期"},
+		PopupContainer: ".docs-gallery-date-picker .docs-gallery-example", PopupClassName: "docs-gallery-calendar", Attrs: templ.Attributes{"aria-label": "日历日期"},
 	})
 }
 

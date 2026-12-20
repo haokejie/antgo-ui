@@ -26,7 +26,7 @@ func highlight(info semantic.Info) semantic.Slots {
 		colors["icon"]["background-color"] = "#faad14"
 		colors["label"]["color"] = "#faad14"
 	}
-	return semantic.Slots{ClassNames: semantic.ClassNames{"root": "styled-option"}, Styles: colors}
+	return semantic.Slots{ClassNames: semantic.ClassNames{"root": "demo-styled-option"}, Styles: colors}
 }
 
 func fruits() []checkbox.GroupOption[string] {
@@ -34,7 +34,7 @@ func fruits() []checkbox.GroupOption[string] {
 	for i, name := range []string{"Apple", "Pear", "Orange"} {
 		options = append(
 			options,
-			checkbox.GroupOption[string]{Value: name, Label: antgo.Text(name), Class: fmt.Sprintf("label-%d", i+1)},
+			checkbox.GroupOption[string]{Value: name, Label: antgo.Text(name), Class: fmt.Sprintf("demo-checkbox-label-%d", i+1)},
 		)
 	}
 	return options
@@ -64,11 +64,11 @@ func Controller() templ.Component {
 	toggle := func(model state.Ref[bool], on, off templ.Component) templ.Component {
 		return button.New(button.Props{Type: button.Primary, Size: button.Small, OnClick: event.Do[button.Click](state.Toggle(model))}, on, off)
 	}
-	return flex.New(flex.Props{Class: "checkbox-demo-controls", Orientation: flex.Vertical, Gap: 20, Align: "flex-start"},
+	return flex.New(flex.Props{Class: "demo-checkbox-controls", Orientation: flex.Vertical, Gap: 20, Align: "flex-start"},
 		checkbox.New(checkbox.Props{Bind: state.Bind(checked), DisabledWhen: state.Truth(disabled)},
-			label("when-checked", "Checked"), label("when-unchecked", "Unchecked"), antgo.Text("-"), label("when-disabled", "Disabled"), label("when-enabled", "Enabled")),
-		row(toggle(checked, label("when-checked", "Uncheck"), label("when-unchecked", "Check")),
-			toggle(disabled, label("when-disabled", "Enable"), label("when-enabled", "Disable"))),
+			label("demo-checkbox-when-checked", "Checked"), label("demo-checkbox-when-unchecked", "Unchecked"), antgo.Text("-"), label("demo-checkbox-when-disabled", "Disabled"), label("demo-checkbox-when-enabled", "Enabled")),
+		row(toggle(checked, label("demo-checkbox-when-checked", "Uncheck"), label("demo-checkbox-when-unchecked", "Check")),
+			toggle(disabled, label("demo-checkbox-when-disabled", "Enable"), label("demo-checkbox-when-enabled", "Disable"))),
 	)
 }
 

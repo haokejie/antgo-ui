@@ -1,20 +1,20 @@
-.ant-alert:has(.showcase-marquee) .ant-alert-section {
+.demo-alert-marquee-section {
   overflow: hidden;
 }
-.showcase-marquee {
+.demo-alert-marquee {
   width: max-content;
   white-space: nowrap;
-  animation: showcase-marquee 14s linear infinite;
+  animation: demo-alert-marquee 14s linear infinite;
 }
-.showcase-marquee:hover {
+.demo-alert-marquee:hover {
   animation-play-state: paused;
 }
-@keyframes showcase-marquee {
+@keyframes demo-alert-marquee {
   from { transform: translateX(100%); }
   to { transform: translateX(-100%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .showcase-marquee {
+  .demo-alert-marquee {
     width: auto;
     white-space: normal;
     animation: none;

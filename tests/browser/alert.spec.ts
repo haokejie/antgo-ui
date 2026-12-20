@@ -242,7 +242,7 @@ test("Provider whole-object reset and explicit error-state display keep their do
     "font-size",
     browserName === "firefox" ? await nativeBoundaryStyle(page) : "12.6px",
   );
-  const boundary = page.locator("#alert-boundary-demo .alert-demo-list");
+  const boundary = page.locator("#alert-boundary-demo .demo-alert-list");
   await expect(boundary).toBeVisible();
   expect(
     await boundary.evaluate((node) =>

@@ -137,7 +137,7 @@ func Checkable() templ.Component {
 
 // Demo: animation
 func Animation(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
-	return editor(mux, app, "tag-animated-editor", "tag-demo-animated", []string{"Tag 1", "Tag 2", "Tag 3"})
+	return editor(mux, app, "tag-animated-editor", "demo-tag-animated", []string{"Tag 1", "Tag 2", "Tag 3"})
 }
 
 // Demo: icon
@@ -199,7 +199,7 @@ func Draggable() templ.Component {
 			tags,
 			tag.New(
 				tag.Props{
-					Class: "tag-demo-sortable",
+					Class: "demo-tag-sortable",
 					Attrs: templ.Attributes{"draggable": "true"},
 					Style: semantic.Style{"cursor": "move"},
 				},

@@ -55,242 +55,242 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 			}
 		} else if isComponentPage(route) || route == "/runtime" || route == "/regions" || route == "/themes" || route == "/themes/region" || route == "/themes/go" || route == "/themes/css-vars" || route == "/configuration" || route == "/configuration/variants" || route == "/configuration/components" || route == "/configuration/warnings" || route == "/configuration/token-warnings" {
 			if route == "/components/pagination" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h1>Pagination <span class=\"title-cn\">分页</span></h1><p class=\"lead\">按页浏览数据，支持页码与每页条数模型、快速跳转、简洁和响应式模式。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h1>Pagination <span class=\"docs-title-cn\">分页</span></h1><p class=\"docs-lead\">按页浏览数据，支持页码与每页条数模型、快速跳转、简洁和响应式模式。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/slider" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<h1>Slider <span class=\"title-cn\">滑动输入条</span></h1><p class=\"lead\">通过拖动或键盘选择数值和范围，支持刻度、垂直布局与实时提示。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<h1>Slider <span class=\"docs-title-cn\">滑动输入条</span></h1><p class=\"docs-lead\">通过拖动或键盘选择数值和范围，支持刻度、垂直布局与实时提示。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/tree" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<h1>Tree <span class=\"title-cn\">树形控件</span></h1><p class=\"lead\">按层级展示数据，支持展开、选择、级联勾选、键盘导航与虚拟滚动。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<h1>Tree <span class=\"docs-title-cn\">树形控件</span></h1><p class=\"docs-lead\">按层级展示数据，支持展开、选择、级联勾选、键盘导航与虚拟滚动。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/list" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<h1>List <span class=\"title-cn\">列表</span></h1><p class=\"lead\">展示文字、操作与 Go 内容，支持横向或竖向布局、响应式网格和分页。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<h1>List <span class=\"docs-title-cn\">列表</span></h1><p class=\"docs-lead\">展示文字、操作与 Go 内容，支持横向或竖向布局、响应式网格和分页。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/masonry" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<h1>Masonry <span class=\"title-cn\">瀑布流</span></h1><p class=\"lead\">测量条目实际高度，按列排列内容，支持响应式间距与动态尺寸。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<h1>Masonry <span class=\"docs-title-cn\">瀑布流</span></h1><p class=\"docs-lead\">测量条目实际高度，按列排列内容，支持响应式间距与动态尺寸。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/typography" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<h1>Typography <span class=\"title-cn\">排版</span></h1><p class=\"lead\">组织标题、段落、文本和链接，支持复制、编辑及文字省略。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<h1>Typography <span class=\"docs-title-cn\">排版</span></h1><p class=\"docs-lead\">组织标题、段落、文本和链接，支持复制、编辑及文字省略。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/image" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<h1>Image <span class=\"title-cn\">图片</span></h1><p class=\"lead\">展示图片与加载占位，支持失败回退、单图和分组预览、缩放、旋转及翻转。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<h1>Image <span class=\"docs-title-cn\">图片</span></h1><p class=\"docs-lead\">展示图片与加载占位，支持失败回退、单图和分组预览、缩放、旋转及翻转。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/notification" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<h1>Notification <span class=\"title-cn\">通知提醒框</span></h1><p class=\"lead\">在页面边缘展示通知，支持六种位置、更新、堆叠、自动关闭进度和 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<h1>Notification <span class=\"docs-title-cn\">通知提醒框</span></h1><p class=\"docs-lead\">在页面边缘展示通知，支持六种位置、更新、堆叠、自动关闭进度和 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/table" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<h1>Table <span class=\"title-cn\">表格</span></h1><p class=\"lead\">展示结构化记录，支持分组列、排序筛选、分页勾选、固定滚动、展开详情和树形数据。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<h1>Table <span class=\"docs-title-cn\">表格</span></h1><p class=\"docs-lead\">展示结构化记录，支持分组列、排序筛选、分页勾选、固定滚动、展开详情和树形数据。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/message" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<h1>Message <span class=\"title-cn\">全局提示</span></h1><p class=\"lead\">轻量反馈操作结果，支持五种类型、同 key 更新、自动关闭、堆叠及真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<h1>Message <span class=\"docs-title-cn\">全局提示</span></h1><p class=\"docs-lead\">轻量反馈操作结果，支持五种类型、同 key 更新、自动关闭、堆叠及真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/tree-select" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<h1>TreeSelect <span class=\"title-cn\">树选择</span></h1><p class=\"lead\">在下拉树中选择节点，支持单选、多选、级联勾选、搜索、虚拟滚动和 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<h1>TreeSelect <span class=\"docs-title-cn\">树选择</span></h1><p class=\"docs-lead\">在下拉树中选择节点，支持单选、多选、级联勾选、搜索、虚拟滚动和 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/cascader" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<h1>Cascader <span class=\"title-cn\">级联选择</span></h1><p class=\"lead\">按层级选择单条或多条路径，支持搜索、独立面板、表单绑定和真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<h1>Cascader <span class=\"docs-title-cn\">级联选择</span></h1><p class=\"docs-lead\">按层级选择单条或多条路径，支持搜索、独立面板、表单绑定和真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/listy" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<h1>Listy <span class=\"title-cn\">长列表</span></h1><p class=\"lead\">展示普通或分组列表，支持虚拟滚动、吸顶标题、定位滚动和真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<h1>Listy <span class=\"docs-title-cn\">长列表</span></h1><p class=\"docs-lead\">展示普通或分组列表，支持虚拟滚动、吸顶标题、定位滚动和真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/color-picker" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<h1>ColorPicker <span class=\"title-cn\">颜色选择器</span></h1><p class=\"lead\">选择单色或渐变，支持色板拖动、透明度、颜色格式、预设色和模型绑定。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<h1>ColorPicker <span class=\"docs-title-cn\">颜色选择器</span></h1><p class=\"docs-lead\">选择单色或渐变，支持色板拖动、透明度、颜色格式、预设色和模型绑定。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/date-picker" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<h1>DatePicker <span class=\"title-cn\">日期选择框</span></h1><p class=\"lead\">选择单个、多个日期或日期范围，也可结合时间选择；支持模型与表单，以及真实 Go 单元格、标签和页脚内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<h1>DatePicker <span class=\"docs-title-cn\">日期选择框</span></h1><p class=\"docs-lead\">选择单个、多个日期或日期范围，也可结合时间选择；支持模型与表单，以及真实 Go 单元格、标签和页脚内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/time-picker" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<h1>TimePicker <span class=\"title-cn\">时间选择框</span></h1><p class=\"lead\">选择单个时间或时间范围，支持小时制、步长、禁用规则、确认与滚动选择。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<h1>TimePicker <span class=\"docs-title-cn\">时间选择框</span></h1><p class=\"docs-lead\">选择单个时间或时间范围，支持小时制、步长、禁用规则、确认与滚动选择。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/calendar" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<h1>Calendar <span class=\"title-cn\">日历</span></h1><p class=\"lead\">按月或按年浏览日期，支持周数、日期限制、模型绑定和真实 Go 单元格与头部内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<h1>Calendar <span class=\"docs-title-cn\">日历</span></h1><p class=\"docs-lead\">按月或按年浏览日期，支持周数、日期限制、模型绑定和真实 Go 单元格与头部内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/tour" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<h1>Tour <span class=\"title-cn\">漫游式引导</span></h1><p class=\"lead\">通过真实目标高亮与分步说明，引导用户了解界面功能。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<h1>Tour <span class=\"docs-title-cn\">漫游式引导</span></h1><p class=\"docs-lead\">通过真实目标高亮与分步说明，引导用户了解界面功能。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/carousel" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<h1>Carousel <span class=\"title-cn\">走马灯</span></h1><p class=\"lead\">循环展示多组内容，支持指示点、箭头、自动播放、方向和真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<h1>Carousel <span class=\"docs-title-cn\">走马灯</span></h1><p class=\"docs-lead\">循环展示多组内容，支持指示点、箭头、自动播放、方向和真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/mentions" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<h1>Mentions <span class=\"title-cn\">提及</span></h1><p class=\"lead\">在多行文本的光标位置输入前缀，从建议中选择并插入提及内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<h1>Mentions <span class=\"docs-title-cn\">提及</span></h1><p class=\"docs-lead\">在多行文本的光标位置输入前缀，从建议中选择并插入提及内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/autocomplete" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<h1>AutoComplete <span class=\"title-cn\">自动完成</span></h1><p class=\"lead\">输入任意文字，或从建议中选择内容；支持键盘、模型绑定和真实 Go 输入框。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<h1>AutoComplete <span class=\"docs-title-cn\">自动完成</span></h1><p class=\"docs-lead\">输入任意文字，或从建议中选择内容；支持键盘、模型绑定和真实 Go 输入框。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/transfer" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<h1>Transfer <span class=\"title-cn\">穿梭框</span></h1><p class=\"lead\">在两栏间选择并移动项目，支持搜索、分页、单向移除及真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<h1>Transfer <span class=\"docs-title-cn\">穿梭框</span></h1><p class=\"docs-lead\">在两栏间选择并移动项目，支持搜索、分页、单向移除及真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/input-number" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<h1>InputNumber <span class=\"title-cn\">数字输入框</span></h1><p class=\"lead\">精确输入和调整数值，支持十进制字符串、步进、模型绑定与多种外观。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<h1>InputNumber <span class=\"docs-title-cn\">数字输入框</span></h1><p class=\"docs-lead\">精确输入和调整数值，支持十进制字符串、步进、模型绑定与多种外观。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/app" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<h1>App <span class=\"title-cn\">包裹组件</span></h1><p class=\"lead\">为当前位置提供 Message、Notification 和 Modal 实例，支持嵌套配置、主题和局部更新。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<h1>App <span class=\"docs-title-cn\">包裹组件</span></h1><p class=\"docs-lead\">为当前位置提供 Message、Notification 和 Modal 实例，支持嵌套配置、主题和局部更新。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/upload" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "<h1>Upload <span class=\"title-cn\">上传</span></h1><p class=\"lead\">选择或拖入文件，通过标准 multipart 端点上传，支持文件列表、进度、筛选、模型绑定和 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "<h1>Upload <span class=\"docs-title-cn\">上传</span></h1><p class=\"docs-lead\">选择或拖入文件，通过标准 multipart 端点上传，支持文件列表、进度、筛选、模型绑定和 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/modal" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<h1>Modal <span class=\"title-cn\">对话框</span></h1><p class=\"lead\">在当前页面打开对话框，支持真实 Go 内容、受控操作、焦点管理和响应式宽度。Info、Success、Error、Warning 和 Confirm 也可通过实例或静态方法调用。</p><p><a href=\"/components/modal\">普通对话框演示</a> · <a href=\"/components/modal?method=normal\">实例方法演示</a></p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<h1>Modal <span class=\"docs-title-cn\">对话框</span></h1><p class=\"docs-lead\">在当前页面打开对话框，支持真实 Go 内容、受控操作、焦点管理和响应式宽度。Info、Success、Error、Warning 和 Confirm 也可通过实例或静态方法调用。</p><p><a href=\"/components/modal\">普通对话框演示</a> · <a href=\"/components/modal?method=normal\">实例方法演示</a></p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/drawer" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<h1>Drawer <span class=\"title-cn\">抽屉</span></h1><p class=\"lead\">从页面边缘滑出的面板，支持四个方向、嵌套、真实 Go 内容和尺寸调整。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<h1>Drawer <span class=\"docs-title-cn\">抽屉</span></h1><p class=\"docs-lead\">从页面边缘滑出的面板，支持四个方向、嵌套、真实 Go 内容和尺寸调整。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/splitter" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<h1>Splitter <span class=\"title-cn\">分隔面板</span></h1><p class=\"lead\">拖动或折叠面板，支持横向、纵向、多面板和真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<h1>Splitter <span class=\"docs-title-cn\">分隔面板</span></h1><p class=\"docs-lead\">拖动或折叠面板，支持横向、纵向、多面板和真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/popconfirm" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<h1>Popconfirm <span class=\"title-cn\">气泡确认框</span></h1><p class=\"lead\">在操作附近确认或取消，支持真实 Go 内容和异步确认。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<h1>Popconfirm <span class=\"docs-title-cn\">气泡确认框</span></h1><p class=\"docs-lead\">在操作附近确认或取消，支持真实 Go 内容和异步确认。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/breadcrumb" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<h1>Breadcrumb <span class=\"title-cn\">面包屑</span></h1><p class=\"lead\">展示当前页面的层级路径，支持路由参数、下拉入口和真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<h1>Breadcrumb <span class=\"docs-title-cn\">面包屑</span></h1><p class=\"docs-lead\">展示当前页面的层级路径，支持路由参数、下拉入口和真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/dropdown" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<h1>Dropdown <span class=\"title-cn\">下拉菜单</span></h1><p class=\"lead\">通过点击、悬停或右键展开操作菜单，也可以组合真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<h1>Dropdown <span class=\"docs-title-cn\">下拉菜单</span></h1><p class=\"docs-lead\">通过点击、悬停或右键展开操作菜单，也可以组合真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/back-top" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<h1>BackTop <span class=\"title-cn\">返回顶部</span></h1><p class=\"lead\">在指定滚动容器中快速返回顶部。新项目可使用 <a href=\"/components/float-button\">FloatButton.BackTop</a>。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<h1>BackTop <span class=\"docs-title-cn\">返回顶部</span></h1><p class=\"docs-lead\">在指定滚动容器中快速返回顶部。新项目可使用 <a href=\"/components/float-button\">FloatButton.BackTop</a>。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/menu" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<h1>Menu <span class=\"title-cn\">导航菜单</span></h1><p class=\"lead\">组织页面导航，支持内嵌展开、水平收纳和弹出子菜单。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<h1>Menu <span class=\"docs-title-cn\">导航菜单</span></h1><p class=\"docs-lead\">组织页面导航，支持内嵌展开、水平收纳和弹出子菜单。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/rate" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<h1>Rate <span class=\"title-cn\">评分</span></h1><p class=\"lead\">使用星形或自定义字符进行评分，支持半星、键盘操作和只读展示。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<h1>Rate <span class=\"docs-title-cn\">评分</span></h1><p class=\"docs-lead\">使用星形或自定义字符进行评分，支持半星、键盘操作和只读展示。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/anchor" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<h1>Anchor <span class=\"title-cn\">锚点</span></h1><p class=\"lead\">使用目录导航定位到页面章节，支持指定滚动容器和横向导航。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<h1>Anchor <span class=\"docs-title-cn\">锚点</span></h1><p class=\"docs-lead\">使用目录导航定位到页面章节，支持指定滚动容器和横向导航。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/collapse" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<h1>Collapse <span class=\"title-cn\">折叠面板</span></h1><p class=\"lead\">将内容组织为可以展开和收起的面板，支持手风琴和真实 Go 内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<h1>Collapse <span class=\"docs-title-cn\">折叠面板</span></h1><p class=\"docs-lead\">将内容组织为可以展开和收起的面板，支持手风琴和真实 Go 内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/border-beam" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<h1>BorderBeam <span class=\"title-cn\">边框光束</span></h1><p class=\"lead\">沿容器边框展示流动光束，支持渐变、多束光和动画时长。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<h1>BorderBeam <span class=\"docs-title-cn\">边框光束</span></h1><p class=\"docs-lead\">沿容器边框展示流动光束，支持渐变、多束光和动画时长。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/qr-code" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "<h1>QRCode <span class=\"title-cn\">二维码</span></h1><p class=\"lead\">将文本或链接生成二维码，支持 Canvas、SVG、状态展示和刷新。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "<h1>QRCode <span class=\"docs-title-cn\">二维码</span></h1><p class=\"docs-lead\">将文本或链接生成二维码，支持 Canvas、SVG、状态展示和刷新。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/float-button" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "<h1>FloatButton <span class=\"title-cn\">悬浮按钮</span></h1><p class=\"lead\">提供便捷的辅助操作，支持按钮组、展开菜单和返回顶部。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "<h1>FloatButton <span class=\"docs-title-cn\">悬浮按钮</span></h1><p class=\"docs-lead\">提供便捷的辅助操作，支持按钮组、展开菜单和返回顶部。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/watermark" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "<h1>Watermark <span class=\"title-cn\">水印</span></h1><p class=\"lead\">在内容上添加平铺水印，支持文字、图片、字体和渐变颜色。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "<h1>Watermark <span class=\"docs-title-cn\">水印</span></h1><p class=\"docs-lead\">在内容上添加平铺水印，支持文字、图片、字体和渐变颜色。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/statistic" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "<h1>Statistic <span class=\"title-cn\">统计数值</span></h1><p class=\"lead\">展示业务数值、金额和计时结果，支持数字格式、加载状态及自定义内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "<h1>Statistic <span class=\"docs-title-cn\">统计数值</span></h1><p class=\"docs-lead\">展示业务数值、金额和计时结果，支持数字格式、加载状态及自定义内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/timeline" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "<h1>Timeline <span class=\"title-cn\">时间轴</span></h1><p class=\"lead\">按时间顺序展示事件，支持交替排列、横向布局、加载状态和倒序。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "<h1>Timeline <span class=\"docs-title-cn\">时间轴</span></h1><p class=\"docs-lead\">按时间顺序展示事件，支持交替排列、横向布局、加载状态和倒序。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/steps" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "<h1>Steps <span class=\"title-cn\">步骤条</span></h1><p class=\"lead\">展示流程进度，支持步骤切换、点状节点、内联提示和面板布局。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "<h1>Steps <span class=\"docs-title-cn\">步骤条</span></h1><p class=\"docs-lead\">展示流程进度，支持步骤切换、点状节点、内联提示和面板布局。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/segmented" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "<h1>Segmented <span class=\"title-cn\">分段选择器</span></h1><p class=\"lead\">在几个互斥选项之间切换，支持键盘、图标、提示和纵向布局。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "<h1>Segmented <span class=\"docs-title-cn\">分段选择器</span></h1><p class=\"docs-lead\">在几个互斥选项之间切换，支持键盘、图标、提示和纵向布局。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/descriptions" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<h1>Descriptions <span class=\"title-cn\">描述列表</span></h1><p class=\"lead\">展示标签和值，支持边框、纵向布局、跨列及响应式。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<h1>Descriptions <span class=\"docs-title-cn\">描述列表</span></h1><p class=\"docs-lead\">展示标签和值，支持边框、纵向布局、跨列及响应式。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/select" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "<h1>Select <span class=\"title-cn\">选择器</span></h1><p class=\"lead\">选择单个或多个选项，支持搜索、分组、自定义标签与虚拟滚动。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "<h1>Select <span class=\"docs-title-cn\">选择器</span></h1><p class=\"docs-lead\">选择单个或多个选项，支持搜索、分组、自定义标签与虚拟滚动。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/affix" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, "<h1>Affix <span class=\"title-cn\">固钉</span></h1><p class=\"lead\">滚动到指定偏移后固定内容，并保留原来的布局占位。</p><div class=\"notice\">可将滚动目标设为窗口或指定元素，也可用 None 禁用固定。单边固定时，布局允许的情况下使用浏览器原生吸附。自定义布局和双边偏移沿用 fixed 定位，布局变化后可用 Ref.UpdatePosition() 重新测量。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, "<h1>Affix <span class=\"docs-title-cn\">固钉</span></h1><p class=\"docs-lead\">滚动到指定偏移后固定内容，并保留原来的布局占位。</p><div class=\"docs-notice\">可将滚动目标设为窗口或指定元素，也可用 None 禁用固定。单边固定时，布局允许的情况下使用浏览器原生吸附。自定义布局和双边偏移沿用 fixed 定位，布局变化后可用 Ref.UpdatePosition() 重新测量。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/input" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "<h1>Input <span class=\"title-cn\">输入框</span></h1><p class=\"lead\">原生输入、前后缀、六个语义部位与同一份字段状态。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "<h1>Input <span class=\"docs-title-cn\">输入框</span></h1><p class=\"docs-lead\">原生输入、前后缀、六个语义部位与同一份字段状态。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -298,137 +298,137 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "<p><a href=\"/configuration/variants\">外观继承</a></p><div class=\"notice\">Input 支持前后缀、语义样式和可组合的计数配置。表单可统一提供尺寸、禁用状态与校验反馈。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "<p><a href=\"/configuration/variants\">外观继承</a></p><div class=\"docs-notice\">Input 支持前后缀、语义样式和可组合的计数配置。表单可统一提供尺寸、禁用状态与校验反馈。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/configuration/token-warnings" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "<h1>主题 token <span class=\"title-cn\">诊断</span></h1><p class=\"lead\">确认真实消费、旧名迁移、算法与提交边界。</p><div class=\"notice\">开发模式才输出诊断。默认示例使用现代字段；点击旧 token 后，可在浏览器 console 和 Go WarningHandler 查看对应提示。它们不受 Warning.Strict 聚合控制。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "<h1>主题 token <span class=\"docs-title-cn\">诊断</span></h1><p class=\"docs-lead\">确认真实消费、旧名迁移、算法与提交边界。</p><div class=\"docs-notice\">开发模式才输出诊断。默认示例使用现代字段；点击旧 token 后，可在浏览器 console 和 Go WarningHandler 查看对应提示。它们不受 Warning.Strict 聚合控制。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/tooltip" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "<h1>Tooltip <span class=\"title-cn\">文字提示</span></h1><p class=\"lead\">浮层提示支持十二种定位、箭头、延迟触发、受控状态、主题、内容缓存与容器。点击或触摸打开后可用 Escape 关闭。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "<h1>Tooltip <span class=\"docs-title-cn\">文字提示</span></h1><p class=\"docs-lead\">浮层提示支持十二种定位、箭头、延迟触发、受控状态、主题、内容缓存与容器。点击或触摸打开后可用 Escape 关闭。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/badge" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "<h1>Badge <span class=\"title-cn\">徽标数</span></h1><p class=\"lead\">展示计数、状态与角标，沿当前主题传达简短信息。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "<h1>Badge <span class=\"docs-title-cn\">徽标数</span></h1><p class=\"docs-lead\">展示计数、状态与角标，沿当前主题传达简短信息。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/spin/defaults" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "<h1>Spin <span class=\"title-cn\">App 默认指示器</span></h1><p class=\"lead\">局部与 Provider 之后，独立回落当前 App 默认值。配置保持不可变，请求与 App 之间互不共享可变状态。</p><p><a href=\"/components/spin/defaults?app=a\">App A</a> · <a href=\"/components/spin/defaults?app=b\">App B</a> · <a href=\"/components/spin/defaults?app=none\">无默认</a> · <a href=\"/components/spin/defaults?app=empty\">空元素</a> · <a href=\"/components/spin/defaults?app=false\">false</a> · <a href=\"/components/spin/defaults?app=owned\">控件内容</a> · <a href=\"/components/spin\">Spin 文档</a></p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "<h1>Spin <span class=\"docs-title-cn\">App 默认指示器</span></h1><p class=\"docs-lead\">局部与 Provider 之后，独立回落当前 App 默认值。配置保持不可变，请求与 App 之间互不共享可变状态。</p><p><a href=\"/components/spin/defaults?app=a\">App A</a> · <a href=\"/components/spin/defaults?app=b\">App B</a> · <a href=\"/components/spin/defaults?app=none\">无默认</a> · <a href=\"/components/spin/defaults?app=empty\">空元素</a> · <a href=\"/components/spin/defaults?app=false\">false</a> · <a href=\"/components/spin/defaults?app=owned\">控件内容</a> · <a href=\"/components/spin\">Spin 文档</a></p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/tabs" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "<h1>Tabs <span class=\"title-cn\">标签页</span></h1><p class=\"lead\">通过可访问的标签导航切换内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "<h1>Tabs <span class=\"docs-title-cn\">标签页</span></h1><p class=\"docs-lead\">通过可访问的标签导航切换内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/card" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "<h1>Card <span class=\"title-cn\">卡片</span></h1><p class=\"lead\">组合标题、封面、正文、网格与操作区域，展示相关信息。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "<h1>Card <span class=\"docs-title-cn\">卡片</span></h1><p class=\"docs-lead\">组合标题、封面、正文、网格与操作区域，展示相关信息。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/avatar" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, "<h1>Avatar <span class=\"title-cn\">头像</span></h1><p class=\"lead\">用图片、图标或文字展示成员，支持头像组与溢出卡片。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, "<h1>Avatar <span class=\"docs-title-cn\">头像</span></h1><p class=\"docs-lead\">用图片、图标或文字展示成员，支持头像组与溢出卡片。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/popover" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, "<h1>Popover <span class=\"title-cn\">气泡卡片</span></h1><p class=\"lead\">通过鼠标、键盘或触摸展示说明与操作内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, "<h1>Popover <span class=\"docs-title-cn\">气泡卡片</span></h1><p class=\"docs-lead\">通过鼠标、键盘或触摸展示说明与操作内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/progress" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "<h1>Progress <span class=\"title-cn\">进度条</span></h1><p class=\"lead\">用线条、圆环与仪表盘呈现任务进度。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "<h1>Progress <span class=\"docs-title-cn\">进度条</span></h1><p class=\"docs-lead\">用线条、圆环与仪表盘呈现任务进度。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/spin" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "<h1>Spin <span class=\"title-cn\">加载中</span></h1><p class=\"lead\">为页面和局部内容呈现加载状态与进度。</p><div class=\"notice\">延迟、嵌套内容、全屏、进度、主题和 Region 已接入。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "<h1>Spin <span class=\"docs-title-cn\">加载中</span></h1><p class=\"docs-lead\">为页面和局部内容呈现加载状态与进度。</p><div class=\"docs-notice\">延迟、嵌套内容、全屏、进度、主题和 Region 已接入。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/radio" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "<h1>Radio <span class=\"title-cn\">单选框</span></h1><p class=\"lead\">在一组选项中选择一个值。</p><div class=\"notice\">单项、按钮、标量 Group、主题与 Form / Region 已接入。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "<h1>Radio <span class=\"docs-title-cn\">单选框</span></h1><p class=\"docs-lead\">在一组选项中选择一个值。</p><div class=\"docs-notice\">单项、按钮、标量 Group、主题与 Form / Region 已接入。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/result" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "<h1>Result <span class=\"title-cn\">结果页</span></h1><p class=\"lead\">呈现重要操作的处理结果和后续行动。</p><div class=\"notice\">七种状态、Go / templ 内容、主题与 Region 已接入。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "<h1>Result <span class=\"docs-title-cn\">结果页</span></h1><p class=\"docs-lead\">呈现重要操作的处理结果和后续行动。</p><div class=\"docs-notice\">七种状态、Go / templ 内容、主题与 Region 已接入。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/alert" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "<h1>Alert <span class=\"title-cn\">警告提示</span></h1><p class=\"lead\">在页面中展示状态、说明与可操作的反馈。</p><div class=\"notice\">Go / templ、关闭动画、主题与 Region 已接入。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "<h1>Alert <span class=\"docs-title-cn\">警告提示</span></h1><p class=\"docs-lead\">在页面中展示状态、说明与可操作的反馈。</p><div class=\"docs-notice\">Go / templ、关闭动画、主题与 Region 已接入。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/tag" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "<h1>Tag <span class=\"title-cn\">标签</span></h1><p class=\"lead\">用颜色、变体和可选择标签表达状态与分类。</p><div class=\"notice\">Tag / CheckableTag / Group 已接入 Go、主题与 Form。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "<h1>Tag <span class=\"docs-title-cn\">标签</span></h1><p class=\"docs-lead\">用颜色、变体和可选择标签表达状态与分类。</p><div class=\"docs-notice\">Tag / CheckableTag / Group 已接入 Go、主题与 Form。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/layout" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, "<h1>Layout <span class=\"title-cn\">布局</span></h1><p class=\"lead\">组合页面区域、响应式侧栏与类型化交互。</p><div class=\"notice\">已接入五类区域、主题、模型与局部恢复。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, "<h1>Layout <span class=\"docs-title-cn\">布局</span></h1><p class=\"docs-lead\">组合页面区域、响应式侧栏与类型化交互。</p><div class=\"docs-notice\">已接入五类区域、主题、模型与局部恢复。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/grid" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "<h1>Grid <span class=\"title-cn\">栅格</span></h1><p class=\"lead\">用 24 等分、弹性宽度和七档断点组织页面，在 Go 与 templ 中保持相同布局契约。</p><div class=\"notice\">已接入 Row / Col、断点模型、主题与区域恢复。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "<h1>Grid <span class=\"docs-title-cn\">栅格</span></h1><p class=\"docs-lead\">用 24 等分、弹性宽度和七档断点组织页面，在 Go 与 templ 中保持相同布局契约。</p><div class=\"docs-notice\">已接入 Row / Col、断点模型、主题与区域恢复。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/skeleton" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 66, "<h1>Skeleton <span class=\"title-cn\">骨架屏</span></h1><p class=\"lead\">在等待内容时保留页面结构，并在加载完成后透明输出真实内容。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 66, "<h1>Skeleton <span class=\"docs-title-cn\">骨架屏</span></h1><p class=\"docs-lead\">在等待内容时保留页面结构，并在加载完成后透明输出真实内容。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/space" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 67, "<h1>Space <span class=\"title-cn\">间距</span></h1><p class=\"lead\">组织逻辑子项、紧凑输入与附加单元，保持明确的内容边界。</p><div class=\"notice\">已接入 Space、Compact、Addon、配置、主题与区域恢复。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 67, "<h1>Space <span class=\"docs-title-cn\">间距</span></h1><p class=\"docs-lead\">组织逻辑子项、紧凑输入与附加单元，保持明确的内容边界。</p><div class=\"docs-notice\">已接入 Space、Compact、Addon、配置、主题与区域恢复。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/empty" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 68, "<h1>Empty <span class=\"title-cn\">空状态</span></h1><p class=\"lead\">在暂无数据时提供清楚的说明与后续操作，按主题显示插图。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 68, "<h1>Empty <span class=\"docs-title-cn\">空状态</span></h1><p class=\"docs-lead\">在暂无数据时提供清楚的说明与后续操作，按主题显示插图。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/flex" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 69, "<h1>Flex <span class=\"title-cn\">弹性布局</span></h1><p class=\"lead\">控制方向、换行、对齐和间距，保留直接子节点与原生根元素。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 69, "<h1>Flex <span class=\"docs-title-cn\">弹性布局</span></h1><p class=\"docs-lead\">控制方向、换行、对齐和间距，保留直接子节点与原生根元素。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/divider" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 70, "<h1>Divider <span class=\"title-cn\">分割线</span></h1><p class=\"lead\">分隔内容与行内操作，使用标题、线型与语义样式表达层次。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 70, "<h1>Divider <span class=\"docs-title-cn\">分割线</span></h1><p class=\"docs-lead\">分隔内容与行内操作，使用标题、线型与语义样式表达层次。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/form" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 71, "<h1>Form <span class=\"title-cn\">表单</span></h1><p class=\"lead\">类型化对象模型管理字段值，本地规则、依赖与同步规范化由浏览器执行，提交连接显式 Go 端点。</p><div class=\"notice\">Form 支持自定义根元素、嵌套独立表单、动态列表、校验与实例操作。数组可以按位置设置规则，也可以为所有元素设置通用规则。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 71, "<h1>Form <span class=\"docs-title-cn\">表单</span></h1><p class=\"docs-lead\">类型化对象模型管理字段值，本地规则、依赖与同步规范化由浏览器执行，提交连接显式 Go 端点。</p><div class=\"docs-notice\">Form 支持自定义根元素、嵌套独立表单、动态列表、校验与实例操作。数组可以按位置设置规则，也可以为所有元素设置通用规则。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/switch" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 72, "<h1>Switch <span class=\"title-cn\">开关</span></h1><p class=\"lead\">布尔输入支持受控、非受控、模型和 Form 字段；尺寸、方向、主题与语义节点样式随配置作用域继承。</p><div class=\"notice\">Provider 可配置语义样式。原生 DOM 事件以快照传给 Go，挂载后可通过 Ref 管理焦点。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 72, "<h1>Switch <span class=\"docs-title-cn\">开关</span></h1><p class=\"docs-lead\">布尔输入支持受控、非受控、模型和 Form 字段；尺寸、方向、主题与语义节点样式随配置作用域继承。</p><div class=\"docs-notice\">Provider 可配置语义样式。原生 DOM 事件以快照传给 Go，挂载后可通过 Ref 管理焦点。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/components/checkbox" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 73, "<h1>Checkbox <span class=\"title-cn\">多选框</span></h1><p class=\"lead\">单项布尔值与数组选择组支持普通 Go、templ、类型化模型和显式 Go 事件。</p><div class=\"notice\">Group 已支持同类型标量值、Options、自定义子项、禁用覆盖、模型与区域恢复。可在 ConfigProvider 和单项设置 root、icon、label 三个部位的样式。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 73, "<h1>Checkbox <span class=\"docs-title-cn\">多选框</span></h1><p class=\"docs-lead\">单项布尔值与数组选择组支持普通 Go、templ、类型化模型和显式 Go 事件。</p><div class=\"docs-notice\">Group 已支持同类型标量值、Options、自定义子项、禁用覆盖、模型与区域恢复。可在 ConfigProvider 和单项设置 root、icon、label 三个部位的样式。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/themes/css-vars" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 74, "<h1>CSS <span class=\"title-cn\">变量命名空间</span></h1><p class=\"lead\">自定义变量前缀和稳定主题 key，支持嵌套、动态更新和区域恢复。</p><p><a href=\"/themes\">主题与配置</a> · <a href=\"/themes/css-vars\">变量命名空间</a></p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 74, "<h1>CSS <span class=\"docs-title-cn\">变量命名空间</span></h1><p class=\"docs-lead\">自定义变量前缀和稳定主题 key，支持嵌套、动态更新和区域恢复。</p><p><a href=\"/themes\">主题与配置</a> · <a href=\"/themes/css-vars\">变量命名空间</a></p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/configuration/variants" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 75, "<h1>Variant <span class=\"title-cn\">外观与继承</span></h1><p class=\"lead\">全局、组件默认值和 Form 原始覆盖共同决定外观。本地切换保留输入草稿与原有节点。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 75, "<h1>Variant <span class=\"docs-title-cn\">外观与继承</span></h1><p class=\"docs-lead\">全局、组件默认值和 Form 原始覆盖共同决定外观。本地切换保留输入草稿与原有节点。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -441,12 +441,12 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/configuration/warnings" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 77, "<h1>开发诊断</h1><p class=\"lead\">开发模式提示兼容 API 的迁移方式，生产模式保持安静。打开浏览器控制台查看诊断。</p><p><a href=\"/configuration/warnings\">开发模式</a> · <a href=\"/configuration/warnings?mode=production\">生产模式</a> · <a href=\"/configuration\">通用配置</a></p><p>在 antgo.Options 中设置 Development: true；Warning 控制局部诊断级别，空对象恢复默认严格模式。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 77, "<h1>开发诊断</h1><p class=\"docs-lead\">开发模式提示兼容 API 的迁移方式，生产模式保持安静。打开浏览器控制台查看诊断。</p><p><a href=\"/configuration/warnings\">开发模式</a> · <a href=\"/configuration/warnings?mode=production\">生产模式</a> · <a href=\"/configuration\">通用配置</a></p><p>在 antgo.Options 中设置 Development: true；Warning 控制局部诊断级别，空对象恢复默认严格模式。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/configuration/components" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 78, "<h1>根组件配置</h1><p class=\"lead\">页面与局部 Provider 共用配置编码，组件默认值按对象替换，Region 继承目标作用域。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 78, "<h1>根组件配置</h1><p class=\"docs-lead\">页面与局部 Provider 共用配置编码，组件默认值按对象替换，Region 继承目标作用域。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -459,27 +459,27 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/configuration" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 80, "<h1>通用配置</h1><p><a href=\"/configuration/variants\">Variant 外观与继承</a> · <a href=\"/configuration/warnings\">开发诊断与尺寸迁移</a> · <a href=\"/configuration/components\">根组件配置</a></p><p class=\"lead\">语言、方向、尺寸、禁用和前缀在透明作用域中继承，Go 与浏览器、消息及 Region 共用同一配置。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 80, "<h1>通用配置</h1><p><a href=\"/configuration/variants\">Variant 外观与继承</a> · <a href=\"/configuration/warnings\">开发诊断与尺寸迁移</a> · <a href=\"/configuration/components\">根组件配置</a></p><p class=\"docs-lead\">语言、方向、尺寸、禁用和前缀在透明作用域中继承，Go 与浏览器、消息及 Region 共用同一配置。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/themes" || route == "/themes/region" || route == "/themes/go" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 81, "<h1>主题与配置</h1><p class=\"lead\">Go 声明作用域，首屏直接应用主题；内置算法本地派生，Go 算法经显式端点重算，保留组件与字段状态。</p><p><a href=\"/themes\">内置算法</a> · <a href=\"/themes/go\">Go 自定义算法</a> · <a href=\"/themes/region\">Region 与主题</a> · <a href=\"/themes/css-vars\">变量命名空间</a></p><div class=\"notice\">主题可在默认、暗色、紧凑和自定义算法间切换。嵌套配置按作用域继承组件 token。自定义 Go 算法可使用预计算结果或显式重算端点。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 81, "<h1>主题与配置</h1><p class=\"docs-lead\">Go 声明作用域，首屏直接应用主题；内置算法本地派生，Go 算法经显式端点重算，保留组件与字段状态。</p><p><a href=\"/themes\">内置算法</a> · <a href=\"/themes/go\">Go 自定义算法</a> · <a href=\"/themes/region\">Region 与主题</a> · <a href=\"/themes/css-vars\">变量命名空间</a></p><div class=\"docs-notice\">主题可在默认、暗色、紧凑和自定义算法间切换。嵌套配置按作用域继承组件 token。自定义 Go 算法可使用预计算结果或显式重算端点。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/regions" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 82, "<h1>局部更新</h1><p class=\"lead\">Go 返回区域片段，浏览器准备资源后替换内容，并按稳定身份保留字段状态。</p><div class=\"notice\">Region 按 revision 校验替换请求。挂载失败时会恢复原区域的内容、字段状态和焦点。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 82, "<h1>局部更新</h1><p class=\"docs-lead\">Go 返回区域片段，浏览器准备资源后替换内容，并按稳定身份保留字段状态。</p><div class=\"docs-notice\">Region 按 revision 校验替换请求。挂载失败时会恢复原区域的内容、字段状态和焦点。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if route == "/runtime" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 83, "<h1>状态与事件</h1><p class=\"lead\">Go 声明模型、条件和类型化端点，浏览器执行本地交互。无需编写业务 JavaScript。</p><div class=\"notice\">用模型绑定受控字段，用类型化 POST 发送事件。查询可按通道取消过期请求。</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 83, "<h1>状态与事件</h1><p class=\"docs-lead\">Go 声明模型、条件和类型化端点，浏览器执行本地交互。无需编写业务 JavaScript。</p><div class=\"docs-notice\">用模型绑定受控字段，用类型化 POST 发送事件。查询可按通道取消过期请求。</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "<h1>Button <span class=\"title-cn\">按钮</span></h1><p class=\"lead\">按钮用于开始一个即时操作。</p><h2 id=\"when-to-use\">何时使用</h2><p>当用户需要触发一项操作时，使用按钮。一个操作区通常只放一个主按钮，其他操作可以使用默认、虚线、文本或链接按钮。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "<h1>Button <span class=\"docs-title-cn\">按钮</span></h1><p class=\"docs-lead\">按钮用于开始一个即时操作。</p><h2 id=\"when-to-use\">何时使用</h2><p>当用户需要触发一项操作时，使用按钮。一个操作区通常只放一个主按钮，其他操作可以使用默认、虚线、文本或链接按钮。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -506,7 +506,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 87, "</code></pre><p>单选使用可空的 Go 值，例如 <code>*string</code>；多选和 tags 使用切片，例如 <code>[]string</code>。Value、DefaultValue 与 Bind 只选择一种值来源，绑定沿用同一份模型。</p><h2>参数</h2><div class=\"table-scroll\"><table id=\"select-api\" aria-label=\"Select 参数\"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>Options / Mode</td><td>Option 声明字符串或数值选项；非 nil 的 Options 子列表声明分组，空列表仍保留分组。Mode 支持 Single、Multiple、Tags。</td></tr><tr><td>FieldNames / Option.Data</td><td>FieldNames 映射 value、label、options、groupLabel。Data 接受 JSON object 或可序列化 DTO，构造时快照；原始字段用于搜索、显示和事件。typed 字段只补缺失字段，重复声明明确报错。</td></tr><tr><td>Value / DefaultValue / Bind</td><td>区分受控、初始值和模型绑定；option.Null 表示显式 null，省略保留未指定语义。</td></tr><tr><td>ShowSearch / SearchValue / OptionFilterProp</td><td>ShowSearch 接受 bool 或 SearchConfig；空对象启用搜索，已设置的对象字段覆盖旧顶层配置。OptionFilterProp 的空切片清除旧筛选字段。多选默认开启搜索，tags 始终开启。</td></tr><tr><td>FilterOption / FilterSort</td><td>FilterOption 支持 bool 或同步 expr 表达式，FilterSort 返回数值。表达式 Value 分别为 &#123;inputValue, option&#125; 与 &#123;optionA, optionB, searchValue&#125;；分组优先过滤，排序在 tags 补项后进行。</td></tr><tr><td>AllowClear / Disabled / DisabledWhen</td><td>清空、禁用及随模型变化的禁用条件。</td></tr><tr><td>LabelInValue / OptionLabelProp</td><td>使用带 value/label 的值对象，或从选项的指定字段取得显示标签。</td></tr><tr><td>PrepareContent</td><td>显式预备少量已知 Go 选项内容；须关闭虚拟列表。按选项来源和显示角色保留独立内容身份；切换不同来源会重新挂载，共享持久状态可用 Bind。</td></tr><tr><td>Placeholder</td><td>支持原字符串或 content.Node，可组合 Go/templ 内容。未指定、null、false 和零值保留原生占位结构；不要求关闭虚拟列表。</td></tr><tr><td>NewRenderer / RendererConfig</td><td>通过显式 HTTP 端点按需执行 Option、Label、Tag、Popup 和 MaxTagPlaceholder Go 回调，可与虚拟列表组合。Ref 与不可变 Options 版本 Version 必须指定。</td></tr><tr><td>TokenSeparators / MaxCount</td><td>标签分隔符与多选数量限制。</td></tr><tr><td>Virtual / ListHeight / ListItemHeight</td><td>虚拟窗口及列表高度；高度使用 option.Value[float64]，只在未指定时采用默认值。</td></tr><tr><td>Open / DefaultOpen / Placement / PopupMatchSelectWidth</td><td>浮层状态、定位与同宽规则；PopupMatchSelectWidth 支持 bool 或数值，false 同时关闭虚拟滚动。</td></tr><tr><td>Size / Variant / Status</td><td>尺寸、外观与 success、warning、error、validating 状态；支持 Form 状态与反馈。</td></tr><tr><td>OnChange / OnSearch / OnOpenChange</td><td>类型化的值变化、搜索与浮层状态事件。OnChange 的 Option 保留原选项快照，可用 value.Value.Decode 读取。</td></tr><tr><td>Prefix / SuffixIcon / Loading / LoadingIcon / SearchIcon</td><td>前后内容与加载、搜索图标，使用 content.Node 保留未指定、null 和显式零值。</td></tr><tr><td>AllowClear / ClearIcon / RemoveIcon / MenuItemSelectedIcon</td><td>AllowClear 支持 bool 或 ClearOptions；ClearOptions 可设置图标与标签。多选移除和列表选中图标可单独设置。</td></tr><tr><td>MaxTagCount / MaxTagTextLength / MaxTagPlaceholder</td><td>标签数量、UTF-16 长度截断和静态收纳内容；MaxTagCount 支持数值或 selectbox.Responsive。</td></tr><tr><td>NotFoundContent / PopupClassName / PopupStyle / Option.Class / Option.Style</td><td>空结果、弹层和选项展示。未指定空结果使用标准 Empty；选项样式也用于单选标签。</td></tr><tr><td>OnSelect / OnDeselect / OnClear</td><td>选择、移除与清空回调；Selection 的 Value / Option 保留未指定与 null 的区别，整体清空不逐项发取消选择。</td></tr><tr><td>AutoFocus / OnFocus / OnBlur / OnInputKeyDown / Events</td><td>自动聚焦、输入框原生事件和根 DOMEvents；回调快照保留原生属性，Events 可同步阻止默认行为或冒泡。</td></tr><tr><td>OnActive / OnPopupScroll</td><td>活动选项通知及实际列表滚动事件；滚动数据包含原生 Event、位置与视口和内容尺寸。</td></tr><tr><td>ClassNames / Styles / Style / ResolveSemantic</td><td>语义部位、根样式及纯 Go resolver；按实际禁用、外观和表单状态预备有限结果，沿 CSP 样式收集机制输出。</td></tr><tr><td>config.SelectConfig</td><td>Provider 支持 bool 或 SelectSearchConfig 搜索对象、清空与图标、语义部位和外观默认值；非 nil 空对象清除父级 Select 默认对象。全局 Virtual 和 PopupMatchSelectWidth 可由组件覆盖。</td></tr><tr><td>Form / Space.Compact</td><td>值沿用 Form 的字段模型；Form 外观优先于 Provider 默认值。尺寸优先级为组件、最近 Compact、Provider；局部 Status 覆盖表单状态。</td></tr><tr><td>Ref</td><td>NewRef 标识实际输入与根节点；Focus 支持 PreventScroll 与可选 FocusVisible，Blur 及 ScrollTo 沿现有事务执行。ScrollTo 数字表示选项索引，ScrollConfig.Top 表示像素位置；Index、Key 和位置分支互斥。</td></tr></tbody></table></div><h2>同步搜索规则</h2><pre><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 87, "</code></pre><p>单选使用可空的 Go 值，例如 <code>*string</code>；多选和 tags 使用切片，例如 <code>[]string</code>。Value、DefaultValue 与 Bind 只选择一种值来源，绑定沿用同一份模型。</p><h2>参数</h2><div class=\"docs-table-scroll\"><table id=\"select-api\" aria-label=\"Select 参数\"><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td>Options / Mode</td><td>Option 声明字符串或数值选项；非 nil 的 Options 子列表声明分组，空列表仍保留分组。Mode 支持 Single、Multiple、Tags。</td></tr><tr><td>FieldNames / Option.Data</td><td>FieldNames 映射 value、label、options、groupLabel。Data 接受 JSON object 或可序列化 DTO，构造时快照；原始字段用于搜索、显示和事件。typed 字段只补缺失字段，重复声明明确报错。</td></tr><tr><td>Value / DefaultValue / Bind</td><td>区分受控、初始值和模型绑定；option.Null 表示显式 null，省略保留未指定语义。</td></tr><tr><td>ShowSearch / SearchValue / OptionFilterProp</td><td>ShowSearch 接受 bool 或 SearchConfig；空对象启用搜索，已设置的对象字段覆盖旧顶层配置。OptionFilterProp 的空切片清除旧筛选字段。多选默认开启搜索，tags 始终开启。</td></tr><tr><td>FilterOption / FilterSort</td><td>FilterOption 支持 bool 或同步 expr 表达式，FilterSort 返回数值。表达式 Value 分别为 &#123;inputValue, option&#125; 与 &#123;optionA, optionB, searchValue&#125;；分组优先过滤，排序在 tags 补项后进行。</td></tr><tr><td>AllowClear / Disabled / DisabledWhen</td><td>清空、禁用及随模型变化的禁用条件。</td></tr><tr><td>LabelInValue / OptionLabelProp</td><td>使用带 value/label 的值对象，或从选项的指定字段取得显示标签。</td></tr><tr><td>PrepareContent</td><td>显式预备少量已知 Go 选项内容；须关闭虚拟列表。按选项来源和显示角色保留独立内容身份；切换不同来源会重新挂载，共享持久状态可用 Bind。</td></tr><tr><td>Placeholder</td><td>支持原字符串或 content.Node，可组合 Go/templ 内容。未指定、null、false 和零值保留原生占位结构；不要求关闭虚拟列表。</td></tr><tr><td>NewRenderer / RendererConfig</td><td>通过显式 HTTP 端点按需执行 Option、Label、Tag、Popup 和 MaxTagPlaceholder Go 回调，可与虚拟列表组合。Ref 与不可变 Options 版本 Version 必须指定。</td></tr><tr><td>TokenSeparators / MaxCount</td><td>标签分隔符与多选数量限制。</td></tr><tr><td>Virtual / ListHeight / ListItemHeight</td><td>虚拟窗口及列表高度；高度使用 option.Value[float64]，只在未指定时采用默认值。</td></tr><tr><td>Open / DefaultOpen / Placement / PopupMatchSelectWidth</td><td>浮层状态、定位与同宽规则；PopupMatchSelectWidth 支持 bool 或数值，false 同时关闭虚拟滚动。</td></tr><tr><td>Size / Variant / Status</td><td>尺寸、外观与 success、warning、error、validating 状态；支持 Form 状态与反馈。</td></tr><tr><td>OnChange / OnSearch / OnOpenChange</td><td>类型化的值变化、搜索与浮层状态事件。OnChange 的 Option 保留原选项快照，可用 value.Value.Decode 读取。</td></tr><tr><td>Prefix / SuffixIcon / Loading / LoadingIcon / SearchIcon</td><td>前后内容与加载、搜索图标，使用 content.Node 保留未指定、null 和显式零值。</td></tr><tr><td>AllowClear / ClearIcon / RemoveIcon / MenuItemSelectedIcon</td><td>AllowClear 支持 bool 或 ClearOptions；ClearOptions 可设置图标与标签。多选移除和列表选中图标可单独设置。</td></tr><tr><td>MaxTagCount / MaxTagTextLength / MaxTagPlaceholder</td><td>标签数量、UTF-16 长度截断和静态收纳内容；MaxTagCount 支持数值或 selectbox.Responsive。</td></tr><tr><td>NotFoundContent / PopupClassName / PopupStyle / Option.Class / Option.Style</td><td>空结果、弹层和选项展示。未指定空结果使用标准 Empty；选项样式也用于单选标签。</td></tr><tr><td>OnSelect / OnDeselect / OnClear</td><td>选择、移除与清空回调；Selection 的 Value / Option 保留未指定与 null 的区别，整体清空不逐项发取消选择。</td></tr><tr><td>AutoFocus / OnFocus / OnBlur / OnInputKeyDown / Events</td><td>自动聚焦、输入框原生事件和根 DOMEvents；回调快照保留原生属性，Events 可同步阻止默认行为或冒泡。</td></tr><tr><td>OnActive / OnPopupScroll</td><td>活动选项通知及实际列表滚动事件；滚动数据包含原生 Event、位置与视口和内容尺寸。</td></tr><tr><td>ClassNames / Styles / Style / ResolveSemantic</td><td>语义部位、根样式及纯 Go resolver；按实际禁用、外观和表单状态预备有限结果，沿 CSP 样式收集机制输出。</td></tr><tr><td>config.SelectConfig</td><td>Provider 支持 bool 或 SelectSearchConfig 搜索对象、清空与图标、语义部位和外观默认值；非 nil 空对象清除父级 Select 默认对象。全局 Virtual 和 PopupMatchSelectWidth 可由组件覆盖。</td></tr><tr><td>Form / Space.Compact</td><td>值沿用 Form 的字段模型；Form 外观优先于 Provider 默认值。尺寸优先级为组件、最近 Compact、Provider；局部 Status 覆盖表单状态。</td></tr><tr><td>Ref</td><td>NewRef 标识实际输入与根节点；Focus 支持 PreventScroll 与可选 FocusVisible，Blur 及 ScrollTo 沿现有事务执行。ScrollTo 数字表示选项索引，ScrollConfig.Top 表示像素位置；Index、Key 和位置分支互斥。</td></tr></tbody></table></div><h2>同步搜索规则</h2><pre><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1721,7 +1721,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 209, "</code></pre><p>input.Search 的 AddonAfter 在按钮之后放置额外内容。EnterButton 可用 content.Number(0)、文本或自定义元素。原生按钮和 button.New 会保留自身的无障碍属性。</p><h2>参数与语义部位</h2><div class=\"table-scroll\" role=\"region\" aria-label=\"Input 参数\" tabindex=\"0\"><table class=\"api\"><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td>Class / RootClass / Style</td><td>普通类和样式作用于实际最外层。无 affix 时 root 和 input 是同一元素，root 样式在 input 样式之后覆盖。</td></tr><tr><td>ClassNames / Styles / ResolveSemantic</td><td>root、input、prefix、suffix、clear、count 六个部位；纯 Go 函数只归一有效 size/disabled，其他 Props 保留原始声明。</td></tr><tr><td>Prefix / Suffix</td><td>使用 content.Node 保留 null、false、0、空串与空片段身份；原 templ.Component 接入沿同一内容入口兼容。</td></tr><tr><td>AllowClear / ClearOptions</td><td>bool 或 ClearOptions 对象；对象可配置 ClearIcon、Disabled。隐藏按钮保留节点并由 visibility 隐藏，真实 Tab 跳过。</td></tr><tr><td>ShowCount / MaxLength</td><td>基础计数使用 UTF-16 长度；正数上限显示 count / max，0 和负数仅显示 count。该参数不覆盖浏览器原生 maxlength 行为。</td></tr><tr><td>Count / ShowCountOptions</td><td>Max 独立告警；Strategy、formatter、ExceedFormatter 用 expr 组合描述。count.Show 覆盖旧 ShowCount，空输出保留计数槽；CountElement 提供安全行内内容。graphemes 采用同一 Unicode 17 数据。初值、模型/HTTP 配置更新与清除不执行裁剪，compositionEnd 只在实际裁剪时补发 Change。</td></tr><tr><td>AutoComplete / OnClear</td><td>自动完成可从 Provider 默认继承，显式空串保留；清除后发送类型化通知。</td></tr><tr><td>Events / OnPressEnter</td><td>原生 DOMEvent 快照与同步选项沿通用事件入口；PressEnter 先于 KeyDown，Enter 锁在 keyup、blur 或 disabled 改变时释放，isComposing 的 Enter 不触发 PressEnter。</td></tr><tr><td>Ref</td><td>NewRef 绑定实际 input ID；Focus 支持 cursor:start/end/all 与 PreventScroll，另有 Blur、Select、SetSelectionRange。方法沿事务执行，失败恢复焦点/选区/滚动；Go 接收快照而非 DOM 对象。</td></tr><tr><td>config.InputConfig</td><td>包含 semantic.Config、Variant、AutoComplete、AllowClear；非 nil 对象整体替换父默认对象。样式按 Provider 语义→Provider 普通 Style→局部语义→局部普通 Style 合并。</td></tr></tbody></table></div><p>本地外观与禁用状态切换保留当前节点；结构更换沿 Region 的稳定输入身份与同一模型恢复。纯 Go resolver 预备有限状态，不表示在浏览器持续执行任意 Go 函数。Count 的同步表达式及安全行内内容已接入；任意持续 Go/templ 回调、附加单元和 Input 家族其他能力见兼容性清单。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 209, "</code></pre><p>input.Search 的 AddonAfter 在按钮之后放置额外内容。EnterButton 可用 content.Number(0)、文本或自定义元素。原生按钮和 button.New 会保留自身的无障碍属性。</p><h2>参数与语义部位</h2><div class=\"docs-table-scroll\" role=\"region\" aria-label=\"Input 参数\" tabindex=\"0\"><table class=\"docs-api\"><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td>Class / RootClass / Style</td><td>普通类和样式作用于实际最外层。无 affix 时 root 和 input 是同一元素，root 样式在 input 样式之后覆盖。</td></tr><tr><td>ClassNames / Styles / ResolveSemantic</td><td>root、input、prefix、suffix、clear、count 六个部位；纯 Go 函数只归一有效 size/disabled，其他 Props 保留原始声明。</td></tr><tr><td>Prefix / Suffix</td><td>使用 content.Node 保留 null、false、0、空串与空片段身份；原 templ.Component 接入沿同一内容入口兼容。</td></tr><tr><td>AllowClear / ClearOptions</td><td>bool 或 ClearOptions 对象；对象可配置 ClearIcon、Disabled。隐藏按钮保留节点并由 visibility 隐藏，真实 Tab 跳过。</td></tr><tr><td>ShowCount / MaxLength</td><td>基础计数使用 UTF-16 长度；正数上限显示 count / max，0 和负数仅显示 count。该参数不覆盖浏览器原生 maxlength 行为。</td></tr><tr><td>Count / ShowCountOptions</td><td>Max 独立告警；Strategy、formatter、ExceedFormatter 用 expr 组合描述。count.Show 覆盖旧 ShowCount，空输出保留计数槽；CountElement 提供安全行内内容。graphemes 采用同一 Unicode 17 数据。初值、模型/HTTP 配置更新与清除不执行裁剪，compositionEnd 只在实际裁剪时补发 Change。</td></tr><tr><td>AutoComplete / OnClear</td><td>自动完成可从 Provider 默认继承，显式空串保留；清除后发送类型化通知。</td></tr><tr><td>Events / OnPressEnter</td><td>原生 DOMEvent 快照与同步选项沿通用事件入口；PressEnter 先于 KeyDown，Enter 锁在 keyup、blur 或 disabled 改变时释放，isComposing 的 Enter 不触发 PressEnter。</td></tr><tr><td>Ref</td><td>NewRef 绑定实际 input ID；Focus 支持 cursor:start/end/all 与 PreventScroll，另有 Blur、Select、SetSelectionRange。方法沿事务执行，失败恢复焦点/选区/滚动；Go 接收快照而非 DOM 对象。</td></tr><tr><td>config.InputConfig</td><td>包含 semantic.Config、Variant、AutoComplete、AllowClear；非 nil 对象整体替换父默认对象。样式按 Provider 语义→Provider 普通 Style→局部语义→局部普通 Style 合并。</td></tr></tbody></table></div><p>本地外观与禁用状态切换保留当前节点；结构更换沿 Region 的稳定输入身份与同一模型恢复。纯 Go resolver 预备有限状态，不表示在浏览器持续执行任意 Go 函数。Count 的同步表达式及安全行内内容已接入；任意持续 Go/templ 回调、附加单元和 Input 家族其他能力见兼容性清单。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1739,7 +1739,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 211, "</code></pre><h2>外观参数与本地动作</h2><div class=\"table-scroll\" role=\"region\" aria-label=\"外观参数\" tabindex=\"0\"><table class=\"api\"><thead><tr><th>入口</th><th>值与行为</th></tr></thead><tbody><tr><td>config.Props.Variant / InputConfig.Variant</td><td>outlined、borderless、filled、underlined；Input 默认对象整体替换。</td></tr><tr><td>form.Props.Variant</td><td>当前 Form 的原始覆盖；空值继续读取组件和全局默认。Card 和非命名输入同样继承。</td></tr><tr><td>input.Props.Variant / Status</td><td>四种外观；Status 为空、error 或 warning，显式值先于 Form 视觉状态。</td></tr><tr><td>card.Props.Variant / Bordered</td><td>显式仅 outlined 或 borderless；Bordered=false 强制无边框，true 继续继承。全局/Form filled 和 underlined 保留 Card 边框。</td></tr><tr><td>config.SetVariant(scope, value)</td><td>更新当前 scope 的局部配置；空值恢复父继承。</td></tr><tr><td>form.Ref.SetVariant(value)</td><td>更新原 Form 声明；空值清除覆盖，保留模型、字段和 DOM。</td></tr></tbody></table></div><p>优先级：显式 Variant → Bordered=false → 最近 Form 原始 Variant → 组件默认 Variant → 全局 Variant → outlined。Card 的纯 Go 语义 resolver 预备有限四态；运行时只选择已准备结果。Input 主体的 bare/affix 与六部位语义已接入。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 211, "</code></pre><h2>外观参数与本地动作</h2><div class=\"docs-table-scroll\" role=\"region\" aria-label=\"外观参数\" tabindex=\"0\"><table class=\"docs-api\"><thead><tr><th>入口</th><th>值与行为</th></tr></thead><tbody><tr><td>config.Props.Variant / InputConfig.Variant</td><td>outlined、borderless、filled、underlined；Input 默认对象整体替换。</td></tr><tr><td>form.Props.Variant</td><td>当前 Form 的原始覆盖；空值继续读取组件和全局默认。Card 和非命名输入同样继承。</td></tr><tr><td>input.Props.Variant / Status</td><td>四种外观；Status 为空、error 或 warning，显式值先于 Form 视觉状态。</td></tr><tr><td>card.Props.Variant / Bordered</td><td>显式仅 outlined 或 borderless；Bordered=false 强制无边框，true 继续继承。全局/Form filled 和 underlined 保留 Card 边框。</td></tr><tr><td>config.SetVariant(scope, value)</td><td>更新当前 scope 的局部配置；空值恢复父继承。</td></tr><tr><td>form.Ref.SetVariant(value)</td><td>更新原 Form 声明；空值清除覆盖，保留模型、字段和 DOM。</td></tr></tbody></table></div><p>优先级：显式 Variant → Bordered=false → 最近 Form 原始 Variant → 组件默认 Variant → 全局 Variant → outlined。Card 的纯 Go 语义 resolver 预备有限四态；运行时只选择已准备结果。Input 主体的 bare/affix 与六部位语义已接入。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1757,7 +1757,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 213, "</code></pre><h2>迁移对照</h2><div class=\"token-warning-table\"><table aria-label=\"主题 token 迁移\"><thead><tr><th>组件</th><th>旧字段</th><th>现代字段</th></tr></thead><tbody><tr><td>Layout</td><td>colorBgBody</td><td>bodyBg</td></tr><tr><td>Layout</td><td>colorBgHeader</td><td>headerBg</td></tr><tr><td>Layout</td><td>colorBgTrigger</td><td>triggerBg</td></tr><tr><td>Skeleton</td><td>color</td><td>gradientFromColor</td></tr><tr><td>Skeleton</td><td>colorGradientEnd</td><td>gradientToColor</td></tr></tbody></table></div><h2>消费与发布</h2><p>纯 theme.Resolve / Compute、主题端点及仅 Provider 配置都不发消费警告。算法执行后、默认值合并前产生纯诊断事实，实际 Layout 各区域或 Skeleton 家族消费时才使用；透明加载完成内容与动态主题同样适用。每个 Go 成功请求独立去重；浏览器按当前页面完整消息去重。</p><p>生产模式省略诊断标记与 wire 文案，保留相同 token 映射。Warning.Strict=false 只聚合 prop 弃用，token 诊断始终逐条 error。Go 失败渲染和浏览器失败事务不发布、不占用去重缓存；原生 React/cssinjs 在 render 时即可输出且 SSR 模块全局缓存，AntGo 按请求隔离和成功提交发布，这是明确的运行时映射。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 213, "</code></pre><h2>迁移对照</h2><div class=\"docs-token-warning-table\"><table aria-label=\"主题 token 迁移\"><thead><tr><th>组件</th><th>旧字段</th><th>现代字段</th></tr></thead><tbody><tr><td>Layout</td><td>colorBgBody</td><td>bodyBg</td></tr><tr><td>Layout</td><td>colorBgHeader</td><td>headerBg</td></tr><tr><td>Layout</td><td>colorBgTrigger</td><td>triggerBg</td></tr><tr><td>Skeleton</td><td>color</td><td>gradientFromColor</td></tr><tr><td>Skeleton</td><td>colorGradientEnd</td><td>gradientToColor</td></tr></tbody></table></div><h2>消费与发布</h2><p>纯 theme.Resolve / Compute、主题端点及仅 Provider 配置都不发消费警告。算法执行后、默认值合并前产生纯诊断事实，实际 Layout 各区域或 Skeleton 家族消费时才使用；透明加载完成内容与动态主题同样适用。每个 Go 成功请求独立去重；浏览器按当前页面完整消息去重。</p><p>生产模式省略诊断标记与 wire 文案，保留相同 token 映射。Warning.Strict=false 只聚合 prop 弃用，token 诊断始终逐条 error。Go 失败渲染和浏览器失败事务不发布、不占用去重缓存；原生 React/cssinjs 在 render 时即可输出且 SSR 模块全局缓存，AntGo 按请求隔离和成功提交发布，这是明确的运行时映射。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1817,7 +1817,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 219, "</code></pre><h2>指示器优先级</h2><div class=\"table-scroll\"><table id=\"spin-default-api\" aria-label=\"Spin 默认指示器参数\"><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td>Props.Indicator / RenderIndicator / EmptyIndicator</td><td>局部有效元素或合法空元素优先；null / 省略继续查找，其他标量直接显示内置加载点。</td></tr><tr><td>SpinConfig.IndicatorNode / EmptyIndicator</td><td>Provider 支持有限 Node / 空元素；非 nil 空对象清除父 Provider 对象后，仍回落 App。</td></tr><tr><td>SpinConfig.Indicator</td><td>原 Ref-only 写法保持兼容，与 IndicatorNode / EmptyIndicator 互斥，经同一选择入口处理。</td></tr><tr><td>Options.SpinIndicator / EmptySpinIndicator</td><td>当前 App 的独立默认值；Ref 须登记 native Root。非元素标量显示内置加载点，两入口互斥。</td></tr></tbody></table></div><p>App 默认不进入 Provider 配置或客户端展示上下文。局部 / Provider / App 选择后，复用相同指示器与受管内容生命周期，百分比原样转交自定义根。根或局部纯 Go semantic resolver 仍接收原调用方 Indicator，不能把 App 默认伪装成局部 props。</p><p>App 创建后默认值保持不可变，替代进程级可变 setter；它不模拟原生模块全局 setter 在其他 React render 后生效。Go 有限内容在 SSR 准备一次，隐藏后只保留惰性挂载源，真正 HTTP 懒生成和任意 Go 内容随每次进度变化重执行仍待实现。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 219, "</code></pre><h2>指示器优先级</h2><div class=\"docs-table-scroll\"><table id=\"spin-default-api\" aria-label=\"Spin 默认指示器参数\"><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td>Props.Indicator / RenderIndicator / EmptyIndicator</td><td>局部有效元素或合法空元素优先；null / 省略继续查找，其他标量直接显示内置加载点。</td></tr><tr><td>SpinConfig.IndicatorNode / EmptyIndicator</td><td>Provider 支持有限 Node / 空元素；非 nil 空对象清除父 Provider 对象后，仍回落 App。</td></tr><tr><td>SpinConfig.Indicator</td><td>原 Ref-only 写法保持兼容，与 IndicatorNode / EmptyIndicator 互斥，经同一选择入口处理。</td></tr><tr><td>Options.SpinIndicator / EmptySpinIndicator</td><td>当前 App 的独立默认值；Ref 须登记 native Root。非元素标量显示内置加载点，两入口互斥。</td></tr></tbody></table></div><p>App 默认不进入 Provider 配置或客户端展示上下文。局部 / Provider / App 选择后，复用相同指示器与受管内容生命周期，百分比原样转交自定义根。根或局部纯 Go semantic resolver 仍接收原调用方 Indicator，不能把 App 默认伪装成局部 props。</p><p>App 创建后默认值保持不可变，替代进程级可变 setter；它不模拟原生模块全局 setter 在其他 React render 后生效。Go 有限内容在 SSR 准备一次，隐藏后只保留惰性挂载源，真正 HTTP 懒生成和任意 Go 内容随每次进度变化重执行仍待实现。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1835,7 +1835,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 221, "</code></pre><h2>已接入参数</h2><div class=\"table-scroll\"><table id=\"tabs-api\" aria-label=\"Tabs 参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Items</td><td>唯一 key、Label、Body、Disabled、ForceRender、DestroyOnHidden、Closable、CloseIcon；空字符串 key 有效。</td></tr><tr><td>ActiveKey / DefaultActiveKey / BindActiveKey</td><td>受控值 / 初始值 / 字符串模型绑定，同一属性的所有权互斥。</td></tr><tr><td>Type / Size / Placement / Centered</td><td>line / card / editable-card；尺寸继承 Provider；top / bottom / start / end 与 RTL。</td></tr><tr><td>Extra.Left / Extra.Right / Indicator / RenderTabBar</td><td>导航两侧内容、指示线尺寸与对齐、保留默认导航的 Go 包装。</td></tr><tr><td>Item.BodySource</td><td>首次激活时查询面板内容。与 Body 互斥，面板销毁后打开会重新加载。</td></tr><tr><td>More.PopupRenderWithInfo</td><td>Origin 或 RestTabs 可挂载一次溢出菜单。Count 显示筛选前的数量，Search、Empty 与 OnClose 分别控制搜索、空态与关闭。与 PopupRender 和 Overlay 互斥。</td></tr><tr><td>More / AddIcon / RemoveIcon / HideAdd</td><td>溢出菜单与编辑按钮；编辑事件只通知调用方，Items 由调用方更新。</td></tr><tr><td>OnChange / OnTabClick / OnEdit / OnTabScroll</td><td>本地动作或显式 Go HTTP 端点。</td></tr><tr><td>Style / ClassNames / Styles / ResolveSemantic</td><td>沿共享语义样式入口配置，透明根的背景由调用方提供。</td></tr></tbody></table></div><p>面板首次访问后默认保留。DestroyOnHidden 在离场结束后卸载内容，ForceRender 使面板始终挂载。滑动标签栏后松手可惯性滚动，再次触摸会停止滚动。</p><p>语义节点支持 root / item / remove / indicator / body / content / header / popup.root。26 个主题 token 随局部配置与动态主题更新。Indicator.Size 接受数值或声明式 IndicatorScale。RenderTabBar 在 Go 页面渲染或 Region 更新时执行。</p><p>具有组件身份的 Label 需要独立 MenuLabel，避免导航与溢出菜单共享受管理 ID。Card 的标签栏也复用 Tabs。<a href=\"/conformance\">查看兼容进度</a>。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 221, "</code></pre><h2>已接入参数</h2><div class=\"docs-table-scroll\"><table id=\"tabs-api\" aria-label=\"Tabs 参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Items</td><td>唯一 key、Label、Body、Disabled、ForceRender、DestroyOnHidden、Closable、CloseIcon；空字符串 key 有效。</td></tr><tr><td>ActiveKey / DefaultActiveKey / BindActiveKey</td><td>受控值 / 初始值 / 字符串模型绑定，同一属性的所有权互斥。</td></tr><tr><td>Type / Size / Placement / Centered</td><td>line / card / editable-card；尺寸继承 Provider；top / bottom / start / end 与 RTL。</td></tr><tr><td>Extra.Left / Extra.Right / Indicator / RenderTabBar</td><td>导航两侧内容、指示线尺寸与对齐、保留默认导航的 Go 包装。</td></tr><tr><td>Item.BodySource</td><td>首次激活时查询面板内容。与 Body 互斥，面板销毁后打开会重新加载。</td></tr><tr><td>More.PopupRenderWithInfo</td><td>Origin 或 RestTabs 可挂载一次溢出菜单。Count 显示筛选前的数量，Search、Empty 与 OnClose 分别控制搜索、空态与关闭。与 PopupRender 和 Overlay 互斥。</td></tr><tr><td>More / AddIcon / RemoveIcon / HideAdd</td><td>溢出菜单与编辑按钮；编辑事件只通知调用方，Items 由调用方更新。</td></tr><tr><td>OnChange / OnTabClick / OnEdit / OnTabScroll</td><td>本地动作或显式 Go HTTP 端点。</td></tr><tr><td>Style / ClassNames / Styles / ResolveSemantic</td><td>沿共享语义样式入口配置，透明根的背景由调用方提供。</td></tr></tbody></table></div><p>面板首次访问后默认保留。DestroyOnHidden 在离场结束后卸载内容，ForceRender 使面板始终挂载。滑动标签栏后松手可惯性滚动，再次触摸会停止滚动。</p><p>语义节点支持 root / item / remove / indicator / body / content / header / popup.root。26 个主题 token 随局部配置与动态主题更新。Indicator.Size 接受数值或声明式 IndicatorScale。RenderTabBar 在 Go 页面渲染或 Region 更新时执行。</p><p>具有组件身份的 Label 需要独立 MenuLabel，避免导航与溢出菜单共享受管理 ID。Card 的标签栏也复用 Tabs。<a href=\"/conformance\">查看兼容进度</a>。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1866,7 +1866,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 224, "</code></pre><div class=\"table-scroll\"><table id=\"card-tabs-api\" aria-label=\"Card 标签页参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>TabList</td><td>[]card.TabItem；nil 不渲染，非 nil 空切片保留导航头。Label 显式值优先于旧 Tab，Body 为标签面板内容。</td></tr><tr><td>ActiveTabKey / DefaultActiveTabKey</td><td>显式受控值优先；未指定时保留 TabProps.ActiveKey，默认值回落 TabProps.DefaultActiveKey。</td></tr><tr><td>TabBarExtraContent</td><td>content.Node 或 tabs.Extra 左右插槽，未指定也清除 TabProps 同字段。</td></tr><tr><td>TabItem.BodySource</td><td>复用 Tabs 的按需面板。首次激活时加载，不能与静态面板内容同时指定。</td></tr><tr><td>TabProps</td><td>复用 tabs.Props；Card 最后覆盖 Items / Class 与额外内容。切换时依次调用 TabProps.OnChange 和 Card.OnTabChange，两者都收到实际 key。OnTabClick 等继续透传。</td></tr><tr><td>OnTabChange</td><td>event.Binding[card.TabChange]，收到实际 key。模型可用 TabProps.BindActiveKey 连接。</td></tr></tbody></table></div><p>内部使用唯一公开 Tabs，默认尺寸为 large，Card small 时为 small；TabProps.Size 优先。未指定内层 ID / Ref 时由 Card ID 加 -tabs，Region 同身份保留选择和草稿；loading 仅替换卡片正文，导航继续挂载。Go 面板内容沿 Tabs 有限预备与真实 HTTP Region 契约。</p><p>六项 Tabs API 和旧 Tab 入口已接入。TabItem.BodySource 在面板首次激活时加载。保留面板时复用已加载内容，销毁后重开会重新请求。<a href=\"/conformance\">查看兼容进度</a>。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 224, "</code></pre><div class=\"docs-table-scroll\"><table id=\"card-tabs-api\" aria-label=\"Card 标签页参数\"><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>TabList</td><td>[]card.TabItem；nil 不渲染，非 nil 空切片保留导航头。Label 显式值优先于旧 Tab，Body 为标签面板内容。</td></tr><tr><td>ActiveTabKey / DefaultActiveTabKey</td><td>显式受控值优先；未指定时保留 TabProps.ActiveKey，默认值回落 TabProps.DefaultActiveKey。</td></tr><tr><td>TabBarExtraContent</td><td>content.Node 或 tabs.Extra 左右插槽，未指定也清除 TabProps 同字段。</td></tr><tr><td>TabItem.BodySource</td><td>复用 Tabs 的按需面板。首次激活时加载，不能与静态面板内容同时指定。</td></tr><tr><td>TabProps</td><td>复用 tabs.Props；Card 最后覆盖 Items / Class 与额外内容。切换时依次调用 TabProps.OnChange 和 Card.OnTabChange，两者都收到实际 key。OnTabClick 等继续透传。</td></tr><tr><td>OnTabChange</td><td>event.Binding[card.TabChange]，收到实际 key。模型可用 TabProps.BindActiveKey 连接。</td></tr></tbody></table></div><p>内部使用唯一公开 Tabs，默认尺寸为 large，Card small 时为 small；TabProps.Size 优先。未指定内层 ID / Ref 时由 Card ID 加 -tabs，Region 同身份保留选择和草稿；loading 仅替换卡片正文，导航继续挂载。Go 面板内容沿 Tabs 有限预备与真实 HTTP Region 契约。</p><p>六项 Tabs API 和旧 Tab 入口已接入。TabItem.BodySource 在面板首次激活时加载。保留面板时复用已加载内容，销毁后重开会重新请求。<a href=\"/conformance\">查看兼容进度</a>。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2144,7 +2144,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 254, "</code></pre><h2>参数与根元素</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Orientation / Vertical</td><td>horizontal/vertical 优先；Vertical 区分省略与 false，继承 Provider。</td></tr><tr><td>Wrap</td><td>true/false 或 wrap、nowrap、wrap-reverse；false 不生成 nowrap 规则。</td></tr><tr><td>Justify / Align</td><td>支持固定上游所有布局类。垂直省略 Align 自动 stretch；显式 stretch 沿上游不生成类，使用 Style 强制设置。</td></tr><tr><td>Gap / Flex</td><td>nil、字符串或有限安全数；数值 Gap 使用 px，Flex 数值无单位。预设 small/medium/middle/large 读取 padding token，不使用 ComponentSize。</td></tr><tr><td>Style / Class / RootClass</td><td>Provider 在前；Style 可覆盖预设规则，显式非预设 Gap 和 Flex 最后覆盖同名 Style。</td></tr><tr><td>Component</td><td>element.HTML(\"section\") 或 Go/templ element.Renderer；须向单个 HTMLElement 根转发完整 attrs。HTML helper 接受明确的普通容器或自定义元素，拒绝特殊解析标签；子内容须为合法 HTML。内容保持惰性，不额外包裹每个子节点。</td></tr><tr><td>Ref / Events / AutoFocus / Attrs</td><td>定位、Focus/Blur、原生事件快照、受管焦点和安全 HTML 属性（URL 按 templ 规则校验，不安全值报错）；不是 React 客户端组件或实时 JS 对象。</td></tr></tbody></table></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 254, "</code></pre><h2>参数与根元素</h2><div class=\"docs-table-scroll\"><table><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Orientation / Vertical</td><td>horizontal/vertical 优先；Vertical 区分省略与 false，继承 Provider。</td></tr><tr><td>Wrap</td><td>true/false 或 wrap、nowrap、wrap-reverse；false 不生成 nowrap 规则。</td></tr><tr><td>Justify / Align</td><td>支持固定上游所有布局类。垂直省略 Align 自动 stretch；显式 stretch 沿上游不生成类，使用 Style 强制设置。</td></tr><tr><td>Gap / Flex</td><td>nil、字符串或有限安全数；数值 Gap 使用 px，Flex 数值无单位。预设 small/medium/middle/large 读取 padding token，不使用 ComponentSize。</td></tr><tr><td>Style / Class / RootClass</td><td>Provider 在前；Style 可覆盖预设规则，显式非预设 Gap 和 Flex 最后覆盖同名 Style。</td></tr><tr><td>Component</td><td>element.HTML(\"section\") 或 Go/templ element.Renderer；须向单个 HTMLElement 根转发完整 attrs。HTML helper 接受明确的普通容器或自定义元素，拒绝特殊解析标签；子内容须为合法 HTML。内容保持惰性，不额外包裹每个子节点。</td></tr><tr><td>Ref / Events / AutoFocus / Attrs</td><td>定位、Focus/Blur、原生事件快照、受管焦点和安全 HTML 属性（URL 按 templ 规则校验，不安全值报错）；不是 React 客户端组件或实时 JS 对象。</td></tr></tbody></table></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2162,7 +2162,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 256, "</code></pre><h2>参数与语义</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Orientation / Vertical / Type</td><td>horizontal、vertical；依次优先。Type 已弃用。</td></tr><tr><td>Title / HasTitle</td><td>Title 接受 content.Node，与 Go 或 templ children 二选一。HasTitle 可声明不透明标题是否存在，例如空 fragment 或隐藏的垂直 templ 子槽。</td></tr><tr><td>TitlePlacement</td><td>start、end、center；兼容 left、right 物理位置。</td></tr><tr><td>Variant / Dashed / Plain</td><td>solid、dashed、dotted；Plain 使用正文字体。</td></tr><tr><td>Size</td><td>small、medium（兼容 middle）、large。省略时继承 Provider。默认主题下，均未指定时水平线间距为 24px，带标题时为 16px。</td></tr><tr><td>Style / Styles / ClassNames / ResolveSemantic</td><td>root、rail、content；普通 Style 最后覆盖，函数读取合并 Props。</td></tr><tr><td>OrientationMargin / OrientationMarginNumber</td><td>前者接受数字字符串或 CSS 长度，后者接受数值长度，两者互斥。新代码可通过 Styles.content 设置标题边距。</td></tr><tr><td>PrefixCls / Class / RootClass</td><td>设置结构样式前缀与根元素的附加类。</td></tr><tr><td>Ref / ID / Key / Attrs</td><td>Ref.ID() 定位原生 div；自定义安全 HTML 属性，role 固定为 separator。</td></tr></tbody></table></div><h2>主题与静态样式</h2><p>组件 token textPaddingInline 控制标题内边距，orientationMargin 控制靠边标题与轨道的比例，verticalMarginInline 控制垂直线两侧的间距。</p><p>Hashed 控制样式哈希类。开启 ZeroRuntime 时，通过 divider.Styles() 显式加载默认前缀的静态样式，主题变量和语义样式仍随 Provider 生效。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 256, "</code></pre><h2>参数与语义</h2><div class=\"docs-table-scroll\"><table><thead><tr><th>参数</th><th>行为</th></tr></thead><tbody><tr><td>Orientation / Vertical / Type</td><td>horizontal、vertical；依次优先。Type 已弃用。</td></tr><tr><td>Title / HasTitle</td><td>Title 接受 content.Node，与 Go 或 templ children 二选一。HasTitle 可声明不透明标题是否存在，例如空 fragment 或隐藏的垂直 templ 子槽。</td></tr><tr><td>TitlePlacement</td><td>start、end、center；兼容 left、right 物理位置。</td></tr><tr><td>Variant / Dashed / Plain</td><td>solid、dashed、dotted；Plain 使用正文字体。</td></tr><tr><td>Size</td><td>small、medium（兼容 middle）、large。省略时继承 Provider。默认主题下，均未指定时水平线间距为 24px，带标题时为 16px。</td></tr><tr><td>Style / Styles / ClassNames / ResolveSemantic</td><td>root、rail、content；普通 Style 最后覆盖，函数读取合并 Props。</td></tr><tr><td>OrientationMargin / OrientationMarginNumber</td><td>前者接受数字字符串或 CSS 长度，后者接受数值长度，两者互斥。新代码可通过 Styles.content 设置标题边距。</td></tr><tr><td>PrefixCls / Class / RootClass</td><td>设置结构样式前缀与根元素的附加类。</td></tr><tr><td>Ref / ID / Key / Attrs</td><td>Ref.ID() 定位原生 div；自定义安全 HTML 属性，role 固定为 separator。</td></tr></tbody></table></div><h2>主题与静态样式</h2><p>组件 token textPaddingInline 控制标题内边距，orientationMargin 控制靠边标题与轨道的比例，verticalMarginInline 控制垂直线两侧的间距。</p><p>Hashed 控制样式哈希类。开启 ZeroRuntime 时，通过 divider.Styles() 显式加载默认前缀的静态样式，主题变量和语义样式仍随 Provider 生效。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2193,7 +2193,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 259, "</code></pre><h2>当前接入参数</h2><div class=\"table-scroll\"><table><thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead><tbody><tr><td>state.Sparse / NewSparse</td><td>显式保留数组空位、null、零值与逻辑长度</td><td>零值为空数组</td></tr><tr><td>Ref / InitialValues</td><td>共享对象模型，二者互斥</td><td>空对象</td></tr><tr><td>Component / RootClass / Events</td><td>原生容器、element.Renderer 或 false；false 保留 children 与 Ref，无原生根事件。提交使用 OnFinish，支持原生捕获事件和 reset。</td><td>form</td></tr><tr><td>Item.Layout / PrefixCls / RootClass</td><td>Item 独立样式、当层配置前缀与主题；NoStyle 且未 hidden 时不输出包装</td><td>继承布局 / 当层配置</td></tr><tr><td>Layout / Size / Disabled</td><td>布局及输入配置；显式参数覆盖 Provider</td><td>horizontal / 继承</td></tr><tr><td>Preserve / Item.Preserve</td><td>字段移除时保留，或恢复初值/删除缺失属性；Item 优先</td><td>true / 继承</td></tr><tr><td>ClearOnDestroy</td><td>整表单卸载后清空模型；重新挂载合并初值</td><td>false</td></tr><tr><td>ItemContent(parentProps, children...)</td><td>区域外 styled/NoStyle 与命名控件父链，复用原包装</td><td>Items 中、父配置不变</td></tr><tr><td>NewListFieldsRenderer / Form(persistent...)</td><td>Form 内字段集合更新、持久内容、稳定 key 与原子同步</td><td>自动声明 Region</td></tr><tr><td>Items(props, children...)</td><td>Form 内 Region 的完整字段片段，复用同一 Ref/配置</td><td>显式 Ref 与 Region</td></tr><tr><td>Provider / Name / Instance</td><td>跨表单注册、嵌套回调、活查询/动作与局部恢复</td><td>Name 省略不注册</td></tr><tr><td>OnValuesChange / OnFieldsChange</td><td>规范化值投影、字段 metadata 与校验阶段的类型化快照</td><td>无绑定</td></tr><tr><td>OnFinish / OnFinishFailed</td><td>类型化事件、Message/Errors/Warnings、过期状态与原始字段存在性</td><td>无绑定</td></tr><tr><td>Item.Name / Rules</td><td>有类型的路径；本地规则、错误及警告</td><td>无名称的布局 Item</td></tr><tr><td>ResetFields(names)</td><td>精确字段初值、metadata 与子内容生命周期；NoStyle 和 List 同一事务</td><td>nil 全部 / 空 slice 无操作</td></tr><tr><td>ValidateFields / ValidateOptions</td><td>命名、Recursive、Dirty、ValidateOnly；显式类型化结果回调，保持提交回调独立</td><td>全部注册规则 / 更新 metadata</td></tr><tr><td>Query / Capture / Watch / Select</td><td>类型化浏览器查询、事务内捕获、本地监听与同步表达式投影；Preserve 读取未注册值</td><td>注册字段 / 本地 / text</td></tr><tr><td>HasFeedback / ValidateStatus / FeedbackIcons</td><td>自动/显式反馈状态、Form 默认与 Item 图标覆盖、实时 FeedbackText 投影</td><td>反馈关闭 / 自动状态</td></tr><tr><td>Item.NoStyle / Hidden</td><td>直接参与布局；错误汇总到最近有样式项；隐藏仍校验</td><td>false</td></tr><tr><td>Item.Help / HideHelp / Extra</td><td>固定/空说明、关闭显示与独立补充内容</td><td>自动消息 / false / 空</td></tr><tr><td>NewValidator / Rule.Validator</td><td>显式 Go 校验端点；只返回消息，旧等待可取消</td><td>无远程校验</td></tr><tr><td>Rule.Fields</td><td>按对象属性名或从零开始的数组索引设置规则，使用 map[string]Rule</td><td>无指定位置规则</td></tr><tr><td>Rule.DefaultField</td><td>数组父规则和指定位置规则通过后递归校验元素；沿用顶层 warningOnly 分类</td><td>无元素规则</td></tr><tr><td>Checkbox.Group</td><td>命名 Item 绑定普通标量数组，复用字段所有权和模型</td><td>未赋值显示空组</td></tr><tr><td>ValidateMessages / MessageVariables</td><td>Provider/Form 嵌套消息模板与 Item 字段变量</td><td>继承 locale</td></tr><tr><td>Dependencies / ValidateTriggers</td><td>依赖重检；Form/Item 触发集合与 Rule 子集，空集合关闭自动校验</td><td>无依赖 / change</td></tr><tr><td>NormalizeExpr / Rule.Transform</td><td>同步表达式更新模型 / 仅转换本条规则；Go Value 保留无损转换值</td><td>无转换；旧 Normalize 编译为同一表达式</td></tr><tr><td>ValidateFirst / ValidateParallel</td><td>串行首错或按完成顺序的并行首错，包含警告</td><td>全部规则</td></tr><tr><td>ValidateDebounce</td><td>事件验证等待；输入/重置/销毁取消，提交立即执行</td><td>0</td></tr><tr><td>SetFieldValue / SetFieldsValue</td><td>单路径赋值 / 深合并对象</td><td>显式动作</td></tr><tr><td>SetFields / ScrollToField / FocusField</td><td>字段消息与状态动作 / 容器内滚动 / 当前注册控件聚焦</td><td>显式动作</td></tr><tr><td>Reset / Submit</td><td>恢复初值并重新挂载字段 / 校验后提交</td><td>显式动作</td></tr></tbody></table></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 259, "</code></pre><h2>当前接入参数</h2><div class=\"docs-table-scroll\"><table><thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead><tbody><tr><td>state.Sparse / NewSparse</td><td>显式保留数组空位、null、零值与逻辑长度</td><td>零值为空数组</td></tr><tr><td>Ref / InitialValues</td><td>共享对象模型，二者互斥</td><td>空对象</td></tr><tr><td>Component / RootClass / Events</td><td>原生容器、element.Renderer 或 false；false 保留 children 与 Ref，无原生根事件。提交使用 OnFinish，支持原生捕获事件和 reset。</td><td>form</td></tr><tr><td>Item.Layout / PrefixCls / RootClass</td><td>Item 独立样式、当层配置前缀与主题；NoStyle 且未 hidden 时不输出包装</td><td>继承布局 / 当层配置</td></tr><tr><td>Layout / Size / Disabled</td><td>布局及输入配置；显式参数覆盖 Provider</td><td>horizontal / 继承</td></tr><tr><td>Preserve / Item.Preserve</td><td>字段移除时保留，或恢复初值/删除缺失属性；Item 优先</td><td>true / 继承</td></tr><tr><td>ClearOnDestroy</td><td>整表单卸载后清空模型；重新挂载合并初值</td><td>false</td></tr><tr><td>ItemContent(parentProps, children...)</td><td>区域外 styled/NoStyle 与命名控件父链，复用原包装</td><td>Items 中、父配置不变</td></tr><tr><td>NewListFieldsRenderer / Form(persistent...)</td><td>Form 内字段集合更新、持久内容、稳定 key 与原子同步</td><td>自动声明 Region</td></tr><tr><td>Items(props, children...)</td><td>Form 内 Region 的完整字段片段，复用同一 Ref/配置</td><td>显式 Ref 与 Region</td></tr><tr><td>Provider / Name / Instance</td><td>跨表单注册、嵌套回调、活查询/动作与局部恢复</td><td>Name 省略不注册</td></tr><tr><td>OnValuesChange / OnFieldsChange</td><td>规范化值投影、字段 metadata 与校验阶段的类型化快照</td><td>无绑定</td></tr><tr><td>OnFinish / OnFinishFailed</td><td>类型化事件、Message/Errors/Warnings、过期状态与原始字段存在性</td><td>无绑定</td></tr><tr><td>Item.Name / Rules</td><td>有类型的路径；本地规则、错误及警告</td><td>无名称的布局 Item</td></tr><tr><td>ResetFields(names)</td><td>精确字段初值、metadata 与子内容生命周期；NoStyle 和 List 同一事务</td><td>nil 全部 / 空 slice 无操作</td></tr><tr><td>ValidateFields / ValidateOptions</td><td>命名、Recursive、Dirty、ValidateOnly；显式类型化结果回调，保持提交回调独立</td><td>全部注册规则 / 更新 metadata</td></tr><tr><td>Query / Capture / Watch / Select</td><td>类型化浏览器查询、事务内捕获、本地监听与同步表达式投影；Preserve 读取未注册值</td><td>注册字段 / 本地 / text</td></tr><tr><td>HasFeedback / ValidateStatus / FeedbackIcons</td><td>自动/显式反馈状态、Form 默认与 Item 图标覆盖、实时 FeedbackText 投影</td><td>反馈关闭 / 自动状态</td></tr><tr><td>Item.NoStyle / Hidden</td><td>直接参与布局；错误汇总到最近有样式项；隐藏仍校验</td><td>false</td></tr><tr><td>Item.Help / HideHelp / Extra</td><td>固定/空说明、关闭显示与独立补充内容</td><td>自动消息 / false / 空</td></tr><tr><td>NewValidator / Rule.Validator</td><td>显式 Go 校验端点；只返回消息，旧等待可取消</td><td>无远程校验</td></tr><tr><td>Rule.Fields</td><td>按对象属性名或从零开始的数组索引设置规则，使用 map[string]Rule</td><td>无指定位置规则</td></tr><tr><td>Rule.DefaultField</td><td>数组父规则和指定位置规则通过后递归校验元素；沿用顶层 warningOnly 分类</td><td>无元素规则</td></tr><tr><td>Checkbox.Group</td><td>命名 Item 绑定普通标量数组，复用字段所有权和模型</td><td>未赋值显示空组</td></tr><tr><td>ValidateMessages / MessageVariables</td><td>Provider/Form 嵌套消息模板与 Item 字段变量</td><td>继承 locale</td></tr><tr><td>Dependencies / ValidateTriggers</td><td>依赖重检；Form/Item 触发集合与 Rule 子集，空集合关闭自动校验</td><td>无依赖 / change</td></tr><tr><td>NormalizeExpr / Rule.Transform</td><td>同步表达式更新模型 / 仅转换本条规则；Go Value 保留无损转换值</td><td>无转换；旧 Normalize 编译为同一表达式</td></tr><tr><td>ValidateFirst / ValidateParallel</td><td>串行首错或按完成顺序的并行首错，包含警告</td><td>全部规则</td></tr><tr><td>ValidateDebounce</td><td>事件验证等待；输入/重置/销毁取消，提交立即执行</td><td>0</td></tr><tr><td>SetFieldValue / SetFieldsValue</td><td>单路径赋值 / 深合并对象</td><td>显式动作</td></tr><tr><td>SetFields / ScrollToField / FocusField</td><td>字段消息与状态动作 / 容器内滚动 / 当前注册控件聚焦</td><td>显式动作</td></tr><tr><td>Reset / Submit</td><td>恢复初值并重新挂载字段 / 校验后提交</td><td>显式动作</td></tr></tbody></table></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2295,7 +2295,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 268, "</code></pre><h2>诊断配置与输出</h2><div class=\"table-scroll\"><table aria-label=\"开发诊断参数\"><thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead><tbody><tr><td>Options.Development</td><td>启用 Go 与浏览器开发诊断</td><td>false</td></tr><tr><td>Options.WarningHandler</td><td>成功 Go 渲染后接收 Warning；不同请求可并发调用</td><td>标准日志</td></tr><tr><td>Warning.Strict</td><td>false 聚合弃用信息；usage/breaking 仍逐条输出</td><td>严格模式</td></tr><tr><td>config.Props.Warning</td><td>nil 继承；空对象恢复严格模式；Strict=null 报错</td><td>继承</td></tr></tbody></table></div><p>Go 按请求去重并提供完整聚合快照；浏览器按页面去重，首条 console.warn 的聚合对象会继续更新。SSR 失败和浏览器挂载回滚不发布；Go 成功响应与浏览器成功挂载分别诊断。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 268, "</code></pre><h2>诊断配置与输出</h2><div class=\"docs-table-scroll\"><table aria-label=\"开发诊断参数\"><thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead><tbody><tr><td>Options.Development</td><td>启用 Go 与浏览器开发诊断</td><td>false</td></tr><tr><td>Options.WarningHandler</td><td>成功 Go 渲染后接收 Warning；不同请求可并发调用</td><td>标准日志</td></tr><tr><td>Warning.Strict</td><td>false 聚合弃用信息；usage/breaking 仍逐条输出</td><td>严格模式</td></tr><tr><td>config.Props.Warning</td><td>nil 继承；空对象恢复严格模式；Strict=null 报错</td><td>继承</td></tr></tbody></table></div><p>Go 按请求去重并提供完整聚合快照；浏览器按页面去重，首条 console.warn 的聚合对象会继续更新。SSR 失败和浏览器挂载回滚不发布；Go 成功响应与浏览器成功挂载分别诊断。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2313,7 +2313,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 270, "</code></pre><h2>根组件默认值</h2><div class=\"table-scroll\"><table id=\"root-config-api\" aria-label=\"根组件配置参数\"><thead><tr><th>PageProps.Config 字段</th><th>行为</th></tr></thead><tbody><tr><td>Radio / Result</td><td>semantic.Config 提供普通 Class / Style、语义部位 ClassNames / Styles 与注册的纯 Go Resolve。</td></tr><tr><td>Tag</td><td>TagConfig 提供样式、Variant、Closable、CloseIcon、CloseRenderer 与安全的关闭属性。</td></tr><tr><td>Alert</td><td>AlertConfig 提供样式、Variant、状态图标与关闭默认值；Close 对象只提供图标及 aria/data 属性。</td></tr><tr><td>局部 Provider</td><td>nil 继承；非 nil 空组件对象整体清除继承。组件自身参数优先，主题 inherit=false 只重置主题。</td></tr></tbody></table></div><p>PageProps.Config 的 ID / Key 固定；局部作用域使用 config.Provider。无效配置和未注册的语义或内容引用在业务渲染前拒绝。Region 使用目标作用域恢复相同配置，普通 Go 与 templ 使用同一入口，消费者无需 Node。</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 270, "</code></pre><h2>根组件默认值</h2><div class=\"docs-table-scroll\"><table id=\"root-config-api\" aria-label=\"根组件配置参数\"><thead><tr><th>PageProps.Config 字段</th><th>行为</th></tr></thead><tbody><tr><td>Radio / Result</td><td>semantic.Config 提供普通 Class / Style、语义部位 ClassNames / Styles 与注册的纯 Go Resolve。</td></tr><tr><td>Tag</td><td>TagConfig 提供样式、Variant、Closable、CloseIcon、CloseRenderer 与安全的关闭属性。</td></tr><tr><td>Alert</td><td>AlertConfig 提供样式、Variant、状态图标与关闭默认值；Close 对象只提供图标及 aria/data 属性。</td></tr><tr><td>局部 Provider</td><td>nil 继承；非 nil 空组件对象整体清除继承。组件自身参数优先，主题 inherit=false 只重置主题。</td></tr></tbody></table></div><p>PageProps.Config 的 ID / Key 固定；局部作用域使用 config.Provider。无效配置和未注册的语义或内容引用在业务渲染前拒绝。Region 使用目标作用域恢复相同配置，普通 Go 与 templ 使用同一入口，消费者无需 Node。</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2447,20 +2447,20 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 284, "</code></pre><h2>已接入参数</h2><div class=\"table-scroll\"><table><thead><tr><th>参数</th><th>说明</th><th>默认</th></tr></thead><tbody><tr><td>Type</td><td>Primary / Default / Dashed / Text / Link</td><td>Default</td></tr><tr><td>Size</td><td>Large / Medium / Small（Middle 兼容）</td><td>继承配置 / Middle</td></tr><tr><td>Disabled</td><td>Some(false) 显式启用，Some(true) 禁用</td><td>继承配置 / false</td></tr><tr><td>Loading</td><td>Active、Delay 与自定义 Icon</td><td>关闭</td></tr><tr><td>HTMLType</td><td>Button / Submit / Reset</td><td>Button</td></tr><tr><td>Icon、IconPlacement</td><td>具名图标插槽及位置</td><td>Start</td></tr><tr><td>AutoInsertSpace</td><td>两个汉字的视觉间距</td><td>true</td></tr></tbody></table></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 284, "</code></pre><h2>已接入参数</h2><div class=\"docs-table-scroll\"><table><thead><tr><th>参数</th><th>说明</th><th>默认</th></tr></thead><tbody><tr><td>Type</td><td>Primary / Default / Dashed / Text / Link</td><td>Default</td></tr><tr><td>Size</td><td>Large / Medium / Small（Middle 兼容）</td><td>继承配置 / Middle</td></tr><tr><td>Disabled</td><td>Some(false) 显式启用，Some(true) 禁用</td><td>继承配置 / false</td></tr><tr><td>Loading</td><td>Active、Delay 与自定义 Icon</td><td>关闭</td></tr><tr><td>HTMLType</td><td>Button / Submit / Reset</td><td>Button</td></tr><tr><td>Icon、IconPlacement</td><td>具名图标插槽及位置</td><td>Start</td></tr><tr><td>AutoInsertSpace</td><td>两个汉字的视觉间距</td><td>true</td></tr></tbody></table></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 285, "<h1>兼容性覆盖</h1><p class=\"lead\">对照 Ant Design 6.7.4 的公开接口，查看每个组件的 Go 包、测试依据和已知差异。</p><div class=\"notice\">清单包含 ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 285, "<h1>兼容性覆盖</h1><p class=\"docs-lead\">对照 Ant Design 6.7.4 的公开接口，查看每个组件的 Go 包、测试依据和已知差异。</p><div class=\"docs-notice\">清单包含 ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var119 string
 			templ_7745c5c3_Var119, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprint(len(catalog.Components)))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 964, Col: 74}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 964, Col: 79}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var119))
 			if templ_7745c5c3_Err != nil {
@@ -2474,12 +2474,20 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 287, "<h2 id=\"compatibility\">兼容性清单</h2><div class=\"coverage-filters\"><label class=\"doc-filter\"><span class=\"icon search-icon\" aria-hidden=\"true\"></span> <input type=\"search\" aria-label=\"筛选兼容性清单\" placeholder=\"组件名称或 Go 包名\"></label> <select aria-label=\"覆盖状态\"><option value=\"\">全部状态</option> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 287, "<h2 id=\"compatibility\">兼容性清单</h2><div class=\"docs-coverage-filters\"><label class=\"docs-filter\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = siteGlyph("search").Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 288, "<input type=\"search\" aria-label=\"筛选兼容性清单\" placeholder=\"组件名称或 Go 包名\"></label> <select aria-label=\"覆盖状态\"><option value=\"\">全部状态</option> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, item := range catalog.Coverage.statuses() {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 288, "<option value=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 289, "<option value=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2492,7 +2500,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 289, "\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 290, "\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2505,17 +2513,17 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 290, "</option>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 291, "</option>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 291, "</select> <output aria-live=\"polite\"></output></div><div class=\"table-scroll coverage-table\"><table aria-label=\"兼容性覆盖清单\"><thead><tr><th>上游导出</th><th>Go 包</th><th>覆盖状态</th><th>上游 API 行数</th><th>当前范围与缺口</th></tr></thead> <tbody>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 292, "</select> <output aria-live=\"polite\"></output></div><div class=\"docs-table-scroll docs-coverage-table\"><table aria-label=\"兼容性覆盖清单\"><thead><tr><th>上游导出</th><th>Go 包</th><th>覆盖状态</th><th>上游 API 行数</th><th>当前范围与缺口</th></tr></thead> <tbody>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, component := range catalog.Components {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 292, "<tr data-status=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 293, "<tr data-status=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2528,7 +2536,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 293, "\"><td>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 294, "\"><td>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2541,7 +2549,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 294, "</td><td><code>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 295, "</td><td><code>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2554,16 +2562,16 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 295, "</code></td><td>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 296, "</code></td><td>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var125 = []any{"status", "status-" + component.Status}
+				var templ_7745c5c3_Var125 = []any{"docs-status", "docs-status-" + component.Status}
 				templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var125...)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 296, "<span class=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 297, "<span class=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2576,46 +2584,46 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 297, "\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 298, "\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var127 string
 				templ_7745c5c3_Var127, templ_7745c5c3_Err = templ.JoinStringErrs(component.Status)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 985, Col: 196}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 985, Col: 206}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var127))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 298, "</span></td><td>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 299, "</span></td><td>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var128 string
 				templ_7745c5c3_Var128, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprint(len(component.APIRows)))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 985, Col: 250}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 985, Col: 260}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var128))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 299, "</td><td><details class=\"coverage-details\" data-coverage-component=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 300, "</td><td><details class=\"docs-coverage-details\" data-coverage-component=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var129 string
 				templ_7745c5c3_Var129, templ_7745c5c3_Err = templ.ResolveAttributeValue(component.Upstream)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 986, Col: 113}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 986, Col: 118}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var129)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 300, "\"><summary aria-label=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 301, "\"><summary aria-label=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2628,22 +2636,22 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 301, "\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 302, "\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if component.Status == "verified" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 302, "核验依据")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 303, "核验依据")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				} else {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 303, "范围与缺口")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 304, "范围与缺口")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 304, "</summary><p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 305, "</summary><p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2656,44 +2664,44 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 305, "</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 306, "</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if component.Quick != nil {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 306, "<p class=\"coverage-check\"><strong>快速验证通过</strong> · <code>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 307, "<p class=\"docs-coverage-check\"><strong>快速验证通过</strong> · <code>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var132 string
 					templ_7745c5c3_Var132, templ_7745c5c3_Err = templ.JoinStringErrs(component.Quick.File)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 996, Col: 137}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 996, Col: 142}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var132))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 307, "</code><br>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 308, "</code><br>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var133 string
 					templ_7745c5c3_Var133, templ_7745c5c3_Err = templ.JoinStringErrs(component.Quick.Title)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 996, Col: 174}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/pages.templ`, Line: 996, Col: 179}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var133))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 308, "</p>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 309, "</p>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
 				if component.Proof != "" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 309, "<p>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 310, "<p>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -2706,12 +2714,12 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 310, "</p>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 311, "</p>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 311, "<a href=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 312, "<a href=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2724,7 +2732,7 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 312, "\" target=\"_blank\" rel=\"noopener noreferrer\">React 6.7.4 · ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 313, "\" target=\"_blank\" rel=\"noopener noreferrer\">React 6.7.4 · ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -2737,17 +2745,17 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 313, "</a> ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 314, "</a> ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if len(component.Gaps) > 0 {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 314, "<p><strong>使用限制与待验证场景</strong></p><ul>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 315, "<p><strong>使用限制与待验证场景</strong></p><ul>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					for _, gap := range component.Gaps {
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 315, "<li>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 316, "<li>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -2760,22 +2768,22 @@ func article(d documentNav, catalog catalog, scenarios []demos.Scenario) templ.C
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 316, "</li>")
+						templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 317, "</li>")
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 317, "</ul>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 318, "</ul>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 318, "</details></td></tr>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 319, "</details></td></tr>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 319, "</tbody></table></div><p class=\"no-results\" hidden>没有匹配的记录，请调整关键词或覆盖状态。</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 320, "</tbody></table></div><p class=\"docs-no-results\" hidden>没有匹配的记录，请调整关键词或覆盖状态。</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -2805,7 +2813,7 @@ func developmentScript(url, nonce string) templ.Component {
 			templ_7745c5c3_Var138 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 320, "<script type=\"module\" src=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 321, "<script type=\"module\" src=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2818,12 +2826,12 @@ func developmentScript(url, nonce string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 321, "\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 322, "\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if nonce != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 322, " nonce=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 323, " nonce=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -2836,12 +2844,12 @@ func developmentScript(url, nonce string) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 323, "\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 324, "\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 324, "></script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 325, "></script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

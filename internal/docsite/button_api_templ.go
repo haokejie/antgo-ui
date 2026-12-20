@@ -97,7 +97,7 @@ func buttonDocumentation(tokens []apiField) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<p>Color 接受 default、primary、danger 和预设色名称，例如 blue、purple、cyan。可以在<a href=\"/components/button#button-demo-color-variant\">颜色与变体</a>中查看搭配效果。</p><h2 id=\"semantic-dom\">语义化结构</h2><p>使用 <code>ClassNames</code> 添加类名，或用 <code>Styles</code> 设置样式。选择下方部位，查看它在按钮中的位置。</p><div class=\"button-parts\" data-part=\"root\"><div class=\"button-part-preview\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<p>Color 接受 default、primary、danger 和预设色名称，例如 blue、purple、cyan。可以在<a href=\"/components/button#button-demo-color-variant\">颜色与变体</a>中查看搭配效果。</p><h2 id=\"semantic-dom\">语义化结构</h2><p>使用 <code>ClassNames</code> 添加类名，或用 <code>Styles</code> 设置样式。选择下方部位，查看它在按钮中的位置。</p><div class=\"docs-button-parts\" data-part=\"root\"><div class=\"docs-button-part-preview\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -105,7 +105,7 @@ func buttonDocumentation(tokens []apiField) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div><div class=\"button-part-list\" role=\"group\" aria-label=\"高亮按钮部位\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div><div class=\"docs-button-part-list\" role=\"group\" aria-label=\"高亮按钮部位\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -213,7 +213,7 @@ func buttonDocumentation(tokens []apiField) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<h2 id=\"faq\">常见问题</h2><div class=\"api-faq\"><details><summary>Type 和 Color、Variant 一起使用时，哪个优先？</summary><p>同时指定 Color 和 Variant 时，按钮优先使用这组配置。只指定 Color 时不会单独改变按钮外观。若想让按钮显示为紫色填充样式，同时设置 <code>Color: \"purple\"</code> 和 <code>Variant: button.Filled</code>。</p></details> <details><summary>为什么设置了 Disabled 为 false，按钮仍然不可用？</summary><p><code>option.Some(false)</code> 可以覆盖 Provider 的禁用设置。如果 DisabledWhen 的条件仍成立，或表单正在提交，按钮仍可能禁用。加载图标显示期间也会阻止重复点击。</p></details> <details><summary>怎样去掉两个汉字之间的空格？</summary><p>单个按钮设置 <code>AutoInsertSpace: option.Some(false)</code>。批量设置时，在 Provider 的 <code>config.ButtonConfig</code> 中指定 AutoInsertSpace。</p></details> <details><summary>为什么配置了链接却无法跳转？</summary><p>禁用链接会移除 href 并退出 Tab 顺序。检查 Disabled 和 DisabledWhen，并确认 Href 使用受支持的地址格式。</p></details> <details><summary>启用 ZeroRuntime 后怎样加载按钮样式？</summary><p>在同一作用域内调用 <code>button.Styles()</code> 预载结构样式。使用自定义组件前缀时，传入匹配的前缀。</p></details></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<h2 id=\"faq\">常见问题</h2><div class=\"docs-api-faq\"><details><summary>Type 和 Color、Variant 一起使用时，哪个优先？</summary><p>同时指定 Color 和 Variant 时，按钮优先使用这组配置。只指定 Color 时不会单独改变按钮外观。若想让按钮显示为紫色填充样式，同时设置 <code>Color: \"purple\"</code> 和 <code>Variant: button.Filled</code>。</p></details> <details><summary>为什么设置了 Disabled 为 false，按钮仍然不可用？</summary><p><code>option.Some(false)</code> 可以覆盖 Provider 的禁用设置。如果 DisabledWhen 的条件仍成立，或表单正在提交，按钮仍可能禁用。加载图标显示期间也会阻止重复点击。</p></details> <details><summary>怎样去掉两个汉字之间的空格？</summary><p>单个按钮设置 <code>AutoInsertSpace: option.Some(false)</code>。批量设置时，在 Provider 的 <code>config.ButtonConfig</code> 中指定 AutoInsertSpace。</p></details> <details><summary>为什么配置了链接却无法跳转？</summary><p>禁用链接会移除 href 并退出 Tab 顺序。检查 Disabled 和 DisabledWhen，并确认 Href 使用受支持的地址格式。</p></details> <details><summary>启用 ZeroRuntime 后怎样加载按钮样式？</summary><p>在同一作用域内调用 <code>button.Styles()</code> 预载结构样式。使用自定义组件前缀时，传入匹配的前缀。</p></details></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

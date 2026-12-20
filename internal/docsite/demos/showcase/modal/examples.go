@@ -201,9 +201,10 @@ func ModalRender() templ.Component {
 		"draggable",
 		"Open Draggable Modal",
 		modal.Props{
-			Title: content.Text("Draggable Modal"),
+			Title:      content.Text("Draggable Modal"),
+			ClassNames: semantic.ClassNames{"header": "demo-modal-drag-handle"},
 			ModalRender: func(info modal.RenderInfo) content.Node {
-				return content.View(element.New("div", element.Props{Class: "showcase-movable-dialog"}, info.Origin.Component()))
+				return content.View(element.New("div", element.Props{Class: "demo-modal-movable"}, info.Origin.Component()))
 			},
 		},
 		antgo.Text("Just don't learn physics at school and your life will be full of magic and miracles."),

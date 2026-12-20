@@ -1,4 +1,4 @@
-for (const button of document.querySelectorAll(".showcase-draggable")) {
+for (const button of document.querySelectorAll(".demo-float-button-draggable")) {
   button.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.button !== 0) return;
     const bounds = button.parentElement.getBoundingClientRect();

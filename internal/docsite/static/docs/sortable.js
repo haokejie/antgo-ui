@@ -49,12 +49,12 @@
     if (!button || button.disabled) return;
     if (!reduced.matches) {
       const origin = region.getBoundingClientRect().top;
-      const start = new Map([...region.querySelectorAll(".showcase-member")].map(row =>
+      const start = new Map([...region.querySelectorAll(".demo-form-member")].map(row =>
         [row.dataset.memberKey, row.getBoundingClientRect().top - origin]));
       const observer = new MutationObserver(() => {
         if (source.isConnected) return;
         done();
-        const rows = [...region.querySelectorAll(".showcase-member")].filter(row => start.has(row.dataset.memberKey));
+        const rows = [...region.querySelectorAll(".demo-form-member")].filter(row => start.has(row.dataset.memberKey));
         const top = region.getBoundingClientRect().top;
         animate(rows, rows.map(row => ({
           top: top + start.get(row.dataset.memberKey), left: row.getBoundingClientRect().left,
@@ -70,11 +70,11 @@
     button.click();
   }
 
-  const item = ".list-demo-sortable, .listy-demo-sortable, .tag-demo-sortable, .showcase-member, .showcase-upload-sort [data-antgo-upload-uid]";
+  const item = ".demo-list-sortable, .demo-listy-sortable, .demo-tag-sortable, .demo-form-member, .demo-upload-sort [data-antgo-upload-uid]";
   function row(target) {
     const node = target.closest(item);
     if (!node) return;
-    if (node.matches(".listy-demo-sortable")) return node.parentElement;
+    if (node.matches(".demo-listy-sortable")) return node.parentElement;
     return node.closest("[data-antgo-list-column]") ?? node;
   }
 
@@ -103,7 +103,7 @@
       const target = destination(event.target);
       if (!target) return;
       event.preventDefault();
-      if (source.matches(".showcase-member")) {
+      if (source.matches(".demo-form-member")) {
         moveField(source, target);
       } else if (kind === "th") {
         const from = source.cellIndex;

@@ -121,7 +121,7 @@ func Download() templ.Component {
 	preview := func(format string) templ.Component {
 		return antgo.ShowWhen(state.Is(kind, format), stack(
 			qrcode.New(qrcode.Props{Type: qrcode.Type(format), Value: target, BgColor: option.Some("rgba(255,255,255,0.5)")}),
-			button.New(button.Props{Type: button.Primary, Class: "qr-download-button"}, antgo.Text("Download")),
+			button.New(button.Props{Type: button.Primary, Class: "demo-qr-download-button"}, antgo.Text("Download")),
 		))
 	}
 	return stack(

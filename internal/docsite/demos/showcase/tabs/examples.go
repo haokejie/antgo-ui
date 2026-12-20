@@ -205,7 +205,7 @@ func editable(mux *http.ServeMux, app *antgo.App, id string, custom, drag bool) 
 		if drag {
 			p.Type = "line"
 			p.RenderTabBar = func(info tabs.TabBarInfo) templ.Component {
-				return element.New("div", element.Props{Class: "showcase-sort-tabs"}, info.Default)
+				return element.New("div", element.Props{Class: "demo-tabs-sort"}, info.Default)
 			}
 		}
 		if active != "" {
@@ -227,7 +227,7 @@ func editable(mux *http.ServeMux, app *antgo.App, id string, custom, drag bool) 
 	var controls []templ.Component
 	if withSizes {
 		controls = append(controls, segmented.New(segmented.Props[string]{
-			Class: "showcase-tabs-size", DefaultValue: option.Some("small"),
+			Class: "demo-tabs-size", DefaultValue: option.Some("small"),
 			Options: []segmented.Option[string]{
 				{Value: "small", Label: content.Text("Small")},
 				{Value: "medium", Label: content.Text("Medium")},
@@ -236,11 +236,11 @@ func editable(mux *http.ServeMux, app *antgo.App, id string, custom, drag bool) 
 		}))
 	}
 	if custom {
-		controls = append(controls, button.New(button.Props{Class: "showcase-add-tab"}, antgo.Text("ADD")))
+		controls = append(controls, button.New(button.Props{Class: "demo-tabs-add"}, antgo.Text("ADD")))
 	}
 	return element.New(
 		"div",
-		element.Props{Class: "showcase-tabs", Attrs: templ.Attributes{"data-previous": !custom && !withSizes}},
+		element.Props{Class: "demo-tabs", Attrs: templ.Attributes{"data-previous": !custom && !withSizes}},
 		input.New(input.Props{Style: semantic.Style{"display": "none"}, DefaultValue: option.Some(initial), OnChange: change}),
 		antgo.Group(controls...),
 		antgo.Region(id, render(initial)),

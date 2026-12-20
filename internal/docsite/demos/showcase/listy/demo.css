@@ -1,4 +1,4 @@
-.listy-demo-contact {
+.demo-listy-contact {
   display: grid;
   grid-template-columns: 140px 220px 480px max-content;
   align-items: center;

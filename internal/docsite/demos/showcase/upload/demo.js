@@ -20,7 +20,7 @@
   let waiting = []
   if (start && pending) {
     start.addEventListener("click", () => {
-      const input = document.querySelector(".showcase-upload-manual " + field)
+      const input = document.querySelector(".demo-upload-manual " + field)
       if (!input || !waiting.length) return
       resume(input, waiting)
       waiting = []
@@ -28,10 +28,10 @@
     })
   }
 
-  function crop(image, canvas) {
+  function crop(image, canvas, editor) {
     return new Promise(resolve => {
       const dialog = document.createElement("dialog")
-      dialog.className = "showcase-crop-dialog"
+      dialog.className = "demo-upload-crop-dialog"
       const context = canvas.getContext("2d")
       canvas.width = canvas.height = Math.min(image.width, image.height, 1024)
       const controls = ["缩放", "水平位置", "垂直位置"].map((label, i) => {
@@ -62,18 +62,18 @@
         dialog.remove()
         resolve(dialog.returnValue === "OK")
       }, {once:true})
-      document.body.append(dialog)
+      editor.append(dialog)
       draw()
       dialog.showModal()
     })
   }
 
-  async function processImage(file, cropping) {
+  async function processImage(file, editor) {
     const image = await createImageBitmap(file)
     try {
       const canvas = document.createElement("canvas")
-      if (cropping) {
-        if (!(await crop(image, canvas))) return
+      if (editor.classList.contains("demo-upload-crop")) {
+        if (!(await crop(image, canvas, editor))) return
       } else {
         canvas.width = image.width
         canvas.height = image.height
@@ -95,21 +95,21 @@
   document.addEventListener("change", async event => {
     const input = event.target
     if (!input.matches(field) || prepared.has(input) || !input.files.length) return
-    if (start && pending && input.closest(".showcase-upload-manual")) {
+    if (start && pending && input.closest(".demo-upload-manual")) {
       event.stopImmediatePropagation()
       waiting.push(...input.files)
       input.value = ""
       showFiles(waiting.map(file => file.name).join(", "))
       return
     }
-    const editor = input.closest(".showcase-upload-watermark, .showcase-upload-crop")
+    const editor = input.closest(".demo-upload-watermark, .demo-upload-crop")
     if (!editor) return
     event.stopImmediatePropagation()
     const file = input.files[0]
     input.value = ""
     editor.querySelector("[role=alert]")?.remove()
     try {
-      const edited = await processImage(file, editor.classList.contains("showcase-upload-crop"))
+      const edited = await processImage(file, editor)
       if (edited && input.isConnected) resume(input, [edited])
     } catch {
       const warning = document.createElement("span")
@@ -119,7 +119,7 @@
     }
   }, true)
 
-  const details = document.querySelector(".showcase-upload-details")
+  const details = document.querySelector(".demo-upload-details")
   if (details) {
     const sizes = new Map([["xxx.png", 1], ["yyy.png", 2], ["zzz.png", 3]])
     details.addEventListener("change", event => {
@@ -128,7 +128,7 @@
       }
     }, true)
     const describe = () => {
-      for (const label of details.querySelectorAll(".ant-upload-list-item-extra")) {
+      for (const label of details.querySelectorAll('[data-antgo-upload-part="name"] > span')) {
         const name = label.closest("[title]")?.title
         if (!sizes.has(name)) continue
         const size = " (" + sizes.get(name).toFixed(2) + " MB)"
@@ -138,7 +138,7 @@
     describe()
     new MutationObserver(describe).observe(details, {childList:true, subtree:true})
   }
-  const list = document.querySelector(".showcase-upload-sort [data-antgo-upload-list]")
+  const list = document.querySelector(".demo-upload-sort [data-antgo-upload-list]")
   if (!list) return
   const item = "[data-antgo-upload-uid]"
   const enable = () => {

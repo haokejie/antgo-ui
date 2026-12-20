@@ -2,7 +2,7 @@
   const root = document.getElementById("grid-playground");
   if (!root) return;
   const controls = root.querySelectorAll('[data-antgo-component="slider"]');
-  const row = root.querySelector(".grid-playground-row");
+  const row = root.querySelector(".demo-grid-playground-row");
   function paint() {
     const handles = root.querySelectorAll('[role="slider"]');
     if (handles.length !== 3) return;

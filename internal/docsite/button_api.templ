@@ -26,11 +26,11 @@ templ buttonDocumentation(tokens []apiField) {
 	<p>Color 接受 default、primary、danger 和预设色名称，例如 blue、purple、cyan。可以在<a href="/components/button#button-demo-color-variant">颜色与变体</a>中查看搭配效果。</p>
 	<h2 id="semantic-dom">语义化结构</h2>
 	<p>使用 <code>ClassNames</code> 添加类名，或用 <code>Styles</code> 设置样式。选择下方部位，查看它在按钮中的位置。</p>
-	<div class="button-parts" data-part="root">
-		<div class="button-part-preview">
+	<div class="docs-button-parts" data-part="root">
+		<div class="docs-button-part-preview">
 			@button.New(button.Props{ID: "button-semantic-preview", Type: button.Primary, Icon: icons.Builtin("search", nil)}, antgo.Text("搜索"))
 		</div>
-		<div class="button-part-list" role="group" aria-label="高亮按钮部位">
+		<div class="docs-button-part-list" role="group" aria-label="高亮按钮部位">
 			for i, field := range buttonSemanticAPI {
 				<button type="button" data-highlight={ strings.ToLower(field.Name) } aria-pressed={ fmt.Sprint(i == 0) }>
 					<code>{ strings.ToLower(field.Name) }</code>
@@ -50,7 +50,7 @@ templ buttonDocumentation(tokens []apiField) {
 	@apiHeading("button-tokens", "组件 Token", len(tokens), "搜索 Token 或说明")
 	@apiTable("button-tokens", "Button 组件 Token", tokens, "名称", true)
 	<h2 id="faq">常见问题</h2>
-	<div class="api-faq">
+	<div class="docs-api-faq">
 		<details>
 			<summary>Type 和 Color、Variant 一起使用时，哪个优先？</summary>
 			<p>同时指定 Color 和 Variant 时，按钮优先使用这组配置。只指定 Color 时不会单独改变按钮外观。若想让按钮显示为紫色填充样式，同时设置 <code>Color: "purple"</code> 和 <code>Variant: button.Filled</code>。</p>

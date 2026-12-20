@@ -1,4 +1,4 @@
-for (const example of document.querySelectorAll(".showcase-tabs")) {
+for (const example of document.querySelectorAll(".demo-tabs")) {
   const input = example.querySelector("input");
   let [size, active, list] = input.value.split("|");
   const ids = list.split(",");
@@ -12,7 +12,7 @@ for (const example of document.querySelectorAll(".showcase-tabs")) {
     input.value = [size, active, ids.join(",")].join("|");
     input.dispatchEvent(new Event("input", { bubbles: true }));
   };
-  example.querySelector(".showcase-tabs-size")?.addEventListener("change", (event) => {
+  example.querySelector(".demo-tabs-size")?.addEventListener("change", (event) => {
     syncActive();
     size = event.target.closest("label").textContent.trim().toLowerCase();
     update();
@@ -26,14 +26,14 @@ for (const example of document.querySelectorAll(".showcase-tabs")) {
         const target = example.hasAttribute("data-previous") ? Math.max(0, index - 1) : index;
         active = ids[Math.min(target, ids.length - 1)] ?? "";
       }
-    } else if (event.target.closest("[data-antgo-tabs-add], .showcase-add-tab")) {
+    } else if (event.target.closest("[data-antgo-tabs-add], .demo-tabs-add")) {
       if (ids.length >= 100) return;
       active = String(next++);
       ids.push(active);
     } else return;
     update();
   }, true);
-  if (!example.querySelector(".showcase-sort-tabs")) continue;
+  if (!example.querySelector(".demo-tabs-sort")) continue;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let pending;
   example.addEventListener("click", (event) => {

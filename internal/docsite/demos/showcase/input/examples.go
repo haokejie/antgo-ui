@@ -194,11 +194,11 @@ func PasswordInput() templ.Component {
 			}
 			return content.View(icons.EyeInvisibleOutlined())
 		}}),
-		flex.New(flex.Props{Class: "input-demo-visibility", Gap: "small", Align: "center"},
+		flex.New(flex.Props{Class: "demo-input-visibility", Gap: "small", Align: "center"},
 			input.Password(input.PasswordProps{Props: base, VisibilityToggle: input.VisibilityToggle{Bind: state.Bind(visible)}}),
 			button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(visible)), Style: semantic.Style{"width": "80px"}},
-				element.New("span", element.Props{Class: "show-password"}, antgo.Text("Show")),
-				element.New("span", element.Props{Class: "hide-password"}, antgo.Text("Hide"))),
+				element.New("span", element.Props{Class: "demo-input-show-password"}, antgo.Text("Show")),
+				element.New("span", element.Props{Class: "demo-input-hide-password"}, antgo.Text("Hide"))),
 		),
 		input.Password(input.PasswordProps{Props: input.Props{Placeholder: "disabled input password", Disabled: option.Some(true)}}))
 }
@@ -276,7 +276,7 @@ func StyleClass() templ.Component {
 	return column(input.New(input.Props{
 		Placeholder: "Object",
 		Name:        "input-object",
-		ClassNames:  semantic.ClassNames{"root": "custom-input"},
+		ClassNames:  semantic.ClassNames{"root": "demo-custom-input"},
 		Styles:      semantic.Styles{"root": {"border-radius": "8px"}},
 	}), input.New(input.Props{Placeholder: "Function", Name: "input-fn", Size: "medium", ResolveSemantic: resolve}),
 		input.TextArea(input.TextAreaProps{DefaultValue: option.Some("TextArea"), ShowCount: true, Styles: semantic.Styles{"count": {"color": "#4DA8DA"}}}),

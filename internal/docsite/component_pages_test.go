@@ -55,7 +55,7 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 	for _, path := range []string{"/themes", "/themes/region", "/themes/go", "/themes/css-vars"} {
 		page := get(path)
 		nav := section(page, `aria-label="文档目录"`, "</aside>")
-		if strings.Count(nav, `class="active"`) != 1 || !strings.Contains(nav, `class="active" href="`+path+`"`) {
+		if strings.Count(nav, `class="docs-active"`) != 1 || !strings.Contains(nav, `class="docs-active" href="`+path+`"`) {
 			t.Fatalf("%s did not select its theme guide", path)
 		}
 		if !strings.Contains(section(page, `id="main"`, "</main>"), `href="/themes/css-vars"`) {
@@ -65,7 +65,7 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 	overview := get(overviewRoute)
 	sidebar := section(overview, `aria-label="文档目录"`, "</aside>")
 	gallery := section(overview, `id="main"`, "</main>")
-	cards := section(home, `class="component-links"`, "</div>")
+	cards := section(home, `class="docs-component-links"`, "</div>")
 	for path, id := range map[string]string{
 		"/components/switch?example=switch-demo-basic&csp=strict":    "switch-demo-basic",
 		"/components/table?example=table-demo-basic":                 "table-demo-basic",
@@ -125,7 +125,7 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 		}
 		if page.Path != "/components/button" {
 			ids := expected[page.Path]
-			if len(ids) == 0 || strings.Count(main, `class="demo-stage"`) != len(ids) || strings.Count(main, `class="doc-tool demo-code-toggle"`) != len(ids) {
+			if len(ids) == 0 || strings.Count(main, `class="demo-stage"`) != len(ids) || strings.Count(main, `class="docs-tool demo-code-toggle"`) != len(ids) {
 				t.Fatalf("%s: expected %d runnable examples with source", page.Path, len(ids))
 			}
 			rest := main
@@ -143,7 +143,7 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 			t.Fatalf("%s did not render its own heading", page.Path)
 		}
 		active := section(body, `aria-label="文档目录"`, "</aside>")
-		if strings.Count(active, `class="active"`) != 1 || !strings.Contains(active, `class="active" href="`+page.Path+`"`) {
+		if strings.Count(active, `class="docs-active"`) != 1 || !strings.Contains(active, `class="docs-active" href="`+page.Path+`"`) {
 			t.Fatalf("%s did not select its sidebar entry", page.Path)
 		}
 	}

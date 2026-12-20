@@ -545,10 +545,10 @@ test("a portal tracks a trigger when its parent becomes scrollable after mount",
     const style = document.createElement("style");
     style.nonce = document.querySelector<HTMLScriptElement>("#antgo-config")?.nonce ?? "";
     style.textContent = `
-      #tooltip-basic-demo .spin-demo-list {
+      #tooltip-basic-demo .demo-stack {
         display: block; height: 180px; padding-top: 80px; overflow: auto;
       }
-      #tooltip-basic-demo .spin-demo-list::after { content: ""; display: block; height: 200px; }
+      #tooltip-basic-demo .demo-stack::after { content: ""; display: block; height: 200px; }
     `;
     document.head.append(style);
   });

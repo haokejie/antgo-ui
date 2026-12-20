@@ -81,7 +81,7 @@ func StyleClass() templ.Component {
 			UncheckedChildren: antgo.Text("off"),
 			ResolveSemantic:   green,
 		}),
-		switcher.New(switcher.Props{DefaultChecked: option.Some(true), ClassNames: semantic.ClassNames{"root": "thin-switch", "indicator": "round-thumb"}, Styles: semantic.Styles{
+		switcher.New(switcher.Props{DefaultChecked: option.Some(true), ClassNames: semantic.ClassNames{"root": "demo-thin-switch", "indicator": "demo-switch-round-thumb"}, Styles: semantic.Styles{
 			"root":      {"min-width": "32px", "height": "14px", "line-height": "14px", "background-color": "rgba(25,118,210,0.5)"},
 			"indicator": {"top": "-3px", "width": "20px", "height": "20px", "border-radius": "50%", "box-shadow": "0 1px 4px #0003"}}}),
 	)

@@ -3,7 +3,7 @@ if (calendar) {
   const lunar = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", { month: "long", day: "numeric", timeZone: "UTC" })
   const digits = "日一二三四五六七八九十"
   function render() {
-    for (const cell of calendar.querySelectorAll("time.calendar-lunar-day:empty")) {
+    for (const cell of calendar.querySelectorAll("time.demo-calendar-lunar-day:empty")) {
       const parts = lunar.formatToParts(new Date(cell.dateTime))
       const day = Number(parts.find(part => part.type === "day").value)
       const month = parts.find(part => part.type === "month").value

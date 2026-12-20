@@ -1,7 +1,7 @@
 @media (prefers-reduced-motion: no-preference) {
-  .ant-btn:has(> .button-shake) { animation: button-shake 830ms linear; }
+  [data-antgo-component="button"]:has(> .demo-button-shake) { animation: demo-button-shake 830ms linear; }
 }
-@keyframes button-shake {
+@keyframes demo-button-shake {
   0%, 100% { transform: rotate(0); }
   20% { transform: rotate(-15deg); }
   40% { transform: rotate(15deg); }

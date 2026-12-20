@@ -279,7 +279,7 @@ func ArrowCenter() templ.Component {
 func ContextMenu() templ.Component {
 	return dropdown.New(dropdown.Props{
 		Trigger:       []dropdown.Trigger{dropdown.ContextMenu},
-		TriggerClass:  "showcase-context-menu",
+		TriggerClass:  "demo-dropdown-context-menu",
 		RenderTrigger: element.HTML("div"),
 		Child:         content.Text("Right Click on here"),
 		Menu: &menu.Props{Items: []menu.Item{
@@ -446,13 +446,13 @@ func OverlayOpen() templ.Component {
 func Selection() templ.Component {
 	var list []menu.Item
 	for _, label := range []string{"Mask keyword", "Mark keyword", "Search keyword"} {
-		list = append(list, menu.Item{Key: key.String(label), Class: "showcase-selection-action", Label: content.Text(label)})
+		list = append(list, menu.Item{Key: key.String(label), Class: "demo-dropdown-selection-action", Label: content.Text(label)})
 	}
 	return antgo.Group(
 		dropdown.New(dropdown.Props{
 			Trigger:       []dropdown.Trigger{dropdown.Click},
 			Placement:     "bottom",
-			TriggerClass:  "showcase-selection-trigger",
+			TriggerClass:  "demo-dropdown-selection-trigger",
 			RenderTrigger: element.HTML("span"),
 			Child:         content.Text(" "),
 			Menu:          &menu.Props{Items: list},
@@ -460,7 +460,7 @@ func Selection() templ.Component {
 		element.New(
 			"div",
 			element.Props{
-				Class: "showcase-selection",
+				Class: "demo-dropdown-selection",
 				Style: semantic.Style{
 					"padding":       "24px",
 					"background":    "var(--ant-color-bg-layout)",
@@ -470,7 +470,7 @@ func Selection() templ.Component {
 			},
 			antgo.Text("Select any text in this paragraph to open a Dropdown menu near the selection. This is useful for actions such as masking sensitive words, marking entities, or searching the selected keyword. Example data: Alice, phone 13800138000, ID 110101199001011234."),
 		),
-		element.New("div", element.Props{Class: "showcase-selection-result", Attrs: templ.Attributes{"aria-live": "polite"}}),
+		element.New("div", element.Props{Class: "demo-dropdown-selection-result", Attrs: templ.Attributes{"aria-live": "polite"}}),
 	)
 }
 

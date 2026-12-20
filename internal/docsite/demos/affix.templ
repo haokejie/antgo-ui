@@ -1,11 +1,11 @@
 package demos
 
 templ affixDemoFrame(kind, title string) {
- <iframe class={"affix-demo-frame", "affix-demo-frame-"+kind} src={"/components/affix?frame="+kind+"&csp=strict"} title={title}></iframe>
+ <iframe class={"demo-affix-frame", "demo-affix-frame-"+kind} src={"/components/affix?frame="+kind+"&csp=strict"} title={title}></iframe>
 }
 
 templ affixDemoSurface(body templ.Component) {
- <div class="affix-demo-surface">@body</div>
+ <div class="demo-affix-surface">@body</div>
 }
 
 templ AffixAuditHead(nonce string) {

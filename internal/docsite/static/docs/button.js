@@ -1,5 +1,5 @@
 (() => {
-  const parts = document.querySelector(".button-parts");
+  const parts = document.querySelector(".docs-button-parts");
   if (parts) {
     const choices = parts.querySelectorAll("[data-highlight]");
     for (const choice of choices) {

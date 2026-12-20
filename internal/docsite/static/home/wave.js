@@ -1,5 +1,5 @@
 (() => {
-  const canvas = document.querySelector(".home-wave");
+  const canvas = document.querySelector(".docs-home-wave");
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
