@@ -393,6 +393,20 @@ func New[T any](props Props[T]) templ.Component {
 			if err != nil {
 				return err
 			}
+		} else {
+			// The handle geometry belongs to the browser, but the server already
+			// knows the root's size, margins and flex placement.
+			for _, style := range state.Styles {
+				if style.Part != "root" {
+					continue
+				}
+				shell := protocol.SemanticState{Key: state.Key, Styles: []protocol.SemanticStyle{style}}
+				plan.CSS, err = semanticstyles.OwnedCSSPriority(id, []protocol.SemanticState{shell}, 8)
+				if err != nil {
+					return err
+				}
+				break
+			}
 		}
 		dotStyles := []map[string]any{}
 		for _, dot := range plan.Dots {

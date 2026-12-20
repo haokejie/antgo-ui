@@ -3,8 +3,10 @@ package table
 import (
 	"fmt"
 	"maps"
+	"strconv"
 
 	"github.com/haokejie/antgo-ui/internal/render"
+	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/rendering"
 )
 
@@ -74,4 +76,24 @@ func plainHeader[T any](p Props[T], columns []map[string]any, titles map[string]
 	initial.SerializedLayout.FixHeader = scroll != nil && scroll.Y != nil
 	initial.SerializedLayout.MeasureColumnWidth = !p.Virtual && scroll != nil && (scroll.X != nil || scroll.Y != nil)
 	return true
+}
+
+// Scroll.Y limits the viewport, even for short pages. Reserve at most two
+// lines per record until the browser has mounted the real rows.
+func initialViewportCSS(id string, y []byte, rows int, plan *nativePlan) string {
+	if len(y) == 0 || y[0] == '"' {
+		return ""
+	}
+	height, err := strconv.ParseFloat(string(y), 64)
+	if err != nil || height <= 0 {
+		return ""
+	}
+	if plan.Pagination.Enabled {
+		rows = min(rows, int(plan.Pagination.PageSize))
+	}
+	if rows <= 0 {
+		return ""
+	}
+	return fmt.Sprintf(`:root:not([data-antgo-ready]) [data-antgo-table-scroll-body][data-antgo-table-geometry-owner="%s"]{min-height:min(%gpx,%dlh)}`,
+		semanticstyles.Quote(id), height, rows*2)
 }

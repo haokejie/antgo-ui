@@ -846,15 +846,17 @@ export const mount: Mount = (root, context) =>
         throw Error("table: missing original selection content frame");
       return p.selection.rawKeys;
     }
-    const virtualGo =
+    const hasRowContent =
       c.customStructure ||
       c.customExpansion ||
       c.elementProps.dynamicRows ||
       !!c.expandable?.expandedRowRender ||
       !!c.selection?.renderCell ||
       flatColumns(c.columns).some((column) => column.render || column.onCell);
-    // Plain virtual rows have no Go content or child controllers to mount.
-    const scalarGrid = c.virtual && !virtualGo && !c.selection && !c.expandable;
+    // Plain data rows contain no Go slots or child controllers. Running an
+    // owned mount per row would checkpoint the whole page for each new record.
+    const scalarRows = !hasRowContent && !c.selection && !c.expandable;
+    const scalarGrid = c.virtual && scalarRows;
     const virtualKeys = new WeakMap<Plan, Key[]>();
     function rowKeys() {
       const rows = current();
@@ -905,14 +907,14 @@ export const mount: Mount = (root, context) =>
       return { start: value.start, end: value.end, rows: value.rows };
     }
     function frame(p: Plan) {
-      const virtual = virtualGo && viewportVirtual();
+      const virtual = hasRowContent && viewportVirtual();
       return canonical([
         businessFrame(p),
         virtual && virtual.bodyKind === "virtual" ? windowFrame(virtual.renderContext) : null,
       ]);
     }
     function propertyFrame(p: Plan) {
-      const virtual = virtualGo && viewportVirtual();
+      const virtual = hasRowContent && viewportVirtual();
       return canonical([
         dataFrame(p),
         virtual && virtual.bodyKind === "virtual" ? windowFrame(virtual.renderContext) : null,
@@ -921,13 +923,13 @@ export const mount: Mount = (root, context) =>
     const preparedPlan = plan(prepared, preparedSp);
     const preparedPropertyFrame = canonical([
       dataFrame(preparedPlan),
-      virtualGo && c.virtualFrame
+      hasRowContent && c.virtualFrame
         ? windowFrame(c.virtualFrame as { start: number; end: number; rows: Key[] })
         : null,
     ]);
     const preparedFrame = canonical([
       businessFrame(preparedPlan),
-      virtualGo && c.virtualFrame
+      hasRowContent && c.virtualFrame
         ? windowFrame(c.virtualFrame as { start: number; end: number; rows: Key[] })
         : null,
     ]);
@@ -1254,7 +1256,7 @@ export const mount: Mount = (root, context) =>
         ordered.push(row);
         if (added) {
           body.append(row);
-          context.mountOwned(row);
+          if (!scalarRows) context.mountOwned(row);
         }
         if (p.expansion.type === "row" && item.expandedMounted) {
           const origin = c.expanded?.find((value) => canonical(value.row) === key);
@@ -1299,7 +1301,8 @@ export const mount: Mount = (root, context) =>
       }
       for (const [key, row] of rowNodes)
         if (!next.has(key)) {
-          retire(row);
+          if (scalarRows) row.remove();
+          else retire(row);
           rowNodes.delete(key);
           const detail = detailNodes.get(key);
           if (detail) {
@@ -1900,7 +1903,8 @@ export const mount: Mount = (root, context) =>
             if (!oldSortIcons.has(icon) && icon.closest('[data-antgo-component="table"]') === root)
               context.destroyOwned(icon);
           }
-          for (const [key, row] of rowNodes) if (!oldRows.has(key)) context.destroyOwned(row);
+          if (!scalarRows)
+            for (const [key, row] of rowNodes) if (!oldRows.has(key)) context.destroyOwned(row);
           for (const [node, controller] of virtualControllers)
             if (!oldControllers.has(node)) {
               controller.dispose();

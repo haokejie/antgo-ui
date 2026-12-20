@@ -1,6 +1,7 @@
 (() => {
   // Follow type links into collapsed API tables, including on a direct page load.
   function revealType() {
+    if (!location.hash) return;
     const target = document.getElementById(location.hash.slice(1));
     const group = target?.closest(".api-types details");
     if (group && !group.open) {
@@ -74,6 +75,49 @@
       showParts(parts);
     }, {rootMargin: "500px"});
     observe.observe(parts);
+  }
+
+  // These examples replace a whole list at once. Animate its outer height
+  // while the form remains free to lay out fields and validation messages.
+  for (const region of document.querySelectorAll("#list-load-more, [data-antgo-region][id^='form-list-'][id$='-editor']")) {
+    let height = region.offsetHeight;
+    let motion;
+    const sizes = new ResizeObserver(() => {
+      height = region.offsetHeight;
+    });
+    sizes.observe(region);
+    new MutationObserver(() => {
+      motion?.cancel();
+      motion = undefined;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const content = region.firstElementChild;
+      if (!content || content.offsetHeight === height) return;
+      const start = height;
+      const frames = () => {
+        // Form.List can receive a validation result while its rows are moving.
+        // Use the full message height, not a partially expanded line.
+        const errors = content.querySelector("[data-antgo-form-list-errors]:not([hidden])");
+        const extra = errors ? Math.max(0, errors.scrollHeight - errors.offsetHeight) : 0;
+        return [
+          {height: start + "px", overflow: "clip"},
+          {height: content.offsetHeight + extra + "px", overflow: "clip"},
+        ];
+      };
+      const current = region.animate(frames(), { duration: 250, easing: "ease-out" });
+      motion = current;
+      // The first frame can still use the timestamp from before the controls mounted.
+      current.pause();
+      current.currentTime = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (current === motion) current.startTime = document.timeline.currentTime;
+      }));
+      const target = new ResizeObserver(() => current.effect.setKeyframes(frames()));
+      target.observe(content);
+      current.onfinish = current.oncancel = () => {
+        target.disconnect();
+        if (current === motion) motion = undefined;
+      };
+    }).observe(region, {childList: true});
   }
 
   const gallery = document.querySelector(".example-gallery:not(.single-column)");

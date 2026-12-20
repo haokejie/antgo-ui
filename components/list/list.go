@@ -238,6 +238,11 @@ func New[T any](props Props[T], children ...templ.Component) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
 			return err
 		}
+		if css := initialGridCSS(id, columns, media); css != "" {
+			if err = scope.RegisterStyle(semanticstyles.ID(id+"-grid-initial"), id, css); err != nil {
+				return err
+			}
+		}
 		hash := resolved.Hash
 		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {

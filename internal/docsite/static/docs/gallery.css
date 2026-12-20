@@ -77,3 +77,52 @@
   .part-preview { position: static; }
   .part-explorer .semantic-parts { border: none; border-top: 1px solid var(--doc-border); }
 }
+
+/* These demos switch to one column at the default small-screen breakpoint.
+   Keep the initial HTML close to that layout until the controls mount. */
+@media (max-width: 575px) {
+  html:not([data-antgo-ready]) :where([id^="steps-demo-"], [id^="timeline-demo-"]) .demo-stage .ant-steps.ant-steps-horizontal:not(.ant-steps-panel) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html:not([data-antgo-ready]) :where([id^="steps-demo-"], [id^="timeline-demo-"]) .demo-stage .ant-steps.ant-steps-horizontal:not(.ant-steps-panel) > .ant-steps-item {
+    flex: none;
+    margin-inline-start: 0;
+    min-height: calc(var(--ant-control-height) * 1.5);
+  }
+  html:not([data-antgo-ready]) :where([id^="steps-demo-"], [id^="timeline-demo-"]) .demo-stage .ant-steps.ant-steps-horizontal:not(.ant-steps-panel) > .ant-steps-item:not([data-antgo-steps-last="true"]) {
+    padding-bottom: var(--ant-padding-sm);
+  }
+  html:not([data-antgo-ready]) :where([id^="steps-demo-"], [id^="timeline-demo-"]) .demo-stage .ant-steps.ant-steps-horizontal:not(.ant-steps-panel) .ant-steps-item-wrapper {
+    flex-direction: row;
+    column-gap: var(--ant-margin);
+  }
+  html:not([data-antgo-ready]) [id^="steps-demo-"] .ant-steps-inline .ant-steps-item {
+    height: calc(var(--ant-control-height) * 1.5);
+  }
+
+  /* Keep each label with its own value when vertical tables flatten. */
+  @supports (order: attr(data-antgo-descriptions-index type(<integer>))) {
+    html:not([data-antgo-ready]) [id^="descriptions-demo-"] .ant-descriptions-view > table,
+    html:not([data-antgo-ready]) [id^="descriptions-demo-"] .ant-descriptions-view > table > tbody {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    html:not([data-antgo-ready]) [id^="descriptions-demo-"] .ant-descriptions-view > table > tbody:has(> tr > th + td) {
+      grid-template-columns: fit-content(42%) minmax(0, 1fr);
+    }
+    html:not([data-antgo-ready]) [id^="descriptions-demo-"] tr.ant-descriptions-row {
+      display: contents;
+    }
+    html:not([data-antgo-ready]) [id^="descriptions-demo-"] [data-antgo-descriptions-index] {
+      order: attr(data-antgo-descriptions-index type(<integer>));
+    }
+    html:not([data-antgo-ready]) [id^="descriptions-demo-"] .ant-descriptions:not(.ant-descriptions-bordered) tr > :is(th, td) {
+      padding-inline-end: 0;
+      padding-bottom: var(--ant-padding);
+    }
+    html:not([data-antgo-ready]) [id^="descriptions-demo-"] .ant-descriptions:not(.ant-descriptions-bordered) tr:last-child td:last-child {
+      padding-bottom: 0;
+    }
+  }
+}

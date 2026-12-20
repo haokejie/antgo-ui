@@ -127,6 +127,30 @@ func queries(token map[string]any) (map[string]string, error) {
 	}
 	return out, nil
 }
+
+// Reserve the same grid columns that screenPoint will select when the
+// browser starts. A missing breakpoint resets to Column, not the previous one.
+func initialGridCSS(id string, columns map[string]float64, media map[string]string) string {
+	if len(columns) < 2 {
+		return ""
+	}
+	var sheet strings.Builder
+	selector := `:root:not([data-antgo-ready]) [data-antgo-list-column][data-antgo-list-owner="` + semanticstyles.Quote(id) + `"]`
+	for _, point := range gridcontext.Points() {
+		count := columns[point]
+		if count == 0 {
+			count = columns["column"]
+		}
+		width, limit := "auto", "none"
+		if count > 0 {
+			width = fmt.Sprintf("%g%%", 100/count)
+			limit = width
+		}
+		fmt.Fprintf(&sheet, "@media %s{%s{width:%s!important;max-width:%s!important}}", media[point], selector, width, limit)
+	}
+	return sheet.String()
+}
+
 func keyOf[T any](source any, item T, index int) (key.Value, error) {
 	if fn, ok := source.(func(T) key.Value); ok {
 		if fn == nil {

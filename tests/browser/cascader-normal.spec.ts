@@ -186,3 +186,44 @@ test("Showcase Cascader opens from an external binding", async ({ page }) => {
   await expect(page.locator(".ant-cascader-dropdown:visible")).toHaveCount(1);
   await healthy();
 });
+
+for (const mode of ["basic", "hover"]) {
+  test(`Showcase Cascader ${mode} keeps expanded columns through the exit animation`, async ({
+    page,
+  }) => {
+    const healthy = await openComponent(page, `/components/cascader?example=cascader-demo-${mode}`);
+    const trigger = page.locator(".demo-stage .ant-select");
+    await trigger.click();
+    const list = page.locator(".ant-cascader-dropdown:visible");
+    for (const label of ["Jiangsu", "Nanjing"]) {
+      const option = list.getByText(label, { exact: true });
+      if (mode === "hover") await option.hover();
+      else await option.click();
+    }
+    await expect(list.locator(".ant-cascader-menu")).toHaveCount(3);
+    const measure = await list.evaluateHandle(async (popup) => {
+      await Promise.allSettled(popup.getAnimations().map((a) => a.finished));
+      const width = popup.getBoundingClientRect().width;
+      const heights = new Set<number>();
+      const widths = new Set<number>();
+      const sample = () => {
+        const rect = popup.getBoundingClientRect();
+        if (!rect.height || getComputedStyle(popup).visibility === "hidden") return;
+        widths.add(rect.width);
+        heights.add(rect.height);
+        requestAnimationFrame(sample);
+      };
+      sample();
+      return () => ({ width, widths: [...widths], steps: heights.size });
+    });
+    await page.keyboard.press("Escape");
+    await expect(list).toHaveCount(0);
+    const result = await measure.evaluate((read) => read());
+    expect(result.widths).toEqual([result.width]);
+    expect(result.steps).toBeGreaterThan(1);
+    await measure.dispose();
+    await trigger.click();
+    await expect(list.locator(".ant-cascader-menu")).toHaveCount(1);
+    await healthy();
+  });
+}

@@ -418,6 +418,9 @@ export const mount: Mount = (root, context) =>
     function paintPopup(mount = true) {
       if (menus) {
         const p = sp();
+        // Closing resets the active path. Keep the visible columns in place
+        // while BaseSelect plays the exit transition.
+        if (mount && !c.panel && !p.open && !menus.closest("[data-antgo-select-closed]")) return;
         if (resumedPath && (c.panel || p.open)) {
           const path = resumedPath,
             names = fillFieldNames(p.fieldNames),
@@ -506,6 +509,9 @@ export const mount: Mount = (root, context) =>
       const input = renderInput(),
         key = signature(input);
       if (prepared === key || requested === key) return;
+      // A renderer response replaces the popup. Publish the closed state once
+      // the exiting surface is hidden, even when the server replies immediately.
+      if (!c.panel && !input.open && menus && !menus.closest("[data-antgo-select-closed]")) return;
       context.events.afterCommit(() => {
         const valid = () => !disposed && signature(renderInput()) === key;
         if (!valid() || requested === key) return;
@@ -644,7 +650,10 @@ export const mount: Mount = (root, context) =>
           if (result.stopPropagation) event.stopPropagation();
         },
         preparePopup,
-        paintPopup: () => paintPopup(),
+        paintPopup: (_content, popup) => {
+          paintPopup();
+          if (popup.hasAttribute("data-antgo-select-closed")) request();
+        },
         destroyPopup: releasePopup,
       });
     } else {

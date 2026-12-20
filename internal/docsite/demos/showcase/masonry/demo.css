@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+  #masonry-dynamic[data-layout-ready] {
+    overflow: clip;
+    transition: height var(--ant-motion-duration-slow) var(--ant-motion-ease-out);
+  }
+}
+
+.masonry-demo-responsive-grid { min-height: var(--height-xs); }
+@media (min-width: 576px) {
+  .masonry-demo-responsive-grid { min-height: var(--height-sm); }
+}
+@media (min-width: 768px) {
+  .masonry-demo-responsive-grid { min-height: var(--height-md); }
+}
+@media (min-width: 992px) {
+  .masonry-demo-responsive-grid { min-height: var(--height-lg); }
+}
+
+/* Reserve the four-column gallery's aspect ratio before Masonry measures the images. */
+#masonry-demo-image .demo-stage { container-type: inline-size; }
+#masonry-demo-image .ant-masonry { min-height: 80cqi; }

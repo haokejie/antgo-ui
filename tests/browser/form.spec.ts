@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Page } from "../../tools/web/testing";
 import { expect, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 async function open(page: Page) {
   await page.goto("/components/form?fixtures=1");
@@ -302,4 +303,70 @@ test("literal dot and prototype-named Form fields cannot bypass required validat
   await expect(page.locator('[data-antgo-message-key][role="alert"]')).toHaveText(
     "路径字段校验通过",
   );
+});
+
+test("Showcase Form animates validation height without replacing unchanged alerts", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/form?example=form-demo-basic");
+  const form = page.locator("#form-basic");
+  const track = await form.evaluateHandle((node) => {
+    const sizes = new Set<number>();
+    function read() {
+      sizes.add(node.getBoundingClientRect().height);
+      frame = requestAnimationFrame(read);
+    }
+    let frame = requestAnimationFrame(read);
+    return { sizes, stop: () => cancelAnimationFrame(frame) };
+  });
+  await form.locator("button[type=submit]").click();
+  const alerts = form.getByRole("alert");
+  await expect(alerts).toHaveCount(2);
+  await expect.poll(() => track.evaluate(({ sizes }) => sizes.size)).toBeGreaterThan(2);
+  await track.evaluate(({ stop }) => stop());
+  await track.dispose();
+  const password = await alerts.last().locator("div").elementHandle();
+  await form.locator('input[type="text"]').first().fill("John");
+  await expect(alerts).toHaveCount(1);
+  expect(await password.evaluate((node) => node.isConnected)).toBe(true);
+  await password.dispose();
+  await healthy();
+});
+
+test("Showcase Form.List keeps the list height between the old and validated layouts", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/form?example=form-demo-dynamic-form-item");
+  const region = page.locator("#form-list-passengers-editor");
+  await region.getByRole("button", { name: "plus Add field", exact: true }).click();
+  const alert = region.getByRole("alert");
+  await expect(alert).toHaveText("At least 2 passengers");
+  await expect
+    .poll(() => region.evaluate((node) => node.getAnimations({ subtree: true }).length))
+    .toBe(0);
+  const samples = await region.evaluateHandle((node) => {
+    const heights: number[] = [];
+    let frame = 0;
+    function sample() {
+      heights.push(node.getBoundingClientRect().height);
+      frame = requestAnimationFrame(sample);
+    }
+    sample();
+    return () => {
+      cancelAnimationFrame(frame);
+      return heights;
+    };
+  });
+  await region.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(region.getByRole("textbox")).toHaveCount(0);
+  await expect(alert).toHaveText("At least 2 passengers");
+  await expect
+    .poll(() => region.evaluate((node) => node.getAnimations({ subtree: true }).length))
+    .toBe(0);
+  const heights = await samples.evaluate((stop) => stop());
+  expect(new Set(heights).size).toBeGreaterThan(2);
+  expect(Math.min(...heights)).toBe(heights.at(-1));
+  expect(Math.max(...heights)).toBe(heights[0]);
+  await samples.dispose();
+  await healthy();
 });

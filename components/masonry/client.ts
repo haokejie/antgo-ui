@@ -85,6 +85,7 @@ export const mount: Mount = (root, context) =>
     let heights: ItemHeight[] = [],
       lastLayout: ComputedValue | null = null,
       frame = 0,
+      awaitLayoutPaint = false,
       request = 0,
       requested = "",
       pending = false;
@@ -206,6 +207,13 @@ export const mount: Mount = (root, context) =>
       frame = requestAnimationFrame(() => {
         frame = 0;
         if (owner.signal.aborted) return;
+        if (awaitLayoutPaint) {
+          // A Region can finish mounting late in the current frame. Start the
+          // transition on a fresh clock after the restored layout is painted.
+          awaitLayoutPaint = false;
+          schedule();
+          return;
+        }
         const next: ItemHeight[] = keys.map((key, index) => {
           const record = records[index],
             row = rows.get(String(key));
@@ -339,7 +347,6 @@ export const mount: Mount = (root, context) =>
           !Number.isFinite(value[1])
         )
           throw Error("masonry: invalid item measurement");
-        if (!keys.includes(value[0])) continue;
         const tuple: ItemHeight = [value[0], value[1]];
         if (value[2] !== undefined) {
           if (value[2] !== null && (typeof value[2] !== "number" || !Number.isFinite(value[2])))
@@ -356,6 +363,8 @@ export const mount: Mount = (root, context) =>
       try {
         media.restore(raw.queries);
         shown = raw.shown;
+        // Removed rows still contribute to the starting positions of surviving
+        // cards. The next measurement includes only live rows.
         heights = next;
         lastLayout = raw.lastLayout === null ? null : computedValue(readComputed(raw.lastLayout));
         paint();
@@ -376,14 +385,12 @@ export const mount: Mount = (root, context) =>
         if (replaced) {
           const state = c.semantics.find((entry) => entry.key === point);
           if (!state) throw Error("masonry: missing restored profile");
-          transferItems(
-            root,
-            rows,
-            owner.signal,
-            prefix,
-            state.classNames.item ?? "",
-            scope().result.token.motion !== false,
-          );
+          const motion = scope().result.token.motion !== false;
+          awaitLayoutPaint =
+            motion &&
+            !c.rendererResponse &&
+            (keys.length !== heights.length || heights.some(([key], i) => keys[i] !== key));
+          transferItems(root, rows, owner.signal, prefix, state.classNames.item ?? "", motion);
         }
         if (c.rendererResponse && !c.fresh && frame) {
           cancelAnimationFrame(frame);

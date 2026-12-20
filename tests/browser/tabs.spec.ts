@@ -960,12 +960,57 @@ test("Showcase Tabs selects a new tab even after removing an inactive tab", asyn
 test("Showcase Tabs keeps edits and selection across size changes", async ({ page }) => {
   const healthy = await openComponent(page, "/components/tabs?example=tabs-demo-size");
   const sample = page.locator("#tabs-demo-size .demo-stage");
+  const line = sample.locator("#tabs-size-line");
+  const card = sample.locator("#tabs-size-card");
+  await line.getByRole("tab", { name: "Tab 2" }).click();
+  await card.getByRole("tab", { name: "Tab 3" }).click();
   const editable = sample.locator("[data-antgo-component=tabs]").last();
   await editable.locator("[data-antgo-tabs-add]:visible").click();
   await expect(editable.getByRole("tab", { selected: true })).toHaveText("New Tab");
   await sample.getByText("Large", { exact: true }).click();
+  await expect(line.getByRole("tab", { selected: true })).toHaveText("Tab 2");
+  await expect(card.getByRole("tab", { selected: true })).toHaveText("Tab 3");
   await expect(editable).toHaveClass(/ant-tabs-large/);
   await expect(editable.getByRole("tab")).toHaveCount(4);
   await expect(editable.getByRole("tab", { selected: true })).toHaveText("New Tab");
+  await healthy();
+});
+
+test("Showcase Tabs keeps the dropped position while the sorted panel is in flight", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/tabs?example=tabs-demo-custom-tab-bar-node",
+  );
+  const tabs = page.locator(".showcase-sort-tabs [role=tab]");
+  const start = await tabs.first().boundingBox();
+  const end = await tabs.nth(2).boundingBox();
+  if (!start || !end) throw Error("missing tabs");
+  let resume!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
+  const url = "**/actions/showcase/tabs-sort-example";
+  await page.route(url, async (route) => {
+    await pending;
+    await route.continue();
+  });
+  try {
+    const sent = page.waitForRequest(url);
+    await page.mouse.move(start.x + start.width / 2, start.y + 12);
+    await page.mouse.down();
+    await page.mouse.move(end.x + end.width / 2, end.y + 12, { steps: 8 });
+    await page.mouse.up();
+    await sent;
+    await expect(tabs.first()).toHaveText("Tab 1");
+    await expect
+      .poll(async () => Math.round((await tabs.first().boundingBox())?.x ?? -1))
+      .toBe(Math.round(end.x));
+  } finally {
+    resume();
+  }
+  await expect(tabs).toHaveText(["Tab 2", "Tab 3", "Tab 1"]);
+  await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
   await healthy();
 });

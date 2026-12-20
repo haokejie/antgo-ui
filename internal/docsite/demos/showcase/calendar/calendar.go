@@ -18,6 +18,7 @@ import (
 	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"net/http"
@@ -36,7 +37,7 @@ func custom(mux *http.ServeMux, app *antgo.App, p calendar.Props, renderer calen
 
 // Demo: basic
 func Basic() templ.Component {
-	return calendar.New(calendar.Props{})
+	return calendar.New(calendar.Props{RenderMode: rendering.Server})
 }
 
 // Demo: notice-calendar
@@ -94,7 +95,7 @@ func EventRange(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 	if err != nil {
 		return nil, err
 	}
-	p := calendar.Props{DefaultValue: start}
+	p := calendar.Props{RenderMode: rendering.Server, DefaultValue: start}
 	for _, event := range []struct {
 		start, end   int
 		title, color string
@@ -157,7 +158,7 @@ func mini(child templ.Component) templ.Component {
 
 // Demo: card
 func Card() templ.Component {
-	return mini(calendar.New(calendar.Props{Fullscreen: option.Some(false)}))
+	return mini(calendar.New(calendar.Props{RenderMode: rendering.Server, Fullscreen: option.Some(false)}))
 }
 
 // Demo: select
@@ -175,7 +176,7 @@ func Select() templ.Component {
 	dash := expr.Literal("-")
 	text := expr.Call("concat", part("year", 4), dash, part("month", 2), dash, part("day", 2))
 	return antgo.Group(alert.New(alert.Props{Title: content.View(antgo.Group(antgo.Text("You selected date: "), antgo.TextBind(state.Bind(label))))}),
-		calendar.New(calendar.Props{DefaultValue: start, OnSelect: event.Do[calendar.Select](state.Update(label, text))}))
+		calendar.New(calendar.Props{RenderMode: rendering.Server, DefaultValue: start, OnSelect: event.Do[calendar.Select](state.Update(label, text))}))
 }
 
 // Demo: lunar
@@ -204,8 +205,8 @@ func Lunar(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 // Demo: week
 func Week() templ.Component {
 	return stack(
-		calendar.New(calendar.Props{ShowWeek: true}),
-		calendar.New(calendar.Props{ShowWeek: true, Fullscreen: option.Some(false)}),
+		calendar.New(calendar.Props{RenderMode: rendering.Server, ShowWeek: true}),
+		calendar.New(calendar.Props{RenderMode: rendering.Server, ShowWeek: true, Fullscreen: option.Some(false)}),
 	)
 }
 
@@ -264,6 +265,7 @@ func StyleClass() templ.Component {
 	}
 	return stack(
 		calendar.New(calendar.Props{
+			RenderMode: rendering.Server,
 			Fullscreen: option.Some(false),
 			Styles: semantic.Styles{"root": {
 				"border-radius":    "8px",
@@ -273,7 +275,7 @@ func StyleClass() templ.Component {
 				"background-color": "var(--ant-color-primary-bg)",
 			}},
 		}),
-		calendar.New(calendar.Props{ResolveSemantic: resolve}),
+		calendar.New(calendar.Props{RenderMode: rendering.Server, ResolveSemantic: resolve}),
 	)
 }
 

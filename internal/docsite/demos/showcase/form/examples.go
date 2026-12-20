@@ -118,7 +118,7 @@ func memberList(mux *http.ServeMux, app *antgo.App, id string, people []person, 
 						input.New(input.Props{Placeholder: name + " Name", Style: width("135px")}),
 					)
 				}
-				rows = append(rows, element.New("div", element.Props{Class: "showcase-member", Attrs: templ.Attributes{"data-member-index": strconv.Itoa(f.Index)}},
+				rows = append(rows, element.New("div", element.Props{Class: "showcase-member", Attrs: templ.Attributes{"data-member-index": strconv.Itoa(f.Index), "data-member-key": f.Key}},
 					flex.New(
 						flex.Props{Gap: "small", Align: "baseline", Wrap: true},
 						antgo.Group(handles...),

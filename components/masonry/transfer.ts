@@ -51,6 +51,7 @@ function departure(source: HTMLElement, owner: string, index: number): Leaving {
       !original ||
       !(
         original.hasAttribute("data-antgo-semantic-owner") ||
+        original.hasAttribute("data-antgo-semantic-part") ||
         original.hasAttribute("data-antgo-masonry-surface")
       )
     )
@@ -59,6 +60,8 @@ function departure(source: HTMLElement, owner: string, index: number): Leaving {
     const before = getComputedStyle(original);
     const properties = [
       "box-sizing",
+      "position",
+      "inset",
       "width",
       "height",
       "margin",

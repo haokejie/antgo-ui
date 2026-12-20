@@ -214,8 +214,8 @@ func editable(mux *http.ServeMux, app *antgo.App, id string, custom, drag bool) 
 		if withSizes {
 			p.Size = size
 			return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "large"},
-				tabs.New(tabs.Props{Type: "line", Items: panes(3), Size: size}),
-				tabs.New(tabs.Props{Type: "card", Items: panes(3), Size: size}),
+				tabs.New(tabs.Props{ID: "tabs-size-line", Type: "line", Items: panes(3), Size: size}),
+				tabs.New(tabs.Props{ID: "tabs-size-card", Type: "card", Items: panes(3), Size: size}),
 				tabs.New(p))
 		}
 		return tabs.New(p)

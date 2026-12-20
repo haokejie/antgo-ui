@@ -34,11 +34,22 @@ for (const example of document.querySelectorAll(".showcase-tabs")) {
     update();
   }, true);
   if (!example.querySelector(".showcase-sort-tabs")) continue;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let pending;
+  example.addEventListener("click", (event) => {
+    if (pending?.isConnected) event.stopPropagation();
+  }, true);
   example.addEventListener("pointerdown", (event) => {
     const tab = event.target.closest("[data-antgo-tabs-tab]");
-    if (!tab || !event.isPrimary || event.button !== 0) return;
+    if (!tab || !event.isPrimary || event.button !== 0 || pending?.isConnected) return;
     const tabs = [...example.querySelectorAll("[data-antgo-tabs-tab]")];
     const from = tabs.indexOf(tab);
+    const ink = example.querySelector("[data-antgo-tabs-ink]");
+    const selected = tabs.findIndex(node => node.querySelector('[role=tab][aria-selected=true]'));
+    const offset = (node, shift, animate) => {
+      node.style.transition = animate && !reduced.matches ? "translate 180ms ease" : "none";
+      node.style.translate = shift + "px 0";
+    };
     const boxes = tabs.map((node) => node.getBoundingClientRect());
     const centers = boxes.map((box) => box.left + box.width / 2);
     let to = from;
@@ -60,8 +71,8 @@ for (const example of document.querySelectorAll(".showcase-tabs")) {
         if (index === from) shift = dx;
         else if (index > from && index <= to) shift = boxes[index - 1].left - boxes[index].left;
         else if (index < from && index >= to) shift = boxes[index + 1].left - boxes[index].left;
-        node.style.transition = index === from ? "none" : "transform 180ms ease";
-        node.style.transform = "translateX(" + shift + "px)";
+        offset(node, shift, index !== from);
+        if (index === selected) offset(ink, shift, index !== from);
       });
     };
     const finish = (end) => {
@@ -70,14 +81,36 @@ for (const example of document.querySelectorAll(".showcase-tabs")) {
       document.removeEventListener("pointerup", finish);
       document.removeEventListener("pointercancel", finish);
       if (!moving) return;
-      for (const node of tabs) {
-        node.style.removeProperty("transition");
-        node.style.removeProperty("transform");
-      }
-      if (end.type === "pointerup" && from !== to) {
-        ids.splice(to, 0, ...ids.splice(from, 1));
-        update();
-      }
+      const clear = () => {
+        for (const node of [...tabs, ink]) {
+          node.style.removeProperty("transition");
+          node.style.removeProperty("translate");
+        }
+      };
+      if (end.type !== "pointerup" || from === to) return clear();
+
+      // 保持松手后的顺序，直到新面板替换旧面板。请求失败时恢复原布局。
+      pending = tab;
+      const shift = boxes[to].left - boxes[from].left;
+      offset(tab, shift, true);
+      if (from === selected) offset(ink, shift, true);
+      ids.splice(to, 0, ...ids.splice(from, 1));
+      const done = () => {
+        observer.disconnect();
+        document.removeEventListener("antgo:error", rollback);
+        pending = undefined;
+      };
+      const rollback = () => {
+        ids.splice(from, 0, ...ids.splice(to, 1));
+        clear();
+        done();
+      };
+      const observer = new MutationObserver(() => {
+        if (!tab.isConnected) done();
+      });
+      observer.observe(example.querySelector("[data-antgo-region]"), { childList: true });
+      document.addEventListener("antgo:error", rollback);
+      update();
     };
     document.addEventListener("pointermove", move);
     document.addEventListener("pointerup", finish);

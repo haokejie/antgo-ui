@@ -42,8 +42,18 @@ func loadShowcases(mux *http.ServeMux, app *antgo.App) (map[string]*showcase, er
 	if err != nil {
 		return nil, err
 	}
+	// Serve the shared sorting behavior with the page's script so the code
+	// shown in the example assets is the same code that runs in the browser.
+	sortable, err := content.ReadFile("static/docs/sortable.js")
+	if err != nil {
+		return nil, err
+	}
 	result := map[string]*showcase{}
 	for _, p := range pages {
+		switch p.Slug {
+		case "list", "listy", "table", "tag", "form", "upload":
+			p.JS = string(sortable) + p.JS
+		}
 		page := &showcase{Page: p}
 		route := "/components/" + p.Slug
 		result[route] = page

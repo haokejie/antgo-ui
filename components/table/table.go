@@ -243,12 +243,16 @@ func (d *declaration[T]) component(renderer *rendererState[T]) templ.Component {
 		if scroll == nil {
 			scroll = defaults.Scroll
 		}
+		var viewportY []byte
 		if scroll != nil {
 			value, e := configuration.EncodeTableScroll(scroll)
 			if e != nil {
 				return e
 			}
 			wire["scroll"] = value
+			if browser && d.count > 0 {
+				viewportY = value.Y
+			}
 		}
 		sticky, err := encodeSticky(p.Sticky)
 		if err != nil {
@@ -588,6 +592,7 @@ func (d *declaration[T]) component(renderer *rendererState[T]) templ.Component {
 			p.Attrs["data-antgo-token-consumer"] = "Table"
 		}
 		nativeCSS := geometryCSS(id, initial.SerializedLayout) + summaryGeometryCSS(id, summary.Native) + presentationCSS(id, initial.Presentation)
+		nativeCSS += initialViewportCSS(id, viewportY, d.count, &initial.Plan)
 		if customExpansion {
 			anchor := "[id=\"" + semanticstyles.Quote(id) + "\"] [data-antgo-table-custom-expand]"
 			if e = scope.RegisterStyle(semanticstyles.ID(id+"-expansion"), id, anchor+"::before,"+anchor+"::after{display:none}"); e != nil {

@@ -123,8 +123,18 @@ export const mount: Mount = (root, context) =>
       if (!value) throw Error("slider: missing semantic state");
       return value;
     };
-    const initial = layout(root.id, options, state.values(), semantic(), disabled());
-    const style = prepareSemanticStyle(root.id, initial.styles, initial.parts, {
+    // Browser mode emits just the root style. Claim that exact stylesheet
+    // before the first paint supplies tracks, marks and handles.
+    const initial = () => {
+      if (root.dataset.antgoRenderMode !== "browser")
+        return layout(root.id, options, state.values(), semantic(), disabled());
+      const shell = c.semantics.find((s) => s.key === root.dataset.antgoSemanticState);
+      if (!shell) throw Error("slider: missing initial semantic state");
+      const styles = shell.styles.filter((style) => style.part === "root");
+      return { styles: [{ key: shell.key, classNames: {}, styles }], parts: ["root"] };
+    };
+    const plan = initial();
+    const style = prepareSemanticStyle(root.id, plan.styles, plan.parts, {
       ownedParts: true,
       ownerWeight: 8,
     }).own(root);

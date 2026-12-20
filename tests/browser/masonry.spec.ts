@@ -4,6 +4,7 @@ import path from "node:path";
 import type { ComputedValue } from "../../internal/browser/generated/protocol";
 import { readComputed } from "../../internal/browser/shared/computed";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 import { masonryNativeFactory } from "./fixtures/masonry-native";
 
 type Profile = "layout" | "responsive" | "renderer" | "motion";
@@ -860,4 +861,92 @@ test("Masonry preserves a leaving key across a second removal and cancels ghosts
     page.locator('style[data-antgo-component-style*="masonry-motion:motion"]'),
   ).toHaveCount(0);
   await healthyPage(page, run);
+});
+
+test("Masonry dynamic demo keeps the columns and transitions only changed cards", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 979, height: 854 });
+  const healthy = await openComponent(page, "/components/masonry");
+  const demo = page.locator("#masonry-demo-dynamic");
+  const list = demo.locator("#masonry-dynamic");
+  const card = (id: number) =>
+    list.locator(`[data-antgo-masonry-item]:has(button[data-number="${id}"])`);
+  await expect(list.locator("[data-antgo-masonry-item]")).toHaveCount(15);
+  await demo.scrollIntoViewIfNeeded();
+  await expect(list.locator(".ant-masonry-item-fade")).toHaveCount(0);
+
+  const sample = await demo.evaluateHandle((host) => {
+    const events: string[] = [];
+    const list = () => {
+      const root = host.querySelector("#masonry-dynamic");
+      if (!root) throw Error("missing dynamic list");
+      return root;
+    };
+    const read = () => {
+      const root = list();
+      const box = root.getBoundingClientRect();
+      const items = Object.fromEntries(
+        [...root.querySelectorAll<HTMLButtonElement>("button[data-number]")].map((button) => {
+          const rect = button.getBoundingClientRect();
+          return [button.dataset.number, { x: rect.x - box.x, y: rect.y - box.y }];
+        }),
+      );
+      return { height: box.height, items };
+    };
+    const start = read();
+    let minHeight = start.height;
+    let leaving: ReturnType<typeof read>["items"][string] | undefined;
+    // A clock snapshot can reattach an effect and dispatch transitionrun twice
+    // for the same CSSTransition. Count the actual transitions in painted frames.
+    const seen = new WeakSet<Animation>();
+    const observe = () => {
+      const root = list();
+      minHeight = Math.min(minHeight, root.getBoundingClientRect().height);
+      for (const motion of root.getAnimations({ subtree: true })) {
+        if (!(motion instanceof CSSTransition) || seen.has(motion)) continue;
+        seen.add(motion);
+        const node = (motion.effect as KeyframeEffect).target;
+        if (node === root && motion.transitionProperty === "height") events.push("height");
+        if (!node?.matches(".ant-masonry-item")) continue;
+        const id = node.querySelector<HTMLButtonElement>("button")?.dataset.number;
+        events.push(`${id}:${motion.transitionProperty}`);
+        if (node.hasAttribute("data-antgo-masonry-leave")) leaving = read().items["9"];
+      }
+      frame = requestAnimationFrame(observe);
+    };
+    let frame = requestAnimationFrame(observe);
+    return {
+      start,
+      events,
+      read,
+      stop() {
+        cancelAnimationFrame(frame);
+        return { minHeight, leaving };
+      },
+    };
+  });
+  await card(9).getByRole("button").click();
+  await expect(list.locator("[data-antgo-masonry-item]")).toHaveCount(14);
+  await expect(list.locator("[data-antgo-masonry-leave]")).toHaveCount(0);
+  await expect.poll(() => sample.evaluate(({ events }) => events)).toContain("12:top");
+  await expect
+    .poll(() => sample.evaluate(({ read }) => read().items["12"]))
+    .toEqual(await sample.evaluate(({ start }) => start.items["9"]));
+  const { start, removed } = await sample.evaluate(({ start, read }) => ({
+    start,
+    removed: read(),
+  }));
+  const { "9": previous, ...remaining } = start.items;
+  expect(removed.items).toEqual({ ...remaining, "12": previous });
+  await demo.getByRole("button", { name: "Add Item" }).click();
+  await expect(card(16)).toBeVisible();
+  await expect.poll(() => sample.evaluate(({ events }) => events)).toContain("16:opacity");
+  await expect(list.locator(".ant-masonry-item-fade")).toHaveCount(0);
+  const result = await sample.evaluate(({ events, stop }) => ({ events, ...stop() }));
+  expect(result.leaving).toEqual(start.items["9"]);
+  expect(result.minHeight).toBe(start.height);
+  expect(result.events.sort()).toEqual(["12:top", "16:opacity", "9:opacity", "height"]);
+  await sample.dispose();
+  await healthy();
 });

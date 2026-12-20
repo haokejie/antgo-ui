@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/element"
+	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/icons"
 	"github.com/haokejie/antgo-ui/option"
@@ -311,14 +312,16 @@ func DragSorting(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		items = append(items, file(i, fmt.Sprintf("image%d.png", i), upload.Done))
 	}
 	items = append(items, file(5, "image.png", upload.Error))
-	return picker(
-		upload.Props{
-			Action:          receiver(mux, "reorder"),
-			Class:           "showcase-upload-sort",
-			DefaultFileList: option.Some(items),
-			Multiple:        option.Some(true),
-		},
-		"Click to Upload",
+	// 用新顺序中的下标重排本地文件列表，保留每个文件的上传进度。
+	files := state.New("upload-sort-files", items)
+	order := expr.Call("split", expr.Get(expr.Values(), expr.Literal("value")), expr.Literal(","))
+	reorder := state.Update(files, expr.Call("map", order, expr.Get(expr.Previous(), expr.Item())))
+	return antgo.Group(
+		input.New(input.Props{ID: "upload-sort-order", Style: semantic.Style{"display": "none"}, OnChange: event.Do[input.Change](reorder)}),
+		picker(upload.Props{
+			Action: receiver(mux, "reorder"), Class: "showcase-upload-sort",
+			Bind: state.Bind(files), Multiple: option.Some(true),
+		}, "Click to Upload"),
 	), nil
 }
 

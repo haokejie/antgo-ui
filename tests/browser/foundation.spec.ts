@@ -922,3 +922,137 @@ test("rendering guide distinguishes the initial HTML from local Table pagination
     await server.close();
   }
 });
+
+for (const [slug, examples] of Object.entries({
+  list: ["drag-sorting", "drag-sorting-handler", "grid-drag-sorting", "grid-drag-sorting-handler"],
+  listy: ["drag-sorting"],
+  table: ["drag-sorting", "drag-sorting-handler", "drag-column-sorting"],
+  tag: ["draggable"],
+  upload: ["drag-sorting"],
+  form: ["dynamic-form-items-drag-sorting"],
+})) {
+  test(`Showcase ${slug} sorts with moving rows and preserves the dropped item`, async ({
+    page,
+  }) => {
+    const healthy = await openComponent(page, `/components/${slug}`);
+    for (const example of examples) {
+      const stage = page.locator(`#${slug}-demo-${example} .demo-stage`);
+      await stage.scrollIntoViewIfNeeded();
+      const handles = stage.locator('[draggable="true"]');
+      const target = slug === "form" ? 1 : 2;
+      const original = await handles.first().elementHandle();
+      const motion = await stage.evaluateHandle((root) => {
+        const moving = new Set<Element>();
+        const watch = () => {
+          for (const animation of root.getAnimations({ subtree: true })) {
+            const effect = animation.effect;
+            if (
+              effect instanceof KeyframeEffect &&
+              effect.target &&
+              effect.getKeyframes().some((frame) => frame.translate)
+            ) {
+              moving.add(effect.target);
+            }
+          }
+          frame = requestAnimationFrame(watch);
+        };
+        let frame = requestAnimationFrame(watch);
+        return { moving, stop: () => cancelAnimationFrame(frame) };
+      });
+      await handles.first().dragTo(handles.nth(target), {
+        sourcePosition: { x: 6, y: 9 },
+        targetPosition: { x: 6, y: 9 },
+      });
+      await expect
+        .poll(() => motion.evaluate(({ moving }) => moving.size))
+        .toBeGreaterThanOrEqual(2);
+      await motion.evaluate(({ stop }) => stop());
+      await motion.dispose();
+      if (slug === "form") {
+        await expect(
+          stage.locator(".showcase-member").last().getByRole("textbox").first(),
+        ).toHaveValue("John");
+      } else {
+        expect(await handles.nth(target).evaluate((item, old) => item === old, original)).toBe(
+          true,
+        );
+      }
+      await original.dispose();
+      if (slug === "upload") {
+        await stage.locator("[data-antgo-upload-input]").setInputFiles({
+          name: "test.txt",
+          mimeType: "text/plain",
+          buffer: Buffer.from("test"),
+        });
+        await expect(stage.locator("[data-antgo-upload-uid]")).toHaveCount(6);
+        await expect(stage.locator("[data-antgo-upload-uid]").nth(target)).toContainText(
+          "image1.png",
+        );
+      }
+    }
+    await healthy();
+  });
+}
+
+test("Showcase sorting respects reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const healthy = await openComponent(page, "/components/tag?example=tag-demo-draggable");
+  const tags = page.locator(".tag-demo-sortable");
+  const first = await tags.first().textContent();
+  await tags.first().dragTo(tags.last());
+  await expect(tags.last()).toHaveText(first ?? "");
+  expect(
+    await tags
+      .last()
+      .evaluate((el) =>
+        el
+          .getAnimations()
+          .some(
+            (a) =>
+              a.effect instanceof KeyframeEffect &&
+              a.effect.getKeyframes().some((k) => k.translate),
+          ),
+      ),
+  ).toBe(false);
+  await healthy();
+});
+
+test("Showcase initial layout reserves space for browser controls on narrow screens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 854 });
+  for (const [slug, example] of [
+    ["calendar", "basic"],
+    ["list", "responsive"],
+    ["steps", "simple"],
+    ["slider", "vertical"],
+    ["table", "fixed-header"],
+  ]) {
+    const runtime = /\/runtime-[^/]+\.js$/;
+    let resume!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    await page.route(runtime, async (route) => {
+      await gate;
+      await route.continue();
+    });
+    const ready = page.goto(`/components/${slug}?csp=strict`, { waitUntil: "commit" });
+    const stage = page.locator(`#${slug}-demo-${example} .demo-stage`);
+    let before: number;
+    try {
+      expect((await ready)?.status()).toBe(200);
+      await page.locator("footer").last().waitFor({ state: "attached" });
+      await expect(stage).toBeVisible();
+      await expect(page.locator("html")).not.toHaveAttribute("data-antgo-ready", "true");
+      before = await stage.evaluate((el) => Math.round(el.getBoundingClientRect().height));
+    } finally {
+      resume();
+    }
+    await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+    await page.unroute(runtime);
+    expect(await stage.evaluate((el) => Math.round(el.getBoundingClientRect().height)), slug).toBe(
+      before,
+    );
+  }
+});

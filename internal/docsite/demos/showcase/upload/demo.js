@@ -146,20 +146,4 @@
   }
   enable()
   new MutationObserver(enable).observe(list, {childList:true})
-  let dragged
-  list.addEventListener("dragstart", event => {
-    dragged = event.target.closest(item)
-    if (dragged) event.dataTransfer.setData("text/plain", dragged.dataset.antgoUploadUid)
-  })
-  list.addEventListener("dragover", event => {if (dragged) event.preventDefault()})
-  list.addEventListener("dragend", () => {dragged = null})
-  list.addEventListener("drop", event => {
-    const row = event.target.closest(item)
-    if (!dragged || !row || row === dragged) return
-    event.preventDefault()
-    event.stopPropagation()
-    if (dragged.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) row.after(dragged)
-    else row.before(dragged)
-    dragged = null
-  })
 })()

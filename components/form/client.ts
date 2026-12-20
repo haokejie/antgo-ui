@@ -639,7 +639,29 @@ export const mount: Mount = (root, context) => {
       },
     });
     owner.cleanup(parentStatus.dispose);
+    const feedbackMotion = new WeakMap<HTMLElement, Animation>();
+    let painted = false;
     const paint = () => {
+      // Apply every validation result together. Measure only changed feedback,
+      // so validating a large form does not force a layout for each field.
+      const changes: { box: HTMLElement; apply: () => void }[] = [];
+      const feedback = (node: HTMLElement, children: HTMLElement[], hidden: boolean) => {
+        if (
+          node.hidden === hidden &&
+          node.children.length === children.length &&
+          children.every((child, i) => child.isEqualNode(node.children.item(i)))
+        )
+          return;
+        const box = node.hasAttribute("data-antgo-form-list-errors") ? node : node.parentElement;
+        if (!box) throw Error("form: missing feedback container");
+        changes.push({
+          box,
+          apply() {
+            node.replaceChildren(...children);
+            node.hidden = hidden;
+          },
+        });
+      };
       styles.update();
       parentStatus.publish();
       publishQuery();
@@ -735,15 +757,16 @@ export const mount: Mount = (root, context) => {
                 ...bucket.errors.map((text) => ({ text, status: "error" })),
                 ...bucket.warnings.map((text) => ({ text, status: "warning" })),
               ];
-        errors.replaceChildren(
-          ...messages.map((message) => {
+        feedback(
+          errors,
+          messages.map((message) => {
             const node = document.createElement("div");
             paintHelpItem(node, message.status);
             node.textContent = message.text;
             return node;
           }),
+          hide || !messages.some((message) => message.text !== ""),
         );
-        errors.hidden = hide || !messages.some((message) => message.text !== "");
       }
       for (const field of fields) {
         const own = state(field);
@@ -786,16 +809,50 @@ export const mount: Mount = (root, context) => {
             ...status.warnings.map((text) => ({ text, status: "warning" })),
           ];
         node.dataset.antgoStatus = statusType(status) ?? "";
-        node.replaceChildren(
-          ...messages.map((message) => {
+        feedback(
+          node,
+          messages.map((message) => {
             const child = document.createElement("div");
             child.className = `${prefix}-item-explain-${message.status}`;
             child.textContent = message.text;
             return child;
           }),
+          messages.length === 0,
         );
-        node.hidden = messages.length === 0;
       }
+      const animate =
+        painted &&
+        changes.length > 0 &&
+        root.isConnected &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      painted = true;
+      const token = animate
+        ? context.themes.graph.require(root.dataset.antgoTheme ?? "").result.token
+        : undefined;
+      const time = token?.motionDurationMid;
+      const duration =
+        token?.motion !== false && typeof time === "string" && time.endsWith("s")
+          ? Number.parseFloat(time) * (time.endsWith("ms") ? 1 : 1000)
+          : 0;
+      const before = duration > 0 ? changes.map(({ box }) => box.offsetHeight) : [];
+      for (const { box, apply } of changes) {
+        feedbackMotion.get(box)?.cancel();
+        apply();
+      }
+      if (!before.length) return;
+      const after = changes.map(({ box }) => box.offsetHeight);
+      changes.forEach(({ box }, i) => {
+        if (before[i] === after[i] || box.hidden) return;
+        // Keep aria-invalid and live-region text current even on dismissal.
+        const motion = box.animate(
+          [
+            { height: `${before[i]}px`, overflow: "hidden" },
+            { height: `${after[i]}px`, overflow: "hidden" },
+          ],
+          { duration, easing: "ease-in-out" },
+        );
+        feedbackMotion.set(box, motion);
+      });
     };
     const messages = () => {
       const theme = context.themes.graph.require(root.dataset.antgoTheme ?? "");
