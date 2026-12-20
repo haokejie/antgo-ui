@@ -1,4 +1,5 @@
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { failThemePatch, styles } from "./fixtures/theme-patch";
 
 type Diagnostic = { type: "warn" | "error"; args: unknown[] };
 type Capture = { diagnostics: Diagnostic[]; changes: string[][] };
@@ -68,15 +69,6 @@ async function theme(page: Page, scope: string, mode: string) {
   const before = await changes(page, scope);
   await page.locator(`#${scope}-${mode}`).click();
   await expect.poll(() => changes(page, scope)).toBeGreaterThan(before);
-}
-async function styles(page: Page) {
-  return page.locator("head style").evaluateAll((nodes) =>
-    nodes.map((node) => ({
-      id: node.id,
-      text: node.textContent,
-      rules: Array.from((node as HTMLStyleElement).sheet?.cssRules ?? [], (rule) => rule.cssText),
-    })),
-  );
 }
 async function runtime(page: Page, id: string, action: "mount" | "destroy") {
   await page.evaluate(
@@ -393,20 +385,7 @@ test("failed theme stylesheet publication restores colors and leaves retry diagn
 }) => {
   const errors = await open(page, "primary");
   const before = await styles(page);
-  await page.evaluate(() => {
-    const original = CSSStyleDeclaration.prototype.setProperty;
-    CSSStyleDeclaration.prototype.setProperty = function (name, value, priority) {
-      original.call(this, name, value, priority);
-      const owner = this.parentRule?.parentStyleSheet?.ownerNode;
-      if (
-        owner instanceof HTMLStyleElement &&
-        owner.id === "antgo-theme-style-token-warning-scope"
-      ) {
-        CSSStyleDeclaration.prototype.setProperty = original;
-        throw Error("token warning theme style fault");
-      }
-    };
-  });
+  await failThemePatch(page, "token-warning-scope", "token warning theme style fault");
   await page.locator("#token-warning-scope-legacy").click();
   await expect.poll(() => errors.join(" ")).toContain("token warning theme style fault");
   expect(await diagnostics(page)).toEqual([]);

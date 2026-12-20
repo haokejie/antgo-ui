@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { syncLayoutHost } from "./fixtures/audit-host";
 
 type Profile =
   | "basic"
@@ -16,18 +17,10 @@ type Profile =
   | "auto-name"
   | "region-cr"
   | "region-ff";
-type Environment = {
-  x: number;
-  y: number;
-  width: number;
-  lang: string;
-  css: Record<string, string>;
-};
 type AuditWindow = Window & {
   segmentedOracle: {
     events: unknown[];
-    mount(profile: Profile, environment: Environment): void;
-    host(environment: Environment): void;
+    mount(profile: Profile): void;
     refresh(): void;
     theme(): void;
   };
@@ -61,8 +54,7 @@ function View({profile}){
  return h(ConfigProvider,provider,child,profile.startsWith('region-')?h(Input,{id:id+'-mirror',value:model,readOnly:true,style:{width:'92px'}}):null);
 }
 let root;
-function host(environment){const holder=document.getElementById('holder');document.documentElement.lang=environment.lang;Object.assign(holder.style,environment.css,{position:'absolute',left:environment.x+'px',top:environment.y+'px',width:environment.width+'px'});}
-globalThis.segmentedOracle={events,host,mount(profile,environment){host(environment);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},refresh(){flushSync(()=>setVersion('refresh'));},theme(){flushSync(()=>setTheme(true));}};
+globalThis.segmentedOracle={events,mount(profile){root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},refresh(){flushSync(()=>setVersion('refresh'));},theme(){flushSync(()=>setTheme(true));}};
 `;
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
@@ -141,41 +133,16 @@ async function open(page: Page, profile: Profile) {
   await expect(page.locator(`#${rootID(profile)}`)).toBeVisible();
   return { errors, sent };
 }
-async function environment(page: Page, profile: Profile): Promise<Environment> {
-  return page.locator(`#${rootID(profile)}`).evaluate((root) => {
-    if (!root.parentElement) throw Error("missing actual Segmented host");
-    const style = getComputedStyle(root.parentElement),
-      names = new Set([
-        "font-family",
-        "font-size",
-        "font-weight",
-        "line-height",
-        "color",
-        "direction",
-        "letter-spacing",
-        "text-align",
-      ]),
-      rect = root.getBoundingClientRect();
-    for (const name of style) if (name.startsWith("--")) names.add(name);
-    return {
-      x: rect.x,
-      y: rect.y,
-      width: rect.width,
-      lang: document.documentElement.lang,
-      css: Object.fromEntries([...names].map((name) => [name, style.getPropertyValue(name)])),
-    };
-  });
-}
 async function native(page: Page, profile: Profile) {
   const oracle = await page.context().newPage();
   await oracle.setContent(
     `<!doctype html><html><head><meta charset="utf-8"></head><body><button id="segmented-${profile}-before" style="position:fixed;bottom:16px;right:16px;z-index:10" type="button">before</button><div id="holder"></div><button id="segmented-${profile}-after" style="position:fixed;bottom:16px;left:16px;z-index:10" type="button">after</button></body></html>`,
   );
   await oracle.addScriptTag({ content: await nativeBundle() });
+  await syncLayoutHost(page, oracle, rootID(profile), "absolute");
   await oracle.evaluate(
-    ({ profile, environment }) =>
-      (window as unknown as AuditWindow).segmentedOracle.mount(profile, environment),
-    { profile, environment: await environment(page, profile) },
+    (profile) => (window as unknown as AuditWindow).segmentedOracle.mount(profile),
+    profile,
   );
   return oracle;
 }
@@ -292,10 +259,7 @@ async function compare(
   sent: Business,
   fullCSS = false,
 ) {
-  await oracle.evaluate(
-    (environment) => (window as unknown as AuditWindow).segmentedOracle.host(environment),
-    await environment(page, profile),
-  );
+  await syncLayoutHost(page, oracle, rootID(profile), "absolute");
   await Promise.all([settle(page), settle(oracle)]);
   await expect.poll(() => sent.pending.size).toBe(0);
   const actual = await state(page, profile),

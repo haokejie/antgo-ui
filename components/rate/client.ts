@@ -220,18 +220,21 @@ export const mount: Mount = (root, context) =>
       renderer &&
       JSON.stringify([readScalar(renderer.display), renderer.focused, renderer.disabled]);
     let requested: string | undefined;
+    let press: AbortController | undefined;
     let ticket = 0;
     const refreshCharacters = () => {
       if (!renderer || owner.signal.aborted) return;
       const key = signature();
-      if (key === requested) return;
-      const sequence = ++ticket;
-      if (key === rendered) {
-        if (requested !== undefined) context.events.cancel(root, "rate.render");
+      if (press || key === rendered) {
+        if (requested === undefined) return;
+        ++ticket;
+        context.events.cancel(root, "rate.render");
         requested = undefined;
         root.removeAttribute("aria-busy");
         return;
       }
+      if (key === requested) return;
+      const sequence = ++ticket;
       requested = key;
       root.setAttribute("aria-busy", "true");
       const current = () => !owner.signal.aborted && sequence === ticket && signature() === key;
@@ -469,6 +472,33 @@ export const mount: Mount = (root, context) =>
         }),
       owner.signal,
     );
+    if (renderer) {
+      // A character response replaces the whole rating. Keep the pressed node
+      // connected through click, including when pointerdown also moves focus.
+      const resume = latestFrame(refreshCharacters, owner.signal, "effect");
+      root.addEventListener(
+        "pointerdown",
+        (event) => {
+          if (!event.isPrimary || event.button !== 0 || disabled()) return;
+          press?.abort();
+          press = new AbortController();
+          const { signal } = press;
+          const release = (end: PointerEvent | FocusEvent) => {
+            if ("pointerId" in end && end.pointerId !== event.pointerId) return;
+            press?.abort();
+            press = undefined;
+            resume.schedule(undefined);
+          };
+          const doc = root.ownerDocument;
+          doc.addEventListener("pointerup", release, { signal, capture: true });
+          doc.addEventListener("pointercancel", release, { signal, capture: true });
+          doc.defaultView?.addEventListener("blur", release, { signal });
+          refreshCharacters();
+        },
+        { signal: owner.signal, capture: true },
+      );
+      owner.cleanup(() => press?.abort());
+    }
     root.addEventListener("mousedown", motion.flush, { capture: true, signal: owner.signal });
     for (const [index, radio] of radios.entries()) {
       radio.addEventListener("mousemove", (event) => motion.schedule({ index, event }), {

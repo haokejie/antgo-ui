@@ -140,7 +140,9 @@ function nativeProps(profile){
  const options=profile.emptyOptions?[]:names.map((value,index)=>({value,label:labels[index]}));
  if(profile.styled)Object.assign(options[0],{className:'select85-option',style:{color:'rgb(120, 32, 90)','font-weight':'600',visibility:'visible'}});
  if(profile.emptyStyle)options[0].style={};
- return {id:'select85-'+profile.name,options,defaultValue:profile.initialEmpty?undefined:profile.multiple?names:'a',mode:profile.multiple?'multiple':undefined,allowClear:true,style:{width:'320px',maxWidth:'100%'},...node(profile.props||{}),...(profile.name.startsWith('suffix-dynamic')?{suffix:dynamicSuffix}:{})};
+ return {id:'select85-'+profile.name,options,defaultValue:profile.initialEmpty?undefined:profile.multiple?names:'a',mode:profile.multiple?'multiple':undefined,allowClear:true,style:{width:'320px',maxWidth:'100%'},...node(profile.props||{}),
+   // AntGo renders the stock SVG when the remove slot is null.
+   ...(profile.props?.removeIcon===null?{removeIcon:h(CloseOutlined)}:{}),...(profile.name.startsWith('suffix-dynamic')?{suffix:dynamicSuffix}:{})};
 }
 function view(profile){return h(ConfigProvider,{locale:zhCN,select:profile.name==='suffix-provider'?{suffix:dynamicSuffix}:undefined,theme:{hashed:false,cssVar:{prefix:'ant',key:'select85-native'}}},h(Select,nativeProps(profile)));}
 `;
@@ -159,14 +161,14 @@ function nativeBundle() {
       resolveDir: path.resolve(__dirname, "../../tools/web"),
       loader: "js",
       contents: `
-import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {Select,Checkbox,ConfigProvider} from 'antd';import zhCN from 'antd/locale/zh_CN';
+import {CloseOutlined} from '@ant-design/icons';import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {Select,Checkbox,ConfigProvider} from 'antd';import zhCN from 'antd/locale/zh_CN';
 ${factory}
 let root,currentProfile;
 function host(env){
  const holder=document.getElementById('holder');
  const box=()=>{const r=holder.getBoundingClientRect();return[r.x+scrollX,r.y+scrollY,r.width,r.height];};
  const before=box();
- document.documentElement.lang=env.lang;document.body.style.minHeight=env.documentHeight+'px';Object.assign(holder.style,env.css,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});scrollTo(env.scrollX,env.scrollY);
+ document.documentElement.lang=env.lang;document.body.style.minHeight=env.documentHeight+'px';holder.style.cssText='';for(const [key,value] of Object.entries(env.css))holder.style.setProperty(key,value);Object.assign(holder.style,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});scrollTo(env.scrollX,env.scrollY);
  const after=box();
  // Only the oracle host is moved by this harness. Notify native rc-trigger of
  // that external geometry change; the real Go page receives no resize signal.
@@ -345,6 +347,7 @@ async function environment(page: Page, profile: Profile): Promise<Environment> {
       "flex-direction",
       "column-gap",
       "row-gap",
+      ...[...css].filter((name) => name.startsWith("--") && !name.startsWith("--ant-")),
     ];
     return {
       x: rect.x + scrollX,
@@ -556,13 +559,22 @@ function nativeSSR(profile: Profile): string {
   const locale = require("antd/locale/zh_CN");
   const element = new Function(
     "React",
+    "CloseOutlined",
     "Select",
     "Checkbox",
     "ConfigProvider",
     "zhCN",
     "profile",
     `${factory};return view(profile);`,
-  )(React, Select, Checkbox, ConfigProvider, locale.default ?? locale, profile);
+  )(
+    React,
+    require("@ant-design/icons").CloseOutlined,
+    Select,
+    Checkbox,
+    ConfigProvider,
+    locale.default ?? locale,
+    profile,
+  );
   const html = require("react-dom/server").renderToString(element);
   // A real Node HTTP response encodes its UTF-16 string as UTF-8. This retains
   // the SSR scalar boundary independently of the later DOM's UTF-16 text nodes.

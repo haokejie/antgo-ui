@@ -5,7 +5,7 @@ import { after, before, test } from "node:test";
 const require = createRequire(new URL("../../tools/web/package.json", import.meta.url));
 const { build } = require("esbuild");
 let controls;
-const names = ["HTMLElement", "HTMLTemplateElement"],
+const names = ["HTMLElement", "HTMLTemplateElement", "Document", "DocumentFragment"],
   saved = new Map(names.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
 
 class Element extends EventTarget {
@@ -22,6 +22,9 @@ class Element extends EventTarget {
   }
   contains(node) {
     return this === node || this.children.some((child) => child.contains(node));
+  }
+  getRootNode() {
+    return this.parentNode?.getRootNode() ?? this;
   }
   querySelector(selector) {
     return this.querySelectorAll(selector)[0];
@@ -40,7 +43,12 @@ class Element extends EventTarget {
 }
 class Template extends Element {}
 before(async () => {
-  Object.assign(globalThis, { HTMLElement: Element, HTMLTemplateElement: Template });
+  Object.assign(globalThis, {
+    HTMLElement: Element,
+    HTMLTemplateElement: Template,
+    Document: class {},
+    DocumentFragment: class {},
+  });
   const result = await build({
     stdin: {
       contents: `export * from "./controls.ts"; export { Models } from "../../internal/browser/runtime/models.ts";`,

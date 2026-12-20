@@ -398,6 +398,48 @@ test("Rate Go renderer tracks half-star hover, clears stale requests and retains
   expect(errors).toEqual([]);
 });
 
+test("Rate retains the pressed star until release and resumes rendering after a drag outside", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/queries/rate/character")) requests.push(request.url());
+  });
+  await page.goto("/components/rate?csp=strict&fixtures=1");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const rating = page.locator("#rate-live");
+  const fourth = rating.getByRole("radio").nth(3);
+  const score = rating.locator("[data-score]").first();
+  await fourth.hover({ position: { x: 5, y: 8 } });
+  await expect(score).toHaveAttribute("data-score", "3.5");
+  await expect(rating).not.toHaveAttribute("aria-busy", "true");
+  const before = requests.length;
+  const star = await fourth.elementHandle();
+  await page.mouse.down();
+  try {
+    await expect(fourth).toBeFocused();
+    await expect(rating).not.toHaveAttribute("aria-busy", "true");
+    expect(await fourth.evaluate((node, old) => node === old, star)).toBe(true);
+    expect(requests).toHaveLength(before);
+  } finally {
+    await page.mouse.up();
+  }
+  await page.mouse.move(1, 1);
+  await expect(score).toHaveAttribute("data-focused", "true");
+  await expect(score).toHaveAttribute("data-score", "3.5");
+
+  await rating
+    .getByRole("radio")
+    .nth(1)
+    .hover({ position: { x: 5, y: 8 } });
+  await expect(score).toHaveAttribute("data-score", "1.5");
+  await page.mouse.down();
+  await page.mouse.move(1, 1);
+  await page.mouse.up();
+  await expect(score).toHaveAttribute("data-score", "3.5");
+  await expect(rating).not.toHaveAttribute("aria-busy", "true");
+});
+
 test("returning to the displayed Rate value discards a delayed character response", async ({
   page,
 }) => {

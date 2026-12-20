@@ -8,7 +8,10 @@ templ template(v view, panel templ.Component) {
     @portalTemplate(v,panel)
    }
   </template>
- </span>
+ </span>@initialOverlay(v,panel)
+}
+
+templ initialOverlay(v view,panel templ.Component) {
  if v.Preview {
   <div data-antgo-initial-overlay={v.ID} data-antgo-initial-style={v.InitialStyle} data-antgo-initial-kind="modal" data-antgo-theme={v.Theme} class={v.CSSVar,v.Hash}>
    if v.Mask {

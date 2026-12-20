@@ -1,10 +1,12 @@
 (() => {
   const root = document.getElementById("grid-playground");
   if (!root) return;
-  const controls = root.querySelectorAll('[role="slider"]');
+  const controls = root.querySelectorAll('[data-antgo-component="slider"]');
   const row = root.querySelector(".grid-playground-row");
   function paint() {
-    const [x, y, count] = Array.from(controls, slider => Number(slider.getAttribute("aria-valuenow")));
+    const handles = root.querySelectorAll('[role="slider"]');
+    if (handles.length !== 3) return;
+    const [x, y, count] = Array.from(handles, handle => Number(handle.getAttribute("aria-valuenow")));
     row.style.setProperty("--demo-gutter-x", x + "px");
     row.style.setProperty("--demo-gutter-y", y + "px");
     row.style.setProperty("--demo-column-width", 100 / count + "%");
@@ -14,6 +16,6 @@
     root.querySelector("code").textContent = "Gutter: [" + x + ", " + y + "] · Span: " + 24 / count;
   }
   const watch = new MutationObserver(paint);
-  for (const slider of controls) watch.observe(slider, { attributeFilter: ["aria-valuenow"] });
+  for (const slider of controls) watch.observe(slider, { childList: true, subtree: true, attributeFilter: ["aria-valuenow"] });
   paint();
 })();

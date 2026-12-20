@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { syncLayoutHost } from "./fixtures/audit-host";
 
 type Profile =
   | "basic"
@@ -14,17 +15,9 @@ type Profile =
   | "semantic"
   | "region-cr"
   | "region-ff";
-type Environment = {
-  x: number;
-  y: number;
-  width: number;
-  lang: string;
-  css: Record<string, string>;
-};
 type OracleWindow = Window & {
   descriptionsOracle: {
-    mount(profile: Profile, environment: Environment): void;
-    host(environment: Environment): void;
+    mount(profile: Profile): void;
     refresh(): void;
     changeXL(): void;
     layouts(keys: string[]): unknown;
@@ -53,9 +46,8 @@ function View({profile,version,screenXL}){
  latestProps=p;return h(ConfigProvider,provider,h(Descriptions,p));
 }
 let current,root;
-function host(environment){const holder=document.getElementById('holder');document.documentElement.lang=environment.lang;Object.assign(holder.style,environment.css,{position:'absolute',left:environment.x+'px',top:environment.y+'px',width:environment.width+'px'});}
 function layouts(keys){return keys.map(key=>{const order=['xs','sm','md','lg','xl','xxl','xxxl'],screens={};if(key!=='ssr'&&key!=='none'){const point=key.endsWith('-xs')?key.slice(0,-3):key,index=order.indexOf(point);if(index<0||point==='xs'&&key!=='xs')throw Error('unknown native responsive point '+key);order.forEach((name,i)=>screens[name]=name==='xs'?key==='xs'||key.endsWith('-xs'):i<=index);}let captured;function Probe(){const items=useItems(screens,latestProps.items),column=typeof latestProps.column==='number'?latestProps.column:matchScreen(screens,latestProps.column)??matchScreen(screens,defaultColumns)??3;const rows=useRow(column,items);captured={key,column,rows:rows.map(row=>({items:row.map(item=>({index:latestProps.items.findIndex(source=>source.key===item.key),span:item.span===undefined?1:item.span}))}))};return null;}renderToStaticMarkup(h(Probe));return captured;});}
-globalThis.descriptionsOracle={host,layouts,changeXL(){flushSync(()=>root.render(h(View,{profile:current,version:'initial',screenXL:1500})));},mount(profile,environment){current=profile;host(environment);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile,version:'initial'})));},refresh(){flushSync(()=>root.render(h(View,{profile:current,version:'refresh'})));}};
+globalThis.descriptionsOracle={layouts,changeXL(){flushSync(()=>root.render(h(View,{profile:current,version:'initial',screenXL:1500})));},mount(profile){current=profile;root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile,version:'initial'})));},refresh(){flushSync(()=>root.render(h(View,{profile:current,version:'refresh'})));}};
 `;
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
@@ -107,42 +99,16 @@ async function open(page: Page, profile: Profile) {
   await expect(page.locator(`#${id(profile)}`)).toBeVisible();
   return health;
 }
-async function environment(page: Page, profile: Profile): Promise<Environment> {
-  return page.locator(`#${id(profile)}`).evaluate((root) => {
-    const parent = root.parentElement;
-    if (!parent) throw Error("missing actual Descriptions host");
-    const style = getComputedStyle(parent),
-      names = new Set([
-        "font-family",
-        "font-size",
-        "font-weight",
-        "line-height",
-        "color",
-        "direction",
-        "letter-spacing",
-        "text-align",
-      ]);
-    for (const name of style) if (name.startsWith("--")) names.add(name);
-    const rect = root.getBoundingClientRect();
-    return {
-      x: rect.x,
-      y: rect.y,
-      width: rect.width,
-      lang: document.documentElement.lang,
-      css: Object.fromEntries([...names].map((name) => [name, style.getPropertyValue(name)])),
-    };
-  });
-}
 async function native(page: Page, profile: Profile) {
   const oracle = await page.context().newPage();
   await oracle.setContent(
     '<!doctype html><html><head><meta charset="utf-8"></head><body><div id="holder"></div></body></html>',
   );
   await oracle.addScriptTag({ content: await nativeBundle() });
+  await syncLayoutHost(page, oracle, id(profile), "absolute");
   await oracle.evaluate(
-    ({ profile, environment }) =>
-      (window as unknown as OracleWindow).descriptionsOracle.mount(profile, environment),
-    { profile, environment: await environment(page, profile) },
+    (profile) => (window as unknown as OracleWindow).descriptionsOracle.mount(profile),
+    profile,
   );
   return oracle;
 }
@@ -255,10 +221,7 @@ async function cssView(page: Page, profile: Profile) {
   });
 }
 async function compare(page: Page, oracle: Page, profile: Profile, fullCSS = false) {
-  await oracle.evaluate(
-    (environment) => (window as unknown as OracleWindow).descriptionsOracle.host(environment),
-    await environment(page, profile),
-  );
+  await syncLayoutHost(page, oracle, id(profile), "absolute");
   await Promise.all([settle(page), settle(oracle)]);
   const actual = await view(page, profile),
     expected = await view(oracle, profile);

@@ -401,7 +401,7 @@ async function pauseCarouselClock(page: Page) {
   await page.clock.install({ time: epoch });
   await page.clock.pauseAt(new Date(epoch.getTime() + 1000));
 }
-async function settleInitialSlide(page: Page, oracle: Page | undefined, id: string) {
+async function observeListSize(page: Page, oracle: Page | undefined, id: string) {
   const sides = oracle ? [page, oracle] : [page];
   // One Clock belongs to this BrowserContext; the native page shares it.
   // ResizeObserver runs on real layout frames even while the clock is
@@ -419,6 +419,10 @@ async function settleInitialSlide(page: Page, oracle: Page | undefined, id: stri
             observer.observe(node);
           }),
       );
+  return sides;
+}
+async function settleInitialSlide(page: Page, oracle: Page | undefined, id: string) {
+  const sides = await observeListSize(page, oracle, id);
   await page.clock.runFor(0);
   // React schedules the completion timer in its setState callback.
   for (const side of sides)
@@ -473,16 +477,25 @@ test("Carousel @smoke actual arrows, dots, Ref queue and keyboard callbacks", as
 });
 
 test("Carousel finite fade/adaptive height, vertical dots and horizontal RTL", async ({ page }) => {
+  await pauseCarouselClock(page);
   const run = await open(page, "directions"),
     oracle = await native(page, "directions");
   try {
+    await settleInitialSlide(page, oracle, "cr-vertical");
+    // The 50 ms adaptive-height resize can cancel the 120 ms slide callback.
+    // Deliver both ResizeObservers before advancing the shared clock.
+    const advance = async (id: string) => {
+      await next(page, oracle, id);
+      await observeListSize(page, oracle, id);
+      await page.clock.runFor(200);
+    };
     for (const side of [page, oracle]) {
       await expect(root(side, "cr-fade").locator(".slick-prev")).toHaveClass(/slick-disabled/);
       await expect(root(side, "cr-vertical")).toHaveClass(/ant-carousel-vertical/);
       await expect(root(side, "cr-vertical")).not.toHaveClass(/ant-carousel-rtl/);
       await expect(root(side, "cr-rtl")).toHaveClass(/ant-carousel-rtl/);
     }
-    await next(page, oracle, "cr-fade");
+    await advance("cr-fade");
     await index(page, oracle, "cr-fade", "1");
     for (const side of [page, oracle])
       await expect
@@ -492,13 +505,13 @@ test("Carousel finite fade/adaptive height, vertical dots and horizontal RTL", a
             .evaluate((node) => node.getBoundingClientRect().height),
         )
         .toBe(170);
-    await next(page, oracle, "cr-fade");
+    await advance("cr-fade");
     await index(page, oracle, "cr-fade", "2");
     for (const side of [page, oracle])
       await expect(root(side, "cr-fade").locator(".slick-next")).toHaveClass(/slick-disabled/);
-    await next(page, oracle, "cr-vertical");
+    await advance("cr-vertical");
     await index(page, oracle, "cr-vertical", "1");
-    await next(page, oracle, "cr-rtl");
+    await advance("cr-rtl");
     await matching(page, oracle, "cr-rtl");
     await healthy(page, oracle, run);
     const view = await presentation(

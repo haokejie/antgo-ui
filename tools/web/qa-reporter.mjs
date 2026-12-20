@@ -124,7 +124,7 @@ export default class AcceptanceReporter {
       })}\n`,
     );
   }
-  onTestEnd(test) {
+  onTestEnd(test, result) {
     const record = testRecord(test, this.root);
     this.latest.set(record.id, record);
     appendFileSync(
@@ -136,6 +136,10 @@ export default class AcceptanceReporter {
         errorDetails: test.results.flatMap((item) => item.errors),
       })}\n`,
     );
+    // Playwright retains results until the engine exits. Completed assertion
+    // steps can hold entire CSS snapshots. Only failures need their step tree
+    // for diagnostics. Attachments, traces and the journal stay intact.
+    if (record.status === "passed") result.steps.length = 0;
   }
   onError(error) {
     const message = error.message ?? String(error);

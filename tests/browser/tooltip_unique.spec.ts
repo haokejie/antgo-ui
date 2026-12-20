@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { expect, type Page, test } from "../../tools/web/testing";
+import { build, expect, type Page, test } from "../../tools/web/testing";
 
 const root = (page: Page, id: string) => page.locator(`#${id}`);
 const popup = (page: Page, id: string) => root(page, `${id}-popup`);
@@ -57,6 +57,67 @@ async function remount(page: Page, id: string) {
   }, id);
 }
 
+// The independent recording predates the upgrade. Replay the queued title
+// against the installed version without rewriting the capture's provenance.
+async function queuedTitle(page: Page) {
+  const oracle = await page.context().newPage();
+  try {
+    const bundle = await build({
+      stdin: {
+        resolveDir: path.resolve(__dirname, "../../tools/web"),
+        contents: `
+          import {createElement as h} from "react";
+          import {createRoot} from "react-dom/client";
+          import {flushSync} from "react-dom";
+          import {ConfigProvider, Tooltip, version} from "antd";
+          if(version !== "6.7.4") throw Error("Unexpected antd version: "+version);
+          const root = createRoot(document.getElementById("mount"));
+          window.paint = (a,b,title) => flushSync(() => root.render(
+            h(ConfigProvider,{tooltip:{unique:true}},
+              h(Tooltip,{open:a,title:"Owner A"},h("button",null,"A")),
+              h(Tooltip,{open:b,title},h("button",null,"B")))));
+          window.paint(false,false,"Owner B");
+          window.paint(true,false,"Owner B");
+        `,
+      },
+      bundle: true,
+      write: false,
+      define: { "process.env.NODE_ENV": '"production"' },
+    });
+    const code = bundle.outputFiles[0]?.text;
+    if (!code) throw Error("Missing native Tooltip bundle");
+    await oracle.setContent(
+      `<!doctype html><style>.ant-tooltip-unique-controlled{animation-play-state:paused!important}</style><div id="mount"></div>`,
+    );
+    await oracle.addScriptTag({ content: code });
+    const panel = oracle.locator(".ant-tooltip-unique-controlled");
+    await expect(panel).toHaveText("Owner A");
+    await expect(panel).toHaveCSS("animation-name", /antZoomBigIn/);
+    for (const title of ["Owner B", "Updated B during pending"]) {
+      await oracle.evaluate(async (title) => {
+        const app = window as unknown as { paint(a: boolean, b: boolean, title: string): void };
+        app.paint(true, true, title);
+        await new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        );
+      }, title);
+      await expect(panel).toHaveText("Owner A");
+    }
+    await panel.evaluate((node) =>
+      node.dispatchEvent(
+        new AnimationEvent("animationend", {
+          animationName: getComputedStyle(node).animationName,
+          bubbles: true,
+        }),
+      ),
+    );
+    await expect(panel).toHaveText("Owner B");
+    return await panel.textContent();
+  } finally {
+    await oracle.close();
+  }
+}
+
 test("pending Unique options preserve the independently captured request-time title", async ({
   page,
 }) => {
@@ -66,8 +127,9 @@ test("pending Unique options preserve the independently captured request-time ti
   const vector = native.supplemental.cases.find(
     (v: { id: string }) => v.id === "pending-options-retains-request-time-title",
   );
-  expect(native.upstream.antdVersion).toBe("6.7.4");
-  expect(vector.states.at(-1).roleText).toBe("Owner B");
+  expect(native.upstream.antdVersion).toBe("6.6.7");
+  expect(native.upstream.pinnedCommit).toBe("dc3a92dcf2fd4d707418c2288901ecc86f26f647");
+  expect(vector.states.at(-1).roleText).toBe(await queuedTitle(page));
   const errors = await open(page);
   await holdMotion(page);
   await root(page, "tooltip-queued-title-editor").fill("Owner B");
@@ -316,6 +378,10 @@ test("late public mount failure restores external trigger attributes and exact s
     if (!script || !controller) throw Error("missing late mount owner");
     const runtime = await import(script.src);
     await runtime.destroy(controller);
+    // Reusing the existing class skips classList.add and the intended rollback path.
+    const key = controller.dataset.antgoCssVar;
+    if (!key) throw Error("missing Tooltip scope");
+    controller.classList.remove(key);
   });
   await root(page, "tooltip-queue-show-b").click();
   const before = await page.evaluate(() => ({

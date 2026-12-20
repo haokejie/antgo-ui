@@ -3,10 +3,10 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { scrollDelay } from "../../internal/pickertime/native_gen.mjs";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { type AuditHost, readAuditHost } from "./fixtures/audit-host";
 import { alignAuditViewport } from "./fixtures/component-audit";
 import { settlePickerPresentation, waitForPickerPopup } from "./fixtures/datepicker-audit";
 import { fieldPresentation, removeOpenPicker } from "./fixtures/field-presentation";
-import { inheritedLineHeights } from "./fixtures/line-height";
 import { timepickerNativeFactory } from "./fixtures/timepicker-native";
 
 test.use({ timezoneId: "UTC", hasTouch: true });
@@ -18,17 +18,7 @@ type AuditWindow = Window & {
   timepickerOracle: {
     events: Entry[];
     release(action: "refresh" | "remove"): void;
-    mount(
-      profile: Profile,
-      env: {
-        bodyCSS: Record<string, string>;
-        lang: string;
-        documentHeight: number;
-        x: number;
-        y: number;
-        width: number;
-      },
-    ): void;
+    mount(profile: Profile, env: AuditHost): void;
   };
 };
 type HTTPEntry = {
@@ -155,54 +145,7 @@ async function open(page: Page, profile: Profile) {
 async function native(page: Page, profile: Profile) {
   const run = runs.get(page);
   if (!run) throw Error("missing TimePicker audit lifecycle");
-  const env = await page.evaluate(() => {
-    const style = getComputedStyle(document.body),
-      names = [
-        "font-family",
-        "font-size",
-        "font-weight",
-        "font-style",
-        "line-height",
-        "letter-spacing",
-        "color",
-        "direction",
-        "text-align",
-        "margin-top",
-        "margin-right",
-        "margin-bottom",
-        "margin-left",
-      ];
-    const bodyCSS = Object.fromEntries(names.map((name) => [name, style.getPropertyValue(name)]));
-    const host = document.querySelector("#timepicker-audit-host");
-    if (!host) throw Error("missing actual TimePicker host");
-    const rect = host.getBoundingClientRect();
-    const inherited = getComputedStyle(host);
-    const css = Object.fromEntries(
-      [
-        "font-family",
-        "font-size",
-        "font-weight",
-        "font-style",
-        "line-height",
-        "letter-spacing",
-        "color",
-        "direction",
-        "text-align",
-      ].map((name) => [name, inherited.getPropertyValue(name)]),
-    );
-    return {
-      bodyCSS,
-      css,
-      lang: document.documentElement.lang,
-      documentHeight: document.documentElement.scrollHeight,
-      x: rect.x,
-      y: rect.y,
-      width: rect.width,
-    };
-  });
-  const heights = await inheritedLineHeights(page, "#timepicker-audit-host");
-  env.bodyCSS["line-height"] = heights.body;
-  env.css["line-height"] = heights.host;
+  const env = await readAuditHost(page, "#timepicker-audit-host");
   const oracle = await page.context().newPage();
   run.oracle = oracle;
   const viewport = page.viewportSize();
@@ -609,10 +552,22 @@ test("TimePicker @smoke empty clock, input formats, composition, Now, clear and 
     for (const side of [page, oracle]) await settled(side);
     await alignAuditViewport(page, oracle, "#timepicker-audit-host");
     await healthy(page, oracle, run);
+    await settlePickerPresentation(page, oracle);
     const view = await presentation(page, oracle, id, "basic-final");
     expect(view.actual, "TimePicker complete input and three native time columns").toEqual(
       view.expected,
     );
+    // Aligning the viewport can put the confirmation button under the pointer.
+    // Compare its hover color explicitly once both transitions have finished.
+    const [actual, expected] = await Promise.all(
+      [page, oracle].map(async (side) => {
+        const ok = popup(side, id).locator("button.ant-picker-ok");
+        await ok.hover();
+        await settled(side);
+        return ok.evaluate((node) => getComputedStyle(node).backgroundColor);
+      }),
+    );
+    expect(actual).toBe(expected);
   } finally {
     await closeOracle(oracle, run);
   }

@@ -91,7 +91,7 @@ function extract(
   assert.equal(variables.length, 1);
   assert.ok(variables[0][2].startsWith(`.${key}.${prefix}{`));
   const normalize = (source) => {
-    let result = hash ? source.replaceAll(`:where(.${hash})`, "__HASH__") : source;
+    let result = source;
     for (const name of ["item-size-actual", "item-spacing-actual"])
       result = result.replaceAll(
         `--${rootPrefix}-pagination-${name}`,
@@ -116,7 +116,8 @@ function extract(
       !result.includes("@keyframes"),
       "Pagination itself uses transitions, not animation keyframes",
     );
-    return result;
+    // A hash marker introduced earlier would be captured as part of -simple.
+    return hash ? result.replaceAll(`:where(.${hash})`, "__HASH__") : result;
   };
   return { main: normalize(css), bordered: bordered.length ? normalize(bordered[0][2]) : "" };
 }

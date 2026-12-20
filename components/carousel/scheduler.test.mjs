@@ -9,7 +9,16 @@ const require = createRequire(new URL("../../tools/web/package.json", import.met
   React = require("react"),
   { InnerSlider } = require("@ant-design/react-slick/lib/inner-slider"),
   defaults = require("@ant-design/react-slick/lib/default-props").default;
-const names = ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "window", "Element"],
+const names = [
+    "setTimeout",
+    "clearTimeout",
+    "setInterval",
+    "clearInterval",
+    "window",
+    "Element",
+    "requestAnimationFrame",
+    "cancelAnimationFrame",
+  ],
   saved = new Map(names.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]));
 let scheduler;
 function clock() {
@@ -52,6 +61,11 @@ function extract(file, name) {
   let found;
   function visit(node) {
     if (ts.isFunctionDeclaration(node) && node.name?.text === name) found = node.getText(file);
+    if (
+      ts.isVariableStatement(node) &&
+      node.declarationList.declarations.some((d) => d.name.getText(file) === name)
+    )
+      found = node.getText(file);
     ts.forEachChild(node, visit);
   }
   visit(file);
@@ -75,6 +89,10 @@ before(async () => {
       "measure",
       "gesture",
       "start",
+      "swipe",
+      "measured",
+      "notifications",
+      "motion",
       "move",
       "end",
       "unlock",
@@ -86,6 +104,7 @@ before(async () => {
       contents: `
         import {initial, layout, responsiveConfig, settings, slideChildren, slideCount, spec} from "./logic";
         import {followCarousel} from "./control";
+        import {latestFrame} from "../../internal/browser/shared/frame";
         import {slideHandler, changeSlide, autoplay, pause, play, initializedState, getOnDemandLazySlides,
           getTrackCSS, getTrackLeft, swipeStart, swipeMove, swipeEnd} from "./native_gen.mjs";
         import {isRecord} from "../../internal/browser/shared/schema";
@@ -101,7 +120,8 @@ before(async () => {
           let p = settings(c), state = initial(c), nextTask = 0, notifyReInit = false, clickable = true, bodyScrollStop;
           const metrics = () => ({listWidth: 300, trackWidth: (count + 2) * 300, firstSlideHeight: 100, slides: []});
           Object.assign(state, initializedState({...spec(c, state)}, metrics()));
-          const tasks = new Map(), events = [], owner = {signal: {aborted: false}};
+          const tasks = new Map(), events = [], owner = new AbortController();
+          const context = {report(error) { throw error; }};
           const paint = () => {}, run = fn => fn(), current = () => spec(c, state);
           const emit = (name, binding, data) => {
             if (binding) events.push({name, data, time: clock.time()});
@@ -256,10 +276,13 @@ test("First RTL mount measurement uses props without the SSR currentSlide", () =
   assert.deepEqual(core.events[0].data, { current: 2, next: 2 });
 });
 test("Actual mouse swipe adapters provide the current slideIndex for finite displacement", () => {
-  const core = scheduler.create(clock(), { draggable: true }),
+  const tick = clock(),
+    core = scheduler.create(tick, { draggable: true }),
     errors = [],
     previous = console.error;
   console.error = (...args) => errors.push(args);
+  globalThis.requestAnimationFrame = (callback) => tick.setTimeout(callback, 16);
+  globalThis.cancelAnimationFrame = tick.clearTimeout;
   try {
     const event = (type, x) => ({
       type,
@@ -269,7 +292,13 @@ test("Actual mouse swipe adapters provide the current slideIndex for finite disp
       preventDefault() {},
     });
     core.start(event("mousedown", 250));
+    const initial = core.state.trackStyle;
+    core.move(event("mousemove", 180));
     core.move(event("mousemove", 50));
+    assert.equal(core.state.trackStyle, initial);
+    tick.tick(16);
+    assert.notDeepEqual(core.state.trackStyle, initial);
+    assert.ok(Number.isFinite(core.state.swipeLeft));
     assert.doesNotMatch(JSON.stringify(core.state.trackStyle), /NaN/);
     core.end(event("mouseup", 50));
     assert.equal(core.state.currentSlide, 1);

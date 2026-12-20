@@ -23,12 +23,47 @@ import {
   scopeConflicts,
   supplementList,
 } from "./qa-plan.mjs";
-import { recoverReport } from "./qa-reporter.mjs";
+import AcceptanceReporter, { recoverReport } from "./qa-reporter.mjs";
 
 const exec = promisify(execFile);
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dir, "../..");
 const catalog = await inventory(root);
+
+test("acceptance releases passed step data but preserves failure diagnostics and attachments", async (t) => {
+  const out = await mkdtemp(path.join(os.tmpdir(), "antgo-steps-"));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  const output = path.join(out, "results.json");
+  const reporter = new AcceptanceReporter({ output });
+  const cases = ["passed", "failed"].map((status) => ({
+    id: status,
+    location: { file: path.join(out, "sample.spec.ts") },
+    parent: { project: () => ({ name: "chromium" }) },
+    titlePath: () => ["", "chromium", "sample.spec.ts", status],
+    outcome: () => (status === "passed" ? "expected" : "unexpected"),
+    tags: [],
+    annotations: [],
+    results: [],
+  }));
+  reporter.onBegin({ rootDir: out }, { allTests: () => cases });
+  for (const item of cases) {
+    const result = {
+      status: item.id,
+      steps: [{ title: "compare styles" }],
+      attachments: [{ path: "styles.json" }],
+      errors: item.id === "failed" ? [{ message: "style mismatch" }] : [],
+      duration: 1,
+    };
+    item.results.push(result);
+    reporter.onTestEnd(item, result);
+    assert.equal(result.steps.length, item.id === "passed" ? 0 : 1);
+    assert.deepEqual(result.attachments, [{ path: "styles.json" }]);
+  }
+  await reporter.onEnd({ status: "failed" });
+  const report = await recoverReport(output);
+  assert.deepEqual(report.counts, { passed: 1, failed: 1 });
+  assert.deepEqual(report.tests[1].errors, ["style mismatch"]);
+});
 
 test("full scope discovers every existing spec, including shared and component files", () => {
   const full = makePlan(catalog, "full", []);

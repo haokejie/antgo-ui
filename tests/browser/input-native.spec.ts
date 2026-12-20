@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, type Page, test } from "../../tools/web/testing";
+import { type AffixCase, affixHTML, affixPresentation, changedAffix } from "./fixtures/input-affix";
 
 type Values = Record<string, string>;
 type Part = {
@@ -30,6 +31,7 @@ type Fixture = {
   cssObjects: Record<string, Values>;
   cases: {
     id: string;
+    input: AffixCase;
     referenceOnly: string | null;
     expected: { settledCSR: Capture; productionSSR: { html: string } };
   }[];
@@ -274,8 +276,11 @@ for (const c of mapped)
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
     await settle(page);
-    const actual = await capture(page, c.expected.settledCSR),
-      expected = c.expected.settledCSR;
+    const reference = changedAffix(c.input)
+      ? await affixPresentation(page, c.input, "semantics")
+      : c.expected;
+    const expected = reference.settledCSR;
+    const actual = await capture(page, expected);
     expect(actual.rootIsInput).toBe(expected.rootIsInput);
     expect(actual.parts).toHaveLength(expected.parts.length);
     const diffs: string[] = [];
@@ -316,7 +321,7 @@ for (const c of mapped)
         focused: false,
         focusVisible: false,
       };
-    }, c.expected.productionSSR.html);
+    }, reference.productionSSR.html);
     expect(expected.input.value).toBe(parsedInput.value);
     expect(expected.input.selectionStart).toBe(parsedInput.value.length);
     expect(expected.input.selectionEnd).toBe(parsedInput.value.length);
@@ -402,7 +407,11 @@ test.describe("Input independent SSR topology", () => {
             };
             return { actual: tree(root), expected: tree(native) };
           },
-          { html: c.expected.productionSSR.html },
+          {
+            html: changedAffix(c.input)
+              ? await affixHTML(page, { row: c.input, kind: "semantics" })
+              : c.expected.productionSSR.html,
+          },
         );
         expect(result.actual, c.id).toEqual(result.expected);
       }

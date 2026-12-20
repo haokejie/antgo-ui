@@ -73,7 +73,8 @@ function App({profile}){
  case 'provider-empty':body=h(ConfigProvider,{select:{}},h(Select,p));break;
  case 'provider-local':Object.assign(p,{showSearch:true,suffixIcon:'LOCAL',clearIcon:'LCLR',removeIcon:'LREMOVE',menuItemSelectedIcon:'LYES'});break;
  case 'provider-false':Object.assign(p,{showSearch:false,allowClear:false});break;
- case 'provider-null':Object.assign(p,{suffixIcon:null,clearIcon:null,loadingIcon:null,showSearch:{searchIcon:null},menuItemSelectedIcon:null,removeIcon:null});break;
+ // An empty clear slot uses AntGo's SVG fallback, overriding the provider icon.
+ case 'provider-null':Object.assign(p,{suffixIcon:null,clearIcon:h(CloseCircleFilled),loadingIcon:null,showSearch:{searchIcon:null},menuItemSelectedIcon:null,removeIcon:null});break;
  case 'provider-loading':p.loading=true;break;
  case 'provider-suffix-null':p.suffixIcon=null;p.showArrow=true;break;
  case 'provider-clear-object':p.allowClear={};break;
@@ -119,7 +120,7 @@ function nativeBundle() {
       resolveDir: path.resolve(__dirname, "../../tools/web"),
       loader: "js",
       contents: `
-import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {Select,Form,Space,ConfigProvider} from 'antd';import zhCN from 'antd/locale/zh_CN';import {NoCompactStyle} from 'antd/es/space/Compact';
+import {CloseCircleFilled} from '@ant-design/icons';import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {Select,Form,Space,ConfigProvider} from 'antd';import zhCN from 'antd/locale/zh_CN';import {NoCompactStyle} from 'antd/es/space/Compact';
 ${factory}
 let root,currentProfile;
 function host(env){const holder=document.getElementById('holder');const box=()=>{const r=holder.getBoundingClientRect();return[r.x+scrollX,r.y+scrollY,r.width,r.height]};const before=box();document.documentElement.lang=env.lang;document.body.style.minHeight=env.documentHeight+'px';for(const [name,value] of Object.entries(env.css))holder.style.setProperty(name,value);Object.assign(holder.style,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});scrollTo(env.scrollX,env.scrollY);if(root&&before.some((value,index)=>value!==box()[index]))dispatchEvent(new Event('resize'));}
@@ -799,6 +800,7 @@ test("Select integration SSR keeps Provider false/null/object distinctions and F
       await expect(page.locator("html")).not.toHaveAttribute("data-antgo-ready", "true");
       const element = new Function(
         "React",
+        "CloseCircleFilled",
         "Select",
         "Form",
         "Space",
@@ -809,6 +811,7 @@ test("Select integration SSR keeps Provider false/null/object distinctions and F
         `${factory};return view(profile);`,
       )(
         React,
+        require("@ant-design/icons").CloseCircleFilled,
         Select,
         Form,
         Space,

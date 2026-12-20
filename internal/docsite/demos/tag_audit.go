@@ -159,6 +159,7 @@ func auditIcon(name string) content.Node {
 func auditConfig(raw map[string]json.RawMessage, id string) config.Props {
 	p := config.Props{ID: id}
 	p.ComponentDisabled = auditBool(raw, "componentDisabled")
+	p.Variant = config.Variant(auditString(raw["variant"]))
 	p.Direction = config.Direction(auditString(raw["direction"]))
 	if v, ok := raw["tag"]; ok {
 		var fields map[string]json.RawMessage

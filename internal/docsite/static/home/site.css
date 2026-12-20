@@ -187,13 +187,12 @@ body:has(#directory[open]) { overflow: hidden; }
 @media (max-width: 820px) {
   :where(.home,.docsite) { --header: 60px; }
   .header-row { padding: 0 16px; gap: 12px; }
-  .tools { gap: 15px; padding-left: 0; }
+  .tools { gap: 15px; padding-left: 0; border-left: none; }
 }
 
 @media (max-width: 760px) {
   .header-row nav { display: none; }
   .tools .mobile-menu { display: flex; }
-  .tools { border: none; }
   .tools > * { min-width: 26px; min-height: 40px; }
   .header-row nav.expanded {
     display: flex;

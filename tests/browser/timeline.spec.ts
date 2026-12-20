@@ -3,19 +3,12 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { syncLayoutHost } from "./fixtures/audit-host";
 
 type Profile = "layout" | "variants" | "region";
-type Environment = {
-  x: number;
-  y: number;
-  width: number;
-  lang: string;
-  css: Record<string, string>;
-};
 type AuditWindow = Window & {
   timelineOracle: {
-    mount(profile: Profile, env: Environment): void;
-    host(env: Environment): void;
+    mount(profile: Profile): void;
     refresh(): void;
     theme(): void;
   };
@@ -55,8 +48,7 @@ function View({profile}){
  return h(ConfigProvider,provider,h('div',{style:layout},...body));
 }
 let root;
-function host(env){document.documentElement.lang=env.lang;Object.assign(document.getElementById('holder').style,env.css,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});}
-window.timelineOracle={host,mount(profile,env){host(env);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},refresh(){flushSync(()=>setUpdated(true));},theme(){flushSync(()=>setTheme(true));}};
+window.timelineOracle={mount(profile){root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},refresh(){flushSync(()=>setUpdated(true));},theme(){flushSync(()=>setTheme(true));}};
 `;
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
@@ -100,40 +92,16 @@ async function open(page: Page, profile: Profile) {
   await expect(page.locator(`#${roots[profile][0]}`)).toBeVisible();
   return errors;
 }
-async function environment(page: Page, id: string): Promise<Environment> {
-  return page.locator(`#${id}`).evaluate((root) => {
-    if (!root.parentElement) throw Error("missing Timeline parent");
-    const style = getComputedStyle(root.parentElement),
-      names = new Set([
-        "font-family",
-        "font-size",
-        "font-weight",
-        "line-height",
-        "color",
-        "direction",
-        "letter-spacing",
-        "text-align",
-      ]),
-      rect = root.getBoundingClientRect();
-    for (const name of style) if (name.startsWith("--")) names.add(name);
-    return {
-      x: rect.x,
-      y: rect.y,
-      width: rect.width,
-      lang: document.documentElement.lang,
-      css: Object.fromEntries([...names].map((name) => [name, style.getPropertyValue(name)])),
-    };
-  });
-}
 async function native(page: Page, profile: Profile) {
   const oracle = await page.context().newPage();
   await oracle.setContent(
     '<!doctype html><html><head><meta charset="utf-8"></head><body><div id="holder"></div></body></html>',
   );
   await oracle.addScriptTag({ content: await nativeBundle() });
+  await syncLayoutHost(page, oracle, roots[profile][0], "absolute");
   await oracle.evaluate(
-    ({ profile, env }) => (window as unknown as AuditWindow).timelineOracle.mount(profile, env),
-    { profile, env: await environment(page, roots[profile][0]) },
+    (profile) => (window as unknown as AuditWindow).timelineOracle.mount(profile),
+    profile,
   );
   return oracle;
 }
@@ -237,10 +205,7 @@ async function styles(page: Page, id: string) {
   });
 }
 async function compare(page: Page, oracle: Page, profile: Profile, cssIDs: string[] = []) {
-  await oracle.evaluate(
-    (env) => (window as unknown as AuditWindow).timelineOracle.host(env),
-    await environment(page, roots[profile][0]),
-  );
+  await syncLayoutHost(page, oracle, roots[profile][0], "absolute");
   await Promise.all([settle(page), settle(oracle)]);
   for (const id of roots[profile]) {
     const actual = await view(page, id),

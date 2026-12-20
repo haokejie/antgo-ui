@@ -31,6 +31,8 @@ function mountSemantic(node: HTMLElement, isForm: boolean) {
 
 export function formStyleOwners(root: HTMLElement, context: ComponentContext) {
   const owners = new Map<HTMLElement, { hash: string; stop: () => void }>();
+  // One observer per theme, even when hundreds of fields share a provider.
+  const observers = new Map<string, { node: HTMLElement; stop: () => void }>();
   const update = () => {
     const nodes = formElements(root, '[data-antgo-part="form-item"]');
     if (!(root instanceof HTMLTemplateElement)) nodes.unshift(root);
@@ -40,6 +42,11 @@ export function formStyleOwners(root: HTMLElement, context: ComponentContext) {
         lease.stop();
         owners.delete(node);
       }
+    for (const [id, observer] of observers) {
+      if (present.has(observer.node) && observer.node.dataset.antgoTheme === id) continue;
+      observer.stop();
+      observers.delete(id);
+    }
     for (const node of nodes) {
       const prefix = componentPrefix(node),
         scope = context.themes.graph.require(node.dataset.antgoTheme ?? ""),
@@ -76,6 +83,10 @@ export function formStyleOwners(root: HTMLElement, context: ComponentContext) {
         }
         owners.set(node, lease);
       }
+      if (!observers.has(scope.definition.id)) {
+        const stop = context.themes.observe(node, update, { tokens: ["screen*"] });
+        observers.set(scope.definition.id, { node, stop });
+      }
       const hash = styleHashClass(
         scope.namespace.prefix,
         scope.result.effective.hashed ?? true,
@@ -107,6 +118,8 @@ export function formStyleOwners(root: HTMLElement, context: ComponentContext) {
     destroy() {
       for (const lease of owners.values()) lease.stop();
       owners.clear();
+      for (const observer of observers.values()) observer.stop();
+      observers.clear();
     },
   };
 }

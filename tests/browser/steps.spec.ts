@@ -4,22 +4,15 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
 import { openComponent } from "./component-interaction";
+import { syncLayoutHost } from "./fixtures/audit-host";
 
 type Profile = "types" | "events-cr" | "events-ff" | "responsive" | "model" | "item-only";
 type Entry = { kind: "item" | "change"; data: unknown };
-type Environment = {
-  x: number;
-  y: number;
-  width: number;
-  lang: string;
-  css: Record<string, string>;
-};
 type AuditWindow = Window & {
   stepsOracle: {
     events: Entry[];
     errors: { name: string; message: string; events: Entry[] }[];
-    mount(profile: Profile, env: Environment): void;
-    host(env: Environment): void;
+    mount(profile: Profile): void;
     refresh(): void;
     theme(): void;
   };
@@ -46,8 +39,7 @@ function View({profile}){
  return h(ConfigProvider,provider,body);
 }
 let root;
-function host(env){document.documentElement.lang=env.lang;const style=document.getElementById('holder').style;for(const [name,value] of Object.entries(env.css))style.setProperty(name,value);Object.assign(style,{position:'absolute',left:env.x+'px',top:env.y+'px',width:env.width+'px'});}
-globalThis.stepsOracle={events,errors,host,mount(profile,env){host(env);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},refresh(){flushSync(()=>changeVersion('refresh'));},theme(){flushSync(()=>changeTheme(true));}};
+globalThis.stepsOracle={events,errors,mount(profile){root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},refresh(){flushSync(()=>changeVersion('refresh'));},theme(){flushSync(()=>changeTheme(true));}};
 `;
 let bundle: Promise<string> | undefined;
 function nativeBundle() {
@@ -136,40 +128,16 @@ async function open(page: Page, profile: Profile) {
   await expect(page.locator(`#${primary(profile)}`)).toBeVisible();
   return { errors, sent };
 }
-async function environment(page: Page, id: string): Promise<Environment> {
-  return page.locator(`#${id}`).evaluate((root) => {
-    if (!root.parentElement) throw Error("missing Steps parent");
-    const style = getComputedStyle(root.parentElement),
-      names = new Set([
-        "font-family",
-        "font-size",
-        "font-weight",
-        "line-height",
-        "color",
-        "direction",
-        "letter-spacing",
-        "text-align",
-      ]),
-      rect = root.getBoundingClientRect();
-    for (const name of style) if (name.startsWith("--")) names.add(name);
-    return {
-      x: rect.x,
-      y: rect.y,
-      width: rect.width,
-      lang: document.documentElement.lang,
-      css: Object.fromEntries([...names].map((name) => [name, style.getPropertyValue(name)])),
-    };
-  });
-}
 async function native(page: Page, profile: Profile) {
   const oracle = await page.context().newPage();
   await oracle.setContent(
     `<!doctype html><html><head><meta charset="utf-8"></head><body><button id="steps-${profile}-before" type="button" style="position:fixed;bottom:16px;right:16px;z-index:10">before</button><div id="holder"></div><button id="steps-responsive-outside" type="button" style="position:fixed;bottom:16px;left:16px;z-index:10">outside</button></body></html>`,
   );
   await oracle.addScriptTag({ content: await nativeBundle() });
+  await syncLayoutHost(page, oracle, primary(profile), "absolute");
   await oracle.evaluate(
-    ({ profile, env }) => (window as unknown as AuditWindow).stepsOracle.mount(profile, env),
-    { profile, env: await environment(page, primary(profile)) },
+    (profile) => (window as unknown as AuditWindow).stepsOracle.mount(profile),
+    profile,
   );
   return oracle;
 }
@@ -281,10 +249,7 @@ async function compare(
   ids = [primary(profile)],
   cssIDs: string[] = [],
 ) {
-  await oracle.evaluate(
-    (env) => (window as unknown as AuditWindow).stepsOracle.host(env),
-    await environment(page, primary(profile)),
-  );
+  await syncLayoutHost(page, oracle, primary(profile), "absolute");
   await Promise.all([settle(page), settle(oracle)]);
   await expect.poll(() => sent.pending.size).toBe(0);
   for (const id of ids) {

@@ -253,7 +253,8 @@ test.describe("Upload Progress desktop", () => {
       line = await start(page, "line", uploadPayload("line.txt"));
     const original = await line.elementHandle();
     await update(page, "line", "set-0");
-    await expect(line).toHaveAttribute("aria-valuenow", "20");
+    // aria-valuenow reports the file percent independently of the success track.
+    await expect(line).toHaveAttribute("aria-valuenow", "43.6");
     await expect(line).toHaveAttribute("aria-label", "文件处理进度");
     await expect(line).toHaveAttribute("aria-describedby", "upload-progress-static-explanation");
     await expect(line).toHaveClass(/upload-progress-static-root/);
@@ -286,12 +287,12 @@ test.describe("Upload Progress desktop", () => {
       )
       .toBeCloseTo(0.2, 2);
     await update(page, "line", "set-1");
-    await expect(line).toHaveAttribute("aria-valuenow", "20");
+    await expect(line).toHaveAttribute("aria-valuenow", "78.2");
     expect(await line.evaluate((node, before) => node === before, original)).toBe(true);
 
     const circle = await start(page, "circle", uploadPayload("circle.txt"));
     await update(page, "circle", "set-0");
-    await expect(circle).toHaveAttribute("aria-valuenow", "15");
+    await expect(circle).toHaveAttribute("aria-valuenow", "72.4");
     await expect(circle).toHaveAttribute("aria-label", "圆环处理进度");
     await expect(circle.locator(".ant-progress-body")).toHaveCSS("width", "76px");
     const id = await circle.getAttribute("id");

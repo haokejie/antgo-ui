@@ -54,6 +54,7 @@
 .studio-misc { display: flex; align-items: center; gap: 18px; }
 .studio-rating { flex: 1; min-width: 0; }
 .studio-rating .ant-rate { display: block; margin-bottom: 10px; }
+.studio-rating > .ant-tag + .ant-tag { margin-inline-start: 8px; }
 .studio-account { text-align: center; align-items: center; }
 .studio-members { gap: 12px; color: var(--ant-color-text-secondary); font-size: 16px; }
 .studio-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; width: 90%; }

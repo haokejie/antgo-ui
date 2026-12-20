@@ -917,6 +917,12 @@ test("late outer theme failure cannot replace the retained portal record or its 
   await expect(popup(page, "tooltip-cache")).toHaveCount(0);
   await frames(page);
   await expect(page.locator("[data-antgo-wave]")).toHaveCount(0);
+  // A remounted controller can already have its scope class. Force a fresh publication.
+  await node(page, "tooltip-cache").evaluate((element) => {
+    const key = element.getAttribute("data-antgo-css-var");
+    if (!key) throw Error("missing Tooltip scope");
+    element.classList.remove(key);
+  });
   const css = await styles(page),
     controllerHTML = await node(page, "tooltip-cache").evaluate((element) => element.outerHTML),
     observation = await page.evaluateHandle(

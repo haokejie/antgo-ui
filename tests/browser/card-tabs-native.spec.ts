@@ -22,7 +22,7 @@ type Case = {
   input: {
     viewport?: { width: number; height: number };
     openMore?: boolean;
-    props?: { tabProps?: { id?: string } };
+    props?: { tabProps?: { id?: string; type?: string } };
   };
   ssr: { html: string };
   expected: {
@@ -250,7 +250,10 @@ for (const c of cases)
       );
     const actual = await measure(page);
     let reference: typeof actual | undefined;
-    if (browserName === "firefox") {
+    // The recorded 6.6.7 card transition used "all". Measure the actual
+    // transition list from the locked antd build for card-style tabs.
+    const cardTabs = ["card", "editable-card"].includes(c.input.props?.tabProps?.type ?? "");
+    if (browserName === "firefox" || cardTabs) {
       const oracle = await displayReference(page, { family: "card-tabs", input: c.input });
       await settle(oracle);
       if (c.input.openMore) {

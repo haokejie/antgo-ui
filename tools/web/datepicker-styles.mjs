@@ -113,10 +113,7 @@ function extract(prefix, rootPrefix, iconPrefix, varPrefix, hashed, state = {}) 
     return matches[0][2];
   });
   let component = css + frames.join("");
-  if (hash)
-    component = component
-      .replaceAll(`${hash}-`, "__KEYFRAME_PREFIX__")
-      .replaceAll(`:where(.${hash})`, "__HASH__");
+  if (hash) component = component.replaceAll(`${hash}-`, "__KEYFRAME_PREFIX__");
   for (const name of effectNames)
     if (!hash) component = component.replaceAll(name, `__KEYFRAME_PREFIX__${name}`);
   component = component
@@ -138,6 +135,8 @@ function extract(prefix, rootPrefix, iconPrefix, varPrefix, hashed, state = {}) 
       new RegExp(`\\.${escapeRegExp(rootPrefix)}-([\\w-]+)`, "g"),
       (_, suffix) => `[class~="__ROOT_PREFIX__-${suffix}"]`,
     );
+  // Preserve the colon in .picker-disabled:where(...) until class extraction ends.
+  if (hash) component = component.replaceAll(`:where(.${hash})`, "__HASH__");
   for (const part of [
     "input",
     "suffix",

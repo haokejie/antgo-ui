@@ -317,6 +317,10 @@ test("Anchor cancels the old scroll owner and tracks a replacement during histor
   await page.goto("/components/anchor?audit=anchor&profile=replacement&csp=strict");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const scroll = page.locator("#anchor-scroll");
+  // Start both scroll runs on the same clock. Switching mid-animation can
+  // move the previous frame backwards after its rounded offset reaches 60.
+  await page.clock.install({ time: new Date("2026-11-01T12:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-11-01T12:00:01Z"));
   const old = await scroll.elementHandle();
   const initial = await page.evaluate(() => history.length);
   await link(page, "#anchor-target-one").focus();
@@ -325,6 +329,7 @@ test("Anchor cancels the old scroll owner and tracks a replacement during histor
   await link(page, "#anchor-target-two").click();
   await expect(page).toHaveURL(/#anchor-target-two$/);
   expect(await page.evaluate(() => history.length)).toBe(initial + 1);
+  await page.clock.runFor(480);
   await expect
     .poll(() =>
       scroll.evaluate((n) => {
@@ -334,8 +339,6 @@ test("Anchor cancels the old scroll owner and tracks a replacement during histor
       }),
     )
     .toBe(60);
-  await page.clock.install({ time: new Date("2026-11-01T12:00:00Z") });
-  await page.clock.pauseAt(new Date("2026-11-01T12:00:01Z"));
   await link(page, "#anchor-target-one").press("Enter");
   await page.clock.runFor(128);
   expect(await scroll.evaluate((n) => n.scrollTop)).toBeGreaterThan(0);

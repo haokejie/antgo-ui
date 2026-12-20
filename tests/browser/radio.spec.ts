@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { expect, type Page, test } from "../../tools/web/testing";
+import { failThemePatch, styles } from "./fixtures/theme-patch";
 
 type Health = { errors: string[]; pageErrors: string[] };
 type NativePart = {
@@ -72,11 +73,6 @@ async function runtime(page: Page, id: string, action: "mount" | "destroy") {
     },
     { id, action },
   );
-}
-async function styles(page: Page) {
-  return page
-    .locator("head style")
-    .evaluateAll((nodes) => nodes.map((node) => ({ id: node.id, text: node.textContent })));
 }
 async function revision(page: Page) {
   return Number(await page.locator("#radio-region-target").getAttribute("data-antgo-revision"));
@@ -582,21 +578,7 @@ test("theme after-original style failure rolls back metadata/CSS and the same ac
 }) => {
   const log = await open(page);
   const css = await styles(page);
-  await page.evaluate(() => {
-    const descriptor = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
-    if (!descriptor?.set) throw Error("missing native stylesheet setter");
-    const setter = descriptor.set;
-    Object.defineProperty(Node.prototype, "textContent", {
-      ...descriptor,
-      set(value: string | null) {
-        setter.call(this, value);
-        if (this instanceof HTMLStyleElement && this.id === "antgo-theme-style-radio-theme-scope") {
-          Object.defineProperty(Node.prototype, "textContent", descriptor);
-          throw Error("radio theme after-original fault");
-        }
-      },
-    });
-  });
+  await failThemePatch(page, "radio-theme-scope", "radio theme after-original fault");
   const wave = page.locator("#radio-theme-token [data-antgo-wave]");
   const waveStarted = wave.waitFor({ state: "attached" });
   await page.locator("#radio-theme-token").click();

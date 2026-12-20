@@ -1,14 +1,13 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { syncLayoutHost } from "./fixtures/audit-host";
 
 type Profile = "layout" | "interaction" | "region";
-type Environment = { css: Record<string, string>; lang: string };
 type AuditWindow = Window & {
   collapseAudit: { runtime: string[]; csp: string[] };
   collapseOracle: {
-    mount(profile: Profile, env: Environment): void;
-    host(env: Environment): void;
+    mount(profile: Profile): void;
     modelB(): void;
     refresh(): void;
     changes: string[][];
@@ -35,7 +34,7 @@ function nativeBundle() {
       resolveDir: path.resolve(__dirname, "../../tools/web"),
       contents: `
 import React from 'react';import {createRoot} from 'react-dom/client';import {flushSync} from 'react-dom';import {Collapse,ConfigProvider,Input} from 'antd';const h=React.createElement;let root,setKeys,setUpdated;
-const api={changes:[],extra:0,host(env){document.documentElement.lang=env.lang;Object.assign(document.getElementById('holder').style,env.css);},mount(profile,env){api.host(env);root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},modelB(){flushSync(()=>setKeys(['b']));},refresh(){flushSync(()=>setUpdated(true));}};
+const api={changes:[],extra:0,mount(profile){root=createRoot(document.getElementById('holder'));flushSync(()=>root.render(h(View,{profile})));},modelB(){flushSync(()=>setKeys(['b']));},refresh(){flushSync(()=>setUpdated(true));}};
 function props(id){return {key:id,ref:node=>{if(node)node.id=id;}};}function input(id){return h(Input,{id,defaultValue:'draft'});}
 function View({profile}){const [keys,updateKeys]=React.useState(['a']),[updated,update]=React.useState(false);setKeys=updateKeys;setUpdated=update;
 const provider={theme:{hashed:false,cssVar:{prefix:'ant',key:'collapse-audit'}},collapse:{className:'collapse-provider',classNames:{title:'collapse-provider-title'},styles:{body:{color:'rgb(13,92,62)'}}}};let body;
@@ -90,42 +89,16 @@ async function open(page: Page, profile: Profile) {
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   return { errors, changes, statuses };
 }
-async function environment(page: Page, id: string): Promise<Environment> {
-  return page.locator(`#${id}`).evaluate((root) => {
-    const parent = root.parentElement;
-    if (!parent) throw Error("missing Collapse host");
-    const css = getComputedStyle(parent),
-      names = new Set([
-        "font-family",
-        "font-size",
-        "font-weight",
-        "line-height",
-        "color",
-        "direction",
-        "letter-spacing",
-        "text-align",
-        "display",
-        "flex-direction",
-        "gap",
-        "width",
-        "max-width",
-      ]);
-    for (const name of css) if (name.startsWith("--")) names.add(name);
-    return {
-      lang: document.documentElement.lang,
-      css: Object.fromEntries([...names].map((name) => [name, css.getPropertyValue(name)])),
-    };
-  });
-}
 async function native(page: Page, profile: Profile) {
   const oracle = await page.context().newPage();
   await oracle.setContent(
     '<!doctype html><html><head><meta charset="utf-8"></head><body><div id="holder"></div></body></html>',
   );
   await oracle.addScriptTag({ content: await nativeBundle() });
+  await syncLayoutHost(page, oracle, ids[profile][0], "flow");
   await oracle.evaluate(
-    ({ profile, env }) => (window as unknown as AuditWindow).collapseOracle.mount(profile, env),
-    { profile, env: await environment(page, ids[profile][0]) },
+    (profile) => (window as unknown as AuditWindow).collapseOracle.mount(profile),
+    profile,
   );
   return oracle;
 }
@@ -235,10 +208,7 @@ async function compare(page: Page, oracle: Page, roots: string[]) {
     await stable(page, id);
     await stable(oracle, id);
   }
-  await oracle.evaluate(
-    (env) => (window as unknown as AuditWindow).collapseOracle.host(env),
-    await environment(page, roots[0]),
-  );
+  await syncLayoutHost(page, oracle, roots[0], "flow");
   expect(await inspect(page, roots)).toEqual(await inspect(oracle, roots));
 }
 function header(page: Page, id: string, index: number) {

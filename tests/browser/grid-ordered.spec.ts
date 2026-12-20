@@ -6,7 +6,7 @@ type Host = {
   width: number;
   lang: string;
   css: Record<string, string>;
-  origin?: { x: number; y: number };
+  origin: { x: number; y: number };
 };
 type Profile = {
   kind: "ordered" | "reset" | "portal" | "gap";
@@ -38,7 +38,7 @@ import React from 'react';import {createRoot} from 'react-dom/client';import {cr
 const h=React.createElement,nodes=new Map();let root,portal;
 const camel=style=>Object.fromEntries(Object.entries(style).map(([k,v])=>[k.replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),v]));
 const settings={componentSize:'middle',theme:{hashed:false,cssVar:{prefix:'ant',key:'grid-ordered82'}}};
-globalThis.gridOrdered82=(p,env)=>{document.documentElement.lang=env.lang;if(!root){const holder=document.createElement('div');document.body.replaceChildren(holder);root=createRoot(holder);}const style={...camel(env.css),width:env.width+'px'};if(env.origin)Object.assign(style,{position:'absolute',left:env.origin.x+'px',top:env.origin.y+'px'});let node;
+globalThis.gridOrdered82=(p,env)=>{document.documentElement.lang=env.lang;if(!root){const holder=document.createElement('div');document.body.replaceChildren(holder);root=createRoot(holder);}const style={...camel(env.css),width:env.width+'px'};Object.assign(style,{position:'absolute',left:env.origin.x+'px',top:env.origin.y+'px'});let node;
 if(p.kind==='ordered'){const inner=h(Row,{id:p.id,gutter:{xs:8,md:24},wrap:false,style:{marginInlineStart:''}},h(Col,{id:p.colId??p.id+'-col',flex:2,style:{paddingInlineStart:'',flexGrow:''}},p.input?h(Input,{defaultValue:p.text??'保留草稿'}):p.text??${JSON.stringify(orderedText)}));node=h('div',{id:'native-env',style},p.outer?h(Row,{gutter:p.outer==='first'?{xs:8,md:40}:12,wrap:p.outer==='first'?false:undefined},h('div',{style:{display:'contents'}},inner)):inner)}
 if(p.kind==='gap'){node=h('div',{id:'native-env',style},h(Row,{id:p.id,gutter:[0,12],style:p.gapString?{rowGap:'12px',gap:'3px'}:{gap:'3px'}},h(Col,{id:'grid-gap-a',span:24},'A'),h(Col,{id:'grid-gap-b',span:24},'B')))}
 if(p.kind==='reset'){const prefix=p.prefix,items=[h('div',{key:'plain',id:p.id+'-plain',className:'plain grid-reset-probe'},'普通内容'),h('div',{key:'prefix',id:p.id+'-prefixed',className:prefix+'-child grid-reset-probe'},'前缀内容'),h('div',{key:'space',id:p.id+'-prefixed-space',className:'other '+prefix+'-child grid-reset-probe'},'第二个 class')];if(prefix!=='probe-col')items.push(h(Button,{key:'button',id:p.id+'-button'},'Button'),h(Input,{key:'input',id:p.id+'-input',defaultValue:'Input'}),h(Checkbox,{key:'checkbox',id:p.id+'-checkbox'},'Checkbox'));node=h('div',{id:'native-env',style},h(prefix==='probe-col'?Col:Row,{id:p.id,prefixCls:prefix},items))}
@@ -128,8 +128,12 @@ async function host(page: Page, id: string): Promise<Host> {
       "justify-content",
       "min-width",
     ];
+    // Firefox derives fractional widths from float32 edges. Use the same
+    // physical origin in both documents to keep exact geometry comparisons.
+    const { x, y, width } = parent.getBoundingClientRect();
     return {
-      width: parent.getBoundingClientRect().width,
+      width,
+      origin: { x, y },
       lang: document.documentElement.lang,
       css: Object.fromEntries(names.map((name) => [name, css.getPropertyValue(name)])),
     };

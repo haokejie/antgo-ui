@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, type Page, test } from "../../tools/web/testing";
+import { type AffixCase, affixHTML, affixPresentation, changedAffix } from "./fixtures/input-affix";
 
 type Values = Record<string, string>;
 type Part = {
@@ -52,6 +53,7 @@ type Action = {
 };
 type Static = {
   id: string;
+  input: AffixCase;
   expected: {
     productionSSR: { html: string | null; error: unknown };
     settledCSR: Snapshot;
@@ -332,7 +334,10 @@ for (const c of mapped)
       if (m.type() === "error") errors.push(m.text());
     });
     await open(page, `static:${c.id}`);
-    const w = c.expected.settledCSR,
+    const reference = changedAffix(c.input)
+      ? await affixPresentation(page, c.input, "count")
+      : c.expected;
+    const w = reference.settledCSR,
       a = await capture(page, w);
     compare(a, w);
     // Same parsed SSR lifecycle as Go, while retaining createRoot end-range raw.
@@ -349,7 +354,7 @@ for (const c of mapped)
         end: n.selectionEnd,
         direction: n.selectionDirection,
       };
-    }, c.expected.productionSSR.html ?? "");
+    }, reference.productionSSR.html ?? "");
     expect(w.input.value).toBe(parsed.value);
     expect(w.input.selectionStart).toBe(w.input.value.length);
     expect(w.input.selectionEnd).toBe(w.input.value.length);
@@ -371,75 +376,80 @@ test.describe("Count independent native SSR", () => {
           `/components/input?csp=strict&count-audit=${encodeURIComponent(`static:${c.id}`)}`,
         );
         expect(r?.status()).toBe(200);
-        const trees = await page.evaluate((html) => {
-          const native = new DOMParser()
-              .parseFromString(html.replace(/\sstyle=(?:"[^"]*"|'[^']*')/gi, ""), "text/html")
-              .getElementById("native-input"),
-            input = document.getElementById("native-input");
-          if (!native || !input) throw Error("SSR Count roots missing");
-          const actual = input.closest('[data-antgo-component="input"]'),
-            expected = native.parentElement?.className.includes("-affix-wrapper")
-              ? native.parentElement
-              : native;
-          const attrs = (n: Element) =>
-            Object.fromEntries(
-              [...n.attributes]
-                .filter(
-                  (a) =>
-                    !a.name.startsWith("data-antgo-") &&
-                    a.name !== "style" &&
-                    !(n.tagName === "BUTTON" && a.name === "aria-label") &&
-                    !(a.name === "id" && a.value !== "native-input"),
-                )
-                .map((a) => [
-                  a.name,
-                  a.name === "class"
-                    ? [
-                        ...new Set(
-                          a.value
-                            .split(/\s+/)
-                            .filter(
-                              (x) =>
-                                x &&
-                                x !== "native-input-count" &&
-                                !x.startsWith("css-var-") &&
-                                !x.endsWith("-css-var"),
-                            ),
-                        ),
-                      ]
-                        .sort()
-                        .join(" ")
-                    : a.value,
-                ])
-                .filter(([k, v]) => k !== "class" || v !== "")
-                .sort(([a], [b]) => (a ?? "").localeCompare(b ?? "")),
-            );
-          type Tree = string | { tag: string; attrs: Record<string, string>; children: Tree[] };
-          const children = (n: Node): Tree[] => {
-            const out: Tree[] = [];
-            for (const c of n.childNodes) {
-              if (c.nodeType === Node.COMMENT_NODE) continue;
-              if (c.nodeType === Node.TEXT_NODE) {
-                const t = c.textContent ?? "";
-                if (!t) continue;
-                if (typeof out[out.length - 1] === "string")
-                  out[out.length - 1] = String(out[out.length - 1]) + t;
-                else out.push(t);
-              } else if (c instanceof Element)
-                out.push({
-                  tag: c.tagName,
-                  attrs: attrs(c),
-                  children: children(c),
-                });
-            }
-            return out;
-          };
-          const tree = (n: Element | null) => {
-            if (!n) throw Error("Go Count root absent");
-            return { tag: n.tagName, attrs: attrs(n), children: children(n) };
-          };
-          return { actual: tree(actual), expected: tree(expected) };
-        }, c.expected.productionSSR.html ?? "");
+        const trees = await page.evaluate(
+          (html) => {
+            const native = new DOMParser()
+                .parseFromString(html.replace(/\sstyle=(?:"[^"]*"|'[^']*')/gi, ""), "text/html")
+                .getElementById("native-input"),
+              input = document.getElementById("native-input");
+            if (!native || !input) throw Error("SSR Count roots missing");
+            const actual = input.closest('[data-antgo-component="input"]'),
+              expected = native.parentElement?.className.includes("-affix-wrapper")
+                ? native.parentElement
+                : native;
+            const attrs = (n: Element) =>
+              Object.fromEntries(
+                [...n.attributes]
+                  .filter(
+                    (a) =>
+                      !a.name.startsWith("data-antgo-") &&
+                      a.name !== "style" &&
+                      !(n.tagName === "BUTTON" && a.name === "aria-label") &&
+                      !(a.name === "id" && a.value !== "native-input"),
+                  )
+                  .map((a) => [
+                    a.name,
+                    a.name === "class"
+                      ? [
+                          ...new Set(
+                            a.value
+                              .split(/\s+/)
+                              .filter(
+                                (x) =>
+                                  x &&
+                                  x !== "native-input-count" &&
+                                  !x.startsWith("css-var-") &&
+                                  !x.endsWith("-css-var"),
+                              ),
+                          ),
+                        ]
+                          .sort()
+                          .join(" ")
+                      : a.value,
+                  ])
+                  .filter(([k, v]) => k !== "class" || v !== "")
+                  .sort(([a], [b]) => (a ?? "").localeCompare(b ?? "")),
+              );
+            type Tree = string | { tag: string; attrs: Record<string, string>; children: Tree[] };
+            const children = (n: Node): Tree[] => {
+              const out: Tree[] = [];
+              for (const c of n.childNodes) {
+                if (c.nodeType === Node.COMMENT_NODE) continue;
+                if (c.nodeType === Node.TEXT_NODE) {
+                  const t = c.textContent ?? "";
+                  if (!t) continue;
+                  if (typeof out[out.length - 1] === "string")
+                    out[out.length - 1] = String(out[out.length - 1]) + t;
+                  else out.push(t);
+                } else if (c instanceof Element)
+                  out.push({
+                    tag: c.tagName,
+                    attrs: attrs(c),
+                    children: children(c),
+                  });
+              }
+              return out;
+            };
+            const tree = (n: Element | null) => {
+              if (!n) throw Error("Go Count root absent");
+              return { tag: n.tagName, attrs: attrs(n), children: children(n) };
+            };
+            return { actual: tree(actual), expected: tree(expected) };
+          },
+          changedAffix(c.input)
+            ? await affixHTML(page, { row: c.input, kind: "count" })
+            : (c.expected.productionSSR.html ?? ""),
+        );
         expect(trees.actual, c.id).toEqual(trees.expected);
       }
     });

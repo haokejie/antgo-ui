@@ -145,7 +145,7 @@
 .content .title-cn { margin-left: 3px; font-weight: 600; }
 .content > h2, .catalog-group h2 { font-size: 24px; margin: 42px 0 18px; line-height: 1.5; letter-spacing: -.35px; }
 .content > h3 { font-size: 18px; margin: 26px 0 12px; }
-.content :is(h2,h3,.demo,.coverage-heading,tr[id]) { scroll-margin-top: calc(var(--header) + 24px); }
+.content :is(h2,h3,.demo,.coverage-heading,tr[id]):where(:not(.demo-stage *)) { scroll-margin-top: calc(var(--header) + 24px); }
 .content > p, .content > ul { font-size: 15px; color: var(--content-ink); margin: 0 0 16px; line-height: 1.9; overflow-wrap: anywhere; }
 .content > .lead { font-size: 16px; margin-bottom: 23px; line-height: 1.8; color: var(--muted); }
 .content > p a, .content > ul a, .table-scroll a, .notice a { color: var(--accent); text-decoration: none; }
@@ -244,7 +244,7 @@
   min-height: 142px;
 }
 /* These limits are defaults. A component or demo can declare its own size. */
-:where(.demo-stage form, .demo-stage [data-antgo-region]:not([data-antgo-masonry-item] > *), .demo-stage > [data-antgo-component="element"]) {
+:where(.demo-stage form, .demo-stage > [data-antgo-region], .demo-stage > [data-antgo-component="element"]) {
   min-width: 0;
   max-width: 100%;
 }
@@ -392,7 +392,7 @@
   .mobile-bar { position: sticky; top: var(--header); z-index: 17; display: flex; align-items: center; justify-content: space-between; height: var(--bar); border-bottom: 1px solid var(--doc-border); padding-inline: 12px; color: var(--muted); background: var(--surface); font-size: 14px; }
   .mobile-bar button[aria-expanded=true] { color: var(--accent); background: var(--highlight); }
   .content { padding-top: 22px; }
-  .content :is(h2,h3,.demo,.coverage-heading,tr[id]) { scroll-margin-top: calc(var(--header) + var(--bar) + 12px); }
+  .content :is(h2,h3,.demo,.coverage-heading,tr[id]):where(:not(.demo-stage *)) { scroll-margin-top: calc(var(--header) + var(--bar) + 12px); }
   .sidebar, #docs-outline { display: none; position: fixed; inset: calc(var(--header) + var(--bar)) auto 0 0; max-height: calc(100dvh - var(--header) - var(--bar)); max-width: 85vw; width: 300px; background: var(--surface); box-shadow: var(--elevation); z-index: 18; padding: 24px 16px; }
   #docs-outline { left: auto; right: 0; }
   .site-shell .open-panel, #docs-outline.open-panel { display: block; }

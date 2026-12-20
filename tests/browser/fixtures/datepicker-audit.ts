@@ -46,7 +46,11 @@ export async function settlePickerPresentation(page: Page, oracle: Page) {
     [page, oracle].map(async (side) => {
       await side.mouse.move(10, 10);
       await expect(side.locator(".ant-picker-dropdown .ant-wave")).toHaveCount(0);
-      await waitForTransitions(side, ["#datepicker-audit-host"]);
+      await waitForTransitions(side, [
+        "#datepicker-audit-host",
+        "#timepicker-audit-host",
+        ".ant-picker-dropdown",
+      ]);
     }),
   );
 }

@@ -766,7 +766,7 @@ export const mount: Mount = (root, context) =>
       () => {
         if (ready) run(paint);
       },
-      { signal: owner.signal, tokens: ["motion", "zIndexPopupBase"] },
+      { signal: owner.signal, tokens: ["motion", "zIndexPopupBase", "screen*"] },
     );
     owner.cleanup(() => {
       disposed = true;

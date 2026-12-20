@@ -207,7 +207,10 @@ test("Only Renderer frames project resolved cursors and modes over uncontrolled 
     rangePickerValues: [day(13), day(13)],
     rangeModes: ["year", "date"],
   });
-  assert.deepEqual(api.rangePreparedState(c), native.initialRange(api.rangeSpec(c)));
+  const defaults = api.rangeSpec(c);
+  assert.equal(defaults.pickerValueControlled, false);
+  assert.equal(defaults.modeControlled, false);
+  assert.deepEqual(native.initialRange(defaults), native.initialRange(api.rangeSpec(c, "draft")));
   const incoming = {
     ...c,
     rangeRenderContext: {
@@ -217,9 +220,13 @@ test("Only Renderer frames project resolved cursors and modes over uncontrolled 
       ],
     },
   };
-  const resolved = api.rangePreparedState(incoming);
+  const prepared = api.rangeSpec(incoming);
+  assert.equal(prepared.pickerValueControlled, true);
+  assert.equal(prepared.modeControlled, true);
+  const resolved = native.initialRange(prepared);
   assert.deepEqual(resolved.pickerValue, [day(13), day(13)]);
   assert.deepEqual(resolved.mode, ["year", "date"]);
-  assert.equal(api.rangeSpec(incoming).pickerValueControlled, false);
-  assert.equal(api.rangeSpec(incoming).modeControlled, false);
+  const draft = api.rangeSpec(incoming, "draft");
+  assert.equal(draft.pickerValueControlled, false);
+  assert.equal(draft.modeControlled, false);
 });

@@ -126,6 +126,24 @@ test("homepage uses default buttons and validates invitations locally under CSP"
   await healthy();
 });
 
+test("homepage keeps the header divider clear of the theme icon and spaces preview tags", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 780, height: 787 });
+  const healthy = await openComponent(page, "/");
+  const tools = page.locator(".site-header .tools");
+  await expect(tools).toHaveCSS("border-left-width", "0px");
+  const gaps = await page.locator(".studio-rating .ant-tag").evaluateAll((tags) => {
+    const boxes = tags.map((tag) => tag.getBoundingClientRect());
+    return boxes.slice(1).map((box, i) => box.left - boxes[i].right);
+  });
+  expect(gaps).toEqual([8, 8]);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(tools).toHaveCSS("border-left-width", "1px");
+  await expect(tools).toHaveCSS("padding-left", "24px");
+  await healthy();
+});
+
 test("homepage directory filters components, searches guides and supports narrow screens", async ({
   page,
 }) => {

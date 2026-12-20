@@ -165,7 +165,7 @@ func UploadProgressScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario,
 		return nil, err
 	}
 	return []Scenario{
-		{ID: "upload-progress-static", Title: "上传进度的完整样式与成功部分", Description: "选择真实文件后由实例方法开始处理并更新进度。线条使用渐变、独立成功部分、二元尺寸与语义样式；圆环使用同一有序渐变和宽高尺寸。指定 Success 时，ARIA 数值遵循 Progress 的原规则读取成功部分。", Content: uploadColumn(element.New("span", element.Props{ID: "upload-progress-static-explanation"}, antgo.Text("主进度与已核对成功部分分别绘制。")), line, circle)},
+		{ID: "upload-progress-static", Title: "上传进度的完整样式与成功部分", Description: "选择真实文件后由实例方法开始处理并更新进度。线条使用渐变、独立成功部分、二元尺寸与语义样式；圆环使用同一有序渐变和宽高尺寸。aria-valuenow 始终表示文件的当前进度，Success 单独标记已核对的部分。", Content: uploadColumn(element.New("span", element.Props{ID: "upload-progress-static-explanation"}, antgo.Text("主进度与已核对成功部分分别绘制。")), line, circle)},
 		{ID: "upload-progress-named", Title: "浏览器内的进度文字与分段取整", Description: "FormatTemplate 随当前文件百分比同步更新文字，七段进度使用命名 Floor 规则取整；不需要为每次进度请求 Go 内容。", Content: named},
 		{ID: "upload-progress-content", Title: "真实 Go 格式内容与持续计算", Description: "显式 Renderer 按当前文件进度执行 Go Format、分段 Rounding 和语义回调。备注输入框使用稳定模型，进度更新后保留草稿；已核对部分独立绑定，同样参与本次 Go 格式计算。", Content: uploadColumn(goContent, button.New(button.Props{ID: "upload-progress-content-success-set", OnClick: event.Do[button.Click](state.Set(success, 18.0))}, antgo.Text("已核对部分更新至 18%")))},
 	}, nil

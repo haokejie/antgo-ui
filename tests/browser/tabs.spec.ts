@@ -273,9 +273,15 @@ async function measurements(page: Page, keys: string[], native = false) {
   );
 }
 
-// These plain scalar fixtures changed in rc-tabs 2. Render the same original inputs
-// with the pinned React packages, leaving the historical native captures intact.
-const scalarLayout = new Set(["slot-icon-zero", "slot-closeIcon-zero", "extra-zero"]);
+// Recheck rc-tabs 2 scalar changes and the AntGo SVG fallback against live React.
+// Keep the original captures, including rc-tabs' text-only × fallback, intact.
+const liveLayout = new Set([
+  "slot-icon-zero",
+  "slot-closeIcon-zero",
+  "extra-zero",
+  "editable-remove-false",
+  "provider-icons-precedence",
+]);
 const requireWeb = createRequire(path.resolve(__dirname, "../../tools/web/package.json"));
 const nativeHost = {
   width: 600,
@@ -285,24 +291,28 @@ const nativeHost = {
   color: "rgb(1,2,3)",
 };
 const nativeTheme = { hashed: false, cssVar: { key: "native-tabs-scope" } };
-const nativeProps = (c: Case) => ({
-  id: "native-tabs-root",
-  ...c.input.props,
-  items: c.input.items,
-});
+const nativeTabs = `
+  const { props, items, provider } = input;
+  const config = { ...provider, theme: ${JSON.stringify(nativeTheme)} };
+  if (provider?.tabs) {
+    const { addIcon, removeIcon } = provider.tabs;
+    config.tabs = { ...provider.tabs, addIcon: h(addIcon.node, null, addIcon.text),
+      removeIcon: h(removeIcon.node, null, removeIcon.text) };
+  }
+  const tabs = { id: "native-tabs-root", ...props, items };
+  if (tabs.removeIcon === false) tabs.removeIcon = h(CloseOutlined);
+  return h("div", { id: "native-tabs-host", style: ${JSON.stringify(nativeHost)} },
+    h(ConfigProvider, config, h(Tabs, tabs)));
+`;
 
 function expectedSSR(c: Case): string {
-  if (!scalarLayout.has(c.id)) return c.ssr.html;
+  if (!liveLayout.has(c.id)) return c.ssr.html;
   const { createElement: h } = requireWeb("react");
   const { renderToString } = requireWeb("react-dom/server");
   const { ConfigProvider, Tabs } = requireWeb("antd");
-  return renderToString(
-    h(
-      "div",
-      { id: "native-tabs-host", style: nativeHost },
-      h(ConfigProvider, { theme: nativeTheme }, h(Tabs, nativeProps(c))),
-    ),
-  );
+  const { CloseOutlined } = requireWeb("@ant-design/icons");
+  const render = new Function("input", "h", "ConfigProvider", "Tabs", "CloseOutlined", nativeTabs);
+  return renderToString(render(c.input, h, ConfigProvider, Tabs, CloseOutlined));
 }
 
 let nativeBundle: Promise<string> | undefined;
@@ -317,11 +327,11 @@ async function currentLayout(page: Page, c: Case) {
         import {createRoot} from 'react-dom/client';
         import {flushSync} from 'react-dom';
         import {ConfigProvider,Tabs} from 'antd';
+        import {CloseOutlined} from '@ant-design/icons';
         const h=React.createElement;
         const root=createRoot(document.body.appendChild(document.createElement("div")));
-        globalThis.renderTabs=(props)=>flushSync(()=>root.render(
-          h("div",{id:"native-tabs-host",style:${JSON.stringify(nativeHost)}},
-            h(ConfigProvider,{theme:${JSON.stringify(nativeTheme)}},h(Tabs,props)))));
+        const view=(input)=>{${nativeTabs}};
+        globalThis.renderTabs=(input)=>flushSync(()=>root.render(view(input)));
       `,
     },
     bundle: true,
@@ -340,7 +350,7 @@ async function currentLayout(page: Page, c: Case) {
     await oracle.addScriptTag({ content: await nativeBundle });
     await oracle.evaluate(
       (props) => (window as unknown as { renderTabs: (p: unknown) => void }).renderTabs(props),
-      nativeProps(c),
+      c.input,
     );
     await settle(oracle, "native-tabs-root");
     return await measurements(oracle, Object.keys(c.expected.parts[0]?.computed ?? {}), true);
@@ -351,7 +361,7 @@ async function currentLayout(page: Page, c: Case) {
 
 let transitions: Promise<Attributes> | undefined;
 async function expectedLayout(page: Page, c: Case) {
-  if (scalarLayout.has(c.id)) return currentLayout(page, c);
+  if (liveLayout.has(c.id)) return currentLayout(page, c);
   const base = centeredByID.get(c.id)?.expected ?? c.expected;
   if (!["card", "editable-card"].includes(c.input.props?.type ?? "")) return base;
   // Only the card transition list changed. Measure it in React, preserving all

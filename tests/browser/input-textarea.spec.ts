@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { type AffixCase, affixPage, changedAffix } from "./fixtures/input-affix";
 
 type NativeFillWindow = Window & {
   textareaFill82: (value: string) => void;
@@ -90,11 +91,12 @@ type Action = {
 };
 type Row = {
   id: string;
-  input: { mobile?: boolean };
+  input: AffixCase & { mobile?: boolean };
   referenceOnly?: string;
   settledCSR: Snapshot;
 };
 type Dynamic = {
+  input: { initial: AffixCase };
   id: string;
   referenceOnly?: string;
   initial: Snapshot;
@@ -266,16 +268,22 @@ function untag(value: unknown): unknown {
   if (node.kind === "undefined") return undefined;
   return node.kind ? node.scalar : value;
 }
-async function observe(page: Page, targets: string[]) {
+async function observe(page: Page, targets: string[], native = false) {
   return page.evaluate(
-    ({ targets, cssProperties, inputKeys }) => {
+    ({ targets, cssProperties, inputKeys, native }) => {
       const input = document.getElementById("native-input");
       if (!(input instanceof HTMLTextAreaElement)) throw Error("TextArea native element missing");
-      const root = input.closest<HTMLElement>('[data-antgo-component="input"]');
+      const root = native
+        ? (input.closest<HTMLElement>(".ant-input-affix-wrapper") ?? input)
+        : input.closest<HTMLElement>('[data-antgo-component="input"]');
       if (!root) throw Error("TextArea root missing");
       const find = (target: string): Element | null => {
         if (target === "root") return root;
         if (target === "textarea") return input;
+        if (native)
+          return root.querySelector(
+            target === "clear" ? ".ant-input-clear-icon" : ".ant-input-suffix",
+          );
         if (target === "suffix")
           return (
             [...root.children].find(
@@ -292,7 +300,7 @@ async function observe(page: Page, targets: string[]) {
           ) ?? null
         );
       };
-      const values: Record<string, unknown> = {
+      const values: Snapshot["input"] = {
         value: input.value,
         defaultValue: input.defaultValue,
         textContent: input.textContent,
@@ -343,7 +351,7 @@ async function observe(page: Page, targets: string[]) {
         observed: (window as unknown as ProbeWindow).textarea73Observed,
       };
     },
-    { targets, cssProperties, inputKeys },
+    { targets, cssProperties, inputKeys, native },
   );
 }
 function cssOf(source: Source, part: Part): CSS {
@@ -399,7 +407,30 @@ function actualComponentCalls(calls: Observation[]) {
       return { kind: call.kind };
     });
 }
-async function compare(page: Page, source: Source, snapshot: Snapshot, generic: boolean) {
+type TextAreaOracle = Window & { textareaCalls: Call[]; patchTextArea(patch: unknown): void };
+
+async function currentArea(oracle: Page) {
+  await settle(oracle);
+  const targets = ["root", "textarea"];
+  if (await oracle.locator(".ant-input-suffix").count()) targets.push("suffix");
+  if (await oracle.locator(".ant-input-clear-icon").count()) targets.push("clear");
+  const sample = await observe(oracle, targets, true);
+  return {
+    input: sample.input,
+    ref: {
+      nativeElementTag: sample.rootTag,
+      nativeElementEqualsTextarea: sample.rootEqualsTextarea,
+    },
+    parts: sample.parts,
+    calls: await oracle.evaluate(() => (window as unknown as TextAreaOracle).textareaCalls),
+  };
+}
+async function compare(
+  page: Page,
+  source: Source,
+  snapshot: Omit<Snapshot, "rootPseudos">,
+  generic: boolean,
+) {
   await settle(page);
   const actual = await observe(
     page,
@@ -609,7 +640,14 @@ for (const { source, row } of rows) {
     });
     test("matches sealed native state and presentation", async ({ page }) => {
       const errors = await open(page, row.id);
-      await compare(page, source, row.settledCSR, true);
+      if (changedAffix(row.input)) {
+        const { oracle } = await affixPage(page, { row: row.input, kind: "textarea" });
+        try {
+          await compare(page, source, await currentArea(oracle), true);
+        } finally {
+          await oracle.close();
+        }
+      } else await compare(page, source, row.settledCSR, true);
       expect(errors).toEqual([]);
     });
   });
@@ -618,12 +656,44 @@ for (const { source, row } of dynamics)
   test(`TextArea state and event composition: ${row.id}`, async ({ page }) => {
     const errors = await open(page, row.id);
     await compare(page, source, row.initial, true);
+    const current =
+      row.id === "textarea-clear-disabled-readonly"
+        ? await affixPage(page, { row: row.input.initial, kind: "textarea" })
+        : undefined;
     let generic = true;
-    for (const step of row.steps) {
-      if (["patch", "set-controlled-value", "form-reset"].includes(step.action.op)) generic = false;
-      await perform(page, step.action, step.index);
-      await test.step(`native action ${step.index} ${step.action.op}`, () =>
-        compare(page, source, step.snapshot, generic));
+    try {
+      for (const step of row.steps) {
+        if (["patch", "set-controlled-value", "form-reset"].includes(step.action.op))
+          generic = false;
+        let clearAbsent = false;
+        if (current) {
+          const { oracle } = current;
+          const action = step.action;
+          if (action.op === "patch")
+            await oracle.evaluate(
+              (value) => (window as unknown as TextAreaOracle).patchTextArea(value),
+              action.value,
+            );
+          else if (action.op === "programmatic-clear") {
+            const clear = oracle.locator(".ant-input-clear-icon");
+            clearAbsent = (await clear.count()) === 0;
+            if (clearAbsent)
+              await expect(page.locator('[data-antgo-part="input-clear-icon"]')).toHaveCount(0);
+            else await clear.evaluate((node) => (node as HTMLElement).click());
+          } else if (action.op === "clear") await oracle.locator(".ant-input-clear-icon").click();
+          else await perform(oracle, action, step.index);
+        }
+        if (!clearAbsent) await perform(page, step.action, step.index);
+        await test.step(`native action ${step.index} ${step.action.op}`, async () =>
+          compare(
+            page,
+            source,
+            current && !generic ? await currentArea(current.oracle) : step.snapshot,
+            generic,
+          ));
+      }
+    } finally {
+      await current?.oracle.close();
     }
     expect(errors).toEqual([]);
   });

@@ -11,6 +11,18 @@ const exec = promisify(execFile);
 const buildSource = await readFile(new URL("./build.mjs", import.meta.url));
 const esbuild = path.dirname(path.dirname(fileURLToPath(import.meta.resolve("esbuild"))));
 
+test("component style templates keep hash scopes outside class names", async () => {
+  const schema = new URL("../../internal/schema/", import.meta.url);
+  const files = (await readdir(schema, { recursive: true })).filter((file) =>
+    file.endsWith("styles/rules.json"),
+  );
+  assert.ok(files.length > 0);
+  for (const file of files) {
+    const source = await readFile(new URL(file, schema), "utf8");
+    assert.ok(!/\[class~=[^\]]*__HASH__/.test(source), file);
+  }
+});
+
 test("asset names and bytes track production inputs independently of workspace layout and tests", async (t) => {
   const temp = await mkdtemp(path.join(os.tmpdir(), "antgo-build-"));
   t.after(() => rm(temp, { recursive: true, force: true }));

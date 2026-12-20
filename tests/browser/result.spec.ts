@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { failThemePatch, styles } from "./fixtures/theme-patch";
 
 type Health = { errors: string[]; pageErrors: string[] };
 type NativePart = {
@@ -56,11 +57,6 @@ async function open(page: Page) {
 function healthy(log: Health) {
   expect(log.errors).toEqual([]);
   expect(log.pageErrors).toEqual([]);
-}
-async function styles(page: Page) {
-  return page
-    .locator("head style")
-    .evaluateAll((nodes) => nodes.map((node) => ({ id: node.id, text: node.textContent })));
 }
 async function runtime(page: Page, id: string, action: "mount" | "destroy") {
   await page.evaluate(
@@ -263,24 +259,7 @@ test("a real theme stylesheet after-original fault restores CSS and allows the s
   const log = await open(page);
   const css = await styles(page);
   const root = await page.locator("#result-theme-root").elementHandle();
-  await page.evaluate(() => {
-    const original = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
-    if (!original?.set) throw Error("missing native textContent setter");
-    const setText = original.set;
-    Object.defineProperty(Node.prototype, "textContent", {
-      ...original,
-      set(value: string | null) {
-        setText.call(this, value);
-        if (
-          this instanceof HTMLStyleElement &&
-          this.id === "antgo-theme-style-result-theme-scope"
-        ) {
-          Object.defineProperty(Node.prototype, "textContent", original);
-          throw Error("result theme stylesheet after-original fault");
-        }
-      },
-    });
-  });
+  await failThemePatch(page, "result-theme-scope", "result theme stylesheet after-original fault");
   const wave = page.locator("#result-theme-token [data-antgo-wave]");
   const waveStarted = wave.waitFor({ state: "attached" });
   await page.locator("#result-theme-token").click();

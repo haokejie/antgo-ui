@@ -2,25 +2,15 @@ import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../../tools/web/testing";
+import { type AuditHost, readAuditHost } from "./audit-host";
 import { fieldPresentation } from "./field-presentation";
-import { inheritedLineHeights } from "./line-height";
 
 type Profile = string;
 type Entry = { name: string; data: unknown };
 type AuditWindow = Window & {
   [name: string]: {
     events: Entry[];
-    mount(
-      profile: Profile,
-      env: {
-        bodyCSS: Record<string, string>;
-        lang: string;
-        documentHeight: number;
-        x: number;
-        y: number;
-        width: number;
-      },
-    ): void;
+    mount(profile: Profile, env: AuditHost): void;
   };
 };
 type RuntimeWindow = Window & { [name: string]: { errors: string[]; csp: string[] } };
@@ -178,65 +168,7 @@ export function createComponentAudit(options: ComponentAuditOptions) {
   async function native(page: Page, profile: Profile) {
     const run = runs.get(page);
     if (!run) throw Error("missing DatePicker audit lifecycle");
-    const env = await page.evaluate((hostSelector) => {
-      const style = getComputedStyle(document.body),
-        names = [
-          "font-family",
-          "font-size",
-          "font-weight",
-          "font-style",
-          "line-height",
-          "letter-spacing",
-          "color",
-          "direction",
-          "text-align",
-          "margin-top",
-          "margin-right",
-          "margin-bottom",
-          "margin-left",
-        ];
-      const bodyCSS = Object.fromEntries(names.map((name) => [name, style.getPropertyValue(name)]));
-      const host = document.querySelector(hostSelector);
-      if (!host) throw Error("missing actual DatePicker host");
-      const rect = host.getBoundingClientRect();
-      const inherited = getComputedStyle(host);
-      const css = Object.fromEntries(
-        [
-          "font-family",
-          "font-size",
-          "font-weight",
-          "font-style",
-          "line-height",
-          "letter-spacing",
-          "color",
-          "direction",
-          "text-align",
-        ].map((name) => [name, inherited.getPropertyValue(name)]),
-      );
-      // The reference host inherits the same documentation palette. Read
-      // only the page shell, never the component's own CSS variables.
-      const site = host.closest(".docsite");
-      if (site) {
-        const shell = getComputedStyle(site);
-        for (const name of shell) {
-          if (name.startsWith("--") && !name.startsWith("--ant-"))
-            css[name] = shell.getPropertyValue(name);
-        }
-      }
-      return {
-        bodyCSS,
-        css,
-        lang: document.documentElement.lang,
-        documentHeight: document.documentElement.scrollHeight,
-        flowEnd: document.body.getBoundingClientRect().bottom + scrollY,
-        x: rect.x,
-        y: rect.y,
-        width: rect.width,
-      };
-    }, options.host);
-    const heights = await inheritedLineHeights(page, options.host);
-    env.bodyCSS["line-height"] = heights.body;
-    env.css["line-height"] = heights.host;
+    const env = await readAuditHost(page, options.host);
     const oracle = await page.context().newPage();
     run.oracle = oracle;
     const viewport = page.viewportSize();

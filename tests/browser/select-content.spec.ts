@@ -244,7 +244,7 @@ function popup(page: Page) {
   return page.locator(".ant-select-dropdown:visible");
 }
 
-async function open(page: Page, profile?: string) {
+async function open(page: Page, example: string) {
   const errors = health(page);
   await page.addInitScript(() => {
     const violations: string[] = [];
@@ -253,8 +253,9 @@ async function open(page: Page, profile?: string) {
       violations.push(`${event.violatedDirective}: ${event.blockedURI}`),
     );
   });
-  const query = new URLSearchParams({ csp: "strict" });
-  if (profile) query.set("example", profile);
+  // Each callback scenario has an isolated route. Avoid mounting unrelated
+  // controls and waiting for their animations on every comparison.
+  const query = new URLSearchParams({ csp: "strict", example });
   const response = await page.goto(`/components/select?${query}`);
   expect(response?.status()).toBe(200);
   expect(response?.headers()["content-security-policy"]).toContain("style-src-attr 'none'");
@@ -286,9 +287,10 @@ async function healthy(page: Page, errors: string[], nativeErrors: string[] = []
 
 async function show(page: Page, id: string) {
   const input = page.locator(`#${id}`);
-  if ((await input.getAttribute("aria-expanded")) !== "true") await input.click();
+  const expanded = (await input.getAttribute("aria-expanded")) === "true";
+  if (!expanded) await input.click();
   await expect(input).toHaveAttribute("aria-expanded", "true");
-  await settle(page);
+  if (!expanded) await settle(page);
 }
 
 async function choose(page: Page, id: string, label: string) {
@@ -299,8 +301,8 @@ async function choose(page: Page, id: string, label: string) {
       has: page.locator(".ant-select-item-option-content", { hasText: new RegExp(`^${label}$`) }),
     });
   await expect(item).toHaveCount(1);
+  // compare() waits for both trees after every choice, including repeated selections.
   await item.click();
-  await settle(page);
 }
 
 async function chooseContent(page: Page, id: string, value: string) {
@@ -343,7 +345,7 @@ for (const variant of ["single", "labelled"] as const) {
     context,
   }) => {
     const actual = requests(page, variant),
-      errors = await open(page);
+      errors = await open(page, `events-${variant}`);
     const config = profile(variant),
       id = config.id,
       oracle = await context.newPage();
@@ -378,7 +380,11 @@ for (const variant of ["single", "labelled"] as const) {
 test("Select multiple remove, option toggle and Backspace emit change before deselect; clear never deselects", async ({
   page,
   context,
+  browserName,
 }) => {
+  // Eight interactions run on both pages. Firefox throttles animation frames
+  // in the background page. Keep the normal limits on each individual check.
+  if (browserName === "firefox") test.setTimeout(45_000);
   const variant = "multiple",
     actual = requests(page, variant),
     errors = await open(page, "events-multiple");
@@ -399,19 +405,23 @@ test("Select multiple remove, option toggle and Backspace emit change before des
       "change",
       "select",
     ]);
-    for (const target of [page, oracle])
-      await root(target, id)
-        .locator(".ant-select-selection-item")
-        .filter({
-          has: target.locator(".ant-select-selection-item-content", { hasText: /^Alpha$/ }),
-        })
-        .locator(".ant-select-selection-item-remove")
-        .click();
+    const targets = [page, oracle];
+    await Promise.all(
+      targets.map((target) =>
+        root(target, id)
+          .locator(".ant-select-selection-item")
+          .filter({
+            has: target.locator(".ant-select-selection-item-content", { hasText: /^Alpha$/ }),
+          })
+          .locator(".ant-select-selection-item-remove")
+          .click(),
+      ),
+    );
     expect(kinds(await compare(page, oracle, id, actual)).slice(-2)).toEqual([
       "change",
       "deselect",
     ]);
-    for (const target of [page, oracle]) await target.locator(`#${id}`).press("Backspace");
+    await Promise.all(targets.map((target) => target.locator(`#${id}`).press("Backspace")));
     expect(kinds(await compare(page, oracle, id, actual)).slice(-2)).toEqual([
       "change",
       "deselect",
@@ -420,8 +430,9 @@ test("Select multiple remove, option toggle and Backspace emit change before des
       await Promise.all([choose(page, id, label), choose(oracle, id, label)]);
       await compare(page, oracle, id, actual);
     }
-    for (const target of [page, oracle])
-      await root(target, id).locator(".ant-select-clear").click();
+    await Promise.all(
+      targets.map((target) => root(target, id).locator(".ant-select-clear").click()),
+    );
     expect(kinds(await compare(page, oracle, id, actual)).slice(-2)).toEqual(["clear", "change"]);
     await healthy(page, errors, nativeErrors);
   } finally {
@@ -435,7 +446,7 @@ for (const variant of ["multiple", "tags"] as const) {
     context,
   }) => {
     const actual = requests(page, variant),
-      errors = await open(page),
+      errors = await open(page, `events-${variant}`),
       config = profile(variant);
     const id = config.id,
       oracle = await context.newPage();
@@ -473,7 +484,7 @@ test("Select tags duplicate blur submits select without change and genuine Enter
   context,
 }) => {
   const actual = requests(page, "tags"),
-    errors = await open(page),
+    errors = await open(page, "events-tags"),
     config = profile("tags");
   const id = config.id,
     oracle = await context.newPage();
@@ -567,7 +578,9 @@ test("Select prepared SSR uses the selection-role subtree once and ready preserv
     await route.continue();
   });
   try {
-    await page.goto("/components/select?csp=strict&fixtures=1", { waitUntil: "commit" });
+    await page.goto("/components/select?csp=strict&example=select-content", {
+      waitUntil: "commit",
+    });
     const id = "select84-content";
     await expect(selectionCheckbox(page, id)).toHaveCount(1);
     expect(await page.locator("html").getAttribute("data-antgo-ready")).not.toBe("true");
@@ -621,7 +634,7 @@ for (const multiple of [false, true]) {
   }) => {
     const id = multiple ? "select84-content-multiple" : "select84-content";
     const actual = requests(page, multiple ? "multiple" : "single", id),
-      errors = await open(page);
+      errors = await open(page, multiple ? "content-multiple" : "content");
     const config = await contentProfile(page, id, multiple),
       oracle = await context.newPage();
     try {
@@ -684,7 +697,7 @@ for (const multiple of [false, true]) {
   }) => {
     const id = multiple ? "select84-content-multiple" : "select84-content";
     const actual = requests(page, multiple ? "multiple" : "single", id),
-      errors = await open(page);
+      errors = await open(page, multiple ? "content-multiple" : "content");
     const config = await contentProfile(page, id, multiple),
       oracle = await context.newPage();
     try {
@@ -721,7 +734,7 @@ test("Select prepared search destroys only removed option-role children and remo
 }) => {
   const id = "select84-content",
     actual = requests(page, "single", id),
-    errors = await open(page);
+    errors = await open(page, "content");
   const config = await contentProfile(page, id),
     oracle = await context.newPage();
   try {
@@ -764,7 +777,7 @@ test("Select failed prepared selection mount restores Checkbox, public Bind mirr
 }) => {
   const id = "select84-content-multiple",
     actual = requests(page, "multiple", id),
-    errors = await open(page);
+    errors = await open(page, "content-multiple");
   const oracle = await context.newPage();
   try {
     const config = await contentProfile(page, id, true);
@@ -869,7 +882,7 @@ test("Select failed prepared selection mount restores Checkbox, public Bind mirr
 test("Select nested Go Select keeps its own controller/input and parent selection cannot steal nested parts", async ({
   page,
 }) => {
-  const errors = await open(page),
+  const errors = await open(page, "content-nested"),
     id = "select84-content-nested";
   const parent = page.locator(`#${id}-root`);
   const child = parent.locator(".ant-select-content [data-antgo-component=selectbox]");
@@ -910,7 +923,7 @@ test("Select public destroy removes prepared child listeners/popups/styles and d
 }) => {
   const id = "select84-content",
     actual = requests(page, "single", id),
-    errors = await open(page);
+    errors = await open(page, "content");
   await selectionCheckbox(page, id).check();
   await show(page, id);
   const result = await page.evaluate(async (id) => {

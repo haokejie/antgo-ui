@@ -419,8 +419,7 @@ export const mount: Mount = (root, context) =>
           });
       });
     }
-    function paint() {
-      if (disposed) return;
+    function updateStyle() {
       const theme = context.themes.graph.require(root.dataset.antgoTheme ?? "");
       c.hashClass = styleHashClass(
         theme.namespace.prefix,
@@ -439,6 +438,10 @@ export const mount: Mount = (root, context) =>
           theme.settings.iconPrefixCls,
           theme,
         );
+    }
+    function paint() {
+      if (disposed) return;
+      updateStyle();
       const s = state(),
         n = now();
       root.className = [rootClasses(prefix, c, s), root.dataset.antgoCssVar]
@@ -578,6 +581,7 @@ export const mount: Mount = (root, context) =>
         if (!busy && !restoring) paint();
       }, [c.binding, c.modeBinding]),
     );
+    context.themes.observe(root, updateStyle, { signal: owner.signal, tokens: ["screen*"] });
     owner.cleanup(
       context.themes.registerComponentVariables(root, "Calendar", `${prefix}-calendar`),
     );

@@ -3,10 +3,10 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
 import { openComponent } from "./component-interaction";
+import { type AuditHost, readAuditHost } from "./fixtures/audit-host";
 import { autocompleteNativeFactory } from "./fixtures/autocomplete-native";
 import { alignAuditViewport } from "./fixtures/component-audit";
 import { fieldPresentation } from "./fixtures/field-presentation";
-import { inheritedLineHeights } from "./fixtures/line-height";
 import { waitForTransitions } from "./fixtures/settled-transitions";
 
 type Profile = "free" | "keyboard" | "custom" | "form-region";
@@ -15,17 +15,7 @@ type AuditWindow = Window & {
   autocompleteAudit: { errors: string[]; csp: string[] };
   autocompleteOracle: {
     events: Entry[];
-    mount(
-      profile: Profile,
-      env: {
-        bodyCSS: Record<string, string>;
-        lang: string;
-        documentHeight: number;
-        x: number;
-        y: number;
-        width: number;
-      },
-    ): void;
+    mount(profile: Profile, env: AuditHost): void;
   };
 };
 type HTTPEntry = {
@@ -150,54 +140,7 @@ async function open(page: Page, profile: Profile) {
 async function native(page: Page, profile: Profile) {
   const run = runs.get(page);
   if (!run) throw Error("missing AutoComplete audit lifecycle");
-  const env = await page.evaluate(() => {
-    const style = getComputedStyle(document.body),
-      names = [
-        "font-family",
-        "font-size",
-        "font-weight",
-        "font-style",
-        "line-height",
-        "letter-spacing",
-        "color",
-        "direction",
-        "text-align",
-        "margin-top",
-        "margin-right",
-        "margin-bottom",
-        "margin-left",
-      ];
-    const bodyCSS = Object.fromEntries(names.map((name) => [name, style.getPropertyValue(name)]));
-    const host = document.querySelector("#autocomplete-audit-host");
-    if (!host) throw Error("missing actual AutoComplete host");
-    const rect = host.getBoundingClientRect();
-    const inherited = getComputedStyle(host);
-    const css = Object.fromEntries(
-      [
-        "font-family",
-        "font-size",
-        "font-weight",
-        "font-style",
-        "line-height",
-        "letter-spacing",
-        "color",
-        "direction",
-        "text-align",
-      ].map((name) => [name, inherited.getPropertyValue(name)]),
-    );
-    return {
-      bodyCSS,
-      css,
-      lang: document.documentElement.lang,
-      documentHeight: document.documentElement.scrollHeight,
-      x: rect.x,
-      y: rect.y,
-      width: rect.width,
-    };
-  });
-  const heights = await inheritedLineHeights(page, "#autocomplete-audit-host");
-  env.bodyCSS["line-height"] = heights.body;
-  env.css["line-height"] = heights.host;
+  const env = await readAuditHost(page, "#autocomplete-audit-host");
   const oracle = await page.context().newPage();
   run.oracle = oracle;
   const viewport = page.viewportSize();

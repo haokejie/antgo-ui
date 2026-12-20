@@ -13,6 +13,7 @@ type NativePart = {
 };
 type NativeCase = {
   id: string;
+  input: { provider?: { variant?: string } };
   theme: string;
   viewport: { width: number; height: number };
   parts: NativePart[];
@@ -775,6 +776,9 @@ async function nativeTagParts(page: Page, cases: NativeCase[]) {
             const css = getComputedStyle(node);
             return {
               ...part,
+              classTokens: row.input.provider?.variant
+                ? [...node.classList].filter((name) => name !== "css-13xtzji")
+                : part.classTokens,
               computed: Object.fromEntries(
                 Object.keys(part.computed).map((k) => [k, css.getPropertyValue(k)]),
               ),
@@ -798,9 +802,12 @@ for (const theme of ["default", "dark", "compact"])
     const data = await fixture();
     const cases = data.cases.filter((row) => row.theme === theme);
     expect(cases).toHaveLength(122);
-    const parts =
-      browserName === "firefox" ? await nativeTagParts(page, cases) : cases.map((row) => row.parts);
-    for (const [index, row] of cases.entries()) {
+    // The historical global-variant case predates Tag inheriting ConfigProvider.variant.
+    // Use the pinned package for that case in both engines, including its class list.
+    const live = cases.filter((row) => browserName === "firefox" || row.input.provider?.variant);
+    const parts = await nativeTagParts(page, live);
+    const current = new Map(live.map((row, index) => [row, parts[index]]));
+    for (const row of cases) {
       await page.setViewportSize(row.viewport);
       await navigate(page, `&audit=${encodeURIComponent(row.id)}`);
       await page.mouse.move(0, 0);
@@ -842,7 +849,7 @@ for (const theme of ["default", "dark", "compact"])
         };
       }, row);
       expect(actual, row.id).toEqual({
-        parts: parts[index]?.map((part) => {
+        parts: (current.get(row) ?? row.parts).map((part) => {
           if (part.target === "root" || part.target.startsWith("item-"))
             return { ...part, classTokens: [...part.classTokens, "css-13xtzji"].sort() };
           return part;

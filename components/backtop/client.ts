@@ -436,7 +436,7 @@ export const mount: Mount = (root, context) =>
           theme();
           mutate();
         }),
-      { signal: owner.signal, tokens: ["motion"] },
+      { signal: owner.signal, tokens: ["motion", "screen*"] },
     );
     owner.cleanup(() => {
       if (mounted) destroyChildren();
