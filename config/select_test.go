@@ -47,7 +47,7 @@ func TestSelectProviderClearObjectsRenderNativeIconAndLabel(t *testing.T) {
 		{"empty object", "LEGACY", "Clear", config.SelectClearOptions{}},
 		{"pointer object", "LEGACY", "Clear", &config.SelectClearOptions{}},
 		{"icon with null label", "OBJECT", "Clear", config.SelectClearOptions{ClearIcon: content.Text("OBJECT"), Label: option.Null[string]()}},
-		{"null icon with empty label", "×", "", config.SelectClearOptions{ClearIcon: content.Null(), Label: option.Some("")}},
+		{"null icon with empty label", "close-circle", "", config.SelectClearOptions{ClearIcon: content.Null(), Label: option.Some("")}},
 		{"custom label", "OBJECT", "全部清除", config.SelectClearOptions{ClearIcon: content.Text("OBJECT"), Label: option.Some("全部清除")}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -59,7 +59,11 @@ func TestSelectProviderClearObjectsRenderNativeIconAndLabel(t *testing.T) {
 				t.Fatalf("object presence or label lost: %v", wire)
 			}
 			clear := wire["presentation"].(map[string]any)["clear"].(map[string]any)
-			if clear["kind"] != "text" || clear["text"] != tc.icon {
+			if tc.icon == "close-circle" {
+				if clear["kind"] != "element" || clear["content"] != "clear-object-root-slot-clear" || !strings.Contains(body, `data-icon="close-circle"`) {
+					t.Fatalf("expected the default close-circle SVG after a null icon override: %v", clear)
+				}
+			} else if clear["kind"] != "text" || clear["text"] != tc.icon {
 				t.Fatalf("unexpected clear icon after merging local and Provider fields: %v", clear)
 			}
 			if strings.Count(body, `data-antgo-part="select-clear"`) != 1 || !strings.Contains(body, `aria-label="`+html.EscapeString(tc.label)+`"`) {

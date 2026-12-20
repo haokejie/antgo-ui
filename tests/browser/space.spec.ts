@@ -507,16 +507,23 @@ test("ordinary Addon public variable style stays above component variables after
   const errors = await open(page);
   for (const id of ["addon-priority-root", "addon-priority-brand"])
     await expect(page.locator(`#${id}`)).toHaveCSS("font-size", "30px");
+  const variable = (scope: string, name: string) =>
+    page.locator(`style[data-antgo-theme-style="${scope}"]`).evaluate((node, key) => {
+      const rule = Array.from((node as HTMLStyleElement).sheet?.cssRules ?? []).find(
+        (rule) =>
+          rule instanceof CSSStyleRule &&
+          rule.selectorText.includes("addon") &&
+          rule.selectorText.includes("data-antgo-component"),
+      );
+      if (!(rule instanceof CSSStyleRule)) throw Error("missing live theme rule");
+      return rule.style.getPropertyValue(key).trim();
+    }, name);
   await page.locator("#addon-priority-change").click();
-  await expect
-    .poll(() =>
-      page.locator('style[data-antgo-theme-style="addon-priority-default"]').textContent(),
-    )
-    .toContain("--ant-font-size:22px;");
+  await expect.poll(() => variable("addon-priority-default", "--ant-font-size")).toBe("22px");
   await page.locator("#addon-priority-brand-change").click();
   await expect
-    .poll(() => page.locator('style[data-antgo-theme-style="addon-priority-custom"]').textContent())
-    .toContain("--brand-addon-font-size:22px;");
+    .poll(() => variable("addon-priority-custom", "--brand-addon-font-size"))
+    .toBe("22px");
   for (const id of ["addon-priority-root", "addon-priority-brand"])
     await expect(page.locator(`#${id}`)).toHaveCSS("font-size", "30px");
   expect(errors).toEqual([]);

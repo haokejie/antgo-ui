@@ -70,12 +70,12 @@ func TestOwnedComponentStyles(t *testing.T) {
 			}
 			marker := `data-antgo-shared-style="antgo-` + c.name + `-style-`
 			body, head := render(config.Props{}, nil)
-			if strings.Count(body, `data-antgo-structural-hash="css-13xtzji"`) != 2 || strings.Count(head, marker) != 1 || !strings.Contains(head, `:where([class~="css-13xtzji"])`) {
+			if strings.Count(body, `data-antgo-structural-hash="css-13xtzji"`) != 2 || strings.Count(head, marker) != 1 || !strings.Contains(head, `:where(.css-13xtzji)`) {
 				t.Fatal("expected one shared scoped stylesheet for two instances")
 			}
 			custom := config.Props{PrefixCls: "shop", IconPrefixCls: "glyph", Theme: &theme.Config{CSSVar: &theme.CSSVar{Prefix: option.Some("org")}, Hashed: option.Some(false)}}
 			body, head = render(custom, nil)
-			if strings.Count(body, `data-antgo-structural-hash=""`) != 2 || strings.Count(head, marker) != 1 || !strings.Contains(head, "var(--org-") || strings.Contains(head, `:where([class~="css-`) {
+			if strings.Count(body, `data-antgo-structural-hash=""`) != 2 || strings.Count(head, marker) != 1 || !strings.Contains(head, "var(--org-") || strings.Contains(head, `:where(.css-`) {
 				t.Fatal("unhashed namespace did not use its own structural CSS")
 			}
 			zero := config.Props{Theme: &theme.Config{ZeroRuntime: option.Some(true)}}

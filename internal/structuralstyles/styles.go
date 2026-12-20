@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-var marker = regexp.MustCompile(`__PREFIX__|__COMPONENT_PREFIX__|__HASH__|__MEDIA_SCOPE__|__ROOT_VARIABLE_PREFIX__|__ROOT_PREFIX__|__ICON_PREFIX__|__KEYFRAME_PREFIX__|--ant-`)
+var marker = regexp.MustCompile(`\[class~="__(?:PREFIX|ROOT_PREFIX|ICON_PREFIX)__[-a-zA-Z0-9_]*"\]|__PREFIX__|__COMPONENT_PREFIX__|__HASH__|__MEDIA_SCOPE__|__ROOT_VARIABLE_PREFIX__|__ROOT_PREFIX__|__ICON_PREFIX__|__KEYFRAME_PREFIX__|--ant-`)
 
 func ID(component, prefix, hash, variablePrefix string, rootPrefix ...string) string {
 	if len(rootPrefix) > 1 {
@@ -50,9 +50,32 @@ func MediaCSS(source, prefix, hash, variablePrefix, rootPrefix, iconPrefix, them
 func expand(source, prefix, hash, variablePrefix string, rootPrefix, iconPrefix *string, theme string) string {
 	scope := ""
 	if hash != "" {
-		scope = `:where([class~="` + semanticstyles.Quote(hash) + `"])`
+		scope = `:where(.` + themestyle.Escape(hash) + `)`
 	}
 	return marker.ReplaceAllStringFunc(source, func(key string) string {
+		// Expand class tokens once. Native class selectors let the browser
+		// index rules by class instead of testing every class attribute.
+		if strings.HasPrefix(key, `[class~="`) {
+			name := key[len(`[class~="`) : len(key)-2]
+			base := prefix
+			switch {
+			case strings.HasPrefix(name, "__ROOT_PREFIX__"):
+				if rootPrefix == nil {
+					panic("structuralstyles: missing root prefix")
+				}
+				base = *rootPrefix
+				name = strings.TrimPrefix(name, "__ROOT_PREFIX__")
+			case strings.HasPrefix(name, "__ICON_PREFIX__"):
+				if iconPrefix == nil {
+					panic("structuralstyles: missing icon prefix")
+				}
+				base = *iconPrefix
+				name = strings.TrimPrefix(name, "__ICON_PREFIX__")
+			default:
+				name = strings.TrimPrefix(name, "__PREFIX__")
+			}
+			return "." + themestyle.Escape(base+name)
+		}
 		switch key {
 		case "__PREFIX__":
 			return semanticstyles.Quote(prefix)

@@ -26,6 +26,7 @@ type Props struct {
 	ID                            string
 	Key                           key.Value
 	Theme                         *theme.Config
+	TokenBindings                 TokenBindings
 	PrefixCls                     string
 	IconPrefixCls                 string
 	ComponentSize                 Size

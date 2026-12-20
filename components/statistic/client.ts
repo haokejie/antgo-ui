@@ -106,7 +106,7 @@ export const mount: Mount = (root, context) =>
         );
     };
     theme();
-    context.themes.observe(root, theme, { signal: owner.signal });
+    context.themes.observe(root, theme, { signal: owner.signal, tokens: [] });
 
     const down = timer?.type === "countdown";
     const target = timer ? new Date(value as string | number).getTime() : Number.NaN;

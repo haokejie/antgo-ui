@@ -14,6 +14,7 @@ import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { mountDOMEvents, validateDOMEvents } from "../../internal/browser/shared/dom-events";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { equalJSON } from "../../internal/browser/shared/json";
 import {
   captureLayoutTransitions,
@@ -564,7 +565,12 @@ export const mount: Mount = (root, context) =>
       const saved = snapshot(),
         dom = checkpointDOM(root),
         focus = captureFocus(),
-        native = context.checkpointNative(),
+        native =
+          fixedContents && !root.dataset.antgoForm
+            ? context.checkpointNative(
+                [c.binding?.model, c.resetBinding?.model].filter((name): name is string => !!name),
+              )
+            : context.checkpointNative(),
         models = context.models.snapshot(),
         order = context.themes.styleOrder(),
         regions = context.checkpointRegions(root),
@@ -700,22 +706,30 @@ export const mount: Mount = (root, context) =>
       if (!gesture || !draggers[gesture.index] || owner.signal.aborted) return;
       const events = new AbortController();
       gestures = events;
-      window.addEventListener("mousemove", (event) => dragTo(event.pageX, event.pageY), {
+      const pending = latestFrame(
+        (point: { pageX: number; pageY: number }) => dragTo(point.pageX, point.pageY),
+        events.signal,
+      );
+      const finish = () => {
+        pending.flush();
+        if (!events.signal.aborted) run(end);
+      };
+      window.addEventListener("mousemove", pending.schedule, {
         signal: events.signal,
       });
-      window.addEventListener("mouseup", () => run(end), { signal: events.signal });
+      window.addEventListener("mouseup", finish, { signal: events.signal });
       window.addEventListener(
         "touchmove",
         (event) => {
           if (event.touches.length === 1) {
             const touch = event.touches[0];
-            if (touch) dragTo(touch.pageX, touch.pageY);
+            if (touch) pending.schedule(touch);
           }
         },
         { signal: events.signal },
       );
-      window.addEventListener("touchend", () => run(end), { signal: events.signal });
-      window.addEventListener("touchcancel", () => run(end), { signal: events.signal });
+      window.addEventListener("touchend", finish, { signal: events.signal });
+      window.addEventListener("touchcancel", finish, { signal: events.signal });
     }
     function start(index: number, x: number, y: number) {
       const current = state();
@@ -817,7 +831,7 @@ export const mount: Mount = (root, context) =>
       () => {
         if (ready) run(paint);
       },
-      { signal: owner.signal },
+      { signal: owner.signal, tokens: [] },
     );
     mountDOMEvents(root, c.events, context, owner.signal);
     context.events.devWarning(root, c.warnings);

@@ -45,7 +45,7 @@ func TestResultScopedStyles(t *testing.T) {
 		if strings.Count(body, `data-antgo-structural-hash="`+hash+`"`) != 2 ||
 			!strings.Contains(strings.Join(strings.Fields(body), " "), "ant-result-info "+hash) ||
 			strings.Count(head, `data-antgo-shared-style="antgo-result-style-`) != 1 ||
-			!strings.Contains(head, `:where([class~="`+hash+`"]):where([class~="ant-result"])`) {
+			!strings.Contains(head, `:where(.`+hash+`):where(.ant-result)`) {
 			t.Fatalf("mode %t did not share one scoped SSR stylesheet", dev)
 		}
 	}
@@ -54,13 +54,13 @@ func TestResultScopedStyles(t *testing.T) {
 	}}
 	body, head := resultPage(t, settings, nil, false)
 	if !strings.Contains(strings.Join(strings.Fields(body), " "), "acme-result-info "+themestyle.HashClass("MyBrand", true, false)) ||
-		!strings.Contains(head, `[class~="glyph"]{font-size:var(--my-brand-result-icon-font-size)`) ||
+		!strings.Contains(head, `.glyph{font-size:var(--my-brand-result-icon-font-size)`) ||
 		!strings.Contains(head, `var(--my-brand-color-success)`) {
 		t.Fatal("Result did not preserve independent component, variable, and icon prefixes")
 	}
 	settings.Theme.Hashed = option.Some(false)
 	body, head = resultPage(t, settings, nil, false)
-	if !strings.Contains(body, `data-antgo-structural-hash=""`) || !strings.Contains(head, `:where([class~="acme-result"])`) || strings.Contains(head, `:where([class~="css-`) {
+	if !strings.Contains(body, `data-antgo-structural-hash=""`) || !strings.Contains(head, `:where(.acme-result)`) || strings.Contains(head, `:where(.css-`) {
 		t.Fatal("unhashed Result emitted a scoped hash")
 	}
 }
@@ -78,7 +78,7 @@ func TestResultZeroRuntimeStyles(t *testing.T) {
 	settings.PrefixCls = "shop"
 	settings.IconPrefixCls = "glyph"
 	_, head = resultPage(t, settings, result.Styles(), false)
-	if !strings.Contains(head, `:where([class~="shop-result"])`) || !strings.Contains(head, `[class~="glyph"]`) || !strings.Contains(head, `var(--shop-result-icon-font-size)`) {
+	if !strings.Contains(head, `:where(.shop-result)`) || !strings.Contains(head, `.glyph`) || !strings.Contains(head, `var(--shop-result-icon-font-size)`) {
 		t.Fatal("explicit custom static style missing")
 	}
 }

@@ -111,6 +111,8 @@ type Origin = "internal" | "external";
 type ModelListener = (changes: ReadonlyMap<string, Origin>) => void;
 type Subscription = {
   notify: ModelListener;
+  owner: HTMLElement | undefined;
+  deferred: boolean;
   order: number;
   // An empty list observes the whole model, including conditions on its root.
   paths: Map<string, NamePath[]>;
@@ -146,8 +148,28 @@ export class Models {
       this.localVersions.set(model.name, 0);
     }
   }
-  hasSubscribers(name: string): boolean {
-    return this.byModel.has(name);
+  private mounting: HTMLElement | undefined;
+  mountingOwner<T>(root: HTMLElement, mount: () => T): T {
+    const previous = this.mounting;
+    this.mounting = root;
+    try {
+      return mount();
+    } finally {
+      this.mounting = previous;
+    }
+  }
+  // Only synchronous subscribers can alter native state during publication.
+  // A subscription made outside a component needs the entire checkpoint.
+  nativeOwners(names: Iterable<string>): Set<HTMLElement> | undefined {
+    const owners = new Set<HTMLElement>();
+    for (const name of names) {
+      for (const item of this.byModel.get(name) ?? []) {
+        if (item.deferred) continue;
+        if (!item.owner) return;
+        owners.add(item.owner);
+      }
+    }
+    return owners;
   }
   get(name: string): JSONValue {
     if (!this.values.has(name)) throw new Error(`antgo: unknown model ${name}`);
@@ -300,8 +322,10 @@ export class Models {
   }
   snapshot(): ModelState {
     return {
-      values: structuredClone(this.values),
-      codecs: structuredClone(this.codecs),
+      // Stored values and codecs are immutable. Writes replace a single entry,
+      // and get/source clone values before exposing them to controls.
+      values: new Map(this.values),
+      codecs: new Map(this.codecs),
       versions: new Map(this.versions),
       localVersions: new Map(this.localVersions),
       responses: new Map(this.responses),
@@ -315,8 +339,8 @@ export class Models {
     this.versions.clear();
     this.localVersions.clear();
     this.responses.clear();
-    for (const [name, value] of snapshot.values) this.values.set(name, structuredClone(value));
-    for (const [name, codec] of snapshot.codecs) this.codecs.set(name, structuredClone(codec));
+    for (const [name, value] of snapshot.values) this.values.set(name, value);
+    for (const [name, codec] of snapshot.codecs) this.codecs.set(name, codec);
     for (const [name, version] of snapshot.versions) this.versions.set(name, version);
     for (const [name, version] of snapshot.localVersions) this.localVersions.set(name, version);
     for (const [name, request] of snapshot.responses) this.responses.set(name, request);
@@ -372,7 +396,11 @@ export class Models {
   }
   // Explicit refreshes (mount, rollback, provider changes) still reach every
   // subscriber, even when batched with writes to unrelated models.
-  subscribe(notify: ModelListener, dependencies: readonly ModelDependency[]): () => void {
+  subscribe(
+    notify: ModelListener,
+    dependencies: readonly ModelDependency[],
+    options?: { deferred: boolean },
+  ): () => void {
     const paths = new Map<string, NamePath[]>();
     const collect = (dependency: ModelDependency) => {
       if (!dependency) return;
@@ -386,7 +414,13 @@ export class Models {
       else if (fields.length) fields.push(parts);
     };
     dependencies.forEach(collect);
-    const subscription = { notify, order: this.nextOrder++, paths };
+    const subscription = {
+      notify,
+      owner: this.mounting,
+      deferred: options?.deferred ?? false,
+      order: this.nextOrder++,
+      paths,
+    };
     this.subscriptions.add(subscription);
     for (const name of paths.keys()) {
       const group = this.byModel.get(name) ?? new Set<Subscription>();

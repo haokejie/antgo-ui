@@ -247,7 +247,10 @@ export const mount: Mount = (root, context) =>
     };
     if (live) owner.cleanup(context.models.subscribe(() => update(false), sources));
     if (image) image.addEventListener("load", paint, { signal: owner.signal });
-    context.themes.observe(root, paint, { signal: owner.signal });
+    context.themes.observe(root, paint, {
+      signal: owner.signal,
+      tokens: config.color === undefined ? ["colorText"] : [],
+    });
     const bound = new WeakSet<Element>();
     const bind = () => {
       for (const target of root.querySelectorAll<HTMLElement>("[data-antgo-qrcode-refresh]")) {

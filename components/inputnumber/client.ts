@@ -699,7 +699,7 @@ export const mount: Mount = (root, context) =>
     });
     owner.cleanup(context.models.subscribe(refresh, [c.binding, c.disabledWhen]));
     owner.cleanup(observeInputNumberParent(root, refresh));
-    context.themes.observe(root, refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, { signal: owner.signal, tokens: [] });
     refresh();
     context.events.devWarning(root, c.warnings);
     return {

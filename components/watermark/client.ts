@@ -532,7 +532,7 @@ export const mount: Mount = (root, context) =>
           context.report(error);
         }
       },
-      { signal: owner.signal },
+      { signal: owner.signal, tokens: ["colorFill", "zIndexPopupBase", "fontSizeLG"] },
     );
     context.events.afterCommit(() =>
       queueMicrotask(() => {

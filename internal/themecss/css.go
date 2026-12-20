@@ -203,7 +203,7 @@ func serialize(id string, root bool, token map[string]any, components func(strin
 		out.WriteString(":root,")
 	}
 	out.WriteString(selector)
-	if namespace != nil {
+	if namespace != nil && namespace.Key != "" {
 		out.WriteString(",." + themestyle.Escape(namespace.Key))
 	}
 	out.WriteByte('{')
@@ -257,7 +257,7 @@ func serialize(id string, root bool, token map[string]any, components func(strin
 		selectors := []string{}
 		for _, class := range definition.Selectors {
 			selectors = append(selectors, class+selector)
-			if namespace != nil {
+			if namespace != nil && namespace.Key != "" {
 				selectors = append(selectors, class+"."+themestyle.Escape(namespace.Key))
 			}
 		}

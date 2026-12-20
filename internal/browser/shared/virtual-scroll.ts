@@ -1,5 +1,7 @@
 // Gesture handling for rc-virtual-list's overflow-hidden viewport. Direction,
 // wheel accumulation and the Firefox scroll events belong to each holder.
+import { latestFrame } from "./frame";
+
 type Bounds = {
   top: number;
   maxTop: number;
@@ -54,9 +56,9 @@ export function mountVirtualScroll(holder: HTMLElement, owner: ScrollOwner) {
   const firefox = /firefox/i.test(navigator.userAgent);
   const wheelAllowed = scrollLock(signal),
     touchAllowed = scrollLock(signal);
-  let frame = 0,
-    directionFrame = 0,
+  let directionFrame = 0,
     pending = 0,
+    horizontalDelta = 0,
     mouseWheel = false;
   let lastDelta: number | null = null,
     direction: "x" | "y" | "sx" | null = null;
@@ -64,6 +66,14 @@ export function mountVirtualScroll(holder: HTMLElement, owner: ScrollOwner) {
     const range = bounds();
     if (range) owner.vertical(range.top + delta, range.maxTop);
   }
+  const scroll = latestFrame(() => {
+    const x = horizontalDelta,
+      y = pending;
+    horizontalDelta = 0;
+    pending = 0;
+    if (x) owner.horizontal?.(x);
+    if (y) vertical(y * (mouseWheel ? 10 : 1));
+  }, signal);
   function wheel(event: Wheel) {
     const range = bounds();
     if (!range) return;
@@ -80,22 +90,16 @@ export function mountVirtualScroll(holder: HTMLElement, owner: ScrollOwner) {
         direction = owner.horizontal && Math.abs(event.deltaX) > Math.abs(event.deltaY) ? "x" : "y";
     }
     if (direction !== "y") {
-      owner.horizontal?.(direction === "sx" ? event.deltaY : event.deltaX);
+      horizontalDelta += direction === "sx" ? event.deltaY : event.deltaX;
+      scroll.schedule(undefined);
       if (!firefox) event.preventDefault?.();
       return;
     }
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
     if (!wheelAllowed(atEdge(range, event.deltaY)) || !capture(event)) return;
     pending += event.deltaY;
     lastDelta = event.deltaY;
     if (!firefox) event.preventDefault?.();
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const distance = pending * (mouseWheel ? 10 : 1);
-      pending = 0;
-      vertical(distance);
-    });
+    scroll.schedule(undefined);
   }
   holder.addEventListener("wheel", wheel, { passive: false, signal });
   holder.addEventListener(
@@ -252,7 +256,6 @@ export function mountVirtualScroll(holder: HTMLElement, owner: ScrollOwner) {
   signal.addEventListener(
     "abort",
     () => {
-      if (frame) cancelAnimationFrame(frame);
       if (directionFrame) cancelAnimationFrame(directionFrame);
       endTouch();
       stopInertia();

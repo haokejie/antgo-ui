@@ -972,7 +972,7 @@ export const mount: Mount = (root, context) =>
       () => {
         if (ready) report(paint);
       },
-      { signal: owner.signal },
+      { signal: owner.signal, tokens: ["motion"] },
     );
     paint();
     ready = true;

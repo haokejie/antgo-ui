@@ -4,6 +4,16 @@ import type { AliasToken, MapToken, OverrideToken, SeedToken } from '../interfac
 import seedToken from '../themes/seed';
 import getAlphaColor from './getAlphaColor';
 
+export function primaryAliases(mergedToken) {
+  return {
+    controlItemBgActive: mergedToken.colorPrimaryBg,
+    controlItemBgActiveHover: mergedToken.colorPrimaryBgHover,
+    controlItemBgActiveDisabled: mergedToken.colorFill,
+    controlTmpOutline: mergedToken.colorFillQuaternary,
+    controlOutline: getAlphaColor(mergedToken.colorPrimaryBg, mergedToken.colorBgContainer),
+  };
+}
+
 /** Raw merge of `@ant-design/cssinjs` token. Which need additional process */
 type RawMergedToken = MapToken & OverrideToken & { override: Partial<AliasToken> };
 
@@ -97,11 +107,7 @@ export default function formatToken(derivativeToken: RawMergedToken): AliasToken
     controlInteractiveSize: mergedToken.controlHeight / 2,
 
     controlItemBgHover: mergedToken.colorFillTertiary,
-    controlItemBgActive: mergedToken.colorPrimaryBg,
-    controlItemBgActiveHover: mergedToken.colorPrimaryBgHover,
-    controlItemBgActiveDisabled: mergedToken.colorFill,
-    controlTmpOutline: mergedToken.colorFillQuaternary,
-    controlOutline: getAlphaColor(mergedToken.colorPrimaryBg, mergedToken.colorBgContainer),
+    ...primaryAliases(mergedToken),
 
     lineType: mergedToken.lineType,
     borderRadius: mergedToken.borderRadius,

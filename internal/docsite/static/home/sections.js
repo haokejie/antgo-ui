@@ -8,6 +8,12 @@
   }
   new MutationObserver(updatePreset).observe(choice, { subtree: true, childList: true, characterData: true });
 
+  const color = document.getElementById("home-color");
+  const preview = color.closest(".studio-surface");
+  new MutationObserver(() => {
+    preview.toggleAttribute("data-color-preview", color.classList.contains("ant-color-picker-trigger-active"));
+  }).observe(color, { attributes: true, attributeFilter: ["class"] });
+
   const rail = document.getElementById("home-rail");
   const slides = [...rail.children];
   const prev = document.querySelector('[data-slide="prev"]');

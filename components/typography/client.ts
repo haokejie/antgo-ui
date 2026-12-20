@@ -1093,7 +1093,10 @@ export const mount: Mount = (source, context) =>
             paint();
           });
       },
-      { signal: owner.signal },
+      {
+        signal: owner.signal,
+        tokens: ["fontSize", "lineHeight", "fontFamily", "fontWeightStrong"],
+      },
     );
     if (c.edit?.binding || c.ellipsis?.binding || c.ellipsis?.rowsBinding)
       owner.cleanup(

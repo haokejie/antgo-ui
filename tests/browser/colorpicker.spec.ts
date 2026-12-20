@@ -76,11 +76,15 @@ async function drag(
   await page.mouse.move(box.x + box.width * start[0], box.y + box.height * start[1]);
   await page.mouse.down();
   try {
-    for (let i = 1; i <= 3; i++)
+    // Each point in this oracle comparison represents a distinct displayed frame.
+    for (let i = 1; i <= 3; i++) {
+      await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
       await page.mouse.move(
         box.x + box.width * (start[0] + ((end[0] - start[0]) * i) / 3),
         box.y + box.height * (start[1] + ((end[1] - start[1]) * i) / 3),
       );
+    }
+    await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
     await beforeRelease?.();
   } finally {
     await page.mouse.up();

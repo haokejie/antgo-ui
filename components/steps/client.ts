@@ -526,7 +526,7 @@ export const mountWithStyle = (
     mounted = true;
     if (config.binding || config.itemCountBinding)
       owner.cleanup(context.models.subscribe(render, [config.binding, config.itemCountBinding]));
-    context.themes.observe(root, theme, { signal: owner.signal });
+    context.themes.observe(root, theme, { signal: owner.signal, tokens: ["screen*"] });
     context.events.devWarning(root, config.warnings);
     return {
       update: render,

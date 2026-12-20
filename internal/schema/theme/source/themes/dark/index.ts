@@ -56,9 +56,15 @@ const derivative: DerivativeFunc<SeedToken, MapToken> = (token, mapToken) => {
 
     // Customize selected item background color
     // https://github.com/ant-design/ant-design/issues/30524#issuecomment-871961867
+    ...darkPrimaryBackground(colorMapToken),
+  };
+};
+
+export function darkPrimaryBackground(colorMapToken) {
+  return {
     colorPrimaryBg: colorMapToken.colorPrimaryBorder,
     colorPrimaryBgHover: colorMapToken.colorPrimaryBorderHover,
   };
-};
+}
 
 export default derivative;

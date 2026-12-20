@@ -86,30 +86,40 @@ export function merge(parent, local) {
   };
 }
 
+export function resolveComponent(name, token, effective) {
+  const settings = effective.components[name] ?? {};
+  let custom = settings.token ?? {};
+  const algorithm = settings.algorithm;
+  if (algorithm && algorithm.mode !== 'off') {
+    const names = algorithm.mode === 'inherit' ? effective.algorithm : algorithm.names;
+    custom = derive({ ...token, ...custom }, custom, names, name);
+  }
+  // Native getDefaultComponentToken prepares raw custom values before
+  // getComponentToken overlays deprecated aliases onto the resolved defaults.
+  const defaults = componentDefaults[name]({ ...token, ...custom });
+  const compatibility = applyDeprecatedTokens(name, custom);
+  custom = compatibility.token;
+  const component = { ...defaults, ...custom };
+  Object.keys(component).forEach((key) => {
+    if (component[key] === token[key]) delete component[key];
+  });
+  return { token: { ...defaults, ...component }, warnings: compatibility.warnings };
+}
+
 export function resolve(parent, local) {
   const effective = merge(parent, local);
   const token = compute(effective.token, effective.algorithm);
   const components = {};
   const tokenWarnings = {};
   Object.keys(componentDefaults).forEach((name) => {
-    const settings = effective.components[name] ?? {};
-    let custom = settings.token ?? {};
-    const algorithm = settings.algorithm;
-    if (algorithm && algorithm.mode !== 'off') {
-      const names = algorithm.mode === 'inherit' ? effective.algorithm : algorithm.names;
-      custom = derive({ ...token, ...custom }, custom, names, name);
-    }
-    // Native getDefaultComponentToken prepares raw custom values before
-    // getComponentToken overlays deprecated aliases onto the resolved defaults.
-    const defaults = componentDefaults[name]({ ...token, ...custom });
-    const compatibility = applyDeprecatedTokens(name, custom);
-    custom = compatibility.token;
-    if (compatibility.warnings.length) tokenWarnings[name] = compatibility.warnings;
-    const component = { ...defaults, ...custom };
-    Object.keys(component).forEach((key) => {
-      if (component[key] === token[key]) delete component[key];
-    });
-    components[name] = { ...defaults, ...component };
+    const result = resolveComponent(name, token, effective);
+    components[name] = result.token;
+    if (result.warnings.length) tokenWarnings[name] = result.warnings;
   });
-  return { effective, token, components, ...(Object.keys(tokenWarnings).length ? { tokenWarnings } : {}) };
+  return {
+    effective,
+    token,
+    components,
+    ...(Object.keys(tokenWarnings).length ? { tokenWarnings } : {}),
+  };
 }

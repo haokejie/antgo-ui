@@ -414,3 +414,22 @@ test("local intermediate values only checkpoint native controls when observed", 
   await write("#000000");
   assert.equal(checkpoints, 1);
 });
+
+test("native checkpoints follow immediate model subscribers and release unmounted owners", () => {
+  const { models } = environment();
+  const slider = {},
+    other = {};
+  const release = models.mountingOwner(slider, () => {
+    models.mountingOwner(other, () => models.subscribe(() => {}, [{ model: "other" }]));
+    return models.subscribe(() => {}, [{ model: "reply" }]);
+  });
+  const deferred = models.subscribe(() => {}, [{ model: "reply" }], { deferred: true });
+  assert.deepEqual([...models.nativeOwners(["reply"])], [slider]);
+  assert.deepEqual([...models.nativeOwners(["other"])], [other]);
+  release();
+  assert.equal(models.nativeOwners(["reply"]).size, 0);
+  deferred();
+  const external = models.subscribe(() => {}, [{ model: "reply" }]);
+  assert.equal(models.nativeOwners(["reply"]), undefined);
+  external();
+});

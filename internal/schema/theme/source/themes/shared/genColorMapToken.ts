@@ -9,6 +9,21 @@ interface PaletteGenerators {
   generateNeutralColorPalettes: GenerateNeutralColorMap;
 }
 
+export function primaryMap(primaryColors) {
+  return {
+    colorPrimaryBg: primaryColors[1],
+    colorPrimaryBgHover: primaryColors[2],
+    colorPrimaryBorder: primaryColors[3],
+    colorPrimaryBorderHover: primaryColors[4],
+    colorPrimaryHover: primaryColors[5],
+    colorPrimary: primaryColors[6],
+    colorPrimaryActive: primaryColors[7],
+    colorPrimaryTextHover: primaryColors[8],
+    colorPrimaryText: primaryColors[9],
+    colorPrimaryTextActive: primaryColors[10],
+  };
+}
+
 export default function genColorMapToken(
   seed: SeedToken,
   { generateColorPalettes, generateNeutralColorPalettes }: PaletteGenerators,
@@ -51,16 +66,7 @@ export default function genColorMapToken(
   return {
     ...neutralColors,
 
-    colorPrimaryBg: primaryColors[1],
-    colorPrimaryBgHover: primaryColors[2],
-    colorPrimaryBorder: primaryColors[3],
-    colorPrimaryBorderHover: primaryColors[4],
-    colorPrimaryHover: primaryColors[5],
-    colorPrimary: primaryColors[6],
-    colorPrimaryActive: primaryColors[7],
-    colorPrimaryTextHover: primaryColors[8],
-    colorPrimaryText: primaryColors[9],
-    colorPrimaryTextActive: primaryColors[10],
+    ...primaryMap(primaryColors),
 
     colorSuccessBg: successColors[1],
     colorSuccessBgHover: successColors[2],

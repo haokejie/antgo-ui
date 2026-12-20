@@ -22,6 +22,7 @@ import {
   projectFieldAssociations,
 } from "../../internal/browser/shared/fields";
 import { registerFocusControl } from "../../internal/browser/shared/focus-control";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { equalJSON } from "../../internal/browser/shared/json";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { prepareSemanticStyle } from "../../internal/browser/shared/semantic-styles";
@@ -352,7 +353,10 @@ export const mount: Mount = (root, context) =>
         models = context.models.snapshot(),
         batch = context.models.batch(),
         publication = context.events.publication(),
-        native = writeModel && config.binding ? context.checkpointNative() : undefined;
+        native =
+          writeModel && config.binding
+            ? context.checkpointNative([config.binding.model])
+            : undefined;
       busy = true;
       try {
         run();
@@ -449,26 +453,35 @@ export const mount: Mount = (root, context) =>
         context.report(error);
       }
     };
+    const motion = latestFrame(
+      ({ index, event }: { index: number; event: MouseEvent }) =>
+        report(() => {
+          if (disabled()) return;
+          const next = hit(index, event);
+          if (next === hover && cleaned === null && !config.onHoverChange) return;
+          transaction(() => {
+            if (next !== cleaned) {
+              hover = next;
+              cleaned = null;
+            }
+            emitHover(next);
+          });
+        }),
+      owner.signal,
+    );
+    root.addEventListener("mousedown", motion.flush, { capture: true, signal: owner.signal });
     for (const [index, radio] of radios.entries()) {
-      radio.addEventListener(
-        "mousemove",
-        (event) =>
-          report(() => {
-            if (disabled()) return;
-            transaction(() => {
-              const next = hit(index, event);
-              if (next !== cleaned) {
-                hover = next;
-                cleaned = null;
-              }
-              emitHover(next);
-            });
-          }),
-        { signal: owner.signal },
-      );
-      radio.addEventListener("click", (event) => report(() => click(index, event)), {
+      radio.addEventListener("mousemove", (event) => motion.schedule({ index, event }), {
         signal: owner.signal,
       });
+      radio.addEventListener(
+        "click",
+        (event) => {
+          motion.flush();
+          report(() => click(index, event));
+        },
+        { signal: owner.signal },
+      );
       radio.addEventListener(
         "keydown",
         (event) =>
@@ -522,9 +535,16 @@ export const mount: Mount = (root, context) =>
         }),
       { signal: owner.signal },
     );
-    root.addEventListener("mouseleave", (event) => report(() => transaction(() => leave(event))), {
-      signal: owner.signal,
-    });
+    root.addEventListener(
+      "mouseleave",
+      (event) => {
+        motion.flush();
+        report(() => transaction(() => leave(event)));
+      },
+      {
+        signal: owner.signal,
+      },
+    );
     root.addEventListener(
       "mouseenter",
       (event) =>
@@ -578,7 +598,7 @@ export const mount: Mount = (root, context) =>
     };
     const unsubscribe = context.models.subscribe(update, [config.binding, config.disabledWhen]);
     owner.cleanup(unsubscribe);
-    context.themes.observe(root, update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal, tokens: [] });
     update();
     return {
       update,

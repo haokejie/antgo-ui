@@ -70,9 +70,13 @@ async function theme(page: Page, scope: string, mode: string) {
   await expect.poll(() => changes(page, scope)).toBeGreaterThan(before);
 }
 async function styles(page: Page) {
-  return page
-    .locator("head style")
-    .evaluateAll((nodes) => nodes.map((node) => ({ id: node.id, text: node.textContent })));
+  return page.locator("head style").evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      id: node.id,
+      text: node.textContent,
+      rules: Array.from((node as HTMLStyleElement).sheet?.cssRules ?? [], (rule) => rule.cssText),
+    })),
+  );
 }
 async function runtime(page: Page, id: string, action: "mount" | "destroy") {
   await page.evaluate(
@@ -390,22 +394,18 @@ test("failed theme stylesheet publication restores colors and leaves retry diagn
   const errors = await open(page, "primary");
   const before = await styles(page);
   await page.evaluate(() => {
-    const descriptor = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
-    if (!descriptor?.set) throw Error("missing native textContent setter");
-    const setter = descriptor.set;
-    Object.defineProperty(Node.prototype, "textContent", {
-      ...descriptor,
-      set(value) {
-        setter.call(this, value);
-        if (
-          this instanceof HTMLStyleElement &&
-          this.id === "antgo-theme-style-token-warning-scope"
-        ) {
-          Object.defineProperty(Node.prototype, "textContent", descriptor);
-          throw Error("token warning theme style fault");
-        }
-      },
-    });
+    const original = CSSStyleDeclaration.prototype.setProperty;
+    CSSStyleDeclaration.prototype.setProperty = function (name, value, priority) {
+      original.call(this, name, value, priority);
+      const owner = this.parentRule?.parentStyleSheet?.ownerNode;
+      if (
+        owner instanceof HTMLStyleElement &&
+        owner.id === "antgo-theme-style-token-warning-scope"
+      ) {
+        CSSStyleDeclaration.prototype.setProperty = original;
+        throw Error("token warning theme style fault");
+      }
+    };
   });
   await page.locator("#token-warning-scope-legacy").click();
   await expect.poll(() => errors.join(" ")).toContain("token warning theme style fault");

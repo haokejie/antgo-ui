@@ -12,6 +12,7 @@ import {
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { mountDOMEvents } from "../../internal/browser/shared/dom-events";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { ownMutableStyle } from "../../internal/browser/shared/semantic-styles";
 import { activateStructuralStyle } from "../../internal/browser/shared/structural-style";
@@ -832,22 +833,50 @@ export const mount: Mount = (root, context) =>
         }
       });
     }
+    // Decide scroll cancellation synchronously using the native gesture rules.
+    // Share measurements across moves, and commit the accumulated patch once.
+    let swipe: Partial<State> | undefined;
+    let measured: Metrics | undefined;
+    const notifications: (() => void)[] = [];
+    const motion = latestFrame(() => {
+      const next = swipe,
+        callbacks = notifications.splice(0);
+      swipe = undefined;
+      measured = undefined;
+      if (!next || !state.dragging) return;
+      run(() => {
+        if (next.swiping) clickable = false;
+        Object.assign(state, next);
+        for (const notify of callbacks) notify();
+        notifyReInit = true;
+      });
+    }, owner.signal);
     function move(event: MouseEvent | TouchEvent) {
       if (p.unslick || !p.touchMove || !state.dragging) return;
-      run(() => {
+      try {
+        const currentSpec = current();
+        measured ??= metrics();
         const patch = swipeMove(
           gesture(event),
-          { ...current(), slideIndex: state.currentSlide },
-          metrics(),
+          {
+            ...currentSpec,
+            ...swipe,
+            slideIndex: state.currentSlide,
+            touchObject: { ...(swipe?.touchObject ?? state.touchObject) },
+            onEdge: (direction) => notifications.push(() => currentSpec.onEdge?.(direction)),
+            swipeEvent: (direction) =>
+              notifications.push(() => currentSpec.swipeEvent?.(direction)),
+          },
+          measured,
         );
-        if (patch) {
-          if (patch.swiping) clickable = false;
-          Object.assign(state, patch);
-          notifyReInit = true;
-        }
-      });
+        if (patch) swipe = { ...swipe, ...patch };
+        motion.schedule(undefined);
+      } catch (error) {
+        context.report(error);
+      }
     }
     function end(event: MouseEvent | TouchEvent) {
+      motion.flush();
       if (p.unslick || !p.touchMove || (!state.dragging && event.type !== "touchend")) return;
       run(() => {
         const patch = swipeEnd(

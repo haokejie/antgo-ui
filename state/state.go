@@ -238,8 +238,16 @@ func Field[T, R any](ref Ref[R], path NamePath) Binding[T] {
 	return Binding[T]{definition: ref.definition, path: path}
 }
 
+// ScalarSource exposes the typed source to declarations that combine different scalar types.
+func (b Binding[T]) ScalarSource(ctx context.Context) (json.RawMessage, any, error) {
+	return b.source(ctx, true)
+}
+
 // Source returns the checked, descriptive binding and initial display value.
 func (b Binding[T]) Source(ctx context.Context) (json.RawMessage, T, error) {
+	return b.source(ctx, false)
+}
+func (b Binding[T]) source(ctx context.Context, required bool) (json.RawMessage, T, error) {
 	var zero T
 	d := b.definition
 	if d == nil {
@@ -282,6 +290,9 @@ func (b Binding[T]) Source(ctx context.Context) (json.RawMessage, T, error) {
 	}
 	if !codec.BindingCompatible(field, expected) {
 		return nil, zero, fmt.Errorf("state: binding codec mismatch %s / %s", field.Kind, expected.Kind)
+	}
+	if required && (!present || value == nil) {
+		return nil, zero, fmt.Errorf("state: bound scalar is absent")
 	}
 	if present && value != nil {
 		encoded, e := json.Marshal(value)

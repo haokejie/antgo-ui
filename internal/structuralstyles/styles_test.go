@@ -9,7 +9,7 @@ import (
 func TestRootMotionPrefixExpandsOnceWithoutReparsingCallerText(t *testing.T) {
 	source := `__HASH__[class~="__PREFIX__"] .__ROOT_PREFIX__-slide-up{color:var(--ant-color-text)}`
 	got := structuralstyles.CSS(source, "select.__ROOT_PREFIX__", "hash__PREFIX__", "v", "root.__HASH__")
-	want := `:where([class~="hash__PREFIX__"])[class~="select.__ROOT_PREFIX__"] .root\.__HASH__-slide-up{color:var(--v-color-text)}`
+	want := `:where(.hash__PREFIX__).select\.__ROOT_PREFIX__ .root\.__HASH__-slide-up{color:var(--v-color-text)}`
 	if got != want {
 		t.Fatalf("caller text was reparsed or escaped incorrectly:\ngot  %s\nwant %s", got, want)
 	}
@@ -22,7 +22,7 @@ func TestRootMotionPrefixHasAnIndependentStyleIdentity(t *testing.T) {
 		t.Fatal("different global motion prefixes must not share a component style ID")
 	}
 	legacy := structuralstyles.CSS(`__HASH__[class~="__PREFIX__"]{color:var(--ant-color-text)}`, "input", "", "ant")
-	if legacy != `[class~="input"]{color:var(--ant-color-text)}` {
+	if legacy != `.input{color:var(--ant-color-text)}` {
 		t.Fatal("components without a global motion prefix changed", legacy)
 	}
 }
@@ -51,7 +51,7 @@ func TestKeyframePrefixFollowsNativeHashModeWithoutReparsing(t *testing.T) {
 func TestFamilyMarkersKeepLiteralPrefixes(t *testing.T) {
 	source := `[class~="__PREFIX__"] [class~="__ICON_PREFIX__"]{--__ROOT_PREFIX__-gap:var(--ant-margin);}`
 	got := structuralstyles.CSSWithIcon(source, "literal__ICON_PREFIX__", "", "tenant", "root", "--ant-icons")
-	want := `[class~="literal__ICON_PREFIX__"] [class~="--ant-icons"]{--root-gap:var(--tenant-margin);}`
+	want := `.literal__ICON_PREFIX__ .--ant-icons{--root-gap:var(--tenant-margin);}`
 	if got != want {
 		t.Fatalf("marker expansion rewrote a caller prefix: %s", got)
 	}
@@ -63,7 +63,7 @@ func TestFamilyMarkersKeepLiteralPrefixes(t *testing.T) {
 func TestComponentVariablePrefixIsIndependentAndExpandedOnce(t *testing.T) {
 	source := `[class~="__PREFIX__"]{width:var(--__COMPONENT_PREFIX__-sm-width);color:var(--ant-color-text)} .__ROOT_PREFIX__-zoom{font-family:"__ICON_PREFIX__"}`
 	got := structuralstyles.CSSWithIcon(source, "local.__ROOT_PREFIX__", "", "tenant", "root", "icons")
-	want := `[class~="local.__ROOT_PREFIX__"]{width:var(--local\.__ROOT_PREFIX__-sm-width);color:var(--tenant-color-text)} .root-zoom{font-family:"icons"}`
+	want := `.local\.__ROOT_PREFIX__{width:var(--local\.__ROOT_PREFIX__-sm-width);color:var(--tenant-color-text)} .root-zoom{font-family:"icons"}`
 	if got != want {
 		t.Fatalf("component variable prefix expanded incorrectly:\ngot %s\nwant %s", got, want)
 	}

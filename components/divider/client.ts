@@ -72,7 +72,7 @@ export const mount: Mount = (root, context) =>
       if (!zero) activateDividerStyle(prefix, hash, scope.namespace.prefix, context);
     };
     update();
-    context.themes.observe(root, update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal, tokens: [] });
     return {
       update,
       snapshot: () => ({ zeroRuntime: zero }),

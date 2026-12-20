@@ -28,6 +28,7 @@ import {
 } from "../../internal/browser/shared/focus";
 import { registerFocusControl } from "../../internal/browser/shared/focus-control";
 import { registerFocusLock } from "../../internal/browser/shared/focus-lock";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { equalJSON } from "../../internal/browser/shared/json";
 import { linkPortal, logicalContains } from "../../internal/browser/shared/logical-tree";
 import { validatePreparedContent } from "../../internal/browser/shared/prepared-content";
@@ -310,41 +311,38 @@ export const mount: Mount = (root, context) =>
       if (!gesture || !wrapper) return;
       const events = new AbortController();
       dragEvents = events;
-      document.addEventListener(
-        "mousemove",
-        (event) => {
-          if (!gesture || busy || disposed) return;
-          // The portal, motion, focus lock and descendants remain mounted
-          // throughout a resize. Only the wrapper dimension changes.
-          const previous = current;
+      const pending = latestFrame((event: MouseEvent) => {
+        if (!gesture || busy || disposed) return;
+        // The portal, motion, focus lock and descendants remain mounted
+        // throughout a resize. Only the wrapper dimension changes.
+        const previous = current;
+        try {
+          current = resized(
+            gesture.size,
+            gesture.position,
+            horizontal ? event.clientX : event.clientY,
+            c.placement,
+            c.maxSize,
+          );
+          semantic.write(plan());
+          emit("resize", c.onResize, current);
+        } catch (error) {
+          current = previous;
           try {
-            current = resized(
-              gesture.size,
-              gesture.position,
-              horizontal ? event.clientX : event.clientY,
-              c.placement,
-              c.maxSize,
-            );
             semantic.write(plan());
-            emit("resize", c.onResize, current);
-          } catch (error) {
-            current = previous;
-            try {
-              semantic.write(plan());
-            } catch (rollback) {
-              context.report(
-                new AggregateError([error, rollback], "drawer: resize rollback failed"),
-              );
-              return;
-            }
-            context.report(error);
+          } catch (rollback) {
+            context.report(new AggregateError([error, rollback], "drawer: resize rollback failed"));
+            return;
           }
-        },
-        { signal: events.signal },
-      );
+          context.report(error);
+        }
+      }, events.signal);
+      document.addEventListener("mousemove", pending.schedule, { signal: events.signal });
       document.addEventListener(
         "mouseup",
-        () =>
+        () => {
+          pending.flush();
+          if (events.signal.aborted) return;
           run(() => {
             if (!gesture || !wrapper) return;
             gesture = null;
@@ -352,7 +350,8 @@ export const mount: Mount = (root, context) =>
             paint();
             const rect = wrapper.getBoundingClientRect();
             emit("resizeEnd", c.onResizeEnd, horizontal ? rect.width : rect.height);
-          }),
+          });
+        },
         { signal: events.signal },
       );
     }
@@ -841,7 +840,7 @@ export const mount: Mount = (root, context) =>
       () => {
         if (ready) run(paint);
       },
-      { signal: owner.signal },
+      { signal: owner.signal, tokens: ["motion", "zIndexPopupBase"] },
     );
     owner.cleanup(() => {
       disposed = true;

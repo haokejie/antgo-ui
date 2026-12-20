@@ -429,7 +429,7 @@ export const mount: Mount = (root, context) =>
     if (config.binding || config.disabledWhen)
       owner.cleanup(context.models.subscribe(refresh, [config.binding, config.disabledWhen]));
     owner.cleanup(observeSegmentedParent(root, refresh));
-    context.themes.observe(root, theme, { signal: owner.signal });
+    context.themes.observe(root, theme, { signal: owner.signal, tokens: [] });
     theme();
     refresh();
     return {

@@ -258,7 +258,7 @@ export const mount: Mount = (root, context) =>
       }
     };
     theme();
-    context.themes.observe(root, theme, { signal: owner.signal });
+    context.themes.observe(root, theme, { signal: owner.signal, tokens: [] });
     return {
       update: theme,
       beforeMount: refresh,

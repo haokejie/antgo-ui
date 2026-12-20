@@ -985,6 +985,20 @@ var PresetColors = [
 ];
 
 // internal/schema/theme/source/themes/shared/genColorMapToken.ts
+function primaryMap(primaryColors) {
+  return {
+    colorPrimaryBg: primaryColors[1],
+    colorPrimaryBgHover: primaryColors[2],
+    colorPrimaryBorder: primaryColors[3],
+    colorPrimaryBorderHover: primaryColors[4],
+    colorPrimaryHover: primaryColors[5],
+    colorPrimary: primaryColors[6],
+    colorPrimaryActive: primaryColors[7],
+    colorPrimaryTextHover: primaryColors[8],
+    colorPrimaryText: primaryColors[9],
+    colorPrimaryTextActive: primaryColors[10]
+  };
+}
 function genColorMapToken(seed, { generateColorPalettes: generateColorPalettes3, generateNeutralColorPalettes: generateNeutralColorPalettes3 }) {
   const {
     colorSuccess: colorSuccessBase,
@@ -1015,16 +1029,7 @@ function genColorMapToken(seed, { generateColorPalettes: generateColorPalettes3,
   });
   return {
     ...neutralColors,
-    colorPrimaryBg: primaryColors[1],
-    colorPrimaryBgHover: primaryColors[2],
-    colorPrimaryBorder: primaryColors[3],
-    colorPrimaryBorderHover: primaryColors[4],
-    colorPrimaryHover: primaryColors[5],
-    colorPrimary: primaryColors[6],
-    colorPrimaryActive: primaryColors[7],
-    colorPrimaryTextHover: primaryColors[8],
-    colorPrimaryText: primaryColors[9],
-    colorPrimaryTextActive: primaryColors[10],
+    ...primaryMap(primaryColors),
     colorSuccessBg: successColors[1],
     colorSuccessBgHover: successColors[2],
     colorSuccessBorder: successColors[3],
@@ -1404,10 +1409,15 @@ var derivative2 = (token, mapToken) => {
     ...presetColorHoverActiveTokens,
     // Customize selected item background color
     // https://github.com/ant-design/ant-design/issues/30524#issuecomment-871961867
+    ...darkPrimaryBackground(colorMapToken)
+  };
+};
+function darkPrimaryBackground(colorMapToken) {
+  return {
     colorPrimaryBg: colorMapToken.colorPrimaryBorder,
     colorPrimaryBgHover: colorMapToken.colorPrimaryBorderHover
   };
-};
+}
 var dark_default = derivative2;
 
 // internal/schema/theme/source/themes/compact/genCompactSizeMapToken.ts
@@ -1467,6 +1477,15 @@ function getAlphaColor3(frontColor, backgroundColor) {
 var getAlphaColor_default = getAlphaColor3;
 
 // internal/schema/theme/source/util/alias.ts
+function primaryAliases(mergedToken) {
+  return {
+    controlItemBgActive: mergedToken.colorPrimaryBg,
+    controlItemBgActiveHover: mergedToken.colorPrimaryBgHover,
+    controlItemBgActiveDisabled: mergedToken.colorFill,
+    controlTmpOutline: mergedToken.colorFillQuaternary,
+    controlOutline: getAlphaColor_default(mergedToken.colorPrimaryBg, mergedToken.colorBgContainer)
+  };
+}
 function formatToken(derivativeToken) {
   const { override, ...restToken } = derivativeToken;
   const overrideTokens = { ...override };
@@ -1532,11 +1551,7 @@ function formatToken(derivativeToken) {
     // Checkbox size and expand icon size
     controlInteractiveSize: mergedToken.controlHeight / 2,
     controlItemBgHover: mergedToken.colorFillTertiary,
-    controlItemBgActive: mergedToken.colorPrimaryBg,
-    controlItemBgActiveHover: mergedToken.colorPrimaryBgHover,
-    controlItemBgActiveDisabled: mergedToken.colorFill,
-    controlTmpOutline: mergedToken.colorFillQuaternary,
-    controlOutline: getAlphaColor_default(mergedToken.colorPrimaryBg, mergedToken.colorBgContainer),
+    ...primaryAliases(mergedToken),
     lineType: mergedToken.lineType,
     borderRadius: mergedToken.borderRadius,
     borderRadiusXS: mergedToken.borderRadiusXS,
@@ -3245,30 +3260,39 @@ function merge(parent, local) {
     ...local.zeroRuntime !== void 0 || styleParent.zeroRuntime !== void 0 ? { zeroRuntime: local.zeroRuntime ?? styleParent.zeroRuntime } : {}
   };
 }
+function resolveComponent(name, token, effective) {
+  const settings = effective.components[name] ?? {};
+  let custom = settings.token ?? {};
+  const algorithm = settings.algorithm;
+  if (algorithm && algorithm.mode !== "off") {
+    const names = algorithm.mode === "inherit" ? effective.algorithm : algorithm.names;
+    custom = derive({ ...token, ...custom }, custom, names, name);
+  }
+  const defaults = componentDefaults[name]({ ...token, ...custom });
+  const compatibility = applyDeprecatedTokens(name, custom);
+  custom = compatibility.token;
+  const component = { ...defaults, ...custom };
+  Object.keys(component).forEach((key) => {
+    if (component[key] === token[key]) delete component[key];
+  });
+  return { token: { ...defaults, ...component }, warnings: compatibility.warnings };
+}
 function resolve(parent, local) {
   const effective = merge(parent, local);
   const token = compute(effective.token, effective.algorithm);
   const components = {};
   const tokenWarnings = {};
   Object.keys(componentDefaults).forEach((name) => {
-    const settings = effective.components[name] ?? {};
-    let custom = settings.token ?? {};
-    const algorithm = settings.algorithm;
-    if (algorithm && algorithm.mode !== "off") {
-      const names = algorithm.mode === "inherit" ? effective.algorithm : algorithm.names;
-      custom = derive({ ...token, ...custom }, custom, names, name);
-    }
-    const defaults = componentDefaults[name]({ ...token, ...custom });
-    const compatibility = applyDeprecatedTokens(name, custom);
-    custom = compatibility.token;
-    if (compatibility.warnings.length) tokenWarnings[name] = compatibility.warnings;
-    const component = { ...defaults, ...custom };
-    Object.keys(component).forEach((key) => {
-      if (component[key] === token[key]) delete component[key];
-    });
-    components[name] = { ...defaults, ...component };
+    const result = resolveComponent(name, token, effective);
+    components[name] = result.token;
+    if (result.warnings.length) tokenWarnings[name] = result.warnings;
   });
-  return { effective, token, components, ...Object.keys(tokenWarnings).length ? { tokenWarnings } : {} };
+  return {
+    effective,
+    token,
+    components,
+    ...Object.keys(tokenWarnings).length ? { tokenWarnings } : {}
+  };
 }
 export {
   applyDeprecatedTokens,
@@ -3276,13 +3300,19 @@ export {
   builtin,
   componentDefaults,
   compute,
+  generateColorPalettes2 as darkPalettes,
+  darkPrimaryBackground,
   derive,
   emptyColors,
+  genRadius_default as genRadius,
   generateColorPalettes,
   merge,
+  primaryAliases,
+  primaryMap,
   progressBright,
   progressLayout,
   resolve,
+  resolveComponent,
   seed_default as seed,
   tagColorStyle,
   tokenWarningCatalog,

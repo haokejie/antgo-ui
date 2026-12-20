@@ -308,7 +308,7 @@ export const mount: Mount = (root, context) =>
         media.start();
         refresh();
       },
-      { signal: owner.signal },
+      { signal: owner.signal, tokens: ["screen*"] },
     );
     return {
       beforeMount() {

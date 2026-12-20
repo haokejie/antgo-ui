@@ -34,6 +34,7 @@ import {
   validateVariantSource,
   variants,
 } from "../../internal/browser/shared/form-variant";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { inputElement } from "../../internal/browser/shared/input-control";
 import { registerInputParent } from "../../internal/browser/shared/input-parent";
 import { linkPortal, logicalContains } from "../../internal/browser/shared/logical-tree";
@@ -3318,15 +3319,18 @@ const mountSelect: Mount = (root, context) =>
         { signal: owner.signal },
       );
       scrollbar.addEventListener("mousemove", flashScrollbar, { signal: owner.signal });
+      const pending = latestFrame((event: MouseEvent) => {
+        if (!dragging || !scrollbar || !holder) return;
+        fromThumb(
+          dragging.top +
+            ((event.clientY - dragging.y) * holder.offsetHeight) /
+              scrollbar.getBoundingClientRect().height,
+        );
+      }, owner.signal);
       document.addEventListener(
         "mousemove",
         (event) => {
-          if (!dragging || !scrollbar || !holder) return;
-          fromThumb(
-            dragging.top +
-              ((event.clientY - dragging.y) * holder.offsetHeight) /
-                scrollbar.getBoundingClientRect().height,
-          );
+          if (dragging) pending.schedule(event);
         },
         { signal: owner.signal },
       );
@@ -3334,6 +3338,7 @@ const mountSelect: Mount = (root, context) =>
         "mouseup",
         () => {
           if (dragging) {
+            pending.flush();
             dragging = undefined;
             schedule();
           }
@@ -4073,7 +4078,10 @@ const mountSelect: Mount = (root, context) =>
         c.placementBinding,
       ]),
     );
-    context.themes.observe(root, refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, {
+      signal: owner.signal,
+      tokens: ["motion", "zIndexPopupBase", "fontSize", "controlHeight"],
+    });
     owner.cleanup(() => {
       activeTask = undefined;
       compositionSearch = undefined;

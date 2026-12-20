@@ -19,6 +19,7 @@ import {
 import { fieldChange, fieldValidate, normalize } from "../../internal/browser/shared/fields";
 import { captureFocus, isRestoringFocus, restoreFocus } from "../../internal/browser/shared/focus";
 import { registerFocusControl } from "../../internal/browser/shared/focus-control";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { equalJSON } from "../../internal/browser/shared/json";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { prepareSemanticStyle } from "../../internal/browser/shared/semantic-styles";
@@ -568,7 +569,7 @@ export const mount: Mount = (root, context) =>
         publication = context.events.publication();
       const dom = checkpointDOM(root),
         focus = captureFocus(),
-        native = c.binding ? context.checkpointNative() : undefined;
+        native = c.binding ? context.checkpointNative([c.binding.model]) : undefined;
       const savedTips = [...tips.values()].map((tip) => ({
         tip,
         saved: context.captureTree(tip.source),
@@ -696,20 +697,26 @@ export const mount: Mount = (root, context) =>
       const control = new AbortController();
       dragEvents = control;
       const target = dragOrigin.touch ?? document;
-      const move = (event: Event) =>
+      const pending = latestFrame((next: { x: number; y: number }) => {
+        if (!dragOrigin) return;
+        const origin = dragOrigin;
         report(() => {
-          if (!(event instanceof MouseEvent || isTouch(event)) || !dragOrigin)
-            throw Error("slider: invalid drag event");
-          if (event.cancelable) event.preventDefault();
-          const next = point(event),
-            box = root.getBoundingClientRect();
+          const box = root.getBoundingClientRect();
           dragChange = undefined;
-          emit(state.move(next.x - dragOrigin.x, next.y - dragOrigin.y, box.width, box.height));
+          emit(state.move(next.x - origin.x, next.y - origin.y, box.width, box.height));
           if (dragChange) readSliderParent(root)?.dragChange?.(dragChange);
         });
-      const end = (event: Event) =>
+      }, control.signal);
+      const move = (event: Event) => {
+        if (!(event instanceof MouseEvent || isTouch(event)) || !dragOrigin) return;
+        if (event.cancelable) event.preventDefault();
+        pending.schedule(point(event));
+      };
+      const end = (event: Event) => {
+        if (event.cancelable && isTouch(event)) event.preventDefault();
+        pending.flush();
+        if (control.signal.aborted) return;
         report(() => {
-          if (event.type === "touchend" && event.cancelable) event.preventDefault();
           const remove = state.dragging().remove;
           const result = state.end();
           if (remove) activeVisible = false;
@@ -718,9 +725,11 @@ export const mount: Mount = (root, context) =>
           paint();
           focusHandle(result.index);
         });
+      };
       if (dragOrigin.touch) {
         target.addEventListener("touchmove", move, { passive: false, signal: control.signal });
         target.addEventListener("touchend", end, { signal: control.signal });
+        target.addEventListener("touchcancel", end, { signal: control.signal });
       } else {
         document.addEventListener("mousemove", move, { passive: false, signal: control.signal });
         document.addEventListener("mouseup", end, { capture: true, signal: control.signal });
@@ -1002,7 +1011,7 @@ export const mount: Mount = (root, context) =>
         [c.binding, c.disabledWhen, ...(c.handleDisabledWhen ?? [])],
       ),
     );
-    context.themes.observe(root, refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, { signal: owner.signal, tokens: [] });
     return {
       beforeMount() {
         if (!ready) {

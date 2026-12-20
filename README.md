@@ -809,7 +809,27 @@ config.Provider(config.Props{ID: "editor", Theme: &theme.Config{
 }}, content)
 ```
 
-`config.Provider` 不增加 DOM 包装。`PageProps.Config` 使用相同配置入口设置根主题；本地作用域 ID/Key 由 Provider 指定，根作用域使用 `config.RootScope`。`Inherit: option.Some(false)` 从上游默认值开始；其余情况按字段继承父级 token 和组件设置。当前组件 token 接入 Button、Input、Checkbox、Message、Form，其他组件随实现扩展。
+`config.Provider` 不增加 DOM 包装。`PageProps.Config` 使用相同配置入口设置根主题；本地作用域 ID/Key 由 Provider 指定，根作用域使用 `config.RootScope`。`Inherit: option.Some(false)` 从上游默认值开始；其余情况按字段继承父级 token 和组件设置。各组件的可用 token 和默认值见文档站对应组件页。
+
+### 拖动时实时更新主题
+
+把同一个状态绑定到输入组件和 `config.Props.TokenBindings`，可以让整个作用域跟着变。下面的滑块控制按钮圆角，也可以用 `PageProps.Config.TokenBindings` 绑定根主题。
+
+```go
+radius := state.Bind(state.New("radius", 6.0))
+preview := config.Provider(config.Props{
+    TokenBindings: config.TokenBindings{"borderRadius": radius},
+}, slider.New(slider.Props[float64]{
+    Bind: radius, Min: option.Some(0.0), Max: option.Some(16.0),
+    AriaLabelForHandle: "圆角", Style: semantic.Style{"width": "180px"},
+}), button.New(button.Props{Type: button.Primary}, antgo.Text("预览按钮")))
+```
+
+绑定接受 `state.Bind` 或 `state.Field` 提供的字符串、数字和布尔值，初值必须存在且符合 token 的类型。Go 用初值渲染首屏，浏览器按帧应用最新值。ColorPicker 的颜色对象可在 `OnChange` 中用 `state.Update(primary, expr.Get(expr.Values(), expr.Literal("css")))` 提取 CSS 颜色字符串，再将 `state.Bind(primary)` 绑定给 `colorPrimary`。可运行示例见[首页](internal/docsite/home_theme.go)和[主题页](internal/docsite/demos/themes.go)。
+
+每个 token 只有一个值来源。绑定后请更新模型，同一作用域的 `Theme.Token` 和 `SetToken` 不能重复指定该项。切换内置算法时保留绑定。绑定作用域及继承它的子主题使用浏览器可执行的算法。自定义 Go 算法请在拖动结束后通过显式的 `SetTokenFrom` 应用，或在独立的 `Inherit: option.Some(false)` 作用域中使用。
+
+### 显式更新主题
 
 组件默认直接覆盖 token。设置 `Algorithm: option.Some(true)` 使用全局算法重新派生，`option.Some(false)` 关闭派生；`Algorithms` 选择独立的内置算法组合，与 `Algorithm` 互斥。
 

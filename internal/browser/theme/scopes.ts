@@ -15,21 +15,24 @@ import {
   type WaveConfig,
 } from "../generated/protocol";
 import { cssMetadata } from "../generated/theme-css";
+import type { Models } from "../runtime/models";
 import { currentAppContext } from "../shared/app-context";
 import { readLayout } from "../shared/compact";
 import { configuration, resolveConfiguration } from "../shared/configuration";
 import { equalJSON } from "../shared/json";
 import { logicalContains, queryLogical } from "../shared/logical-tree";
-import { validateBreakpoints } from "../shared/responsive";
+import { points, validateBreakpoints } from "../shared/responsive";
 import { ownMutableStyle, replayOrderedStyle } from "../shared/semantic-styles";
 import { validateWave } from "../shared/wave-config";
 import { ThemeComputer } from "./computer";
-import { ROOT_SCOPE, serialize, styleID, validID } from "./css";
+import { type CSSPatch, patchVariables, ROOT_SCOPE, serialize, styleID, validID } from "./css";
 import { paintEmptyGraphic } from "./graphics";
 import { merge, type Resolved, validateResolved, validateToken } from "./index";
 import { type Namespace, namespace, variable } from "./namespace";
 
 type ScopeRecord = {
+  live: boolean;
+  bindings: ThemeScope["bindings"];
   namespace: Namespace;
   definition: ThemeDefinition;
   result: Resolved;
@@ -80,6 +83,8 @@ export class ThemeGraph {
         computer.contents,
       );
       graph.records.set(id, {
+        bindings: scope.bindings,
+        live: !!scope.bindings || (scope.definition.spec.inherit !== false && !!parent?.live),
         namespace: namespace(scope.definition, settings, parent?.namespace),
         definition: scope.definition,
         result,
@@ -157,12 +162,9 @@ export class ThemeGraph {
       visit(definition.parent, depth + 1);
       if (!next.descendants(definition.parent, addition.parent))
         throw new Error("theme: fragment escaped its inherited scope");
-      const result = this.computer.resolve(
-        definition.spec,
-        next.require(definition.parent).result,
-        received,
-        answers,
-      );
+      const parent = next.require(definition.parent);
+      const live = !!addition.scope.bindings || (definition.spec.inherit !== false && parent.live);
+      const result = this.computer.resolve(definition.spec, parent.result, received, answers, live);
       const revision = (next.epochs.get(id) ?? 0) + 1;
       next.epochs.set(id, revision);
       const settings = resolveConfiguration(
@@ -172,6 +174,8 @@ export class ThemeGraph {
         this.computer.contents,
       );
       next.records.set(id, {
+        bindings: addition.scope.bindings,
+        live,
         namespace: namespace(definition, settings, next.require(definition.parent).namespace),
         definition,
         result,
@@ -230,29 +234,58 @@ export class ThemeGraph {
     return next;
   }
 
+  // Read all bound fields before a single propagation through the scope tree.
+  // New fragments can reuse a model whose current value differs from its SSR value.
+  withBindings(models: Models, ids: Iterable<string> = this.records.keys()): ThemeGraph {
+    const updates = new Map<string, ThemeSpec>();
+    for (const id of ids) {
+      const { definition, bindings } = this.require(id);
+      if (!bindings) continue;
+      const values: Record<string, JSONValue> = {};
+      for (const [name, binding] of Object.entries(bindings)) {
+        const { value } = models.source(binding);
+        validateToken({ [name]: value });
+        if (value !== undefined && !Object.is(value, definition.spec.token?.[name]))
+          values[name] = value;
+      }
+      if (Object.keys(values).length)
+        updates.set(id, { ...definition.spec, token: { ...definition.spec.token, ...values } });
+    }
+    return updates.size ? this.update(updates, []) : this;
+  }
+
   change(id: string, spec: ThemeSpec, answers: Resolved[] = []): ThemeGraph {
     this.require(id);
     this.computer.spec(spec);
+    return this.update(new Map([[id, spec]]), answers);
+  }
+  private update(updates: Map<string, ThemeSpec>, answers: Resolved[]): ThemeGraph {
     const next = this.copy();
     const done = new Set<string>();
     const visit = (key: string): void => {
       if (done.has(key)) return;
       const previous = this.require(key);
       if (previous.definition.parent) visit(previous.definition.parent);
-      const affected = key === id || this.descendants(key, id);
-      if (affected) {
-        const definition =
-          key === id
-            ? { ...previous.definition, spec: structuredClone(spec), explicitTheme: true }
-            : previous.definition;
-        const parent = definition.parent ? next.require(definition.parent).result : undefined;
-        const result = this.computer.resolve(definition.spec, parent, previous.result, answers);
-        const style = namespace(
-          definition,
-          previous.settings,
-          definition.parent ? next.require(definition.parent).namespace : undefined,
+      const spec = updates.get(key);
+      const parentChanged =
+        previous.definition.parent &&
+        next.require(previous.definition.parent) !== this.require(previous.definition.parent);
+      if (spec || parentChanged) {
+        const definition = spec
+          ? { ...previous.definition, spec: structuredClone(spec), explicitTheme: true }
+          : previous.definition;
+        const parent = next.records.get(definition.parent);
+        const live = !!previous.bindings || (definition.spec.inherit !== false && !!parent?.live);
+        const result = this.computer.resolve(
+          definition.spec,
+          parent?.result,
+          previous.result,
+          answers,
+          live,
         );
+        const style = namespace(definition, previous.settings, parent?.namespace);
         if (
+          live !== previous.live ||
           !equalJSON(result, previous.result) ||
           !equalJSON(definition, previous.definition) ||
           !equalJSON(style, previous.namespace)
@@ -260,6 +293,8 @@ export class ThemeGraph {
           const revision = (next.epochs.get(key) ?? 0) + 1;
           next.epochs.set(key, revision);
           next.records.set(key, {
+            bindings: previous.bindings,
+            live,
             definition,
             result,
             settings: previous.settings,
@@ -279,11 +314,45 @@ export type PreparedThemes = {
   graph: ThemeGraph;
   resources: Set<string>;
   css: Map<string, string>;
+  patches: Map<string, CSSPatch[]>;
 };
-export type ThemeSnapshot = PreparedThemes & {
+export type ThemeSnapshot = {
+  graph: ThemeGraph;
+  resources: Set<string>;
   nodes: Map<string, HTMLStyleElement>;
   order: ChildNode[];
 };
+const screenTokens = points.flatMap((point) =>
+  ["", "Min", "Max"].map((suffix) => `screen${point.toUpperCase()}${suffix}`),
+);
+const emptyTokens = [
+  "colorFillTertiary",
+  "colorBgContainer",
+  "colorTextQuaternary",
+  "colorFill",
+  "colorFillSecondary",
+  "colorFillQuaternary",
+];
+// An implicit Provider inherits its parent's class. Repeating the whole
+// namespace on every child causes all siblings to be restyled on each edit.
+function sheetNamespace(graph: ThemeGraph, record: ScopeRecord) {
+  const parent = graph.records.get(record.definition.parent);
+  if (
+    !record.definition.explicitTheme &&
+    parent &&
+    parent.namespace.prefix === record.namespace.prefix
+  )
+    return { ...record.namespace, key: "" };
+  return record.namespace;
+}
+function structureChanged(previous: ThemeGraph, current: ThemeGraph) {
+  if (previous.records.size !== current.records.size) return true;
+  for (const [id, record] of current.records) {
+    const old = previous.records.get(id);
+    if (!old || !equalJSON(old.namespace, record.namespace)) return true;
+  }
+  return false;
+}
 function themeChanges(previous: ThemeGraph, current: ThemeGraph) {
   const changed = new Set<string>();
   for (const [id, record] of previous.records)
@@ -302,12 +371,12 @@ function themeChanges(previous: ThemeGraph, current: ThemeGraph) {
 }
 
 export class Themes {
+  onBindingsChanged: ((id: string) => void) | undefined;
   readonly development: boolean;
   readonly computer: ThemeComputer;
   graph: ThemeGraph;
   resources: Set<string>;
   private nodes = new Map<string, HTMLStyleElement>();
-  private css = new Map<string, string>();
   private readonly nonce: string;
   private initialized = false;
   // Registered presentation surfaces may outlive their requested CSS-variable
@@ -319,10 +388,18 @@ export class Themes {
   >();
   // Keep the public event's revision list exact. CSS-variable namespaces can
   // also be shared by otherwise independent providers.
-  private readonly affected = new WeakMap<Event, ReadonlySet<string>>();
-  observe(root: HTMLElement, update: () => void, options: AddEventListenerOptions): () => void {
+  private readonly affected = new WeakMap<Event, Map<string, Set<string> | undefined>>();
+  observe(
+    root: HTMLElement,
+    update: () => void,
+    options: AddEventListenerOptions & { tokens: readonly string[] },
+  ): () => void {
     const onChange = (event: Event) => {
-      if (this.affected.get(event)?.has(root.dataset.antgoTheme ?? "")) update();
+      const changes = this.affected.get(event);
+      const id = root.dataset.antgoTheme ?? "";
+      if (!changes?.has(id)) return;
+      const changed = changes.get(id);
+      if (!changed || options.tokens.some((name) => changed.has(name))) update();
     };
     document.addEventListener("antgo:theme-change", onChange, options);
     return () => document.removeEventListener("antgo:theme-change", onChange);
@@ -460,7 +537,6 @@ export class Themes {
         throw new Error(`theme: missing or mismatched SSR CSS ${id}`);
       this.ready(node, css);
     }
-    this.css = expected.css;
     this.initialized = true;
   }
   prepare(
@@ -468,23 +544,23 @@ export class Themes {
     resources: ReadonlySet<string>,
     removed: readonly ParentNode[] = [],
   ): PreparedThemes {
-    for (const node of document.querySelectorAll<HTMLElement>(
-      '[data-antgo-grid-observer="true"]',
-    )) {
-      if (removed.some((tree) => tree === node || logicalContains(tree, node))) continue;
-      const record = graph.records.get(node.dataset.antgoTheme ?? "");
-      if (record) validateBreakpoints(record.result.token);
-    }
-    if (
-      graph === this.graph &&
-      this.css.size === graph.records.size &&
+    const css = new Map<string, string>(),
+      patches = new Map<string, CSSPatch[]>();
+    const plan = { graph, resources: new Set(resources), css, patches };
+    const stable =
+      this.initialized &&
       resources.size === this.resources.size &&
-      [...resources].every((id) => this.resources.has(id))
-    )
-      return { graph, resources: new Set(resources), css: new Map(this.css) };
-    const css = new Map<string, string>();
+      [...resources].every((id) => this.resources.has(id));
+    if (stable && graph === this.graph) return plan;
+    let checkGrid = !stable;
     for (const [id, record] of graph.records) {
-      css.set(id, serialize(id, record.result, resources, record.namespace));
+      const prior = this.graph.records.get(id);
+      if (stable && prior === record) continue;
+      if (
+        !prior ||
+        screenTokens.some((key) => prior.result.token[key] !== record.result.token[key])
+      )
+        checkGrid = true;
       const existing = document.getElementById(styleID(id));
       if (
         existing &&
@@ -494,8 +570,41 @@ export class Themes {
           existing.dataset.antgoThemeStyle !== id)
       )
         throw new Error("theme: style ID conflicts with DOM");
+      if (
+        stable &&
+        prior &&
+        existing &&
+        equalJSON(sheetNamespace(this.graph, prior), sheetNamespace(graph, record))
+      ) {
+        if (prior.result === record.result) continue;
+        const edits = patchVariables(prior.result, record.result, resources, record.namespace);
+        // Shared keys use stylesheet order to select the winning provider.
+        // Preserve it in-place only when all sharers have the same values.
+        if (
+          edits &&
+          (!edits.length ||
+            ![...graph.records.values()].some(
+              (other) =>
+                other.namespace.key === record.namespace.key &&
+                other.result !== record.result &&
+                !equalJSON(other.result.effective, record.result.effective),
+            ))
+        ) {
+          if (edits.length) patches.set(id, edits);
+          continue;
+        }
+      }
+      css.set(id, serialize(id, record.result, resources, sheetNamespace(graph, record)));
     }
-    return { graph, resources: new Set(resources), css };
+    if (checkGrid)
+      for (const node of document.querySelectorAll<HTMLElement>(
+        '[data-antgo-grid-observer="true"]',
+      )) {
+        if (removed.some((tree) => tree === node || logicalContains(tree, node))) continue;
+        const record = graph.records.get(node.dataset.antgoTheme ?? "");
+        if (record) validateBreakpoints(record.result.token);
+      }
+    return plan;
   }
   private ready(node: HTMLStyleElement, css: string): void {
     const expected = new CSSStyleSheet();
@@ -509,7 +618,8 @@ export class Themes {
   }
   snapshot(): ThemeSnapshot {
     return {
-      ...this.prepare(this.graph, this.resources),
+      graph: this.graph,
+      resources: new Set(this.resources),
       nodes: new Map(this.nodes),
       order: this.styleOrder(),
     };
@@ -523,26 +633,48 @@ export class Themes {
     const scopes = sameResources ? themeChanges(this.graph, plan.graph).affected : undefined;
     const before = this.snapshot();
     try {
-      this.changeNative(() => {
-        const nodes = new Map<string, HTMLStyleElement>();
+      const apply = () => {
+        const nodes = new Map(this.nodes);
+        for (const [id, patches] of plan.patches) {
+          const rules = nodes.get(id)?.sheet?.cssRules;
+          if (!rules) throw Error("theme: missing active stylesheet");
+          for (const patch of patches) {
+            const rule = rules[patch.rule];
+            if (!(rule instanceof CSSStyleRule)) throw Error("theme: missing CSS variable rule");
+            rule.style.setProperty(patch.name, patch.value);
+          }
+        }
         for (const [id, css] of plan.css) {
           const node = this.nodes.get(id) ?? document.createElement("style");
           node.id = styleID(id);
           node.dataset.antgoThemeStyle = id;
           if (this.nonce) node.nonce = this.nonce;
-          const changed = this.css.get(id) !== css;
-          if (changed || node.textContent !== css) node.textContent = css;
-          if (!node.isConnected || changed) document.head.append(node);
+          node.textContent = css;
+          document.head.append(node);
           nodes.set(id, node);
           this.ready(node, css);
         }
-        for (const [id, node] of this.nodes) if (!nodes.has(id)) node.remove();
+        for (const [id, node] of this.nodes)
+          if (!plan.graph.records.has(id)) {
+            node.remove();
+            nodes.delete(id);
+          }
         this.nodes = nodes;
         this.graph = plan.graph;
-        this.apply(document, true);
+        if (!sameResources || structureChanged(before.graph, plan.graph))
+          this.apply(document, true);
+        else if (plan.resources.has("empty")) this.refreshGraphics(before.graph);
         this.resources = plan.resources;
-        this.css = new Map(plan.css);
-      }, scopes);
+      };
+      // Only layout and motion changes can retarget native geometry curves.
+      if (
+        sameResources &&
+        !plan.css.size &&
+        plan.patches.size &&
+        [...plan.patches.values()].every((list) => list.every((p) => p.paint))
+      )
+        apply();
+      else this.changeNative(apply, scopes);
     } catch (error) {
       try {
         this.restore(before);
@@ -556,8 +688,13 @@ export class Themes {
     this.changeNative(() => {
       for (const [id, node] of this.nodes) if (!snapshot.nodes.has(id)) node.remove();
       for (const [id, node] of snapshot.nodes) {
-        const css = snapshot.css.get(id);
-        if (css === undefined) throw new Error("theme: missing rollback CSS");
+        const record = snapshot.graph.require(id);
+        const css = serialize(
+          id,
+          record.result,
+          snapshot.resources,
+          sheetNamespace(snapshot.graph, record),
+        );
         node.textContent = css;
         if (!node.isConnected) document.head.append(node);
         this.ready(node, css);
@@ -567,10 +704,11 @@ export class Themes {
       ))
         if (!snapshot.nodes.has(node.dataset.antgoThemeStyle ?? "")) node.remove();
       this.nodes = new Map(snapshot.nodes);
-      this.restoreStyleOrder(snapshot.order);
+      const previous = this.graph;
       this.graph = snapshot.graph;
       this.resources = new Set(snapshot.resources);
-      this.css = new Map(snapshot.css);
+      this.restoreStyleOrder(snapshot.order);
+      this.refreshBindings(previous);
       this.apply(document, true);
     });
   }
@@ -598,7 +736,18 @@ export class Themes {
           current.dataset.antgoComponentStyle === component);
       if (managed && (current.parentNode !== document.head || current.nextSibling !== anchor)) {
         document.head.insertBefore(current, anchor);
-        if (current instanceof HTMLStyleElement) replayOrderedStyle(current);
+        if (current instanceof HTMLStyleElement) {
+          const id = current.dataset.antgoThemeStyle;
+          if (id && this.nodes.get(id) === current) {
+            const record = this.graph.require(id);
+            current.textContent = serialize(
+              id,
+              record.result,
+              this.resources,
+              sheetNamespace(this.graph, record),
+            );
+          } else replayOrderedStyle(current);
+        }
       }
       if (current.parentNode === document.head) anchor = current;
     }
@@ -658,12 +807,72 @@ export class Themes {
       if (old !== key) node.dataset.antgoCssVar = key;
     }
   }
+  private refreshGraphics(previous: ThemeGraph) {
+    const changed = new Set<string>();
+    for (const [id, record] of this.graph.records) {
+      const old = previous.records.get(id);
+      if (!old || emptyTokens.some((name) => old.result.token[name] !== record.result.token[name]))
+        changed.add(id);
+    }
+    if (!changed.size) return;
+    for (const node of queryLogical<HTMLElement>(
+      document,
+      "svg[data-antgo-empty-graphic][data-antgo-theme]",
+    )) {
+      const id = node.dataset.antgoTheme ?? "";
+      if (changed.has(id) && node instanceof SVGSVGElement)
+        paintEmptyGraphic(node, this.graph.require(id).result.token);
+    }
+  }
+  private refreshBindings(previous: ThemeGraph) {
+    for (const [id, record] of previous.records) {
+      if (record.bindings && !this.graph.records.has(id)) this.onBindingsChanged?.(id);
+    }
+    for (const [id, record] of this.graph.records) {
+      if (previous.records.get(id)?.bindings !== record.bindings) this.onBindingsChanged?.(id);
+    }
+  }
   publish(previous: ThemeGraph): void {
-    this.apply(document);
+    if (structureChanged(previous, this.graph)) this.apply(document);
     const { changed, affected } = themeChanges(previous, this.graph);
     if (!changed.size) return;
+    this.refreshBindings(previous);
     const event = new CustomEvent("antgo:theme-change", { detail: { scopes: [...changed] } });
-    this.affected.set(event, affected);
+    const changes = new Map<string, Set<string> | undefined>();
+    for (const id of affected) {
+      const old = previous.records.get(id),
+        next = this.graph.records.get(id);
+      if (
+        !old ||
+        !next ||
+        old.settings !== next.settings ||
+        !equalJSON(old.namespace, next.namespace) ||
+        old.result.effective.hashed !== next.result.effective.hashed ||
+        old.result.effective.zeroRuntime !== next.result.effective.zeroRuntime
+      ) {
+        changes.set(id, undefined);
+        continue;
+      }
+      const tokens = new Set<string>();
+      for (const name in next.result.token)
+        if (old.result.token[name] !== next.result.token[name]) {
+          tokens.add(name);
+          if (name.startsWith("screen")) tokens.add("screen*");
+        }
+      for (const name in next.result.components) {
+        const a = old.result.components[name],
+          b = next.result.components[name];
+        if (a === b || !a || !b) continue;
+        for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+          if (a[key] !== b[key]) {
+            tokens.add(`${name}.${key}`);
+            tokens.add(`${name}.*`);
+          }
+        }
+      }
+      changes.set(id, tokens);
+    }
+    this.affected.set(event, changes);
     document.dispatchEvent(event);
   }
   validate(tree: ParentNode, graph = this.graph): void {
@@ -767,6 +976,8 @@ export class Themes {
       return graph;
     const record = graph.require(command.target);
     const spec = structuredClone(record.definition.spec);
+    if (!component && record.bindings && Object.hasOwn(record.bindings, change.name))
+      throw Error("theme: update the bound model instead of assigning its token");
     if (component) {
       const components = { ...spec.components };
       const settings = components[component] ?? {};

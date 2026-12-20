@@ -484,7 +484,7 @@ export const mount: Mount = (root, context) =>
             schedule();
           });
       },
-      { signal: owner.signal },
+      { signal: owner.signal, tokens: ["screen*", "motion"] },
     );
     owner.cleanup(() => {
       media.dispose();

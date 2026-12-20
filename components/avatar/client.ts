@@ -486,7 +486,7 @@ export const mount: Mount = (root, context) =>
       },
     );
     owner.cleanup(media.dispose);
-    context.themes.observe(root, media.start, { signal: owner.signal });
+    context.themes.observe(root, media.start, { signal: owner.signal, tokens: ["screen*"] });
     media.start();
     mounted = true;
     update();

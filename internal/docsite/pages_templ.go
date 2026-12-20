@@ -2882,8 +2882,14 @@ button.New(button.Props{OnClick: event.Do[button.Click](
     config.SetTheme("editor", theme.Config{Algorithm: []theme.Algorithm{theme.DarkAlgorithm}}),
 )}, antgo.Text("暗色"))
 
-// PageProps.Config sets the root; Provider adds no DOM wrapper.
-// SetTokenFrom reads the latest state.Ref. inherit=false resets parent tokens.`
+// 将滑块和当前主题的圆角绑定到同一个值。
+radius := state.Bind(state.New("theme-radius", 6.0))
+config.Provider(config.Props{
+    TokenBindings: config.TokenBindings{"borderRadius": radius},
+}, slider.New(slider.Props[float64]{
+    Bind: radius, Min: option.Some(0.0), Max: option.Some(16.0),
+    Style: semantic.Style{"width": "180px"},
+}), button.New(button.Props{Type: button.Primary}, antgo.Text("预览按钮")))`
 
 const goThemeExample = `const brand theme.Algorithm = "go:brand@1"
 registry, err := theme.NewRegistry(theme.Definition{

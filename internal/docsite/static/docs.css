@@ -83,6 +83,7 @@
 .layout-surface .ant-layout-sider-dark>.ant-layout-sider-children{color:var(--ant-color-text-light-solid)}.layout-surface [data-antgo-layout-kind="header"]{padding:0 24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.layout-surface [data-antgo-layout-kind="footer"]{padding:16px 24px}
 .token-warning-stack{display:grid;gap:16px;width:100%}#token-transparent-host{display:grid;gap:12px;width:100%}.token-warning-stack>.ant-input,#token-warning-region-editor{width:100%}[id^="token-warning-"][id$="-panel"]{width:100%}[id^="token-warning-"][id$="-panel"]>.layout-surface{flex-basis:100%}
 .token-warning-table{width:100%;min-width:0;overflow-x:auto}
+.token-warning-table>table td{white-space:nowrap}
 
 [id^="token-warning-"][id$="-panel"] .ant-layout-sider-collapsed .layout-label{padding:24px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 

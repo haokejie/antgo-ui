@@ -300,7 +300,7 @@ export class Events {
     private readonly models: Models,
     private readonly report: (error: unknown) => void,
     private readonly themes: Themes,
-    private readonly checkpointNative: () => () => void,
+    private readonly checkpointNative: (owners?: ReadonlySet<HTMLElement>) => () => void,
   ) {
     this.warnings = new DevWarnings(config.development ?? false);
   }
@@ -527,7 +527,7 @@ export class Events {
       }
       return state;
     };
-    const uploadModels = (): Models => {
+    const projectedModels = (): Models => {
       const projected = models.preview([]);
       for (const [name, value] of preview) projected.set(name, value);
       return projected;
@@ -1039,7 +1039,7 @@ export class Events {
           const state = uploadPreview(target),
             binding = state.binding;
           if (binding && !this.models.current(binding.model, versions)) continue;
-          const projected = uploadModels(),
+          const projected = projectedModels(),
             guard = uploadGuard(state, projected),
             change = state.prepare(data, projected);
           if (binding) preview.set(binding.model, projected.get(binding.model));
@@ -1064,7 +1064,7 @@ export class Events {
           data = parseUploadRead(command.data);
         if (!target) throw Error("upload: read target is missing");
         const state = uploadPreview(target),
-          projected = uploadModels(),
+          projected = projectedModels(),
           guard = uploadGuard(state, projected),
           destination = models.source({ model: data.destination, path: [] });
         if (!equalJSON(destination.codec, data.result))
@@ -1223,6 +1223,12 @@ export class Events {
       }
       throw new Error("antgo: unknown command");
     }
+    if (
+      theme !== this.themes.graph &&
+      [...theme.records.values()].some((record) => record.bindings)
+    ) {
+      theme = theme.withBindings(preview.size ? projectedModels() : models);
+    }
     return {
       theme: this.themes.prepare(theme, themeResources, removedTrees),
       values: preview,
@@ -1357,14 +1363,12 @@ export class Events {
             );
             const previousModels = this.models.snapshot();
             const previousTheme = this.themes.snapshot();
-            // An intermediate value read only by a later action cannot
-            // affect mounted controls. Patches can also write Form metadata.
-            const dataOnly = immediate.every(
-              ({ type, target }) =>
-                (type === "model.set" || type === "model.update" || type === "model.toggle") &&
-                !this.models.hasSubscribers(target),
+            const modelOnly = immediate.every(
+              ({ type }) =>
+                type === "model.set" || type === "model.update" || type === "model.toggle",
             );
-            const restoreNative = dataOnly ? undefined : this.checkpointNative();
+            const owners = modelOnly ? this.models.nativeOwners(plan.values.keys()) : undefined;
+            const restoreNative = owners?.size === 0 ? undefined : this.checkpointNative(owners);
             const batch = this.models.batch();
             const publication = this.publication();
             try {

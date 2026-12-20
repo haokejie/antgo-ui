@@ -44,7 +44,7 @@ func TestFormLabelMarginUsesStructuralRootPrefixAndActualOwner(t *testing.T) {
 			head, body := labelMarginPage(t, config.Props{PrefixCls: tc.rootPrefix, Theme: &theme.Config{CSSVar: &theme.CSSVar{Prefix: option.Some("DifferentVars"), Key: "label-margin"}}},
 				form.New(form.Props[profile]{ID: "owned-form", PrefixCls: tc.formPrefix, Layout: "vertical"}, form.Item(form.ItemProps{ID: "owned-item", Label: "Name"}, antgo.Text("field"))))
 			name := "--" + tc.rootPrefix + "-form-item-label-margin"
-			for _, fragment := range []string{name + ":initial;", "margin:var(" + name + ");", name + ":var(--different-vars-form-vertical-label-margin);", `[class~="` + tc.rootPrefix + `-form-item"]`, `[class~="` + tc.rootPrefix + `-form-item-vertical"]`} {
+			for _, fragment := range []string{name + ":initial;", "margin:var(" + name + ");", name + ":var(--different-vars-form-vertical-label-margin);", `.` + tc.rootPrefix + `-form-item`, `.` + tc.rootPrefix + `-form-item-vertical`} {
 				if !strings.Contains(head, fragment) {
 					t.Fatalf("missing pinned structural rule %q", fragment)
 				}
@@ -66,7 +66,7 @@ func TestFormLabelMarginRulesKeepFormOwnersSeparate(t *testing.T) {
 		if strings.Contains(head, `data-antgo-component-style="`+owner+`"`) {
 			t.Fatal("obsolete per-owner Form style remains", owner)
 		}
-		if !strings.Contains(head, `[class~="`+prefix+`-form-item"]`) || !strings.Contains(head, "--"+prefix+"-form-item-label-margin:initial;") {
+		if !strings.Contains(head, `.`+prefix+`-form-item`) || !strings.Contains(head, "--"+prefix+"-form-item-label-margin:initial;") {
 			t.Fatal("missing pinned Item style family", prefix)
 		}
 	}

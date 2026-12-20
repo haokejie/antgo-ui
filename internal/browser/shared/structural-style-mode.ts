@@ -58,7 +58,7 @@ export function mountStructuralStyleMode(
   };
   const start = () => {
     update();
-    context.themes.observe(root, update, { signal });
+    context.themes.observe(root, update, { signal, tokens: [] });
   };
   if (!afterChildren) start();
   return {

@@ -45,6 +45,7 @@ func registryFrom(ctx context.Context) *theme.Registry {
 }
 
 type record struct {
+	live      bool
 	namespace themestyle.Namespace
 	settings  protocol.ConfigResolved
 	language  locale.Locale
@@ -599,6 +600,13 @@ func (m *Manager) add(ctx context.Context, id, parent, owner string, config them
 		}
 		m.memo[memoKey] = result
 	}
+	inherit, explicitInherit := config.Inherit.Get()
+	live := m.records[parent].live && (!explicitInherit || inherit)
+	if live {
+		if err := validateLiveAlgorithms(result.Effective); err != nil {
+			return err
+		}
+	}
 	err = themecss.Validate(id, id == RootScope, result.Token, func(name string) map[string]any { return result.Components[name] }, namespace)
 	if err != nil {
 		return err
@@ -624,7 +632,7 @@ func (m *Manager) add(ctx context.Context, id, parent, owner string, config them
 			return err
 		}
 	}
-	m.records[id] = record{namespace: namespace, wire: protocol.ThemeScope{Definition: protocol.ThemeDefinition{Id: id, Parent: parent, Owner: owner, Spec: spec, Config: preferences, ExplicitTheme: &explicit}, Result: resolved}, result: result, settings: settings, language: language, fragment: fragment, created: created}
+	m.records[id] = record{live: live, namespace: namespace, wire: protocol.ThemeScope{Definition: protocol.ThemeDefinition{Id: id, Parent: parent, Owner: owner, Spec: spec, Config: preferences, ExplicitTheme: &explicit}, Result: resolved}, result: result, settings: settings, language: language, fragment: fragment, created: created}
 	if !replacing {
 		m.order = append(m.order, id)
 	}
@@ -656,12 +664,17 @@ func (m *Manager) Styles(nonce string, resources []string) ([]byte, error) {
 	var out bytes.Buffer
 	for _, id := range m.order {
 		record := m.records[id]
+		namespace := record.namespace
+		definition := record.wire.Definition
+		if parent, ok := m.records[definition.Parent]; ok && !*definition.ExplicitTheme && parent.namespace.Prefix == namespace.Prefix {
+			namespace.Key = ""
+		}
 		css, err := themecss.Serialize(id, id == RootScope, record.result.Token, func(name string) map[string]any {
 			if used[themecss.ComponentResource(name)] {
 				return record.result.Components[name]
 			}
 			return nil
-		}, record.namespace)
+		}, namespace)
 		if err != nil {
 			return nil, err
 		}

@@ -390,3 +390,35 @@ test("a removed and recreated scope rejects an older command with the same ID", 
     "rgb(216, 94, 0)",
   );
 });
+
+test("bound radius updates during slider drag and flushes the last sample on release", async ({
+  page,
+}) => {
+  const posts: string[] = [];
+  const errors: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => recordConsoleError(message, errors));
+  await page.goto("/themes?csp=strict");
+  await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+  const button = page.locator("#theme-radius-button");
+  const slider = page.locator("#theme-radius");
+  await expect(button).toHaveCSS("border-radius", "6px");
+  await slider.scrollIntoViewIfNeeded();
+  const box = await slider.boundingBox();
+  if (!box) throw Error("missing radius slider");
+  const handle = slider.getByRole("slider");
+  await handle.hover();
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height / 2);
+  await expect(handle).toHaveAttribute("aria-valuenow", "12");
+  await expect(button).toHaveCSS("border-radius", "12px");
+  await page.mouse.move(box.x, box.y + box.height / 2);
+  await page.mouse.up();
+  await expect(button).toHaveCSS("border-radius", "0px");
+  await expect(page.locator("#theme-static-button")).toHaveCSS("border-radius", "12px");
+  expect(posts).toEqual([]);
+  expect(errors).toEqual([]);
+});

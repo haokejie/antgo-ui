@@ -9,7 +9,8 @@ import {
 import { validateContentRuntime } from "../shared/content";
 import { equalJSON } from "../shared/json";
 import { validateSemanticRuntime } from "../shared/semantic-resolvers";
-import { merge, type Resolved, resolve, specification, validateResolved } from "./index";
+import { deriveTheme } from "./derive";
+import { merge, type Resolved, specification, validateResolved } from "./index";
 
 class CalculationRequired extends Error {
   constructor(readonly effective: ThemeSpec) {
@@ -25,6 +26,7 @@ export class ThemeComputer {
   readonly registered: ReadonlySet<string>;
   readonly stamp: string;
   private readonly cache: Resolved[] = [];
+  private readonly builtins = new Map<string, Resolved>();
   constructor(private readonly config: PageConfig) {
     this.contents = config.contentRuntime;
     validateContentRuntime(this.contents);
@@ -72,10 +74,10 @@ export class ThemeComputer {
     parent?: Resolved,
     previous?: Resolved,
     answers: Resolved[] = [],
+    live = false,
   ): Resolved {
     this.spec(spec);
     const effective = merge(parent?.effective, spec);
-    if (previous && equalJSON(effective, merge(undefined, previous.effective))) return previous;
     const custom =
       (effective.algorithm ?? []).some((name) => this.registered.has(name)) ||
       Object.values(effective.components ?? {}).some(
@@ -83,7 +85,19 @@ export class ThemeComputer {
           settings.algorithm?.mode === "custom" &&
           settings.algorithm.names.some((name) => this.registered.has(name)),
       );
-    if (!custom) return resolve(spec, parent);
+    if (custom && live) throw Error("theme: live token bindings require browser algorithms");
+    if (previous && equalJSON(effective, merge(undefined, previous.effective))) return previous;
+    if (!custom) {
+      if (parent && equalJSON(effective, parent.effective)) return parent;
+      const key = JSON.stringify(effective);
+      const cached = this.builtins.get(key);
+      if (cached) return cached;
+      const result = deriveTheme(effective, previous);
+      this.builtins.set(key, result);
+      if (this.builtins.size > 16)
+        this.builtins.delete(this.builtins.keys().next().value as string);
+      return result;
+    }
     const found = [...answers, ...this.cache].find((entry) =>
       equalJSON(effective, merge(undefined, entry.effective)),
     );

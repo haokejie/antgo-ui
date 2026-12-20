@@ -129,7 +129,7 @@ func homeSections(dark bool) templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = config.Provider(config.Props{ID: homeScope, Locale: locale.ZhCN(), Theme: homeInitialTheme(dark)}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = config.Provider(config.Props{ID: homeScope, Locale: locale.ZhCN(), Theme: homeInitialTheme(dark), TokenBindings: config.TokenBindings{"colorPrimary": state.Bind(studio.primary)}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

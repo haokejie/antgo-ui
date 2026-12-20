@@ -6,6 +6,7 @@ import {
   type Mount,
 } from "../../internal/browser/runtime/lifecycle";
 import { domSnapshot, mountDOMEvents } from "../../internal/browser/shared/dom-events";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { isRecord } from "../../internal/browser/shared/schema";
 import {
   ownMutableStyle,
@@ -490,8 +491,7 @@ export const mount: Mount = (root, context) =>
         barBound: HTMLElement | undefined,
         barSignals: AbortController | undefined,
         drag: { point: number; startTop: number } | undefined,
-        dragSignals: AbortController | undefined,
-        dragFrame = 0;
+        dragSignals: AbortController | undefined;
       function currentBar(p = current()) {
         return scrollbar({
           prefixCls: c.prefix,
@@ -508,8 +508,6 @@ export const mount: Mount = (root, context) =>
         drag = undefined;
         dragSignals?.abort();
         dragSignals = undefined;
-        if (dragFrame) cancelAnimationFrame(dragFrame);
-        dragFrame = 0;
         schedule();
       }
       function startDrag(event: MouseEvent | TouchEvent) {
@@ -520,7 +518,7 @@ export const mount: Mount = (root, context) =>
         dragSignals?.abort();
         dragSignals = new AbortController();
         const signal = dragSignals.signal;
-        const move = (event: MouseEvent | TouchEvent) => {
+        const pending = latestFrame((event: MouseEvent | TouchEvent) => {
           if (!drag || !bar) return;
           const plan = currentBar(),
             next = scrollByThumb({
@@ -535,18 +533,17 @@ export const mount: Mount = (root, context) =>
               enableScrollRange: plan.enableScrollRange,
               enableOffsetRange: plan.enableOffsetRange,
             });
-          if (next !== undefined) {
-            if (dragFrame) cancelAnimationFrame(dragFrame);
-            dragFrame = requestAnimationFrame(() => {
-              dragFrame = 0;
-              attempt(() => (horizontal ? syncLeft(next) : syncTop(next)));
-            });
-          }
+          if (next !== undefined) attempt(() => (horizontal ? syncLeft(next) : syncTop(next)));
+        }, signal);
+        const finish = () => {
+          pending.flush();
+          stopDrag();
         };
-        window.addEventListener("mousemove", move, { passive: true, signal });
-        window.addEventListener("touchmove", move, { passive: true, signal });
-        window.addEventListener("mouseup", stopDrag, { passive: true, signal });
-        window.addEventListener("touchend", stopDrag, { passive: true, signal });
+        window.addEventListener("mousemove", pending.schedule, { passive: true, signal });
+        window.addEventListener("touchmove", pending.schedule, { passive: true, signal });
+        window.addEventListener("mouseup", finish, { passive: true, signal });
+        window.addEventListener("touchend", finish, { passive: true, signal });
+        window.addEventListener("touchcancel", finish, { passive: true, signal });
         showBar();
         paint();
       }
@@ -625,7 +622,6 @@ export const mount: Mount = (root, context) =>
       owner.cleanup(() => {
         dragSignals?.abort();
         barSignals?.abort();
-        if (dragFrame) cancelAnimationFrame(dragFrame);
       });
       return { paint: paintBar, dragging: () => !!drag };
     }
@@ -668,7 +664,10 @@ export const mount: Mount = (root, context) =>
     owner.cleanup(registerListyScroll(root, { scrollTo: scroll, checkpoint }));
     mountDOMEvents(root, c.events, context, owner.signal);
     owner.cleanup(context.themes.registerComponentVariables(root, "Listy", `${c.prefix}-css-var`));
-    context.themes.observe(root, () => attempt(paint), { signal: owner.signal });
+    context.themes.observe(root, () => attempt(paint), {
+      signal: owner.signal,
+      tokens: ["fontHeight", "paddingSM", "Listy.*"],
+    });
     owner.cleanup(() => {
       disposed = true;
       if (frame) cancelAnimationFrame(frame);

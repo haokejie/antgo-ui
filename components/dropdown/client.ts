@@ -525,7 +525,10 @@ export const mount: Mount = (root, context) =>
         else transaction(() => {});
       }),
     );
-    context.themes.observe(root, refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, {
+      signal: owner.signal,
+      tokens: ["motion", "sizePopupArrow", "borderRadius", "marginXXS", "zIndexPopupBase"],
+    });
     owner.cleanup(() => {
       cancelDelay();
       cancelFocus();

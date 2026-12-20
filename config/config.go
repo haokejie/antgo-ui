@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"maps"
 
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/container"
@@ -62,6 +63,9 @@ type DrawerFocusableConfig = configuration.DrawerFocusableConfig
 
 // Props configures a root page or a transparent local Provider.
 type Props = configuration.Props
+
+// TokenBindings maps theme token names to state.Bind or state.Field sources.
+type TokenBindings = configuration.TokenBindings
 
 type ValidateMessages = configuration.ValidateMessages
 type ScrollOptions = configuration.ScrollOptions
@@ -415,6 +419,7 @@ func Provider(props Props, children ...templ.Component) templ.Component {
 	if props.Theme != nil {
 		config = *props.Theme
 	}
+	bindings := maps.Clone(props.TokenBindings)
 	snapshot, err := config.MarshalJSON()
 	var selectSearch any
 	if props.Select != nil {
@@ -449,7 +454,15 @@ func Provider(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		ctx, err = manager.Register(ctx, id, config, settings, props.Theme != nil)
+		config, sources, err := configuration.BindTheme(ctx, config, bindings)
+		if err != nil {
+			return err
+		}
+		ctx, err = manager.Register(ctx, id, config, settings, props.Theme != nil || len(sources) > 0)
+		if err != nil {
+			return err
+		}
+		err = manager.BindTokens(id, sources)
 		if err != nil {
 			return err
 		}

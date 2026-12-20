@@ -42,7 +42,11 @@ import (
 	"github.com/a-h/templ"
 )
 
-const homeScope = "home-theme-preview"
+const (
+	homeScope  = "home-theme-preview"
+	homeBlue   = "#1677ff"
+	homePurple = "#722ed1"
+)
 
 func homeTheme(algorithm ...theme.Algorithm) theme.Config {
 	return theme.Config{Inherit: option.Some(false), Algorithm: algorithm}
@@ -59,6 +63,7 @@ func homeInitialTheme(dark bool) *theme.Config {
 type studioTheme struct {
 	name         state.Ref[string]
 	color        state.Ref[colorpicker.Color]
+	primary      state.Ref[string]
 	blue, purple colorpicker.Color
 }
 
@@ -67,41 +72,44 @@ func newStudioTheme(dark bool) (studioTheme, error) {
 	if dark {
 		name = "暗色"
 	}
-	blue, err := colorpicker.Parse("#1677ff")
+	blue, err := colorpicker.Parse(homeBlue)
 	if err != nil {
 		return studioTheme{}, err
 	}
-	purple, err := colorpicker.Parse("#722ed1")
+	purple, err := colorpicker.Parse(homePurple)
 	if err != nil {
 		return studioTheme{}, err
 	}
 	return studioTheme{
-		name: state.New("home-preset", name), color: state.New("home-color-value", blue),
-		blue: blue, purple: purple,
+		name:    state.New("home-preset", name),
+		color:   state.New("home-color-value", blue),
+		primary: state.New("home-primary", homeBlue),
+		blue:    blue, purple: purple,
 	}, nil
 }
 
 func homePresets(studio studioTheme, dark bool) templ.Component {
 	custom := homeTheme()
-	custom.Token = theme.Token{"colorPrimary": "#722ed1", "borderRadius": 12}
+	custom.Token = theme.Token{"borderRadius": 12}
 	var buttons []templ.Component
 	for _, preset := range []struct {
-		name   string
-		icon   templ.Component
-		spec   theme.Config
-		color  colorpicker.Color
-		active bool
+		name    string
+		icon    templ.Component
+		spec    theme.Config
+		color   colorpicker.Color
+		primary string
+		active  bool
 	}{
-		{"默认", icons.CheckOutlined(), homeTheme(), studio.blue, !dark},
-		{"暗色", icons.MoonFilled(), homeTheme(theme.DarkAlgorithm), studio.blue, dark},
-		{"紧凑", icons.CompressOutlined(), homeTheme(theme.CompactAlgorithm), studio.blue, false},
-		{"自定义", icons.BgColorsOutlined(), custom, studio.purple, false},
+		{"默认", icons.CheckOutlined(), homeTheme(), studio.blue, homeBlue, !dark},
+		{"暗色", icons.MoonFilled(), homeTheme(theme.DarkAlgorithm), studio.blue, homeBlue, dark},
+		{"紧凑", icons.CompressOutlined(), homeTheme(theme.CompactAlgorithm), studio.blue, homeBlue, false},
+		{"自定义", icons.BgColorsOutlined(), custom, studio.purple, homePurple, false},
 	} {
 		buttons = append(buttons, button.New(button.Props{
 			Type: button.Text, Icon: preset.icon,
 			Attrs: templ.Attributes{"aria-label": preset.name, "aria-pressed": strconv.FormatBool(preset.active), "data-preset": preset.name},
 			OnClick: event.Do[button.Click](
-				config.SetTheme(homeScope, preset.spec),
+				state.Set(studio.primary, preset.primary), config.SetTheme(homeScope, preset.spec),
 				state.Set(studio.color, preset.color), state.Set(studio.name, preset.name),
 			),
 		}, antgo.Text(preset.name)))
@@ -110,7 +118,6 @@ func homePresets(studio studioTheme, dark bool) templ.Component {
 }
 
 func homeFields(studio studioTheme) templ.Component {
-	primary := state.New("home-primary", "#1677ff")
 	cities := []selectbox.Option{{Value: "北京"}, {Value: "杭州"}, {Value: "上海"}, {Value: "广州"}, {Value: "成都"}}
 	return homeFieldRows(
 		input.New(input.Props{Placeholder: "hi@example.com", Attrs: templ.Attributes{"aria-label": "示例邮箱"}}),
@@ -118,11 +125,8 @@ func homeFields(studio studioTheme) templ.Component {
 		colorpicker.New(colorpicker.Props{
 			ID: "home-color", Bind: state.Bind(studio.color), ShowText: true, DisabledAlpha: true,
 			OnChange: event.Do[colorpicker.Change](
-				state.Update(primary, expr.Get(expr.Values(), expr.Literal("css"))),
-			),
-			OnChangeComplete: event.Do[colorpicker.ChangeComplete](
+				state.Update(studio.primary, expr.Get(expr.Values(), expr.Literal("css"))),
 				state.Set(studio.name, "自定义"),
-				config.SetTokenFrom(config.TokenTarget{Scope: homeScope, Name: "colorPrimary"}, primary),
 			),
 		}),
 		datepicker.New(datepicker.Props{Placeholder: "选择日期", Attrs: templ.Attributes{"aria-label": "选择日期"}}),

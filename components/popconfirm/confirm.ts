@@ -156,7 +156,7 @@ export function attachPopconfirm(root: HTMLElement, context: ComponentContext, o
     }
     if (!config.loadingOverride && action.snapshot().loading) options.setLoading(confirm, true);
   };
-  context.themes.observe(root, theme, { signal: options.signal });
+  context.themes.observe(root, theme, { signal: options.signal, tokens: [] });
   return {
     bind,
     allowTrigger: () => !config.disabled,

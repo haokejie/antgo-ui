@@ -91,7 +91,7 @@ export const mount: Mount = (root, context) =>
     if (c.kind === "col") {
       const update = () => publishClass();
       update();
-      context.themes.observe(root, update, { signal: owner.signal });
+      context.themes.observe(root, update, { signal: owner.signal, tokens: ["screen*"] });
       if (!styles) throw Error("grid: missing column style model");
       if (c.row)
         owner.cleanup(
@@ -165,7 +165,7 @@ export const mount: Mount = (root, context) =>
       if (!state) throw Error("grid: missing current Row class");
       publishClass(state.classNames.root);
     };
-    context.themes.observe(root, update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal, tokens: ["screen*"] });
     media.start();
     return {
       update,

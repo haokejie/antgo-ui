@@ -1775,7 +1775,18 @@ const mountMember: Mount = (root, context) =>
           });
         else if (open) run(align);
       },
-      { signal: owner.signal },
+      {
+        signal: owner.signal,
+        tokens: [
+          "motion",
+          "sizePopupArrow",
+          "borderRadius",
+          "marginXXS",
+          "zIndexPopupBase",
+          "Tooltip.*",
+          "Popover.*",
+        ],
+      },
     );
     owner.cleanup(
       context.events.registerTooltip(root, () => {

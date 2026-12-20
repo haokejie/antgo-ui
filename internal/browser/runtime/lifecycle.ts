@@ -60,7 +60,7 @@ export type ComponentContext = {
   replaceOwnedInputs: (tree: HTMLElement, content: DocumentFragment) => (() => void) | undefined;
   releaseContent: (owner: string) => void;
   restoreTree: (tree: ParentNode, snapshots: Map<string, InstanceSnapshot>) => void;
-  checkpointNative: () => () => void;
+  checkpointNative: (models?: Iterable<string>) => () => void;
 };
 export type Mount = (root: HTMLElement, context: ComponentContext) => Mounted;
 export type ClientModule = {
@@ -282,7 +282,9 @@ export class Runtime {
         const module = this.modules.get(root.dataset.antgoComponent ?? "");
         if (!module) throw new Error("antgo: module not prepared");
         const declaration = this.inputDeclarations.get(root) ?? nativeInputDeclaration(root);
-        const instance = module.mount(root, this.context);
+        const instance = this.context.models.mountingOwner(root, () =>
+          module.mount(root, this.context),
+        );
         this.instances.set(root, instance);
         if (declaration) this.inputDeclarations.set(root, declaration);
         mounted.push(root);
@@ -448,8 +450,8 @@ export class Runtime {
 
   // Native form state can differ from a component's logical value. Capture it
   // once at the transaction boundary and restore only after all model observers.
-  checkpointNative(): () => void {
-    const saved = this.nativeSnapshots();
+  checkpointNative(owners?: ReadonlySet<HTMLElement>): () => void {
+    const saved = this.nativeSnapshots(owners);
     return () => {
       const errors: unknown[] = [];
       for (const snapshot of saved) {
@@ -464,14 +466,16 @@ export class Runtime {
       if (errors.length) throw new AggregateError(errors, "antgo: native rollback failed");
     };
   }
-  private nativeSnapshots() {
+  private nativeSnapshots(owners?: ReadonlySet<HTMLElement>) {
     // An overlay may capture its children again while saving its own content.
     // Those checkpoints restore the original DOM, never a replacement tree.
     const previous = this.snapshotMode;
     this.snapshotMode = "native";
     try {
-      return [...this.instances].flatMap(([root, instance]) =>
-        instance.native
+      const candidates = owners ?? this.instances.keys();
+      return [...candidates].flatMap((root) => {
+        const instance = this.instances.get(root);
+        return instance?.native
           ? [
               {
                 root,
@@ -480,8 +484,8 @@ export class Runtime {
                 content: instance.native.checkpoint?.(),
               },
             ]
-          : [],
-      );
+          : [];
+      });
     } finally {
       this.snapshotMode = previous;
     }

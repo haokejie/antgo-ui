@@ -861,7 +861,7 @@ export const mount: Mount = (root, context) =>
       }
       refresh();
     };
-    context.themes.observe(root, theme, { signal: owner.signal });
+    context.themes.observe(root, theme, { signal: owner.signal, tokens: ["motion"] });
     theme();
     paint();
     ready = true;

@@ -1893,6 +1893,10 @@ var definitions = {
       },
     },
     ThemeScope: {
+      bindings: {
+        type: "map:ValueBinding",
+        optional: true,
+      },
       definition: {
         type: "ThemeDefinition",
       },

@@ -233,7 +233,7 @@ test("homepage theme preview switches locally without resetting fields or the pa
   await healthy();
 });
 
-test("homepage palette drag previews locally and leaves the gallery alone until release", async ({
+test("homepage palette drag updates the live theme without repainting unrelated controls", async ({
   page,
 }) => {
   const posts: string[] = [];
@@ -251,7 +251,29 @@ test("homepage palette drag previews locally and leaves the gallery alone until 
   const box = await palette.boundingBox();
   if (!box) throw Error("Missing picker palette");
   const calendar = page.locator(".gallery-calendar");
-  const color = await sample.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const readPrimary = () =>
+    sample.evaluate((el) =>
+      getComputedStyle(el).getPropertyValue("--ant-color-primary").trim().toLowerCase(),
+    );
+  const qr = await page.locator(".studio-surface canvas").evaluateHandle((node) => {
+    const ctx = (node as HTMLCanvasElement).getContext("2d");
+    if (!ctx) throw Error("Missing QR canvas");
+    const draw = ctx.drawImage.bind(ctx);
+    const clear = ctx.clearRect.bind(ctx);
+    let paints = 0;
+    ctx.clearRect = (...args) => {
+      paints++;
+      clear(...args);
+    };
+    ctx.drawImage = ((...args: Parameters<typeof draw>) => {
+      paints++;
+      draw(...args);
+    }) as typeof draw;
+    return () => paints;
+  });
+  const steps = await watchDOMWrites(page.locator(".studio-surface .ant-steps").first());
+  const select = await watchDOMWrites(page.locator(".studio-surface .ant-select").first());
+  const styles = await watchDOMWrites(page.locator("#antgo-theme-style-home-theme-preview"));
   const frames = await page.locator(".home-wave").evaluateHandle((node) => {
     const ctx = (node as HTMLCanvasElement).getContext("2d");
     if (!ctx) throw Error("Missing wave canvas");
@@ -272,12 +294,16 @@ test("homepage palette drag previews locally and leaves the gallery alone until 
     if (!text || !/^#[0-9A-F]{6}$/i.test(text)) throw Error(`Invalid picker color: ${text}`);
     return text;
   };
+  await expect.poll(readPrimary).not.toBe("#1677ff");
   const first = await readColor();
+  expect(await readPrimary()).toBe(first.toLowerCase());
   const paused = await frameCount();
   const writes = await watchDOMWrites(calendar);
   const x = Math.floor(box.x + box.width * 0.8);
   const y = Math.floor(box.y + box.height * 0.6);
   await page.mouse.move(x, y, { steps: 10 });
+  await expect.poll(readPrimary).not.toBe(first.toLowerCase());
+  await page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
   const handle = await palette.locator("[data-antgo-colorpicker-transform]").boundingBox();
   if (!handle) throw Error("Missing color handle");
   expect(Math.abs(handle.x + handle.width / 2 - x)).toBeLessThan(1);
@@ -285,9 +311,15 @@ test("homepage palette drag previews locally and leaves the gallery alone until 
   expect(await frameCount()).toBe(paused);
   const last = await readColor();
   expect(last).not.toBe(first);
-  await expect(sample).toHaveCSS("background-color", color);
-  await page.mouse.up();
   const rgb = [1, 3, 5].map((i) => Number.parseInt(last.slice(i, i + 2), 16));
+  expect(await readPrimary()).toBe(last.toLowerCase());
+  await expect(sample).toHaveCSS("background-color", `rgb(${rgb.join(", ")})`);
+  expect(await steps()).toBe(0);
+  expect(await select()).toBe(0);
+  expect(await styles()).toBe(0);
+  expect(await qr.evaluate((read) => read())).toBe(0);
+  await qr.dispose();
+  await page.mouse.up();
   await expect(sample).toHaveCSS("background-color", `rgb(${rgb.join(", ")})`);
   await expect(trigger).toHaveText(last);
   expect(await writes()).toBe(0);

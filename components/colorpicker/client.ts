@@ -17,6 +17,7 @@ import {
   projectFieldAssociations,
 } from "../../internal/browser/shared/fields";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { registerInputParent } from "../../internal/browser/shared/input-parent";
 import { registerInputNumberParent } from "../../internal/browser/shared/inputnumber-parent";
 import { signature } from "../../internal/browser/shared/json";
@@ -632,23 +633,34 @@ export const mount: Mount = (root, context) =>
         const select = fresh.querySelector<HTMLElement>("[data-antgo-colorpicker-palette]"),
           target = fresh.querySelector<HTMLElement>("[data-antgo-colorpicker-transform]");
         if (!select || !target) throw Error("colorpicker: missing palette geometry");
-        if (!palette)
-          palette = mountPaletteDrag({
+        if (!palette) {
+          const pending = latestFrame((offset: { x: number; y: number }) => {
+            const area = select.getBoundingClientRect(),
+              handle = target.getBoundingClientRect();
+            run({
+              type: "palette",
+              offset,
+              container: { width: area.width, height: area.height },
+              target: { width: handle.width, height: handle.height },
+            });
+          });
+          const controller = mountPaletteDrag({
             container: select,
             target,
             disabled: () => false,
-            change: (offset) => {
-              const area = select.getBoundingClientRect(),
-                handle = target.getBoundingClientRect();
-              run({
-                type: "palette",
-                offset,
-                container: { width: area.width, height: area.height },
-                target: { width: handle.width, height: handle.height },
-              });
+            change: pending.schedule,
+            complete: () => {
+              pending.flush();
+              run({ type: "paletteComplete" });
             },
-            complete: () => run({ type: "paletteComplete" }),
           });
+          palette = {
+            dispose: () => {
+              pending.cancel();
+              controller.dispose();
+            },
+          };
+        }
         if (!popupListeners) {
           popupListeners = new AbortController();
           const signal = popupListeners.signal;
@@ -727,6 +739,7 @@ export const mount: Mount = (root, context) =>
       }, [c.binding, c.openBinding, c.disabledWhen]),
     );
     context.themes.observe(root, () => run({ type: "sync" }), {
+      tokens: ["colorBgElevated"],
       signal: owner.signal,
     });
     owner.cleanup(() => {

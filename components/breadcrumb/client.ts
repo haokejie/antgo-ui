@@ -106,7 +106,7 @@ export const mount: Mount = (root, context) =>
         );
     };
     update();
-    context.themes.observe(root, update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal, tokens: [] });
     return {
       update,
       snapshot: () => ({ zeroRuntime: zero }),

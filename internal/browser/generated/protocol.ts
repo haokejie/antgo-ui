@@ -795,6 +795,10 @@ export const definitions = {
       }
     },
     "ThemeScope": {
+      "bindings": {
+        "type": "map:ValueBinding",
+        "optional": true
+      },
       "definition": {
         "type": "ThemeDefinition"
       },
@@ -18319,6 +18323,7 @@ stamp: string;
 };
 export function parseThemeRuntime(value: unknown): ThemeRuntime { validate(definitions.types, "ThemeRuntime", value); return value as ThemeRuntime; }
 export type ThemeScope = {
+bindings?: Record<string,ValueBinding>;
 definition: ThemeDefinition;
 result: ThemeResolved;
 };

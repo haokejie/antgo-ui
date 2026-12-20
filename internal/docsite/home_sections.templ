@@ -32,7 +32,7 @@ templ homeSections(dark bool) {
 					@button.New(button.Props{Href: "/themes", Type: button.Text, Icon: icons.SettingOutlined(), Attrs: templ.Attributes{"aria-label": "主题配置文档", "title": "主题配置文档"}})
 				</div>
 			</div>
-			@config.Provider(config.Props{ID: homeScope, Locale: locale.ZhCN(), Theme: homeInitialTheme(dark)}) {
+			@config.Provider(config.Props{ID: homeScope, Locale: locale.ZhCN(), Theme: homeInitialTheme(dark), TokenBindings: config.TokenBindings{"colorPrimary": state.Bind(studio.primary)}}) {
 				{{ scope, err := config.ScopeID(ctx) }}
 				if err != nil {
 					{{ return err }}

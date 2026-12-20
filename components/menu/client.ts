@@ -1613,6 +1613,7 @@ export const mount: Mount = (root, context) =>
       );
     else owner.cleanup(observeMenuControlledParent(root, () => transaction(() => {}, true)));
     context.themes.observe(root, () => report(refresh), {
+      tokens: ["motion", "zIndexPopupBase"],
       signal: owner.signal,
     });
     owner.cleanup(() => {

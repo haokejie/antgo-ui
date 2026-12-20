@@ -140,7 +140,15 @@ func (a *App) Prepare(ctx context.Context, props PageProps, body templ.Component
 	if err != nil {
 		return nil, err
 	}
-	ctx, manager, err := configuration.Initialize(configuration.WithRegistry(ctx, a.algorithms), rootConfig, settings, props.Config.Theme != nil)
+	rootConfig, sources, err := configuration.BindTheme(ctx, rootConfig, props.Config.TokenBindings)
+	if err != nil {
+		return nil, err
+	}
+	ctx, manager, err := configuration.Initialize(configuration.WithRegistry(ctx, a.algorithms), rootConfig, settings, props.Config.Theme != nil || len(sources) > 0)
+	if err != nil {
+		return nil, err
+	}
+	err = manager.BindTokens(configuration.RootScope, sources)
 	if err != nil {
 		return nil, err
 	}

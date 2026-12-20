@@ -17,6 +17,7 @@ import {
   validateDOMEvents,
 } from "../../internal/browser/shared/dom-events";
 import { captureFocus, isRestoringFocus, restoreFocus } from "../../internal/browser/shared/focus";
+import { latestFrame } from "../../internal/browser/shared/frame";
 import { createHeightMotion } from "../../internal/browser/shared/height-motion";
 import { equalJSON } from "../../internal/browser/shared/json";
 import { isRecord } from "../../internal/browser/shared/schema";
@@ -152,7 +153,6 @@ export const mount: Mount = (root, context) =>
       barVisible = true,
       barUntil = 0;
     let barTimer: ReturnType<typeof setTimeout> | undefined,
-      frame = 0,
       loadFrame = 0,
       measureQueued = false,
       scrolling = false;
@@ -1066,7 +1066,7 @@ export const mount: Mount = (root, context) =>
         barScroll(axis, (horizontal && c.rtl ? start - page : page - start) - geometry.spin / 2);
       }
     };
-    const barMove = (event: MouseEvent | TouchEvent) => {
+    const pendingBar = latestFrame((event: MouseEvent | TouchEvent) => {
       if (!barDrag) return;
       const current = barDrag,
         horizontal = current.axis === "h",
@@ -1077,15 +1077,15 @@ export const mount: Mount = (root, context) =>
       const delta =
         ((pagePosition(event, horizontal) - current.page) * geometry.size) /
         (horizontal ? rect.width : rect.height);
-      if (frame) cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        viewport(() =>
-          barScroll(current.axis, current.start + (horizontal && c.rtl ? -delta : delta)),
-        );
-      });
+      viewport(() =>
+        barScroll(current.axis, current.start + (horizontal && c.rtl ? -delta : delta)),
+      );
+    }, owner.signal);
+    const barMove = (event: MouseEvent | TouchEvent) => {
+      if (barDrag) pendingBar.schedule(event);
     };
     const barUp = () => {
+      pendingBar.flush();
       if (barDrag)
         viewport(() => {
           barDrag = undefined;
@@ -1095,6 +1095,7 @@ export const mount: Mount = (root, context) =>
     window.addEventListener("mousemove", barMove, { passive: true, signal: owner.signal });
     window.addEventListener("touchmove", barMove, { passive: true, signal: owner.signal });
     window.addEventListener("mouseup", barUp, { passive: true, signal: owner.signal });
+    window.addEventListener("touchcancel", barUp, { passive: true, signal: owner.signal });
     window.addEventListener("touchend", barUp, { passive: true, signal: owner.signal });
     for (const node of list.querySelectorAll(":scope>[data-antgo-tree-scrollbar]")) node.remove();
     function syncBars(vertical: boolean, horizontal: boolean) {
@@ -1908,9 +1909,11 @@ export const mount: Mount = (root, context) =>
           scrollTo: (value) => transaction(() => scroll(value)),
         }),
       );
-    context.themes.observe(root, refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, {
+      signal: owner.signal,
+      tokens: ["motion", "paddingXS", "controlHeightSM", "Tree.titleHeight"],
+    });
     owner.cleanup(() => {
-      if (frame) cancelAnimationFrame(frame);
       if (loadFrame) cancelAnimationFrame(loadFrame);
       if (barTimer !== undefined) clearTimeout(barTimer);
       for (const task of loadTasks.values()) task.alive = false;

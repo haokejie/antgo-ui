@@ -224,7 +224,7 @@ export const mount: Mount = (root, context) =>
       apply(current);
     };
     update();
-    context.themes.observe(root, update, { signal: owner.signal });
+    context.themes.observe(root, update, { signal: owner.signal, tokens: ["screen*"] });
     return {
       update,
       snapshot: () => ({ zeroRuntime: zero, queries: media.snapshot() }),

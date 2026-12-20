@@ -1,5 +1,6 @@
 import { parsePageConfig, VERSION } from "../generated/protocol";
 import { manageShadow, releaseShadow } from "../shared/roots";
+import { connectThemeBindings } from "../theme/bindings";
 import { Themes } from "../theme/scopes";
 import { Events } from "./events";
 import { type Loader, Runtime } from "./lifecycle";
@@ -123,8 +124,8 @@ export async function boot(
   const themes = new Themes(configuration, (run, scopes) => runtime.changeNative(run, scopes));
   themes.validate(document);
   const models = new Models(configuration.models);
-  const events = new Events(configuration, models, report, themes, () =>
-    runtime.checkpointNative(),
+  const events = new Events(configuration, models, report, themes, (owners) =>
+    runtime.checkpointNative(owners),
   );
   const runtime: Runtime = new Runtime(
     {
@@ -154,13 +155,15 @@ export async function boot(
       captureTree: (tree) => runtime.capture(tree),
       checkpointRegions: (tree) => manager.checkpoint(tree),
       restoreTree: (tree, snapshots) => runtime.restore(tree, snapshots),
-      checkpointNative: () => runtime.checkpointNative(),
+      checkpointNative: (names) =>
+        runtime.checkpointNative(names ? models.nativeOwners(names) : undefined),
     },
     loaders,
     new Set(statics),
   );
   const manager = new Regions(runtime, models, events, resources, themes);
   events.setCommit((...args) => manager.apply(...args));
+  const disconnectBindings = connectThemeBindings(themes, models, report);
   await runtime.load(configuration.resources);
   await runtime.mount(document);
   active = runtime;
@@ -170,6 +173,7 @@ export async function boot(
   window.addEventListener("pagehide", (event) => {
     if (!event.persisted) {
       observer.disconnect();
+      disconnectBindings();
       runtime.destroy(document);
     }
   });

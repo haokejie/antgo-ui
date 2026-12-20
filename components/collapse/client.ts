@@ -645,7 +645,7 @@ export const mount: Mount = (root, context) =>
     if (preserved) load(JSON.parse(preserved), false);
     else refresh();
     if (config.binding) owner.cleanup(context.models.subscribe(refresh, [config.binding]));
-    context.themes.observe(root, refresh, { signal: owner.signal });
+    context.themes.observe(root, refresh, { signal: owner.signal, tokens: ["motion"] });
     owner.cleanup(() => {
       for (const record of records) record.motion.dispose();
     });

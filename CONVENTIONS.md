@@ -63,7 +63,8 @@
 **先确定谁保存值。** 一个字段只用一份业务状态。静态受控值由调用方更新，默认值用于初始化，`state.Bind` 连接模型，命名的 Form.Item 经 [internal/control](internal/control/) 接管字段。受控值和默认值能否并存按组件契约判断，避免用统一的互斥规则改变既有行为。输入草稿、展开状态和滚动位置按各自生命周期管理。
 
 - [state.New](state/state.go) 保存初值快照。同一模型复用同一个 Ref，不同 Ref 不得同名。组件共享值或响应命令时，更新受影响的节点，保留未变化控件的焦点、选区和编辑状态。
-- 浏览器组件用 `context.models.subscribe(update, [binding, condition])` 声明读取的绑定和条件，包括嵌套配置。只用一个字段时按路径绑定。空列表只接收显式刷新。用 `owner.cleanup` 注销订阅，局部主题变化用 `context.themes.observe(root, update, { signal: owner.signal })` 监听。
+- 浏览器组件用 `context.models.subscribe(update, [binding, condition])` 声明读取的绑定和条件，包括嵌套配置。只用一个字段时按路径绑定。空列表只接收显式刷新。用 `owner.cleanup` 注销订阅，局部主题变化用 `context.themes.observe(root, update, { signal: owner.signal, tokens: ["colorText"] })` 监听。只声明 JavaScript 实际读取的项，例如 `Tree.titleHeight`、`screen*`。只依赖命名空间或样式模式的订阅传空数组。由 CSS 变量驱动的颜色无需重新渲染组件。
+- 连续的绝对位置输入用 [latestFrame](internal/browser/shared/frame.ts) 合并，同一帧先处理输入，再更新依赖它的视觉效果。相对滚动量先累加。阻止默认行为要同步执行，结束回调前调用 `flush()`，销毁时通过 AbortSignal 或 `cancel()` 清理。测试应同时覆盖同帧突发输入、最后一次移动和卸载。
 - 验证高频交互时，同时检查目标控件和无关控件。输入、拖动和弹层开关应保留联动效果，避免无关示例重复写入 DOM 或请求服务端。
 - [字段路径和编码](internal/codec/) 同时用于绑定、提交和局部更新。固定数组验证长度，普通切片保持连续，空位用 `state.Sparse` 表达。区分字段缺失、空槽、null 和零值。Form 提交只投影已选路径，不能直接发送整份模型。
 - 既有字段值优先于默认展示。显示默认值不能改写源模型的缺失或 null。动态列表重排时保留业务身份，删除字段时遵守 `Preserve`，不要为填洞而改变兄弟项索引。见[表单投影](components/form/projection.go)和[重置测试](components/form/reset_test.go)。
@@ -94,6 +95,7 @@
 - [通用配置](internal/configuration/props.go)由根页面和透明的 Provider 共用。按字段继承，组件默认对象按其契约替换。保留显式 `false`、空字符串和 0。主题 `inherit=false` 不清除语言、方向、尺寸或禁用设置。
 - 组件描述、语义回调和算法按请求隔离。回调读取独立快照，不修改调用方或其他组件的对象。注册的 Go 能力按 App 隔离，名称带版本，语义改变时更新版本。失效的引用要报错，不能悄悄切换到另一种算法。
 - 变体复用 [variantcontext](internal/variantcontext/context.go)。通常先看组件显式值，再看 Form、组件级配置和全局 Variant。兼容旧属性或限制可用变体时，在共享解析入口处理，并覆盖不支持的继承值。
+- 预览内置主题时，优先把 `config.Props.TokenBindings` 和控件绑定到同一份标量状态。增量计算和 CSSOM 变更必须与完整主题结果一致。验证动态样式时读取生效的 CSS 规则和计算样式，`style.textContent` 只反映上一次写入的文本。
 - 主题派生只维护一份[规则源](internal/schema/theme/source/)，由[生成器](tools/web/theme.mjs)供两端使用。新增 token 时核对类型、默认值、派生规则和 CSS 变量。语言包由[固定来源](internal/schema/locales.json)提取，缺失翻译和非法类型分别处理。
 - 结构样式按组件前缀、主题和变量作用域复用。语义类名、样式只作用于所属节点。用 [Go 语义样式](internal/semanticstyles/)和[客户端实现](internal/browser/shared/semantic-styles.ts)处理合并，保留简写与长写顺序、清空和数值精度。
 - 资源由 manifest 和 `App.Assets()` 提供，保持按需加载、内容指纹和完整性校验。用户内容安全编码，内部属性冲突明确报错。局部片段不能带任意脚本、内联事件或未受管理的样式。宿主控制 CSP 响应头，受管样式、浮层和局部更新沿用页面 nonce。见 [严格 CSP 示例](examples/csp/main.go)。

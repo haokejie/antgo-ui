@@ -348,7 +348,7 @@ export function mountWave(
     root.addEventListener(trigger, captured, true);
   };
   bind();
-  const stopTheme = context.themes.observe(scopeRoot, bind, { signal });
+  const stopTheme = context.themes.observe(scopeRoot, bind, { signal, tokens: [] });
   return () => {
     if (disposed) return;
     disposed = true;

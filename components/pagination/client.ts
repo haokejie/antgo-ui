@@ -1035,7 +1035,7 @@ export const mount: Mount = (root, context) =>
         media.start();
         syncStyles();
       },
-      { signal: owner.signal },
+      { signal: owner.signal, tokens: ["screen*", "wireframe"] },
     );
     owner.cleanup(() => {
       ++query;

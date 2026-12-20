@@ -44,6 +44,10 @@
 .studio-fields { display: grid; grid-template-columns: minmax(145px, .8fr) minmax(0, 1fr); gap: 14px; }
 .studio-fields > * { width: 100%; min-width: 0; }
 .studio-fields .ant-color-picker-trigger { justify-content: flex-start; }
+/* Color transitions would chase the pointer while editing the palette. */
+.studio-surface[data-color-preview] :is(.ant-btn,.ant-switch,.ant-radio-inner,.ant-checkbox-inner,.ant-input,.ant-picker,.ant-progress-bg,.ant-color-picker-trigger,.ant-steps-item-icon,.ant-steps-item-icon *) {
+  transition-duration: 0s;
+}
 .studio-choices, .studio-status { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .studio-choices .ant-radio-wrapper { margin-inline-end: 12px; }
 .studio-bars { display: grid; gap: 8px; }

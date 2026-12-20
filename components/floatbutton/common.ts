@@ -65,7 +65,7 @@ export function styleOwner(
     }
   };
   update();
-  context.themes.observe(root, update, { signal });
+  context.themes.observe(root, update, { signal, tokens: ["motion"] });
   return {
     update,
     snapshot: () => zero,

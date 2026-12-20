@@ -16,7 +16,7 @@
     "qa:visual": "node qa-visual.mjs",
     "test:qa": "node --test qa.test.mjs qa-quick.test.mjs qa-visual.test.mjs",
     "test:build": "node --test build.test.mjs",
-    "test:theme": "node theme-fixtures.mjs && node theme-scope-fixtures.mjs",
+    "test:theme": "node theme-fixtures.mjs && node theme-scope-fixtures.mjs && node --test live-theme.test.mjs",
     "test:locale": "node locale-fixtures.mjs",
     "test:select": "node --test select-data.test.mjs select-virtual.test.mjs select-overflow.test.mjs select-search.test.mjs select-mapping.test.mjs select-model.test.mjs select-target-resize.test.mjs select-token-separators.test.mjs && node select-styles.mjs"
   },

@@ -95,7 +95,9 @@ export function serialize(
 ): string {
   if (!validID(id)) throw new Error("theme: invalid scope id");
   const selector = `[data-antgo-theme="${id}"]`;
-  const keySelector = namespace ? `.${CSS.escape(namespace.key).replaceAll("\\<", "\\3c ")}` : "";
+  const keySelector = namespace?.key
+    ? `.${CSS.escape(namespace.key).replaceAll("\\<", "\\3c ")}`
+    : "";
   // Validate consumed illustration colors before publishing a theme. Their
   // presentation attributes are owned by each SVG, not inherited variables.
   if (resources.has("empty")) emptyColors(result.token);
@@ -116,4 +118,65 @@ export function serialize(
       css += `${definition.selectors.flatMap((name) => (keySelector ? [name + selector, name + keySelector] : [name + selector])).join(",")}{${vars}}`;
   }
   return css;
+}
+
+export type CSSPatch = { rule: number; name: string; value: string; paint: boolean };
+const globalVariables = new Map(cssMetadata.global.map((v) => [v.name, v]));
+const domains = Object.entries(cssMetadata.components)
+  .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  .map(([name, domain]) => ({
+    name,
+    resource: domain.resource,
+    variables: new Map(domain.variables.map((v) => [v.name, v])),
+  }));
+
+// Selectors and declaration sets stay stable for scalar updates. A new
+// override or a boolean/scalar switch can add/remove a rule and needs serialization.
+export function patchVariables(
+  before: Resolved,
+  next: Resolved,
+  resources: ReadonlySet<string>,
+  namespace: Namespace,
+): CSSPatch[] | undefined {
+  const patches: CSSPatch[] = [];
+  let rule = 0;
+  function compare(
+    old: Resolved["token"],
+    token: Resolved["token"],
+    local?: Map<string, CSSVariable>,
+  ) {
+    if (old !== token && Object.keys(old).length !== Object.keys(token).length) return false;
+    let visible = false;
+    for (const key in token) {
+      const value = token[key],
+        prior = old[key];
+      const item = local?.get(key) ?? globalVariables.get(key);
+      if (!item) continue;
+      if (prior === undefined || (typeof prior === "boolean") !== (typeof value === "boolean"))
+        return false;
+      if (typeof value === "boolean" || value === undefined) continue;
+      visible = true;
+      if (value === prior) continue;
+      const name = variable(namespace.prefix, item.css.slice("--ant-".length));
+      const text = cssValue(
+        typeof value === "number" && !item.unitless ? `${value}px` : String(value),
+      );
+      if (!text || text.endsWith("!important")) return false;
+      const paint =
+        typeof value === "string" &&
+        (/^(?:#|rgba?\(|hsla?\(|linear-gradient\()/.test(value) || key.endsWith("Shadow"));
+      patches.push({ rule, name, value: text, paint });
+    }
+    if (visible) rule++;
+    return true;
+  }
+  if (!compare(before.token, next.token)) return;
+  for (const { name, resource, variables } of domains) {
+    if (!resources.has(resource)) continue;
+    const old = before.components[name],
+      token = next.components[name];
+    if (!old || !token) throw Error(`theme: missing component ${name}`);
+    if (!compare(old, token, variables)) return;
+  }
+  return patches;
 }

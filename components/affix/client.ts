@@ -748,7 +748,10 @@ export const mount: Mount = (root, context) =>
           }
         }, [config.offsetTopBinding, config.offsetBottomBinding]),
       );
-    context.themes.observe(root, () => guard(update), { signal: owner.signal });
+    context.themes.observe(root, () => guard(update), {
+      signal: owner.signal,
+      tokens: ["zIndexPopupBase"],
+    });
     updateTheme();
     paint();
     synchronizeTarget();
