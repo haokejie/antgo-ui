@@ -49,7 +49,7 @@ import {
   type SliderPlan,
   transition,
 } from "./native_gen.mjs";
-import { clearPopupView, paintView } from "./view";
+import { paintView } from "./view";
 
 const json = (value: unknown): JSONValue => structuredClone(value) as JSONValue;
 export const validate = (root: HTMLElement, _context: ComponentContext): void => {
@@ -279,10 +279,16 @@ export const mount: Mount = (root, context) =>
           for (const node of channels) children.get(node)?.sync();
           paintPresentation(true);
         } else {
-          // The Popover applies its own open proposals. During a drag its
-          // ResizeObserver handles size changes without measuring every move.
-          const proposing = "type" in action && action.type === "open";
-          paint(proposing || (dragging && !!popup && ui.open));
+          // The Popover handles its own open proposals. Editing a stop only
+          // updates picker controls. ResizeObserver tracks any size changes.
+          const type = "type" in action ? action.type : undefined;
+          const editingStop =
+            type === "active" ||
+            type === "gradientStart" ||
+            type === "gradientChange" ||
+            type === "gradientComplete" ||
+            type === "gradientDelete";
+          paint(type === "open" || ((dragging || editingStop) && !!popup && ui.open));
         }
         batch.commit();
       } catch (error) {
@@ -573,11 +579,9 @@ export const mount: Mount = (root, context) =>
             child.sync();
           }
         }
-        if (!keepPopup) {
-          if (popup) clearPopupView(popup);
-          if (content) clearPopupView(content);
-          popover.sync();
-        }
+        // Popover measures its content while synchronizing. Keep the current
+        // picker styles in place until paintContent applies the next view.
+        if (!keepPopup) popover.sync();
         paintPresentation();
         if (sources.has("text") && signature(ui.encodedColor) !== preparedFrame && c.renderer) {
           const key = signature(ui.encodedColor);

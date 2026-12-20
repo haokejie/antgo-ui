@@ -370,7 +370,14 @@ export const mount: Mount = (root, context) =>
       wrapper =
         portal.querySelector<HTMLElement>(":scope>[data-antgo-drawer-wrapper]") ?? undefined;
       if (wrapper?.dataset.antgoDrawerWrapper !== root.id) throw Error("drawer: invalid wrapper");
-      attach();
+      // Keep the new portal out of layout while its deferred controls
+      // register their styles. The panel motion starts after attachment.
+      portal.hidden = true;
+      try {
+        attach();
+      } finally {
+        portal.hidden = false;
+      }
     }
     function attach() {
       if (!portal || !wrapper) throw Error("drawer: missing portal");

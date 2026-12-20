@@ -1191,8 +1191,7 @@ const mountSelect: Mount = (root, context) =>
     });
     owner.cleanup(() => popupMotion.dispose());
     const popupDisplayed = () => visible() || popupMotion.displayed();
-    const paintPopupSurface = () => {
-      if (!popup) return;
+    const paintPopupFrame = (popup: HTMLElement) => {
       const motionClasses = popupMotion.classes();
       const hidden = !popupDisplayed();
       const placement = geometry?.placement ?? c.placement;
@@ -1258,6 +1257,10 @@ const mountSelect: Mount = (root, context) =>
         motionClasses.includes(`${motionName}-enter-start`);
       attribute(popup, "data-antgo-select-motion-start", preparedStart ? "" : null);
       attribute(popup, "data-antgo-select-closed", hidden ? "" : null);
+    };
+    const paintPopupSurface = () => {
+      if (!popup) return;
+      paintPopupFrame(popup);
       if (baseOnly) baseParent().paintPopup(popup, popup);
     };
     const text = renderText;
@@ -3109,21 +3112,11 @@ const mountSelect: Mount = (root, context) =>
         throw Error("selectbox: declared popup container is missing");
       popup = document.createElement("div");
       popupMotion.bind(popup);
-      applyPart(
-        popup,
-        "popup.root",
-        [`${prefix}-dropdown`, `${prefix}-css-var`, namespace.key, c.hashClass, c.popupClassName]
-          .filter(Boolean)
-          .join(" "),
-      );
       popup.dataset.antgoSelectPopup = root.id;
       popup.dataset.antgoTheme = themeID;
-      popup.dataset.antgoCssVar = namespace.key;
-      popup.classList.add(`${prefix}-dropdown-placement-${c.placement}`);
-      if (rtl) popup.classList.add(`${prefix}-dropdown-rtl`);
-      popup.dataset.antgoCssVarUser = [...popup.classList]
-        .filter((name) => name !== namespace.key)
-        .join(" ");
+      // Mounting children can measure the popup. Apply the complete family
+      // selector before Cascader and TreeSelect attach their first rows.
+      paintPopupFrame(popup);
       popupContent = document.createElement("div");
       popup.append(popupContent);
       if (baseOnly) {

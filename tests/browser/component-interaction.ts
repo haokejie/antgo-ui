@@ -57,3 +57,38 @@ export async function watchDOMWrites(target: ReturnType<Page["locator"]>) {
     return writes;
   };
 }
+
+// A final screenshot misses transitions from the browser's default border
+// and spacing when a popup is measured before its styles are ready.
+export async function watchControlStyles(page: Page, selector: string) {
+  const watch = await page.evaluateHandle((selector) => {
+    const properties = new Set<string>();
+    const widths = new Set<string>();
+    const sample = () => {
+      for (const node of document.querySelectorAll(selector)) {
+        if (node.getClientRects().length) widths.add(getComputedStyle(node).borderTopWidth);
+      }
+      frame = requestAnimationFrame(sample);
+    };
+    const record = (event: TransitionEvent) => {
+      if (
+        event.target instanceof Element &&
+        event.target.matches(selector) &&
+        /^(border-.*-(width|radius)|padding-)/.test(event.propertyName)
+      )
+        properties.add(event.propertyName);
+    };
+    document.addEventListener("transitionrun", record, true);
+    let frame = requestAnimationFrame(sample);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("transitionrun", record, true);
+      return { widths: [...widths], properties: [...properties] };
+    };
+  }, selector);
+  return async () => {
+    const result = await watch.evaluate((stop) => stop());
+    await watch.dispose();
+    return result;
+  };
+}

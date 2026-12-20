@@ -548,7 +548,6 @@ export const mount: Mount = (root, context) =>
     function preparePopup(content: HTMLElement, overlay: HTMLElement) {
       popup = overlay;
       popup.dataset.antgoTreeselectStyle = "";
-      popup.classList.add(`${c.prefix}-css-var`);
       stopPopupVariables?.();
       stopPopupVariables = context.themes.registerComponentVariables(
         popup,

@@ -398,7 +398,6 @@ export const mount: Mount = (root, context) =>
         `[data-antgo-cascader-menus="${CSS.escape(root.id)}"]`,
       );
       overlay.dataset.antgoCascaderStyle = "";
-      overlay.classList.add(`${c.prefix}-css-var`);
       stopVariables?.();
       stopVariables = context.themes.registerComponentVariables(
         overlay,

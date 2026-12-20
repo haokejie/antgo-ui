@@ -806,17 +806,29 @@ export const mount: Mount = (root, context) =>
       for (const [index, row] of rows) {
         if (index < 0) continue;
         const item = config.items[index];
-        if (item?.type !== "null") continue;
+        if (item?.type !== "null" || row.parentNode === controlledBank.content) continue;
+        // Each Tooltip source must immediately follow its trigger, including
+        // while a parent filter temporarily removes the row.
+        const source = tooltipSources.get(row);
+        if (source?.isConnected) context.destroyOwned(source);
         if (row.isConnected) context.destroyOwned(row);
         controlledBank.content.append(row);
+        placeTooltip(row);
       }
       const place = (destination: HTMLElement, indices: number[]) => {
+        let cursor = destination.firstElementChild;
         for (const index of indices) {
           const row = rows.get(index);
           if (!row) throw Error("menu: controlled row source is missing");
           const mounted = row.isConnected;
-          if (row.parentNode !== destination) destination.append(row);
-          if (!mounted && row.isConnected) context.mountOwned(row);
+          if (row !== cursor) destination.insertBefore(row, cursor);
+          placeTooltip(row);
+          const source = tooltipSources.get(row);
+          if (!mounted && row.isConnected) {
+            context.mountOwned(row);
+            if (source?.isConnected) context.mountOwned(source);
+          }
+          cursor = (tooltipSources.get(row) ?? row).nextElementSibling;
         }
       };
       place(root, config.roots);

@@ -1,6 +1,6 @@
 import { parsePageConfig } from "../../internal/browser/generated/protocol";
 import { expect, test } from "../../tools/web/testing";
-import { openComponent, watchDOMWrites } from "./component-interaction";
+import { openComponent, watchControlStyles, watchDOMWrites } from "./component-interaction";
 
 test("docs render meaningful SSR HTML and only their required resources", {
   tag: "@smoke",
@@ -1055,4 +1055,50 @@ test("Showcase initial layout reserves space for browser controls on narrow scre
       before,
     );
   }
+});
+
+for (const [slug, example, trigger, control] of [
+  ["cascader", "multiple", ".ant-select", ".ant-cascader-dropdown .ant-cascader-checkbox"],
+  ["tree-select", "checkable", ".ant-select", ".ant-select-dropdown .ant-select-tree-checkbox"],
+  ["table", "filter-in-tree", ".ant-table-filter-trigger", ".ant-dropdown .ant-tree-checkbox"],
+  ["drawer", "form-in-drawer", "button", ".ant-drawer .ant-select, .ant-drawer .ant-picker"],
+]) {
+  test(`Showcase ${slug} opens with styled controls on the first frame`, async ({ page }) => {
+    const healthy = await openComponent(
+      page,
+      `/components/${slug}?example=${slug}-demo-${example}`,
+    );
+    const finish = await watchControlStyles(page, control);
+    await page.locator(".demo-stage").locator(trigger).first().click();
+    const first = page.locator(control).first();
+    await expect(first).toBeVisible();
+    await expect(first).toHaveCSS("border-top-width", "1px");
+    await first.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    expect(await finish()).toEqual({ widths: ["1px"], properties: [] });
+    await healthy();
+  });
+}
+
+test("Showcase Listy keeps the shared button stylesheet through a Region replacement", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/listy?example=listy-demo-infinite");
+  const button = page.locator(".demo-stage .listy-load-next");
+  const sheet = await page
+    .locator('style[data-antgo-shared-style^="antgo-button-style-"]')
+    .first()
+    .elementHandle();
+  await expect(button).toContainText("50 items loaded");
+  await button.click();
+  await expect(button).toContainText("100 items loaded");
+  expect(
+    await sheet.evaluate((node) => node.isConnected && document.getElementById(node.id) === node),
+  ).toBe(true);
+  await sheet.dispose();
+  await healthy();
 });

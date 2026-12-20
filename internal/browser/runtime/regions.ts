@@ -8,6 +8,7 @@ import {
   validatePreparedContent,
 } from "../shared/prepared-content";
 import { findDOMID } from "../shared/roots";
+import { beginStyleTransfer } from "../shared/shared-styles";
 import type { Resolved } from "../theme/index";
 import type { ThemeAddition, Themes } from "../theme/scopes";
 import type { Events, ResponseSource } from "./events";
@@ -487,6 +488,7 @@ export class Regions {
           const batch = this.models.batch();
           const publication = this.events.publication();
           const autoFocus: HTMLElement[] = [];
+          const finishStyles = snapshots.length ? beginStyleTransfer() : undefined;
           try {
             this.themes.install(operations.theme);
             transition.commit();
@@ -580,6 +582,8 @@ export class Regions {
             if (errors.length > 1)
               throw new AggregateError(errors, "antgo: Region update and rollback failed");
             throw error;
+          } finally {
+            finishStyles?.();
           }
           for (const { plan, swap } of snapshots) {
             if (!swap) continue;

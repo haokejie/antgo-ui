@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
-import { openComponent } from "./component-interaction";
+import { openComponent, watchControlStyles } from "./component-interaction";
 
 type Locator = ReturnType<Page["locator"]>;
 
@@ -423,5 +423,84 @@ test("Showcase ColorPicker mirrors live changes from the first control and commi
   await expect.poll(() => color(1)).not.toBe(next);
   await expect.poll(() => color(0)).toBe(await color(1));
   expect(requests).toEqual([]);
+  await healthy();
+});
+
+for (const width of [979, 390]) {
+  test.describe(`ColorPicker gradient stops at ${width}px`, () => {
+    const touch = width === 390;
+    test.use({ viewport: { width, height: 854 }, hasTouch: touch });
+    test("dragging either stop keeps the clear button border stable on every frame", async ({
+      page,
+    }) => {
+      const healthy = await openComponent(
+        page,
+        "/components/color-picker?example=color-picker-demo-line-gradient",
+      );
+      const trigger = page.locator(".demo-stage .ant-color-picker-trigger").first();
+      await trigger.click({ position: { x: 14, y: 14 } });
+      const panel = page.locator(".ant-color-picker-inner-content:visible");
+      const bar = panel.locator(".ant-color-picker-gradient-slider");
+      const handles = bar.getByRole("slider");
+      const clear = panel.getByRole("button", { name: "Clear color" });
+      await expect(handles).toHaveCount(2);
+      await expect(page.locator(".ant-popover:visible")).not.toHaveClass(
+        /ant-zoom-big-(?:appear|enter)/,
+      );
+      const trace = await clear.evaluateHandle((node) => {
+        const read = () => getComputedStyle(node).borderTop;
+        const before = read();
+        const borders = new Set<string>();
+        const transitions = new Set<string>();
+        const observe = (event: Event) => {
+          if (event instanceof TransitionEvent && event.propertyName.startsWith("border-"))
+            transitions.add(event.propertyName);
+        };
+        node.addEventListener("transitionrun", observe);
+        const sample = () => {
+          borders.add(read());
+          frame = requestAnimationFrame(sample);
+        };
+        let frame = requestAnimationFrame(sample);
+        return () => {
+          cancelAnimationFrame(frame);
+          node.removeEventListener("transitionrun", observe);
+          return { before, borders: [...borders], transitions: [...transitions] };
+        };
+      });
+      await drag(page, bar, touch, [0, 0.5], [0.26, 0.5]);
+      await expect(handles.first()).toHaveAttribute("aria-valuenow", "26");
+      await drag(page, bar, touch, [1, 0.5], [0.78, 0.5]);
+      await expect(handles.last()).toHaveAttribute("aria-valuenow", "78");
+      await expect(handles).toHaveCount(2);
+      const result = await trace.evaluate((stop) => stop());
+      await trace.dispose();
+      expect(result.borders).toEqual([result.before]);
+      expect(result.transitions).toEqual([]);
+      await clear.click();
+      await expect(trigger.locator(".ant-color-picker-clear")).toHaveCount(1);
+      await healthy();
+    });
+  });
+}
+
+test("ColorPicker keeps the clear button styled as it loses focus and the popup closes", async ({
+  page,
+}) => {
+  const healthy = await openComponent(
+    page,
+    "/components/color-picker?example=color-picker-demo-allowClear",
+  );
+  const trigger = page.locator(".demo-stage .ant-color-picker-trigger").first();
+  const selector = ".ant-popover .ant-color-picker-clear";
+  const clear = page.locator(selector).first();
+  await trigger.click();
+  await expect(clear).toBeVisible();
+  const finish = await watchControlStyles(page, selector);
+  await clear.click();
+  await expect(trigger.locator(".ant-color-picker-clear")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(clear).toBeHidden();
+  expect(await finish()).toEqual({ widths: ["1px"], properties: [] });
   await healthy();
 });

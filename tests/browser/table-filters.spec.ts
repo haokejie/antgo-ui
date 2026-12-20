@@ -526,3 +526,31 @@ test("Showcase Table toggles a short or paginated data set locally", async ({ pa
   await expect(records).toHaveCount(10);
   await verify();
 });
+
+test("Showcase Table keeps filter triggers paired when search hides only part of the menu", async ({
+  page,
+}) => {
+  const { stage, verify } = await localShowcase(page, "filter-search");
+  const trigger = stage.locator(".ant-table-filter-trigger").first();
+  const panel = page.locator(".ant-dropdown:visible");
+  const search = panel.getByRole("textbox");
+  const rows = panel.locator('[role="menu"] > li');
+  await trigger.click();
+  const original = ["Joe", "Jim", "Submenu"];
+  await expect.poll(() => rows.allTextContents()).toEqual(original);
+  await search.fill("Jim");
+  await expect(panel.getByText("Joe", { exact: true })).toBeHidden();
+  await search.fill("");
+  await expect(rows).toHaveText(original);
+  await search.fill("a");
+  await expect(rows).toHaveText(["Submenu"]);
+  await search.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await trigger.click();
+  await expect(rows).toHaveText(original);
+  await expect(search).toHaveValue("");
+  await panel.getByText("Jim", { exact: true }).click();
+  await panel.getByRole("button", { name: /^确\s*定$/ }).click();
+  await expect(stage.locator("[data-antgo-table-row]")).toHaveCount(2);
+  await verify();
+});

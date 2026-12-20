@@ -1970,10 +1970,10 @@ export const mount: Mount = (root, context) =>
       },
       afterMount() {
         if (ready) return;
-        if (browser) {
-          theme();
-          paint();
-        }
+        // A server-rendered Tree inside a deferred popup also needs its
+        // structural sheet before the first measurement.
+        theme();
+        if (browser) paint();
         ready = true;
         queueMeasure();
         barShow();

@@ -11,6 +11,31 @@ export function prefixCSS(rules: string, prefix: string, icon: string, ant?: str
 }
 
 const shared = new Map<string, { node: HTMLStyleElement; owners: Set<HTMLElement> }>();
+let retiring: Set<string> | undefined;
+
+// A Region destroys the old owners before mounting their replacements. Keep
+// a sheet available during that synchronous swap, including a rollback.
+export function beginStyleTransfer(): () => void {
+  if (retiring) return () => {};
+  const pending = new Set<string>();
+  retiring = pending;
+  return () => {
+    retiring = undefined;
+    for (const id of pending) releaseUnused(id);
+  };
+}
+
+function releaseUnused(id: string) {
+  const entry = shared.get(id);
+  if (!entry || entry.owners.size) return;
+  if (retiring) {
+    retiring.add(id);
+    return;
+  }
+  shared.delete(id);
+  entry.node.remove();
+}
+
 export function ownSharedStyle(root: HTMLElement, id: string, css: string): () => void {
   let entry = shared.get(id);
   if (!entry) {
@@ -62,11 +87,6 @@ export function ownSharedStyle(root: HTMLElement, id: string, css: string): () =
   if (entry.owners.has(root)) throw Error("style: duplicate shared style owner");
   entry.owners.add(root);
   return () => {
-    if (!entry) return;
-    entry.owners.delete(root);
-    if (entry.owners.size === 0) {
-      if (shared.get(id) === entry) shared.delete(id);
-      entry.node.remove();
-    }
+    if (entry?.owners.delete(root)) releaseUnused(id);
   };
 }

@@ -19,20 +19,24 @@ const textFrames = new WeakMap<HTMLElement, string>();
 const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ");
 const tokens = (value: string) => value.split(/\s+/).filter(Boolean);
 
-export function clearPopupView(popup: HTMLElement): void {
-  for (const name of popupClasses.get(popup) ?? []) popup.classList.remove(name);
-  popupClasses.delete(popup);
-}
-
 function applyPopupClasses(node: HTMLElement, names: string[]) {
-  const added = new Set<string>();
+  // Popover owns the base classes. Only retire picker additions that no
+  // longer apply, keeping shared styling active throughout a repaint.
+  const owned = popupClasses.get(node) ?? new Set<string>();
+  for (const name of owned) {
+    if (names.includes(name)) continue;
+    node.classList.remove(name);
+    owned.delete(name);
+  }
+  let added = false;
   for (const name of names) {
     if (node.classList.contains(name)) continue;
     node.classList.add(name);
-    added.add(name);
+    owned.add(name);
+    added = true;
   }
-  popupClasses.set(node, added);
-  return added.size;
+  popupClasses.set(node, owned);
+  return added;
 }
 
 function semantic(node: HTMLElement, owner: string, part: string): void {
@@ -120,6 +124,35 @@ export function paintView(view: View, colorsOnly = false): string {
   const { root, trigger, content, popup, c, ui, state } = view,
     owner = `[data-antgo-colorpicker-owner="${quote(c.triggerId)}"]`,
     css: string[] = [geometryStyle(c.triggerId, ui)];
+  // Popover rewrites its base classes on every paint. Restore picker styles
+  // before touching focusable controls, since tabIndex can flush layout.
+  if (popup && !colorsOnly) {
+    const names = tokens(
+      classes(
+        c.prefix,
+        c.hashClass,
+        c.rootClass,
+        root.dataset.antgoCssVar,
+        `${c.prefix}-css-var`,
+        c.rtl && `${c.prefix}-rtl`,
+        state.classNames["popup.root"],
+      ),
+    );
+    const added = applyPopupClasses(popup, names);
+    // rc-trigger appends placement after the composed overlay classes.
+    const placement = [...popup.classList].find((name) =>
+      name.startsWith(`${popup.classList.item(0)}-placement-`),
+    );
+    if (placement && added) {
+      popup.classList.remove(placement);
+      popup.classList.add(placement);
+    }
+    popup.dataset.antgoColorpickerPopupOwner = c.triggerId;
+    if (content) {
+      applyPopupClasses(content, tokens(state.classNames["popup.container"] ?? ""));
+      content.dataset.antgoColorpickerContainerOwner = c.triggerId;
+    }
+  }
   if (trigger?.hasAttribute("data-antgo-colorpicker-trigger")) {
     if (!colorsOnly) {
       const status = trigger.dataset.antgoFieldStatus ?? "";
@@ -154,7 +187,8 @@ export function paintView(view: View, colorsOnly = false): string {
       `[data-antgo-colorpicker-clear="${CSS.escape(c.triggerId)}"]`,
     )) {
       node.classList.toggle(`${c.prefix}-clear-disabled`, ui.panel.clear.disabled);
-      node.tabIndex = ui.panel.clear.disabled ? -1 : 0;
+      const tabIndex = ui.panel.clear.disabled ? -1 : 0;
+      if (node.tabIndex !== tabIndex) node.tabIndex = tabIndex;
       if (ui.panel.clear.disabled) node.setAttribute("aria-disabled", "true");
       else node.removeAttribute("aria-disabled");
     }
@@ -176,35 +210,6 @@ export function paintView(view: View, colorsOnly = false): string {
     }
   }
   if (popup) {
-    if (!colorsOnly) {
-      clearPopupView(popup);
-      const names = tokens(
-        classes(
-          c.prefix,
-          c.hashClass,
-          c.rootClass,
-          root.dataset.antgoCssVar,
-          `${c.prefix}-css-var`,
-          c.rtl && `${c.prefix}-rtl`,
-          state.classNames["popup.root"],
-        ),
-      );
-      const added = applyPopupClasses(popup, names);
-      // rc-trigger appends placement after the composed overlay classes.
-      const placement = [...popup.classList].find((name) =>
-        name.startsWith(`${popup.classList.item(0)}-placement-`),
-      );
-      if (placement && added) {
-        popup.classList.remove(placement);
-        popup.classList.add(placement);
-      }
-      popup.dataset.antgoColorpickerPopupOwner = c.triggerId;
-      if (content) {
-        clearPopupView(content);
-        applyPopupClasses(content, tokens(state.classNames["popup.container"] ?? ""));
-        content.dataset.antgoColorpickerContainerOwner = c.triggerId;
-      }
-    }
     for (const style of state.styles) {
       if (style.part !== "popup.root" && style.part !== "popup.container") continue;
       const part = style.part === "popup.root" ? "popup" : "container";
