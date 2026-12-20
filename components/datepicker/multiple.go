@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
@@ -58,6 +59,8 @@ func (i TagInfo) Close() event.Action {
 func (i TagInfo) Origin() templ.Component { return i.origin }
 
 type MultipleProps struct {
+	// RenderMode selects where the date grid is built.
+	RenderMode                      rendering.Mode
 	Ref                             MultipleRef
 	Value, DefaultValue             option.Value[[]date.Value]
 	Bind                            state.Binding[[]date.Value]
@@ -148,7 +151,7 @@ func cloneMultiple(p MultipleProps) MultipleProps {
 }
 func multipleProps(p MultipleProps) Props {
 	p = cloneMultiple(p)
-	out := Props{
+	out := Props{RenderMode: p.RenderMode,
 		ID:                 p.ID,
 		PrefixCls:          p.PrefixCls,
 		Class:              p.Class,

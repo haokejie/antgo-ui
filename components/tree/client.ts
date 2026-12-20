@@ -266,7 +266,15 @@ export const mount: Mount = (root, context) =>
         throw Error("tree: invalid row source");
       rows.set(index, node);
     }
-    if (rows.size !== c.nodes.length) throw Error("tree: missing prepared row");
+    const browser = root.dataset.antgoRenderMode === "browser";
+    if (!browser && rows.size !== c.nodes.length) throw Error("tree: missing prepared row");
+    if (
+      browser &&
+      (c.parent ||
+        c.draggable ||
+        c.nodes.some((node) => node.customTitle || node.customIcon || node.customSwitcher))
+    )
+      throw Error("tree: browser rows cannot contain Go slots");
     const part = (row: HTMLElement, name: string) =>
       Array.from(row.querySelectorAll<HTMLElement>("[data-antgo-tree-part]")).find(
         (node) => node.dataset.antgoTreeOwner === root.id && node.dataset.antgoTreePart === name,
@@ -483,6 +491,11 @@ export const mount: Mount = (root, context) =>
     };
     const parkRow = (node: HTMLElement) => {
       if (node.parentNode === source.content) return;
+      if (browser) {
+        rows.delete(Number(node.dataset.antgoTreeNode));
+        node.remove();
+        return;
+      }
       owned(node, false);
       source.content.append(node);
     };
@@ -497,8 +510,17 @@ export const mount: Mount = (root, context) =>
     };
     const draw = (raw: NodeView) => {
       const view = actualView(raw);
-      const row = rows.get(view.index),
-        data = model.records[view.index],
+      let row = rows.get(view.index);
+      if (!row && browser) {
+        row = document.createElement("div");
+        row.id = `${list.id}-node-${view.index}`;
+        row.dataset.antgoTreeOwner = root.id;
+        row.dataset.antgoTreeNode = String(view.index);
+        row.dataset.antgoSemanticPart = `node-${view.index}-item`;
+        row.dataset.antgoSemanticPartOwner = root.id;
+        rows.set(view.index, row);
+      }
+      const data = model.records[view.index],
         sem = c.semantics.find((s) => s.key === (off() ? "disabled" : "normal"));
       if (!row || !data || !sem) throw Error("tree: invalid row presentation");
       const classes = [
@@ -886,7 +908,19 @@ export const mount: Mount = (root, context) =>
         // actual visible rows participate in TreeSelect's render-time rules.
         // The last full paint already prepared the detached rows. A scroll
         // only moves those rows into and out of the visible window.
-        if (!viewportOnly)
+        if (browser) {
+          // The window owns scalar rows. Collapsed and offscreen nodes have
+          // no business components to preserve, so release them on eviction.
+          for (const row of visible)
+            if (row.index !== -1 && (!viewportOnly || !rows.has(row.index))) draw(row);
+          if (motionNode)
+            for (const index of motionRows) {
+              const row = result.all[index];
+              if (row && !rows.has(index)) draw(row);
+            }
+          if (active && rows.has(active.index))
+            list.setAttribute("aria-activedescendant", `${list.id}-node-${active.index}`);
+        } else if (!viewportOnly)
           for (const row of treeSelectParent ? visible : result.all)
             if (row.index !== -1) draw(row);
         let order: HTMLElement[] = visible.map((view) => {
@@ -925,7 +959,7 @@ export const mount: Mount = (root, context) =>
         for (const node of order) {
           const entering = node.parentNode !== inner;
           if (node !== cursor) inner.insertBefore(node, cursor);
-          if (entering && node !== motionNode) owned(node, true);
+          if (!browser && entering && node !== motionNode) owned(node, true);
           cursor = node.nextElementSibling;
         }
         style.write(plan.prepared);
@@ -1008,17 +1042,23 @@ export const mount: Mount = (root, context) =>
         });
       }
     };
+    const hideBar = () => {
+      barTimer = undefined;
+      barUntil = 0;
+      if (!bars.size) {
+        barVisible = false;
+        return;
+      }
+      viewport(() => {
+        barVisible = false;
+      });
+    };
     const barShow = () => {
+      if (!scrollRange.useVirtual) return;
       barVisible = true;
       barUntil = Date.now() + 3000;
       if (barTimer !== undefined) clearTimeout(barTimer);
-      barTimer = setTimeout(() => {
-        barTimer = undefined;
-        barUntil = 0;
-        viewport(() => {
-          barVisible = false;
-        });
-      }, 3000);
+      barTimer = setTimeout(hideBar, 3000);
     };
     let barDrag: { axis: "v" | "h"; page: number; start: number } | undefined;
     const bars = new Map<string, HTMLElement>();
@@ -1191,6 +1231,8 @@ export const mount: Mount = (root, context) =>
         }
         barVisible = raw.barVisible;
         if (barTimer !== undefined) clearTimeout(barTimer);
+        barTimer = undefined;
+        barUntil = 0;
         if (raw.barRemaining !== null) {
           if (
             typeof raw.barRemaining !== "number" ||
@@ -1199,13 +1241,10 @@ export const mount: Mount = (root, context) =>
             raw.barRemaining > 3000
           )
             throw Error("tree: invalid scrollbar deadline");
-          barUntil = Date.now() + raw.barRemaining;
-          barTimer = setTimeout(() => {
-            barTimer = undefined;
-            report(() => {
-              barVisible = false;
-            });
-          }, raw.barRemaining);
+          if (scrollRange.useVirtual) {
+            barUntil = Date.now() + raw.barRemaining;
+            barTimer = setTimeout(hideBar, raw.barRemaining);
+          }
         }
         clearMotion();
         // A new owner can already have loaded children. Restore an empty
@@ -1931,6 +1970,10 @@ export const mount: Mount = (root, context) =>
       },
       afterMount() {
         if (ready) return;
+        if (browser) {
+          theme();
+          paint();
+        }
         ready = true;
         queueMeasure();
         barShow();

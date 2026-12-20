@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/codec"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
@@ -17,7 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/statisticstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/value"
@@ -310,14 +310,14 @@ func newStatistic(props Props, timer *protocol.StatisticTimerConfig, legacy bool
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(statisticstyles.ID(prefix, hash, settings.CSSVar.Prefix), statisticstyles.CSS(prefix, hash, settings.CSSVar.Prefix)); err != nil {
+			if err = scope.RequireSharedStyle(statisticstyles.ID(prefix, hash, settings.CSSVar.Prefix), func() string { return statisticstyles.CSS(prefix, hash, settings.CSSVar.Prefix) }); err != nil {
 				return err
 			}
 		}

@@ -2,6 +2,7 @@ package calendar
 
 import (
 	"github.com/haokejie/antgo-ui/date"
+	"github.com/haokejie/antgo-ui/rendering"
 	"strings"
 	"testing"
 	"time"
@@ -13,7 +14,7 @@ func TestNamedZoneCalendarAcrossSpringBoundary(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	body, c, err := direct(t, Props{ID: "calendar-named-zone", Now: day(t, 2024, 3, 9), Value: value})
+	body, c, err := direct(t, Props{RenderMode: rendering.Server, ID: "calendar-named-zone", Now: day(t, 2024, 3, 9), Value: value})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -11,14 +11,12 @@ import (
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/icons"
 	"github.com/haokejie/antgo-ui/internal/popupfamily"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/popconfirmstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
@@ -136,17 +134,19 @@ func New(props Props, children ...templ.Component) templ.Component {
 			return err
 		}
 		wire := &protocol.PopconfirmConfig{Prefix: prefix, Disabled: p.Disabled.Or(false), LoadingOverride: loadingOverride(p), OnConfirm: confirm, OnCancel: cancel, OnPopupClick: popupClick}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := resolved.Hash
 		scope, err := render.FromContext(ctx)
 		if err != nil {
 			return err
 		}
-		if !resolved.Effective.ZeroRuntime.Or(false) && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(popconfirmstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), popconfirmstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+		if !resolved.ZeroRuntime && render.FragmentID(ctx) == "" {
+			if err = scope.RequireSharedStyle(popconfirmstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return popconfirmstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}

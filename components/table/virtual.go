@@ -127,6 +127,7 @@ func prepareVirtualRows[T any](ctx context.Context, p Props[T], id string, nativ
 			return view, nil, nil, fmt.Errorf("table: incomplete virtual scrollbar plan")
 		}
 	}
+	projections := indexCells(initial.Cells)
 	base := make(map[string]nativeFlatRow, len(initial.Plan.FlatRows))
 	for _, row := range initial.Plan.FlatRows {
 		base[keyToken(row.Key)] = row
@@ -189,7 +190,7 @@ func prepareVirtualRows[T any](ctx context.Context, p Props[T], id string, nativ
 					case "expand":
 						cell.Icon = flat.Icon
 					case "data":
-						data, declaration, err := prepareDataCell(ctx, id, initial.Cells, columns, record, flat, source.ColumnKey, source.ColumnIndex, row.Extra, capture)
+						data, declaration, err := prepareDataCell(ctx, id, projections[cellKey{key, source.ColumnKey}], columns, record, flat, source.ColumnKey, source.ColumnIndex, row.Extra, capture)
 						if err != nil {
 							return nil, err
 						}

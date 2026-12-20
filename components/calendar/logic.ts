@@ -128,11 +128,18 @@ export function cellClasses(
     .filter(Boolean)
     .join(" ");
 }
-export function prepare(arg: { id: string; prefix: string; config: CalendarConfig }) {
+export function prepare(arg: {
+  id: string;
+  prefix: string;
+  config: CalendarConfig;
+  headerOnly?: boolean;
+}) {
   const c = arg.config,
     i = input(c),
     state = semantic(c);
-  const panel = buildPanel(i),
+  const panel = arg.headerOnly
+      ? { type: c.mode === "year" ? "month" : "date", rows: [], headers: [] }
+      : buildPanel(i),
     engine = createDateEngine({ now: i.now, locale: i.locale.locale });
   for (const row of panel.rows)
     for (const cell of row.cells)

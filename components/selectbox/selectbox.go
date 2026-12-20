@@ -14,7 +14,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/compact"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/popupalign"
 	"github.com/haokejie/antgo-ui/internal/popupcontent"
 	"github.com/haokejie/antgo-ui/internal/protocol"
@@ -22,10 +21,10 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/selectstyles"
 	"github.com/haokejie/antgo-ui/internal/selectfamily"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
@@ -70,6 +69,8 @@ type Components struct {
 // []string (multiple), numeric equivalents, or a labelInValue object/array.
 // Option string and numeric values may be mixed, as in the native component.
 type Props[T any] struct {
+	// RenderMode selects where display labels are projected.
+	RenderMode                      rendering.Mode
 	Ref                             Ref
 	Bordered                        option.Value[bool]
 	ResolveSemantic                 semantic.Resolver
@@ -192,6 +193,7 @@ type selectedLabel struct {
 	TagContent                                               templ.Component
 }
 type view struct {
+	RenderMode                                                                                string
 	Feedback                                                                                  templ.Component
 	FeedbackOwner, FeedbackInitial                                                            string
 	HasFeedback                                                                               bool
@@ -514,11 +516,22 @@ func New[T any](props Props[T]) templ.Component {
 		if err != nil {
 			return err
 		}
+		canProject := baseFrame == nil && p.renderer == nil && len(data.Content) == 0 && !p.combobox
+		policy := render.ServerOnly
+		if canProject {
+			policy = render.CollectionMode(len(data.Records), false)
+		}
+		mode, err := render.ResolveMode(p.RenderMode, settings.RenderMode, policy)
+		if err != nil {
+			return fmt.Errorf("selectbox: %w (prepared Go labels and composed selects require Server)", err)
+		}
 		var selection []selectedLabel
 		var prepared []preparedLabel
 		if baseFrame != nil {
 			selection, prepared, err = prepareBaseSelection(control.WithoutField(ctx), baseFrame, rootTitle)
-		} else {
+		} else if mode == rendering.Server && (raw != nil || searchConfig.filterExpr != nil || searchConfig.sortExpr != nil) {
+			// prepareOptions has validated the records. An absent value has no
+			// labels to project. Search expressions must still run for diagnostics.
 			selection, err = prepareSelection(ctx, optionsJSON, data.Metadata, fields, raw, p.LabelInValue, p.OptionLabelProp, multiple, p.SearchValue.Or(""), searchConfig, p.OptionFilterProp, rootTitle, p.Mode == Tags, valueCodec, p.combobox)
 		}
 		if err != nil {
@@ -638,7 +651,7 @@ func New[T any](props Props[T]) templ.Component {
 		if p.BuiltinPlacements == nil && placement != "bottomLeft" && placement != "bottomRight" && placement != "topLeft" && placement != "topRight" {
 			return fmt.Errorf("selectbox: invalid placement")
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
@@ -650,9 +663,9 @@ func New[T any](props Props[T]) templ.Component {
 				return fmt.Errorf("selectbox: missing controlHeight token")
 			}
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		if !resolved.Effective.ZeroRuntime.Or(false) {
-			if err = scope.RegisterSharedStyle(selectstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), selectstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls)); err != nil {
+		hash := resolved.Hash
+		if !resolved.ZeroRuntime {
+			if err = scope.RequireSharedStyle(selectstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), func() string { return selectstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls) }); err != nil {
 				return err
 			}
 		}
@@ -1010,6 +1023,6 @@ func New[T any](props Props[T]) templ.Component {
 				rendererRest = presentation.Bodies["rest"]
 			}
 		}
-		return template(view{Components: p.Components, Role: p.Role, BasePopup: basePopup, CustomInput: customInput, RendererTag: rendererTag, RendererBanks: rendererBanks, RendererRest: rendererRest, Feedback: feedback, HasFeedback: wire.HasFeedback, FeedbackOwner: feedbackOwner, FeedbackInitial: feedbackInitial, ID: id, InputID: inputID, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(p.ID, p.Key), Config: string(encoded), Classes: classes, Direction: string(settings.Direction), Search: wire.SearchValue, InputValue: inputValue, Disabled: wire.Disabled || conditionValue, SearchEnabled: searchEnabled, Multiple: multiple, AllowClear: canClear, Selection: shown, Attributes: attrs, FieldRoot: field, Semantics: selectedSemantics, Prepared: prepared, Presentation: presentation, PrefixVisible: nodes["prefix"].Renderable(), SuffixVisible: hasSuffix, SuffixContent: wire.ShowArrow, SuffixKey: suffixKey, Loading: p.Loading, ShowRest: showRest, ResponsiveRest: responsiveRest, RestEmpty: len(selection) == 0, RestText: restText, RestTitle: restTitle, RestTitleSet: restTitleSet, ClearLabel: clear.label, ClearTabIndex: clear.tabIndex}).Render(control.WithoutField(ctx), w)
+		return template(view{RenderMode: string(mode), Components: p.Components, Role: p.Role, BasePopup: basePopup, CustomInput: customInput, RendererTag: rendererTag, RendererBanks: rendererBanks, RendererRest: rendererRest, Feedback: feedback, HasFeedback: wire.HasFeedback, FeedbackOwner: feedbackOwner, FeedbackInitial: feedbackInitial, ID: id, InputID: inputID, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(p.ID, p.Key), Config: string(encoded), Classes: classes, Direction: string(settings.Direction), Search: wire.SearchValue, InputValue: inputValue, Disabled: wire.Disabled || conditionValue, SearchEnabled: searchEnabled, Multiple: multiple, AllowClear: canClear, Selection: shown, Attributes: attrs, FieldRoot: field, Semantics: selectedSemantics, Prepared: prepared, Presentation: presentation, PrefixVisible: nodes["prefix"].Renderable(), SuffixVisible: hasSuffix, SuffixContent: wire.ShowArrow, SuffixKey: suffixKey, Loading: p.Loading, ShowRest: showRest, ResponsiveRest: responsiveRest, RestEmpty: len(selection) == 0, RestText: restText, RestTitle: restTitle, RestTitleSet: restTitleSet, ClearLabel: clear.label, ClearTabIndex: clear.tabIndex}).Render(control.WithoutField(ctx), w)
 	})
 }

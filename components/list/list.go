@@ -18,8 +18,8 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/liststyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/state"
 	"io"
 	"maps"
@@ -74,7 +74,7 @@ func New[T any](props Props[T], children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
@@ -207,9 +207,25 @@ func New[T any](props Props[T], children ...templ.Component) templ.Component {
 		if p.Grid != nil {
 			input["grid"] = columns
 		}
-		plan, err := evaluate(ctx, input)
+		texts, textOnly := any(p.DataSource).([]string)
+		textOnly = textOnly && p.RenderItem == nil && p.Grid == nil && p.renderer == nil
+		mode, err := render.ResolveMode(p.RenderMode, settings.RenderMode, render.BrowserIf(textOnly))
 		if err != nil {
-			return err
+			return fmt.Errorf("list: %w (Browser expects []string without RenderItem, Grid or Renderer)", err)
+		}
+		if attrs == nil {
+			attrs = templ.Attributes{}
+		}
+		attrs["data-antgo-render-mode"] = string(mode)
+		var plan listPlan
+		if mode == rendering.Browser && p.Pagination == nil && len(texts) > 0 {
+			plan.Current, plan.PageSize = 1, 10
+			plan.Styles = []protocol.SemanticStyle{semanticstyles.OrderedStyle("root", rootStyle), semanticstyles.OrderedStyle("column", nil)}
+		} else {
+			plan, err = evaluate(ctx, input)
+			if err != nil {
+				return err
+			}
 		}
 		if !finite(plan.Current) || !finite(plan.PageSize) {
 			return fmt.Errorf("list: native pagination produced a nonfinite result")
@@ -222,10 +238,10 @@ func New[T any](props Props[T], children ...templ.Component) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = liststyles.Register(scope.RegisterSharedStyle, prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls, theme, resolved.Token); err != nil {
+			if err = liststyles.Register(scope.RequireSharedStyle, prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls, theme, resolved.Token); err != nil {
 				return err
 			}
 		}
@@ -269,13 +285,19 @@ func New[T any](props Props[T], children ...templ.Component) templ.Component {
 		if isLoading {
 			dataBody = tag("div", templ.Attributes{"data-antgo-semantic-part": "loading", "data-antgo-semantic-part-owner": id})
 		}
-		if len(plan.Indices) > 0 {
+		if textOnly && len(texts) > 0 && (mode == rendering.Browser || len(plan.Indices) == 0) {
+			dataBody = tag("ul", templ.Attributes{"class": join(prefix+"-items", prefix+"-container", "antgo-list-container", settings.CSSVar.Key), "data-antgo-list-container": id})
+		} else if len(plan.Indices) > 0 {
 			items := []templ.Component{}
 			for index, source := range plan.Indices {
 				if source < 0 || source >= len(p.DataSource) {
 					return fmt.Errorf("list: invalid native source index")
 				}
 				if p.RenderItem == nil {
+					if textOnly {
+						body := contents.Render(content.Text(texts[source]), nil)
+						items = append(items, tag("li", templ.Attributes{"class": prefix + "-item"}, body))
+					}
 					if p.Grid != nil {
 						items = append(items, tag("div", templ.Attributes{"data-antgo-list-column": strconv.Itoa(index), "data-antgo-list-owner": id, "data-antgo-semantic-part": "column", "data-antgo-semantic-part-owner": id}))
 					}
@@ -381,6 +403,9 @@ func New[T any](props Props[T], children ...templ.Component) templ.Component {
 			body = append(body, q)
 		}
 		wire := map[string]any{"rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "zeroRuntime": zero, "length": len(p.DataSource), "grid": p.Grid != nil, "columns": columns, "queries": media, "style": semanticstyles.OrderedStyle("root", rootStyle), "events": events, "warnings": warnings, "pagination": p.Pagination != nil, "position": string(position), "defaultCurrent": paginationCurrent, "defaultPageSize": paginationSize, "paginationProps": propsWire, "paginators": paginatorIDs, "rendererResponse": p.renderer != nil && p.renderer.request != nil, "loadingPlaceholder": isLoading && len(plan.Indices) == 0}
+		if textOnly && len(texts) > 0 && (mode == rendering.Browser || p.Pagination != nil) {
+			wire["textItems"] = texts
+		}
 		if current != nil {
 			wire["current"] = *current
 		}

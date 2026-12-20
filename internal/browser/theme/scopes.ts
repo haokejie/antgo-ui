@@ -70,8 +70,22 @@ export class ThemeGraph {
       graph.definition(scope.definition);
       active.add(id);
       if (scope.definition.parent) visit(scope.definition.parent, depth + 1);
-      const result = parseThemeResolved(scope.result);
-      validateResolved(result, computer.registered);
+      let result: Resolved;
+      if (scope.resultFrom !== undefined) {
+        const original = graph.records.get(scope.resultFrom);
+        if (
+          scope.result !== undefined ||
+          !original ||
+          pending.get(scope.resultFrom)?.result === undefined
+        )
+          throw Error("theme: invalid SSR result reference");
+        result = original.result;
+      } else {
+        const received = parseThemeResolved(scope.result);
+        validateResolved(received, computer.registered);
+        result = received;
+        computer.remember(result);
+      }
       const parent = scope.definition.parent ? graph.require(scope.definition.parent) : undefined;
       const expected = merge(parent?.result.effective, scope.definition.spec);
       if (!equalJSON(expected, merge(undefined, result.effective)))
@@ -91,7 +105,6 @@ export class ThemeGraph {
         settings,
         revision: 1,
       });
-      computer.remember(result);
       graph.epochs.set(id, 1);
       active.delete(id);
     };
@@ -155,6 +168,8 @@ export class ThemeGraph {
       next.definition(definition);
       if (!addition.owners.has(definition.owner))
         throw new Error("theme: fragment scope owner outside Region");
+      if (addition.scope.resultFrom !== undefined)
+        throw Error("theme: fragment requires its own result");
       const received = parseThemeResolved(addition.scope.result);
       validateResolved(received, this.computer.registered);
       this.computer.remember(received);

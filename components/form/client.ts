@@ -246,6 +246,7 @@ function read(
   for (const marker of formElements(root, "[data-antgo-item-content]")) validateItemContent(marker);
   const suspended = suspendedItems(root);
   const fields: Field[] = [];
+  const controls = new Map(formElements(root, "[id]").map((node) => [node.id, node]));
   const names = new Set<string>();
   for (const node of formElements(root, "[data-antgo-form-item]")) {
     if (inactive.has(node) || suspended.has(node.id)) continue;
@@ -282,7 +283,7 @@ function read(
         throw new Error("form: Item initialValue inside List is unsupported");
       validateValue(at(config.codec, config.initial, path).codec, field.initialValue);
     }
-    const control = [...formElements(root, "[id]")].find((element) => element.id === field.control);
+    const control = controls.get(field.control);
     if (!control) throw new Error("form: field control missing");
     const owned = control.closest<HTMLElement>("[data-antgo-field-control]");
     if (owned?.dataset.antgoFieldControl !== field.control || owned.dataset.antgoForm !== root.id)

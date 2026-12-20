@@ -80,7 +80,7 @@
     "IconSizeRatio": "图标边长与二维码边长的比例，尺寸变化时同步缩放。与 IconSize 互斥。",
     "Value": "扫描后的文本。",
     "Type": "输出格式。浏览器支持 qrcode.Canvas 和 qrcode.SVG。服务端只支持 SVG，可省略 Type。",
-    "RenderMode": "首屏编码位置。默认 qrcode.Browser 在浏览器中生成，qrcode.Server 由 Go 直接输出完整 SVG。后续绑定更新在浏览器中完成。",
+    "RenderMode": "首屏编码位置。省略时继承，antgo.Auto 和 antgo.Browser 在浏览器中生成，antgo.Server 由 Go 直接输出完整 SVG。后续绑定更新在浏览器中完成。",
     "Size": "二维码大小。",
     "MarginSize": "留白（安静区）大小（单位为模块数），0 表示无留白。",
     "Icon": "二维码中图片的地址（目前只支持图片地址）。",
@@ -95,7 +95,7 @@
   },
   "Defaults": {
     "Props.Type": "canvas",
-    "Props.RenderMode": "browser",
+    "Props.RenderMode": "继承，Auto 优先 browser",
     "Props.Size": "160",
     "Props.MarginSize": "0",
     "Props.IconSize": "40",

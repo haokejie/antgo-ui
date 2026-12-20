@@ -1,7 +1,7 @@
 package tree
 
 templ rootTemplate(v view) {
- <div id={v.ID} class={v.Class} data-antgo-component="tree" if v.Consumer {data-antgo-token-consumer="Tree"} else {data-antgo-theme-context-only="true"} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-caller={v.Base} data-antgo-css-var-user={v.Base} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-tree-list={v.ListID} data-antgo-tree-baseclass={v.Base} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.SemanticKey} data-antgo-semantic-part="root" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">@v.Body</div><template data-antgo-tree-sources={v.ID}>@v.Sources</template><template data-antgo-tree-icons={v.ID}>@v.Icons</template>
+ <div id={v.ID} class={v.Class} data-antgo-component="tree" data-antgo-render-mode={v.Mode} if v.Consumer {data-antgo-token-consumer="Tree"} else {data-antgo-theme-context-only="true"} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-caller={v.Base} data-antgo-css-var-user={v.Base} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-tree-list={v.ListID} data-antgo-tree-baseclass={v.Base} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.SemanticKey} data-antgo-semantic-part="root" data-antgo-semantic-part-owner={v.ID} data-antgo-reset="false">@v.Body</div><template data-antgo-tree-sources={v.ID}>@v.Sources</template><template data-antgo-tree-icons={v.ID}>@v.Icons</template>
 }
 
 templ sourceSlot(name string, body templ.Component) {

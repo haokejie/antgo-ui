@@ -1089,7 +1089,7 @@ function isRecord(value) {
 
 // internal/browser/generated/protocol.ts
 var definitions = {
-  version: 153,
+  version: 155,
   types: {
     DelayedActions: {
       delay: {
@@ -1902,6 +1902,11 @@ var definitions = {
       },
       result: {
         type: "ThemeResolved",
+        optional: true,
+      },
+      resultFrom: {
+        type: "string",
+        optional: true,
       },
     },
     ThemeContext: {
@@ -2023,6 +2028,11 @@ var definitions = {
       binding: { type: "Binding" },
     },
     ConfigSpec: {
+      renderMode: {
+        type: "string",
+        enum: ["auto", "browser", "server"],
+        optional: true,
+      },
       dividerVariant: {
         type: "string",
         enum: ["solid", "dashed", "dotted"],
@@ -2411,6 +2421,11 @@ var definitions = {
       },
     },
     ConfigResolved: {
+      renderMode: {
+        type: "string",
+        enum: ["auto", "browser", "server"],
+        optional: true,
+      },
       dividerVariant: {
         type: "string",
         enum: ["solid", "dashed", "dotted"],
@@ -9867,6 +9882,10 @@ var definitions = {
       },
     },
     ListConfig: {
+      textItems: {
+        type: "[]string",
+        optional: true,
+      },
       rootPrefix: {
         type: "string",
       },

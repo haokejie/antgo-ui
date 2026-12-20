@@ -18,6 +18,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
 	"strconv"
@@ -32,7 +33,7 @@ func (v view) slider(kind string, values []float64, min, max float64, rail strin
 	if point != nil {
 		styles["handle"]["background"] = *point
 	}
-	p := slider.Props[[]float64]{ID: v.ID + "-" + kind, Class: v.Prefix + "-slider", Value: option.Some(values), Min: option.Some(min), Max: option.Some(max), Disabled: false, Track: option.Some(false), Range: slider.RangeConfig{Editable: kind == "gradient", MinCount: option.Some(2.0)}, Tooltip: &slider.TooltipConfig{Props: tooltip.Props{Open: option.Some(false)}}, Styles: styles, ClassNames: semantic.ClassNames{"rail": v.Prefix + "-slider-rail", "handle": v.Prefix + "-slider-handle"}}
+	p := slider.Props[[]float64]{RenderMode: rendering.Mode(v.RenderMode), ID: v.ID + "-" + kind, Class: v.Prefix + "-slider", Value: option.Some(values), Min: option.Some(min), Max: option.Some(max), Disabled: false, Track: option.Some(false), Range: slider.RangeConfig{Editable: kind == "gradient", MinCount: option.Some(2.0)}, Tooltip: &slider.TooltipConfig{Props: tooltip.Props{Open: option.Some(false)}}, Styles: styles, ClassNames: semantic.ClassNames{"rail": v.Prefix + "-slider-rail", "handle": v.Prefix + "-slider-handle"}}
 	if kind == "gradient" {
 		p.Class += " " + v.Prefix + "-gradient-slider"
 	}
@@ -96,7 +97,7 @@ func controls(v view, formats map[string]nativeInput, capture func(string, templ
 		out["input-alpha"] = prepared
 	}
 	options := []selectbox.Option{{Value: "hex", Label: content.Text("HEX")}, {Value: "hsb", Label: content.Text("HSB")}, {Value: "rgb", Label: content.Text("RGB")}}
-	formatControl, e := capture("format", config.Provider(config.Props{PopupContainer: v.ID + "-format-root"}, selectbox.New(selectbox.Props[string]{ID: v.ID + "-format", Value: option.Some(v.UI.Panel.Input.Format), Options: options, Variant: config.Borderless, Size: config.Small, Class: v.Prefix + "-format-select", PopupMatchSelectWidth: 68, Placement: "bottomRight"})))
+	formatControl, e := capture("format", config.Provider(config.Props{PopupContainer: v.ID + "-format-root"}, selectbox.New(selectbox.Props[string]{RenderMode: rendering.Mode(v.RenderMode), ID: v.ID + "-format", Value: option.Some(v.UI.Panel.Input.Format), Options: options, Variant: config.Borderless, Size: config.Small, Class: v.Prefix + "-format-select", PopupMatchSelectWidth: 68, Placement: "bottomRight"})))
 	if e != nil {
 		return nil, e
 	}

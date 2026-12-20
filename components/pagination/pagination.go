@@ -11,13 +11,11 @@ import (
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/gridcontext"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/paginationstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/option"
 	bindingstate "github.com/haokejie/antgo-ui/state"
@@ -219,14 +217,14 @@ func New(props Props) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = paginationstyles.Register(scope.RegisterSharedStyle, prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls, themeID, resolved.Token); err != nil {
+			if err = paginationstyles.Register(scope.RequireSharedStyle, prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls, themeID, resolved.Token); err != nil {
 				return err
 			}
 		}

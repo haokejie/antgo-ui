@@ -713,7 +713,15 @@ export function prepareVirtual(
   return { virtual: serializeVirtual(virtual), cells, choices };
 }
 
-export function prepare({ config: c, prefix }: { config: TableConfig; prefix: string }) {
+export function prepare({
+  config: c,
+  prefix,
+  omitPageRows,
+}: {
+  config: TableConfig;
+  prefix: string;
+  omitPageRows?: boolean;
+}) {
   if (c.prefix !== prefix) throw Error("table: source prefix differs from its render frame");
   const spec = preparedSpec(c);
   let state: State;
@@ -751,7 +759,12 @@ export function prepare({ config: c, prefix }: { config: TableConfig; prefix: st
 
   return {
     state,
-    plan: { ...result, sortedRows: undefined, filteredRows: undefined },
+    plan: {
+      ...result,
+      sortedRows: undefined,
+      filteredRows: undefined,
+      pageRows: omitPageRows ? [] : result.pageRows,
+    },
     sorterTips: Object.fromEntries(
       result.headerRows
         .flat()

@@ -21,7 +21,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/inputnumberstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -352,14 +351,16 @@ func New[T any](props Props[T]) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(rootID), rootID, css); err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zeroRuntime := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zeroRuntime := resolved.ZeroRuntime
 		if !zeroRuntime && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(inputnumberstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), inputnumberstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(inputnumberstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return inputnumberstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}

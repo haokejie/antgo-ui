@@ -9,6 +9,8 @@ templ article(d documentNav, catalog catalog, scenarios []demos.Scenario) {
 		@overview()
 	} else if route == "/getting-started" {
 		@gettingStarted()
+	} else if route == "/rendering" {
+		@renderingGuide()
 	} else if route == "/configuration/csp" {
 				@cspGuide()
 			} else if isComponentPage(route) || route == "/runtime" || route == "/regions" || route == "/themes" || route == "/themes/region" || route == "/themes/go" || route=="/themes/css-vars" || route == "/configuration" || route == "/configuration/variants" || route == "/configuration/components" || route=="/configuration/warnings" || route=="/configuration/token-warnings" {

@@ -115,6 +115,8 @@ func selectionHeader(id, prefix, rootClass, container string, locale map[string]
 }
 
 func (s Selection[K]) tableSelectionClone() any {
+	s.SelectedRowKeys = cloneList(s.SelectedRowKeys)
+	s.DefaultSelectedRowKeys = cloneList(s.DefaultSelectedRowKeys)
 	s.TitleCheckboxProps = maps.Clone(s.TitleCheckboxProps)
 	switch items := s.Selections.(type) {
 	case []SelectionAction:

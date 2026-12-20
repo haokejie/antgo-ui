@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
@@ -134,6 +135,8 @@ type Components struct {
 }
 
 type Props struct {
+	// RenderMode selects where the date grid is built.
+	RenderMode                      rendering.Mode
 	ID, PrefixCls, Class, RootClass string
 	Ref                             Ref
 	Key                             key.Value

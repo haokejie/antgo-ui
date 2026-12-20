@@ -15,10 +15,11 @@ type Rules struct {
 	ObserverTokens, MediaTokens              map[string]string
 }
 
-func Source() Rules {
+// Source is the shared, read-only vocabulary used by every grid.
+var Source = func() Rules {
 	var result Rules
 	if err := json.Unmarshal(data, &result); err != nil {
 		panic(err)
 	}
 	return result
-}
+}()

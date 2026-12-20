@@ -11,10 +11,9 @@ import (
 
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/config"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/structuralstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 )
 
 // Sheet holds one immutable structural template. A component may use several
@@ -43,7 +42,7 @@ func New(component, suffix, resource string, data []byte, key string) Sheet {
 
 // Prepare resolves the current namespace even in deferred and zero-runtime trees.
 func (s Sheet) Prepare(ctx context.Context, prefix string) (string, error) {
-	theme, err := config.Current(ctx)
+	style, err := configuration.CurrentStyle(ctx)
 	if err != nil {
 		return "", err
 	}
@@ -55,8 +54,8 @@ func (s Sheet) Prepare(ctx context.Context, prefix string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	hash := themestyle.HashClass(settings.CSSVar.Prefix, theme.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-	if theme.Effective.ZeroRuntime.Or(false) || render.FragmentID(ctx) != "" || scope.StylesDeferred() {
+	hash := style.Hash
+	if style.ZeroRuntime || render.FragmentID(ctx) != "" || scope.StylesDeferred() {
 		return hash, nil
 	}
 	return hash, s.register(scope, settings, prefix, hash)
@@ -71,8 +70,9 @@ func (s Sheet) register(scope *render.Scope, settings config.Resolved, prefix, h
 		icon = settings.IconPrefixCls
 	}
 	id := structuralstyles.IDWithIcon(s.component, prefix, hash, settings.CSSVar.Prefix, root, icon)
-	css := structuralstyles.CSSWithIcon(s.source, prefix, hash, settings.CSSVar.Prefix, root, icon)
-	return scope.RegisterSharedStyle(id, css)
+	return scope.RequireSharedStyle(id, func() string {
+		return structuralstyles.CSSWithIcon(s.source, prefix, hash, settings.CSSVar.Prefix, root, icon)
+	})
 }
 
 // Styles loads the default static resource or emits fixed rules in the

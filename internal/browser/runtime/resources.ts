@@ -11,7 +11,7 @@ type Style = {
 export type ResourceLease = { commit: () => void; rollback: () => void };
 export class Resources {
   private readonly styles = new Map<string, Style>();
-  private readonly verified = new Map<string, { hash: string; ready: Promise<Uint8Array> }>();
+  private readonly verified = new Map<string, { hash: string; ready: Promise<void> }>();
   private readonly prefix: string;
   private readonly nonce: string;
   constructor(private readonly config: PageConfig) {
@@ -27,23 +27,26 @@ export class Resources {
     this.nonce = document.querySelector<HTMLScriptElement>("#antgo-config")?.nonce ?? "";
   }
   async initial(): Promise<void> {
-    for (const style of document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')) {
-      if (!style.href.startsWith(this.prefix)) continue;
-      try {
-        if (!/^sha256-[A-Za-z0-9+/]{43}=$/.test(style.integrity))
-          throw new Error("antgo: initial stylesheet integrity is missing");
-        const digest = [...atob(style.integrity.slice(7))]
-          .map((character) => character.charCodeAt(0).toString(16).padStart(2, "0"))
-          .join("");
-        const bytes = await this.verify({ url: style.href, sha256: digest });
-        const expected = new CSSStyleSheet();
-        expected.replaceSync(new TextDecoder().decode(bytes));
-        if (!style.sheet || style.sheet.cssRules.length !== expected.cssRules.length)
-          throw new Error("antgo: initial stylesheet rules are missing");
-      } catch (cause) {
-        throw new Error("antgo: initial stylesheet failed to load", { cause });
-      }
-    }
+    const links = document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]');
+    await Promise.all(
+      Array.from(links, async (style) => {
+        if (!style.href.startsWith(this.prefix)) return;
+        try {
+          if (!/^sha256-[A-Za-z0-9+/]{43}=$/.test(style.integrity))
+            throw new Error("antgo: initial stylesheet integrity is missing");
+          const digest = [...atob(style.integrity.slice(7))]
+            .map((character) => character.charCodeAt(0).toString(16).padStart(2, "0"))
+            .join("");
+          const bytes = await this.fetchChecked({ url: style.href, sha256: digest });
+          const expected = new CSSStyleSheet();
+          expected.replaceSync(new TextDecoder().decode(bytes));
+          if (!style.sheet || style.sheet.cssRules.length !== expected.cssRules.length)
+            throw new Error("antgo: initial stylesheet rules are missing");
+        } catch (cause) {
+          throw new Error("antgo: initial stylesheet failed to load", { cause });
+        }
+      }),
+    );
   }
   private url(asset: Asset): string {
     const url = new URL(asset.url, location.origin);
@@ -58,26 +61,29 @@ export class Resources {
       throw new Error("antgo: invalid resource URL or fingerprint");
     return url.href;
   }
-  private verify(asset: Asset): Promise<Uint8Array> {
+  private async fetchChecked(asset: Asset): Promise<Uint8Array> {
+    const response = await fetch(this.url(asset), { cache: "force-cache" });
+    if (!response.ok) throw new Error(`antgo: resource request failed (${response.status})`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (sha256(bytes) !== asset.sha256) throw new Error("antgo: resource checksum mismatch");
+    return bytes;
+  }
+  private verify(asset: Asset): Promise<void> {
     const url = this.url(asset);
     const known = this.verified.get(url);
     if (known) {
       if (known.hash !== asset.sha256) throw new Error("antgo: conflicting resource fingerprints");
       return known.ready;
     }
-    const ready = (async () => {
-      const response = await fetch(url, { cache: "force-cache" });
-      if (!response.ok) throw new Error(`antgo: resource request failed (${response.status})`);
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      if (sha256(bytes) !== asset.sha256) throw new Error("antgo: resource checksum mismatch");
-      return bytes;
-    })();
+    // Keep the verification result, not another copy of each loaded script.
+    const ready = this.fetchChecked(asset).then(() => undefined);
     this.verified.set(url, { hash: asset.sha256, ready });
     ready.catch(() => this.verified.delete(url));
     return ready;
   }
   async prepare(resources: Resource[], known: (id: string) => boolean): Promise<ResourceLease> {
     const descriptions = new Map<string, Resource>();
+    const fingerprints = new Map<string, string>();
     for (const resource of resources) {
       if (
         !known(resource.id) ||
@@ -86,7 +92,12 @@ export class Resources {
       )
         throw new Error("antgo: resource build or identity mismatch");
       descriptions.set(resource.id, resource);
-      for (const asset of [...resource.js, ...resource.css]) this.url(asset);
+      for (const asset of [...resource.js, ...resource.css]) {
+        const url = this.url(asset);
+        if (fingerprints.has(url) && fingerprints.get(url) !== asset.sha256)
+          throw Error("antgo: resource checksum mismatch (conflicting resource fingerprints)");
+        fingerprints.set(url, asset.sha256);
+      }
     }
     const visited = new Set<string>();
     const visiting = new Set<string>();
@@ -118,8 +129,10 @@ export class Resources {
       }
     };
     try {
+      await Promise.all(
+        ordered.flatMap((resource) => resource.js).map((asset) => this.verify(asset)),
+      );
       for (const resource of ordered) {
-        await Promise.all(resource.js.map((asset) => this.verify(asset)));
         for (const asset of resource.css) {
           const url = this.url(asset);
           let style = this.styles.get(url);
@@ -151,6 +164,7 @@ export class Resources {
                     { once: true },
                   );
                 });
+            ready.catch(() => release(false));
             style = {
               node,
               sha256: asset.sha256,
@@ -169,9 +183,9 @@ export class Resources {
           }
           style.holders++;
           held.push(style);
-          await style.ready;
         }
       }
+      await Promise.all(held.map((style) => style.ready));
       return { commit: () => release(true), rollback: () => release(false) };
     } catch (error) {
       release(false);

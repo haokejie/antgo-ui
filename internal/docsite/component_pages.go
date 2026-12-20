@@ -21,6 +21,7 @@ var guideGroups = []pageGroup{
 		{"/configuration/csp", "CSP 接入"},
 	}},
 	{"交互与数据", []componentPage{
+		{"/rendering", "渲染模式"},
 		{"/runtime", "状态与事件"},
 		{"/regions", "局部更新"},
 	}},

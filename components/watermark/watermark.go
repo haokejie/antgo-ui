@@ -13,6 +13,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
 	"maps"
@@ -60,6 +61,8 @@ type Text struct {
 }
 type Remove struct{}
 type Props struct {
+	// RenderMode chooses browser Canvas or an initial static SVG.
+	RenderMode                    rendering.Mode
 	ID, Class, RootClass          string
 	Ref                           Ref
 	Key                           key.Value
@@ -130,9 +133,6 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
-			return err
-		}
 		theme, err := render.ThemeID(ctx)
 		if err != nil {
 			return err
@@ -163,8 +163,16 @@ func New(props Props, children ...templ.Component) templ.Component {
 		}
 		classes := slices.DeleteFunc([]string{defaults.Class, p.Class, p.RootClass}, func(name string) bool { return name == "" })
 		maps.Copy(attrs, templ.Attributes{"id": id, "class": strings.Join(classes, " "), "data-antgo-component": "watermark", "data-antgo-state-key": render.StateKey(p.ID, p.Key), "data-antgo-theme": theme, "data-antgo-props": string(encoded), "data-antgo-semantic-owner": id, "data-antgo-semantic-state": "static", "data-antgo-reset": "false"})
+		mode, preview, err := choosePreview(ctx, scope, id, p, wire, settings.RenderMode)
+		if err != nil {
+			return err
+		}
+		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
+			return err
+		}
+		attrs["data-antgo-render-mode"] = string(mode)
 		scope.Require("watermark")
-		return template(attrs, render.Group(body...)).Render(ctx, w)
+		return template(attrs, render.Group(render.Group(body...), preview)).Render(ctx, w)
 	})
 }
 

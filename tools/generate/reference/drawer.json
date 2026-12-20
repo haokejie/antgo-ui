@@ -116,6 +116,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 在浏览器挂载抽屉。Server 为首次打开的抽屉输出可见首屏，挂载后由浏览器接管。",
     "Open": "Drawer 是否可见。",
     "Placement": "抽屉的方向。",
     "Size": "预设抽屉宽度（或高度），default 378px 和 large 736px，或自定义数字。",

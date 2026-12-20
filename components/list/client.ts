@@ -31,6 +31,11 @@ function read(root: HTMLElement) {
         Number(column.dataset.antgoListColumn) < 0)
     )
       throw Error("list: invalid column owner");
+  if (
+    config.textItems &&
+    (config.textItems.length !== config.length || config.grid || config.renderer)
+  )
+    throw Error("list: invalid text item source");
   validateDOMEvents(config.events);
   validateQueries(config.queries);
   return config;
@@ -82,8 +87,7 @@ export const mount: Mount = (root, context) =>
         ...(breakpoint ? { currentBreakpoint: breakpoint } : {}),
       });
     };
-    const prepared = () => {
-      const p = plan();
+    const prepared = (p = plan()) => {
       return prepareSemanticStyle(
         root.id,
         [
@@ -125,9 +129,35 @@ export const mount: Mount = (root, context) =>
           scope,
         );
     };
+    const textItems = c.textItems;
+    const container =
+      textItems &&
+      root.querySelector<HTMLElement>(`[data-antgo-list-container="${CSS.escape(root.id)}"]`);
+    if (textItems && !container) throw Error("list: missing browser item host");
+    let visible =
+      container && root.dataset.antgoRenderMode === "server"
+        ? JSON.stringify(plan().indices)
+        : undefined;
     const paint = () => {
       theme();
-      sheet.write(prepared());
+      const next = plan();
+      if (textItems && container) {
+        const indices = next.indices;
+        const page = JSON.stringify(indices);
+        if (page !== visible) {
+          const items = indices.map((index) => {
+            const text = textItems[index];
+            if (typeof text !== "string") throw Error("list: invalid browser item index");
+            const item = document.createElement("li");
+            item.className = `${prefix}-item`;
+            item.textContent = text;
+            return item;
+          });
+          container.replaceChildren(...items);
+          visible = page;
+        }
+      }
+      sheet.write(prepared(next));
       root.className = [root.dataset.antgoListBaseclass ?? "", root.dataset.antgoCssVar ?? "", hash]
         .filter(Boolean)
         .join(" ");

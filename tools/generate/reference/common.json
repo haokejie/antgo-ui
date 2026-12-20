@@ -545,6 +545,7 @@
   "RenderFilterIcon": "自定义筛选图标。",
   "RenderIndicator": "自定义指示器渲染。",
   "RenderMaxTagPlaceholder": "自定义折叠标签的占位内容。",
+  "RenderMode": "首屏渲染位置。省略时继承，antgo.Auto 由组件选择，antgo.Browser 在浏览器生成，antgo.Server 由 Go 生成。",
   "RenderTitle": "自定义标题渲染。",
   "RenderTrigger": "自定义触发元素。",
   "Repetition": "重复方式。",

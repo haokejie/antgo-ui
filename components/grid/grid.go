@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"io"
 	"maps"
 	"reflect"
@@ -15,13 +16,11 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/gridcontext"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	schema "github.com/haokejie/antgo-ui/internal/schema/grid"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -116,7 +115,7 @@ func Row(props RowProps, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		current, err := config.Current(ctx)
+		current, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
@@ -132,11 +131,11 @@ func Row(props RowProps, children ...templ.Component) templ.Component {
 			return err
 		}
 
-		align, err := alignment(props.Align, schema.Source().Align)
+		align, err := alignment(props.Align, schema.Source.Align)
 		if err != nil {
 			return err
 		}
-		justify, err := alignment(props.Justify, schema.Source().Justify)
+		justify, err := alignment(props.Justify, schema.Source.Justify)
 		if err != nil {
 			return err
 		}
@@ -159,7 +158,7 @@ func Row(props RowProps, children ...templ.Component) templ.Component {
 		for name, value := range managedAttrs {
 			attrs[name] = value
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, current.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := current.Hash
 		return finish(next, w, scope, id, stateKey, prefix, settings.CSSVar.Key, hash, attrs, desc, render.Group(slots...))
 	})
 }
@@ -245,7 +244,7 @@ func Col(props ColProps, children ...templ.Component) templ.Component {
 		desc.Semantics = colStates(desc.Row, flex, hasFlex, styleCopy(props.Style))
 		desc.Rules = columnRules(prefix, settings.PrefixCls, base)
 		desc.Variables = variables
-		current, err := config.Current(ctx)
+		current, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
@@ -275,7 +274,7 @@ func Col(props ColProps, children ...templ.Component) templ.Component {
 		for name, value := range managedAttrs {
 			attrs[name] = value
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, current.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := current.Hash
 		return finish(next, w, scope, id, stateKey, prefix, settings.CSSVar.Key, hash, attrs, desc, render.Group(slots...))
 	})
 }
@@ -293,7 +292,7 @@ func Observe(props ObserveProps) templ.Component {
 		if err != nil {
 			return err
 		}
-		current, err := config.Current(ctx)
+		current, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}

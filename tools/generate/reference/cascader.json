@@ -152,6 +152,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 在浏览器生成普通选择框回显，独立面板根据选项数量决定。自定义 Go 内容使用 Server。",
     "BindPlacement": "绑定弹层位置。与 Placement 互斥，改变位置时保留选择和输入。",
     "Value": "指定选中项。",
     "Label": "清除按钮的无障碍名称。",

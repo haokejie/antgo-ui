@@ -84,6 +84,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 在浏览器生成普通 []string 列表。使用 RenderItem、Grid 或 Renderer 时由 Go 生成。",
     "Gutter": "栅格间隔。",
     "Column": "列数。",
     "SM": "≥576px 展示的列数。",

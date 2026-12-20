@@ -1,16 +1,31 @@
 package modal
 
 templ template(v view, panel templ.Component) {
- <span id={v.ID} hidden data-antgo-component="modal" data-antgo-modal-source={v.ID} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey}>
+ <span id={v.ID} hidden data-antgo-render-mode={v.RenderMode} data-antgo-component="modal" data-antgo-modal-source={v.ID} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey}>
   <template data-antgo-modal-mask-template={v.ID}><div {v.MaskAttrs...}></div></template>
   <template data-antgo-modal-template={v.ID}>
-   <div class={v.Base,v.Hash,v.CSSVar,v.Prefix+"-css-var",v.State.ClassNames["root"]} data-antgo-modal-portal={v.ID} data-antgo-modal-baseclass={v.Base} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-prefix={v.Prefix} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="false" data-antgo-reset="false" {v.Attrs...}>
+   if !v.Preview {
+    @portalTemplate(v,panel)
+   }
+  </template>
+ </span>
+ if v.Preview {
+  <div data-antgo-initial-overlay={v.ID} data-antgo-initial-style={v.InitialStyle} data-antgo-initial-kind="modal" data-antgo-theme={v.Theme} class={v.CSSVar,v.Hash}>
+   if v.Mask {
+    <div class={v.Prefix+"-mask",v.State.ClassNames["mask"]} data-antgo-initial-mask></div>
+   }
+   @portalTemplate(v,panel)
+  </div>
+ }
+}
+
+templ portalTemplate(v view,panel templ.Component){
+   <div class={v.Base,v.Hash,v.CSSVar,v.Prefix+"-css-var",v.State.ClassNames["root"]} data-antgo-modal-portal={v.ID} data-antgo-modal-baseclass={v.Base} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-prefix={v.Prefix} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State.Key} data-antgo-reset="false" {v.Attrs...}>
     <div class={v.WrapBase,v.State.ClassNames["wrapper"]} data-antgo-modal-wrapper={v.ID} data-antgo-modal-baseclass={v.WrapBase} data-antgo-semantic-part="wrapper" data-antgo-semantic-part-owner={v.ID} {v.WrapAttrs...}>
      <div id={v.ID+"-panel"} class={v.PanelBase,v.Hash} role="dialog" aria-modal="true" tabindex="-1" if v.HasTitle {aria-labelledby={v.TitleID}} data-antgo-modal-panel={v.ID} data-antgo-modal-baseclass={v.PanelBase} data-antgo-semantic-part="panel" data-antgo-semantic-part-owner={v.ID}>@panelContent(v,panel)</div>
     </div>
    </div>
-  </template>
- </span>
+
 }
 
 templ modalRenderTemplate(v view, panel templ.Component) {

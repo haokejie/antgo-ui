@@ -9,6 +9,7 @@ type Record struct {
 }
 view := table.New(table.Props[Record]{
     ID: "people",
+    RenderMode: antgo.Auto,
     DataSource: []Record{{Key: "a", Name: "Alpha"}},
     Columns: []table.Column[Record]{
         {Key: "name", DataIndex: "name", Title: content.Text("姓名")},
@@ -16,6 +17,22 @@ view := table.New(table.Props[Record]{
     Pagination: false,
 })
 ```
+
+## 首屏与数据来源
+
+省略 `RenderMode` 时继承应用、页面或 Provider。显式传入 `antgo.Auto` 可恢复自动策略。普通数据少于 100 行且未开启虚拟滚动时，由 Go 输出当前页。达到 100 行或启用 Virtual 时，优先使用浏览器。
+
+- `antgo.Browser` 保留表头、分页和数据配置，挂载时由浏览器生成表体。普通文本列和本地排序、筛选、分页可直接使用。虚拟滚动按可见窗口创建行。
+- `antgo.Server` 适合需要首屏可读的表格。列 Render、行或单元格回调、响应式列、行选择、展开、自定义结构、标题、页脚、汇总或 Renderer 都需要 Go 参与。Auto 和继承的 Browser 偏好会选择 Server，组件显式指定 Browser 时返回错误。
+- 两种实现都需要序列化本地交互使用的数据。虚拟滚动减少 DOM 数量，无法减少需要传输的记录。数据量过大时，先在业务服务端按权限、排序和分页条件查询，设置受控分页和总数，翻页时用业务端点更新区域。不要向客户端传递未授权字段。
+
+### 数据快照与刷新
+
+`table.New` 和 `table.NewRenderer` 在创建时记录 DataSource。此后修改原切片或其中的 map 不会改变已经创建的表格。每次渲染都向 Go 回调提供当前请求独立的数据，重复渲染不会把数据写回原切片。
+
+复用相同的组件声明时，浏览器模式可复用固定字段行键的编码结果。行键函数、依赖 Provider 的自定义行键、选择和展开状态仍按实际配置处理。需要显示新的查询结果时，用新数据创建表格并替换对应的 Region。不同用户之间只复用允许共享的内容。
+
+## 列与交互
 
 `DataIndex` 接受 string、number 或保留数字索引的路径，如 `[]any{"items", 0, "name"}`。无 Render 时沿原 cell getter 显示字符串、数字和可显示的数组内容；顶层对象按原件留空，可由 Go Render 明确显示，数组内的普通对象按原件报错。`Column.Render(ctx, value, record, index)` 只为当前可见行执行，value 是无损 `value.Value`；树数据的 index 保留同级 source 位置。`Title`、`Footer` 同样只收到当前页记录。
 

@@ -114,6 +114,11 @@ export class Regions {
       this.epochs.set(node.id, { node: undefined, revision });
     }
   }
+  cleanupRemoved(): void {
+    for (const epoch of this.epochs.values()) {
+      if (epoch.node && !epoch.node.isConnected) epoch.node = undefined;
+    }
+  }
   private currentRegion(node: HTMLElement, revision: number): boolean {
     const epoch = this.epochs.get(node.id);
     return (

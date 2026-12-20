@@ -45,17 +45,26 @@ func Decode[T any](name string, data []byte) (T, error) {
 	return value, err
 }
 func Validate(name string, data []byte) error {
+	value, err := decodeJSON(data)
+	if err != nil {
+		return err
+	}
+	return validate(name, value, name, 0)
+}
+
+func decodeJSON(data []byte) (any, error) {
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.UseNumber()
 	var value any
 	if err := decoder.Decode(&value); err != nil {
-		return err
+		return nil, err
 	}
 	if err := decoder.Decode(new(any)); err != io.EOF {
-		return fmt.Errorf("antgo: trailing or malformed JSON")
+		return nil, fmt.Errorf("antgo: trailing or malformed JSON")
 	}
-	return validate(name, value, name, 0)
+	return value, nil
 }
+
 func validate(kind string, value any, at string, depth int) error {
 	if depth > 64 {
 		return fmt.Errorf("antgo: protocol nesting limit at %s", at)
@@ -133,13 +142,17 @@ func validate(kind string, value any, at string, depth int) error {
 			return fail()
 		}
 	}
+	return validateObject(kind, value, at, depth, nil)
+}
+
+func validateObject(kind string, value any, at string, depth int, prepared *PreparedField) error {
 	fields, exists := definitions[kind]
 	if !exists {
 		return fmt.Errorf("antgo: undefined schema %q", kind)
 	}
 	object, ok := value.(map[string]any)
 	if !ok {
-		return fail()
+		return fmt.Errorf("antgo: expected %s at %s", kind, at)
 	}
 	for key := range object {
 		if _, ok := fields[key]; !ok {
@@ -148,19 +161,32 @@ func validate(kind string, value any, at string, depth int) error {
 	}
 	for name, definition := range fields {
 		v, exists := object[name]
+		if prepared != nil && prepared.name == name {
+			if exists {
+				return fmt.Errorf("antgo: duplicate prepared field %s.%s", at, name)
+			}
+			continue
+		}
 		if !exists {
 			if definition.Optional {
 				continue
 			}
 			return fmt.Errorf("antgo: missing field %s.%s", at, name)
 		}
-		if err := validate(definition.Type, v, at+"."+name, depth+1); err != nil {
+		if err := definition.check(v, at+"."+name, depth+1); err != nil {
 			return err
 		}
-		if len(definition.Enum) > 0 {
-			if text, ok := v.(string); !ok || !slices.Contains(definition.Enum, text) {
-				return fmt.Errorf("antgo: invalid enum at %s.%s", at, name)
-			}
+	}
+	return nil
+}
+
+func (f field) check(value any, path string, depth int) error {
+	if err := validate(f.Type, value, path, depth); err != nil {
+		return err
+	}
+	if len(f.Enum) > 0 {
+		if text, ok := value.(string); !ok || !slices.Contains(f.Enum, text) {
+			return fmt.Errorf("antgo: invalid enum at %s", path)
 		}
 	}
 	return nil

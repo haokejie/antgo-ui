@@ -9,175 +9,22 @@ import (
 	"fmt"
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/components/empty"
-	"github.com/haokejie/antgo-ui/components/pagination"
 	"github.com/haokejie/antgo-ui/components/spin"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
-	"github.com/haokejie/antgo-ui/internal/codec"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/tablestyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
-	"github.com/haokejie/antgo-ui/value"
+	"github.com/haokejie/antgo-ui/rendering"
 	"io"
 	"maps"
 	"strings"
 )
-
-type nativeRow struct {
-	Key      json.RawMessage `json:"key"`
-	Record   json.RawMessage `json:"record"`
-	Children *[]nativeRow    `json:"children,omitempty"`
-}
-type nativeLeaf struct {
-	Key   string
-	Kind  string
-	Width any
-	Align string
-}
-type nativeHeader struct {
-	Scrollbar        bool
-	ColumnKey        string
-	ColSpan, RowSpan int
-	IsLeaf           bool
-}
-type nativeChoiceControl struct {
-	Type      string
-	Attrs     templ.Attributes
-	ClassName string
-	Style     map[string]any
-}
-type nativeSelectionRender struct {
-	Checked bool
-	Index   int
-	Origin  nativeChoiceControl
-}
-type nativeChoice struct {
-	Control *nativeChoiceControl
-
-	Key                              json.RawMessage
-	Checked, Indeterminate, Disabled bool
-	AriaLabel                        string
-}
-type nativeSelection struct {
-	RawKeys json.RawMessage
-	Keys    []json.RawMessage
-	Header  struct {
-		Checked, Indeterminate, Disabled, Hidden bool
-		Control                                  *nativeChoiceControl
-		OriginControl                            *nativeChoiceControl
-	}
-	Rows []nativeChoice
-}
-type nativeSortState struct {
-	Key       string
-	SortOrder *string
-}
-type expandAllIcon struct {
-	nativeIcon
-	Expandable bool
-}
-
-type nativePlan struct {
-	FlatRows  []nativeFlatRow
-	Expansion struct {
-		All              *expandAllIcon
-		Type             any
-		Keys             []json.RawMessage
-		IndentSize       float64
-		ExpandRowByClick bool
-	}
-	SortStates  []nativeSortState
-	PageRows    []nativeRow
-	LeafColumns []nativeLeaf
-	HeaderRows  [][]nativeHeader
-	Pagination  struct {
-		Enabled                  bool
-		Current, PageSize, Total float64
-	}
-	Selection       *nativeSelection
-	FilterDropdowns []nativeFilterDropdown
-}
-type plannedCell struct {
-	Row    json.RawMessage
-	Column string
-	Value  value.Value
-	Text   string
-}
-type initialView struct {
-	VirtualBody      bool
-	Virtual          *nativeVirtual
-	Presentation     nativePresentation
-	State            json.RawMessage
-	Plan             nativePlan
-	Classes          []string
-	StateKey         string
-	Cells            []plannedCell
-	SerializedLayout nativeLayout
-	SorterTips       map[string]sorterTip
-}
-type sourceView struct {
-	Name    string
-	Content templ.Component
-}
-type headerView struct {
-	PresentationPosition string
-	Native               nativePresentedCell
-	SortIconKey          string
-	SortIcon             templ.Component
-	Key, SortOrder       string
-	Content, Filter      templ.Component
-	Sortable             bool
-	ShowUp, ShowDown     bool
-	Sorter               templ.Component
-	Position             string
-}
-type cellView struct {
-	Native                  nativePresentedCell
-	Column, Text            string
-	Content                 templ.Component
-	Selection, Expand, Nest bool
-	Index                   int
-	PaddingLeft             string
-	Icon                    *nativeIcon
-}
-type rowView struct {
-	Native                     nativePresentedRow
-	Indent, Index, RenderIndex int
-	Expanded, ExpandedMounted  bool
-	Icon                       *nativeIcon
-	Detail                     templ.Component
-	IconContent                templ.Component
-	DetailClass                string
-	Key, Canonical             string
-	Cells                      []cellView
-}
-type view struct {
-	Components                                                               Components
-	Virtual                                                                  *virtualView
-	VirtualEnabled                                                           bool
-	Spin                                                                     spin.Props
-	ExpandRowByClick                                                         bool
-	Presentation                                                             nativePresentation
-	Summary                                                                  summaryView
-	Layout                                                                   nativeLayout
-	MeasureTitles                                                            []templ.Component
-	ID, Prefix, Theme, CSSVar, Hash, StateKey, Config, Caller, Classes, Size string
-	Consumer, Bordered, RTL, ShowHeader, HasTitle, HasFooter                 bool
-	State                                                                    protocol.SemanticState
-	Attrs                                                                    templ.Attributes
-	Headers                                                                  [][]headerView
-	Rows                                                                     []rowView
-	Leaves                                                                   []nativeLeaf
-	Title, Footer, Empty, TopPagination, Pagination                          templ.Component
-	Sources                                                                  []sourceView
-}
 
 func Styles() templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, _ io.Writer) error {
@@ -190,14 +37,17 @@ func Styles() templ.Component {
 }
 func shortKey(raw []byte) string { h := sha256.Sum256(raw); return hex.EncodeToString(h[:8]) }
 func New[T any](props Props[T]) templ.Component {
-	frozen := clone(props)
-	rawData, freezeErr := json.Marshal(props.DataSource)
+	return declare(props).component(nil)
+}
+
+func (d *declaration[T]) component(renderer *rendererState[T]) templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		if freezeErr != nil {
-			return freezeErr
+		if d.err != nil {
+			return d.err
 		}
 		ctx = templ.ClearChildren(ctx)
-		p := clone(frozen)
+		p := clone(d.props)
+		p.renderer = renderer
 		if p.filterError != nil {
 			return p.filterError
 		}
@@ -209,9 +59,6 @@ func New[T any](props Props[T]) templ.Component {
 		}
 		if p.SortDirections != nil {
 			fillSortDirections(p.Columns, p.SortDirections)
-		}
-		if e := json.Unmarshal(rawData, &p.DataSource); e != nil {
-			return e
 		}
 		if e := render.Attributes(p.Attrs, "id", "class", "style", "lang"); e != nil {
 			return e
@@ -256,29 +103,40 @@ func New[T any](props Props[T]) templ.Component {
 		if defaults == nil {
 			defaults = &config.TableConfig{}
 		}
+		flat, titles := map[string]Column[T]{}, map[string]Column[T]{}
+		columns, e := columnsWire(p.Columns, "", flat, titles)
+		if e != nil {
+			return e
+		}
+		mode, err := initialMode(p, settings.RenderMode, titles, d.count)
+		if err != nil {
+			return err
+		}
+		browser := mode == rendering.Browser
+		preparedRows, e := d.prepareData(&p, mode, defaults)
+		if e != nil {
+			return e
+		}
 		states, e := semanticStates(ctx, p, defaults.Config)
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		consumer, e := configuration.TokenConsumer(ctx, "Table")
 		if e != nil {
 			return e
 		}
 		if !zero && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
-			if e = scope.RegisterSharedStyle(tablestyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), tablestyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+			if e = scope.RequireSharedStyle(tablestyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return tablestyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); e != nil {
 				return e
 			}
-		}
-		flat, titles := map[string]Column[T]{}, map[string]Column[T]{}
-		columns, e := columnsWire(p.Columns, "", flat, titles)
-		if e != nil {
-			return e
 		}
 		var expansion expandableSource[T]
 		var expandable map[string]any
@@ -300,10 +158,14 @@ func New[T any](props Props[T]) templ.Component {
 				childrenName = name
 			}
 		}
-		records := map[string]T{}
-		rows, allRows, e := collectRows(p, records, defaults.RowKey, childrenName)
-		if e != nil {
-			return e
+		var rows, allRows []nativeRow
+		var records map[string]T
+		if preparedRows == nil {
+			records = make(map[string]T, d.count)
+			rows, allRows, e = collectRows(p, records, defaults.RowKey, childrenName)
+			if e != nil {
+				return e
+			}
 		}
 		language := settings.Locale.Data()
 		global, _ := language["global"].(map[string]any)
@@ -330,7 +192,28 @@ func New[T any](props Props[T]) templ.Component {
 		if e = filterColumnBindings(ctx, columns, titles, p.renderer != nil); e != nil {
 			return e
 		}
-		wire := map[string]any{"rows": rows, "prefix": prefix, "columns": columns, "cells": []any{}, "callerClass": strings.TrimSpace(templ.Classes(defaults.Class, p.Class).String()), "rootClass": p.RootClass, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "zeroRuntime": zero, "rtl": settings.Direction == config.RTL, "bordered": p.Bordered, "size": p.Size, "showHeader": p.ShowHeader.Or(true), "loading": p.Loading, "virtual": p.Virtual, "semantics": states, "locale": tableLocale}
+		wire := map[string]any{
+			"prefix":      prefix,
+			"columns":     columns,
+			"cells":       []any{},
+			"callerClass": strings.TrimSpace(templ.Classes(defaults.Class, p.Class).String()),
+			"rootClass":   p.RootClass,
+			"rootPrefix":  settings.PrefixCls,
+			"iconPrefix":  settings.IconPrefixCls,
+			"hashClass":   hash,
+			"zeroRuntime": zero,
+			"rtl":         settings.Direction == config.RTL,
+			"bordered":    p.Bordered,
+			"size":        p.Size,
+			"showHeader":  p.ShowHeader.Or(true),
+			"loading":     p.Loading,
+			"virtual":     p.Virtual,
+			"semantics":   states,
+			"locale":      tableLocale,
+		}
+		if preparedRows == nil {
+			wire["rows"] = rows
+		}
 		wire["elementProps"] = protocol.TableElementProps{Body: []protocol.TableBodyProps{}, Header: []protocol.TableHeaderProps{}}
 		if p.Components.custom() {
 			wire["customStructure"] = true
@@ -383,72 +266,9 @@ func New[T any](props Props[T]) templ.Component {
 			}
 			wire["tableLayout"] = layout
 		}
-		var pg PaginationConfig
-		var paging paginationLayout
-		paginationEnabled := true
-		switch v := p.Pagination.(type) {
-		case nil:
-		case bool:
-			if v {
-				return fmt.Errorf("table: Pagination true is not a configuration")
-			}
-			paginationEnabled = false
-		case PaginationConfig:
-			pg = v
-		case *PaginationConfig:
-			if v == nil {
-				return fmt.Errorf("table: nil PaginationConfig")
-			}
-			pg = *v
-		default:
-			return fmt.Errorf("table: invalid Pagination configuration")
-		}
-		if paginationEnabled {
-			current, controlled, binding, e := control.Resolve(control.WithoutField(ctx), pg.Current, pg.DefaultCurrent, pg.Bind, float64(1))
-			if e != nil {
-				return e
-			}
-			size, sizeControlled, sizeBinding, e := control.Resolve(control.WithoutField(ctx), pg.PageSize, pg.DefaultPageSize, pg.PageSizeBind, float64(10))
-			if e != nil {
-				return e
-			}
-			paging, e = pg.layout()
-			if e != nil {
-				return e
-			}
-			v := map[string]any{"current": current, "pageSize": size, "currentControlled": controlled, "pageSizeControlled": sizeControlled, "position": paging.position()}
-			if binding != nil {
-				v["currentBinding"] = binding
-			}
-			if sizeBinding != nil {
-				v["pageSizeBinding"] = sizeBinding
-			}
-			if n, ok := pg.DefaultCurrent.Get(); ok {
-				v["defaultCurrent"] = n
-			}
-			if n, ok := pg.DefaultPageSize.Get(); ok {
-				v["defaultPageSize"] = n
-			}
-			if show, ok := pg.ShowSizeChanger.(bool); ok {
-				v["showSizeChanger"] = show
-			}
-			if n, ok := pg.Total.Get(); ok {
-				v["total"] = n
-			}
-			if pg.Total.IsNull() {
-				return fmt.Errorf("table: Pagination.Total cannot be null")
-			}
-			if b, e := control.Event(ctx, pg.OnChange); e != nil {
-				return e
-			} else if b != nil {
-				v["onChange"] = b
-			}
-			if b, e := control.Event(ctx, pg.OnShowSizeChange); e != nil {
-				return e
-			} else if b != nil {
-				v["onShowSizeChange"] = b
-			}
-			wire["pagination"] = v
+		var pager tablePager
+		if err := pager.prepare(ctx, p.Pagination, wire); err != nil {
+			return err
 		}
 		if p.RowSelection != nil {
 			s, ok := p.RowSelection.(selectionSource)
@@ -478,50 +298,21 @@ func New[T any](props Props[T]) templ.Component {
 		} else if b != nil {
 			wire["onChange"] = b
 		}
-		if p.renderer != nil {
-			v, e := p.renderer.wire(ctx)
-			if e != nil {
-				return e
-			}
-			wire["renderer"] = v
-			if p.renderer.request != nil {
-				raw, e := p.renderer.request.State.JSON()
-				if e != nil {
-					return e
-				}
-				var state any
-				if e = json.Unmarshal(raw, &state); e != nil {
-					return e
-				}
-				wire["renderState"] = state
-				rawContext, e := p.renderer.request.RenderContext.JSON()
-				if e != nil {
-					return e
-				}
-				viewContext, e := protocol.Decode[protocol.TableRenderContext]("TableRenderContext", rawContext)
-				if e != nil {
-					return e
-				}
-				selection, hasSelection := wire["selection"].(map[string]any)
-				custom := hasSelection && (selection["renderCell"] == true || selection["renderColumnTitle"] == true)
-				if (len(viewContext.SelectedKeys) != 0) != custom {
-					return fmt.Errorf("table: renderer selectedKeys presence differs from selection content declaration")
-				}
-				if len(viewContext.SelectedKeys) != 0 {
-					descriptor, ok := selection["codec"].(protocol.Codec)
-					if !ok {
-						return fmt.Errorf("table: missing selection codec for renderer context")
-					}
-					if err := codec.Validate(descriptor, viewContext.SelectedKeys); err != nil {
-						return fmt.Errorf("table: renderer selectedKeys: %w", err)
-					}
-				}
-				wire["renderContext"] = viewContext
-			}
+		if err := renderer.apply(ctx, wire); err != nil {
+			return err
+		}
+		projection := wire
+		if browser {
+			projection = headerConfig(wire, d.count)
 		}
 		var initial initialView
-		if e = run(ctx, "prepare", map[string]any{"config": wire, "prefix": prefix}, &initial); e != nil {
-			return e
+		simple := browser && plainHeader(p, columns, titles, scroll, &initial)
+		var eval evaluator
+		needsPage := p.Title != nil || p.Footer != nil || p.Summary != nil
+		if !simple {
+			if e = eval.call(ctx, "prepare", map[string]any{"config": projection, "prefix": prefix, "omitPageRows": !needsPage}, nil, &initial); e != nil {
+				return e
+			}
 		}
 		if selection, ok := wire["selection"].(map[string]any); ok {
 			for _, leaf := range initial.Plan.LeafColumns {
@@ -550,42 +341,6 @@ func New[T any](props Props[T]) templ.Component {
 			body := templ.Raw(b.String())
 			sources = append(sources, sourceView{name, body})
 			return body, nil
-		}
-		titleNodes := map[string]templ.Component{}
-		var captureHeaders func([]map[string]any) error
-		captureHeaders = func(cols []map[string]any) error {
-			for _, column := range cols {
-				k := column["key"].(string)
-				visible := false
-				for _, row := range initial.Presentation.Header {
-					for _, cell := range row.Cells {
-						if cell.ColumnKey == k && cell.Visible {
-							visible = true
-						}
-					}
-				}
-				if visible {
-					role := Role{Owner: id, ColumnKey: k, Part: "header"}
-					for _, row := range initial.Presentation.Header {
-						for _, cell := range row.Cells {
-							if cell.ColumnKey == k && cell.Visible {
-								role.RowIndex, role.CellIndex, role.PhysicalOwner = row.Index, cell.ColumnIndex, fmt.Sprintf("%s-header-%d-cell-%s", id, row.Index, shortKey([]byte(k)))
-							}
-						}
-					}
-					node, e := capture(column["title"].(string), role, contents.Render(titles[k].Title, nil))
-					if e != nil {
-						return e
-					}
-					titleNodes[k] = node
-				}
-				if sub, ok := column["children"].([]map[string]any); ok {
-					if e = captureHeaders(sub); e != nil {
-						return e
-					}
-				}
-			}
-			return nil
 		}
 		isVirtual := initial.VirtualBody
 		checkboxNodes := map[string]templ.Component{}
@@ -685,7 +440,7 @@ func New[T any](props Props[T]) templ.Component {
 				Cells   []plannedCell
 				Choices []nativeChoice
 			}
-			if err = runResolved(ctx, "prepareVirtual", map[string]any{"config": wire, "prefix": prefix, "state": initial.State}, properties.resolve, &projected); err != nil {
+			if err = eval.project(ctx, "prepareVirtual", wire, initial.State, properties.resolve, &projected); err != nil {
 				return err
 			}
 			initial.Virtual, initial.Cells = &projected.Virtual, projected.Cells
@@ -703,10 +458,14 @@ func New[T any](props Props[T]) templ.Component {
 			}
 			wire["elementProps"] = &declarations.wire
 		}
-		if e = run(ctx, "preparePresentation", map[string]any{"config": wire, "prefix": prefix, "state": initial.State}, &initial.Presentation); e != nil {
-			return e
+		if !simple {
+			projection["elementProps"] = wire["elementProps"]
+			if e = eval.project(ctx, "preparePresentation", projection, initial.State, nil, &initial.Presentation); e != nil {
+				return e
+			}
 		}
-		if e = declarations.bindVisible(ctx, initial.Presentation); e != nil {
+		presentation := initial.Presentation.index()
+		if e = declarations.bindVisible(ctx, presentation); e != nil {
 			return e
 		}
 		if prepareChoices != nil {
@@ -714,7 +473,8 @@ func New[T any](props Props[T]) templ.Component {
 				return err
 			}
 		}
-		if e = captureHeaders(columns); e != nil {
+		titleNodes, e := captureTitles(id, columns, titles, initial.Presentation.Header, capture)
+		if e != nil {
 			return e
 		}
 		var bodyRows []rowView
@@ -727,7 +487,7 @@ func New[T any](props Props[T]) templ.Component {
 			}
 			virtualBody, cellSources, expandedSources = &body, cells, expanded
 		} else {
-			bodyRows, cellSources, expandedSources, e = prepareRows(ctx, p, id, initial, flat, records, checkboxNodes, capture, expansion)
+			bodyRows, cellSources, expandedSources, e = prepareRows(ctx, p, id, initial, presentation, flat, records, checkboxNodes, capture, expansion)
 			if e != nil {
 				return e
 			}
@@ -735,97 +495,14 @@ func New[T any](props Props[T]) templ.Component {
 		if len(expandedSources) > 0 {
 			wire["expanded"] = expandedSources
 		}
-		headers := [][]headerView{}
-		for headerIndex, line := range initial.Presentation.Header {
-			r := []headerView{}
-			for headerCellIndex, native := range line.Cells {
-				v := headerView{PresentationPosition: fmt.Sprintf("header-%d-cell-%d", headerIndex, native.ColumnIndex), Native: native, Key: native.ColumnKey, Content: titleNodes[native.ColumnKey], Position: fmt.Sprintf("%d-%d", headerIndex, headerCellIndex)}
-				if col, ok := titles[native.ColumnKey]; ok {
-					v.Sortable = col.Sorter.IsSet()
-					tip := initial.SorterTips[native.ColumnKey]
-					v.ShowUp, v.ShowDown = tip.Up, tip.Down
-					for _, sort := range initial.Plan.SortStates {
-						if sort.Key == native.ColumnKey && sort.SortOrder != nil {
-							v.SortOrder = *sort.SortOrder
-						}
-					}
-					if v.Sortable && p.ShowHeader.Or(true) && native.Visible {
-						if sortable != "" {
-							if v.Native.Attrs == nil {
-								v.Native.Attrs = templ.Attributes{}
-							}
-							v.Native.Attrs["aria-description"] = sortable
-						}
-						if col.SortIcon != nil {
-							v.SortIconKey = "sort-icon-" + shortKey([]byte(v.Key))
-							for _, order := range []SortOrder{NoSort, Ascend, Descend} {
-								name := v.SortIconKey + "-" + string(order)
-								role := Role{Owner: id, ColumnKey: v.Key, Part: "sort-icon", SortOrder: order, PhysicalOwner: id + "-" + name, CellIndex: native.ColumnIndex, RowIndex: headerIndex}
-								node := col.SortIcon(order)
-								icon := sortIconState(string(order), contents.Render(node, nil))
-								var finish func()
-								if string(order) != v.SortOrder {
-									finish = scope.DeferStyles()
-								}
-								content, err := capture(name, role, icon)
-								if finish != nil {
-									finish()
-								}
-								if err != nil {
-									return err
-								}
-								if string(order) == v.SortOrder {
-									v.SortIcon = content
-								}
-							}
-						}
-						declared := col.ShowSorterTooltip
-						if declared == nil {
-							declared = p.ShowSorterTooltip
-						}
-						v.Sorter, e = prepareSorter(id, prefix, p.PopupContainer, v, tip, declared)
-						if e != nil {
-							return e
-						}
-					}
-					if p.ShowHeader.Or(true) && native.Visible {
-						filter, e := columnFilter(ctx, id, prefix, native.ColumnKey, p.RootClass, p.PopupContainer, col, initial.Plan.FilterDropdowns)
-						if e != nil {
-							return e
-						}
-						if filter != nil {
-							filter, e = capture("filter-"+shortKey([]byte(native.ColumnKey)), Role{Owner: id, ColumnKey: native.ColumnKey, Part: "filter"}, filter)
-							if e != nil {
-								return e
-							}
-							v.Filter = filter
-						}
-					}
-				}
-				for _, leaf := range initial.Plan.LeafColumns {
-					if leaf.Key == native.ColumnKey && leaf.Kind == "expand" {
-						if expansion != nil {
-							titleBody, e := prepareExpandTitle(ctx, id, p.Components, expansion, initial.Plan.Expansion.All)
-							if e != nil {
-								return e
-							}
-							title, e := capture("expand-title", Role{Owner: id, Part: "expand-title"}, titleBody)
-							if e != nil {
-								return e
-							}
-							v.Content = title
-						}
-					}
-					if leaf.Key == native.ColumnKey && leaf.Kind == "selection" {
-						v.Content = checkboxNodes["header"]
-						if initial.Plan.Selection != nil && initial.Plan.Selection.Header.Hidden && !customSelectionTitle {
-							v.Content = templ.NopComponent
-						}
-					}
-				}
-				r = append(r, v)
-			}
-			headers = append(headers, r)
+		builder := headerBuilder[T]{
+			id: id, prefix: prefix, sortable: sortable, scope: scope, props: &p, columns: titles,
+			titles: titleNodes, expansion: expansion, checkbox: checkboxNodes["header"],
+			customSelectionTitle: customSelectionTitle, capture: capture,
+		}
+		headers, e := builder.render(ctx, &initial)
+		if e != nil {
+			return e
 		}
 		prepared := []T{}
 		for _, row := range initial.Plan.PageRows {
@@ -885,29 +562,17 @@ func New[T any](props Props[T]) templ.Component {
 		if e != nil {
 			return e
 		}
-		var topPager, bottomPager templ.Component = templ.NopComponent, templ.NopComponent
-		if q := initial.Plan.Pagination; q.Enabled && (q.Total > 0 || len(p.DataSource) > 0) {
-			renderPager := func(name, align string) (templ.Component, error) {
-				if align == "" {
-					return templ.NopComponent, nil
-				}
-				return capture(name, Role{Owner: id, Part: "pagination"}, pagination.New(pagination.Props{
-					ID: id + "-" + name, Current: option.Some(q.Current), PageSize: option.Some(q.PageSize), Total: q.Total,
-					Class:           prefix + "-pagination " + prefix + "-pagination-" + align,
-					ShowSizeChanger: pg.ShowSizeChanger, Components: pg.Components, PageSizeOptions: pg.PageSizeOptions, HideOnSinglePage: pg.HideOnSinglePage,
-				}))
-			}
-			topPager, e = renderPager("pagination-top", paging.top)
-			if e != nil {
-				return e
-			}
-			bottomPager, e = renderPager("pagination", paging.bottom)
-			if e != nil {
-				return e
-			}
+		topPager, bottomPager, e := pager.controls(id, prefix, initial.Plan, d.count, capture)
+		if e != nil {
+			return e
 		}
 		wire["cells"] = cellSources
-		raw, e := protocol.Marshal("TableConfig", wire)
+		var raw []byte
+		if preparedRows != nil {
+			raw, e = preparedRows.Marshal(wire)
+		} else {
+			raw, e = protocol.Marshal("TableConfig", wire)
+		}
 		if e != nil {
 			return e
 		}
@@ -918,6 +583,7 @@ func New[T any](props Props[T]) templ.Component {
 		if p.Attrs == nil {
 			p.Attrs = templ.Attributes{}
 		}
+		p.Attrs["data-antgo-render-mode"] = string(mode)
 		if consumer {
 			p.Attrs["data-antgo-token-consumer"] = "Table"
 		}
@@ -966,7 +632,42 @@ func New[T any](props Props[T]) templ.Component {
 				measureTitles = append(measureTitles, body)
 			}
 		}
-		v := view{Virtual: virtualBody, VirtualEnabled: p.Virtual, ID: id, Prefix: prefix, Theme: theme, CSSVar: settings.CSSVar.Key, Hash: hash, StateKey: render.StateKey(p.ID, p.Key), Config: string(raw), Caller: templ.Classes(defaults.Class, p.Class, p.RootClass, sem.ClassNames["root"]).String(), Classes: strings.Join(initial.Classes, " "), State: sem, Attrs: p.Attrs, Headers: headers, Rows: bodyRows, Leaves: initial.Plan.LeafColumns, Title: title, Footer: footer, Empty: emptyBody, TopPagination: topPager, Pagination: bottomPager, Sources: sources, MeasureTitles: measureTitles, Layout: initial.SerializedLayout, Consumer: consumer, Size: string(p.Size), Bordered: p.Bordered, RTL: settings.Direction == config.RTL, ShowHeader: p.ShowHeader.Or(true), HasTitle: p.Title != nil, HasFooter: p.Footer != nil, Summary: summary, Presentation: initial.Presentation}
+		v := view{
+			Browser:        browser,
+			Virtual:        virtualBody,
+			VirtualEnabled: p.Virtual,
+			ID:             id,
+			Prefix:         prefix,
+			Theme:          theme,
+			CSSVar:         settings.CSSVar.Key,
+			Hash:           hash,
+			StateKey:       render.StateKey(p.ID, p.Key),
+			Config:         string(raw),
+			Caller:         templ.Classes(defaults.Class, p.Class, p.RootClass, sem.ClassNames["root"]).String(),
+			Classes:        strings.Join(initial.Classes, " "),
+			State:          sem,
+			Attrs:          p.Attrs,
+			Headers:        headers,
+			Rows:           bodyRows,
+			Leaves:         initial.Plan.LeafColumns,
+			Title:          title,
+			Footer:         footer,
+			Empty:          emptyBody,
+			TopPagination:  topPager,
+			Pagination:     bottomPager,
+			Sources:        sources,
+			MeasureTitles:  measureTitles,
+			Layout:         initial.SerializedLayout,
+			Consumer:       consumer,
+			Size:           string(p.Size),
+			Bordered:       p.Bordered,
+			RTL:            settings.Direction == config.RTL,
+			ShowHeader:     p.ShowHeader.Or(true),
+			HasTitle:       p.Title != nil,
+			HasFooter:      p.Footer != nil,
+			Summary:        summary,
+			Presentation:   initial.Presentation,
+		}
 		v.Components = p.Components
 		v.Spin = spin.Props{Spinning: option.Some(p.Loading)}
 		if p.LoadingConfig != nil {

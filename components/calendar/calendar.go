@@ -14,14 +14,13 @@ import (
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/calendarstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
 	"strings"
@@ -165,18 +164,18 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		consumer, e := configuration.TokenConsumer(ctx, "Calendar")
 		if e != nil {
 			return e
 		}
 		if !zero && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
-			if e = calendarstyles.Register(scope.RegisterSharedStyle, prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls, theme, resolved.Token); e != nil {
+			if e = calendarstyles.Register(scope.RequireSharedStyle, prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls, theme, resolved.Token); e != nil {
 				return e
 			}
 		}
@@ -280,8 +279,12 @@ func New(props Props) templ.Component {
 				wire["disabledDates"] = values
 			}
 		}
+		renderMode, e := render.ResolveMode(p.RenderMode, settings.RenderMode, render.BrowserIf(p.renderer == nil && len(p.Cells) == 0))
+		if e != nil {
+			return fmt.Errorf("calendar: %w (Go cells and Renderer require Server)", e)
+		}
 		var initial initialView
-		if e = run(ctx, "prepare", map[string]any{"id": id, "prefix": prefix, "config": wire}, &initial); e != nil {
+		if e = run(ctx, "prepare", map[string]any{"headerOnly": renderMode == rendering.Browser, "id": id, "prefix": prefix, "config": wire}, &initial); e != nil {
 			return e
 		}
 		sources := []sourceView{}
@@ -407,6 +410,10 @@ func New(props Props) templ.Component {
 		scope.Require("calendar")
 		weekLabel, _ := language.Text("Calendar", "lang", "week")
 		attrs := control.FieldRoot(ctx)
+		if attrs == nil {
+			attrs = templ.Attributes{}
+		}
+		attrs["data-antgo-render-mode"] = string(renderMode)
 		if consumer {
 			if attrs == nil {
 				attrs = templ.Attributes{}

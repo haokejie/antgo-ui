@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"regexp"
 	"unicode/utf8"
@@ -91,6 +92,11 @@ func Spec(prefix, iconPrefix, size string, disabled option.Value[bool], directio
 	return spec, validateSpec(spec)
 }
 func validateSpec(spec protocol.ConfigSpec) error {
+	if spec.RenderMode != nil {
+		if err := rendering.Mode(*spec.RenderMode).Validate(); err != nil {
+			return err
+		}
+	}
 	if spec.RenderEmpty != nil {
 		seenEmpty := make(map[string]bool, len(*spec.RenderEmpty))
 		for _, slot := range *spec.RenderEmpty {
@@ -534,6 +540,9 @@ func resolveSettings(spec protocol.ConfigSpec, parent *protocol.ConfigResolved) 
 		}
 		result.Locale = value
 	}
+	if spec.RenderMode != nil {
+		result.RenderMode = spec.RenderMode
+	}
 	if spec.TargetContainer != nil {
 		result.TargetContainer = spec.TargetContainer
 	}
@@ -845,19 +854,8 @@ func resolveSettings(spec protocol.ConfigSpec, parent *protocol.ConfigResolved) 
 }
 
 func CurrentSettings(ctx context.Context) (protocol.ConfigResolved, error) {
-	manager, err := From(ctx)
-	if err != nil {
-		return protocol.ConfigResolved{}, err
-	}
-	id, err := render.ThemeID(ctx)
-	if err != nil {
-		return protocol.ConfigResolved{}, err
-	}
-	record, ok := manager.records[id]
-	if !ok {
-		return protocol.ConfigResolved{}, fmt.Errorf("config: unknown scope %s", id)
-	}
-	return record.settings, nil
+	r, err := currentRecord(ctx)
+	return r.settings, err
 }
 func Prefix(root, suffix, custom string) (string, error) {
 	if custom != "" {

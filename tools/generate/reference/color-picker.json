@@ -97,6 +97,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 优先在浏览器生成单色面板。预设、渐变和自定义 Go 内容需要 Server。",
     "Presets": "预设的颜色。",
     "Value": "颜色的值。",
     "DefaultValue": "颜色默认的值。",

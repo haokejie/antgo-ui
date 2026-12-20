@@ -121,9 +121,9 @@ test("DatePicker Range @smoke dual panels, hover preview, native alternate input
           wrapper.evaluate((node) => {
             const arrow = node.querySelector(".ant-picker-range-arrow");
             if (!arrow) throw Error("missing RangePicker arrow");
-            return (
-              node.getBoundingClientRect().left + Number.parseFloat(getComputedStyle(arrow).left)
-            );
+            // Compare both edges in layout coordinates. CSSOM serializes left
+            // with fewer significant digits than the layout engine uses.
+            return arrow.getBoundingClientRect().left;
           }),
         )
         .toBe(left);

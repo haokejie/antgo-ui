@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { readComputed } from "../../internal/browser/shared/computed";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
-import { openComponent } from "./component-interaction";
+import { openComponent, watchDOMWrites } from "./component-interaction";
 import { treeNativeFactory } from "./fixtures/tree-native";
 
 type Profile = "interaction" | "check" | "model" | "virtual";
@@ -988,6 +988,18 @@ test("Tree virtual loading collapses a failed branch, retries once and survives 
   await compareVirtual(page, oracle, run, failedRequest);
   expect(run.ledger.filter((item) => item.name.endsWith("/load"))).toHaveLength(2);
   expect(run.ledger.filter((item) => item.name.endsWith("/loaded"))).toHaveLength(1);
+});
+
+test("ordinary Tree stays idle past the virtual scrollbar deadline", async ({ page }) => {
+  await page.clock.install();
+  const healthy = await openComponent(page, "/components/tree?example=tree-demo-basic");
+  const sample = page.locator("#tree-demo-basic .demo-stage");
+  await expect(sample.locator(".ant-tree").first()).toBeVisible();
+  await expect(sample.locator("[data-antgo-tree-scrollbar]")).toHaveCount(0);
+  const writes = await watchDOMWrites(sample);
+  await page.clock.fastForward(3100);
+  expect(await writes()).toBe(0);
+  await healthy();
 });
 
 test("Showcase Tree expands matching branches as the search changes", async ({ page }) => {

@@ -19,7 +19,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/stepscontext"
 	"github.com/haokejie/antgo-ui/internal/stepseval"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
@@ -283,14 +282,14 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(stepsstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), stepsstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(stepsstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), func() string { return stepsstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls) }); err != nil {
 				return err
 			}
 		}

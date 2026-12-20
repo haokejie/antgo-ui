@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/compact"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
@@ -17,8 +18,8 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/modalstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"io"
 	"math"
 	"slices"
@@ -26,6 +27,9 @@ import (
 )
 
 type view struct {
+	InitialStyle                                                                          string
+	RenderMode                                                                            string
+	Preview, Mask                                                                         bool
 	ID, Prefix, Theme, CSSVar, Hash, Config, StateKey, Base, PanelBase, WrapBase, TitleID string
 	HasTitle, HasFooter, Closable, CloseDisabled, Rendered, Method                        bool
 	Attrs, BodyAttrs, WrapAttrs, MaskAttrs, CloseAttrs                                    templ.Attributes
@@ -113,14 +117,14 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = modalstyles.Register(scope.RegisterSharedStyle, prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls, themeID, resolved.Token); err != nil {
+			if err = modalstyles.Register(scope.RequireSharedStyle, prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls, themeID, resolved.Token); err != nil {
 				return err
 			}
 		}
@@ -262,7 +266,23 @@ func New(props Props, children ...templ.Component) templ.Component {
 			}
 			nativeAttrs = append(nativeAttrs, a)
 		}
-		v := view{ID: id, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Config: string(encoded), StateKey: render.StateKey(stable, p.Key), Base: templ.Classes(prefix+"-root", templ.KV(p.RootClass, p.RootClass != "")).String(), PanelBase: templ.Classes(prefix, p.Class, defaults.Class).String(), WrapBase: templ.Classes(prefix+"-wrap", p.WrapClass, templ.KV(prefix+"-centered", centered), templ.KV(prefix+"-wrap-rtl", settings.Direction == config.RTL)).String(), HasTitle: p.Title.Truthy(), Closable: close.enabled, CloseDisabled: close.disabled, State: states[0], Attrs: attrs, BodyAttrs: nativeAttrs[0], WrapAttrs: nativeAttrs[1], MaskAttrs: nativeAttrs[2], CloseAttrs: close.attrs, Rendered: p.ModalRender != nil}
+		mode, err := render.ResolveMode(p.RenderMode, settings.RenderMode, render.PreferBrowser)
+		if err != nil {
+			return fmt.Errorf("modal: %w", err)
+		}
+		preview := mode == rendering.Server && open && render.FragmentID(ctx) == "" && !scope.StylesDeferred()
+		v := view{RenderMode: string(mode), Preview: preview, Mask: mask, ID: id, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Config: string(encoded), StateKey: render.StateKey(stable, p.Key), Base: templ.Classes(prefix+"-root", templ.KV(p.RootClass, p.RootClass != "")).String(), PanelBase: templ.Classes(prefix, p.Class, defaults.Class).String(), WrapBase: templ.Classes(prefix+"-wrap", p.WrapClass, templ.KV(prefix+"-centered", centered), templ.KV(prefix+"-wrap-rtl", settings.Direction == config.RTL)).String(), HasTitle: p.Title.Truthy(), Closable: close.enabled, CloseDisabled: close.disabled, State: states[0], Attrs: attrs, BodyAttrs: nativeAttrs[0], WrapAttrs: nativeAttrs[1], MaskAttrs: nativeAttrs[2], CloseAttrs: close.attrs, Rendered: p.ModalRender != nil}
+		if preview {
+			v.State = states[1]
+			v.InitialStyle = semanticstyles.ID(id) + "-preview"
+			css, err := semanticstyles.PreviewDimension(id, "modal-panel", "width", width)
+			if err != nil {
+				return err
+			}
+			if err = scope.RegisterStyle(v.InitialStyle, id+":preview", css); err != nil {
+				return err
+			}
+		}
 		v.Method = p.methodParent != nil
 		if v.HasTitle {
 			v.TitleID = id + "-title"
@@ -301,7 +321,10 @@ func New(props Props, children ...templ.Component) templ.Component {
 			panel = contents.Render(node, nil)
 		}
 		var b bytes.Buffer
-		done := scope.DeferStyles()
+		done := func() {}
+		if !preview {
+			done = scope.DeferStyles()
+		}
 		err = panel.Render(compact.With(control.WithoutField(control.WithoutStatus(ctx)), nil), &b)
 		done()
 		if err != nil {

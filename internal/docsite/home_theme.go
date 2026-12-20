@@ -123,7 +123,7 @@ func homeFields(studio studioTheme) templ.Component {
 		input.New(input.Props{Placeholder: "hi@example.com", Attrs: templ.Attributes{"aria-label": "示例邮箱"}}),
 		selectbox.New(selectbox.Props[[]string]{Mode: selectbox.Multiple, DefaultValue: option.Some([]string{"北京", "杭州"}), Options: cities, Attrs: templ.Attributes{"aria-label": "城市"}}),
 		colorpicker.New(colorpicker.Props{
-			ID: "home-color", Bind: state.Bind(studio.color), ShowText: true, DisabledAlpha: true,
+			ID: "home-color", RenderMode: antgo.Server, Bind: state.Bind(studio.color), ShowText: true, DisabledAlpha: true,
 			OnChange: event.Do[colorpicker.Change](
 				state.Update(studio.primary, expr.Get(expr.Values(), expr.Literal("css"))),
 				state.Set(studio.name, "自定义"),

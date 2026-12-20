@@ -10,7 +10,7 @@ import (
 
 func (v view) rootAttrs() templ.Attributes {
 	attrs := templ.Attributes{
-		"id": v.ID, "class": v.Classes, "data-antgo-component": "selectbox",
+		"id": v.ID, "class": v.Classes, "data-antgo-component": "selectbox", "data-antgo-render-mode": v.RenderMode,
 		"data-antgo-prefix": v.Prefix, "data-antgo-theme": v.Theme, "data-antgo-css-var": v.CSSVar,
 		"data-antgo-css-var-user": v.Classes, "data-antgo-state-key": v.StateKey, "data-antgo-props": v.Config,
 		"data-antgo-semantic-owner": v.ID, "data-antgo-semantic-state": v.Semantics.Key,

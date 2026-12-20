@@ -261,7 +261,7 @@ func tableContent(v view) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var16 = []any{v.Prefix, templ.KV(v.Prefix+"-virtual", v.VirtualEnabled), templ.KV(v.Prefix+"-medium", v.Size == "middle"), templ.KV(v.Prefix+"-small", v.Size == "small"), templ.KV(v.Prefix+"-bordered", v.Bordered), templ.KV(v.Prefix+"-empty", len(v.Rows) == 0 && v.Virtual == nil), templ.KV(v.Prefix+"-no-header", !v.HasTitle && !v.ShowHeader), v.CSSVar, v.Prefix + "-css-var", v.Hash, v.State.ClassNames["section"], layoutClasses(v.Layout.Classes)}
+		var templ_7745c5c3_Var16 = []any{v.Prefix, templ.KV(v.Prefix+"-virtual", v.VirtualEnabled), templ.KV(v.Prefix+"-medium", v.Size == "middle"), templ.KV(v.Prefix+"-small", v.Size == "small"), templ.KV(v.Prefix+"-bordered", v.Bordered), templ.KV(v.Prefix+"-empty", !v.Browser && len(v.Rows) == 0 && v.Virtual == nil), templ.KV(v.Prefix+"-no-header", !v.HasTitle && !v.ShowHeader), v.CSSVar, v.Prefix + "-css-var", v.Hash, v.State.ClassNames["section"], layoutClasses(v.Layout.Classes)}
 		templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var16...)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
@@ -286,7 +286,7 @@ func tableContent(v view) templ.Component {
 		var templ_7745c5c3_Var18 string
 		templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.ResolveAttributeValue(v.ID)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/table/table.templ`, Line: 19, Col: 480}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/table/table.templ`, Line: 19, Col: 492}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var18)
 		if templ_7745c5c3_Err != nil {
@@ -299,7 +299,7 @@ func tableContent(v view) templ.Component {
 		var templ_7745c5c3_Var19 string
 		templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.ResolveAttributeValue(v.ID)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/table/table.templ`, Line: 19, Col: 576}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `components/table/table.templ`, Line: 19, Col: 588}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var19)
 		if templ_7745c5c3_Err != nil {
@@ -1441,7 +1441,7 @@ func bodyRows(v view) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		if len(v.Rows) == 0 {
+		if !v.Browser && len(v.Rows) == 0 {
 			var templ_7745c5c3_Var86 = []any{v.Prefix + "-placeholder"}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_Var86...)
 			if templ_7745c5c3_Err != nil {

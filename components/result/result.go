@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
@@ -17,7 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/resultstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -210,12 +210,12 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		if !resolved.Effective.ZeroRuntime.Or(false) && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
+		hash := resolved.Hash
+		if !resolved.ZeroRuntime && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
 			if err = resultstyles.Register(scope, prefix, hash, settings.CSSVar.Prefix, settings.IconPrefixCls); err != nil {
 				return err
 			}

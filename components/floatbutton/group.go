@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/icons"
@@ -17,7 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/floatbuttonstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -162,12 +162,12 @@ func Group(props GroupProps, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		menu := p.Trigger != ""
 		individual := p.Shape == Circle
 		change, err := control.Event(ctx, p.OnOpenChange)
@@ -277,7 +277,9 @@ func Group(props GroupProps, children ...templ.Component) templ.Component {
 			return err
 		}
 		if !zero && render.FragmentID(ctx) == "" {
-			return scope.RegisterSharedStyle(floatbuttonstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), floatbuttonstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls))
+			return scope.RequireSharedStyle(floatbuttonstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return floatbuttonstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			})
 		}
 		return nil
 	})

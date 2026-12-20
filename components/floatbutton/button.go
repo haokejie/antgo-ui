@@ -18,7 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/floatbuttonstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
@@ -139,12 +138,12 @@ func newButton(props Props, control buttonControl) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		warnings := []protocol.DevWarning{}
 		if p.Shape == Circle && mergedContent(p).Renderable() {
 			warnings = append(warnings, devwarning.Add(ctx, "FloatButton", "usage", "supported only when `shape` is `square`. Due to narrow space for text, short sentence is recommended.", true)...)
@@ -227,7 +226,9 @@ func newButton(props Props, control buttonControl) templ.Component {
 		}
 		// FloatButton's -998 structural hook follows Button's -999 hook.
 		if !zero && render.FragmentID(ctx) == "" {
-			return scope.RegisterSharedStyle(floatbuttonstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), floatbuttonstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls))
+			return scope.RequireSharedStyle(floatbuttonstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return floatbuttonstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			})
 		}
 		return nil
 	})

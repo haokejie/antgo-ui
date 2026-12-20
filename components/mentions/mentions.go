@@ -11,7 +11,6 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/inputeval"
 	"github.com/haokejie/antgo-ui/internal/menucontext"
 	"github.com/haokejie/antgo-ui/internal/popupcontent"
@@ -19,7 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/mentionsstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
@@ -184,18 +182,20 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		consumer, e := configuration.TokenConsumer(ctx, "Mentions")
 		if e != nil {
 			return e
 		}
 		if !zero && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
-			if e = scope.RegisterSharedStyle(mentionsstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), mentionsstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+			if e = scope.RequireSharedStyle(mentionsstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return mentionsstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); e != nil {
 				return e
 			}
 		}

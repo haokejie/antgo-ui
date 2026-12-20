@@ -866,3 +866,41 @@ test("FloatButton uses the same customer service SVG as the icon gallery", async
   );
   await healthy();
 });
+
+test("rendering guide distinguishes the initial HTML from local Table pagination", async ({
+  page,
+}) => {
+  const guide = "/rendering?csp=strict";
+  const server = await page.context().browser()?.newContext({ javaScriptEnabled: false });
+  if (!server) throw Error("browser required");
+  try {
+    const initial = await server.newPage();
+    await page.goto(guide);
+    await initial.goto(page.url());
+    await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      if (["fetch", "xhr", "document"].includes(request.resourceType()))
+        requests.push(request.url());
+    });
+    for (const mode of ["auto", "browser", "server"]) {
+      const id = `#render-${mode}`;
+      const before = initial.locator(id);
+      await expect(before).toHaveAttribute(
+        "data-antgo-render-mode",
+        mode === "browser" ? "browser" : "server",
+      );
+      await expect(before.locator("[data-antgo-table-row]")).toHaveCount(
+        mode === "browser" ? 0 : 2,
+      );
+      const table = page.locator(id);
+      await expect(table.locator("[data-antgo-table-row]")).toHaveCount(2);
+      await table.locator(".ant-pagination-next").click();
+      await expect(table.locator("[data-antgo-table-row]")).toHaveCount(1);
+      await expect(table.getByText("广州", { exact: true })).toBeVisible();
+    }
+    expect(requests).toEqual([]);
+  } finally {
+    await server.close();
+  }
+});

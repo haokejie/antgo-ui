@@ -86,7 +86,7 @@ func Panel(props PanelProps) templ.Component {
 			return e
 		}
 		ant := strings.ReplaceAll(settings.PrefixCls, ".", "")
-		if e = scope.RegisterSharedStyle(popoverstyles.ID(prefix, ant), popoverstyles.CSS(prefix, ant)); e != nil {
+		if e = scope.RequireSharedStyle(popoverstyles.ID(prefix, ant), func() string { return popoverstyles.CSS(prefix, ant) }); e != nil {
 			return e
 		}
 		title, body := p.Title, p.Content

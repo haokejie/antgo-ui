@@ -209,11 +209,11 @@ func TestSummaryRendererReplaysActualPageContextAndValidatesDeclarations(t *test
 	if err = json.Unmarshal(advancedComputedJSON(t, json.RawMessage(`{"pagination":{"current":2,"pageSize":2},"expandedKeys":[]}`)), &request.RenderContext); err != nil {
 		t.Fatal(err)
 	}
-	source := *r.source
-	source.request = &request
-	current := clone(r.props)
-	current.renderer = &source
-	if _, _, err = renderSummaryTable(t, New(current)); err != nil {
+	source, err := r.source.withRequest(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err = renderSummaryTable(t, r.table.component(source)); err != nil {
 		t.Fatal(err)
 	}
 	if !reflect.DeepEqual(pages, [][]string{{"a", "b"}, {"c"}}) {

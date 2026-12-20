@@ -44,7 +44,7 @@ func ordered(computed semantic.Style, initial []string, local semantic.Style, nu
 	return result
 }
 func rowStates(row *protocol.GridRowContext, align, justify map[string]string, style semantic.Style, prefix string) []protocol.SemanticState {
-	states := []protocol.SemanticState{}
+	states := make([]protocol.SemanticState, 0, len(gridcontext.Keys()))
 	for _, point := range gridcontext.Keys() {
 		computed := semantic.Style{}
 		initial := []string{}
@@ -77,7 +77,7 @@ func colStates(row *protocol.GridRowContext, flex string, hasFlex bool, style se
 	if row != nil {
 		points = gridcontext.Keys()
 	}
-	states := []protocol.SemanticState{}
+	states := make([]protocol.SemanticState, 0, len(points))
 	for _, point := range points {
 		computed := semantic.Style{}
 		initial := []string{}
@@ -102,6 +102,9 @@ func colStates(row *protocol.GridRowContext, flex string, hasFlex bool, style se
 	return states
 }
 func responsiveValue(spec map[string]string, point string) string {
+	if len(spec) == 0 {
+		return ""
+	}
 	if value, ok := spec["scalar"]; ok {
 		return value
 	}
@@ -120,10 +123,13 @@ func responsiveValue(spec map[string]string, point string) string {
 	}
 	return ""
 }
+
+var columnPoints = append([]string{"base"}, gridcontext.Points()...)
+
 func columnRules(prefix, root, classes string) []protocol.GridRule {
 	names := strings.Fields(classes)
 	rules := []protocol.GridRule{}
-	for _, point := range append([]string{"base"}, gridcontext.Points()...) {
+	for _, point := range columnPoints {
 		suffix := ""
 		if point != "base" {
 			suffix = "-" + point
@@ -206,7 +212,7 @@ func parseFlex(value any) (string, bool, error) {
 
 func mediaProfile(token theme.Token) (map[string]float64, error) {
 	result := map[string]float64{}
-	for point, name := range schema.Source().MediaTokens {
+	for point, name := range schema.Source.MediaTokens {
 		gap, err := gridcontext.Gap(token[name])
 		if err != nil || gap.Number == nil {
 			return nil, fmt.Errorf("grid: invalid media token %s", name)
@@ -222,16 +228,16 @@ func columnCSS(owner, prefix string, c protocol.GridConfig) (string, error) {
 	}
 	var css strings.Builder
 	selectors := []string{}
-	for _, suffix := range schema.Source().ResetSelectors {
+	for _, suffix := range schema.Source.ResetSelectors {
 		selectors = append(selectors, selector+strings.ReplaceAll(suffix, "__PREFIX__", semanticstyles.Quote(prefix)))
 	}
 	css.WriteString(strings.Join(selectors, ",") + "{box-sizing:border-box}")
-	allowed := schema.Source().ColumnProperties
+	allowed := schema.Source.ColumnProperties
 	if c.Kind == "row" {
 		allowed = []string{"flex-wrap", "justify-content", "align-items"}
 	}
 	for _, rule := range c.Rules {
-		if c.Kind == "col" && !slices.Contains(append([]string{"base"}, gridcontext.Points()...), rule.Point) {
+		if c.Kind == "col" && !slices.Contains(columnPoints, rule.Point) {
 			return "", fmt.Errorf("grid: unknown media point")
 		}
 		names := []string{}
@@ -307,7 +313,7 @@ func rowRules(prefix, base string, states []protocol.SemanticState) []protocol.G
 }
 func queries(token theme.Token) map[string]string {
 	result := map[string]string{}
-	for point, name := range schema.Source().ObserverTokens {
+	for point, name := range schema.Source.ObserverTokens {
 		value, _, _ := semanticstyles.Scalar(token[name], "px")
 		kind := "min"
 		if point == "xs" {

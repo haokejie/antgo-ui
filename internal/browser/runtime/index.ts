@@ -103,6 +103,44 @@ export function destroy(tree: ParentNode): void {
   destroyKnown(active, regions, tree);
   if (tree instanceof ShadowRoot) releaseShadow(tree);
 }
+// Move the single SSR copy back to its normal template before collecting
+// component roots. Children mount only through their portal owner.
+function collectInitialOverlays(): void {
+  for (const stage of Array.from(
+    document.querySelectorAll<HTMLElement>("[data-antgo-initial-overlay]"),
+  ).reverse()) {
+    const owner = stage.previousElementSibling;
+    const kind = stage.dataset.antgoInitialKind;
+    if (
+      (kind !== "modal" && kind !== "drawer") ||
+      !(owner instanceof HTMLSpanElement) ||
+      owner.id !== stage.dataset.antgoInitialOverlay ||
+      owner.dataset.antgoComponent !== kind ||
+      owner.dataset.antgoRenderMode !== "server"
+    )
+      throw Error("antgo: invalid initial overlay owner");
+    const source = owner.querySelector<HTMLTemplateElement>(
+      `:scope > template[data-antgo-${kind}-template]`,
+    );
+    const panel = stage.lastElementChild;
+    if (
+      !source ||
+      source.content.children.length ||
+      !(panel instanceof HTMLDivElement) ||
+      panel.getAttribute(`data-antgo-${kind}-portal`) !== owner.id
+    )
+      throw Error("antgo: invalid initial overlay content");
+    const sheet = document.getElementById(stage.dataset.antgoInitialStyle ?? "");
+    if (
+      sheet instanceof HTMLStyleElement &&
+      sheet.dataset.antgoComponentStyle === `${owner.id}:preview`
+    )
+      sheet.remove();
+    source.content.append(panel);
+    stage.remove();
+  }
+}
+
 export async function boot(
   build: string,
   loaders: Record<string, Loader>,
@@ -122,7 +160,6 @@ export async function boot(
   const resources = new Resources(configuration);
   await resources.initial();
   const themes = new Themes(configuration, (run, scopes) => runtime.changeNative(run, scopes));
-  themes.validate(document);
   const models = new Models(configuration.models);
   const events = new Events(configuration, models, report, themes, (owners) =>
     runtime.checkpointNative(owners),
@@ -163,12 +200,33 @@ export async function boot(
   );
   const manager = new Regions(runtime, models, events, resources, themes);
   events.setCommit((...args) => manager.apply(...args));
-  const disconnectBindings = connectThemeBindings(themes, models, report);
   await runtime.load(configuration.resources);
-  await runtime.mount(document);
+  collectInitialOverlays();
+  const disconnectBindings = connectThemeBindings(themes, models, report);
+  try {
+    runtime.mountKnown(document);
+  } catch (error) {
+    disconnectBindings();
+    throw error;
+  }
   active = runtime;
   regions = manager;
-  const observer = new MutationObserver(() => runtime.cleanupRemoved());
+  const observer = new MutationObserver((records) => {
+    // Text and additions cannot orphan a component. Nodes moved between
+    // containers in this batch (including portals) are still connected.
+    for (const record of records)
+      for (const node of record.removedNodes) {
+        if (
+          node.isConnected ||
+          (node.nodeType !== Node.ELEMENT_NODE &&
+            !(themes.development && node.nodeType === Node.COMMENT_NODE))
+        )
+          continue;
+        manager.cleanupRemoved();
+        runtime.cleanupRemoved();
+        return;
+      }
+  });
   observer.observe(document.body, { childList: true, subtree: true });
   window.addEventListener("pagehide", (event) => {
     if (!event.persisted) {

@@ -94,7 +94,7 @@ func renderBody[K any](_ context.Context, _ Props[K], v view, state protocol.Sem
 	for _, s := range wire.Semantics {
 		r.keys = append(r.keys, s.Key)
 	}
-	if len(plan.All) != len(nodes) {
+	if v.Mode != "browser" && len(plan.All) != len(nodes) {
 		return nil, nil, nil, fmt.Errorf("tree: incomplete row plan")
 	}
 	visible := make(map[int]bool, len(plan.Rows))

@@ -605,17 +605,25 @@ test("Modal native DOM, nine semantic parts, Provider RTL and real footer Button
   await compare(page, oracle, ["modal-semantic"], "semantic-open");
   for (const side of [page, oracle]) {
     await side.locator("#modal-semantic-ok").click();
+    await hidden(side, "modal-semantic");
+    await expect(side.locator("#modal-semantic-trigger")).toBeFocused();
+  }
+  // antd 6.7.4 invokes both OnOk and the custom button handler. OnOk
+  // closes the controlled dialog in this fixture. Check its second opening.
+  await show(page, oracle, "modal-semantic");
+  for (const side of [page, oracle]) {
     await expect(panel(side, "modal-semantic")).toBeVisible();
     await expect(side.locator("#modal-semantic-frame")).toHaveCount(1);
     await expect(side.locator("#modal-semantic-note")).toHaveText("Review");
   }
-  await compare(page, oracle, ["modal-semantic"], "semantic-override");
+  await expect(oracle.locator("#modal-semantic-ok .ant-wave")).toHaveCount(0);
+  await compare(page, oracle, ["modal-semantic"], "semantic-reopen");
   for (const side of [page, oracle]) {
     await side.locator("#modal-semantic-cancel").click();
     await hidden(side, "modal-semantic");
   }
   await healthy(page, oracle, run);
-  expect(run.ledger.filter((e) => e.name === "modal-semantic/ok")).toHaveLength(0);
+  expect(run.ledger.filter((e) => e.name === "modal-semantic/ok")).toHaveLength(1);
   expect(run.ledger.filter((e) => e.name === "modal-semantic/ok-user")).toHaveLength(1);
 });
 test("Modal ForceRender, destroy, loading and Region keep the child draft and focus", {

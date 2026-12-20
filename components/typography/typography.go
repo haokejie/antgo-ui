@@ -13,7 +13,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/typographystyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
@@ -94,7 +93,7 @@ func makeComponent(kind string, raw BlockProps, level option.Value[float64], lin
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
@@ -291,8 +290,8 @@ func makeComponent(kind string, raw BlockProps, level option.Value[float64], lin
 			item["value"] = encodedContent.Nodes[index]
 		}
 
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		wire := map[string]any{"rootId": id, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "zeroRuntime": zero, "kind": kind, "tag": tag, "direction": string(direction), "type": string(p.Type), "disabled": p.Disabled, "decorations": []string{}, "children": childWire, "nodes": display, "semantics": states, "events": events, "warnings": warnings, "placement": "end"}
 		if text, ok := attrs["title"].(string); ok {
 			wire["title"] = text
@@ -325,7 +324,9 @@ func makeComponent(kind string, raw BlockProps, level option.Value[float64], lin
 			return err
 		}
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(typographystyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), typographystyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(typographystyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return typographystyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}

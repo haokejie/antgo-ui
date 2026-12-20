@@ -86,6 +86,21 @@ func evaluate(ctx context.Context, input any) (treeLayout, error) {
 	return out, err
 }
 func encodeData(ctx context.Context, input []json.RawMessage) ([]protocol.ComputedValue, error) {
+	// Key/Title-only trees have no user JSON to convert in the JS VM.
+	plain := true
+	for _, record := range input {
+		if string(record) != "{}" {
+			plain = false
+			break
+		}
+	}
+	if plain {
+		nodes := make([]protocol.ComputedValue, len(input))
+		for i := range nodes {
+			nodes[i] = protocol.ComputedValue{Kind: "object", Object: &protocol.ComputedObject{Fields: map[string]protocol.ComputedValue{}}}
+		}
+		return nodes, ctx.Err()
+	}
 	raw, err := json.Marshal(input)
 	if err != nil {
 		return nil, err

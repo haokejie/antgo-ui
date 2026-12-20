@@ -8,6 +8,7 @@ import (
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"html"
 	"io"
@@ -24,7 +25,7 @@ func TestPreparedSourcesAndDeclaredArraySnapshot(t *testing.T) {
 		_, err := io.WriteString(w, `<b>live mark</b>`)
 		return err
 	}))
-	component := New(Props[[]float64]{ID: "range", Range: true, AriaDescribedByForHandle: []string{"min-hint", "max-hint"}, DefaultValue: option.Some(values), Marks: []Mark{{Value: 20, Label: mark}}, Styles: semantic.Styles{"handle": {"left": ""}}})
+	component := New(Props[[]float64]{RenderMode: rendering.Server, ID: "range", Range: true, AriaDescribedByForHandle: []string{"min-hint", "max-hint"}, DefaultValue: option.Some(values), Marks: []Mark{{Value: 20, Label: mark}}, Styles: semantic.Styles{"handle": {"left": ""}}})
 	values[0] = 55
 	app, err := antgo.New(antgo.Options{})
 	if err != nil {

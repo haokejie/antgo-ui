@@ -1,6 +1,7 @@
 export type FocusControl = {
   focus: () => void;
   blur: () => void;
+  part?: (key: string) => HTMLElement | null;
 };
 
 type Registration = { control: FocusControl };
@@ -24,4 +25,24 @@ export function invokeFocusControl(root: HTMLElement, action: "focus" | "blur"):
   if (!registration) return false;
   registration.control[action]();
   return true;
+}
+
+// A logical control can own focusable children without public DOM IDs.
+// Keep identity on the child, and let the live owner resolve its current part.
+type Part = { owner: HTMLElement; key: string };
+const parts = new WeakMap<HTMLElement, Part>();
+
+export function identifyFocusPart(owner: HTMLElement, element: HTMLElement, key: string): void {
+  parts.set(element, { owner, key });
+}
+
+export function focusPart(element: HTMLElement): Part | undefined {
+  return parts.get(element);
+}
+
+export function resolveFocusPart(owner: HTMLElement, key: string): HTMLElement | null {
+  const element = controls.get(owner)?.control.part?.(key);
+  if (!element?.isConnected || element.matches(':disabled,[aria-disabled="true"]')) return null;
+  const part = parts.get(element);
+  return part?.owner === owner && part.key === key ? element : null;
 }

@@ -16,6 +16,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/theme"
 	"html"
 	"io"
@@ -57,7 +58,7 @@ func direct(t *testing.T, p Props, providers ...config.Props) (string, protocol.
 	return b.String(), c, e
 }
 func TestPanelAndRealHeaderShareExplicitSnapshot(t *testing.T) {
-	p := Props{ID: "calendar-initial", Value: day(t, 2024, 2, 29), Now: day(t, 2024, 2, 29), Locale: locale.ZhCN(), Fullscreen: option.Some(false), ShowWeek: true}
+	p := Props{RenderMode: rendering.Server, ID: "calendar-initial", Value: day(t, 2024, 2, 29), Now: day(t, 2024, 2, 29), Locale: locale.ZhCN(), Fullscreen: option.Some(false), ShowWeek: true}
 	body, c, e := direct(t, p, config.Props{Direction: config.RTL})
 	if e != nil {
 		t.Fatal(e)
@@ -198,7 +199,7 @@ func TestValidRangeIncludesBothCalendarDaysRegardlessOfTime(t *testing.T) {
 	}
 	for _, hour := range []int{0, 23} {
 		now := at(16, hour)
-		body, _, err := direct(t, Props{ID: "range", Now: now, Value: now, ValidRange: &[2]date.Value{at(10, 12), at(25, 12)}})
+		body, _, err := direct(t, Props{RenderMode: rendering.Server, ID: "range", Now: now, Value: now, ValidRange: &[2]date.Value{at(10, 12), at(25, 12)}})
 		if err != nil {
 			t.Fatal(err)
 		}

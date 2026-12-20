@@ -17,7 +17,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/menustyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"io"
 	"maps"
@@ -208,18 +207,20 @@ func New(props Props, children ...templ.Component) templ.Component {
 			}
 			states = append(states, other)
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := resolved.Hash
 		if primitive {
 			hash = ""
 		}
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		zero := resolved.ZeroRuntime
 		suppressStructural := override != nil && override.SuppressStructuralStyle
 		if !zero && !suppressStructural && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(menustyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), menustyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(menustyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return menustyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}

@@ -275,6 +275,7 @@ test("Table current visible Go cells, Title/Footer, real Renderer HTTP and Regio
     await pageTo(page, oracle, id, 2);
     await keysAre(page, oracle, id, ["c", "d"]);
     for (const side of [page, oracle]) {
+      await expect(root(side, id).locator(".ant-pagination-item-2 a")).toBeFocused();
       await expect(root(side, id).locator(".ant-table-title")).toHaveText("Visible: c, d");
       await expect(side.locator(`#${id}-note-c`)).toHaveValue("Gamma seed");
       await expect(side.locator(`#${id}-note-a`)).toHaveCount(0);

@@ -11,12 +11,10 @@ import (
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/listystyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/value"
 	"io"
@@ -185,7 +183,7 @@ func New[T any](props Props[T]) templ.Component {
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
@@ -360,8 +358,8 @@ func New[T any](props Props[T]) templ.Component {
 		if e != nil {
 			return e
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		wire := map[string]any{"items": items, "groups": groups, "grouped": p.Group != nil, "sticky": p.Sticky, "token": token, "semantics": []protocol.SemanticState{state}, "prefix": prefix, "rootPrefix": settings.PrefixCls, "iconPrefix": settings.IconPrefixCls, "hashClass": hash, "callerClass": defaults.Class, "rootClass": templ.Classes(p.RootClass, p.Class).String(), "rtl": v.RTL, "zeroRuntime": zero, "events": listeners}
 		if width, ok := p.ScrollWidth.Get(); ok {
 			wire["scrollWidth"] = width
@@ -410,7 +408,9 @@ func New[T any](props Props[T]) templ.Component {
 			return e
 		}
 		if !zero && render.FragmentID(ctx) == "" {
-			if e = scope.RegisterSharedStyle(listystyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), listystyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+			if e = scope.RequireSharedStyle(listystyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return listystyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); e != nil {
 				return e
 			}
 		}

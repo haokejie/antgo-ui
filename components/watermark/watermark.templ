@@ -1,5 +1,28 @@
 package watermark
 
+import "fmt"
+
 templ template(attrs templ.Attributes,body templ.Component) {
  <div {attrs...}>@body</div>
+}
+
+templ initialWatermark(v preview) {
+ <svg aria-hidden="true" data-antgo-watermark-preview width="100%" height="100%">
+  <defs>
+   <pattern id={v.pattern} patternUnits="userSpaceOnUse" x={fmt.Sprint(v.x)} y={fmt.Sprint(v.y)} width={fmt.Sprint(v.tileWidth*2)} height={fmt.Sprint(v.tileHeight*2)}>
+    for _, offset:=range []float64{0,1} {
+     <g transform={fmt.Sprintf("translate(%g %g) rotate(%g)",v.tileWidth*(offset+0.5),v.tileHeight*(offset+0.5),v.angle)}>
+      if v.image!="" {
+       <image href={v.image} x={fmt.Sprint(-v.width/2)} y={fmt.Sprint(-v.height/2)} width={fmt.Sprint(v.width)} height={fmt.Sprint(v.height)} />
+      } else {
+       for i,line:=range v.lines {
+        <text x="0" y={fmt.Sprint((float64(i)-float64(len(v.lines)-1)/2)*(v.size+3))} dominant-baseline="middle" text-anchor="middle" font-size={fmt.Sprint(v.size)} font-family={v.family} font-weight={v.weight} font-style={v.fontStyle} fill={v.fill}>{line.Text}</text>
+       }
+      }
+     </g>
+    }
+   </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill={"url(#"+v.pattern+")"}/>
+ </svg>
 }

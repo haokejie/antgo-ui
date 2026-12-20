@@ -151,12 +151,14 @@ func ApplicationFrom(ctx context.Context) (Application, error) {
 type Scope struct {
 	ID             string
 	resources      []string
+	interactive    bool
 	ids            map[string]struct{}
 	models         map[string]registeredModel
 	modelOrder     []string
 	modelRegions   map[string]map[string]bool
 	counter        int
 	styles         []componentStyle
+	sharedStyles   map[string]int
 	profiles       map[string][]byte
 	deferredStyles int
 	rootContent    map[string]templ.Component
@@ -310,10 +312,21 @@ func FromContext(ctx context.Context) (*Scope, error) {
 	return s, nil
 }
 func (s *Scope) Require(id string) {
+	s.interactive = true
+	s.RequireLayout(id)
+}
+
+// RequireLayout records a resource whose SSR output can stand alone if the
+// entire document is static. Mixed pages still hydrate every component.
+func (s *Scope) RequireLayout(id string) {
 	if !slices.Contains(s.resources, id) {
 		s.resources = append(s.resources, id)
 	}
 }
+func (s *Scope) StaticLayout() bool {
+	return !s.interactive && len(s.models) == 0 && len(s.resources) > 1
+}
+
 func (s *Scope) Resources() []string { return slices.Clone(s.resources) }
 func (s *Scope) ClaimID(id string) error {
 	if id == "" {
@@ -441,25 +454,36 @@ func (s *Scope) RegisterStyle(id, owner, css string) error {
 	if err := s.ClaimID(id); err != nil {
 		return err
 	}
+	if owner == "" {
+		if s.sharedStyles == nil {
+			s.sharedStyles = make(map[string]int)
+		}
+		s.sharedStyles[id] = len(s.styles)
+	}
 	s.styles = append(s.styles, componentStyle{id: id, owner: owner, css: css, deferred: s.deferredStyles > 0})
 	return nil
 }
 
 // RegisterSharedStyle collects one immutable structural hook per prefix.
 func (s *Scope) RegisterSharedStyle(id, css string) error {
-	for index, style := range s.styles {
-		if style.id == id && style.owner == "" {
-			if style.css != css {
-				return fmt.Errorf("antgo: shared style conflict")
-			}
-			if s.deferredStyles == 0 {
-				s.styles[index].deferred = false
-			}
-			return nil
-		}
+	if index, ok := s.sharedStyles[id]; ok && s.styles[index].css != css {
+		return fmt.Errorf("antgo: shared style conflict")
 	}
-	return s.RegisterStyle(id, "", css)
+	return s.RequireSharedStyle(id, func() string { return css })
 }
+
+// RequireSharedStyle expands a structural template once per render. The ID
+// includes every template argument. A visible use promotes a deferred sheet.
+func (s *Scope) RequireSharedStyle(id string, build func() string) error {
+	if index, ok := s.sharedStyles[id]; ok {
+		if !s.StylesDeferred() {
+			s.styles[index].deferred = false
+		}
+		return nil
+	}
+	return s.RegisterStyle(id, "", build())
+}
+
 func (s *Scope) StyleElements(nonce string) []byte {
 	var out strings.Builder
 	for _, style := range s.styles {

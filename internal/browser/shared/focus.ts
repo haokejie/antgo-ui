@@ -1,3 +1,4 @@
+import { focusPart, resolveFocusPart } from "./focus-control";
 import { findDOMID, focusedElement } from "./roots";
 // Logical component identity may retain value across a native slot replacement.
 export const focusKey = (owner: HTMLElement | null | undefined): string =>
@@ -6,6 +7,7 @@ export const focusKey = (owner: HTMLElement | null | undefined): string =>
 export type Focus = {
   element: HTMLElement;
   owner: HTMLElement | null;
+  part?: string;
   key: string;
   type: string;
   start: number | null;
@@ -26,7 +28,8 @@ export type FocusBookmark = Pick<
 export function captureFocus(): Focus | null {
   const element = focusedElement();
   if (!(element instanceof HTMLElement)) return null;
-  const owner = element.closest<HTMLElement>("[data-antgo-component]");
+  const part = element.id ? undefined : focusPart(element);
+  const owner = part?.owner ?? element.closest<HTMLElement>("[data-antgo-component]");
   let start: number | null = null;
   let end: number | null = null;
   let direction: Focus["direction"] = null;
@@ -40,6 +43,7 @@ export function captureFocus(): Focus | null {
   return {
     element,
     owner,
+    ...(part ? { part: part.key } : {}),
     key: focusKey(owner),
     type: owner?.dataset.antgoComponent ?? "",
     start,
@@ -142,19 +146,22 @@ function applyFocus(
 }
 
 export function restoreFocus(focus: Focus | null): void {
-  if (focus) {
-    const candidate = focus.element.isConnected ? focus.element : findDOMID(focus.element.id);
-    const owner = candidate?.closest<HTMLElement>("[data-antgo-component]");
-    if (
-      candidate &&
-      (candidate === focus.element ||
-        (focus.key &&
-          focusKey(owner) === focus.key &&
-          owner?.dataset.antgoComponent === focus.type))
-    ) {
-      applyFocus(candidate, focus);
-    }
+  if (!focus) return;
+  if (focus.element.isConnected) {
+    applyFocus(focus.element, focus);
+    return;
   }
+  if (!focus.key || !focus.type) return;
+  if (focus.part !== undefined && focus.owner) {
+    const owner = findDOMID(focus.owner.id);
+    if (!owner || focusKey(owner) !== focus.key || owner.dataset.antgoComponent !== focus.type)
+      return;
+    const next = resolveFocusPart(owner, focus.part);
+    if (next) applyFocus(next, focus);
+    return;
+  }
+  const bookmark = captureFocusBookmark(focus);
+  if (bookmark) restoreFocusBookmark(bookmark);
 }
 
 export function restoreFocusBookmark(bookmark: FocusBookmark): boolean {

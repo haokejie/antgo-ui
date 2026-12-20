@@ -14,16 +14,15 @@ import (
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/icons"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/cascaderstyles"
 	"github.com/haokejie/antgo-ui/internal/selectfamily"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
@@ -71,6 +70,7 @@ type initialView struct {
 	Nodes []sourceNode
 }
 type view struct {
+	Mode                                                       string
 	ID, Theme, CSSVar, Hash, Config, Prefix, Classes, StateKey string
 	Panel, Multiple, RTL, Rendered                             bool
 	Attrs, FieldRoot                                           templ.Attributes
@@ -99,7 +99,7 @@ func clone[K, T any](p props[K, T]) props[K, T] {
 func New[K any](p Props[K]) templ.Component              { return build(clone(p), false, false) }
 func Multiple[K any](p MultipleProps[K]) templ.Component { return build(clone(p), true, false) }
 func panel[K, T any](p panelProps[K, T]) props[K, T] {
-	return props[K, T]{ID: p.ID, Class: p.Class, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Key: p.Key, Attrs: p.Attrs, Options: p.Options, FieldNames: p.FieldNames, Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, ExpandIcon: p.ExpandIcon, LoadingIcon: p.LoadingIcon, NotFoundContent: p.NotFoundContent, CheckStrictly: p.CheckStrictly, ChangeOnSelect: p.ChangeOnSelect, ShowCheckedStrategy: p.ShowCheckedStrategy, ExpandTrigger: p.ExpandTrigger, OptionRender: p.OptionRender, LoadData: p.LoadData, OnChange: p.OnChange, Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles, ResolveSemantic: p.ResolveSemantic}
+	return props[K, T]{RenderMode: p.RenderMode, ID: p.ID, Class: p.Class, RootClass: p.RootClass, PrefixCls: p.PrefixCls, Key: p.Key, Attrs: p.Attrs, Options: p.Options, FieldNames: p.FieldNames, Value: p.Value, DefaultValue: p.DefaultValue, Bind: p.Bind, Disabled: p.Disabled, DisabledWhen: p.DisabledWhen, ExpandIcon: p.ExpandIcon, LoadingIcon: p.LoadingIcon, NotFoundContent: p.NotFoundContent, CheckStrictly: p.CheckStrictly, ChangeOnSelect: p.ChangeOnSelect, ShowCheckedStrategy: p.ShowCheckedStrategy, ExpandTrigger: p.ExpandTrigger, OptionRender: p.OptionRender, LoadData: p.LoadData, OnChange: p.OnChange, Style: p.Style, ClassNames: p.ClassNames, Styles: p.Styles, ResolveSemantic: p.ResolveSemantic}
 }
 func Panel[K any](p PanelProps[K]) templ.Component { return build(clone(panel(p)), false, true) }
 func MultiplePanel[K any](p MultiplePanelProps[K]) templ.Component {
@@ -189,7 +189,7 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
@@ -396,8 +396,8 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 				selectedSemantic = s
 			}
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zeroRuntime := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zeroRuntime := resolved.ZeroRuntime
 		wire := protocol.CascaderConfig{Panel: isPanel, Multiple: multiple, Options: options, FieldNames: fields, ValueCodec: valueCodec, Controlled: controlled, Binding: binding, Search: search, SearchControlled: searchSet, SearchBinding: searchBinding, OpenControlled: openSet, OpenBinding: openBinding, ShowCheckedStrategy: string(strategy), ChangeOnSelect: p.ChangeOnSelect, ExpandTrigger: string(expand), Disabled: disabled, DisabledWhen: condition, BaseRoot: inputID + "-root", SelectPrefix: selectPrefix, Prefix: prefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, RootClass: p.RootClass, CallerClass: strings.TrimSpace(defaults.Class + " " + p.Class), Rtl: settings.Direction == config.RTL, ZeroRuntime: zeroRuntime, Semantics: semantics, Sources: []protocol.CascaderSource{}}
 		if p.CheckStrictly {
 			wire.CheckStrictly = &p.CheckStrictly
@@ -467,12 +467,38 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 			enabled := true
 			wire.RenderRest = &enabled
 		}
-		var initial initialView
-		if e = run(ctx, "prepare", map[string]any{"config": wire}, &initial); e != nil {
-			return e
+		canProject := p.renderer == nil && p.OptionRender == nil && p.DisplayRender == nil && p.TagRender == nil && p.RenderMaxTagPlaceholder == nil && (searchProps == nil || searchProps.Render == nil)
+		for _, label := range labels {
+			if label.Kind() == "ref" || label.Kind() == "view" || label.Kind() == "builtin" {
+				canProject = false
+			}
 		}
-		wire.RenderState = initial.State
-		v := view{Rendered: p.renderer != nil && p.renderer.request != nil, ID: id, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Prefix: prefix, Panel: isPanel, Multiple: multiple, RTL: wire.Rtl, StateKey: render.StateKey(p.ID, p.Key), Attrs: maps.Clone(p.Attrs), FieldRoot: control.FieldRoot(ctx), ByKey: map[string]sourceView{}, Initial: initial, Semantic: selectedSemantic, Expand: p.ExpandIcon, Loading: p.LoadingIcon, Empty: p.NotFoundContent}
+		policy := render.BrowserIf(canProject)
+		if canProject && isPanel {
+			policy = render.CollectionMode(len(labels), false)
+		}
+		renderMode, e := render.ResolveMode(p.RenderMode, settings.RenderMode, policy)
+		if e != nil {
+			return fmt.Errorf("cascader: %w (Go labels and Renderer require Server)", e)
+		}
+		var initial initialView
+		if renderMode == rendering.Server {
+			if e = run(ctx, "prepare", map[string]any{"config": wire}, &initial); e != nil {
+				return e
+			}
+			wire.RenderState = initial.State
+		} else if !isPanel {
+			// BaseSelect needs its scalar input contract, never the full
+			// hierarchy. The owning Cascader supplies labels at mount.
+			trigger := wire
+			trigger.Options = []json.RawMessage{}
+			trigger.Value = nil
+			trigger.DefaultValue = nil
+			if e = run(ctx, "prepare", map[string]any{"config": trigger}, &initial); e != nil {
+				return e
+			}
+		}
+		v := view{Mode: string(renderMode), Rendered: p.renderer != nil && p.renderer.request != nil, ID: id, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Prefix: prefix, Panel: isPanel, Multiple: multiple, RTL: wire.Rtl, StateKey: render.StateKey(p.ID, p.Key), Attrs: maps.Clone(p.Attrs), FieldRoot: control.FieldRoot(ctx), ByKey: map[string]sourceView{}, Initial: initial, Semantic: selectedSemantic, Expand: p.ExpandIcon, Loading: p.LoadingIcon, Empty: p.NotFoundContent}
 		if e = prepareSources(ctx, p, &v, &wire, labels); e != nil {
 			return e
 		}
@@ -485,7 +511,9 @@ func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component
 			return e
 		}
 		if !zeroRuntime && render.FragmentID(ctx) == "" {
-			if e = scope.RegisterSharedStyle(cascaderstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), cascaderstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+			if e = scope.RequireSharedStyle(cascaderstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return cascaderstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); e != nil {
 				return e
 			}
 		}

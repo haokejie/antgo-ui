@@ -12,13 +12,12 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/internal/computed"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/icons"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/modalstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/value"
@@ -168,7 +167,7 @@ func methodSource(ctx context.Context, holder, source string, p MethodProps) (pr
 	if e != nil {
 		return empty, nil, e
 	}
-	resolved, e := config.Current(ctx)
+	resolved, e := configuration.CurrentStyle(ctx)
 	if e != nil {
 		return empty, nil, e
 	}
@@ -365,9 +364,11 @@ func methodSource(ctx context.Context, holder, source string, p MethodProps) (pr
 		}
 		return methodElement("div", templ.Attributes{"class": prefix + "-confirm-body-wrapper"}, render.Group(all...)).Render(ctx, w)
 	}))
-	hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-	if !resolved.Effective.ZeroRuntime.Or(false) && render.FragmentID(ctx) == "" {
-		if e = scope.RegisterSharedStyle(modalstyles.ConfirmIDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), modalstyles.ConfirmCSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+	hash := resolved.Hash
+	if !resolved.ZeroRuntime && render.FragmentID(ctx) == "" {
+		if e = scope.RequireSharedStyle(modalstyles.ConfirmIDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+			return modalstyles.ConfirmCSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+		}); e != nil {
 			return empty, nil, e
 		}
 	}

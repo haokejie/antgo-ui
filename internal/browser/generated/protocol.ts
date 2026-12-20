@@ -1,9 +1,9 @@
 // Code generated from internal/schema/protocol.json; DO NOT EDIT.
 import { validate } from '../shared/schema';
-export const VERSION = 153;
+export const VERSION = 155;
 export type JSONValue = null | boolean | number | string | JSONValue[] | { [key: string]: JSONValue };
 export const definitions = {
-  "version": 153,
+  "version": 155,
   "types": {
     "DelayedActions": {
       "delay": {
@@ -803,7 +803,12 @@ export const definitions = {
         "type": "ThemeDefinition"
       },
       "result": {
-        "type": "ThemeResolved"
+        "type": "ThemeResolved",
+        "optional": true
+      },
+      "resultFrom": {
+        "type": "string",
+        "optional": true
       }
     },
     "ThemeContext": {
@@ -925,6 +930,11 @@ export const definitions = {
       "binding": { "type": "Binding" }
     },
     "ConfigSpec": {
+      "renderMode": {
+        "type": "string",
+        "enum": ["auto", "browser", "server"],
+        "optional": true
+      },
       "dividerVariant": {
         "type": "string",
         "enum": ["solid", "dashed", "dotted"],
@@ -1313,6 +1323,11 @@ export const definitions = {
       }
     },
     "ConfigResolved": {
+      "renderMode": {
+        "type": "string",
+        "enum": ["auto", "browser", "server"],
+        "optional": true
+      },
       "dividerVariant": {
         "type": "string",
         "enum": ["solid", "dashed", "dotted"],
@@ -8769,6 +8784,10 @@ export const definitions = {
       }
     },
     "ListConfig": {
+      "textItems": {
+        "type": "[]string",
+        "optional": true
+      },
       "rootPrefix": {
         "type": "string"
       },
@@ -14909,6 +14928,7 @@ radio?: SemanticDefaults;
 rangePicker?: RangePickerDefaults;
 rate?: SemanticDefaults;
 renderEmpty?: (ConfigEmptyContent)[];
+renderMode?: "auto" | "browser" | "server";
 result?: SemanticDefaults;
 ribbon?: SemanticDefaults;
 segmented?: SemanticDefaults;
@@ -15010,6 +15030,7 @@ radio?: SemanticDefaults;
 rangePicker?: RangePickerDefaults;
 rate?: SemanticDefaults;
 renderEmpty?: (ConfigEmptyContent)[];
+renderMode?: "auto" | "browser" | "server";
 result?: SemanticDefaults;
 ribbon?: SemanticDefaults;
 segmented?: SemanticDefaults;
@@ -16319,6 +16340,7 @@ renderer?: ListRendererConfig;
 rendererResponse: boolean;
 rootPrefix: string;
 style: SemanticStyle;
+textItems?: (string)[];
 warnings: (DevWarning)[];
 zeroRuntime: boolean;
 };
@@ -18325,7 +18347,8 @@ export function parseThemeRuntime(value: unknown): ThemeRuntime { validate(defin
 export type ThemeScope = {
 bindings?: Record<string,ValueBinding>;
 definition: ThemeDefinition;
-result: ThemeResolved;
+result?: ThemeResolved;
+resultFrom?: string;
 };
 export function parseThemeScope(value: unknown): ThemeScope { validate(definitions.types, "ThemeScope", value); return value as ThemeScope; }
 export type ThemeSpec = {

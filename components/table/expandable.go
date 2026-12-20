@@ -78,6 +78,7 @@ type Expandable[T, K any] struct {
 	OnExpandedRowsChange event.Binding[ExpandedRowsChange[K]]
 }
 type expandableSource[T any] interface {
+	tableExpansionClone() any
 	tableExpandable(context.Context) (map[string]any, error)
 	tableExpanded(context.Context, T, int, int, bool) (content.Node, error)
 	tableExpandTitle() content.Node
@@ -85,6 +86,12 @@ type expandableSource[T any] interface {
 	tableCustomExpansion() bool
 	tableExpandedClass(T, int, int) string
 	tableExpandIcon(context.Context, ExpandIconInfo[T]) (content.Node, error)
+}
+
+func (e Expandable[T, K]) tableExpansionClone() any {
+	e.ExpandedRowKeys = cloneList(e.ExpandedRowKeys)
+	e.DefaultExpandedRowKeys = cloneList(e.DefaultExpandedRowKeys)
+	return e
 }
 
 func (e Expandable[T, K]) tableCustomExpansion() bool {

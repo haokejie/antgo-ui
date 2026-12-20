@@ -18,8 +18,8 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/colorpickerstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
 	"strconv"
@@ -118,19 +118,21 @@ func New(props Props) templ.Component {
 		if size != "" && size != config.Small && size != config.Middle && size != config.Large {
 			return fmt.Errorf("colorpicker: invalid size")
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		consumer, e := configuration.TokenConsumer(ctx, "ColorPicker")
 		if e != nil {
 			return e
 		}
 		scope.Require("colorpicker")
 		if !zero && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
-			if e = scope.RegisterSharedStyle(colorpickerstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), colorpickerstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+			if e = scope.RequireSharedStyle(colorpickerstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return colorpickerstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); e != nil {
 				return e
 			}
 		}
@@ -239,8 +241,15 @@ func New(props Props) templ.Component {
 				wire["renderContext"] = raw
 			}
 		}
+		simple := p.renderer == nil && p.TextRender == nil && p.PanelRender == nil && p.Presets == nil && p.RenderTrigger == nil && (len(mode) == 0 || len(mode) == 1 && mode[0] == "single")
+		renderMode, e := render.ResolveMode(p.RenderMode, settings.RenderMode, render.BrowserIf(simple))
+		if e != nil {
+			return fmt.Errorf("colorpicker: %w (custom Go content, presets and gradient modes require Server)", e)
+		}
 		var initial initialView
-		if e = run(ctx, "prepare", map[string]any{"config": wire, "disabled": disabled || initialOff}, &initial); e != nil {
+		if renderMode == rendering.Browser {
+			initial = browserControls(p, states, open, disabled || initialOff)
+		} else if e = run(ctx, "prepare", map[string]any{"config": wire, "disabled": disabled || initialOff}, &initial); e != nil {
 			return e
 		}
 		raw, e := json.Marshal(wire)
@@ -255,10 +264,12 @@ func New(props Props) templ.Component {
 			return e
 		}
 		state := initial.Semantic
-		v := view{ID: id, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Config: string(raw), StateKey: render.StateKey(stable, p.Key), State: state, States: states, UI: initial.UI, ShowText: p.ShowText || p.TextRender != nil, CustomText: p.TextRender != nil, RTL: settings.Direction == config.RTL, Consumer: consumer, Rendered: p.renderer != nil && p.renderer.request != nil, TriggerID: id, PopupID: id + "-popover", Field: control.FieldRoot(ctx), Attrs: p.Attrs, EmptyPreset: emptyPreset}
-		v.TriggerGradient, e = initial.UI.EncodedColor.IsGradient()
-		if e != nil {
-			return e
+		v := view{RenderMode: string(renderMode), ID: id, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Config: string(raw), StateKey: render.StateKey(stable, p.Key), State: state, States: states, UI: initial.UI, ShowText: p.ShowText || p.TextRender != nil, CustomText: p.TextRender != nil, RTL: settings.Direction == config.RTL, Consumer: consumer, Rendered: p.renderer != nil && p.renderer.request != nil, TriggerID: id, PopupID: id + "-popover", Field: control.FieldRoot(ctx), Attrs: p.Attrs, EmptyPreset: emptyPreset}
+		if renderMode == rendering.Server {
+			v.TriggerGradient, e = initial.UI.EncodedColor.IsGradient()
+			if e != nil {
+				return e
+			}
 		}
 		capture := func(name string, child templ.Component) (templ.Component, error) {
 			var b bytes.Buffer

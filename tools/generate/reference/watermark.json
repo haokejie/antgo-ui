@@ -34,6 +34,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 使用浏览器绘制。Server 为静态居中文字或指定宽高的图片输出 SVG 预览，挂载后由浏览器接管。",
     "Props.Bind": "将水印参数绑定到浏览器本地状态。每个参数可单独绑定，与对应的静态值互斥。",
     "Bindings.Content": "绑定单行水印文字。",
     "Bindings.Color": "绑定 ColorPicker 的颜色，使用其 RGB 值和透明度。",

@@ -14,14 +14,13 @@ import (
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/sliderstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
 	"sort"
@@ -382,9 +381,18 @@ func New[T any](props Props[T]) templ.Component {
 			}
 		}
 		initial := map[string]any{"id": id, "options": wire, "disabled": initialDisabled, "state": state}
-		plan, err := evaluate(ctx, initial)
+		canBuild := p.DotStyle == nil && p.ActiveDotStyle == nil && len(control.FieldRoot(ctx)) == 0
+		mode, err := render.ResolveMode(p.RenderMode, settings.RenderMode, render.BrowserIf(canBuild))
 		if err != nil {
-			return err
+			return fmt.Errorf("slider: %w (dot styles and Form field attributes require Server)", err)
+		}
+		initialOff, _ := initialDisabled.(bool)
+		plan := sliderLayout{Disabled: initialOff}
+		if mode == rendering.Server {
+			plan, err = evaluate(ctx, initial)
+			if err != nil {
+				return err
+			}
 		}
 		dotStyles := []map[string]any{}
 		for _, dot := range plan.Dots {
@@ -408,15 +416,17 @@ func New[T any](props Props[T]) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(id), id, plan.CSS); err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zeroRuntime := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zeroRuntime := resolved.ZeroRuntime
 		wire["hashClass"], wire["zeroRuntime"] = hash, zeroRuntime
 		if !zeroRuntime && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(sliderstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), sliderstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(sliderstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return sliderstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}
@@ -430,6 +440,7 @@ func New[T any](props Props[T]) templ.Component {
 		if attrs == nil {
 			attrs = templ.Attributes{}
 		}
+		attrs["data-antgo-render-mode"] = string(mode)
 		encoded, err := protocol.Marshal("SliderConfig", wire)
 		if err != nil {
 			return err

@@ -8,17 +8,15 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/internal/codec"
-	"github.com/haokejie/antgo-ui/internal/computed"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/treestyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/treefamily"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
 	"math"
@@ -105,7 +103,7 @@ func New[K any](props Props[K]) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
@@ -268,8 +266,8 @@ func New[K any](props Props[K]) templ.Component {
 				switcherKind = "false"
 			}
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		wire := protocol.TreeConfig{RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: resolved.Effective.ZeroRuntime.Or(false), Rtl: settings.Direction == config.RTL, Directory: p.directory, Nodes: nodeWire, Roots: roots, FieldNames: fields, KeyCodec: keyCodec, Sources: []protocol.TreeKeySource{expanded, selected, checked, loaded}, Disabled: disabled, Checkable: p.Checkable, CheckStrictly: p.CheckStrictly, Multiple: p.Multiple, Selectable: p.Selectable.Or(true), DefaultExpandAll: p.DefaultExpandAll, DefaultExpandParent: p.DefaultExpandParent.Or(true), AutoExpandParent: p.AutoExpandParent, ShowIcon: p.ShowIcon.Or(p.directory), BlockNode: p.BlockNode.Or(p.directory), ShowLine: showLine, LeafIcon: leafKind, IconKind: iconKind, SwitcherKind: switcherKind, CustomLoadingIcon: p.SwitcherLoadingIcon.Kind() == "view" || p.SwitcherLoadingIcon.Kind() == "ref", Draggable: draggable, DraggerIcon: draggerVisible, ExpandAction: action, Virtual: p.Virtual.Or(settings.Virtual.Or(true)), Focusable: p.Focusable.Or(true), TabIndex: float64(p.TabIndex.Or(0)), Motion: p.Motion.Or(true), Semantics: states, ListStyle: semanticstyles.OrderedStyle("list", defaults.Style, p.Style), Events: events, Warnings: []protocol.DevWarning{}, DisabledWhen: condition}
+		hash := resolved.Hash
+		wire := protocol.TreeConfig{RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: resolved.ZeroRuntime, Rtl: settings.Direction == config.RTL, Directory: p.directory, Nodes: nodeWire, Roots: roots, FieldNames: fields, KeyCodec: keyCodec, Sources: []protocol.TreeKeySource{expanded, selected, checked, loaded}, Disabled: disabled, Checkable: p.Checkable, CheckStrictly: p.CheckStrictly, Multiple: p.Multiple, Selectable: p.Selectable.Or(true), DefaultExpandAll: p.DefaultExpandAll, DefaultExpandParent: p.DefaultExpandParent.Or(true), AutoExpandParent: p.AutoExpandParent, ShowIcon: p.ShowIcon.Or(p.directory), BlockNode: p.BlockNode.Or(p.directory), ShowLine: showLine, LeafIcon: leafKind, IconKind: iconKind, SwitcherKind: switcherKind, CustomLoadingIcon: p.SwitcherLoadingIcon.Kind() == "view" || p.SwitcherLoadingIcon.Kind() == "ref", Draggable: draggable, DraggerIcon: draggerVisible, ExpandAction: action, Virtual: p.Virtual.Or(settings.Virtual.Or(true)), Focusable: p.Focusable.Or(true), TabIndex: float64(p.TabIndex.Or(0)), Motion: p.Motion.Or(true), Semantics: states, ListStyle: semanticstyles.OrderedStyle("list", defaults.Style, p.Style), Events: events, Warnings: []protocol.DevWarning{}, DisabledWhen: condition}
 		if p.BindHighlight.IsSet() {
 			raw, _, err := p.BindHighlight.Source(ctx)
 			if err != nil {
@@ -356,29 +354,48 @@ func New[K any](props Props[K]) templ.Component {
 			itemHeight = *wire.ItemHeight
 		}
 
-		plan, err := evaluate(ctx, map[string]any{"id": id, "config": wire, "itemHeight": itemHeight, "disabled": disabled || conditionDisabled})
-		if err != nil {
-			return err
-		}
-		for _, row := range plan.All {
-			var raw []byte
-			if keyCodec.Kind == "value" {
-				raw, err = json.Marshal(row.Key)
-			} else {
-				raw, err = computed.Plain(row.Key)
+		eligible := parent == nil && !draggable && !wire.CustomLoadingIcon && wire.LeafIcon != "custom" && wire.IconKind != "custom" && wire.SwitcherKind != "custom"
+		for i, node := range nodeWire {
+			if node.CustomTitle || node.CustomSwitcher || node.CustomIcon || len(nodes[i].Node.Attrs) > 0 {
+				eligible = false
 			}
+			for name := range node.Data.Object.Fields {
+				if strings.HasPrefix(name, "data-") || strings.HasPrefix(name, "aria-") {
+					eligible = false
+				}
+			}
+		}
+		policy := render.ServerOnly
+		if eligible {
+			policy = render.CollectionMode(len(nodes), wire.Virtual && wire.Height != nil)
+		}
+		mode, err := render.ResolveMode(p.RenderMode, settings.RenderMode, policy)
+		if err != nil {
+			return fmt.Errorf("tree: %w (custom Go slots, attributes, drag handles and parent controls require Server)", err)
+		}
+		var plan treeLayout
+		if mode == rendering.Browser {
+			if err = validateBrowserKeys(wire); err != nil {
+				return err
+			}
+		} else {
+			plan, err = evaluate(ctx, map[string]any{"id": id, "config": wire, "itemHeight": itemHeight, "disabled": disabled || conditionDisabled})
 			if err != nil {
 				return err
 			}
-			if err = codec.Validate(keyCodec, raw); err != nil {
-				return fmt.Errorf("tree: node key does not match K: %w", err)
+			for _, row := range plan.All {
+				if err = validateNodeKey(keyCodec, row.Key); err != nil {
+					return err
+				}
+			}
+			if err = scope.RegisterStyle(semanticstyles.ID(id), id, plan.CSS); err != nil {
+				return err
 			}
 		}
-		if err = scope.RegisterStyle(semanticstyles.ID(id), id, plan.CSS); err != nil {
-			return err
-		}
 		if !legacyParent && !wire.ZeroRuntime && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(treestyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), treestyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(treestyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return treestyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}
@@ -416,7 +433,7 @@ func New[K any](props Props[K]) templ.Component {
 		if disabled || conditionDisabled {
 			classes = append(classes, prefix+"-disabled")
 		}
-		v := view{Consumer: !legacyParent, ID: id, ListID: listID, Prefix: prefix, Theme: themeID, Hash: hash, CSSVar: settings.CSSVar.Key, Base: base, Class: join(classes...), StateKey: render.StateKey(listID, p.Key), Config: string(encoded), SemanticKey: state.Key, Attrs: attrs}
+		v := view{Mode: string(mode), Consumer: !legacyParent, ID: id, ListID: listID, Prefix: prefix, Theme: themeID, Hash: hash, CSSVar: settings.CSSVar.Key, Base: base, Class: join(classes...), StateKey: render.StateKey(listID, p.Key), Config: string(encoded), SemanticKey: state.Key, Attrs: attrs}
 		v.Body, v.Sources, v.Icons, err = renderBody(ctx, p, v, state, plan, nodes, wire)
 		if err != nil {
 			return err

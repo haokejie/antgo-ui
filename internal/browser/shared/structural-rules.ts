@@ -2,6 +2,12 @@ import { variable } from "../theme/namespace";
 import { quote } from "./semantic-styles";
 import { sha256 } from "./sha256";
 
+// Repeated instances share expansion during a synchronous mount. Keep one
+// variant per component and release the cache before the next task.
+const expanded = new Map<
+  string,
+  { key: string; rules: string; sheet: { id: string; css: string } }
+>();
 export function structuralRules(
   component: string,
   rules: string,
@@ -12,6 +18,9 @@ export function structuralRules(
   iconPrefix?: string,
   scopeID?: string,
 ): { id: string; css: string } {
+  const key = JSON.stringify([prefix, hash, variablePrefix, rootPrefix, iconPrefix, scopeID]);
+  const previous = expanded.get(component);
+  if (previous?.key === key && previous.rules === rules) return previous.sheet;
   let identity = `${prefix}\0${hash}\0${variablePrefix}`;
   if (rootPrefix !== undefined) identity += `\0${rootPrefix}`;
   if (iconPrefix !== undefined) {
@@ -61,5 +70,8 @@ export function structuralRules(
       return identifier(variable(variablePrefix, ""));
     },
   );
-  return { id, css };
+  const sheet = { id, css };
+  if (!expanded.size) queueMicrotask(() => expanded.clear());
+  expanded.set(component, { key, rules, sheet });
+  return sheet;
 }

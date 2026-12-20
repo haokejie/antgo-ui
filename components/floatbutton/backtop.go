@@ -9,12 +9,10 @@ import (
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/icons"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -91,11 +89,11 @@ func BackTop(props BackTopProps, _ ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := resolved.Hash
 		target, err := configuration.EncodeScrollTarget(p.Target)
 		if err != nil {
 			return err
@@ -106,7 +104,7 @@ func BackTop(props BackTopProps, _ ...templ.Component) templ.Component {
 		}
 		progressName := "--" + settings.PrefixCls + "-float-btn-progress"
 		_, hasProgress := p.Style[progressName]
-		wire := protocol.FloatBackTopConfig{Prefix: prefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: resolved.Effective.ZeroRuntime.Or(false), VisibilityHeight: p.VisibilityHeight.Or(400), Duration: p.Duration.Or(450), Target: target, ShowProgress: p.ShowProgress, OwnProgress: !hasProgress, ButtonID: buttonID, OnClick: click}
+		wire := protocol.FloatBackTopConfig{Prefix: prefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: resolved.ZeroRuntime, VisibilityHeight: p.VisibilityHeight.Or(400), Duration: p.Duration.Or(450), Target: target, ShowProgress: p.ShowProgress, OwnProgress: !hasProgress, ButtonID: buttonID, OnClick: click}
 		encoded, err := protocol.Marshal("FloatBackTopConfig", wire)
 		if err != nil {
 			return err

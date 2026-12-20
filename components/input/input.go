@@ -291,10 +291,10 @@ func renderInput(props Props) templ.Component {
 		}
 		scope.Require("input")
 		if textArea == nil {
-			if err = scope.RegisterSharedStyle(inputstyles.ID(prefix), inputstyles.CSS(prefix)); err != nil {
+			if err = scope.RequireSharedStyle(inputstyles.ID(prefix), func() string { return inputstyles.CSS(prefix) }); err != nil {
 				return err
 			}
-		} else if err = scope.RegisterSharedStyle(inputstyles.TextAreaID(prefix), inputstyles.TextAreaCSS(prefix)); err != nil {
+		} else if err = scope.RequireSharedStyle(inputstyles.TextAreaID(prefix), func() string { return inputstyles.TextAreaCSS(prefix) }); err != nil {
 			return err
 		}
 		attrs := templ.Attributes{}

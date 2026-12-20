@@ -6,10 +6,9 @@ import (
 	"embed"
 	"encoding/json"
 	"github.com/haokejie/antgo-ui/config"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/structuralstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"io"
 
 	"github.com/a-h/templ"
@@ -44,12 +43,12 @@ func Prepare(ctx context.Context, scope *render.Scope, component, prefix, variab
 
 // PrepareDeferred lets a component register its hook after rendering its children.
 func PrepareDeferred(ctx context.Context, scope *render.Scope, component, prefix, variables string) (string, func() error, error) {
-	theme, err := config.Current(ctx)
+	style, err := configuration.CurrentStyle(ctx)
 	if err != nil {
 		return "", nil, err
 	}
-	hash := themestyle.HashClass(variables, theme.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-	if theme.Effective.ZeroRuntime.Or(false) || render.FragmentID(ctx) != "" || scope.StylesDeferred() {
+	hash := style.Hash
+	if style.ZeroRuntime || render.FragmentID(ctx) != "" || scope.StylesDeferred() {
 		return hash, func() error { return nil }, nil
 	}
 	return hash, func() error { return register(scope, component, prefix, hash, variables) }, nil
@@ -57,7 +56,7 @@ func PrepareDeferred(ctx context.Context, scope *render.Scope, component, prefix
 
 func register(scope *render.Scope, component, prefix, hash, variables string) error {
 	id := structuralstyles.ID(component, prefix, hash, variables)
-	return scope.RegisterSharedStyle(id, structuralstyles.CSS(rules[component], prefix, hash, variables))
+	return scope.RequireSharedStyle(id, func() string { return structuralstyles.CSS(rules[component], prefix, hash, variables) })
 }
 
 // Styles loads the default compiled stylesheet or pre-registers fixed custom prefixes.

@@ -27,7 +27,7 @@ var tokens = func() map[string]map[string]string {
 // any caller-provided prefix. Hover and contrast queries stay in the base sheet.
 var blocks = regexp.MustCompile("@media [^{}]*-width: *([0-9]+)px\\)\\{(?:[^{}]+\\{[^{}]*\\})+\\}")
 
-type RegisterStyle func(id, css string) error
+type RegisterStyle func(id string, build func() string) error
 
 func Register(register RegisterStyle, component, source, prelude, prefix, hash, variables, root, icon, scope string, token map[string]any) error {
 	names := tokens[component]
@@ -51,8 +51,12 @@ func Register(register RegisterStyle, component, source, prelude, prefix, hash, 
 	}
 	base.WriteString(source[last:])
 	id := structuralstyles.IDWithIcon(component, prefix, hash, variables, root, icon)
-	if err := register(id, prelude+structuralstyles.CSSWithIcon(base.String(), prefix, hash, variables, root, icon)); err != nil {
+	if err := register(id, func() string {
+		return prelude + structuralstyles.CSSWithIcon(base.String(), prefix, hash, variables, root, icon)
+	}); err != nil {
 		return err
 	}
-	return register(structuralstyles.MediaID(component, prefix, hash, variables, root, icon, scope), structuralstyles.MediaCSS(media.String(), prefix, hash, variables, root, icon, scope))
+	return register(structuralstyles.MediaID(component, prefix, hash, variables, root, icon, scope), func() string {
+		return structuralstyles.MediaCSS(media.String(), prefix, hash, variables, root, icon, scope)
+	})
 }

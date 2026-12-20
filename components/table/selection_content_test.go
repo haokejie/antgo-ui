@@ -333,12 +333,12 @@ func TestSelectionContentTypedCloneRendererAndSelectedKeyReplay(t *testing.T) {
 			if err := json.Unmarshal(advancedComputedJSON(t, json.RawMessage(test.frame)), &request.RenderContext); err != nil {
 				t.Fatal(err)
 			}
-			source := *r.source
-			source.request = &request
-			current := clone(r.props)
-			current.renderer = &source
+			source, err := r.source.withRequest(request)
+			if err != nil {
+				t.Fatal(err)
+			}
 			checked = map[string]bool{}
-			body, _, err := renderSummaryTable(t, New(current))
+			body, _, err := renderSummaryTable(t, r.table.component(source))
 			if test.invalid {
 				if err == nil {
 					t.Fatal("invalid selectedKeys replay accepted")

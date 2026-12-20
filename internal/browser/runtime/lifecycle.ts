@@ -167,13 +167,30 @@ export class Runtime {
     if (!id) throw new Error("antgo: missing component identity");
     return id;
   }
+  private readonly loading = new Map<string, Promise<ClientModule>>();
   async load(ids: string[]): Promise<void> {
-    for (const id of ids) {
-      if (this.statics.has(id) || this.modules.has(id)) continue;
-      const loader = this.loaders[id];
-      if (!loader) throw new Error(`antgo: unknown component resource ${id}`);
-      this.modules.set(id, await loader());
-    }
+    const missing = [...new Set(ids)].filter(
+      (id) => !this.statics.has(id) && !this.modules.has(id),
+    );
+    for (const id of missing)
+      if (!Object.hasOwn(this.loaders, id))
+        throw new Error(`antgo: unknown component resource ${id}`);
+    await Promise.all(
+      missing.map(async (id) => {
+        let pending = this.loading.get(id);
+        if (!pending) {
+          const load = this.loaders[id];
+          if (!load) throw new Error(`antgo: missing component loader ${id}`);
+          pending = load();
+          this.loading.set(id, pending);
+        }
+        try {
+          this.modules.set(id, await pending);
+        } finally {
+          if (this.loading.get(id) === pending) this.loading.delete(id);
+        }
+      }),
+    );
   }
   nodes(tree: ParentNode): HTMLElement[] {
     const nodes = queryLogical<HTMLElement>(tree, "[data-antgo-component]");

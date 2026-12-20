@@ -2,9 +2,11 @@
 
 `New(Props, ...children)` 渲染受控普通 Modal。`Open` 与 `Bind` 互斥，没有 `DefaultOpen`。OK、Cancel、close、mask 和 Escape 只发送回调，不隐式写入 Bind；调用者用自己的事件动作关闭模型，允许先校验或等待服务端。
 
+`RenderMode` 省略时继承，Auto 优先由浏览器挂载弹层。Server 在完整页面中为初始打开的弹窗输出可见面板。弹窗挂载后由浏览器接管定位、焦点和动画。
+
 `Title`、`Body`、`Footer` 等接收 Go `content.Node`；children 追加到 Body 后。Footer 省略时使用真实 Cancel/OK Button；`content.Null()` 隐藏整个 footer，false 和 0 保留原生 footer 容器。`FooterRender` 可惰性采用一次 `Origin`，或调用无参数的 `OkBtn()` / `CancelBtn()` 声明真实 Button。`ModalRender` 的 `Origin` 是真实 container；未采用时不执行其标题、正文和页脚业务内容。
 
-`OkButtonProps.OnClick` 覆盖内建 `OnOk`。Cancel 始终先调用 Modal 的 `OnCancel`，再调用 `CancelButtonProps.OnClick`。`ConfirmLoading` 阻断内建 Cancel，但不阻断用户 CancelButton 的 callback。OK 的 loading 交由真实 Button 控制；用 `OkButtonLoading: &button.LoadingConfig{Active:false}` 保留显式 false 覆盖。
+确定按钮先调用 Modal 的 `OnOk`，再调用 `OkButtonProps.OnClick`。Cancel 始终先调用 Modal 的 `OnCancel`，再调用 `CancelButtonProps.OnClick`。`ConfirmLoading` 阻断内建 Cancel，但不阻断用户 CancelButton 的 callback。OK 的 loading 交由真实 Button 控制；用 `OkButtonLoading: &button.LoadingConfig{Active:false}` 保留显式 false 覆盖。
 
 Width 默认 520，支持数字、CSS 字符串，以及 xs/sm/md/lg/xl/xxl/xxxl 的 map；响应宽度使用原生 CSS 变量接力。MousePosition 省略时使用原生最近 100ms 的 document capture click；显式 `{0,0}` 不设动画原点。GetContainer 支持 false、selector 或 container.Ref；false 在 source 相邻位置渲染，其他形式使用真实 portal。
 

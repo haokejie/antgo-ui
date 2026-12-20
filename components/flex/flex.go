@@ -239,7 +239,11 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if component == nil {
 			component = element.HTML("div")
 		}
-		scope.Require("flex")
+		if len(listeners) == 0 && !p.AutoFocus {
+			scope.RequireLayout("flex")
+		} else {
+			scope.Require("flex")
+		}
 		root := component(attrs, render.Group(content...))
 		if root == nil {
 			return fmt.Errorf("flex: custom component must return a native root")

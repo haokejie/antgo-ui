@@ -9,13 +9,11 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/segmentedstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
 	"maps"
@@ -212,14 +210,14 @@ func New[T any](props Props[T]) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(id), id, css); err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(segmentedstyles.ID(prefix, hash, settings.CSSVar.Prefix), segmentedstyles.CSS(prefix, hash, settings.CSSVar.Prefix)); err != nil {
+			if err = scope.RequireSharedStyle(segmentedstyles.ID(prefix, hash, settings.CSSVar.Prefix), func() string { return segmentedstyles.CSS(prefix, hash, settings.CSSVar.Prefix) }); err != nil {
 				return err
 			}
 		}

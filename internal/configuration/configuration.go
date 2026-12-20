@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"github.com/haokejie/antgo-ui/content"
 	"html"
+	"maps"
+	"slices"
 
 	"github.com/haokejie/antgo-ui/internal/anchorcontext"
 	"github.com/haokejie/antgo-ui/internal/appcontext"
@@ -54,13 +56,19 @@ type record struct {
 	fragment  string
 	created   bool
 }
+type resolution struct {
+	value theme.Resolved
+	wire  *protocol.ThemeResolved
+}
+
 type Manager struct {
 	registry *theme.Registry
 	records  map[string]record
 	order    []string
 	regions  map[string]string
 	layouts  map[string]protocol.LayoutContext
-	memo     map[string]theme.Resolved
+	memo     map[string]resolution
+	results  map[string]*protocol.ThemeResolved
 }
 
 func From(ctx context.Context) (*Manager, error) {
@@ -71,7 +79,7 @@ func From(ctx context.Context) (*Manager, error) {
 	return value, nil
 }
 func Initialize(ctx context.Context, config theme.Config, settings protocol.ConfigSpec, explicit ...bool) (context.Context, *Manager, error) {
-	m := &Manager{registry: registryFrom(ctx), records: map[string]record{}, regions: map[string]string{}, memo: map[string]theme.Resolved{}}
+	m := &Manager{registry: registryFrom(ctx), records: map[string]record{}, regions: map[string]string{}, memo: map[string]resolution{}}
 	ctx = context.WithValue(ctx, managerKey{}, m)
 	if err := m.add(ctx, RootScope, "", "", config, settings, "", true, len(explicit) > 0 && explicit[0]); err != nil {
 		return ctx, nil, err
@@ -592,36 +600,47 @@ func (m *Manager) add(ctx context.Context, id, parent, owner string, config them
 		}
 	}
 	memoKey := string(parentData) + "\x00" + string(data)
-	result, ok := m.memo[memoKey]
+	cached, ok := m.memo[memoKey]
 	if !ok {
-		result, err = m.registry.Resolve(config, previous)
+		result, err := m.registry.Resolve(config, previous)
 		if err != nil {
 			return err
 		}
-		m.memo[memoKey] = result
+		if err = themecss.Validate(id, id == RootScope, result.Token, func(name string) map[string]any { return result.Components[name] }, namespace); err != nil {
+			return err
+		}
+		wireResult := result
+		if !devwarning.Enabled(ctx) {
+			wireResult.TokenWarnings = nil
+		}
+		raw, err := json.Marshal(wireResult)
+		if err != nil {
+			return err
+		}
+		// A page can reach the same complete result through different providers.
+		// Compare the actual output, including custom Go algorithms and warnings.
+		resolved := m.results[string(raw)]
+		if resolved == nil {
+			decoded, err := protocol.Decode[protocol.ThemeResolved]("ThemeResolved", raw)
+			if err != nil {
+				return err
+			}
+			resolved = &decoded
+			if m.results == nil {
+				m.results = make(map[string]*protocol.ThemeResolved)
+			}
+			m.results[string(raw)] = resolved
+		}
+		cached = resolution{value: result, wire: resolved}
+		m.memo[memoKey] = cached
 	}
+	result, resolved := cached.value, cached.wire
 	inherit, explicitInherit := config.Inherit.Get()
 	live := m.records[parent].live && (!explicitInherit || inherit)
 	if live {
 		if err := validateLiveAlgorithms(result.Effective); err != nil {
 			return err
 		}
-	}
-	err = themecss.Validate(id, id == RootScope, result.Token, func(name string) map[string]any { return result.Components[name] }, namespace)
-	if err != nil {
-		return err
-	}
-	wireResult := result
-	if !devwarning.Enabled(ctx) {
-		wireResult.TokenWarnings = nil
-	}
-	raw, err := json.Marshal(wireResult)
-	if err != nil {
-		return err
-	}
-	resolved, err := protocol.Decode[protocol.ThemeResolved]("ThemeResolved", raw)
-	if err != nil {
-		return err
 	}
 	scope, err := render.FromContext(ctx)
 	if err != nil {
@@ -651,8 +670,17 @@ func (m *Manager) Register(ctx context.Context, id string, config theme.Config, 
 }
 func (m *Manager) All() []protocol.ThemeScope {
 	result := make([]protocol.ThemeScope, 0, len(m.order))
+	// References are page-local. Event fragments always carry full results.
+	first := make(map[*protocol.ThemeResolved]string)
 	for _, id := range m.order {
-		result = append(result, m.records[id].wire)
+		scope := m.records[id].wire
+		if from, ok := first[scope.Result]; ok {
+			scope.ResultFrom = &from
+			scope.Result = nil
+		} else {
+			first[scope.Result] = id
+		}
+		result = append(result, scope)
 	}
 	return result
 }
@@ -688,26 +716,77 @@ func (m *Manager) Styles(nonce string, resources []string) ([]byte, error) {
 	}
 	return out.Bytes(), nil
 }
-func Current(ctx context.Context) (theme.Resolved, error) {
+
+func currentRecord(ctx context.Context) (record, error) {
 	m, err := From(ctx)
 	if err != nil {
-		return theme.Resolved{}, err
+		return record{}, err
 	}
 	id, err := render.ThemeID(ctx)
 	if err != nil {
-		return theme.Resolved{}, err
+		return record{}, err
 	}
-	record, ok := m.records[id]
+	r, ok := m.records[id]
 	if !ok {
-		return theme.Resolved{}, fmt.Errorf("config: unknown scope %s", id)
+		return record{}, fmt.Errorf("config: unknown scope %s", id)
 	}
-	data, err := json.Marshal(record.result)
+	return r, nil
+}
+
+// Style is a read-only view for internal renderers. Its token maps belong to
+// the request. Never mutate them or pass them to application callbacks.
+type Style struct {
+	Hash        string
+	ZeroRuntime bool
+	Token       theme.Token
+	Components  map[string]theme.Token
+}
+
+func CurrentStyle(ctx context.Context) (Style, error) {
+	r, err := currentRecord(ctx)
+	if err != nil {
+		return Style{}, err
+	}
+	effective := r.result.Effective
+	return Style{
+		Hash:        themestyle.HashClass(r.namespace.Prefix, effective.Hashed.Or(true), devwarning.Enabled(ctx)),
+		ZeroRuntime: effective.ZeroRuntime.Or(false),
+		Token:       r.result.Token,
+		Components:  r.result.Components,
+	}, nil
+}
+
+func Current(ctx context.Context) (theme.Resolved, error) {
+	record, err := currentRecord(ctx)
 	if err != nil {
 		return theme.Resolved{}, err
 	}
-	var result theme.Resolved
-	err = json.Unmarshal(data, &result)
-	return result, err
+	// Tokens contain validated scalar values. Copy only the mutable containers,
+	// keeping caller-owned snapshots independent of the request's theme graph.
+	result := record.result
+	result.Token = maps.Clone(result.Token)
+	result.Components = maps.Clone(result.Components)
+	for name, token := range result.Components {
+		result.Components[name] = maps.Clone(token)
+	}
+	result.TokenWarnings = maps.Clone(result.TokenWarnings)
+	for name, warnings := range result.TokenWarnings {
+		result.TokenWarnings[name] = slices.Clone(warnings)
+	}
+	effective := &result.Effective
+	effective.Token = maps.Clone(effective.Token)
+	effective.Algorithm = slices.Clone(effective.Algorithm)
+	effective.Components = maps.Clone(effective.Components)
+	for name, component := range effective.Components {
+		component.Token = maps.Clone(component.Token)
+		component.Algorithms = slices.Clone(component.Algorithms)
+		effective.Components[name] = component
+	}
+	if effective.CSSVar != nil {
+		css := *effective.CSSVar
+		effective.CSSVar = &css
+	}
+	return result, nil
 }
 
 // DeclaredSize preserves the absent ConfigProvider size. Components whose
@@ -796,7 +875,7 @@ func Restore(ctx context.Context, envelope protocol.Envelope) (context.Context, 
 	if contextData.Registry != registry.Stamp() {
 		return ctx, fmt.Errorf("config: theme registry mismatch")
 	}
-	m := &Manager{registry: registry, records: map[string]record{}, regions: contextData.Regions, layouts: layouts, memo: map[string]theme.Resolved{}}
+	m := &Manager{registry: registry, records: map[string]record{}, regions: contextData.Regions, layouts: layouts, memo: map[string]resolution{}}
 	ctx = context.WithValue(ctx, managerKey{}, m)
 	visiting := map[string]bool{}
 	var visit func(string, int) error
@@ -1029,17 +1108,6 @@ func FragmentThemes(ctx context.Context, id string) ([]protocol.ThemeScope, erro
 }
 
 func CurrentNamespace(ctx context.Context) (themestyle.Namespace, error) {
-	m, err := From(ctx)
-	if err != nil {
-		return themestyle.Namespace{}, err
-	}
-	id, err := render.ThemeID(ctx)
-	if err != nil {
-		return themestyle.Namespace{}, err
-	}
-	record, ok := m.records[id]
-	if !ok {
-		return themestyle.Namespace{}, fmt.Errorf("config: unknown namespace scope %s", id)
-	}
-	return record.namespace, nil
+	r, err := currentRecord(ctx)
+	return r.namespace, err
 }

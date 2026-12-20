@@ -19,8 +19,8 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/drawerstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"io"
 	"math"
 	"slices"
@@ -30,6 +30,9 @@ import (
 )
 
 type view struct {
+	InitialStyle                                                                                     string
+	RenderMode                                                                                       string
+	Preview, Mask                                                                                    bool
 	ID, Prefix, Theme, CSSVar, Hash, Config, StateKey, Base, SectionBase, Class, TitleID, CloseLabel string
 	Consumer, Header, HasTitle, HasExtra, HasFooter, Closable, CloseDisabled                         bool
 	ClosePlacement                                                                                   string
@@ -125,14 +128,16 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(drawerstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), drawerstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(drawerstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return drawerstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}
@@ -236,7 +241,35 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if settings.Direction == config.RTL {
 			base += " " + prefix + "-rtl"
 		}
-		v := view{ID: id, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Config: string(encoded), StateKey: render.StateKey(stable, p.Key), Base: strings.TrimSpace(base), SectionBase: strings.TrimSpace(prefix + "-section " + defaults.Class + " " + p.Class), Class: strings.TrimSpace(p.RootClass + " " + states[0].ClassNames["root"]), Consumer: consumer, HasTitle: p.Title.Renderable(), HasExtra: p.Extra.Renderable(), HasFooter: p.Footer.Renderable(), Header: p.Title.Renderable() || p.Extra.Renderable() || close.enabled, Closable: close.enabled, CloseDisabled: close.disabled, ClosePlacement: close.placement, State: states[0], Attrs: templ.Attributes{}, DataAttrs: templ.Attributes{}, CloseAttrs: close.attrs, CloseLabel: "Close"}
+		mode, err := render.ResolveMode(p.RenderMode, settings.RenderMode, render.PreferBrowser)
+		if err != nil {
+			return fmt.Errorf("drawer: %w", err)
+		}
+		preview := mode == rendering.Server && open && render.FragmentID(ctx) == "" && !scope.StylesDeferred()
+		v := view{RenderMode: string(mode), Preview: preview, Mask: mask, ID: id, Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Config: string(encoded), StateKey: render.StateKey(stable, p.Key), Base: strings.TrimSpace(base), SectionBase: strings.TrimSpace(prefix + "-section " + defaults.Class + " " + p.Class), Class: strings.TrimSpace(p.RootClass + " " + states[0].ClassNames["root"]), Consumer: consumer, HasTitle: p.Title.Renderable(), HasExtra: p.Extra.Renderable(), HasFooter: p.Footer.Renderable(), Header: p.Title.Renderable() || p.Extra.Renderable() || close.enabled, Closable: close.enabled, CloseDisabled: close.disabled, ClosePlacement: close.placement, State: states[0], Attrs: templ.Attributes{}, DataAttrs: templ.Attributes{}, CloseAttrs: close.attrs, CloseLabel: "Close"}
+		if preview {
+			v.State = states[1]
+			v.InitialStyle = semanticstyles.ID(id) + "-preview"
+			side := p.Placement == Left || p.Placement == Right
+			property, legacy := "height", wire.Height
+			if side {
+				property, legacy = "width", wire.Width
+			}
+			size := wire.Size
+			if size.Kind == "undefined" || size.Kind == "null" {
+				size = legacy
+			}
+			if size.Kind == "undefined" || size.Kind == "null" {
+				size = wire.DefaultSize
+			}
+			css, err := semanticstyles.PreviewDimension(id, "drawer-wrapper", property, size)
+			if err != nil {
+				return err
+			}
+			if err = scope.RegisterStyle(v.InitialStyle, id+":preview", css); err != nil {
+				return err
+			}
+		}
 		closeLabel, err := settings.Locale.Text("global", "close")
 		if err != nil {
 			return err
@@ -285,7 +318,10 @@ func New(props Props, children ...templ.Component) templ.Component {
 			panel = contents.Render(node, nil)
 		}
 		var source bytes.Buffer
-		done := scope.DeferStyles()
+		done := func() {}
+		if !preview {
+			done = scope.DeferStyles()
+		}
 		err = panel.Render(context.WithValue(inner, roleKey{}, contentContext{Owner: id, Role: "panel"}), &source)
 		done()
 		if err != nil {

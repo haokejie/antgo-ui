@@ -95,7 +95,6 @@ export const validate = (root: HTMLElement, context: ComponentContext) => {
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
     const { c, prefix, source } = read(root, context),
-      html = source.innerHTML,
       mouse = observeMousePosition(root.ownerDocument);
     let portal: HTMLElement | undefined,
       holder: HTMLDivElement | undefined,
@@ -434,16 +433,15 @@ export const mount: Mount = (root, context) =>
     }
     function create() {
       if (portal) return;
-      const template = document.createElement("template");
-      template.innerHTML = html;
-      const nodes = [...template.content.children];
+      const content = document.importNode(source.content, true);
+      const nodes = [...content.children];
       if (
         nodes.length !== 1 ||
         !(nodes[0] instanceof HTMLDivElement) ||
         nodes[0].dataset.antgoModalPortal !== root.id
       )
         throw Error("modal: invalid portal declaration");
-      for (const id of validatePreparedContent(template.content).keys())
+      for (const id of validatePreparedContent(content).keys())
         if (findDOMID(id)) throw Error(`modal: duplicate prepared ID ${id}`);
       portal = nodes[0];
       attach();

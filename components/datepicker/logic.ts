@@ -569,6 +569,7 @@ export function panel(c: DatePickerConfig, state: AnyState, specification = spec
   return p;
 }
 export function prepare(arg: {
+  browser?: boolean;
   id: string;
   prefix: string;
   cssVar: string;
@@ -596,7 +597,15 @@ export function prepare(arg: {
       emptyOverflow(),
     );
   return {
-    panel: panel(c, state, sp),
+    panel: arg.browser
+      ? {
+          type: state.mode,
+          className: `${arg.prefix}-${state.mode}-panel`,
+          rows: [],
+          headers: [],
+          header: { actions: [], views: [] },
+        }
+      : panel(c, state, sp),
     timePanel: timePanel(c, state, sp),
     text: "multiple" in ui && ui.multiple ? ui.inputValue : state.text,
     classes: rootClasses(arg.prefix, c, state, s, arg.cssVar),

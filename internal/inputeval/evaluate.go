@@ -24,6 +24,10 @@ var compiled = sync.OnceValues(func() (*goja.Program, error) {
 })
 
 func Evaluate(ctx context.Context, config protocol.InputCount, show bool, value string, maxLength *int) (View, error) {
+	// The default counter has neither visible output nor a limit to check.
+	if !show && maxLength == nil && config == (protocol.InputCount{}) {
+		return View{}, ctx.Err()
+	}
 	result, vm, err := run(ctx, "countSSR", struct {
 		Count protocol.InputCount `json:"count"`
 		Show  bool                `json:"showCount"`

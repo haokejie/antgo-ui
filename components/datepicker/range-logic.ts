@@ -221,6 +221,7 @@ export function rangeTimePanel(c: DatePickerConfig, state: RangeState, sp = rang
   return buildTimePanel(rangeTimeInput(state, sp));
 }
 export function prepareRange(arg: {
+  browser?: boolean;
   id: string;
   prefix: string;
   cssVar: string;
@@ -230,7 +231,16 @@ export function prepareRange(arg: {
     sp = rangeSpec(c),
     state = initialRange(sp),
     ui = rangePresentation(state, sp),
-    panels = rangePanels(c, state, sp),
+    panels = arg.browser
+      ? rangePanelInputs(state, sp).map(({ side, input }) => ({
+          side,
+          type: input.mode,
+          className: `${arg.prefix}-${input.mode}-panel`,
+          rows: [],
+          headers: [],
+          header: { actions: [], views: [] },
+        }))
+      : rangePanels(c, state, sp),
     mode = state.mode[state.activeIndex],
     s = semantic(c, mode);
   if (c.picker !== "time" && !panels.length)

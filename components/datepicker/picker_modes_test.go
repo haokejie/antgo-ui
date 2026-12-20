@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/theme"
 	"io"
@@ -81,7 +82,7 @@ func TestPickerWeekSSRUsesOriginalRowsAndNonceHeaderStyle(t *testing.T) {
 		t.Fatal(err)
 	}
 	var body bytes.Buffer
-	if err := New(Props{ID: "fiscal-week", PrefixCls: "fiscal", Picker: Week, Now: now, Value: now, Locale: zh}).Render(ctx, &body); err != nil {
+	if err := New(Props{RenderMode: rendering.Server, ID: "fiscal-week", PrefixCls: "fiscal", Picker: Week, Now: now, Value: now, Locale: zh}).Render(ctx, &body); err != nil {
 		t.Fatal(err)
 	}
 	html := body.String()

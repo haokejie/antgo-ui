@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/internal/avatarcontext"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
@@ -223,7 +224,7 @@ func (a avatarNode) render(ctx context.Context, w io.Writer) error {
 	if e != nil {
 		return e
 	}
-	resolved, e := config.Current(ctx)
+	resolved, e := configuration.CurrentStyle(ctx)
 	if e != nil {
 		return e
 	}

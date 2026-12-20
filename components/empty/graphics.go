@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/config"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
 	"io"
@@ -43,7 +44,7 @@ func illustration(simple bool) templ.Component {
 			return err
 		}
 		scope.Require("empty")
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}

@@ -68,14 +68,14 @@ func gettingStarted() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</code></pre></section><h2 id=\"run\">运行页面</h2><p>将上面的代码保存为 <code>main.go</code>，在同一目录运行以下命令，浏览器打开 <a href=\"http://127.0.0.1:8080/\" target=\"_blank\" rel=\"noopener noreferrer\">http://127.0.0.1:8080/</a>。如果本地文档站占用了 8080 端口，请修改示例中的监听地址。</p><pre><code>go run .</code></pre><h2 id=\"templates\">使用 templ</h2><p>已有 templ 项目可以直接组合相同的组件。库内代码已经生成，只需为业务项目自己的 <code>.templ</code> 文件执行生成。</p><pre><code>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</code></pre></section><h2 id=\"run\">运行页面</h2><p>将上面的代码保存为 <code>main.go</code>，在同一目录运行以下命令，浏览器打开 <a href=\"http://127.0.0.1:8080/\" target=\"_blank\" rel=\"noopener noreferrer\">http://127.0.0.1:8080/</a>。如果本地文档站占用了 8080 端口，请修改示例中的监听地址。</p><pre><code>go run .</code></pre><p>准备展示大量数据时，参阅<a href=\"/rendering\">渲染模式</a>，选择由 Go 或浏览器生成表格首屏。</p><h2 id=\"templates\">使用 templ</h2><p>已有 templ 项目可以直接组合相同的组件。库内代码已经生成，只需为业务项目自己的 <code>.templ</code> 文件执行生成。</p><pre><code>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var4 string
 		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(firstTemplate)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/start.templ`, Line: 27, Col: 27}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/start.templ`, Line: 28, Col: 27}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 		if templ_7745c5c3_Err != nil {
@@ -88,7 +88,7 @@ func gettingStarted() templ.Component {
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs("go run ./examples/nethttp\ngo run ./examples/templ")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/start.templ`, Line: 30, Col: 66}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/start.templ`, Line: 31, Col: 66}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 		if templ_7745c5c3_Err != nil {
@@ -101,7 +101,7 @@ func gettingStarted() templ.Component {
 		var templ_7745c5c3_Var6 templ.SafeURL
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinURLErrs(overviewRoute)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/start.templ`, Line: 33, Col: 25}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/start.templ`, Line: 34, Col: 25}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 		if templ_7745c5c3_Err != nil {

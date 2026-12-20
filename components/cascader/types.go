@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
@@ -116,6 +117,8 @@ type SearchConfig struct {
 }
 
 type props[K, T any] struct {
+	// RenderMode selects where option columns are built.
+	RenderMode                                                                                              rendering.Mode
 	Ref                                                                                                     Ref
 	ID, Class, RootClass, PrefixCls                                                                         string
 	Key                                                                                                     key.Value
@@ -180,6 +183,8 @@ type MultipleProps[K any] = props[K, [][]K]
 
 // Panels have no Select input and therefore no Ref or input events.
 type panelProps[K, T any] struct {
+	// RenderMode selects where option columns are built.
+	RenderMode                               rendering.Mode
 	ID, Class, RootClass, PrefixCls          string
 	Key                                      key.Value
 	Attrs                                    templ.Attributes

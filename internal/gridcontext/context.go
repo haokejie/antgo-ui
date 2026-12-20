@@ -46,28 +46,59 @@ func Row(owner string, wrap *bool, gutter any) (*protocol.GridRowContext, error)
 	}
 	return row, err
 }
+func cloneValue[T any](ptr *T) *T {
+	if ptr == nil {
+		return nil
+	}
+	v := *ptr
+	return &v
+}
+
+func cloneGap(g protocol.GridGap) protocol.GridGap {
+	return protocol.GridGap{Number: cloneValue(g.Number), Text: cloneValue(g.Text), Empty: cloneValue(g.Empty)}
+}
+
+func cloneGutter(g *protocol.GridGutter) *protocol.GridGutter {
+	if g == nil {
+		return nil
+	}
+	out := &protocol.GridGutter{}
+	if g.Scalar != nil {
+		v := cloneGap(*g.Scalar)
+		out.Scalar = &v
+	}
+	if g.Responsive != nil {
+		values := make(map[string]protocol.GridGap, len(g.Responsive.Values))
+		for k, v := range g.Responsive.Values {
+			values[k] = cloneGap(v)
+		}
+		out.Responsive = &protocol.GridResponsiveGutter{Values: values}
+	}
+	return out
+}
+
 func Clone(state *protocol.GridRowContext) *protocol.GridRowContext {
 	if state == nil {
 		return nil
 	}
-	data, err := protocol.Marshal("GridRowContext", *state)
-	if err != nil {
-		panic(err)
-	}
-	copy, err := protocol.Decode[protocol.GridRowContext]("GridRowContext", data)
-	if err != nil {
-		panic(err)
-	}
-	return &copy
+	out := *state
+	out.Wrap = cloneValue(state.Wrap)
+	out.Horizontal, out.Vertical = cloneGutter(state.Horizontal), cloneGutter(state.Vertical)
+	return &out
 }
-func Points() []string { return schema.Source().Points }
-func Keys() []string {
+
+// The vocabulary is fixed by the bundled Grid schema. Both lists are read-only.
+func Points() []string { return schema.Source.Points }
+func Keys() []string   { return keys }
+
+var keys = func() []string {
 	keys := []string{"ssr", "none", "xs"}
 	for _, p := range Points()[1:] {
 		keys = append(keys, p, p+"-xs")
 	}
 	return keys
-}
+}()
+
 func Validate(state *protocol.GridRowContext) error {
 	if state == nil {
 		return nil

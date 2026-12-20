@@ -595,7 +595,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	if e = scope.RegisterStyle(semanticstyles.ID(id), id, css); e != nil {
 		return e
 	}
-	if e = scope.RegisterSharedStyle(tabsstyles.ID(prefix, settings.PrefixCls, settings.IconPrefixCls), tabsstyles.CSS(prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+	if e = scope.RequireSharedStyle(tabsstyles.ID(prefix, settings.PrefixCls, settings.IconPrefixCls), func() string { return tabsstyles.CSS(prefix, settings.PrefixCls, settings.IconPrefixCls) }); e != nil {
 		return e
 	}
 	raw, e := protocol.Marshal("TabsConfig", c)

@@ -24,7 +24,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/dividerstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -312,17 +311,17 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if marginSet {
 			warnings = append(warnings, devwarning.Add(ctx, "Divider", "deprecated", "`orientationMargin` is deprecated. Please use `styles.content.margin` instead.", strict)...)
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		// HTTP fragments mount through the runtime. The preserved component's
 		// first-mount mode is projected before its hook activates, so an SSR
 		// fragment must not eagerly introduce a contradictory structural hook.
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(dividerstyles.ID(prefix, hash, settings.CSSVar.Prefix), dividerstyles.CSS(prefix, hash, settings.CSSVar.Prefix)); err != nil {
+			if err = scope.RequireSharedStyle(dividerstyles.ID(prefix, hash, settings.CSSVar.Prefix), func() string { return dividerstyles.CSS(prefix, hash, settings.CSSVar.Prefix) }); err != nil {
 				return err
 			}
 		}
@@ -334,7 +333,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		scope.Require("divider")
+		scope.RequireLayout("divider")
 		return template(view{Props: p, ID: id, ProviderClass: defaults.Class, StateKey: render.StateKey(p.ID, p.Key), Prefix: prefix, Theme: themeID, CSSVar: settings.CSSVar.Key, Hash: hash, Direction: string(settings.Direction), Config: string(encoded), HasTitle: hasTitle, MarginStart: marginStart, MarginEnd: marginEnd, Semantics: selected, Content: templ.Raw(html.String())}).Render(ctx, w)
 	})
 }

@@ -156,6 +156,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 优先使用浏览器构建日期网格。Go 单元格、自定义导航图标、面板和 Renderer 需要 Server。",
     "NowButton": "自定义“今天／此刻”按钮。",
     "OKButton": "自定义确认按钮。",
     "Value": "日期。",

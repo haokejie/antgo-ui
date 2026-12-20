@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 )
@@ -102,6 +103,8 @@ type RendererConfig struct {
 	DisabledDate                            func(context.Context, date.Value) (bool, error)
 }
 type Props struct {
+	// RenderMode selects where initial content is rendered. Omit it to inherit.
+	RenderMode                      rendering.Mode
 	ID, PrefixCls, Class, RootClass string
 	Ref                             Ref
 	Key                             key.Value

@@ -15,13 +15,11 @@ import (
 	"github.com/haokejie/antgo-ui/internal/codec"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/treeselectstyles"
 	"github.com/haokejie/antgo-ui/internal/selectfamily"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -239,7 +237,7 @@ func build[T any](frozen Props[T]) templ.Component {
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
@@ -396,8 +394,8 @@ func build[T any](frozen Props[T]) templ.Component {
 				semanticState = s
 			}
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zeroRuntime := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zeroRuntime := resolved.ZeroRuntime
 		wire := protocol.TreeSelectConfig{BaseRoot: inputID + "-root", TreeRoot: id + "-tree-root", Prefix: prefix, SelectPrefix: selectPrefix, TreePrefix: treePrefix, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, RootClass: p.RootClass, CallerClass: templ.Classes(defaults.Class, p.Class).String(), Rtl: settings.Direction == config.RTL, ZeroRuntime: zeroRuntime, TreeData: data.Records, FieldNames: fields, ValueCodec: valueCodec, Controlled: controlled, Binding: binding, Multiple: p.Multiple, TreeCheckStrictly: p.TreeCheckStrictly, LabelInValue: p.LabelInValue, Expanded: keyWire("expanded", expanded), Loaded: keyWire("loaded", loaded), TreeDefaultExpandAll: p.TreeDefaultExpandAll, Disabled: disabled, DisabledWhen: condition, Search: search, SearchControlled: searchSet, SearchBinding: searchBinding, OpenControlled: openSet, OpenBinding: openBinding, ListHeight: p.ListHeight.Or(256), Semantics: semantics, Sources: []protocol.TreeSelectSource{}}
 		if controlled {
 			wire.Value = raw
@@ -581,7 +579,9 @@ func build[T any](frozen Props[T]) templ.Component {
 		}
 		v.Config = string(encoded)
 		if !zeroRuntime && render.FragmentID(ctx) == "" {
-			if e = scope.RegisterSharedStyle(treeselectstyles.IDWithIcon(prefix, treePrefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), treeselectstyles.CSSWithIcon(prefix, treePrefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+			if e = scope.RequireSharedStyle(treeselectstyles.IDWithIcon(prefix, treePrefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return treeselectstyles.CSSWithIcon(prefix, treePrefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); e != nil {
 				return e
 			}
 		}

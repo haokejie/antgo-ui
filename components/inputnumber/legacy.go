@@ -7,10 +7,9 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/compact"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/render"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"io"
 )
 
@@ -39,11 +38,11 @@ func legacy[T any](ctx context.Context, p Props[T], w io.Writer) (bool, error) {
 	if err != nil {
 		return true, err
 	}
-	resolved, err := config.Current(ctx)
+	resolved, err := configuration.CurrentStyle(ctx)
 	if err != nil {
 		return true, err
 	}
-	hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+	hash := resolved.Hash
 	core := clone(p)
 	core.preparedID = id
 	core.RootClass = ""

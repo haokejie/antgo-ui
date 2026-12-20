@@ -3,7 +3,7 @@ package colorpicker
 import "fmt"
 
 templ componentTemplate(v view) {
- <template id={v.ID+"-root"} data-antgo-component="colorpicker" data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-colorpicker-rendered={fmt.Sprint(v.Rendered)} if v.Consumer {data-antgo-token-consumer="ColorPicker"} {v.Field...}>
+ <template id={v.ID+"-root"} data-antgo-component="colorpicker" data-antgo-render-mode={v.RenderMode} data-antgo-prefix={v.Prefix} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-state-key={v.StateKey} data-antgo-props={v.Config} data-antgo-colorpicker-rendered={fmt.Sprint(v.Rendered)} if v.Consumer {data-antgo-token-consumer="ColorPicker"} {v.Field...}>
   for _,source:=range v.Sources {
    <template data-antgo-colorpicker-source={source.Name}>@source.Content</template>
   }

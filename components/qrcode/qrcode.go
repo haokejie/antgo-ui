@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/internal/buttonfamily"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
@@ -21,9 +22,9 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/qrcodestyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"io"
@@ -43,13 +44,12 @@ const (
 )
 
 // RenderMode selects where the initial QR code is encoded.
-type RenderMode string
+type RenderMode = rendering.Mode
 
 const (
-	// Browser 由浏览器编码和绘制，是默认渲染模式。
-	Browser RenderMode = "browser"
-	// Server 在首屏 HTML 中输出完整 SVG，后续绑定更新仍由浏览器处理。
-	Server RenderMode = "server"
+	Auto    = rendering.Auto
+	Browser = rendering.Browser
+	Server  = rendering.Server
 )
 
 type ErrorLevel string
@@ -159,8 +159,17 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if err := resolveBindings(ctx, &p, &wire); err != nil {
 			return err
 		}
-		if p.RenderMode == "" {
-			p.RenderMode = Browser
+		settings, err := config.CurrentConfig(ctx)
+		if err != nil {
+			return err
+		}
+		policy := render.PreferBrowser
+		if p.Type == Canvas {
+			policy = render.BrowserOnly
+		}
+		p.RenderMode, err = render.ResolveMode(p.RenderMode, settings.RenderMode, policy)
+		if err != nil {
+			return fmt.Errorf("qrcode: %w", err)
 		}
 		if p.Type == "" {
 			p.Type = Canvas
@@ -178,10 +187,6 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		settings, err := config.CurrentConfig(ctx)
-		if err != nil {
-			return err
-		}
 		defaults := settings.QRCode
 		if defaults == nil {
 			defaults = &semantic.Config{}
@@ -190,12 +195,12 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if p.BgColor.IsNull() {
 			return fmt.Errorf("qrcode: BgColor cannot be null")
 		}
@@ -216,7 +221,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			return err
 		}
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(qrcodestyles.ID(prefix, hash, settings.CSSVar.Prefix), qrcodestyles.CSS(prefix, hash, settings.CSSVar.Prefix)); err != nil {
+			if err = scope.RequireSharedStyle(qrcodestyles.ID(prefix, hash, settings.CSSVar.Prefix), func() string { return qrcodestyles.CSS(prefix, hash, settings.CSSVar.Prefix) }); err != nil {
 				return err
 			}
 		}
@@ -297,6 +302,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if attrs == nil {
 			attrs = templ.Attributes{}
 		}
+		attrs["data-antgo-render-mode"] = string(p.RenderMode)
 		if !present && p.Bind.IsSet() {
 			attrs["hidden"] = true
 		}

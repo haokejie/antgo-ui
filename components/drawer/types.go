@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 
@@ -37,6 +38,8 @@ type Renderer func(RenderInfo) content.Node
 type Close = event.DOMEvent
 
 type Props struct {
+	// RenderMode controls the initial open panel. Closed content stays inert.
+	RenderMode                       rendering.Mode
 	ID, Class, RootClass, PrefixCls  string
 	Ref                              Ref
 	Key                              key.Value

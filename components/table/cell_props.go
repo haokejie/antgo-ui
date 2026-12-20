@@ -104,48 +104,61 @@ type nativePresentedRow struct {
 }
 type nativePresentation struct{ Body, Header []nativePresentedRow }
 
-func (p *preparedElementProps) bindVisible(ctx context.Context, plan nativePresentation) error {
+type presentationIndex struct {
+	body   map[string]*nativePresentedRow
+	header map[int]*nativePresentedRow
+}
+
+func (plan nativePresentation) index() presentationIndex {
+	rows := presentationIndex{
+		body:   make(map[string]*nativePresentedRow, len(plan.Body)),
+		header: make(map[int]*nativePresentedRow, len(plan.Header)),
+	}
+	for i := range plan.Body {
+		row := &plan.Body[i]
+		rows.body[keyToken(row.Key)] = row
+	}
+	for i := range plan.Header {
+		row := &plan.Header[i]
+		rows.header[row.Index] = row
+	}
+	return rows
+}
+
+func (p *preparedElementProps) bindVisible(ctx context.Context, plan presentationIndex) error {
+	bindRow := func(identity string, native *nativePresentedRow, props *protocol.TableNativeProps, cells []protocol.TableCellProps) error {
+		if err := p.bind(ctx, identity, props); err != nil || len(cells) == 0 {
+			return err
+		}
+		visible := make(map[string]bool, len(native.Cells))
+		for _, cell := range native.Cells {
+			if cell.Visible {
+				visible[cell.ColumnKey] = true
+			}
+		}
+		for i := range cells {
+			cell := &cells[i]
+			if visible[cell.Column] {
+				if err := p.bind(ctx, identity+"/"+cell.Column, &cell.Props); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	}
 	for i := range p.wire.Body {
 		row := &p.wire.Body[i]
-		for _, native := range plan.Body {
-			if keyToken(native.Key) != keyToken(row.Row) {
-				continue
-			}
-			identity := "row-" + rowHash(row.Row)
-			if err := p.bind(ctx, identity, &row.Props); err != nil {
+		if native := plan.body[keyToken(row.Row)]; native != nil {
+			if err := bindRow("row-"+rowHash(row.Row), native, &row.Props, row.Cells); err != nil {
 				return err
-			}
-			for j := range row.Cells {
-				cell := &row.Cells[j]
-				for _, source := range native.Cells {
-					if source.Visible && source.ColumnKey == cell.Column {
-						if err := p.bind(ctx, identity+"/"+cell.Column, &cell.Props); err != nil {
-							return err
-						}
-					}
-				}
 			}
 		}
 	}
 	for i := range p.wire.Header {
 		row := &p.wire.Header[i]
-		for _, native := range plan.Header {
-			if native.Index != row.Index {
-				continue
-			}
-			identity := fmt.Sprintf("header-%d", row.Index)
-			if err := p.bind(ctx, identity, &row.Props); err != nil {
+		if native := plan.header[row.Index]; native != nil {
+			if err := bindRow(fmt.Sprintf("header-%d", row.Index), native, &row.Props, row.Cells); err != nil {
 				return err
-			}
-			for j := range row.Cells {
-				cell := &row.Cells[j]
-				for _, source := range native.Cells {
-					if source.Visible && source.ColumnKey == cell.Column {
-						if err := p.bind(ctx, identity+"/"+cell.Column, &cell.Props); err != nil {
-							return err
-						}
-					}
-				}
 			}
 		}
 	}

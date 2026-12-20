@@ -3485,6 +3485,12 @@
             "Target": "#enum-Mode"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 默认在浏览器生成日期网格。自定义 Cells 或 Renderer 需要 Server。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "BindMode",
             "Type": "state.Binding[calendar.Mode]",
             "Description": "绑定面板模式。",
@@ -5305,6 +5311,12 @@
             "Description": "设置校验状态。"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 在浏览器生成普通选择框回显，独立面板根据选项数量决定。自定义 Go 内容使用 Server。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "FieldNames",
             "Type": "cascader.FieldNames",
             "Description": "数据字段与组件字段的映射。",
@@ -5670,6 +5682,12 @@
             "Default": "false"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 在浏览器生成普通选择框回显，独立面板根据选项数量决定。自定义 Go 内容使用 Server。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "FieldNames",
             "Type": "cascader.FieldNames",
             "Description": "数据字段与组件字段的映射。",
@@ -5842,6 +5860,12 @@
             "Name": "Status",
             "Type": "string",
             "Description": "设置校验状态。"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 在浏览器生成普通选择框回显，独立面板根据选项数量决定。自定义 Go 内容使用 Server。",
+            "Default": "继承，根默认 Auto"
           },
           {
             "Name": "FieldNames",
@@ -6207,6 +6231,12 @@
             "Type": "option.Value[bool]",
             "Description": "禁用。",
             "Default": "false"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 在浏览器生成普通选择框回显，独立面板根据选项数量决定。自定义 Go 内容使用 Server。",
+            "Default": "继承，根默认 Auto"
           },
           {
             "Name": "FieldNames",
@@ -7944,6 +7974,12 @@
             "Default": "bottomLeft"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 优先在浏览器生成单色面板。预设、渐变和自定义 Go 内容需要 Server。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "Format",
             "Type": "option.Value[colorpicker.Format]",
             "Description": "颜色格式。",
@@ -8671,6 +8707,12 @@
             "Default": "bottomLeft"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 优先使用浏览器构建日期网格。Go 单元格、自定义导航图标、面板和 Renderer 需要 Server。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "ValueKind",
             "Type": "date.Kind",
             "Description": "日期值的表示方式。"
@@ -9112,6 +9154,12 @@
             "Default": "bottomLeft"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 优先使用浏览器构建日期网格。Go 单元格、自定义导航图标、面板和 Renderer 需要 Server。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "Order",
             "Type": "option.Value[bool]",
             "Description": "多选、范围时是否自动排序。",
@@ -9524,6 +9572,12 @@
             "Type": "string",
             "Description": "选择框弹出的位置。",
             "Default": "bottomLeft"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 优先使用浏览器构建日期网格。Go 单元格、自定义导航图标、面板和 Renderer 需要 Server。",
+            "Default": "继承，根默认 Auto"
           },
           {
             "Name": "ValueKind",
@@ -11684,6 +11738,12 @@
             "Type": "bool",
             "Description": "显示骨架屏。",
             "Default": "false"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 在浏览器挂载抽屉。Server 为首次打开的抽屉输出可见首屏，挂载后由浏览器接管。",
+            "Default": "继承，根默认 Auto"
           },
           {
             "Name": "DefaultSize",
@@ -19544,6 +19604,12 @@
             "Target": "#enum-Size"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 在浏览器生成普通 []string 列表。使用 RenderItem、Grid 或 Renderer 时由 Go 生成。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "RenderItem",
             "Type": "func(T, int) templ.Component",
             "Description": "当使用 dataSource 时，可以用 renderItem 自定义渲染列表项。"
@@ -22578,6 +22644,12 @@
             "Description": "显示骨架屏。"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 在浏览器挂载弹窗。Server 为首次打开的弹窗输出可见首屏，挂载后由浏览器定位并管理焦点。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "WrapClass",
             "Type": "string",
             "Description": "外层容器的类名。"
@@ -22958,6 +23030,12 @@
             "Type": "event.Binding[modal.MethodClose]",
             "Description": "Modal 完全关闭后的回调。",
             "Target": "#modal-type-methodclose"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 在浏览器挂载弹窗。Server 为首次打开的弹窗输出可见首屏，挂载后由浏览器定位并管理焦点。",
+            "Default": "继承，根默认 Auto"
           },
           {
             "Name": "WrapClass",
@@ -26052,10 +26130,9 @@
           },
           {
             "Name": "RenderMode",
-            "Type": "qrcode.RenderMode",
-            "Description": "首屏编码位置。默认 qrcode.Browser 在浏览器中生成，qrcode.Server 由 Go 直接输出完整 SVG。后续绑定更新在浏览器中完成。",
-            "Default": "browser",
-            "Target": "#enum-RenderMode"
+            "Type": "antgo.RenderMode",
+            "Description": "首屏编码位置。省略时继承，antgo.Auto 和 antgo.Browser 在浏览器中生成，antgo.Server 由 Go 直接输出完整 SVG。后续绑定更新在浏览器中完成。",
+            "Default": "继承，Auto 优先 browser"
           },
           {
             "Name": "MarginSize",
@@ -26263,21 +26340,6 @@
           {
             "Name": "qrcode.H",
             "Value": "H"
-          }
-        ]
-      },
-      {
-        "Name": "qrcode.RenderMode",
-        "Values": [
-          {
-            "Name": "qrcode.Browser",
-            "Value": "browser",
-            "Description": "由浏览器编码和绘制，是默认渲染模式。"
-          },
-          {
-            "Name": "qrcode.Server",
-            "Value": "server",
-            "Description": "在首屏 HTML 中输出完整 SVG，后续绑定更新仍由浏览器处理。"
           }
         ]
       },
@@ -28121,6 +28183,12 @@
             "Description": "设置校验状态。"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。普通选项达到 100 条时，Auto 在浏览器生成选中项。自定义内容保留 Go 首屏。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "Bordered",
             "Type": "option.Value[bool]",
             "Description": "是否带边框，请使用 variant 替代。",
@@ -29624,6 +29692,12 @@
             "Description": "排列方向。",
             "Default": "horizontal",
             "Target": "#enum-Orientation"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 优先在浏览器生成手柄和轨道。自定义刻度点样式和表单字段属性需要 Server。",
+            "Default": "继承，根默认 Auto"
           },
           {
             "Name": "Min",
@@ -32894,6 +32968,12 @@
             "Name": "Title",
             "Type": "func(context.Context, []T) (content.Node, error)",
             "Description": "表格标题。"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。普通表格达到 100 行或启用虚拟滚动时，Auto 优先在浏览器生成数据行。Go 内容回调、行选择、展开和自定义结构需要 Server。",
+            "Default": "继承，根默认 Auto"
           },
           {
             "Name": "Column",
@@ -40741,6 +40821,12 @@
             "Default": "false"
           },
           {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 优先在浏览器生成至少 100 个普通节点的树或带高度的虚拟树。带 Go 插槽、拖拽等配置时使用 Server。",
+            "Default": "继承，根默认 Auto"
+          },
+          {
             "Name": "TreeData",
             "Type": "[]tree.Node",
             "Description": "treeNodes 数据，如果设置则不需要手动构造 TreeNode 节点（key 在整个树范围内唯一）。",
@@ -44739,6 +44825,12 @@
             "Name": "Content",
             "Type": "any",
             "Description": "水印文字内容。"
+          },
+          {
+            "Name": "RenderMode",
+            "Type": "antgo.RenderMode",
+            "Description": "首屏渲染位置，省略时继承。Auto 使用浏览器绘制。Server 为静态居中文字或指定宽高的图片输出 SVG 预览，挂载后由浏览器接管。",
+            "Default": "继承，根默认 Auto"
           },
           {
             "Name": "Font",

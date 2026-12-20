@@ -19,7 +19,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/splittereval"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"io"
@@ -228,14 +227,14 @@ func New(props Props, children ...templ.Component) templ.Component {
 				state.Styles = append(state.Styles, semanticstyles.OrderedStyle(part, semantic.Style{"--" + settings.PrefixCls + "-splitter-bar-preview-offset": "0px"}))
 			}
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(splitterstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), splitterstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(splitterstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), func() string { return splitterstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls) }); err != nil {
 				return err
 			}
 		}

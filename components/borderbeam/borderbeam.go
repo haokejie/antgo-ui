@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"html"
 	"io"
 	"maps"
@@ -21,7 +22,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/schema/borderbeamstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/themeengine"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -163,14 +163,14 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		if !zero && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(borderbeamstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), borderbeamstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(borderbeamstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), func() string { return borderbeamstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls) }); err != nil {
 				return err
 			}
 		}

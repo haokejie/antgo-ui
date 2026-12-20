@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"path"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -30,8 +31,10 @@ type Manifest struct {
 	Files          map[string]string   `json:"files"`
 }
 type Bundle struct {
-	manifest Manifest
-	files    map[string][]byte
+	manifest  Manifest
+	files     map[string][]byte
+	integrity map[string]string
+	gzip      map[string]func() []byte
 }
 
 func Load() (*Bundle, error) {
@@ -48,7 +51,7 @@ func Load() (*Bundle, error) {
 	if m.Protocol != protocol.Version || len(m.Build) != 16 || m.Runtime == "" {
 		return nil, fmt.Errorf("antgo: unsupported asset manifest")
 	}
-	b := &Bundle{manifest: m, files: make(map[string][]byte)}
+	b := &Bundle{manifest: m, files: make(map[string][]byte), integrity: make(map[string]string), gzip: make(map[string]func() []byte)}
 	for name, digest := range m.Files {
 		if !fs.ValidPath(name) || path.Base(name) != name {
 			return nil, fmt.Errorf("antgo: invalid manifest path %q", name)
@@ -62,6 +65,10 @@ func Load() (*Bundle, error) {
 			return nil, fmt.Errorf("antgo: asset checksum mismatch: %s", name)
 		}
 		b.files[name] = data
+		b.integrity[name] = "sha256-" + base64.StdEncoding.EncodeToString(hash[:])
+		if production && len(data) >= 1024 {
+			b.gzip[name] = sync.OnceValue(func() []byte { return compressed(data) })
+		}
 	}
 	if _, ok := b.files[m.Runtime]; !ok {
 		return nil, fmt.Errorf("antgo: missing runtime")
@@ -136,8 +143,7 @@ func (b *Bundle) Resource(id string) Resource {
 }
 func (b *Bundle) URL(prefix, name string) string { return prefix + b.manifest.Build + "/" + name }
 func (b *Bundle) Integrity(name string) string {
-	digest := sha256.Sum256(b.files[name])
-	return "sha256-" + base64.StdEncoding.EncodeToString(digest[:])
+	return b.integrity[name]
 }
 func (b *Bundle) Describe(prefix string, ids []string) ([]protocol.Resource, error) {
 	ordered, err := b.Resolve(ids)
@@ -185,7 +191,16 @@ func (b *Bundle) Handler(prefix string) http.Handler {
 		case ".md":
 			w.Header().Set("Content-Type", "text/markdown; charset=utf-8")
 		}
-		w.Header().Set("ETag", `"`+b.manifest.Files[name]+`"`)
+		tag := b.manifest.Files[name]
+		if encoded := b.gzip[name]; encoded != nil {
+			w.Header().Add("Vary", "Accept-Encoding")
+			if r.Header.Get("Range") == "" && acceptsGzip(r.Header.Values("Accept-Encoding")) {
+				data = encoded()
+				tag += "-gzip"
+				w.Header().Set("Content-Encoding", "gzip")
+			}
+		}
+		w.Header().Set("ETag", `"`+tag+`"`)
 		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(data))

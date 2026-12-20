@@ -11,6 +11,7 @@ type preparedNode struct {
 }
 
 type view struct {
+	Mode                                                                                string
 	Consumer                                                                            bool
 	ID, ListID, Prefix, Theme, Hash, CSSVar, Base, Class, StateKey, Config, SemanticKey string
 	Attrs                                                                               templ.Attributes

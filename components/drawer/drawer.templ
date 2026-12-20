@@ -1,13 +1,28 @@
 package drawer
 
 templ template(v view,panel templ.Component) {
- <span id={v.ID} hidden data-antgo-component="drawer" if v.Consumer {data-antgo-token-consumer="Drawer"} data-antgo-prefix={v.Prefix} data-antgo-css-var={v.CSSVar} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-drawer-source={v.ID}>
+ <span id={v.ID} hidden data-antgo-render-mode={v.RenderMode} data-antgo-component="drawer" if v.Consumer {data-antgo-token-consumer="Drawer"} data-antgo-prefix={v.Prefix} data-antgo-css-var={v.CSSVar} data-antgo-theme={v.Theme} data-antgo-props={v.Config} data-antgo-state-key={v.StateKey} data-antgo-drawer-source={v.ID}>
   <template data-antgo-drawer-template={v.ID}>
-   <div class={v.Base,v.Hash,v.CSSVar,v.State.ClassNames["root"]} tabindex="-1" data-antgo-drawer-portal={v.ID} data-antgo-drawer-baseclass={v.Base} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Base+" "+v.State.ClassNames["root"]} data-antgo-css-var-caller={v.Class} data-antgo-prefix={v.Prefix} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state="false" data-antgo-reset="false">
-    <div class={v.Prefix+"-content-wrapper",v.State.ClassNames["wrapper"]} data-antgo-drawer-wrapper={v.ID} data-antgo-semantic-part="wrapper" data-antgo-semantic-part-owner={v.ID} {v.DataAttrs...}>@panel</div>
-   </div>
+   if !v.Preview {
+    @portalTemplate(v,panel)
+   }
   </template>
  </span>
+ if v.Preview {
+  <div data-antgo-initial-overlay={v.ID} data-antgo-initial-style={v.InitialStyle} data-antgo-initial-kind="drawer" data-antgo-theme={v.Theme} class={v.CSSVar,v.Hash}>
+   if v.Mask {
+    <div class={v.Prefix+"-mask",v.State.ClassNames["mask"]} data-antgo-initial-mask></div>
+   }
+   @portalTemplate(v,panel)
+  </div>
+ }
+}
+
+templ portalTemplate(v view,panel templ.Component){
+   <div class={v.Base,templ.KV(v.Prefix+"-open",v.Preview),v.Hash,v.CSSVar,v.State.ClassNames["root"]} tabindex="-1" data-antgo-drawer-portal={v.ID} data-antgo-drawer-baseclass={v.Base} data-antgo-theme={v.Theme} data-antgo-css-var={v.CSSVar} data-antgo-css-var-user={v.Base+" "+v.State.ClassNames["root"]} data-antgo-css-var-caller={v.Class} data-antgo-prefix={v.Prefix} data-antgo-semantic-owner={v.ID} data-antgo-semantic-state={v.State.Key} data-antgo-reset="false">
+    <div class={v.Prefix+"-content-wrapper",v.State.ClassNames["wrapper"]} data-antgo-drawer-wrapper={v.ID} data-antgo-semantic-part="wrapper" data-antgo-semantic-part-owner={v.ID} {v.DataAttrs...}>@panel</div>
+   </div>
+
 }
 
 templ sectionTemplate(v view) {

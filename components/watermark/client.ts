@@ -17,6 +17,7 @@ import {
   ownMutableStyle,
   prepareSemanticStyle,
   quote,
+  semanticStyleID,
 } from "../../internal/browser/shared/semantic-styles";
 import { decodeColor } from "../../internal/colorengine/snapshot.mjs";
 import { clips } from "./clips";
@@ -218,6 +219,18 @@ export const mount: Mount = (root, context) =>
     const c = read(root, context),
       { config } = c;
     owner.cleanup(c.styles.mount(root));
+    const preview = root.querySelector(":scope>svg[data-antgo-watermark-preview]");
+    const releasePreview = () => {
+      if (!preview) return;
+      const sheet = document.getElementById(`${semanticStyleID(root.id)}-preview`);
+      if (
+        sheet instanceof HTMLStyleElement &&
+        sheet.dataset.antgoComponentStyle === `${root.id}:preview`
+      )
+        sheet.remove();
+      preview.remove();
+    };
+    if (preview) owner.cleanup(releasePreview);
     mountDOMEvents(root, config.events, context, owner.signal);
     const sheet = ownMutableStyle(root, "watermark", "/* watermark overlays */");
     owner.cleanup(sheet.dispose);
@@ -352,6 +365,7 @@ export const mount: Mount = (root, context) =>
         }
       }
       sheet.write(css());
+      if (preview?.isConnected) releasePreview();
       observer.takeRecords();
     };
     const patterns = new Map<Paint, CanvasImageSource>();

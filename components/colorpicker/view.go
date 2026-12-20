@@ -83,6 +83,7 @@ type sourceView struct {
 	Content templ.Component
 }
 type view struct {
+	RenderMode                                                                         string
 	ID, Prefix, Theme, CSSVar, Hash, Config, StateKey, PopupID, TriggerID, EmptyPreset string
 	Field, Attrs                                                                       templ.Attributes
 	States                                                                             []protocol.SemanticState

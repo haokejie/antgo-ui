@@ -1,5 +1,5 @@
 {
-  "version": 153,
+  "version": 155,
   "types": {
     "DelayedActions": {
       "delay": {
@@ -799,7 +799,12 @@
         "type": "ThemeDefinition"
       },
       "result": {
-        "type": "ThemeResolved"
+        "type": "ThemeResolved",
+        "optional": true
+      },
+      "resultFrom": {
+        "type": "string",
+        "optional": true
       }
     },
     "ThemeContext": {
@@ -921,6 +926,11 @@
       "binding": { "type": "Binding" }
     },
     "ConfigSpec": {
+      "renderMode": {
+        "type": "string",
+        "enum": ["auto", "browser", "server"],
+        "optional": true
+      },
       "dividerVariant": {
         "type": "string",
         "enum": ["solid", "dashed", "dotted"],
@@ -1309,6 +1319,11 @@
       }
     },
     "ConfigResolved": {
+      "renderMode": {
+        "type": "string",
+        "enum": ["auto", "browser", "server"],
+        "optional": true
+      },
       "dividerVariant": {
         "type": "string",
         "enum": ["solid", "dashed", "dotted"],
@@ -8765,6 +8780,10 @@
       }
     },
     "ListConfig": {
+      "textItems": {
+        "type": "[]string",
+        "optional": true
+      },
       "rootPrefix": {
         "type": "string"
       },

@@ -13,13 +13,15 @@ import (
 )
 
 type variable struct {
-	Name, CSS string
-	Unitless  bool
+	Name, CSS   string
+	Unitless    bool
+	defaultName string
 }
 type component struct {
 	Selectors []string
 	Resource  string
 	Variables []variable
+	skip      map[string]bool
 }
 
 func ComponentResource(name string) string { return rules.Components[name].Resource }
@@ -27,6 +29,7 @@ func ComponentResource(name string) string { return rules.Components[name].Resou
 type metadata struct {
 	Global     []variable
 	Components map[string]component
+	names      []string
 }
 
 var rules = func() metadata {
@@ -34,6 +37,22 @@ var rules = func() metadata {
 	if err := json.Unmarshal([]byte(metadataJSON), &result); err != nil {
 		panic(err)
 	}
+	prepare := func(variables []variable) {
+		for i, v := range variables {
+			variables[i].defaultName = themestyle.Escape(themestyle.Variable("ant", "", strings.TrimPrefix(v.CSS, "--ant-")))
+		}
+	}
+	prepare(result.Global)
+	for name, def := range result.Components {
+		prepare(def.Variables)
+		def.skip = make(map[string]bool, len(def.Variables))
+		for _, v := range def.Variables {
+			def.skip[v.Name] = true
+		}
+		result.Components[name] = def
+		result.names = append(result.names, name)
+	}
+	sort.Strings(result.names)
 	return result
 }()
 var scopePattern = regexp.MustCompile(`^[A-Za-z0-9_-]+$`)
@@ -162,7 +181,9 @@ func declarations(variables []variable, token map[string]any, skip map[string]bo
 			return "", fmt.Errorf("theme: %s: %w", v.Name, err)
 		}
 		public := v.CSS
-		if namespace != nil {
+		if namespace != nil && namespace.Prefix == "ant" {
+			public = v.defaultName
+		} else if namespace != nil {
 			public = themestyle.Escape(themestyle.Variable(namespace.Prefix, "", strings.TrimPrefix(v.CSS, "--ant-")))
 		}
 		out.WriteString(public)
@@ -231,19 +252,13 @@ func serialize(id string, root bool, token map[string]any, components func(strin
 		}
 	}
 	out.WriteByte('}')
-	names := []string{}
-	for name := range rules.Components {
-		names = append(names, name)
-	}
-	sort.Strings(names)
-	for _, name := range names {
+	for _, name := range rules.names {
 		definition := rules.Components[name]
 		custom := components(name)
-		skip := map[string]bool{}
-		for _, v := range definition.Variables {
-			skip[v.Name] = true
+		if len(custom) == 0 {
+			continue
 		}
-		globals, err := declarations(rules.Global, custom, skip, namespace)
+		globals, err := declarations(rules.Global, custom, definition.skip, namespace)
 		if err != nil {
 			return "", err
 		}

@@ -2209,9 +2209,11 @@ type ThemeRollbackWindow = Window & {
 async function installThemeRollbackFault(page: Page, p: Profile, marker: string) {
   await root(page, p).evaluate(
     (original, { scope, marker }) => {
-      const descriptor = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
-      if (!descriptor?.set || !descriptor.get) throw Error("missing native textContent descriptor");
-      const nativeSet = descriptor.set;
+      const prototype = CSSStyleDeclaration.prototype;
+      const descriptor = Object.getOwnPropertyDescriptor(prototype, "setProperty");
+      if (!descriptor || typeof descriptor.value !== "function")
+        throw Error("missing native setProperty descriptor");
+      const nativeSet = prototype.setProperty;
       const ownWidth = () =>
         original
           .getAnimations()
@@ -2223,16 +2225,16 @@ async function installThemeRollbackFault(page: Page, p: Profile, marker: string)
               a.effect.target === original,
           );
       const restoreSetter = () => {
-        Object.defineProperty(Node.prototype, "textContent", descriptor);
-        const current = Object.getOwnPropertyDescriptor(Node.prototype, "textContent");
+        Object.defineProperty(prototype, "setProperty", descriptor);
+        const current = Object.getOwnPropertyDescriptor(prototype, "setProperty");
         if (
           !current ||
-          current.get !== descriptor.get ||
-          current.set !== descriptor.set ||
+          current.value !== descriptor.value ||
+          current.writable !== descriptor.writable ||
           current.enumerable !== descriptor.enumerable ||
           current.configurable !== descriptor.configurable
         )
-          throw Error("native textContent descriptor not restored exactly");
+          throw Error("native setProperty descriptor not restored exactly");
         return true;
       };
       const state: NonNullable<ThemeRollbackWindow["select90ThemeRollback"]> = {
@@ -2281,16 +2283,20 @@ async function installThemeRollbackFault(page: Page, p: Profile, marker: string)
       document.addEventListener("antgo:error", onError);
       document.addEventListener("antgo:event-complete", onComplete);
       document.addEventListener("antgo:theme-change", onTheme);
-      Object.defineProperty(Node.prototype, "textContent", {
+      // A token-only change patches the existing CSS rule in place.
+      Object.defineProperty(prototype, "setProperty", {
         ...descriptor,
-        set(this: Node, value: string | null) {
-          const matched =
-            this instanceof HTMLStyleElement &&
-            this.dataset.antgoThemeStyle === scope &&
-            typeof value === "string" &&
-            /--ant-control-height\s*:\s*40px\s*(?:;|})/.test(value);
-          const result = Reflect.apply(nativeSet, this, [value]);
-          if (!matched || state.fired) return result;
+        value(this: CSSStyleDeclaration, name: string, value: string | null, priority?: string) {
+          const style = this.parentRule?.parentStyleSheet?.ownerNode;
+          const result = Reflect.apply(nativeSet, this, [name, value, priority]);
+          if (
+            state.fired ||
+            name !== "--ant-control-height" ||
+            value !== "40px" ||
+            !(style instanceof HTMLStyleElement) ||
+            style.dataset.antgoThemeStyle !== scope
+          )
+            return result;
           state.fired++;
           const curves = ownWidth();
           if (curves.length !== 1) throw Error("fault requires one actual own width transition");
@@ -2312,7 +2318,7 @@ async function installThemeRollbackFault(page: Page, p: Profile, marker: string)
           )
             throw Error("fault requires actual positive native width progress");
           state.injection = {
-            styleID: (this as HTMLStyleElement).id,
+            styleID: style.id,
             token: getComputedStyle(original).getPropertyValue("--ant-control-height").trim(),
             duration: timing.duration,
             requested,
@@ -2574,7 +2580,7 @@ test("Select same-node theme CSS failure restores static native width, complete 
       });
       const file = test.info().outputPath("theme-write-native-descriptor-restored.json");
       await writeFile(file, JSON.stringify({ restored }, null, 2));
-      await test.info().attach("exact native textContent descriptor restored", {
+      await test.info().attach("exact native setProperty descriptor restored", {
         path: file,
         contentType: "application/json",
       });

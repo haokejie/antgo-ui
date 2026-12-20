@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/haokejie/antgo-ui/internal/codec"
+	"github.com/haokejie/antgo-ui/internal/computed"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/option"
@@ -156,4 +157,52 @@ func checkedSource[K any](ctx context.Context, p Props[K]) (protocol.TreeKeySour
 		return protocol.TreeKeySource{}, fmt.Errorf("tree: CheckedKeys requires []K or CheckedKeys[K]")
 	}
 	return keysSource(ctx, "checked", v, p.DefaultCheckedKeys, state.Binding[[]K]{})
+}
+
+// Validate the original record keys even when no server row plan is built.
+// Missing keys use rc-tree's positional string, starting at 0-0.
+func validateBrowserKeys(c protocol.TreeConfig) error {
+	var visit func([]float64, string) error
+	visit = func(indices []float64, parent string) error {
+		for pos, index := range indices {
+			node := c.Nodes[int(index)]
+			path := fmt.Sprintf("%s-%d", parent, pos)
+			k := node.Data.Object.Fields[c.FieldNames.Key]
+			if k.Kind == "" || k.Kind == "null" || k.Kind == "undefined" {
+				var err error
+				k, err = scalar(path)
+				if err != nil {
+					return err
+				}
+			}
+			if k.Kind != "number" && k.Kind != "string" {
+				return fmt.Errorf("tree: invalid node key")
+			}
+			if err := validateNodeKey(c.KeyCodec, k); err != nil {
+				return err
+			}
+			if err := visit(node.Children, path); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	return visit(c.Roots, "0")
+}
+
+func validateNodeKey(keyCodec protocol.Codec, k protocol.ComputedValue) error {
+	var raw json.RawMessage
+	var err error
+	if keyCodec.Kind == "value" {
+		raw, err = json.Marshal(k)
+	} else {
+		raw, err = computed.Plain(k)
+	}
+	if err != nil {
+		return err
+	}
+	if err = codec.Validate(keyCodec, raw); err != nil {
+		return fmt.Errorf("tree: node key does not match K: %w", err)
+	}
+	return nil
 }

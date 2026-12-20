@@ -14,7 +14,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/carouselstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"io"
 	"maps"
@@ -103,7 +102,7 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
@@ -139,14 +138,16 @@ func New(props Props) templ.Component {
 		if e = semanticstyles.Validate([]protocol.SemanticState{{Key: "static", ClassNames: map[string]string{}, Styles: []protocol.SemanticStyle{inner}}}, "inner"); e != nil {
 			return e
 		}
-		hash := themestyle.HashClass(s.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		consumer, e := configuration.TokenConsumer(ctx, "Carousel")
 		if e != nil {
 			return e
 		}
 		if !zero && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
-			if e = scope.RegisterSharedStyle(carouselstyles.IDWithIcon(prefix, hash, s.CSSVar.Prefix, s.PrefixCls, s.IconPrefixCls), carouselstyles.CSSWithIcon(prefix, hash, s.CSSVar.Prefix, s.PrefixCls, s.IconPrefixCls)); e != nil {
+			if e = scope.RequireSharedStyle(carouselstyles.IDWithIcon(prefix, hash, s.CSSVar.Prefix, s.PrefixCls, s.IconPrefixCls), func() string {
+				return carouselstyles.CSSWithIcon(prefix, hash, s.CSSVar.Prefix, s.PrefixCls, s.IconPrefixCls)
+			}); e != nil {
 				return e
 			}
 		}

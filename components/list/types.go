@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
@@ -54,6 +55,8 @@ type PaginationConfig struct {
 }
 type Locale struct{ EmptyText content.Node }
 type Props[T any] struct {
+	// RenderMode selects where initial content is rendered. Omit it to inherit.
+	RenderMode                      rendering.Mode
 	ID, Class, RootClass, PrefixCls string
 	Ref                             Ref
 	Key                             key.Value

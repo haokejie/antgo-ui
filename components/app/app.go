@@ -18,7 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/appstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/value"
 	"io"
@@ -123,7 +122,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
@@ -139,7 +138,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if defaults == nil {
 			defaults = &config.AppConfig{}
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := resolved.Hash
 		rawProps := map[string]protocol.ComputedValue{"message": ownMessage, "notification": ownNotification}
 		for name, raw := range map[string]any{"prefixCls": p.PrefixCls, "className": p.Class, "rootClassName": p.RootClass} {
 			node, e := encode(raw)
@@ -229,8 +228,8 @@ func New(props Props, children ...templ.Component) templ.Component {
 		holderNodes := []templ.Component{modal.NewHolder(modal.HolderProps{Ref: instance.Modal, Sources: p.ModalSources}), message.NewHolder(mh), notification.NewHolder(nh)}
 		holderNodes = append(holderNodes, actual...)
 		body := render.Group(holderNodes...)
-		if !resolved.Effective.ZeroRuntime.Or(false) && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
-			if e = scope.RegisterSharedStyle(appstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), appstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls)); e != nil {
+		if !resolved.ZeroRuntime && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
+			if e = scope.RequireSharedStyle(appstyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), func() string { return appstyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls) }); e != nil {
 				return e
 			}
 		}
@@ -294,7 +293,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 					return e
 				}
 			}
-			styleConfig, e := protocol.Marshal("AppConfig", protocol.AppConfig{HashClass: hash, RootPrefix: settings.PrefixCls, ZeroRuntime: resolved.Effective.ZeroRuntime.Or(false)})
+			styleConfig, e := protocol.Marshal("AppConfig", protocol.AppConfig{HashClass: hash, RootPrefix: settings.PrefixCls, ZeroRuntime: resolved.ZeroRuntime})
 			if e != nil {
 				return e
 			}

@@ -637,16 +637,16 @@ func New(props Props, children ...templ.Component) templ.Component {
 		}(); err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
 		if isPopover {
-			if err = scope.RegisterSharedStyle(popoverstyles.ID(prefix, strings.ReplaceAll(settings.PrefixCls, ".", "")), popoverstyles.CSS(prefix, strings.ReplaceAll(settings.PrefixCls, ".", ""))); err != nil {
+			if err = scope.RequireSharedStyle(popoverstyles.ID(prefix, strings.ReplaceAll(settings.PrefixCls, ".", "")), func() string { return popoverstyles.CSS(prefix, strings.ReplaceAll(settings.PrefixCls, ".", "")) }); err != nil {
 				return err
 			}
-		} else if !resolved.Effective.ZeroRuntime.Or(false) {
-			if err = scope.RegisterSharedStyle(tooltipstyles.ID(prefix, strings.ReplaceAll(settings.PrefixCls, ".", "")), tooltipstyles.CSS(prefix, strings.ReplaceAll(settings.PrefixCls, ".", ""))); err != nil {
+		} else if !resolved.ZeroRuntime {
+			if err = scope.RequireSharedStyle(tooltipstyles.ID(prefix, strings.ReplaceAll(settings.PrefixCls, ".", "")), func() string { return tooltipstyles.CSS(prefix, strings.ReplaceAll(settings.PrefixCls, ".", "")) }); err != nil {
 				return err
 			}
 		}

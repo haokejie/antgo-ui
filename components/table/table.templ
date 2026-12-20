@@ -16,7 +16,7 @@ templ template(v view) {
 
 templ tableContent(v view) {
  @v.TopPagination
- <div class={v.Prefix,templ.KV(v.Prefix+"-virtual",v.VirtualEnabled),templ.KV(v.Prefix+"-medium",v.Size=="middle"),templ.KV(v.Prefix+"-small",v.Size=="small"),templ.KV(v.Prefix+"-bordered",v.Bordered),templ.KV(v.Prefix+"-empty",len(v.Rows)==0&&v.Virtual==nil),templ.KV(v.Prefix+"-no-header",!v.HasTitle&&!v.ShowHeader),v.CSSVar,v.Prefix+"-css-var",v.Hash,v.State.ClassNames["section"],layoutClasses(v.Layout.Classes)} data-antgo-table-section data-antgo-table-geometry-owner={v.ID} data-antgo-table-style data-antgo-semantic-part="section" data-antgo-semantic-part-owner={v.ID}>
+ <div class={v.Prefix,templ.KV(v.Prefix+"-virtual",v.VirtualEnabled),templ.KV(v.Prefix+"-medium",v.Size=="middle"),templ.KV(v.Prefix+"-small",v.Size=="small"),templ.KV(v.Prefix+"-bordered",v.Bordered),templ.KV(v.Prefix+"-empty",!v.Browser&&len(v.Rows)==0&&v.Virtual==nil),templ.KV(v.Prefix+"-no-header",!v.HasTitle&&!v.ShowHeader),v.CSSVar,v.Prefix+"-css-var",v.Hash,v.State.ClassNames["section"],layoutClasses(v.Layout.Classes)} data-antgo-table-section data-antgo-table-geometry-owner={v.ID} data-antgo-table-style data-antgo-semantic-part="section" data-antgo-semantic-part-owner={v.ID}>
   if v.HasTitle {
    <div class={v.Prefix+"-title",v.State.ClassNames["title"]} data-antgo-table-title data-antgo-semantic-part="title" data-antgo-semantic-part-owner={v.ID}>@v.Title</div>
   }
@@ -140,7 +140,7 @@ templ bodyRows(v view) {
    }
   </tr>
  }
- if len(v.Rows)==0 {
+ if !v.Browser&&len(v.Rows)==0 {
   <tr class={v.Prefix+"-placeholder"}><td class={v.Prefix+"-cell"} colspan={fmt.Sprint(len(v.Leaves))}>
    if v.Layout.EmptyStyle!="" {
     <div class={v.Prefix+"-expanded-row-fixed"} data-antgo-table-empty-fixed data-antgo-table-geometry-owner={v.ID}>@v.Empty</div>

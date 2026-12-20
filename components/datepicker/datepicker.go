@@ -17,17 +17,16 @@ import (
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/dateclock"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/icons"
 	"github.com/haokejie/antgo-ui/internal/pickerfamily"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/datepickerstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"io"
 	"maps"
 	"slices"
@@ -333,18 +332,20 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		resolved, e := config.Current(ctx)
+		resolved, e := configuration.CurrentStyle(ctx)
 		if e != nil {
 			return e
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
-		zero := resolved.Effective.ZeroRuntime.Or(false)
+		hash := resolved.Hash
+		zero := resolved.ZeroRuntime
 		consumer, e := configuration.TokenConsumer(ctx, "DatePicker")
 		if e != nil {
 			return e
 		}
 		if !zero && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
-			if e = scope.RegisterSharedStyle(datepickerstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), datepickerstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); e != nil {
+			if e = scope.RequireSharedStyle(datepickerstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return datepickerstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); e != nil {
 				return e
 			}
 		}
@@ -632,6 +633,14 @@ func New(props Props) templ.Component {
 				wire["disabledDates"] = disabledDates
 			}
 		}
+		plainPanel := p.renderer == nil && !p.timePicker && len(p.Components.Panels) == 0 &&
+			len(p.Cells) == 0 && len(p.TimeCells) == 0 && !p.PrevIcon.IsSet() && !p.NextIcon.IsSet() &&
+			!p.SuperPrevIcon.IsSet() && !p.SuperNextIcon.IsSet()
+		renderMode, e := render.ResolveMode(p.RenderMode, settings.RenderMode, render.BrowserIf(plainPanel))
+		if e != nil {
+			return fmt.Errorf("datepicker: %w (custom panels, cells, navigation icons, TimePicker and Renderer require Server)", e)
+		}
+		rootAttrs["data-antgo-render-mode"] = string(renderMode)
 		var initial initialView
 		prepareWire := wire
 		if p.multiple != nil {
@@ -642,7 +651,7 @@ func New(props Props) templ.Component {
 			prepareWire = maps.Clone(wire)
 			prepareWire["disabledPair"] = [2]bool{true, true}
 		}
-		if e = run(ctx, "prepare", map[string]any{"id": root, "prefix": prefix, "cssVar": settings.CSSVar.Key, "config": prepareWire}, &initial); e != nil {
+		if e = run(ctx, "prepare", map[string]any{"id": root, "prefix": prefix, "cssVar": settings.CSSVar.Key, "config": prepareWire, "browser": renderMode == rendering.Browser}, &initial); e != nil {
 			return e
 		}
 		panels := initial.Panels

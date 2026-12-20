@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
@@ -64,6 +65,8 @@ func ContentRole(ctx context.Context) Role { r, _ := ctx.Value(roleKey{}).(Role)
 type PanelParts struct{ Picker, Presets content.Node }
 type PanelRender func(context.Context, content.Node, PanelParts) (content.Node, error)
 type Props struct {
+	// RenderMode selects where initial content is rendered. Omit it to inherit.
+	RenderMode                      rendering.Mode
 	ID, PrefixCls, Class, RootClass string
 	Key                             key.Value
 	Attrs                           templ.Attributes

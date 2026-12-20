@@ -45,10 +45,18 @@
 - 用 [`option.Value`](option/) 区分省略、null 和显式零值。对 [`content.Node`](content/content.go) 分清声明存在、可渲染和条件判断。数字 `0` 可以渲染，但逻辑值为假。例如 Input 的前后缀用 `Renderable()`，不能因为值为 0 丢掉插槽。
 - 保持已有调用方式。兼容旧字段时，在一个入口明确优先级、冲突处理和弃用条件。使用方可观察的变化要更新对应 README 或演示。Go 用 `gofmt`，TypeScript 遵循[严格类型配置](tools/web/tsconfig.browser.json)和 [Biome](biome.json)。
 
+### 首屏渲染模式
+
+- 对外统一使用 [antgo.RenderMode](antgo.go) 和 `antgo.Auto`、`antgo.Browser`、`antgo.Server`。组件包通过 [rendering.Mode](rendering/mode.go) 引用同一类型。只有存在两种真实实现时才提供 RenderMode。静态结构由 Go 直接输出。
+- 用 [render.ResolveMode](internal/render/mode.go) 合并组件配置、`config.CurrentConfig(ctx).RenderMode` 和组件策略。只有一种可行实现时，使用 `ServerOnly` 或 `BrowserOnly`。一般数据集合统一用 `render.CollectionMode` 判断数量和虚拟滚动条件。空值继承，显式 Auto 重置偏好。组件明确请求不支持的模式要报错，上层偏好不能导致丢失 Go 回调或子组件。将实际模式写到声明节点的 `data-antgo-render-mode`。
+- Browser 只准备容器、必要结构和配置。复用浏览器既有的更新逻辑生成首屏，避免 Go 完整算一遍再丢掉结果。Server 复用既有 SSR 投影，保持初始值、语义和键的一致性。用真实内容验证挂载、局部刷新、焦点、卸载和回滚。临时首屏样式与运行时样式分开管理，遵循同一套 nonce 和归属检查。
+- 模式只控制首屏。模型、事件、权限和按需取数仍按原协议处理。新增策略时，在 [渲染模式说明](internal/docsite/rendering.templ) 和组件 API 中记录选择条件。测试需对照原始 HTML 和挂载后的实际交互，并覆盖不支持的组合。
+- 多次复用同一声明时，只可复用与当前请求无关的不可变数据。以 [Table](components/table/records.go) 为例，固定行键的浏览器表格可通过 `protocol.PrepareField` 预先校验行数据。同一声明在不同 Provider 下渲染时，要重新判断行键和适用的渲染模式。模型、事件、主题及 Go 回调按请求处理。
+
 ### 添加组件或能力
 
 1. 先核对[固定上游](tests/conformance/upstream.json)中实际的参数、默认值、DOM 和交互。沿用同类组件的 Props、事件和内容类型。只供一个组件使用的逻辑就近维护，有共同语义时复用共享实现。
-2. 在 Go 端输出可直接阅读的 HTML。需要脚本或样式时，通过 `scope.Require` 声明资源。[构建器](tools/web/build.mjs)按组件目录发现 `client.ts` 和 `style.css`。另有静态样式、特殊前缀或独立入口时，再核对相应登记。
+2. 依照[首屏渲染模式](#首屏渲染模式)输出 HTML 和配置。需要脚本或样式时，通过 `scope.Require` 声明资源。[构建器](tools/web/build.mjs)按组件目录发现 `client.ts` 和 `style.css`。另有静态样式、特殊前缀或独立入口时，再核对相应登记。
 3. 有交互的组件在真实根节点登记，通过现有 `mount` 和 `lifecycle` 管理订阅和清理。包装已有组件时保留真实控件和事件来源，不重复实现值、焦点、键盘或浮层控制。
 4. 在 [componentGroups](internal/docsite/component_pages.go) 的对应分类登记组件页，路由、搜索、侧栏和总览共用这份清单。总览配图放在 [covers](internal/docsite/static/covers/)，按路由末段命名并记录来源。正常演示使用公共 API，压力测试和故障注入场景与正常演示隔离。新增浏览器用例要登记测试归属。
 
@@ -62,7 +70,7 @@
 
 **先确定谁保存值。** 一个字段只用一份业务状态。静态受控值由调用方更新，默认值用于初始化，`state.Bind` 连接模型，命名的 Form.Item 经 [internal/control](internal/control/) 接管字段。受控值和默认值能否并存按组件契约判断，避免用统一的互斥规则改变既有行为。输入草稿、展开状态和滚动位置按各自生命周期管理。
 
-- [state.New](state/state.go) 保存初值快照。同一模型复用同一个 Ref，不同 Ref 不得同名。组件共享值或响应命令时，更新受影响的节点，保留未变化控件的焦点、选区和编辑状态。
+- [state.New](state/state.go) 保存初值快照。同一模型复用同一个 Ref，不同 Ref 不得同名。组件共享值或响应命令时，更新受影响的节点，保留未变化控件的焦点、选区和编辑状态。没有独立 DOM ID 的可聚焦子项可参考 Pagination，通过 `identifyFocusPart` 登记稳定键，由组件的 `registerFocusControl` 解析当前子项。仅当组件身份与子项键都匹配、目标仍可用时才恢复焦点。
 - 浏览器组件用 `context.models.subscribe(update, [binding, condition])` 声明读取的绑定和条件，包括嵌套配置。只用一个字段时按路径绑定。空列表只接收显式刷新。用 `owner.cleanup` 注销订阅，局部主题变化用 `context.themes.observe(root, update, { signal: owner.signal, tokens: ["colorText"] })` 监听。只声明 JavaScript 实际读取的项，例如 `Tree.titleHeight`、`screen*`。只依赖命名空间或样式模式的订阅传空数组。由 CSS 变量驱动的颜色无需重新渲染组件。
 - 连续的绝对位置输入用 [latestFrame](internal/browser/shared/frame.ts) 合并，同一帧先处理输入，再更新依赖它的视觉效果。相对滚动量先累加。阻止默认行为要同步执行，结束回调前调用 `flush()`，销毁时通过 AbortSignal 或 `cancel()` 清理。测试应同时覆盖同帧突发输入、最后一次移动和卸载。
 - 验证高频交互时，同时检查目标控件和无关控件。输入、拖动和弹层开关应保留联动效果，避免无关示例重复写入 DOM 或请求服务端。
@@ -97,6 +105,9 @@
 - 变体复用 [variantcontext](internal/variantcontext/context.go)。通常先看组件显式值，再看 Form、组件级配置和全局 Variant。兼容旧属性或限制可用变体时，在共享解析入口处理，并覆盖不支持的继承值。
 - 预览内置主题时，优先把 `config.Props.TokenBindings` 和控件绑定到同一份标量状态。增量计算和 CSSOM 变更必须与完整主题结果一致。验证动态样式时读取生效的 CSS 规则和计算样式，`style.textContent` 只反映上一次写入的文本。
 - 主题派生只维护一份[规则源](internal/schema/theme/source/)，由[生成器](tools/web/theme.mjs)供两端使用。新增 token 时核对类型、默认值、派生规则和 CSS 变量。语言包由[固定来源](internal/schema/locales.json)提取，缺失翻译和非法类型分别处理。
+- 共享的结构样式用 `scope.RequireSharedStyle(id, build)` 注册，ID 要包含影响 CSS 的全部参数。一个请求内，同一 ID 只展开一次。实例样式继续按节点注册。内部渲染用 `configuration.CurrentStyle(ctx)` 读取样式哈希、ZeroRuntime 和当前作用域的只读 Token。不能修改其中的 map，也不能把它们传给业务回调。对外提供主题时用 `config.Current(ctx)` 返回独立副本。
+- 只有单独使用时完全依赖 SSR 的布局才用 `scope.RequireLayout`。同一组件带事件、自动聚焦等交互时用 `scope.Require`。测试要覆盖纯布局、混合页面和动态挂载。
+- 首屏配置通过 `resultFrom` 引用同页已出现的完整主题结果。每个 Provider 保留自己的作用域、绑定和样式。Region 返回独立结果，不能依赖初始页面里的引用。
 - 结构样式按组件前缀、主题和变量作用域复用。语义类名、样式只作用于所属节点。用 [Go 语义样式](internal/semanticstyles/)和[客户端实现](internal/browser/shared/semantic-styles.ts)处理合并，保留简写与长写顺序、清空和数值精度。
 - 资源由 manifest 和 `App.Assets()` 提供，保持按需加载、内容指纹和完整性校验。用户内容安全编码，内部属性冲突明确报错。局部片段不能带任意脚本、内联事件或未受管理的样式。宿主控制 CSP 响应头，受管样式、浮层和局部更新沿用页面 nonce。见 [严格 CSP 示例](examples/csp/main.go)。
 - 开发诊断只在 `Development` 下启用。警告去重和回滚遵守当前应用及请求边界。诊断不替代无效数据的错误处理，不记录令牌、请求正文或敏感 URL。
@@ -171,6 +182,21 @@
 | 跨组件或发布验收 | 按影响选择 `go test ./...`、`go vet ./...`、相关包 `go test -race` 和下方共享回归 | 无法界定影响或最终整库验收时，执行完整回归并核对视觉、触摸和分发 |
 
 修改 TS 时，可用 `npm --prefix tools/web run typecheck` 或 `npm --prefix tools/web run lint` 单独定位问题。`npm --prefix tools/web run format` 会写入多处文件，局部修改优先只格式化目标文件。
+
+### 性能回归
+
+[固定场景](tools/perf/main.go)使用项目组件和生产资源。对比同一设备、相同版本的 Go 与 Chromium，先更新生成物，再分别运行以下命令。不要在构建或其他压测同时运行时比较耗时。
+
+```sh
+go test ./tools/perf -run '^$' -bench BenchmarkRender -benchmem -count=3
+go test ./components/table -run '^$' -bench BenchmarkFreshTable -benchmem -count=3
+npm --prefix tools/web run perf
+npm --prefix tools/web run perf -- fields drag
+```
+
+`BenchmarkRender` 统计复用页面声明时执行一次 `Document.Render` 的耗时、累计分配字节和分配次数。`BenchmarkFreshTable` 每轮重新创建声明并渲染表格，覆盖查询得到一批新数据后的首次开销。两个基准使用不同的页面结构，分别做同场景前后对比。定位 CPU 或内存热点可配合 `-cpuprofile`、`-memprofile` 和 `go tool pprof`，把输出写到仓库外。
+
+[浏览器基准](tools/web/perf.mjs)自行启动临时本地服务，每个场景使用新的浏览器上下文。输出每页一行 JSON，记录响应首字节、首次内容绘制、运行时就绪、长任务、资源体积、DOM 规模及垃圾回收后的堆占用。纯静态页以 DOMContentLoaded 计时。耗时和帧间隔用于同机对比，断言检查交互结果、额外请求、重复渲染和生命周期。连续执行 100 轮弹窗和 Region 操作时，在第 50 和第 100 轮等待波纹结束后再比较节点与监听器数量。
 
 ### 浏览器检查
 

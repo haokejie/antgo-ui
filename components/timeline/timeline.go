@@ -6,12 +6,12 @@ import (
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/components/steps"
 	"github.com/haokejie/antgo-ui/config"
+	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/timelinestyles"
 	"github.com/haokejie/antgo-ui/internal/stepscontext"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -135,11 +135,11 @@ func New(props Props, children ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := resolved.Hash
 		scope.Require("timeline")
 		frame := &stepscontext.Frame{RootTag: "ol", ItemTag: "li", Component: "timeline", ComponentPrefix: prefix, SuppressProviderSemantic: true, RailFollowPrevStatus: p.Reverse, Warnings: warnings, OrderedStyles: styles}
 		inner := steps.Props{ID: p.ID, Ref: steps.NewRef(p.Ref.ID()), Key: p.Key, Class: class, RootClass: p.RootClass, Attrs: p.Attrs, Events: p.Events, Items: stepItems(p.Items), Current: option.Some(float64(len(p.Items) - 1)), Type: steps.Dot, Orientation: p.Orientation, Variant: p.Variant, ClassNames: classes, Style: ordinary}
@@ -147,8 +147,8 @@ func New(props Props, children ...templ.Component) templ.Component {
 			return err
 		}
 		// Native insertion effects publish the child Steps styles before Timeline.
-		if !resolved.Effective.ZeroRuntime.Or(false) && render.FragmentID(ctx) == "" {
-			return scope.RegisterSharedStyle(timelinestyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), timelinestyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls))
+		if !resolved.ZeroRuntime && render.FragmentID(ctx) == "" {
+			return scope.RequireSharedStyle(timelinestyles.ID(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls), func() string { return timelinestyles.CSS(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls) })
 		}
 		return nil
 	})

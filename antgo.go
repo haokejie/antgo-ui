@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"github.com/haokejie/antgo-ui/rendering"
 	"html"
 	"io"
 	"net/http"
@@ -28,7 +29,18 @@ import (
 // Warning is an independent development diagnostic snapshot delivered after a successful Go render.
 type Warning = devwarning.Message
 
+// RenderMode selects where the initial presentation is built.
+type RenderMode = rendering.Mode
+
+const (
+	Auto    = rendering.Auto
+	Browser = rendering.Browser
+	Server  = rendering.Server
+)
+
 type Options struct {
+	// RenderMode sets the application preference. The zero value uses Auto.
+	RenderMode RenderMode
 	// Development enables request-local SSR and page-local browser diagnostics.
 	Development bool
 	// WarningHandler receives successful Go-render diagnostics. Nil uses the standard logger.
@@ -46,6 +58,7 @@ type Options struct {
 	ThemeEndpoint      string
 }
 type App struct {
+	renderMode         RenderMode
 	development        bool
 	warningHandler     func(Warning)
 	prefix             string
@@ -74,6 +87,9 @@ type Transport struct {
 type PreparedPage struct{ head, body, scripts []byte }
 
 func New(options Options) (*App, error) {
+	if err := options.RenderMode.Validate(); err != nil {
+		return nil, err
+	}
 	if err := configuration.ValidateSpinDefault(options.SpinIndicator, options.EmptySpinIndicator, options.Contents); err != nil {
 		return nil, err
 	}
@@ -95,7 +111,7 @@ func New(options Options) (*App, error) {
 			return nil, fmt.Errorf("antgo: ThemeEndpoint must be a clean same-origin absolute path")
 		}
 	}
-	return &App{development: options.Development, warningHandler: options.WarningHandler, prefix: prefix, bundle: b, algorithms: options.Algorithms, semantics: options.Semantics, contents: options.Contents, spinIndicator: options.SpinIndicator, emptySpinIndicator: options.EmptySpinIndicator, themeEndpoint: options.ThemeEndpoint}, nil
+	return &App{renderMode: options.RenderMode, development: options.Development, warningHandler: options.WarningHandler, prefix: prefix, bundle: b, algorithms: options.Algorithms, semantics: options.Semantics, contents: options.Contents, spinIndicator: options.SpinIndicator, emptySpinIndicator: options.EmptySpinIndicator, themeEndpoint: options.ThemeEndpoint}, nil
 }
 func (a *App) withContents(ctx context.Context) context.Context {
 	return configuration.WithSpinDefault(contents.WithRegistry(ctx, a.contents), a.spinIndicator, a.emptySpinIndicator)
@@ -122,12 +138,16 @@ func buffered(data []byte) templ.Component {
 }
 
 func (a *App) Prepare(ctx context.Context, props PageProps, body templ.Component) (*PreparedPage, error) {
+	return a.prepare(ctx, props, body, false)
+}
+
+func (a *App) prepare(ctx context.Context, props PageProps, body templ.Component, document bool) (*PreparedPage, error) {
 	ctx = devwarning.WithContext(ctx, a.development, a.warningHandler)
 	scope := render.NewScope()
 	if err := scope.ClaimID("antgo-config"); err != nil {
 		return nil, err
 	}
-	scope.Require("base")
+	scope.RequireLayout("base")
 	ctx = a.withContents(semanticstyles.WithRegistry(render.WithScope(templ.ClearChildren(ctx), scope), a.semantics))
 	if props.Config.ID != "" || props.Config.Key.IsSet() {
 		return nil, fmt.Errorf("antgo: root config ID/Key are fixed; use config.Provider for local scopes")
@@ -135,6 +155,9 @@ func (a *App) Prepare(ctx context.Context, props PageProps, body templ.Component
 	rootConfig := theme.Config{}
 	if props.Config.Theme != nil {
 		rootConfig = *props.Config.Theme
+	}
+	if props.Config.RenderMode == "" {
+		props.Config.RenderMode = a.renderMode
 	}
 	settings, err := configuration.EncodeProps(props.Config)
 	if err != nil {
@@ -192,8 +215,24 @@ func (a *App) Prepare(ctx context.Context, props PageProps, body templ.Component
 		name := a.bundle.CSPDiagnostics()
 		fmt.Fprintf(&head, `<script src="%s" integrity="%s"%s></script>`, html.EscapeString(a.bundle.URL(a.prefix, name)), a.bundle.Integrity(name), nonce)
 	}
+	static := document && !a.development && props.Head == nil && scope.StaticLayout()
+	preload := func(name string) {
+		if seen[name] {
+			return
+		}
+		fmt.Fprintf(&head, `<link rel="modulepreload" href="%s" integrity="%s"%s>`, html.EscapeString(a.bundle.URL(a.prefix, name)), a.bundle.Integrity(name), nonce)
+		seen[name] = true
+	}
+	if !static {
+		preload(a.bundle.Runtime())
+	}
 	for _, id := range ids {
-		for _, name := range a.bundle.Resource(id).CSS {
+		resource := a.bundle.Resource(id)
+		if !static && len(resource.JS) > 0 {
+			// The manifest lists static imports before the component entry.
+			preload(resource.JS[len(resource.JS)-1])
+		}
+		for _, name := range resource.CSS {
 			if !seen[name] {
 				fmt.Fprintf(&head, `<link rel="stylesheet" href="%s" integrity="%s"%s>`, html.EscapeString(a.bundle.URL(a.prefix, name)), a.bundle.Integrity(name), nonce)
 				seen[name] = true
@@ -219,6 +258,9 @@ func (a *App) Prepare(ctx context.Context, props PageProps, body templ.Component
 			return nil, fmt.Errorf("antgo: invalid transport header %q", key)
 		}
 	}
+	if static {
+		return &PreparedPage{head: head.Bytes(), body: bodyHTML.Bytes()}, nil
+	}
 	runtime := protocol.ThemeRuntime{Algorithms: a.algorithms.Algorithms(), Stamp: a.algorithms.Stamp()}
 	if a.themeEndpoint != "" {
 		runtime.Endpoint = &a.themeEndpoint
@@ -229,7 +271,10 @@ func (a *App) Prepare(ctx context.Context, props PageProps, body templ.Component
 		return nil, err
 	}
 	var scripts bytes.Buffer
-	fmt.Fprintf(&scripts, `<script type="application/json" id="antgo-config"%s>%s</script><script type="module" src="%s"%s></script>`, nonce, data, html.EscapeString(a.bundle.URL(a.prefix, a.bundle.Runtime())), nonce)
+	scripts.Grow(len(data) + 256)
+	fmt.Fprintf(&scripts, `<script type="application/json" id="antgo-config"%s>`, nonce)
+	scripts.Write(data)
+	fmt.Fprintf(&scripts, `</script><script type="module" src="%s"%s></script>`, html.EscapeString(a.bundle.URL(a.prefix, a.bundle.Runtime())), nonce)
 	devwarning.Publish(ctx)
 	return &PreparedPage{head: head.Bytes(), body: bodyHTML.Bytes(), scripts: scripts.Bytes()}, nil
 }
@@ -237,7 +282,7 @@ func (a *App) Prepare(ctx context.Context, props PageProps, body templ.Component
 func (a *App) Document(props PageProps, children ...templ.Component) templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		ctx, merged := render.Children(ctx, children)
-		page, err := a.Prepare(ctx, props, render.Group(merged...))
+		page, err := a.prepare(ctx, props, render.Group(merged...), true)
 		if err != nil {
 			return err
 		}
@@ -246,6 +291,7 @@ func (a *App) Document(props PageProps, children ...templ.Component) templ.Compo
 			lang = "en"
 		}
 		var out bytes.Buffer
+		out.Grow(len(page.head) + len(page.body) + len(page.scripts) + 128)
 		fmt.Fprintf(&out, `<!doctype html><html lang="%s"><head>`, html.EscapeString(lang))
 		out.Write(page.head)
 		out.WriteString("</head><body>")

@@ -12,6 +12,7 @@ import (
 	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/state"
 	"github.com/haokejie/antgo-ui/value"
@@ -147,6 +148,8 @@ type DropInfo[K any] struct {
 }
 
 type Props[K any] struct {
+	// RenderMode selects where initial content is rendered. Omit it to inherit.
+	RenderMode                        rendering.Mode
 	directory                         bool
 	ID, Class, RootClass, PrefixCls   string
 	Ref                               Ref

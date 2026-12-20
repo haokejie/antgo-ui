@@ -62,6 +62,7 @@ func Region(id string, children ...templ.Component) templ.Component {
 			return err
 		}
 		ctx, merged := Children(ctx, children)
+		scope.interactive = true
 		ctx = WithRegion(ctx, id)
 		themeID, layout, err := RegionContext(ctx)
 		if err != nil {

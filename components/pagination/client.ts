@@ -14,7 +14,10 @@ import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { mountElementDOMEvents, validateDOMEvents } from "../../internal/browser/shared/dom-events";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
-import { registerFocusControl } from "../../internal/browser/shared/focus-control";
+import {
+  identifyFocusPart,
+  registerFocusControl,
+} from "../../internal/browser/shared/focus-control";
 import { resolveVariant, validateVariantSource } from "../../internal/browser/shared/form-variant";
 import { mountedScreens } from "../../internal/browser/shared/mounted-screens";
 import {
@@ -220,6 +223,12 @@ export const mount: Mount = (root, context) =>
       node.dataset.antgoSemanticPart = "item";
       node.dataset.antgoSemanticPartOwner = root.id;
     };
+    const itemControl = (node: HTMLLIElement) =>
+      node.querySelector<HTMLElement>("[data-antgo-pagination-control]") ?? node;
+    const rememberItem = (key: string, node: HTMLLIElement) => {
+      items.set(key, node);
+      identifyFocusPart(root, itemControl(node), key);
+    };
     const slot = (item: Item): HTMLLIElement => {
       const key = item.type === "page" ? item.key : item.type;
       let node = items.get(key);
@@ -235,7 +244,7 @@ export const mount: Mount = (root, context) =>
           a.textContent = item.page;
           node.append(a);
         } else node.append(...source(item.type));
-        items.set(key, node);
+        rememberItem(key, node);
       }
       node.dataset.antgoPaginationSlot = item.key;
       node.dataset.antgoPaginationKind = item.type;
@@ -267,7 +276,7 @@ export const mount: Mount = (root, context) =>
       } else {
         node.className = `${prefix}-${item.type} ${prefix}-${item.type}-custom-icon`;
       }
-      const control = node.querySelector<HTMLElement>("[data-antgo-pagination-control]") ?? node;
+      const control = itemControl(node);
       if (
         control !== node &&
         (control.dataset.antgoPaginationOwner !== root.id ||
@@ -373,7 +382,7 @@ export const mount: Mount = (root, context) =>
         if (li.dataset.antgoPaginationOwner !== root.id) continue;
         const kind = li.dataset.antgoPaginationKind ?? "",
           key = li.dataset.antgoPaginationSlot ?? "";
-        items.set(kind === "page" ? key : kind, li);
+        rememberItem(kind === "page" ? key : kind, li);
         if (names.includes(kind)) bodies.set(kind, [...li.childNodes]);
       }
     };
@@ -1005,7 +1014,16 @@ export const mount: Mount = (root, context) =>
           : undefined,
       ),
     );
-    owner.cleanup(registerFocusControl(root, { focus: () => ul?.focus(), blur: () => ul?.blur() }));
+    owner.cleanup(
+      registerFocusControl(root, {
+        focus: () => ul?.focus(),
+        blur: () => ul?.blur(),
+        part: (key) => {
+          const item = items.get(key);
+          return item ? itemControl(item) : null;
+        },
+      }),
+    );
     owner.cleanup(
       context.models.subscribe(
         (changes) => {

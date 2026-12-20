@@ -22,6 +22,5 @@ var component = func() string {
 // Register keys the shared hook by selector, hash, variable namespace and icon prefix.
 func Register(scope *render.Scope, prefix, hash, variables, icon string) error {
 	id := structuralstyles.IDWithIcon("result", prefix, hash, variables, "", icon)
-	css := structuralstyles.CSSWithIcon(component, prefix, hash, variables, "", icon)
-	return scope.RegisterSharedStyle(id, css)
+	return scope.RequireSharedStyle(id, func() string { return structuralstyles.CSSWithIcon(component, prefix, hash, variables, "", icon) })
 }

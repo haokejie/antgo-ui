@@ -8,12 +8,10 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/imagestyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"io"
 )
@@ -47,7 +45,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if err != nil {
 			return err
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
@@ -142,12 +140,12 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if v.PreviewPrefix == "" {
 			v.PreviewPrefix = prefix + "-preview"
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := resolved.Hash
 		v.Hash = hash
 		v.CSSVar = settings.CSSVar.Key
 		v.RootBase = templ.Classes(prefix, p.RootClass, prefix+"-css-var").String()
 		v.ImageBase = templ.Classes(prefix+"-img", p.Class, defaults.Class, hash, templ.KV(prefix+"-img-placeholder", placeholderTrue)).String()
-		wire, err := baseConfig(ctx, q, prefix, v.PreviewPrefix, settings.PrefixCls, settings.IconPrefixCls, hash, resolved.Effective.ZeroRuntime.Or(false), settings.Direction == config.RTL, settings.PopupContainer, inheritedMask, normal, popup)
+		wire, err := baseConfig(ctx, q, prefix, v.PreviewPrefix, settings.PrefixCls, settings.IconPrefixCls, hash, resolved.ZeroRuntime, settings.Direction == config.RTL, settings.PopupContainer, inheritedMask, normal, popup)
 		if err != nil {
 			return err
 		}
@@ -220,8 +218,10 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		if _, err = configuration.TokenConsumer(ctx, "Image"); err != nil {
 			return err
 		}
-		if !resolved.Effective.ZeroRuntime.Or(false) && render.FragmentID(ctx) == "" {
-			if err = scope.RegisterSharedStyle(imagestyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), imagestyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+		if !resolved.ZeroRuntime && render.FragmentID(ctx) == "" {
+			if err = scope.RequireSharedStyle(imagestyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return imagestyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/dop251/goja"
 	"github.com/haokejie/antgo-ui/internal/jsjson"
+	"maps"
 	"sync"
 	"time"
 )
@@ -13,14 +14,34 @@ import (
 var compiled = sync.OnceValues(func() (*goja.Program, error) { return goja.Compile("antgo-table-ssr.js", program, true) })
 
 func run(ctx context.Context, method string, input any, out any) error {
-	return runResolved(ctx, method, input, nil, out)
+	return new(evaluator).call(ctx, method, input, nil, out)
 }
 
 // The resolver lives only in this SSR VM call. The wire remains finite data;
 // the browser consumes the declarations collected by the original projection.
 type nativeResolver func(context.Context, json.RawMessage) (any, error)
 
-func runResolved(ctx context.Context, method string, input any, resolve nativeResolver, out any) error {
+// The initial plan, virtual window and presentation read the same rows.
+// Keep the decoded rows in one private VM for the duration of a table render.
+// Columns, callbacks and other evolving declarations are decoded per phase.
+type evaluator struct {
+	vm   *goja.Runtime
+	rows goja.Value
+}
+
+func (e *evaluator) project(ctx context.Context, method string, config map[string]any, state json.RawMessage, resolve nativeResolver, out any) error {
+	if e.rows != nil {
+		config = maps.Clone(config)
+		delete(config, "rows")
+	}
+	input := map[string]any{"config": config, "prefix": config["prefix"]}
+	if state != nil {
+		input["state"] = state
+	}
+	return e.call(ctx, method, input, resolve, out)
+}
+
+func (e *evaluator) call(ctx context.Context, method string, input any, resolve nativeResolver, out any) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
@@ -32,18 +53,32 @@ func runResolved(ctx context.Context, method string, input any, resolve nativeRe
 	if err != nil {
 		return err
 	}
-	vm := goja.New()
-	vm.SetMaxCallStackSize(256)
+	vm := e.vm
+	if vm == nil {
+		vm = goja.New()
+		vm.SetMaxCallStackSize(256)
+	}
 	callCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
 	stop := context.AfterFunc(callCtx, func() { vm.Interrupt(callCtx.Err()) })
 	defer stop()
-	if _, err = vm.RunProgram(code); err != nil {
-		return fmt.Errorf("table: initialize SSR: %w", err)
+	if e.vm == nil {
+		if _, err = vm.RunProgram(code); err != nil {
+			return fmt.Errorf("table: initialize SSR: %w", err)
+		}
+		e.vm = vm
 	}
 	data, err := jsjson.Decode(vm, raw)
 	if err != nil {
 		return err
+	}
+	if method == "prepare" || e.rows != nil {
+		config := data.ToObject(vm).Get("config").ToObject(vm)
+		if e.rows == nil {
+			e.rows = config.Get("rows")
+		} else if err := config.Set("rows", e.rows); err != nil {
+			return err
+		}
 	}
 	call, ok := goja.AssertFunction(vm.Get("AntgoTable").ToObject(vm).Get(method))
 	if !ok {

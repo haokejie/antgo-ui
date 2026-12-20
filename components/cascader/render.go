@@ -130,10 +130,10 @@ func sourcesTemplate(v view) templ.Component {
 	return group(nodes...)
 }
 func controllerTemplate(v view) templ.Component {
-	return element("template", templ.Attributes{"id": v.ID, "data-antgo-component": "cascader", "data-antgo-prefix": v.Prefix, "data-antgo-theme": v.Theme, "data-antgo-state-key": v.StateKey, "data-antgo-props": v.Config, "data-antgo-token-consumer": "Cascader", "data-antgo-css-var": v.CSSVar, "data-antgo-cascader-rendered": strconv.FormatBool(v.Rendered)}, sourcesTemplate(v))
+	return element("template", templ.Attributes{"id": v.ID, "data-antgo-component": "cascader", "data-antgo-render-mode": v.Mode, "data-antgo-prefix": v.Prefix, "data-antgo-theme": v.Theme, "data-antgo-state-key": v.StateKey, "data-antgo-props": v.Config, "data-antgo-token-consumer": "Cascader", "data-antgo-css-var": v.CSSVar, "data-antgo-cascader-rendered": strconv.FormatBool(v.Rendered)}, sourcesTemplate(v))
 }
 func panelTemplate(v view) templ.Component {
-	attrs := templ.Attributes{"id": v.ID, "class": v.Classes, "data-antgo-component": "cascader", "data-antgo-prefix": v.Prefix, "data-antgo-theme": v.Theme, "data-antgo-css-var": v.CSSVar, "data-antgo-state-key": v.StateKey, "data-antgo-props": v.Config, "data-antgo-token-consumer": "Cascader", "data-antgo-cascader-style": "", "data-antgo-reset": "false", "data-antgo-semantic-owner": v.ID, "data-antgo-semantic-state": v.Semantic.Key}
+	attrs := templ.Attributes{"id": v.ID, "class": v.Classes, "data-antgo-component": "cascader", "data-antgo-render-mode": v.Mode, "data-antgo-prefix": v.Prefix, "data-antgo-theme": v.Theme, "data-antgo-css-var": v.CSSVar, "data-antgo-state-key": v.StateKey, "data-antgo-props": v.Config, "data-antgo-token-consumer": "Cascader", "data-antgo-cascader-style": "", "data-antgo-reset": "false", "data-antgo-semantic-owner": v.ID, "data-antgo-semantic-state": v.Semantic.Key}
 	for k, x := range v.FieldRoot {
 		attrs[k] = x
 	}

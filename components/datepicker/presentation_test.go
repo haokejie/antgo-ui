@@ -3,6 +3,7 @@ package datepicker
 import (
 	"context"
 	"fmt"
+	"github.com/haokejie/antgo-ui/rendering"
 	"io"
 	"strings"
 	"testing"
@@ -20,10 +21,10 @@ func TestWeekNumberColumnAndPreviewAreIndependentOfPicker(t *testing.T) {
 		weeks     int
 		show      bool
 	}{
-		{New(Props{ID: "single", Now: now, ShowWeek: on, PreviewValue: off}), 6, true},
-		{New(Props{ID: "week", Now: now, Picker: Week, ShowWeek: off, PreviewValue: off}), 0, false},
-		{Range(RangeProps{ID: "range", Now: now, ShowWeek: on, PreviewValue: off}), 12, true},
-		{Multiple(MultipleProps{ID: "multiple", Now: now, ShowWeek: on, PreviewValue: off}), 6, true},
+		{New(Props{RenderMode: rendering.Server, ID: "single", Now: now, ShowWeek: on, PreviewValue: off}), 6, true},
+		{New(Props{RenderMode: rendering.Server, ID: "week", Now: now, Picker: Week, ShowWeek: off, PreviewValue: off}), 0, false},
+		{Range(RangeProps{RenderMode: rendering.Server, ID: "range", Now: now, ShowWeek: on, PreviewValue: off}), 12, true},
+		{Multiple(MultipleProps{RenderMode: rendering.Server, ID: "multiple", Now: now, ShowWeek: on, PreviewValue: off}), 6, true},
 	} {
 		body, c, err := directComponent(t, test.component)
 		if err != nil {
@@ -49,7 +50,7 @@ func TestRangeNavigationIconsAreCapturedPerPhysicalPanel(t *testing.T) {
 		_, err := io.WriteString(w, label)
 		return err
 	}))
-	body, _, err := directComponent(t, Range(RangeProps{ID: "navigation", Now: day(t, 2026, 11, 12), PrevIcon: icon, NextIcon: icon, SuperPrevIcon: icon, SuperNextIcon: icon}))
+	body, _, err := directComponent(t, Range(RangeProps{RenderMode: rendering.Server, ID: "navigation", Now: day(t, 2026, 11, 12), PrevIcon: icon, NextIcon: icon, SuperPrevIcon: icon, SuperNextIcon: icon}))
 	if err != nil {
 		t.Fatal(err)
 	}

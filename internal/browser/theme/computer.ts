@@ -60,7 +60,6 @@ export class ThemeComputer {
     return specification(value, this.registered);
   }
   remember(result: Resolved): void {
-    validateResolved(result, this.registered);
     const effective = merge(undefined, result.effective);
     const previous = this.cache.findIndex((entry) =>
       equalJSON(merge(undefined, entry.effective), effective),

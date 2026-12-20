@@ -134,6 +134,10 @@ func (p *referenceSpec) collectAPI(common map[string]string) error {
 					if err != nil {
 						return err
 					}
+					if key == "RenderMode" {
+						row.Type = "antgo.RenderMode"
+						row.Default = cmp.Or(row.Default, "继承，根默认 Auto")
+					}
 					table.Fields = append(table.Fields, row)
 				}
 			}

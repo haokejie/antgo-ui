@@ -40,6 +40,7 @@ export function closestLogical<T extends HTMLElement>(node: Node, selector: stri
   return null;
 }
 export function queryLogical<T extends HTMLElement>(tree: ParentNode, selector: string): T[] {
+  if (!portals.size) return Array.from(tree.querySelectorAll<T>(selector));
   const out = new Set<T>(
     [...tree.querySelectorAll<T>(selector)].filter((node) => logicalContains(tree, node)),
   );

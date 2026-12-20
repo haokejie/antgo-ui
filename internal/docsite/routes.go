@@ -2005,7 +2005,7 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				serveDocument(w, r, app, props, layout(documentation(nav), page.Name, c, scenes), devScript)
 				return
 			}
-			title := map[string]string{"/": "概览", overviewRoute: "组件总览", "/getting-started": "快速开始", "/components/button": "Button 按钮", "/runtime": "状态与事件", "/regions": "局部更新", "/themes": "主题与配置", "/themes/region": "主题与区域更新", "/conformance": "兼容性覆盖"}[route]
+			title := map[string]string{"/": "概览", overviewRoute: "组件总览", "/getting-started": "快速开始", "/rendering": "渲染模式", "/components/button": "Button 按钮", "/runtime": "状态与事件", "/regions": "局部更新", "/themes": "主题与配置", "/themes/region": "主题与区域更新", "/conformance": "兼容性覆盖"}[route]
 			var scenarios []demos.Scenario
 			if route == "/components/button" {
 				selected := query.Get("example")

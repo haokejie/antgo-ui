@@ -326,7 +326,7 @@ func OTP(props OTPProps) templ.Component {
 		if err = scope.RegisterStyle(semanticstyles.ID(p.ID), p.ID, css); err != nil {
 			return err
 		}
-		if err = scope.RegisterSharedStyle(inputstyles.OTPID(prefix), inputstyles.OTPCSS(prefix)); err != nil {
+		if err = scope.RequireSharedStyle(inputstyles.OTPID(prefix), func() string { return inputstyles.OTPCSS(prefix) }); err != nil {
 			return err
 		}
 		renderCtx := control.WithoutField(ctx)

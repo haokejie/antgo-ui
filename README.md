@@ -1,6 +1,6 @@
 # AntGo UI
 
-Go + templ 服务端渲染组件库，以 Ant Design **6.7.4**（`f7d669e065e0d1a4cc0f36c9afbb37a98a699812`）为固定实现基准。项目代码采用 [MIT 许可](LICENSE)。第三方代码、样式和资源沿用各自的许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Go + templ 组件库，支持服务端与浏览器协作渲染，以 Ant Design **6.7.4**（`f7d669e065e0d1a4cc0f36c9afbb37a98a699812`）为固定实现基准。项目代码采用 [MIT 许可](LICENSE)。第三方代码、样式和资源沿用各自的许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 兼容范围以 Ant Design React 6.7.4 为基准，涵盖 75 项公开组件及基础能力。查看[兼容性清单](tests/conformance/coverage.json)中的 API 对照、验证依据和 Go 使用边界。文档站的 `/conformance` 根据这份清单统计进度，快速检查与完整验证分别计数。
 
@@ -23,7 +23,39 @@ import (
 
 下文示例使用公开模块路径。完整的资源挂载和页面渲染代码见 [net/http 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/nethttp/main.go)和 [templ 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/templ/page.templ)。
 
-[运行示例](#本地运行) · [接入严格 CSP](#接入严格-csp) · [状态与事件](#声明式状态与事件) · [表单](#类型化表单) · [开发组件](CONVENTIONS.md)
+[运行示例](#本地运行) · [渲染模式](#渲染模式) · [接入严格 CSP](#接入严格-csp) · [状态与事件](#声明式状态与事件) · [表单](#类型化表单) · [开发组件](CONVENTIONS.md)
+
+## 渲染模式
+
+`RenderMode` 决定组件的首屏内容由谁生成。大多数页面可省略此参数。文档站的 [渲染模式](http://127.0.0.1:8080/rendering) 用三张可翻页的订单表演示差异。
+
+| 模式 | 首屏 | 推荐场景 |
+| --- | --- | --- |
+| `antgo.Auto` | 按数据量、虚拟滚动和 Go 回调选择 | 默认策略，混合页面 |
+| `antgo.Browser` | Go 输出容器、必要结构和配置，由浏览器生成数据行、图形或面板 | 大表格、虚拟树、日期和颜色选择 |
+| `antgo.Server` | Go 生成初始视图，浏览器继续处理交互 | 首屏要能读到的报表、需要立即显示的 SVG 二维码 |
+
+```go
+app, err := antgo.New(antgo.Options{RenderMode: antgo.Auto})
+if err != nil {
+    return err
+}
+page := antgo.PageProps{Config: config.Props{RenderMode: antgo.Server}}
+body := config.Provider(config.Props{RenderMode: antgo.Browser},
+    slider.New(slider.Props[float64]{ID: "amount"}),
+    qrcode.New(qrcode.Props{Value: "order-A01", RenderMode: antgo.Server}),
+)
+return app.Document(page, body).Render(ctx, w)
+```
+
+优先级从高到低依次为组件、最近的 Provider、页面和应用。留空表示继承，显式 `antgo.Auto` 会重置上层偏好。上层偏好与组件能力冲突时，组件保留支持的路径。直接在组件上指定不支持的模式会返回渲染错误，例如 `Server` 配合显式 Canvas。组件声明节点的 `data-antgo-render-mode` 标明实际选择。
+
+- [Table](components/table/README.md) 的普通数据达到 100 行或开启虚拟滚动时，Auto 优先由浏览器生成行。Tree 的普通数据达到 100 个节点或启用带高度的虚拟滚动时使用相同策略。List 支持直接传入 `[]string` 生成可分页的文本列表。
+- Select 的普通选项达到 100 条时在浏览器生成选中项。普通 Cascader、Calendar、DatePicker、Slider 和单色 ColorPicker 优先在浏览器准备交互视图。Go 内容插槽、定制面板和 Renderer 受各组件的 API 约束。
+- Modal、Drawer 默认由浏览器挂载。Server 可在完整页面中直接显示初始打开的弹层。Watermark 可为静态居中文字或指定宽高的图片生成服务端 SVG 预览。QRCode 可独立选择编码位置和显示格式。
+- Button、Tag、Card、Input、Form 等基础结构始终由 Go 输出。没有 RenderMode 参数的组件保持原渲染方式。
+
+渲染位置与取数方式相互独立。只要数据已下发，本地翻页、排序和拖拽都可在浏览器运行。需要查询新数据时，显式使用 [事件端点](#声明式状态与事件) 或局部更新。浏览器能读取下发的所有字段，业务服务应先完成权限过滤和字段裁剪。
 
 ## 从 6.6.7 升级
 
@@ -112,7 +144,7 @@ heart := icons.HeartTwoTone(icons.Props{TwoToneColor: "#eb2f96"})
 
 ## QRCode 二维码
 
-默认由浏览器编码和绘制。Go 校验参数和容量，输出控件及配置。页面首次显示就要能扫码、打印或在禁用 JavaScript 时使用，可让 Go 输出完整的内联 SVG。
+Auto 默认由浏览器编码和绘制。Go 校验参数和容量，输出控件及配置。页面首次显示就要能扫码、打印或在禁用 JavaScript 时使用，可让 Go 输出完整的内联 SVG。
 
 ```go
 // 浏览器绘制 Canvas
@@ -122,12 +154,12 @@ qrcode.New(qrcode.Props{Value: link})
 qrcode.New(qrcode.Props{Value: link, Type: qrcode.SVG})
 
 // Go 生成首屏 SVG
-qrcode.New(qrcode.Props{Value: link, RenderMode: qrcode.Server})
+qrcode.New(qrcode.Props{Value: link, RenderMode: antgo.Server})
 ```
 
 `RenderMode` 只决定首屏编码位置。服务端模式可省略 `Type` 或指定 `qrcode.SVG`，与显式 `qrcode.Canvas` 组合会报错。页面启动后，`Bind`、`BindSize` 和 `BindErrorLevel` 的变化由浏览器处理。
 
-从 v0.0.7 升级时，原来仅指定 `Type: qrcode.SVG` 的页面会改由浏览器生成 SVG。如需保留原来的首屏图案，补上 `RenderMode: qrcode.Server`。两种模式都会将二维码内容交给浏览器。
+从 v0.0.7 升级时，原来仅指定 `Type: qrcode.SVG` 的页面会改由浏览器生成 SVG。如需保留原来的首屏图案，补上 `RenderMode: antgo.Server`。两种模式都会将二维码内容交给浏览器。
 
 ## Flex 弹性布局
 
@@ -214,6 +246,10 @@ mux.Handle("/", templ.Handler(app.Document(
 ```
 
 完整 import 与服务入口见 [普通 Go 示例](examples/nethttp/main.go)。使用 `App.Prepare` 可在现有布局分别输出 `Head()`、`Body()`、`Scripts()`，不会重复执行组件。组件需置于 `Document` 或 `Prepare` 的请求上下文中。
+
+只用 Flex、Divider 和静态文本的页面可以省去浏览器运行时。用 `App.Document` 渲染，保持 `Development` 关闭且不传自定义 `Head`。加入事件、自动聚焦、状态绑定、Region 或交互组件后，页面会自动加载运行时。需要手动挂载组件的宿主可用 `App.Prepare` 保留启动脚本。
+
+`App.Assets()` 按请求的 `Accept-Encoding` 为较大的发布资源提供 gzip 压缩。HTML 仍由宿主控制传输编码。部署时同步更新 HTML 和带内容指纹的资源，避免缓存中的旧页面请求已移除的脚本。
 
 ## 声明式状态与事件
 

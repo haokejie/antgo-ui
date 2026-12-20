@@ -822,3 +822,18 @@ test("Pagination returning to the rendered page rejects a delayed query and acce
   expect(await page.evaluate(() => (window as unknown as GateWindow).pageGate.received)).toBe(2);
   expect(audit.errors).toEqual([]);
 });
+
+test("Pagination preserves the focused page when a keyboard query replaces its Region", async ({
+  page,
+}) => {
+  const audit = await open(page, "renderer");
+  const pager = root(page, "pagination-renderer");
+  const second = pager.locator(".ant-pagination-item-2 > a");
+  await second.focus();
+  await second.press("Enter");
+  await expect(pager.locator(".render-range")).toHaveText("11-20 / 95");
+  await expect(second).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(pager.locator(".ant-pagination-item-3 > a")).toBeFocused();
+  expect(audit.errors).toEqual([]);
+});

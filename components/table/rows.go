@@ -12,7 +12,25 @@ import (
 
 type captureContent func(string, Role, templ.Component) (templ.Component, error)
 
-func prepareRows[T any](ctx context.Context, p Props[T], id string, initial initialView, columns map[string]Column[T], records map[string]T, checkboxes map[string]templ.Component, capture captureContent, expansion expandableSource[T]) ([]rowView, []map[string]any, []map[string]any, error) {
+// Table plans are joined by primitive key identity, never by display order.
+// A virtual span can repeat a projection in its extra rows. Keep the first
+// occurrence, just as the visible row lookup does.
+type cellKey struct{ row, column string }
+type cellIndex map[cellKey]*plannedCell
+
+func indexCells(cells []plannedCell) cellIndex {
+	byKey := make(cellIndex, len(cells))
+	for i := range cells {
+		cell := &cells[i]
+		key := cellKey{keyToken(cell.Row), cell.Column}
+		if byKey[key] == nil {
+			byKey[key] = cell
+		}
+	}
+	return byKey
+}
+
+func prepareRows[T any](ctx context.Context, p Props[T], id string, initial initialView, presentation presentationIndex, columns map[string]Column[T], records map[string]T, checkboxes map[string]templ.Component, capture captureContent, expansion expandableSource[T]) ([]rowView, []map[string]any, []map[string]any, error) {
 	selection, err := selectionContents[T](p.RowSelection)
 	if err != nil {
 		return nil, nil, nil, err
@@ -21,36 +39,33 @@ func prepareRows[T any](ctx context.Context, p Props[T], id string, initial init
 	if selection != nil {
 		renderSelection = selection.tableSelectionCell()
 	}
-	rows := []rowView{}
+	rows := make([]rowView, 0, len(initial.Plan.FlatRows))
+	projections := indexCells(initial.Cells)
 	cells := []map[string]any{}
 	expanded := []map[string]any{}
 	for _, row := range initial.Plan.FlatRows {
-		record, ok := records[keyToken(row.Key)]
+		key := keyToken(row.Key)
+		record, ok := records[key]
 		if !ok {
 			return nil, nil, nil, fmt.Errorf("table: source plan contains unknown row")
 		}
 		rv := rowView{Key: string(row.Key), Canonical: rowHash(row.Key), Indent: row.Indent, Index: row.Index, RenderIndex: row.RenderIndex, Expanded: row.Expanded, ExpandedMounted: row.ExpandedMounted, Icon: row.Icon}
-		found := false
-		for _, native := range initial.Presentation.Body {
-			if keyToken(native.Key) == keyToken(row.Key) {
-				rv.Native, found = native, true
-				break
-			}
-		}
-		if !found {
+		body := presentation.body[key]
+		if body == nil {
 			return nil, nil, nil, fmt.Errorf("table: missing native row presentation")
 		}
-
-		for index, column := range initial.Plan.LeafColumns {
-			var native nativePresentedCell
-			found := false
-			for _, cell := range rv.Native.Cells {
-				if cell.ColumnIndex == index {
-					native, found = cell, true
-					break
-				}
+		rv.Native = *body
+		cellsByIndex := make([]*nativePresentedCell, len(initial.Plan.LeafColumns))
+		for i := range body.Cells {
+			cell := &body.Cells[i]
+			if cell.ColumnIndex < 0 || cell.ColumnIndex >= len(cellsByIndex) || cellsByIndex[cell.ColumnIndex] != nil {
+				return nil, nil, nil, fmt.Errorf("table: invalid native cell index %d", cell.ColumnIndex)
 			}
-			if !found {
+			cellsByIndex[cell.ColumnIndex] = cell
+		}
+		for index, column := range initial.Plan.LeafColumns {
+			native := cellsByIndex[index]
+			if native == nil {
 				return nil, nil, nil, fmt.Errorf("table: missing native cell presentation")
 			}
 			var customSelection templ.Component
@@ -68,18 +83,18 @@ func prepareRows[T any](ctx context.Context, p Props[T], id string, initial init
 				continue
 			}
 			cell := cellView{Column: column.Key, Selection: column.Kind == "selection", Expand: column.Kind == "expand", Index: index}
-			cell.Native = native
+			cell.Native = *native
 
 			if cell.Selection {
 				if renderSelection != nil {
 					cell.Content = customSelection
 				} else {
-					cell.Content = checkboxes[keyToken(row.Key)]
+					cell.Content = checkboxes[key]
 				}
 			} else if cell.Expand {
 				cell.Icon = row.Icon
 			} else if column.Kind != "placeholder" {
-				prepared, source, err := prepareDataCell(ctx, id, initial.Cells, columns, record, row, column.Key, index, false, capture)
+				prepared, source, err := prepareDataCell(ctx, id, projections[cellKey{key, column.Key}], columns, record, row, column.Key, index, false, capture)
 				if err != nil {
 					return nil, nil, nil, err
 				}
@@ -148,18 +163,11 @@ func prepareExpandIcon[T any](ctx context.Context, id string, components Compone
 }
 
 // Ordinary and virtual data cells share source lookup and one Go render/capture.
-func prepareDataCell[T any](ctx context.Context, id string, projections []plannedCell, columns map[string]Column[T], record T, row nativeFlatRow, column string, index int, extra bool, capture captureContent) (cellView, map[string]any, error) {
+func prepareDataCell[T any](ctx context.Context, id string, projected *plannedCell, columns map[string]Column[T], record T, row nativeFlatRow, column string, index int, extra bool, capture captureContent) (cellView, map[string]any, error) {
 	cell := cellView{Column: column, Index: index}
 	col, ok := columns[column]
 	if !ok {
 		return cell, nil, fmt.Errorf("table: unknown source column %q", column)
-	}
-	var projected *plannedCell
-	for i := range projections {
-		if keyToken(projections[i].Row) == keyToken(row.Key) && projections[i].Column == column {
-			projected = &projections[i]
-			break
-		}
 	}
 	if projected == nil {
 		return cell, nil, fmt.Errorf("table: missing source cell projection")

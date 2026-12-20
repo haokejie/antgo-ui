@@ -11,6 +11,7 @@ import (
 	"github.com/haokejie/antgo-ui/key"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/theme"
 	"github.com/haokejie/antgo-ui/wave"
@@ -19,6 +20,7 @@ import (
 )
 
 type Props struct {
+	RenderMode                    rendering.Mode
 	DividerVariant                string
 	StepsVariant, TimelineVariant variantcontext.Variant
 	Affix                         *LayoutConfig
@@ -260,6 +262,13 @@ type CardConfig struct {
 
 func EncodeProps(props Props) (protocol.ConfigSpec, error) {
 	preferences, settingsErr := Spec(props.PrefixCls, props.IconPrefixCls, string(props.ComponentSize), props.ComponentDisabled, string(props.Direction), props.Locale, formMessages(props.Form))
+	if err := props.RenderMode.Validate(); err != nil {
+		return preferences, err
+	}
+	if props.RenderMode != "" {
+		mode := string(props.RenderMode)
+		preferences.RenderMode = &mode
+	}
 	if settingsErr == nil && props.RenderEmpty != nil {
 		entries := make([]protocol.ConfigEmptyContent, 0, len(props.RenderEmpty))
 		for _, key := range slices.Sorted(maps.Keys(props.RenderEmpty)) {

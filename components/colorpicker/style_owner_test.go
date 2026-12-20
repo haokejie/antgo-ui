@@ -8,6 +8,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/option"
+	"github.com/haokejie/antgo-ui/rendering"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/theme"
 	"regexp"
@@ -27,7 +28,7 @@ func TestColorSSRSeparatesSemanticAndMutablePresentationStyles(t *testing.T) {
 		t.Fatal(err)
 	}
 	var output bytes.Buffer
-	if err = New(Props{
+	if err = New(Props{RenderMode: rendering.Server,
 		ID:    "color-style-owner",
 		Value: option.Some(color),
 		Styles: semantic.Styles{

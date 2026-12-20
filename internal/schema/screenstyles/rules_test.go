@@ -40,7 +40,8 @@ func TestScopedWidthQueries(t *testing.T) {
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
 			sheets := map[string]string{}
-			add := func(id, css string) error {
+			add := func(id string, build func() string) error {
+				css := build()
 				if prev, ok := sheets[id]; ok && prev != css {
 					return fmt.Errorf("collision on %s", id)
 				}
@@ -83,7 +84,7 @@ func TestScopedWidthQueries(t *testing.T) {
 func TestInvalidMediaTokensDoNotRegisterPartialRules(t *testing.T) {
 	for _, width := range []any{nil, math.NaN(), math.Inf(1), "0px){}"} {
 		called := false
-		err := backtopstyles.Register(func(string, string) error { called = true; return nil }, "demo", "", "ant", "ant", "anticon", "root", map[string]any{"screenMD": 800.0, "screenXS": width})
+		err := backtopstyles.Register(func(string, func() string) error { called = true; return nil }, "demo", "", "ant", "ant", "anticon", "root", map[string]any{"screenMD": 800.0, "screenXS": width})
 		if err == nil || called {
 			t.Fatal("invalid width was accepted or a partial sheet escaped")
 		}

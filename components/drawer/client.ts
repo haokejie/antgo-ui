@@ -91,8 +91,7 @@ export const validate = (root: HTMLElement, context: ComponentContext) => {
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, prefix, source } = read(root, context),
-      html = source.innerHTML;
+    const { c, prefix, source } = read(root, context);
     let portal: HTMLElement | undefined,
       holder: HTMLDivElement | undefined,
       wrapper: HTMLElement | undefined,
@@ -357,16 +356,15 @@ export const mount: Mount = (root, context) =>
     }
     function create() {
       if (portal) return;
-      const template = document.createElement("template");
-      template.innerHTML = html;
-      const nodes = [...template.content.children];
+      const content = document.importNode(source.content, true);
+      const nodes = [...content.children];
       if (
         nodes.length !== 1 ||
         !(nodes[0] instanceof HTMLDivElement) ||
         nodes[0].dataset.antgoDrawerPortal !== root.id
       )
         throw Error("drawer: invalid portal source");
-      for (const id of validatePreparedContent(template.content).keys())
+      for (const id of validatePreparedContent(content).keys())
         if (findDOMID(id)) throw Error(`drawer: duplicate prepared ID ${id}`);
       portal = nodes[0];
       wrapper =

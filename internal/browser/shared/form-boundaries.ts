@@ -46,9 +46,17 @@ export function boundaryContains(boundary: Boundary, node: Node): boolean {
 }
 export function fieldItem(control: HTMLElement): HTMLElement {
   const form = nearestForm(control);
-  const item = (form ? formElements(form, "[data-antgo-form-item]") : []).find(
-    (node) => node.id === control.dataset.antgoFieldItem,
-  );
+  const id = control.dataset.antgoFieldItem;
+  const tree = control.getRootNode();
+  const local =
+    id && (tree instanceof Document || tree instanceof DocumentFragment)
+      ? tree.getElementById(id)
+      : null;
+  // A projected field may live in a separate portal or an unattached subtree.
+  const item =
+    form && local?.hasAttribute("data-antgo-form-item") && nearestForm(local) === form
+      ? local
+      : form && formElements(form, "[data-antgo-form-item]").find((node) => node.id === id);
   if (
     !item ||
     form?.id !== control.dataset.antgoForm ||

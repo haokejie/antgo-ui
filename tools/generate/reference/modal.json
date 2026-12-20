@@ -132,6 +132,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 在浏览器挂载弹窗。Server 为首次打开的弹窗输出可见首屏，挂载后由浏览器定位并管理焦点。",
     "Content": "内容。",
     "Icon": "自定义图标。",
     "AutoFocusButton": "指定自动获得焦点的按钮。请使用 focusable.autoFocusButton 替代。",

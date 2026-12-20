@@ -129,7 +129,7 @@ func renderBody[T any](ctx context.Context, p Props[T], v view, state protocol.S
 			a := indexPart(v.ID, fmt.Sprintf("mark-%d", i))
 			a["data-antgo-slider-mark"] = strconv.Itoa(i)
 			class := v.Prefix + "-mark-text"
-			if plan.Marks[i].Active {
+			if i < len(plan.Marks) && plan.Marks[i].Active {
 				class += " " + v.Prefix + "-mark-text-active"
 			}
 			marks = append(marks, element.HTML("span")(withClass(a, class), markBody(label)))

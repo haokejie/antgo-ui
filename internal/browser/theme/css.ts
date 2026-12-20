@@ -61,6 +61,21 @@ export function cssValue(value: string): string {
   return output;
 }
 
+const defaultNames = new WeakMap<CSSVariable, string>();
+function variableName(v: CSSVariable, namespace?: Namespace) {
+  if (!namespace) return v.css;
+  if (namespace.prefix === "ant") {
+    const known = defaultNames.get(v);
+    if (known !== undefined) return known;
+  }
+  const name = CSS.escape(variable(namespace.prefix, v.css.slice("--ant-".length))).replaceAll(
+    "\\<",
+    "\\3c ",
+  );
+  if (namespace.prefix === "ant") defaultNames.set(v, name);
+  return name;
+}
+
 function declarations(
   variables: CSSVariable[],
   token: Resolved["token"],
@@ -77,12 +92,7 @@ function declarations(
       if (typeof value !== "string" && typeof value !== "number")
         throw new Error(`theme: invalid CSS scalar ${v.name}`);
       const text = typeof value === "number" && !v.unitless ? `${value}px` : String(value);
-      const publicName = namespace
-        ? CSS.escape(variable(namespace.prefix, v.css.slice("--ant-".length))).replaceAll(
-            "\\<",
-            "\\3c ",
-          )
-        : v.css;
+      const publicName = variableName(v, namespace);
       return `${publicName}:${cssValue(text)};${publicName === v.css ? "" : `${v.css}:var(${publicName});`}`;
     })
     .join("");

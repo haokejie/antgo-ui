@@ -1,1 +1,2 @@
 [data-antgo-modal-source][hidden]{display:none!important}
+[data-antgo-initial-kind="modal"] > [data-antgo-initial-mask] { position: fixed; inset: 0; z-index: var(--ant-z-index-popup-base,1000); background: var(--ant-color-bg-mask); }

@@ -9,12 +9,10 @@ import (
 	"github.com/haokejie/antgo-ui/internal/codec"
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/devwarning"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/uploadstyles"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
-	"github.com/haokejie/antgo-ui/internal/themestyle"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
 	"github.com/haokejie/antgo-ui/value"
@@ -74,7 +72,7 @@ func newUpload(props Props, dragger bool, height option.Value[float64], children
 		if settings.Progress != nil && settings.Progress.Resolve.IsSet() && p.renderer == nil {
 			return fmt.Errorf("upload: Progress Provider resolver requires NewRenderer")
 		}
-		resolved, err := config.Current(ctx)
+		resolved, err := configuration.CurrentStyle(ctx)
 		if err != nil {
 			return err
 		}
@@ -146,7 +144,7 @@ func newUpload(props Props, dragger bool, height option.Value[float64], children
 		if err != nil {
 			return err
 		}
-		hash := themestyle.HashClass(settings.CSSVar.Prefix, resolved.Effective.Hashed.Or(true), devwarning.Enabled(ctx))
+		hash := resolved.Hash
 		local := map[string]any{}
 		fields, err := valueFields(frozen)
 		if err != nil {
@@ -267,7 +265,7 @@ func newUpload(props Props, dragger bool, height option.Value[float64], children
 		if err != nil {
 			return err
 		}
-		wire := protocol.UploadConfig{Props: propsValue, Context: contextValue, FileList: listValue, ValueCodec: valueCodec, Controlled: controlled, Binding: binding, DisabledWhen: condition, BeforeUpload: before, Remove: remove, AcceptFilter: acceptFilter, ActionResolve: actionResolve, DataResolve: dataResolve, Semantics: states, Events: events, Locale: locale, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: resolved.Effective.ZeroRuntime.Or(false)}
+		wire := protocol.UploadConfig{Props: propsValue, Context: contextValue, FileList: listValue, ValueCodec: valueCodec, Controlled: controlled, Binding: binding, DisabledWhen: condition, BeforeUpload: before, Remove: remove, AcceptFilter: acceptFilter, ActionResolve: actionResolve, DataResolve: dataResolve, Semantics: states, Events: events, Locale: locale, RootPrefix: settings.PrefixCls, IconPrefix: settings.IconPrefixCls, HashClass: hash, ZeroRuntime: resolved.ZeroRuntime}
 		wire.Contents = prepared.records()
 		if p.PreviewFile != nil {
 			source, err := requestSourceWire(RequestStreamSource{URL: p.PreviewFile.URL, Headers: p.PreviewFile.Headers, WithCredentials: p.PreviewFile.WithCredentials}, "previewFile")
@@ -320,7 +318,9 @@ func newUpload(props Props, dragger bool, height option.Value[float64], children
 			return err
 		}
 		if !wire.ZeroRuntime && render.FragmentID(ctx) == "" && !scope.StylesDeferred() {
-			if err = scope.RegisterSharedStyle(uploadstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), uploadstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)); err != nil {
+			if err = scope.RequireSharedStyle(uploadstyles.IDWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls), func() string {
+				return uploadstyles.CSSWithIcon(prefix, hash, settings.CSSVar.Prefix, settings.PrefixCls, settings.IconPrefixCls)
+			}); err != nil {
 				return err
 			}
 		}

@@ -43,11 +43,11 @@ func TestRowKeysKeepPrimitiveIdentityAndNeverUseIndex(t *testing.T) {
 		ID string `json:"id"`
 	}
 	p := Props[row]{RowKey: ""}
-	k, e := rowKey(p, row{ID: "record"}, json.RawMessage(`{"id":"record"}`), "id")
+	k, e := rowKey(p, row{ID: "record"}, map[string]json.RawMessage{"id": json.RawMessage(`"record"`)}, "id")
 	if e != nil || string(k) != `"record"` {
 		t.Fatalf("empty RowKey must inherit Provider field: %s %v", k, e)
 	}
-	if _, e = rowKey(Props[row]{}, row{}, json.RawMessage(`{"id":"record"}`), ""); e == nil {
+	if _, e = rowKey(Props[row]{}, row{}, map[string]json.RawMessage{"id": json.RawMessage(`"record"`)}, ""); e == nil {
 		t.Fatal("missing record.key must not turn into its row index")
 	}
 }

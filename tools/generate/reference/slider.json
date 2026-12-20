@@ -101,6 +101,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 优先在浏览器生成手柄和轨道。自定义刻度点样式和表单字段属性需要 Server。",
     "Value": "单滑块使用数值，范围滑块使用数值切片。",
     "DefaultValue": "设置初始取值。当 range 为 false 时，使用 number，否则用 [number, number]。",
     "Step": "相邻可选值的间隔。使用固定刻度时可关闭连续步进。",

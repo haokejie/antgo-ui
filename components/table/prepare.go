@@ -21,6 +21,13 @@ import (
 
 var parts = []string{"root", "section", "title", "footer", "content", "header.wrapper", "header.row", "header.cell", "body.wrapper", "body.row", "body.cell", "pagination.root", "pagination.item"}
 
+func cloneList[T any](v option.Value[[]T]) option.Value[[]T] {
+	if values, ok := v.Get(); ok {
+		return option.Some(slices.Clone(values))
+	}
+	return v
+}
+
 func clone[T any](p Props[T]) Props[T] {
 	if p.filterError != nil {
 		return p
@@ -53,6 +60,13 @@ func clone[T any](p Props[T]) Props[T] {
 	p.Locale = maps.Clone(p.Locale)
 	p.ShowSorterTooltip = cloneSorterTooltip(p.ShowSorterTooltip)
 	p.Sticky = cloneSticky(p.Sticky)
+	if p.Scroll != nil {
+		scroll := *p.Scroll
+		p.Scroll = &scroll
+	}
+	if expansion, ok := p.Expandable.(expandableSource[T]); ok {
+		p.Expandable = expansion.tableExpansionClone()
+	}
 	switch pg := p.Pagination.(type) {
 	case PaginationConfig:
 		p.Pagination = pg.clone()
@@ -70,6 +84,14 @@ func clone[T any](p Props[T]) Props[T] {
 func cloneColumns[T any](columns []Column[T]) []Column[T] {
 	out := append([]Column[T]{}, columns...)
 	for i := range out {
+		switch path := out[i].DataIndex.(type) {
+		case []string:
+			out[i].DataIndex = slices.Clone(path)
+		case []any:
+			out[i].DataIndex = slices.Clone(path)
+		}
+		out[i].FilteredValue = cloneList(out[i].FilteredValue)
+		out[i].DefaultFilteredValue = cloneList(out[i].DefaultFilteredValue)
 		out[i].Children = cloneColumns(out[i].Children)
 		out[i].Filters = cloneFilters(out[i].Filters)
 		out[i].FilterDropdownProps = cloneFilterDropdownConfig(out[i].FilterDropdownProps)
@@ -117,8 +139,11 @@ func primitiveKey(v any) (json.RawMessage, error) {
 	if e != nil {
 		return nil, e
 	}
+	return canonicalKey(raw)
+}
+func canonicalKey(raw json.RawMessage) (json.RawMessage, error) {
 	var n any
-	if e = json.Unmarshal(raw, &n); e != nil {
+	if e := json.Unmarshal(raw, &n); e != nil {
 		return nil, e
 	}
 	switch x := n.(type) {
@@ -154,7 +179,7 @@ func keyToken(raw json.RawMessage) string {
 	panic("table: invalid planned key")
 }
 func rowHash(raw json.RawMessage) string { return shortKey([]byte(keyToken(raw))) }
-func rowKey[T any](p Props[T], record T, raw json.RawMessage, defaultField string) (json.RawMessage, error) {
+func rowKey[T any](p Props[T], record T, obj map[string]json.RawMessage, defaultField string) (json.RawMessage, error) {
 	if defaultField == "" {
 		defaultField = "key"
 	}
@@ -166,23 +191,18 @@ func rowKey[T any](p Props[T], record T, raw json.RawMessage, defaultField strin
 			field = fn
 		}
 	case func(T) any:
+		if fn == nil {
+			return nil, fmt.Errorf("table: RowKey callback cannot be nil")
+		}
 		return primitiveKey(fn(record))
 	default:
 		return nil, fmt.Errorf("table: RowKey must be a field name or func(T) any")
-	}
-	var obj map[string]json.RawMessage
-	if e := json.Unmarshal(raw, &obj); e != nil {
-		return nil, fmt.Errorf("table: default RowKey requires object records")
 	}
 	part, ok := obj[field]
 	if !ok {
 		return nil, fmt.Errorf("table: missing row key field %q", field)
 	}
-	var v any
-	if e := json.Unmarshal(part, &v); e != nil {
-		return nil, e
-	}
-	return primitiveKey(v)
+	return canonicalKey(part)
 }
 func expression(v interface {
 	JSON(bool) (json.RawMessage, error)

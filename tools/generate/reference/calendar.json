@@ -80,6 +80,7 @@
     }
   ],
   "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 默认在浏览器生成日期网格。自定义 Cells 或 Renderer 需要 Server。",
     "Value": "展示日期。",
     "DefaultValue": "默认展示的日期。",
     "Mode": "初始模式。",
