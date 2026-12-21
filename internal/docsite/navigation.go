@@ -8,8 +8,6 @@ import (
 
 const repositoryURL = "https://github.com/haokejie/antgo-ui"
 
-const releaseVersion = "v1.0.1"
-
 const colorSchemeHint = "Sec-CH-Prefers-Color-Scheme"
 
 type siteNav struct {

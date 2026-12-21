@@ -10,7 +10,7 @@ templ gettingStarted() {
 	<p class="docs-lead">用 Go 和 templ 创建第一个交互页面。示例使用标准库 net/http，无需安装 Node.js。</p>
 	<div class="docs-notice">准备好 Go 1.26.0 或更高版本，在一个已初始化的 Go 模块中运行以下示例。</div>
 	<h2 id="install">安装与升级</h2>
-	<p>首次安装和直接升级到 AntGo UI { releaseVersion } 使用同一条命令，同时更新组件库和资源生成工具。</p>
+	<p>首次安装或升级到最新正式版时，运行以下命令。Go 会同时更新组件库和资源生成工具，并将选定的版本写入 <code>go.mod</code>。</p>
 	<pre><code>{ installCommand }</code></pre>
 	<h2 id="first-button">第一个按钮</h2>
 	<p>点击下面的按钮试试。Button 通过本地事件显示 Message 提示，无需额外请求。</p>
@@ -23,7 +23,7 @@ templ gettingStarted() {
 	<h2 id="run">运行页面</h2>
 	<p>将上面的代码保存为 <code>main.go</code>，在同一目录运行以下命令，浏览器打开 <a href="http://127.0.0.1:8080/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8080/</a>。如果本地文档站占用了 8080 端口，请修改示例中的监听地址。</p>
 	<pre><code>{ "go tool antgo generate\ngo run ." }</code></pre>
-	<p>升级组件库或在新工作区构建时，先运行 <code>go tool antgo generate</code>，再执行 <code>go build .</code>。只改业务代码时可直接编译。</p>
+	<p>升级组件库后，或在新工作区和 CI 中构建时，先运行 <code>go tool antgo generate</code>，再执行 <code>go build .</code>。日常构建沿用 <code>go.mod</code> 中的版本。只改业务代码时可直接编译。</p>
 	<p>提交 <code>go.mod</code> 和 <code>go.sum</code>，将生成的 <code>antgo_assets/</code> 和 <code>antgo_assets_gen.go</code> 加入 <code>.gitignore</code>。</p>
 	<p>准备展示大量数据时，参阅<a href="/rendering">渲染模式</a>，选择由 Go 或浏览器生成表格首屏。</p>
 	<h2 id="templates">使用 templ</h2>

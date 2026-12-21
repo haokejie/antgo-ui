@@ -6,18 +6,18 @@ Go + templ 组件库，支持服务端与浏览器协作渲染，以 Ant Design 
 
 ## 安装
 
-首次安装和直接升级到 **AntGo UI v1.0.1** 使用同一组命令。需要 Go 1.26.0 或更高版本，无需 Node 或 npm。在调用 `antgo.New` 的 Go 包目录执行以下命令。
+需要 Go 1.26.0 或更高版本，无需 Node 或 npm。首次安装或升级到最新正式版时，在调用 `antgo.New` 的 Go 包目录运行以下命令。
 
 ```sh
-go get -tool github.com/haokejie/antgo-ui/cmd/antgo@v1.0.1
+go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest
 go tool antgo generate
 go build .
 ```
 
-`go get -tool` 同时更新组件库和资源生成工具。`generate` 打包 JS 和 CSS，`go build` 将资源嵌入应用。升级组件库或在新工作区构建时，先生成资源。只改业务代码时直接运行 `go build .` 或 `go run .`。
+`go get -tool` 同时安装或更新组件库和资源生成工具，并将选定的版本写入 `go.mod`。日常构建沿用该版本。`go tool antgo generate` 打包 JS 和 CSS，`go build` 将资源嵌入应用。只改业务代码时可直接运行 `go build .` 或 `go run .`。
 
 - 如果应用入口在 `cmd/server`，可在模块根目录执行 `go tool antgo generate ./cmd/server` 和 `go build ./cmd/server`。多个入口可共用一个初始化包，每个应用只注册一份资源。
-- 提交 `go.mod` 和 `go.sum`，将 `antgo_assets/` 和 `antgo_assets_gen.go` 加入 `.gitignore`。CI 在测试或编译前执行 `go tool antgo generate`。
+- 提交 `go.mod` 和 `go.sum`，将 `antgo_assets/` 和 `antgo_assets_gen.go` 加入 `.gitignore`。新工作区和 CI 在测试或编译前执行 `go tool antgo generate`，无需重复运行 `go get`。
 - 自行托管静态资源时，将同一次构建生成的 manifest、JS 和 CSS 一起部署。
 
 根包名为 `antgo`，按需导入组件。例如，使用 Button 需要以下两个包。

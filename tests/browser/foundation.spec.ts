@@ -2,8 +2,7 @@ import { parsePageConfig } from "../../internal/browser/generated/protocol";
 import { expect, test } from "../../tools/web/testing";
 import { openComponent, watchControlStyles, watchDOMWrites } from "./component-interaction";
 
-const releaseVersion = "v1.0.1";
-const installCommand = `go get -tool github.com/haokejie/antgo-ui/cmd/antgo@${releaseVersion}`;
+const installCommand = "go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest";
 
 test("docs render meaningful SSR HTML and only their required resources", {
   tag: "@smoke",
@@ -65,8 +64,8 @@ test("docs render meaningful SSR HTML and only their required resources", {
   );
   await page.goto("/");
   await expect(page).toHaveTitle("概览 · AntGo UI");
-  const release = page.getByRole("link", { name: `${releaseVersion} 更新记录`, exact: true });
-  await expect(release).toHaveText(releaseVersion);
+  const release = page.getByRole("link", { name: "更新记录", exact: true });
+  await expect(release).toHaveText("更新记录");
   await expect(release).toHaveAttribute("href", "https://github.com/haokejie/antgo-ui/releases");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const stylesheets = await page
