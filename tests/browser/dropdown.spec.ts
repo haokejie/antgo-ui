@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import path from "node:path";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Profile = "normal" | "context" | "controlled" | "destroy";
 type Entry = { name: string; data: unknown };
@@ -480,6 +481,57 @@ test.afterEach(async ({ context }, info) => {
         ),
         contentType: "application/json",
       });
+});
+
+test("Showcase Dropdown split buttons keep square triggers in each size and state", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/dropdown");
+  const sizes = (demo: string) =>
+    page.locator(`#dropdown-demo-${demo} .ant-dropdown-trigger`).evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const { width, height } = button.getBoundingClientRect();
+        return [width, height];
+      }),
+    );
+  expect(await sizes("dropdown-button")).toEqual(Array(4).fill([32, 32]));
+  expect(await sizes("loading")).toEqual([
+    [32, 32],
+    [24, 24],
+    [32, 32],
+    [32, 32],
+  ]);
+  await expect(
+    page.locator("#dropdown-demo-dropdown-button .ant-dropdown-trigger").nth(2),
+  ).toBeDisabled();
+  await healthy();
+});
+
+test("Showcase Dropdown menu icons leave space before their labels", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/dropdown");
+  const menu = page.locator(".ant-dropdown-menu:visible");
+  for (const [demo, count] of [
+    ["dropdown-button", 4],
+    ["basic", 1],
+    ["extra", 1],
+    ["style-class", 2],
+  ] as const) {
+    const trigger = page.locator(`#dropdown-demo-${demo} .ant-dropdown-trigger`).first();
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await stable(page);
+    const gaps = await menu.locator(".ant-dropdown-menu-item > .anticon").evaluateAll((icons) =>
+      icons.map((icon) => {
+        const label = icon.nextElementSibling;
+        if (!label) throw Error("missing menu item label");
+        return label.getBoundingClientRect().left - icon.getBoundingClientRect().right;
+      }),
+    );
+    expect(gaps, demo).toEqual(Array(count).fill(8));
+    await page.mouse.move(1, 1);
+    await expect(menu).toBeHidden();
+  }
+  await healthy();
 });
 
 test("Dropdown click, selectable menu, nested arrow and destroy match native @smoke", async ({

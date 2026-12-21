@@ -64,7 +64,7 @@ export function createSubmenu(options: Options) {
     ...Object.fromEntries(
       Object.entries(placementPoints).map(([name, points]) => [
         name,
-        { points, adjustX: 1, adjustY: 1 },
+        { points, adjustX: 1, adjustY: 1, shiftX: true, shiftY: true },
       ]),
     ),
     ...config.builtinPlacements,
@@ -103,7 +103,7 @@ export function createSubmenu(options: Options) {
         ...(style.opacity === null ? {} : { opacity: String(style.opacity) }),
         ...held,
       };
-    if (Object.keys(declarations).length)
+    if (list?.parentNode === row && Object.keys(declarations).length)
       value += `${listSelector}{${Object.entries(declarations)
         .map(([name, value]) => `${name}:${value};`)
         .join("")}}`;
@@ -175,12 +175,30 @@ export function createSubmenu(options: Options) {
     context.mountOwned(frame);
     options.onMounted();
   }
+  function setPlacement(next: string | null) {
+    if (!frame || placement === next) return;
+    if (placement) frame.classList.remove(`${prefix}-submenu-placement-${placement}`);
+    placement = next;
+    if (placement) frame.classList.add(`${prefix}-submenu-placement-${placement}`);
+  }
   function align() {
     if (!frame || frame.hidden || lastMode === "inline") return;
     const classes = popup.classes();
     if (classes.length && !classes.some((name) => name.endsWith("-prepare"))) return;
-    const item = index >= 0 ? config.items[index] : undefined,
-      requested = lastMode === "horizontal" ? "bottomLeft" : "rightTop";
+    const item = index >= 0 ? config.items[index] : undefined;
+    let requested = lastMode === "horizontal" ? "bottomLeft" : "rightTop";
+    if (lastMode === "vertical" && !config.builtinPlacements && !item?.popupOffset) {
+      const anchor = title.getBoundingClientRect();
+      const space = Math.max(
+        anchor.left,
+        title.ownerDocument.documentElement.clientWidth - anchor.right,
+      );
+      // Shifting a side popup over its own title would block the next tap.
+      const width = list?.parentNode === frame ? list.offsetWidth : frame.offsetWidth;
+      if (width > space) requested = options.rtl() ? "bottomRight" : "bottomLeft";
+      // The placement class determines which edge gets the gap.
+      setPlacement(requested);
+    }
     const plan = {
       ...placements[requested],
       ...(item?.popupOffset !== undefined ? { offset: item.popupOffset } : {}),
@@ -194,11 +212,7 @@ export function createSubmenu(options: Options) {
         Object.entries(placements).find(
           ([, value]) => value.points?.join(",") === measured.align.points?.join(","),
         )?.[0] ?? null;
-      if (placement !== next) {
-        if (placement) frame.classList.remove(`${prefix}-submenu-placement-${placement}`);
-        placement = next;
-        if (placement) frame.classList.add(`${prefix}-submenu-placement-${placement}`);
-      }
+      setPlacement(next);
       geometry = {
         left: measured.left,
         top: measured.top,
@@ -217,12 +231,16 @@ export function createSubmenu(options: Options) {
     const mode = options.mode();
     if (mode !== lastMode) placement = mode === "horizontal" ? "bottomLeft" : "rightTop";
     lastMode = mode;
-    resize.sync(mode !== "inline" && shown);
-    if (mode === "inline") {
+    const inline = mode === "inline";
+    resize.sync(!inline && shown);
+    const visible = !inline && shown && hasAnchor();
+    // The inline list still belongs to the row until the popup adopts it.
+    if (inline || (!visible && !config.forceSubMenuRender && list?.parentNode === row)) {
       if (frame) frame.hidden = true;
       if (!list) return;
-      height.sync(shown);
-      if (!shown && !height.displayed() && !config.forceSubMenuRender && !inlineMounted) return;
+      const expanded = inline && shown;
+      height.sync(expanded);
+      if (!expanded && !height.displayed() && !config.forceSubMenuRender && !inlineMounted) return;
       if (list.parentNode !== row) {
         row.append(list);
         inlineMounted = true;
@@ -230,7 +248,7 @@ export function createSubmenu(options: Options) {
         options.onMounted();
       }
       height.bind(list);
-      height.sync(shown);
+      height.sync(expanded);
       list.className = [
         prefix,
         options.rtl() ? `${prefix}-rtl` : "",
@@ -246,7 +264,6 @@ export function createSubmenu(options: Options) {
       height.afterPaint();
       return;
     }
-    const visible = shown && hasAnchor();
     if (!visible && !frame && !config.forceSubMenuRender) return;
     ensure();
     if (!frame) return;
@@ -283,7 +300,7 @@ export function createSubmenu(options: Options) {
     frame.dataset.antgoMenuPart = `item-${index}-popup`;
     frame.dataset.antgoMenuPartOwner = root.id;
     if (list) {
-      list.hidden = false;
+      list.hidden = !marker;
       list.className = [
         prefix,
         options.rtl() ? `${prefix}-rtl` : "",
@@ -313,7 +330,7 @@ export function createSubmenu(options: Options) {
       paint();
       return;
     }
-    if (lastLogical !== visible || (!frame && visible)) {
+    if (lastLogical !== visible) {
       lastLogical = visible;
       visibilityPending = visible;
       if (visibilityFrame) cancelAnimationFrame(visibilityFrame);

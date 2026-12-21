@@ -28,6 +28,10 @@ func link(label string, p dropdown.Props) templ.Component {
 	return dropdown.New(p)
 }
 
+func menuIcon(icon icons.Component) content.Node {
+	return menu.Icon(icons.Renderer(icon), menu.IconProps{})
+}
+
 // Demo: basic
 func Basic() templ.Component {
 	return link(
@@ -48,7 +52,7 @@ func Basic() templ.Component {
 					element.Props{Attrs: templ.Attributes{"target": "_blank", "rel": "noopener noreferrer", "href": "https://www.aliyun.com"}},
 					antgo.Text("2nd menu item (disabled)"),
 				)),
-				Icon:     content.View(icons.SmileOutlined()),
+				Icon:     menuIcon(icons.SmileOutlined),
 				Disabled: true,
 			},
 			{
@@ -77,7 +81,7 @@ func Extra() templ.Component {
 			{
 				Key:   key.String("4"),
 				Label: content.Text("Settings"),
-				Icon:  content.View(icons.SettingOutlined()),
+				Icon:  menuIcon(icons.SettingOutlined),
 				Extra: content.Text("⌘S"),
 			},
 		}}},
@@ -340,17 +344,30 @@ func CustomDropdown() templ.Component {
 	)
 }
 
+func moreActions(p button.Props, list *menu.Props) templ.Component {
+	return dropdown.New(dropdown.Props{
+		Menu:     list,
+		Disabled: p.Disabled,
+		RenderTrigger: dropdown.ButtonTrigger(button.Props{
+			Type:   p.Type,
+			Danger: p.Danger,
+			Icon:   icons.EllipsisOutlined(),
+			Attrs:  templ.Attributes{"aria-label": "More actions"},
+		}),
+	})
+}
+
 // Demo: dropdown-button
 func DropdownButton() templ.Component {
 	list := &menu.Props{
 		Items: []menu.Item{
-			{Label: content.Text("1st menu item"), Key: key.String("1"), Icon: content.View(icons.UserOutlined())},
-			{Label: content.Text("2nd menu item"), Key: key.String("2"), Icon: content.View(icons.UserOutlined())},
-			{Label: content.Text("3rd menu item"), Key: key.String("3"), Icon: content.View(icons.UserOutlined()), Danger: true},
+			{Label: content.Text("1st menu item"), Key: key.String("1"), Icon: menuIcon(icons.UserOutlined)},
+			{Label: content.Text("2nd menu item"), Key: key.String("2"), Icon: menuIcon(icons.UserOutlined)},
+			{Label: content.Text("3rd menu item"), Key: key.String("3"), Icon: menuIcon(icons.UserOutlined), Danger: true},
 			{
 				Label:    content.Text("4rd menu item"),
 				Key:      key.String("4"),
-				Icon:     content.View(icons.UserOutlined()),
+				Icon:     menuIcon(icons.UserOutlined),
 				Danger:   true,
 				Disabled: true,
 			},
@@ -360,21 +377,8 @@ func DropdownButton() templ.Component {
 	var groups []templ.Component
 	for _, p := range []button.Props{{}, {Type: button.Primary}, {Disabled: option.Some(true)}, {Danger: true}} {
 		p.OnClick = event.Do[button.Click](message.Info("Click on left button"))
-		trigger := p
-		trigger.OnClick = event.Binding[button.Click]{}
-		groups = append(
-			groups,
-			space.Compact(
-				space.CompactProps{},
-				button.New(p, antgo.Text("Dropdown")),
-				dropdown.New(dropdown.Props{
-					Menu:          list,
-					RenderTrigger: dropdown.ButtonTrigger(trigger),
-					Child:         content.View(icons.EllipsisOutlined()),
-					Disabled:      p.Disabled,
-				}),
-			),
-		)
+		groups = append(groups, space.Compact(space.CompactProps{},
+			button.New(p, antgo.Text("Dropdown")), moreActions(p, list)))
 	}
 	return flex.New(flex.Props{Wrap: true, Gap: "small"}, groups...)
 }
@@ -392,7 +396,6 @@ func Loading() templ.Component {
 		if i == 3 {
 			p.Type = button.Default
 		}
-		trigger := dropdown.New(dropdown.Props{Menu: list, RenderTrigger: dropdown.ButtonTrigger(p), Child: content.View(icons.EllipsisOutlined())})
 		if i < 2 {
 			p.Loading.Active = true
 		} else {
@@ -404,7 +407,7 @@ func Loading() templ.Component {
 		if i == 1 {
 			compact.Size = "small"
 		}
-		controls = append(controls, space.Compact(compact, button.New(p, antgo.Text("Submit")), trigger))
+		controls = append(controls, space.Compact(compact, button.New(p, antgo.Text("Submit")), moreActions(p, list)))
 	}
 	return flex.New(flex.Props{Orientation: flex.Vertical, Align: "start", Gap: "small"}, controls...)
 }
@@ -478,9 +481,9 @@ func Selection() templ.Component {
 func StyleClass() templ.Component {
 	list := &menu.Props{Items: []menu.Item{
 		{Key: key.String("1"), Label: content.Text("Profile")},
-		{Key: key.String("2"), Label: content.Text("Settings"), Icon: content.View(icons.SettingOutlined())},
+		{Key: key.String("2"), Label: content.Text("Settings"), Icon: menuIcon(icons.SettingOutlined)},
 		{Type: "divider"},
-		{Key: key.String("3"), Label: content.Text("Logout"), Icon: content.View(icons.LogoutOutlined()), Danger: true},
+		{Key: key.String("3"), Label: content.Text("Logout"), Icon: menuIcon(icons.LogoutOutlined), Danger: true},
 	}}
 	return flex.New(
 		flex.Props{Orientation: flex.Vertical, Align: "start", Gap: "large"},

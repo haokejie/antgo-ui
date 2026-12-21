@@ -490,17 +490,25 @@ export const mount: Mount = (root, context) =>
         commit: (run) => report(() => transaction(run)),
         onMounted,
         enter() {
-          cancelTimer(key);
+          for (const parentKey of path(index)) cancelTimer(parentKey);
           if (!disabled() && !config.items[index]?.disabled) childrenActive.add(index);
           paint();
         },
         leave(event) {
-          if (event.relatedTarget instanceof Node && logicalContains(row, event.relatedTarget))
-            return;
-          childrenActive.delete(index);
-          if (config.trigger === "hover")
-            report(() => transaction(() => request(key, false, config.closeDelay)));
-          paint();
+          const next = event.relatedTarget;
+          // Portal siblings do not bubble mouseleave through their logical parents.
+          report(() =>
+            transaction(() => {
+              for (const parentKey of path(index)) {
+                const parentIndex = parentKey === OVERFLOW_KEY ? -1 : itemIndex(parentKey);
+                const parent = rows.get(parentIndex);
+                if (parent && next instanceof Node && logicalContains(parent, next)) continue;
+                childrenActive.delete(parentIndex);
+                if (mode() !== "inline" && config.trigger === "hover")
+                  request(parentKey, false, config.closeDelay);
+              }
+            }),
+          );
         },
       });
       popups.set(index, controller);
@@ -863,6 +871,8 @@ export const mount: Mount = (root, context) =>
       const nextMode = mode(),
         nextCollapsed = collapsed();
       if (nextMode !== lastMode || nextCollapsed !== lastCollapsed) {
+        // A delayed popup leave must not close a restored inline submenu.
+        for (const key of timers.keys()) cancelTimer(key);
         if (nextMode === "inline") updateModel("open", inlineCache);
         else {
           updateModel("open", []);
@@ -1250,9 +1260,36 @@ export const mount: Mount = (root, context) =>
       );
     }
     for (const [index, row] of rows) if (index >= 0) mountRow(index, row);
+    // A tap can synthesize mouse events on a different title under the mouse pointer.
+    let touchInput = false;
     for (const [index, title] of titles) {
       const key = index === -1 ? OVERFLOW_KEY : config.items[index]?.key;
       if (key === undefined) continue;
+      const disabledTitle = () =>
+        disabled() || config.items[index]?.disabled || (index === -1 && !overflowed.size);
+      if (config.trigger === "hover") {
+        title.addEventListener(
+          "pointerenter",
+          (event) => {
+            touchInput = event.pointerType === "touch";
+          },
+          { signal: owner.signal },
+        );
+        title.addEventListener(
+          "touchstart",
+          () => {
+            if (mode() === "inline" || disabledTitle()) return;
+            touchInput = true;
+            report(() =>
+              transaction(() => {
+                for (const [pending, timer] of timers) if (timer.open) cancelTimer(pending);
+                request(key, !opened().includes(key), 0);
+              }, true),
+            );
+          },
+          { signal: owner.signal, passive: true },
+        );
+      }
       title.addEventListener(
         "focusin",
         () =>
@@ -1267,8 +1304,7 @@ export const mount: Mount = (root, context) =>
         "click",
         (event) =>
           report(() => {
-            if (disabled() || config.items[index]?.disabled || (index === -1 && !overflowed.size))
-              return;
+            if (disabledTitle()) return;
             transaction(() => {
               const inline = mode() === "inline";
               if (!inline && config.trigger === "click") request(key, !opened().includes(key), 0);
@@ -1287,11 +1323,11 @@ export const mount: Mount = (root, context) =>
           enter ? "mouseenter" : "mouseleave",
           (event) =>
             report(() => {
-              if (disabled() || config.items[index]?.disabled) return;
+              if (disabledTitle()) return;
               transaction(() => {
                 if (index >= 0) hover(index, event, enter, true);
                 else active = enter ? key : undefined;
-                if (mode() !== "inline" && config.trigger === "hover")
+                if (!touchInput && mode() !== "inline" && config.trigger === "hover")
                   request(key, enter, enter ? config.openDelay : config.closeDelay);
               });
             }),
@@ -1585,8 +1621,11 @@ export const mount: Mount = (root, context) =>
     document.addEventListener(
       "mousedown",
       (event) => {
-        if (mode() === "inline" || !(event.target instanceof Node)) return;
-        report(() =>
+        const target = event.target;
+        if (!popups.size || mode() === "inline" || !(target instanceof Node)) return;
+        report(() => {
+          // Hidden menus may share open keys with the visible menu.
+          if (!opened().length || !root.getClientRects().length) return;
           transaction(() => {
             for (const [index, controller] of popups) {
               const row = rows.get(index),
@@ -1595,13 +1634,14 @@ export const mount: Mount = (root, context) =>
                 row &&
                 key !== undefined &&
                 opened().includes(key) &&
-                !logicalContains(row, event.target as Node) &&
-                controller.frame
+                controller.frame &&
+                !controller.frame.hidden &&
+                !logicalContains(row, target)
               )
                 openKey(key, false);
             }
-          }, true),
-        );
+          }, true);
+        });
       },
       { capture: true, signal: owner.signal },
     );

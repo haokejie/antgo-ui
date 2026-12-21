@@ -244,13 +244,10 @@ func collapsedItems() []menu.Item {
 	}
 }
 
-func collapsible(id string, collapsed state.Ref[bool], tip any) templ.Component {
+func collapsibleSider(collapsed state.Ref[bool], children ...templ.Component) templ.Component {
 	return layout.Sider(layout.SiderProps{
 		Width: 256, CollapsedWidth: 80, Collapsible: true, Trigger: content.Null(), Bind: state.Bind(collapsed),
-	}, menu.New(menu.Props{
-		ID: id, Mode: menu.Inline, Theme: menu.Dark, Tooltip: tip,
-		DefaultOpenKeys: option.Some([]string{"sub1"}), DefaultSelectedKeys: option.Some([]string{"1"}), Items: collapsedItems(),
-	}))
+	}, children...)
 }
 
 func toggleMenu(collapsed state.Ref[bool]) templ.Component {
@@ -264,18 +261,33 @@ func toggleMenu(collapsed state.Ref[bool]) templ.Component {
 func InlineCollapsed() templ.Component {
 	collapsed := state.New("menu-collapsed", false)
 	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium", Align: "start"},
-		toggleMenu(collapsed), collapsible("menu-collapsed-items", collapsed, nil))
+		toggleMenu(collapsed),
+		collapsibleSider(collapsed, menu.New(menu.Props{
+			ID: "menu-collapsed-items", Mode: menu.Inline, Theme: menu.Dark, Items: collapsedItems(),
+			DefaultOpenKeys:     option.Some([]string{"sub1"}),
+			DefaultSelectedKeys: option.Some([]string{"1"}),
+		})))
 }
 
 // Demo: tooltip
 func Tooltip() templ.Component {
 	collapsed := state.New("menu-tooltip-collapse", false)
 	enabled := state.New("menu-tooltip-enabled", true)
+	selected := state.New("menu-tooltip-selected", []string{"1"})
+	open := state.New("menu-tooltip-open", []string{"sub1"})
+	preview := func(id string, tip any) templ.Component {
+		return menu.New(menu.Props{
+			ID: id, Mode: menu.Inline, Theme: menu.Dark, Items: collapsedItems(), Tooltip: tip,
+			BindSelectedKeys: state.Bind(selected),
+			BindOpenKeys:     state.Bind(open),
+		})
+	}
 	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium", Align: "start"},
 		flex.New(flex.Props{Gap: "small", Align: "center"}, toggleMenu(collapsed),
 			switcher.New(switcher.Props{Bind: state.Bind(enabled), CheckedChildren: antgo.Text("Tooltip On"), UncheckedChildren: antgo.Text("Tooltip Off")})),
-		antgo.ShowWhen(state.Truth(enabled), collapsible("menu-tooltip-items", collapsed, tooltip.Props{Placement: "left"})),
-		antgo.ShowWhen(state.Not(enabled), collapsible("menu-tooltip-off", collapsed, false)))
+		collapsibleSider(collapsed,
+			antgo.ShowWhen(state.Truth(enabled), preview("menu-tooltip-items", tooltip.Props{Placement: tooltip.Left})),
+			antgo.ShowWhen(state.Not(enabled), preview("menu-tooltip-off", false))))
 }
 
 // Demo: sider-current
@@ -441,12 +453,6 @@ func SwitchMode() templ.Component {
 			DefaultOpenKeys:  option.Some([]string{"sub1"}),
 			BindSelectedKeys: state.Bind(selected),
 			Style:            semantic.Style{"width": "256px"},
-			BuiltinPlacements: map[string]tooltip.Align{
-				"rightTop": {
-					Points:   []string{"tl", "tr"},
-					Overflow: &tooltip.Overflow{AdjustX: true, AdjustY: true, ShiftX: true},
-				},
-			},
 			Items: []menu.Item{
 				{Key: key.String("1"), Icon: content.View(icons.MailOutlined()), Label: content.Text("Navigation One")},
 				{Key: key.String("2"), Icon: content.View(icons.AppstoreOutlined()), Label: content.Text("Navigation Two")},
@@ -545,6 +551,12 @@ func CustomPopupRender() templ.Component {
 	entry := func(label, description string) menu.Item {
 		return menu.Item{
 			Key: key.String(label),
+			Style: semantic.Style{
+				"height":        "auto",
+				"line-height":   "var(--ant-line-height)",
+				"padding-block": "var(--ant-padding-xs)",
+				"white-space":   "normal",
+			},
 			Label: content.View(flex.New(
 				flex.Props{Orientation: flex.Vertical},
 				antgo.Text(label),

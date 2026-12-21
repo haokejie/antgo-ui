@@ -695,8 +695,157 @@ test("Menu Sider collapse gates controlled and default title Tooltips without op
   await oracle.close();
 });
 
+test("Menu renders the full description and selects a custom popup item", async ({ page }) => {
+  const healthy = await openComponent(
+    page,
+    "/components/menu?example=menu-demo-custom-popup-render",
+  );
+  const products = page.locator(
+    '#menu-demo-custom-popup-render li[data-antgo-menu-key="products"]',
+  );
+  const popup = page.locator("[data-antgo-menu-popup]:visible");
+  await products.hover();
+  const description = popup.getByText("Quick start guide and learn the basics.", { exact: true });
+  await expect(description).toBeVisible();
+  await stable(page);
+  expect(
+    await description.evaluate((node) => {
+      const row = node.closest('[role="menuitem"]');
+      if (!row) throw Error("missing menu item");
+      return node.getBoundingClientRect().bottom <= row.getBoundingClientRect().bottom;
+    }),
+  ).toBe(true);
+  await description.click();
+  await expect(popup).toHaveCount(0);
+  await expect(products).toHaveClass(/ant-menu-submenu-selected/);
+  await healthy();
+});
+
+test("Menu closes only the popup branches left by the pointer", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/menu?example=menu-demo-vertical");
+  const menu = page.locator("#menu-demo-vertical .ant-menu-root");
+  const popups = page.locator("[data-antgo-menu-popup]:visible");
+  const parent = menu.getByText("Navigation Two", { exact: true });
+  const nested = popups.getByText("Submenu", { exact: true });
+  const leaf = popups.getByText("Option 7", { exact: true });
+  // Let the zoom finish before hover can scroll a moving target under the sticky header.
+  const settled = page.locator('[data-antgo-menu-popup]:visible:not([class*="-zoom-big-"])');
+  const enterNested = async () => {
+    await nested.hover();
+    await expect(settled).toHaveCount(2);
+    await leaf.hover();
+  };
+
+  await parent.hover();
+  await expect(settled).toHaveCount(1);
+  await enterNested();
+  await popups.getByText("Option 5", { exact: true }).hover();
+  await expect(leaf).toBeHidden();
+  await expect(popups).toHaveCount(1);
+  await enterNested();
+  await page.mouse.move(5, 5);
+  await expect(popups).toHaveCount(0);
+  await menu.getByText("Navigation One", { exact: true }).hover();
+  await expect(popups).toContainText("Option 1");
+  await expect(popups).toHaveCount(1);
+  await healthy();
+});
+
+test("A hidden Menu sharing open keys cannot close the visible popup on press", async ({
+  page,
+}) => {
+  const healthy = await openComponent(page, "/components/menu?example=menu-demo-tooltip");
+  const demo = page.locator("#menu-demo-tooltip");
+  const menu = demo.locator(".ant-menu-root:visible");
+  const title = menu.locator('[aria-controls$="-sub1-popup"]');
+  const toggle = demo.getByRole("button", { name: "Toggle menu" });
+  const option = page
+    .locator("[data-antgo-menu-popup]:visible")
+    .getByText("Option 5", { exact: true });
+  await toggle.click();
+  await expect(menu).toHaveCSS("width", "80px");
+  await title.hover();
+  await expect(option).toBeVisible();
+  await demo.getByRole("switch").click();
+  await expect(option).toBeHidden();
+  await title.hover();
+  await option.hover();
+  await page.mouse.down();
+  await expect(title).toHaveAttribute("aria-expanded", "true");
+  await page.mouse.up();
+  await expect(option).toBeHidden();
+  await toggle.click();
+  await expect(menu.locator(".ant-menu-item-selected")).toHaveText("Option 5");
+  await healthy();
+});
+
 test.describe("Menu touch overflow and nested portals", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("Menu toggles a hover submenu on repeated taps without reopening on mouse events", async ({
+    page,
+  }) => {
+    await page.clock.install();
+    const healthy = await openComponent(page, "/components/menu?example=menu-demo-vertical");
+    const menu = page.locator("#menu-demo-vertical");
+    const title = menu.getByText("Navigation Two", { exact: true });
+    const popup = page.locator("[data-antgo-menu-popup]:visible");
+    await menu.getByText("Navigation One", { exact: true }).hover();
+    await title.tap();
+    await page.clock.runFor(300);
+    await expect(popup).toHaveCount(1);
+    await expect(popup).toContainText("Option 5");
+    await title.tap();
+    await expect(popup).toHaveCount(0);
+    await title.tap();
+    await expect(popup).toContainText("Option 5");
+    await page.touchscreen.tap(4, 110);
+    await expect(popup).toHaveCount(0);
+    await healthy();
+  });
+
+  test("Menu keeps nested popups inside a narrow viewport after flipping", async ({ page }) => {
+    const healthy = await openComponent(
+      page,
+      "/components/menu?example=menu-demo-inline-collapsed",
+    );
+    const demo = page.locator("#menu-demo-inline-collapsed");
+    const popup = page.locator("[data-antgo-menu-popup]:visible");
+    await demo.getByRole("button", { name: "Toggle menu" }).tap();
+    await expect(demo.locator(".ant-menu-root")).toHaveCSS("width", "80px");
+    await demo.locator('[aria-controls$="-sub2-popup"]').tap();
+    await popup.getByText("Submenu", { exact: true }).tap();
+    const leaf = popup.getByText("Option 11", { exact: true });
+    await expect(leaf).toBeVisible();
+    await expect(popup).toHaveCount(2);
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const panel of await popup.all()) await expect(panel).toBeInViewport({ ratio: 1 });
+    }
+    await leaf.tap();
+    await expect(popup).toHaveCount(0);
+    await expect(demo.locator(".ant-menu-submenu-selected")).toContainText("Navigation Two");
+    await healthy();
+  });
+
+  test("Menu leaves the trigger tappable when neither side can fit the popup", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    const healthy = await openComponent(page, "/components/menu?example=menu-demo-vertical");
+    const title = page.locator("#menu-demo-vertical").getByText("Navigation One", { exact: true });
+    const popup = page.locator("[data-antgo-menu-popup]:visible");
+    await title.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    await title.tap();
+    await expect(popup).toBeInViewport({ ratio: 1 });
+    await stable(page);
+    const anchor = await title.boundingBox();
+    const panel = await popup.boundingBox();
+    if (!anchor || !panel) throw Error("missing Menu popup or trigger");
+    expect(panel.y >= anchor.y + anchor.height || panel.y + panel.height <= anchor.y).toBe(true);
+    await title.tap();
+    await expect(popup).toHaveCount(0);
+    await healthy();
+  });
+
   test("Menu transfers a live submenu on resize and cleans both portal levels through remount", async ({
     page,
   }) => {
@@ -735,7 +884,9 @@ test.describe("Menu touch overflow and nested portals", () => {
     await nested.tap();
     await expect(leaf).toBeVisible();
     await root.evaluate(async (node) => {
-      const script = document.querySelector<HTMLScriptElement>('script[type="module"][src]');
+      const script = document.querySelector<HTMLScriptElement>(
+        'script[type="module"][src*="/runtime-"]',
+      );
       if (!script) throw Error("missing public runtime");
       const runtime = await import(script.src);
       await runtime.destroy(node);
@@ -863,10 +1014,55 @@ test("Menu aligns the popup before its opening animation starts", async ({ page 
   await healthy();
 });
 
+test("Showcase Menu keeps selection and open submenus when toggling tooltips", async ({ page }) => {
+  await page.clock.install();
+  const healthy = await openComponent(page, "/components/menu?example=menu-demo-tooltip");
+  const demo = page.locator("#menu-demo-tooltip");
+  const menu = demo.locator(".ant-menu-root:visible");
+  const toggle = demo.getByRole("switch");
+  const collapse = demo.getByRole("button", { name: "Toggle menu" });
+  const selected = menu.locator(".ant-menu-item-selected");
+  const opened = menu.locator(".ant-menu-submenu-title[aria-expanded=true]");
+
+  await menu.getByText("Navigation Two").click();
+  await menu.getByText("Option 9", { exact: true }).click();
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
+  await expect(selected).toHaveText("Option 9");
+  await expect(opened).toHaveText(["Navigation One", "Navigation Two"]);
+
+  await menu.getByText("Navigation One").click();
+  await menu.getByText("Option 10", { exact: true }).click();
+  await toggle.click();
+  await expect(selected).toHaveText("Option 10");
+  await expect(opened).toHaveText(["Navigation Two"]);
+
+  await collapse.click();
+  await expect(menu).toHaveCSS("width", "80px");
+  await expect(menu.locator(".ant-menu-sub:visible")).toHaveCount(0);
+  const item = menu.locator(":scope > .ant-menu-item").first();
+  const tip = page.locator(".ant-tooltip:visible");
+  await item.hover();
+  await expect(tip).toHaveText("Option 1");
+  await toggle.click();
+  await expect(tip).toHaveCount(0);
+  await expect(menu.locator(".ant-menu-sub:visible")).toHaveCount(0);
+  await item.hover();
+  await page.clock.runFor(300);
+  await expect(tip).toHaveCount(0);
+  await collapse.click();
+  await expect(menu).toHaveCSS("width", "256px");
+  await expect(selected).toHaveText("Option 10");
+  await expect(opened).toHaveText(["Navigation Two"]);
+  await healthy();
+});
+
 test("Showcase Menu collapses in place and retains the selected item", async ({ page }) => {
   const healthy = await openComponent(page, "/components/menu?example=menu-demo-inline-collapsed");
   const menu = page.locator("#menu-collapsed-items");
   const toggle = page.getByRole("button", { name: "Toggle menu" });
+  const option = menu.getByText("Option 5", { exact: true });
+  await expect(option).toBeVisible();
   await menu.getByText("Option 2", { exact: true }).click();
   await expect(menu.locator(".ant-menu-item-selected")).toContainText("Option 2");
   const motion = await menu.evaluateHandle((node) => {
@@ -884,8 +1080,16 @@ test("Showcase Menu collapses in place and retains the selected item", async ({ 
   await toggle.click();
   await expect(menu).toHaveCSS("width", "80px");
   await expect.poll(() => motion.evaluate((state) => state.widths)).toBe(1);
+  await expect(option).toBeHidden();
+  await expect(menu.getByRole("menuitem")).toHaveCount(5);
+  await menu.locator('[aria-controls$="-sub1-popup"]').hover();
+  const popup = page.locator('[data-antgo-menu-popup="menu-collapsed-items"]:visible');
+  await expect(popup.getByText("Option 5", { exact: true })).toBeVisible();
+  await expect(menu.getByRole("menuitem")).toHaveCount(5);
   await toggle.click();
   await expect(menu).toHaveCSS("width", "256px");
+  await expect(popup).toHaveCount(0);
+  await expect(option).toBeVisible();
   await expect.poll(() => motion.evaluate((state) => state.widths)).toBe(2);
   await expect(menu.locator(".ant-menu-item-selected")).toContainText("Option 2");
   await healthy();
