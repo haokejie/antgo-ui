@@ -96,12 +96,9 @@ func New(props Props) templ.Component {
 			defaults = &config.PaginationConfig{}
 		}
 		if p.Size == "" {
-			p.Size, err = configuration.DeclaredSize(ctx)
-			if err != nil {
-				return err
-			}
+			p.Size = settings.ComponentSize
 		}
-		if p.Size != "" && p.Size != config.Small && p.Size != config.Middle && p.Size != config.Large {
+		if p.Size != "" && p.Size != config.Small && p.Size != config.Medium && p.Size != config.Middle && p.Size != config.Large {
 			return fmt.Errorf("pagination: invalid size")
 		}
 		state, err := semanticState(ctx, p, &defaults.Config)

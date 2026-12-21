@@ -186,10 +186,11 @@ func SpinNativeAudit(id string) templ.Component {
 			if err != nil {
 				return err
 			}
-			defaults.Indicator, err = r.Ref(spinRootName)
+			ref, err := r.Ref(spinRootName)
 			if err != nil {
 				return err
 			}
+			defaults.Indicator = content.Use(ref)
 		}
 		if in.Indicator.Kind == "indicatorSpan" || p.Indicator.IsNullish() && in.ProviderIndicator.Kind == "indicatorSpan" {
 			p.IndicatorStyle = semantic.Style{"color": "red", "font-size": "24px"}

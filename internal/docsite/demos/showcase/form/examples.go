@@ -500,12 +500,12 @@ func UseWatch(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 }
 
 // Demo: validate-trigger
-func ValidateTrigger() templ.Component {
+func ValidateTriggers() templ.Component {
 	type values struct{ A, B, C string }
 	max := form.Rule{Max: option.Some(3.0)}
 	return form.New(form.Props[values]{ID: "form-trigger", Layout: "vertical"},
 		form.Item(
-			form.ItemProps{Name: form.Path("A"), Label: "Field A", ValidateTrigger: "blur", Rules: []form.Rule{max}},
+			form.ItemProps{Name: form.Path("A"), Label: "Field A", ValidateTriggers: []string{"blur"}, Rules: []form.Rule{max}},
 			input.New(input.Props{Placeholder: "Validate required onBlur"}),
 		),
 		form.Item(

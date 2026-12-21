@@ -94,8 +94,6 @@ type More struct {
 	OnOpenChange                    event.Binding[OpenChange]
 	// Deprecated: use Open.
 	Visible option.Value[bool]
-	// Deprecated: use BindOpen.
-	BindVisible state.Binding[bool]
 	// Deprecated: use OnOpenChange.
 	OnVisibleChange                                                                   event.Binding[VisibleChange]
 	OnOverlayClick                                                                    event.Binding[event.DOMEvent]

@@ -147,11 +147,6 @@ async function open(page: Page, id: string) {
   return errors;
 }
 const caller = /^(ctx-|fn-|local-|outer$|inner$|outer-password$|secret(?:-|$))/;
-function normalizedClass(name: string) {
-  // Input's established Go Props normalize an omitted size to middle. Password's
-  // outer callback keeps its raw size; neither native fixture is rewritten.
-  return name === "fn-input-field-unset" ? "fn-input-field-middle" : name;
-}
 async function differences(page: Page, source: Source, expected: Snapshot, selection: boolean) {
   const actual = await page.evaluate(
     ({ targets, cssProperties }) => {
@@ -279,7 +274,6 @@ async function differences(page: Page, source: Source, expected: Snapshot, selec
     const b = (part.attributes.class ?? "")
       .split(/\s+/)
       .filter((name) => caller.test(name))
-      .map(normalizedClass)
       .sort();
     if (JSON.stringify(a) !== JSON.stringify(b)) errors.push(`${part.target}.caller: ${a} != ${b}`);
   }

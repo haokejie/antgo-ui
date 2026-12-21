@@ -223,7 +223,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		emptyIndicator := p.EmptyIndicator
 		if renderer == nil && !emptyIndicator {
 			if indicator.IsNullish() {
-				indicator, emptyIndicator = configuration.SpinChoice(defaults)
+				indicator, emptyIndicator = defaults.Indicator, defaults.EmptyIndicator
 				if indicator.IsNullish() && !emptyIndicator {
 					indicator, emptyIndicator = configuration.SpinDefault(ctx)
 				}

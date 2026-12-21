@@ -133,10 +133,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 			return fmt.Errorf("collapse: BindActiveKey with Go semantic callbacks requires controlled Region rendering")
 		}
 		if p.Size == "" {
-			p.Size, err = configuration.DeclaredSize(ctx)
-			if err != nil {
-				return err
-			}
+			p.Size = settings.ComponentSize
 		}
 		if p.Size == "" {
 			p.Size = config.Middle

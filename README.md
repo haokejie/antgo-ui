@@ -6,34 +6,19 @@ Go + templ 组件库，支持服务端与浏览器协作渲染，以 Ant Design 
 
 ## 安装
 
-使用 Go 1.26.0 或更高版本。在业务模块中运行一次以下命令，安装组件库并登记资源生成工具。从旧版迁移的项目也需要登记工具。
+首次安装和直接升级到 **AntGo UI v1.0.0** 使用同一组命令。需要 Go 1.26.0 或更高版本，无需 Node 或 npm。在调用 `antgo.New` 的 Go 包目录执行以下命令。
 
 ```sh
-go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest
-```
-
-如果最新发布版还不包含 `cmd/antgo`，将安装和升级命令中的 `@latest` 换成 `@main`，使用 GitHub 主分支。
-
-将页面代码保存到 Go 包中，再在调用 `antgo.New` 的包目录执行以下命令。构建只需 Go，无需 Node 或 npm。
-
-```sh
+go get -tool github.com/haokejie/antgo-ui/cmd/antgo@v1.0.0
 go tool antgo generate
 go build .
 ```
 
-生成器按当前模块选定的版本打包 JS 和 CSS，将资源和清单嵌入应用。`antgo.New` 的用法不变。
+`go get -tool` 同时更新组件库和资源生成工具。`generate` 打包 JS 和 CSS，`go build` 将资源嵌入应用。升级组件库或在新工作区构建时，先生成资源。只改业务代码时直接运行 `go build .` 或 `go run .`。
 
-- **入口目录**。入口在 `cmd/server` 时，可以从模块根目录执行 `go tool antgo generate ./cmd/server` 和 `go build ./cmd/server`。多个入口可以复用同一个初始化包，每个应用只注册一份资源。
-- **本地运行**。用 `go run .` 运行整个包。单独执行 `go run main.go` 会漏掉自动生成的资源注册文件。
-- **版本控制和 CI**。提交 `go.mod` 和 `go.sum`，将生成的 `antgo_assets/` 和 `antgo_assets_gen.go` 加入业务项目的 `.gitignore`。在新工作区测试或编译前先生成资源。
-
-**后续升级**只需更新库版本并重新生成。普通业务代码改动可以直接 `go build .`。使用本地 `replace` 时，组件库源码变化后也要重新生成。
-
-```sh
-go get github.com/haokejie/antgo-ui@latest
-go tool antgo generate
-go build .
-```
+- 如果应用入口在 `cmd/server`，可在模块根目录执行 `go tool antgo generate ./cmd/server` 和 `go build ./cmd/server`。多个入口可共用一个初始化包，每个应用只注册一份资源。
+- 提交 `go.mod` 和 `go.sum`，将 `antgo_assets/` 和 `antgo_assets_gen.go` 加入 `.gitignore`。CI 在测试或编译前执行 `go tool antgo generate`。
+- 自行托管静态资源时，将同一次构建生成的 manifest、JS 和 CSS 一起部署。
 
 根包名为 `antgo`，按需导入组件。例如，使用 Button 需要以下两个包。
 
@@ -79,16 +64,6 @@ return app.Document(page, body).Render(ctx, w)
 - Button、Tag、Card、Input、Form 等基础结构始终由 Go 输出。没有 RenderMode 参数的组件保持原渲染方式。
 
 渲染位置与取数方式相互独立。只要数据已下发，本地翻页、排序和拖拽都可在浏览器运行。需要查询新数据时，显式使用 [事件端点](#声明式状态与事件) 或局部更新。浏览器能读取下发的所有字段，业务服务应先完成权限过滤和字段裁剪。
-
-## 从 6.6.7 升级
-
-React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/tag/6.7.4)。请按[安装步骤](#安装)重新生成资源。自行托管静态资源时，将同一次构建生成的 manifest、JS 和 CSS 一起部署，确保与[服务端协议](internal/schema/protocol.json)匹配。
-
-- Alert 自定义容器圆角改用 `containerBorderRadius`。Button、Tag、Alert、Steps 和 Timeline 支持全局 `Variant`，分割线可单独设置 `config.Props.DividerVariant`。
-- 清除按钮支持 `Label` 和 `TabIndex`。设置 `Disabled: option.Some(true)` 时不渲染该按钮。输入框默认读屏文案取自 `global.clear`，OTP 单元格使用 `Input.otpCell`。
-- 日期、时间和选择类控件优先使用 `Suffix`，原有 `SuffixIcon` 仍可用。Select 和 AutoComplete 的 `SuffixRender` 按顺序匹配条件，支持读取搜索词、展开状态、焦点、搜索开关和加载状态。AutoComplete 单独读取 `config.AutoCompleteConfig.AllowClear`。Table 支持当前页全部展开、收起，分页回调提供推荐页码。Checkbox.Group 与 Radio.Group 可以分别定制组、选项、图标和文字。
-- 需要显式清除 Form.Item 传给控件的校验样式时，同时设置 `HasStatus: true` 和 `Status: ""`。标签对齐支持 `start` 和 `end`。
-- Modal 和 Popconfirm 的自定义按钮点击会同时执行对应的确认或取消动作。Progress 的 `aria-valuenow` 取整体百分比，范围为 0 到 100。
 
 ## 本地运行
 
@@ -181,9 +156,7 @@ qrcode.New(qrcode.Props{Value: link, Type: qrcode.SVG})
 qrcode.New(qrcode.Props{Value: link, RenderMode: antgo.Server})
 ```
 
-`RenderMode` 只决定首屏编码位置。服务端模式可省略 `Type` 或指定 `qrcode.SVG`，与显式 `qrcode.Canvas` 组合会报错。页面启动后，`Bind`、`BindSize` 和 `BindErrorLevel` 的变化由浏览器处理。
-
-从 v0.0.7 升级时，原来仅指定 `Type: qrcode.SVG` 的页面会改由浏览器生成 SVG。如需保留原来的首屏图案，补上 `RenderMode: antgo.Server`。两种模式都会将二维码内容交给浏览器。
+`RenderMode` 只决定首屏编码位置。服务端模式可省略 `Type` 或指定 `qrcode.SVG`，与显式 `qrcode.Canvas` 组合会报错。两种模式都会将二维码内容交给浏览器。页面启动后，`Bind`、`BindSize` 和 `BindErrorLevel` 的变化由浏览器处理。
 
 ## Flex 弹性布局
 
@@ -381,7 +354,7 @@ form.New(form.Props[Profile]{Ref: ref, Layout: "vertical", OnFinish: save.Bindin
 
 字段值保存在一个对象模型中，`ref.Values()` 可供 `state.Field[string](ref.Values(), form.Path("name"))` 等外部控件绑定。未给 InitialValues 时从 `{}` 开始，显示为空不提前写入；null、false、空字符串保留原意。可空字段使用 Go 指针；`e.Field(form.Path(...))` 返回原始提交值、是否存在和错误，可区分缺失与显式 null。宿主端点继续校验业务条件。字符串路径 `Path("a.b")` 表示字面键，`Path("rows", 0, "name")` 表示数组索引；当前拒绝稀疏数组赋值。
 
-本地规则支持 required、类型、范围、长度、pattern、enum、whitespace、warningOnly 与首错停止；EqualTo 使用明确的字段路径和消息。Dependencies 在字段已触碰、已有初值或已执行校验时，随依赖变化重新校验。Form.ValidateTriggers 默认 ["change"]，Item.ValidateTriggers 可覆盖为 change/blur 的集合，Item.ValidateTrigger 保留单值便利用法；空集合关闭自动校验。Rule.ValidateTriggers 限定事件子集，提交仍检查全部规则；同步 NormalizeExpr 使用 expr 表达式，兼容 Normalize 的 trim / upper / lower 顺序入口。校验文本沿所在配置的语言包解析，错误不执行任意脚本。
+本地规则支持 required、类型、范围、长度、pattern、enum、whitespace、warningOnly 与首错停止；EqualTo 使用明确的字段路径和消息。Dependencies 在字段已触碰、已有初值或已执行校验时，随依赖变化重新校验。`ValidateTriggers` 在 Form 上默认为 `[]string{"change"}`。字段可用 `ValidateTriggers: []string{"blur"}` 改为失焦校验，也可同时指定 `change` 和 `blur`。nil 继承表单配置，空切片关闭自动校验。`Rule.ValidateTriggers` 只接受字段事件的子集，提交时仍检查全部规则。`ItemProps.Normalize` 在写入模型前同步计算表达式。校验文本沿所在配置的语言包解析，错误不执行任意脚本。
 
 `config.Props{Form: &config.FormConfig{ValidateMessages: config.ValidateMessages{"required": "请填写 ${label}"}}}` 配置继承的校验模板，`form.Props.ValidateMessages` 可再次覆盖；嵌套分组使用 `map[string]any`，如 `"string": map[string]any{"min": "至少 ${min} 字"}`。只接受固定消息键与字符串值。`ItemProps.MessageVariables: map[string]string{"label": "显示名称"}` 可覆盖字段变量，`\${label}` 保留占位文本；Rule.Message 优先，消息按纯文本展示。
 
@@ -420,7 +393,7 @@ form.Item(form.ItemProps{
 
 `Help` 使用 `option.Value[string]`：省略时展示自动校验消息，`Some("说明")` 固定显示该文本，`Some("")` 关闭文本区域。`HideHelp: true` 映射上游 Help=false，保留校验并关闭显示；用在 NoStyle 子项时停止向父项汇报错误。Help 与 HideHelp 互斥，null 报错。`Extra` 独立显示补充说明，不覆盖错误。
 
-草案 API 迁移：此前 `Help: "文本"` 改为 `Help: option.Some("文本")`；此前 Help 实际用于补充说明，需要保留这种用途时改用 `Extra: "文本"`。重置按字段的真实内容范围清理组件和异步任务，NoStyle 的多个兄弟节点也会重新挂载，嵌套边界不重复执行。
+重置按字段的真实内容范围清理组件和异步任务，NoStyle 的多个兄弟节点也会重新挂载，嵌套边界不重复执行。
 
 `Preserve` 默认 true，Form 级设置由 Item 显式值覆盖。移除非保留字段时恢复 Form 初值，无初值的对象属性删除；整表单卸载同样清理这些字段。`ClearOnDestroy` 默认 false，开启后在卸载时进一步清空模型，重新挂载合并新初值与当前模型。稳定身份的 Region 替换保留仍存在的同名字段；清理先进入事务预览，挂载失败回滚。外部替换沿用显式 `destroy` / `mount` 入口。
 
@@ -579,7 +552,7 @@ failed, err := event.NewEndpoint[form.Failed[Profile]]("/actions/failed",
 
 后发提交或显式/事件校验使旧尝试 OutOfDate；每个仍挂载的提交尝试分别回调，旧尝试不能假装成功。值变化也会使正在等待的提交过期。重置和 Form 卸载取消旧提交并清理回调。失败后按已有 ScrollToFirstError 设置定位第一个错误字段，只有过期而无字段错误时不滚动。
 
-迁移：本阶段 `Failed[T]` 的传输新增必需 Message，ErrorFields 新增必需 Warnings；直接构造协议 payload 的调用方需一并更新。公共 Go 的 Message 零值表示 undefined，普通 `ErrorField.Name` 的 `[]any` 入口保持。现有已解码事件再次编码保留消息、警告和原始字段投影。
+构造 `Failed[T]` 的传输数据时，必须提供 `message` 和每个失败字段的 `warnings`。Go 中 `Message` 的零值表示 undefined，`ErrorField.Name` 的类型为 `[]any`。重新编码已解码的事件会保留消息、警告和原始字段投影。
 
 ## 数组规则与 Checkbox.Group
 
@@ -615,7 +588,7 @@ form.Item(form.ItemProps{
 
 `event.Binding[checkbox.GroupChange[T]]` 收到按当前注册选项顺序排列的 Values，`ChoiceChange[T]` 收到单项 Checked 和类型化 Value。非受控内部值保留尚未注册项，事件只输出当前注册值；模型绑定以事件的已注册数组更新单一模型。显式 destroy/mount 和 Region 更新管理成员注册，稳定组恢复非受控值，新受控值优先。Form 重置及失败回滚复用现有字段机制，Group 通过 Item 标签关联无障碍组名称。`/components/checkbox` 和 Form 的“数组元素规则”提供可运行演示。
 
-Sparse 值进入规则时保留逻辑空位，defaultField 只检查存在的槽位，不把空位伪造成 null 或连续元素；null 元素仍按规则检查。此边界避开固定 rc-form 在真实空位数组上的 TypeError，普通连续数组的结果与固定上游对照。Rule.Transform 和 NormalizeExpr 已接入下述同步表达式；表达式之外的业务函数映射、混合类型组值与完整 Checkbox 语义/视觉仍在后续范围。
+Sparse 值进入规则时保留逻辑空位，defaultField 只检查存在的槽位，不把空位伪造成 null 或连续元素；null 元素仍按规则检查。此边界避开固定 rc-form 在真实空位数组上的 TypeError，普通连续数组的结果与固定上游对照。`Rule.Transform` 和 `ItemProps.Normalize` 已接入下述同步表达式；表达式之外的业务函数映射、混合类型组值与完整 Checkbox 语义/视觉仍在后续范围。
 
 ## Form 同步转换表达式
 
@@ -624,7 +597,7 @@ Sparse 值进入规则时保留逻辑空位，defaultField 只检查存在的槽
 ```go
 form.Item(form.ItemProps{
     Name: form.Path("amount"),
-    NormalizeExpr: expr.Trim(expr.Value()),
+    Normalize: expr.Trim(expr.Value()),
     Rules: []form.Rule{{
         Transform: expr.Number(expr.Value()),
         Type: "number", Min: option.Some(10.0),
@@ -632,7 +605,7 @@ form.Item(form.ItemProps{
 }, input.New(input.Props{}))
 ```
 
-NormalizeExpr 可读取 `expr.Value()`（本次控件值）、`expr.Previous()`（旧字段值）和 `expr.Values()`（完整旧模型，包括未注册字段）。它只在用户输入时运行；初值、SetFieldValue/SetFieldsValue 和 reset 不经过 normalize。返回值必须符合字段 codec；undefined 删除可缺失的对象属性或 Sparse 槽，普通数组不能出现空位。计算或类型错误会恢复控件、保留模型并报告错误，不发送此次 change 回调。Input、Checkbox、Checkbox.Group 共用这一行为；组件 change 事件仍接收原始控件值。
+`Normalize` 可读取 `expr.Value()`（本次控件值）、`expr.Previous()`（旧字段值）和 `expr.Values()`（完整旧模型，包括未注册字段）。它只在用户输入时运行；初值、SetFieldValue/SetFieldsValue 和 reset 不经过 normalize。返回值必须符合字段 codec；undefined 删除可缺失的对象属性或 Sparse 槽，普通数组不能出现空位。计算或类型错误会恢复控件、保留模型并报告错误，不发送此次 change 回调。Input、Checkbox、Checkbox.Group 共用这一行为；组件 change 事件仍接收原始控件值。
 
 Rule.Transform 只读取 Value，各规则独立使用原字段快照；转换值供本条内建规则及 Go Validator 使用，不写入模型、输入或提交。父数组规则成功后，DefaultField 仍检查原数组各存在元素，再应用自己的 Transform，沿用固定 rc-form 的顺序。警告、触发集合和过期请求取消保持原有规则。List 仅支持 custom Validator、Message、WarningOnly 与触发集合，拒绝 Transform。
 
@@ -642,7 +615,7 @@ Go 校验的 `request.Value` 是不可变 `value.Value`，代表当前规则转�
 
 Map/Filter 的 body 可读取 Item/Index；Reduce 的 body 另可读取 Accumulator。If/and/or/coalesce 按 JS 短路求值，但整个描述仍先验证参数与作用域。表达式最多嵌套 16 层、2048 个节点，一次求值最多 100000 个节点步骤，数组长度最多 100000、字符串最多 1000000 UTF-16 单元；超限明确报错。这是受限数据表达式，不接收任意 JS/异步回调；目录外的业务算法尚需后续映射，不能当作任意函数已完整兼容。
 
-旧 `Normalize: []string{...}` 保留字符串控件兼容入口，只在 Go 端编译到同一表达式树；与 NormalizeExpr 互斥。新用法优先 NormalizeExpr，完整 API 收口时再决定旧入口迁移，不维护第二套运行时实现。`/components/form` 的“同步 normalize 与规则 transform”场景展示旧值冻结、数组过滤、数值校验和原值提交；协议已升级为 v16，Go 与 dist 必须同批更新。
+用嵌套表达式指定转换顺序。例如 `Normalize: expr.Upper(expr.Trim(expr.Value()))` 先去掉首尾空白，再转为大写。参见 `/components/form` 的“同步 normalize 与规则 transform”示例。
 
 
 ## Form 反馈图标
@@ -918,7 +891,7 @@ config.Provider(config.Props{
 }, antgo.Text("显式启用")))
 ```
 
-根配置使用相同的 `PageProps.Config` 字段。Radio / Result 的语义默认值与 Tag / Alert 的样式、图标及关闭默认值，在根和局部使用同一编码入口。非 nil 空组件配置整体清除继承对象，组件自身参数优先。`/configuration/components` 展示根配置、局部替换、主题与 Region 恢复。设置按字段继承；Button / Input 的显式尺寸优先，Button / Input / Checkbox 的 `Disabled` 使用 `option.Value[bool]`：省略继承，`Some(false)` 显式启用，`Some(true)` 禁用，null 报错。此前草案的 bool 用法需改为 `option.Some(...)`。`DisabledWhen` 条件继续参与最终禁用判断。Checkbox 沿用上游固定尺寸；主题的 `Inherit: Some(false)` 只重置主题，通用设置继续继承。
+根配置使用相同的 `PageProps.Config` 字段。Radio / Result 的语义默认值与 Tag / Alert 的样式、图标及关闭默认值，在根和局部使用同一编码入口。非 nil 空组件配置整体清除继承对象，组件自身参数优先。`/configuration/components` 展示根配置、局部替换、主题与 Region 恢复。设置按字段继承；Button / Input 的显式尺寸优先，Button / Input / Checkbox 的 `Disabled` 使用 `option.Value[bool]`：省略继承，`Some(false)` 显式启用，`Some(true)` 禁用，null 报错。`DisabledWhen` 条件继续参与最终禁用判断。Checkbox 沿用上游固定尺寸；主题的 `Inherit: Some(false)` 只重置主题，通用设置继续继承。
 
 全局 `Variant` 与 Form 原始覆盖已接入 Card 和 Input。`config.SetVariant(scope, value)` 与 `ref.SetVariant(value)` 在本地更新现有节点；空值清除当前覆盖，继续读取父配置或组件默认值：
 
@@ -948,9 +921,9 @@ input.New(input.Props{
 })
 ```
 
-Prefix/Suffix 接受 content.Node，也兼容原 templ.Component 插槽。基础 ShowCount 使用 UTF-16 长度，`A😀B` 为4；可组合 count 策略/formatter/exceed 见下文，任意跨端 Go 回调仍在兼容缺口中。`config.InputConfig` 包含 semantic.Config、Variant、AutoComplete、AllowClear，空对象整体清除继承默认值。AllowClear 可为 bool 或 ClearOptions，隐藏按钮保留 DOM 并由原生 Tab 跳过；OnClear 在清除值的通知后发送。`/components/input` 展示语义合并、禁用、主题、Form 反馈和真实 HTTP 结构更换。有限语义状态不代表浏览器持续执行任意 Go 函数；Events 沿现有 event.DOMEvents 绑定原生键盘、焦点、composition、指针等事件；OnPressEnter 使用同一个 DOMEvent 快照。PressEnterOptions 的 PreventDefault/StopPropagation 只作用于通过 Enter 锁和 isComposing 检查的按下。Input Ref 绑定实际 input ID，提供 Focus/Blur/Select/SetSelectionRange；其他 Input 子型和 count 扩展仍见覆盖缺口。
+`Prefix` 和 `Suffix` 支持 `content.Node` 和 `templ.Component` 插槽。基础 ShowCount 使用 UTF-16 长度，`A😀B` 为4；可组合 count 策略/formatter/exceed 见下文，任意跨端 Go 回调仍在兼容缺口中。`config.InputConfig` 包含 semantic.Config、Variant、AutoComplete、AllowClear，空对象整体清除继承默认值。AllowClear 可为 bool 或 ClearOptions，隐藏按钮保留 DOM 并由原生 Tab 跳过；OnClear 在清除值的通知后发送。`/components/input` 展示语义合并、禁用、主题、Form 反馈和真实 HTTP 结构更换。有限语义状态不代表浏览器持续执行任意 Go 函数；Events 沿现有 event.DOMEvents 绑定原生键盘、焦点、composition、指针等事件；OnPressEnter 使用同一个 DOMEvent 快照。PressEnterOptions 的 PreventDefault/StopPropagation 只作用于通过 Enter 锁和 isComposing 检查的按下。Input Ref 绑定实际 input ID，提供 Focus/Blur/Select/SetSelectionRange；其他 Input 子型和 count 扩展仍见覆盖缺口。
 
-`Count` 使用 `CountConfig`：`Max` 是独立于原生 `MaxLength` 的显示/告警上限，不自动截断；`Show` 覆盖旧 `ShowCount`，可为 bool、`CountFormatter` 或表达式。nil 表示未声明，`option.Value[bool]{}` 表示显式 undefined 覆盖，`option.Null[bool]()` 表示 null 关闭。`ShowCountOptions{Formatter: ...}` 兼容旧 formatter 入口。formatter 返回 null/false/空串时仍保留计数槽，返回 0 则显示 0。
+`Count` 使用 `CountConfig`：`Max` 是独立于原生 `MaxLength` 的显示/告警上限，不自动截断；`Show` 优先于 `ShowCount`，可为 bool、`CountFormatter` 或表达式。nil 表示未声明，`option.Value[bool]{}` 表示显式 undefined 覆盖，`option.Null[bool]()` 表示 null 关闭。formatter 返回 null/false/空串时仍保留计数槽，返回 0 则显示 0。
 
 ```go
 strategy := expr.Call("length", expr.Graphemes(expr.Value()))
@@ -1136,7 +1109,7 @@ if err != nil { log.Fatal(err) }
 provider := config.Provider(config.Props{Switch: &semantic.Config{Resolve: styleRef}}, control)
 ```
 
-注册表在 App 内不可变，resolver 必须纯净且支持并发；语义改变时修改版本化名称。摘要标识注册的名称/组件组合，不是函数体哈希。Region 请求恢复引用后，对新控件 Props 重新求值。未知名称、错误组件或能力摘要不符在业务回调前拒绝。Provider 对象整体替换：省略 Switch 继承父对象，显式空对象清除整个父默认项。静态语义、resolver 结果依次合并，普通 Provider.Style 随后覆盖根声明，再合并局部语义与普通 Style。Go callback 的合并 size/disabled 归一化为既定 middle/false；它不暴露 JS undefined 的属性存在性。
+注册表在 App 内不可变，resolver 必须纯净且支持并发；语义改变时修改版本化名称。摘要标识注册的名称/组件组合，不是函数体哈希。Region 请求恢复引用后，对新控件 Props 重新求值。未知名称、错误组件或能力摘要不符在业务回调前拒绝。Provider 对象整体替换：省略 Switch 继承父对象，显式空对象清除整个父默认项。静态语义、resolver 结果依次合并，普通 Provider.Style 随后覆盖根声明，再合并局部语义与普通 Style。Switch 的 Go 回调读取合并后的 Size 和 Disabled。未指定也未继承时，Size 为空字符串，Disabled 为 false。
 
 原生事件使用 `Props.Events: event.DOMEvents`。例如 `{Type: event.KeyDown, Binding: keyboard.Binding(), PreventDefault: true}` 在浏览器同步阻止默认动作，再向 `event.DOMEvent` 端点发送快照。Capture 与 bubble 可分别声明，Passive 与 PreventDefault 不能同时启用。`Properties` 用 `value.Value` 保留实际存在的原生字段；touch/clipboard/transfer/animation 携带元信息，不包含 File/Blob 字节，也不提供 DOM 方法。事件名采用原生 DOM 名称（例如 focus/blur、mouseenter/leave），不是 React 的合成事件对象。禁用/Loading 过滤鼠标激活事件，同时保留原生指针、触摸、部分悬停及手工派发的键盘事件。箭头 OnChange 先于 bubble keydown，原生 Enter/Space 默认激活不额外重复切换。
 
@@ -1193,7 +1166,7 @@ config.Provider(config.Props{
 }, switcher.New(switcher.Props{Loading: true}))
 ```
 
-`config.Medium` 和 `button.Medium` 是显式标准尺寸；`config.Middle`、`button.Middle` 以及 Input 的 `"middle"` 保留兼容，未指定尺寸的 Go 默认仍为 `middle`。Switch 支持 Medium、Small 和兼容 Middle/Default；这些中等尺寸显示相同，但 resolver 会保留显式拼写。普通 title、tabindex、ARIA 等使用已有 Attrs。
+`config.Medium` 和 `button.Medium` 表示标准尺寸。未指定也未继承时，`config.CurrentConfig` 返回的 `ComponentSize` 为空字符串，具体组件使用各自的默认尺寸。`config.Middle`、`button.Middle` 和 Input 的 `"middle"` 沿用上游兼容行为。Switch 支持 Medium、Small 和兼容 Middle/Default；这些中等尺寸显示相同，但 resolver 会保留显式拼写。普通 title、tabindex、ARIA 等使用已有 Attrs。
 
 内置 Loading 在 motion=false 与 prefers-reduced-motion 下仍保持固定上游的 1 秒无限旋转；关闭的是组件过渡。Button 自定义 Loading.Icon 不被通用 SVG 规则强制旋转，调用者可提供自己的动画。
 
@@ -1592,7 +1565,7 @@ func main() {
 
 `Body` 使用 `content.Node`，null / false / 0 均保留 container；Go children 与 templ children 仅执行一次，空的 opaque templ slot 可用 `HasChildren` 声明。`Description` 为省略或 null 时使用弃用 `Tip`；0 输出裸文本 0，true 输出空说明部位。`Fullscreen` 使用当前根 div，不创建 portal；隐藏时保留根并关闭指针拦截。
 
-`RenderIndicator` 转发完整属性到单个原生根，可配 `IndicatorAttrs` 和 `IndicatorStyle` 保留初始声明；`Indicator` 可引用注册的 native-root 内容，false / 0 / 空串沿原生返回默认加载点，`EmptyIndicator` 表达有效空元素。指示器准备一次、只在实际显示时挂载嵌套控件，隐藏时释放；正文持续保留。`config.SpinConfig` 的非 nil 对象整体替换继承，默认指示器用 `content.Ref` 注册到 `App.Options.Contents`，根 `PageProps.Config.Spin` 与局部 Provider 使用同一入口；`antgo.Options.SpinIndicator`（content.Node）与 `EmptySpinIndicator` 提供独立 App 默认值，二者互斥。选择沿局部 → Provider → App 的 nullish 顺序；局部 / Provider 非 nullish 标量直接使用内置加载点，不继续回落；合法空元素保持空输出。Provider 的 `IndicatorNode` / `EmptyIndicator` 与兼容 `Indicator` Ref 互斥。空 Provider 仅清除父 Provider 对象，不能清除独立 App 默认。Ref 必须登记 native Root；opaque Go View / builtin 不作为原生根。参见 `/components/spin/defaults?app=a`，另有 b / none / empty / false / owned。App 创建后默认不可变，不模拟进程级 setter 的可变与 React 重渲染通知；Go 有限内容继续 SSR 准备一次，真正 HTTP 懒生成与连续内容回调仍待实现。
+`RenderIndicator` 转发完整属性到单个原生根，可配 `IndicatorAttrs` 和 `IndicatorStyle` 保留初始声明；`Indicator` 可引用注册的 native-root 内容，false / 0 / 空串沿原生返回默认加载点，`EmptyIndicator` 表达有效空元素。指示器准备一次、只在实际显示时挂载嵌套控件，隐藏时释放；正文持续保留。`config.SpinConfig` 的非 nil 对象整体替换继承，根 `PageProps.Config.Spin` 与局部 Provider 均使用 `config.SpinConfig{Indicator: content.Use(ref)}`，其中 `ref` 来自 `antgo.Options.Contents` 对应的注册表。`antgo.Options.SpinIndicator`（content.Node）与 `EmptySpinIndicator` 提供独立 App 默认值，二者互斥。选择沿局部 → Provider → App 的 nullish 顺序；局部 / Provider 非 nullish 标量直接使用内置加载点，不继续回落；合法空元素保持空输出。Provider 的 `Indicator` 接受 `content.Node`，与 `EmptyIndicator` 互斥。空 Provider 仅清除父 Provider 对象，不能清除独立 App 默认。Ref 必须登记 native Root；opaque Go View / builtin 不作为原生根。参见 `/components/spin/defaults?app=a`，另有 b / none / empty / false / owned。App 创建后默认不可变，不模拟进程级 setter 的可变与 React 重渲染通知；Go 有限内容继续 SSR 准备一次，真正 HTTP 懒生成与连续内容回调仍待实现。
 
 语义部位为 root / section / indicator / description / container，mask / tip 为弃用别名；Provider 普通 Style 参与 root，局部普通 Style 最后覆盖。纯 Go resolver 为 spinning 两态预求值；AutoPercent / BindPercent 配合 Go resolver 明确报错，固定声明样式正常。任意 Go 内容随每个 percent tick 重新执行仍属于动态内容边界，不用初值快照冒充同步函数。`Ref.ID()` 定位真实 div；显式 Attrs aria-busy 只覆盖 ARIA 声明，不改内部加载状态。完整演示见 `/components/spin`。
 
@@ -1899,6 +1872,8 @@ func main() {
 支持 line / card / editable-card、small / medium / large、top / bottom / start / end、RTL、Extra、TabBarGutter、More 溢出导航及 26 个主题 token。Provider.Tabs 提供语义默认对象、注册内容图标与数值指示线配置；内层非 nil 对象整体替换。语义节点为 root / item / remove / indicator / body / content / header / popup.root。
 
 方向键和 Home / End 移动焦点，Enter 或空格选择。触摸拖动标签栏后松手可惯性滚动，再次触摸会停下。面板首次访问后默认保留状态。`DestroyOnHidden` 在离场结束后卸载隐藏内容，`ForceRender` 保留面板。通过 `Item.BodySource` 注册的查询在首次激活时加载，与 `Body` 互斥。
+
+`More.Open` 控制溢出菜单，`More.BindOpen` 绑定布尔模型，两者互斥。未设置这两项时才读取上游的 `More.Visible`。`OnOpenChange` 优先于 `OnVisibleChange`。
 
 使用 `Items` 表达 React 的标签页。受管理的 `Label` 需要独立的 `MenuLabel`，避免导航与溢出菜单共用控件。用 `More.PopupRenderWithInfo` 定制实际溢出项的搜索和空态。`Indicator.Size` 接受数值或声明式 `IndicatorScale`。`RenderTabBar` 在 Go 渲染页面或更新 Region 时执行。演示见 `/components/tabs`。
 

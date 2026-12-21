@@ -29,7 +29,7 @@ func Validate(state *protocol.CompactContext) error {
 	if state == nil {
 		return nil
 	}
-	if state.Size != "small" && state.Size != "medium" && state.Size != "middle" && state.Size != "large" {
+	if state.Size != "" && state.Size != "small" && state.Size != "medium" && state.Size != "middle" && state.Size != "large" {
 		return fmt.Errorf("compact: invalid size")
 	}
 	if state.Orientation != "horizontal" && state.Orientation != "vertical" {

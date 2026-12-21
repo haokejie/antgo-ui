@@ -445,8 +445,6 @@ function cssOf(source: Source, data: CSS) {
   return data.cssObject ? source.cssObjects[data.cssObject] : data;
 }
 const classWords = (s: string) => [...new Set(s.split(/\s+/).filter(Boolean))].sort();
-// The inner Input's documented Go size normalization maps native undefined to
-// middle in resolver-generated labels; all raw native declarations stay sealed.
 function comparePresentation(
   actual: Awaited<ReturnType<typeof snapshot>>,
   source: Source,
@@ -461,11 +459,9 @@ function comparePresentation(
     if (!current) continue;
     expect.soft(current.tag, part.target).toBe(part.tag);
     expect.soft(current.text, `${part.target}.text`).toBe(part.text);
-    expect.soft(classWords(current.attributes.class ?? ""), `${part.target}.classes`).toEqual(
-      classWords(part.attributes.class ?? "")
-        .map((name) => name.replace(/^fn-inner-input-unset-/, "fn-inner-input-middle-"))
-        .sort(),
-    );
+    expect
+      .soft(classWords(current.attributes.class ?? ""), `${part.target}.classes`)
+      .toEqual(classWords(part.attributes.class ?? ""));
     for (const name of [
       "role",
       "aria-label",

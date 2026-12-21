@@ -13,12 +13,12 @@ import (
 )
 
 func TestExpressionFieldContractsAndSnapshots(t *testing.T) {
-	if _, err := prepare(t, form.New(form.Props[profile]{}, form.Item(form.ItemProps{NormalizeExpr: expr.Value()}, input.New(input.Props{})))); err == nil {
+	if _, err := prepare(t, form.New(form.Props[profile]{}, form.Item(form.ItemProps{Normalize: expr.Value()}, input.New(input.Props{})))); err == nil {
 		t.Fatal("unnamed normalize accepted")
 	}
 	for _, props := range []form.ItemProps{
-		{NormalizeExpr: expr.Call("add", expr.Value())},
-		{Normalize: []string{"trim"}, NormalizeExpr: expr.Value()},
+		{Normalize: expr.Call("add", expr.Value())},
+		{Normalize: expr.Trim(expr.Expression{})},
 		{Rules: []form.Rule{{Transform: expr.Previous()}}},
 		{Rules: []form.Rule{{Type: "array", DefaultField: &form.Rule{Transform: expr.Values()}}}},
 	} {
@@ -29,7 +29,7 @@ func TestExpressionFieldContractsAndSnapshots(t *testing.T) {
 	}
 	fields := map[string]expr.Expression{"name": expr.Value()}
 	transform := expr.Object(fields)
-	component := form.New(form.Props[profile]{}, form.Item(form.ItemProps{Name: form.Path("name"), NormalizeExpr: expr.Trim(expr.Value()), Rules: []form.Rule{{Transform: transform}}}, input.New(input.Props{})))
+	component := form.New(form.Props[profile]{}, form.Item(form.ItemProps{Name: form.Path("name"), Normalize: expr.Trim(expr.Value()), Rules: []form.Rule{{Transform: transform}}}, input.New(input.Props{})))
 	fields["name"] = expr.Previous()
 	page, err := prepare(t, component)
 	if err != nil {
@@ -45,11 +45,11 @@ func TestExpressionFieldContractsAndSnapshots(t *testing.T) {
 	type data struct {
 		Flag bool `json:"flag"`
 	}
-	if _, err = prepare(t, form.New(form.Props[data]{}, form.Item(form.ItemProps{Name: form.Path("flag"), NormalizeExpr: expr.Boolean(expr.Value())}, checkbox.New(checkbox.Props{})))); err != nil {
+	if _, err = prepare(t, form.New(form.Props[data]{}, form.Item(form.ItemProps{Name: form.Path("flag"), Normalize: expr.Boolean(expr.Value())}, checkbox.New(checkbox.Props{})))); err != nil {
 		t.Fatal(err)
 	}
-	if _, err = prepare(t, form.New(form.Props[data]{}, form.Item(form.ItemProps{Name: form.Path("flag"), Normalize: []string{"trim"}}, checkbox.New(checkbox.Props{})))); err == nil {
-		t.Fatal("legacy string normalize accepted boolean")
+	if _, err = prepare(t, form.New(form.Props[data]{}, form.Item(form.ItemProps{Name: form.Path("flag"), Normalize: expr.Upper(expr.Trim(expr.Value()))}, checkbox.New(checkbox.Props{})))); err == nil {
+		t.Fatal("string normalization accepted boolean")
 	}
 }
 

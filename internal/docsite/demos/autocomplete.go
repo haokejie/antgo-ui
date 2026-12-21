@@ -146,7 +146,7 @@ func AutoCompleteScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, erro
 	mux.Handle(finish.Path(), app.EventHandler(finish))
 	field := autocompleteNormalProps("form-field", "输入后提交，前后空格会被去除")
 	formContent := form.New(form.Props[autocompleteNormalFormValues]{Ref: ref, Layout: "vertical", OnFinish: finish.Binding()},
-		form.Item(form.ItemProps{Name: form.Path("query"), Label: "组件关键词", NormalizeExpr: expr.Trim(expr.Value()), Rules: []form.Rule{form.Required("请输入关键词")}}, autocomplete.New(field)),
+		form.Item(form.ItemProps{Name: form.Path("query"), Label: "组件关键词", Normalize: expr.Trim(expr.Value()), Rules: []form.Rule{form.Required("请输入关键词")}}, autocomplete.New(field)),
 		element.New("div", element.Props{Style: semantic.Style{"display": "flex", "gap": "8px", "flex-wrap": "wrap"}}, button.New(button.Props{ID: "autocomplete-normal-form-submit", Type: button.Primary, HTMLType: button.Submit}, antgo.Text("提交表单")), button.New(button.Props{ID: "autocomplete-normal-form-reset", HTMLType: button.Reset}, antgo.Text("重置"))),
 	)
 

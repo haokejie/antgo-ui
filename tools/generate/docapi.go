@@ -29,7 +29,7 @@ var buttonSpec = apiSpec{
 	First:   []string{"Type", "Color", "Variant", "Size", "Shape", "Icon", "IconPlacement", "Loading", "LoadingWhen", "Disabled", "DisabledWhen", "OnClick", "Danger", "Ghost", "Block", "HTMLType", "Href", "Target", "AutoInsertSpace", "HasContent"},
 	Defaults: map[string]string{
 		"Props.Type": "default", "Props.Color": "default", "Props.Variant": "outlined",
-		"Props.Size": "middle", "Props.Shape": "default", "Props.IconPlacement": "start",
+		"Props.Shape": "default", "Props.IconPlacement": "start",
 		"Props.Loading": "Active = false", "Props.Disabled": "false", "Props.Danger": "false",
 		"Props.Ghost": "false", "Props.Block": "false", "Props.HTMLType": "button",
 		"Props.AutoInsertSpace": "true", "Props.HasContent": "自动判断", "Props.ID": "自动生成",

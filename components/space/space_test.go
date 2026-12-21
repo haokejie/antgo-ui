@@ -115,7 +115,7 @@ func TestCompactNestedSizeAndItemBoundaries(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, needle := range []string{`id="a"`, `data-antgo-btn-size="small"`, `id="b"`, `data-antgo-btn-size="middle"`, `data-antgo-btn-size="large"`, `ant-btn-compact-first-item`, `ant-btn-compact-last-item`} {
+	for _, needle := range []string{`id="a"`, `data-antgo-btn-size="small"`, `id="b"`, `data-antgo-btn-size=""`, `data-antgo-btn-size="large"`, `ant-btn-compact-first-item`, `ant-btn-compact-last-item`} {
 		if !strings.Contains(body, needle) {
 			t.Fatal(needle, body)
 		}

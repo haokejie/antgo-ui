@@ -68,7 +68,7 @@ func New(props Props) templ.Component {
 		if p.Placement != "top" && p.Placement != "bottom" {
 			return fmt.Errorf("mentions: invalid placement")
 		}
-		if p.Size != "" && p.Size != config.Small && p.Size != config.Middle && p.Size != config.Large {
+		if p.Size != "" && p.Size != config.Small && p.Size != config.Medium && p.Size != config.Middle && p.Size != config.Large {
 			return fmt.Errorf("mentions: invalid size")
 		}
 		if p.Variant != "" && !variantcontext.Valid(p.Variant) {

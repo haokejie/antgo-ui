@@ -88,10 +88,7 @@ func newRate(props Props, source *rendererState) templ.Component {
 			return fmt.Errorf("rate: Provider supports Class and Style only")
 		}
 		if p.Size == "" {
-			p.Size, err = configuration.DeclaredSize(ctx)
-			if err != nil {
-				return err
-			}
+			p.Size = settings.ComponentSize
 		}
 		if p.Size != "" && p.Size != config.Small && p.Size != config.Medium && p.Size != config.Middle && p.Size != config.Large {
 			return fmt.Errorf("rate: invalid Size")

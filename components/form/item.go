@@ -51,6 +51,21 @@ func expressionWire(value expr.Expression, normalize bool) (*protocol.Expression
 	return &node, err
 }
 
+// A chain of string operations on Value cannot accept a non-string control.
+// Other expressions can explicitly convert or select a different input.
+func stringNormalization(n *protocol.Expression) bool {
+	if n == nil {
+		return false
+	}
+	for n.Op == "trim" || n.Op == "upper" || n.Op == "lower" {
+		n = &n.Args[0]
+		if n.Op == "value" {
+			return true
+		}
+	}
+	return false
+}
+
 type ItemProps struct {
 	LabelCol, WrapperCol *grid.ColProps
 	LabelAlign           string
@@ -68,21 +83,20 @@ type ItemProps struct {
 	Rules                                          []Rule
 	Dependencies                                   []NamePath
 	MessageVariables                               map[string]string
-	Normalize                                      []string
-	NormalizeExpr                                  expr.Expression
-	ValidateTrigger                                string
-	ValidateTriggers                               []string
-	ValidateDebounce                               time.Duration
-	ValidateParallel                               bool
-	ValidateFirst                                  bool
-	Preserve                                       option.Value[bool]
-	Required                                       option.Value[bool]
-	InitialValue                                   option.Value[any]
-	Hidden                                         bool
-	NoStyle                                        bool
-	HasFeedback                                    option.Value[bool]
-	ValidateStatus                                 option.Value[ValidateStatus]
-	FeedbackIcons                                  FeedbackIcons
+	// Normalize transforms the control value before it enters the form model.
+	Normalize        expr.Expression
+	ValidateTriggers []string
+	ValidateDebounce time.Duration
+	ValidateParallel bool
+	ValidateFirst    bool
+	Preserve         option.Value[bool]
+	Required         option.Value[bool]
+	InitialValue     option.Value[any]
+	Hidden           bool
+	NoStyle          bool
+	HasFeedback      option.Value[bool]
+	ValidateStatus   option.Value[ValidateStatus]
+	FeedbackIcons    FeedbackIcons
 }
 type styledItemKey struct{}
 type styledItem struct{ id, errors, form string }
@@ -146,7 +160,7 @@ func (r Rule) wireDepth(depth int) (protocol.FormRule, error) {
 		out.DefaultField = &child
 	}
 	if r.ValidateTriggers != nil {
-		events, err := validationTriggers("", r.ValidateTriggers, nil)
+		events, err := validationTriggers(r.ValidateTriggers, nil)
 		if err != nil {
 			return out, err
 		}
@@ -252,24 +266,9 @@ func renderItem(props ItemProps, contentOnly bool, children ...templ.Component) 
 	if err == nil {
 		err = marshalErr
 	}
-	normalize := append([]string{}, props.Normalize...)
-	normalizeExpr := props.NormalizeExpr
-	if len(normalize) > 0 && normalizeExpr.IsSet() {
-		err = fmt.Errorf("form: Normalize and NormalizeExpr are mutually exclusive")
-	}
-	if len(normalize) > 0 {
-		normalizeExpr = expr.Value()
-		for _, op := range normalize {
-			if !slices.Contains([]string{"trim", "upper", "lower"}, op) {
-				err = fmt.Errorf("form: unknown synchronous normalize operation %s", op)
-				break
-			}
-			normalizeExpr = expr.Call(op, normalizeExpr)
-		}
-	}
-	normalizeTree, normalizeErr := expressionWire(normalizeExpr, true)
+	normalizeTree, normalizeErr := expressionWire(props.Normalize, true)
 	dependencies := append([]NamePath{}, props.Dependencies...)
-	triggerNames := cloneTriggers(props.ValidateTriggers)
+	triggerNames := slices.Clone(props.ValidateTriggers)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		if initialErr != nil {
 			return initialErr
@@ -303,7 +302,6 @@ func renderItem(props ItemProps, contentOnly bool, children ...templ.Component) 
 		if err := json.Unmarshal(snapshot, &rules); err != nil {
 			return err
 		}
-		p.Normalize = normalize
 		p.Dependencies = dependencies
 		p.ValidateTriggers = triggerNames
 		parent, ok := ctx.Value(formKey{}).(*renderForm)
@@ -416,7 +414,7 @@ func renderItem(props ItemProps, contentOnly bool, children ...templ.Component) 
 				return fmt.Errorf("form: duplicate named Item %s", canonical)
 			}
 			parent.fields[canonical] = true
-			triggers, err := validationTriggers(p.ValidateTrigger, p.ValidateTriggers, parent.triggers)
+			triggers, err := validationTriggers(p.ValidateTriggers, parent.triggers)
 			if err != nil {
 				return err
 			}
@@ -485,7 +483,7 @@ func renderItem(props ItemProps, contentOnly bool, children ...templ.Component) 
 				config.Dependencies = append(config.Dependencies, path)
 			}
 			field = &control.Field{ID: id + "-control", Item: id, Form: parent.id, ErrorID: errorID, Required: view.Required, Source: func(ctx context.Context, expected protocol.Codec) (json.RawMessage, json.RawMessage, error) {
-				if len(p.Normalize) > 0 && expected.Kind != "string" {
+				if expected.Kind != "string" && stringNormalization(normalizeTree) {
 					return nil, nil, fmt.Errorf("form: normalization requires a string control")
 				}
 				return parent.bind(ctx, p.Name, expected)

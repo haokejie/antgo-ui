@@ -139,7 +139,7 @@ func Jsx(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 func Size() templ.Component {
 	return stack(
 		antgo.Text("Medium size table"),
-		table.New(table.Props[person]{Columns: columns(), DataSource: people(), Size: config.Middle}),
+		table.New(table.Props[person]{Columns: columns(), DataSource: people(), Size: config.Medium}),
 		antgo.Text("Small size table"),
 		table.New(table.Props[person]{Columns: columns(), DataSource: people(), Size: config.Small}),
 	)

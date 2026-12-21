@@ -4,7 +4,7 @@
 
 未设置 `Now` 和 `Clock` 时使用 UTC。只给 `Now` 时保持快照。设置 `Clock: date.ClockPolicy{Domain: date.ClockBrowser}` 后，SSR 先提供 UTC 快照，浏览器接管后用本地日期更新今天和未指定的初始游标。固定地区可用 `date.ClockPolicy{Domain: date.ClockZone, Zone: "America/New_York"}`，服务端与浏览器都计算当地的夏令时。`ClockFixedOffset` 用于固定整分钟偏移。时钟变化不重置选中值。
 
-`RendererConfig` 可使用 `CellRender` 或 `FullCellRender` 统一处理日、月内容。兼容旧的 `DateCellRender`、`MonthCellRender`、`DateFullCellRender` 和 `MonthFullCellRender`。完整单元格回调优先，同类回调优先使用通用入口。
+在 `RendererConfig` 中使用 `CellRender` 追加内容，或用 `FullCellRender` 替换整个单元格。通过 `CellInfo.Type` 区分日（`date`）和月（`month`）。两种回调同时设置时，`FullCellRender` 优先。
 
 `ValidRange` 包含起止日期，即使传入带时刻的端点，也按日历日判断。同步 `DisabledDate` 表达式可继续禁用范围内的日期；表达式 Value 是日期 envelope。`Cells` 提供有限的真实 Go 内容，`Full` 替换整格，其余追加到默认日期内容内。`ContentRole(ctx)` 提供 Owner、CellKey、Type 和 Part，子 Input 可以据此派生稳定 ID/Key。离开面板时销毁内容，回来从 pristine 来源重挂。
 

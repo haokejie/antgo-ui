@@ -171,7 +171,7 @@ func DynamicSettings(mux *http.ServeMux, app *antgo.App) (templ.Component, error
 		case "Small":
 			p.Size = config.Small
 		case "Medium":
-			p.Size = config.Middle
+			p.Size = config.Medium
 		case "Large":
 			p.Size = config.Large
 		}

@@ -25,7 +25,7 @@ RangeProps 直接提供各时间列选项和两端 DefaultOpenValue；DisabledTi
 
 空值选择命名时区时间时，同时指定 `ValueKind: date.KindZonedInstant` 和 `ValueZone: "America/New_York"`。已有值可直接用 `date.Zoned`。编辑夏令时结束时重复的小时，会保留已选瞬时的偏移。
 
-单值的旧 `OnSelect` 在 `OnCalendarChange` 之后接收同一个草稿时间。新代码可直接使用 `OnCalendarChange`，同时获得格式化文本。页脚优先使用 `ExtraFooter` 或 `RendererConfig.RenderExtraFooter`，并兼容旧 `Addon`。
+单值模式下，`OnCalendarChange` 同时返回草稿时间和格式化文本。用 `ExtraFooter` 设置固定页脚，或用 `RendererConfig.RenderExtraFooter` 动态渲染页脚。
 
 时间列使用带本地化名称的 listbox 与 option。Tab 键可进入时间列，用上下方向键循环移动焦点并跳过禁用项，用 Enter 或空格选择。需要确认时，再按确认按钮提交。日期时间与范围面板也使用该行为。
 

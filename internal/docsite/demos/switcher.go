@@ -61,7 +61,7 @@ func Switches(change, click event.Binding[switcher.Change], update event.Binding
 		)},
 		{ID: "switch-form-demo", Title: "Form 布尔字段", Description: "命名 Item 自动绑定 checked。同步 normalize、字段元信息、校验和 Reset 共用 Form 所有权；normalize 后 UI 与原始事件提议值可不同。", Wide: true, Content: form.New(form.Props[SwitchValues]{Ref: formRef, Layout: "vertical", OnFinish: finish},
 			form.Item(form.ItemProps{Name: form.Path("enabled"), Label: "接收通知"}, switcher.New(switcher.Props{ID: "switch-form-enabled", OnChange: change})),
-			form.Item(form.ItemProps{Name: form.Path("normalized"), Label: "强制保持关闭", NormalizeExpr: expr.Literal(false)}, switcher.New(switcher.Props{ID: "switch-form-normalized", OnChange: change})),
+			form.Item(form.ItemProps{Name: form.Path("normalized"), Label: "强制保持关闭", Normalize: expr.Literal(false)}, switcher.New(switcher.Props{ID: "switch-form-normalized", OnChange: change})),
 			button.New(button.Props{ID: "switch-form-submit", HTMLType: button.Submit}, antgo.Text("提交")), button.New(button.Props{ID: "switch-form-reset", OnClick: event.Do[button.Click](formRef.ResetFields(nil))}, antgo.Text("重置")),
 			input.New(input.Props{ID: "switch-form-reply", ReadOnly: true, Bind: state.Bind(state.New("switch-form-reply", "")), Attrs: templ.Attributes{"aria-label": "表单结果"}}),
 		)},

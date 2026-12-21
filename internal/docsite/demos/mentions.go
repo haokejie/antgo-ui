@@ -149,7 +149,7 @@ func MentionsScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	field.ClassNames, field.Styles = names, semantic.Styles{"textarea": {"letter-spacing": "0.2px"}, "popup": {"min-width": "180px"}}
 	formBody := func(revision string) templ.Component {
 		controls := element.New("div", element.Props{Style: semantic.Style{"display": "flex", "flex-wrap": "wrap", "gap": "8px"}}, button.New(button.Props{ID: "mentions-normal-form-submit", Type: button.Primary, HTMLType: button.Submit}, antgo.Text("提交并解析提及")), button.New(button.Props{ID: "mentions-normal-form-reset", HTMLType: button.Reset}, antgo.Text("重置")))
-		actualForm := form.New(form.Props[mentionsNormalFormValues]{Ref: ref, Layout: "vertical", OnFinish: finish.Binding()}, form.Item(form.ItemProps{Name: form.Path("message"), Label: "通知内容", NormalizeExpr: expr.Trim(expr.Value()), Rules: []form.Rule{form.Required("请输入通知内容")}}, mentions.New(field)), controls)
+		actualForm := form.New(form.Props[mentionsNormalFormValues]{Ref: ref, Layout: "vertical", OnFinish: finish.Binding()}, form.Item(form.ItemProps{Name: form.Path("message"), Label: "通知内容", Normalize: expr.Trim(expr.Value()), Rules: []form.Rule{form.Required("请输入通知内容")}}, mentions.New(field)), controls)
 		return mentionsNormalColumn(element.New("span", element.Props{ID: "mentions-normal-form-revision"}, antgo.Text("表单内容版本："+revision)), element.New("div", element.Props{Style: semantic.Style{"width": "100%", "max-width": "100%", "min-width": "0"}}, actualForm))
 	}
 	refresh, err := event.NewEndpoint[button.Click]("/actions/mentions/normal/form-refresh", func(context.Context, button.Click) (event.Result, error) {

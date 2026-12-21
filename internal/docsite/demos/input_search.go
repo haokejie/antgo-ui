@@ -57,7 +57,7 @@ func InputSearchAudit(id string, searched event.Binding[input.SearchEvent], chan
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 		if id == "normalized" {
 			ref := form.NewRef("search-normalized", option.Some(inputDemoValues{Draft: "before"}))
-			body := form.New(form.Props[inputDemoValues]{Ref: ref, OnValuesChange: values}, form.Item(form.ItemProps{Name: form.Path("draft"), NormalizeExpr: expr.If(expr.Call("equal", expr.Value(), expr.Literal("")), expr.Literal("normalized"), expr.Value())}, input.Search(input.SearchProps{Props: input.Props{ID: "native-input", AllowClear: true, OnChange: changed, OnClear: cleared}, OnSearch: searched})))
+			body := form.New(form.Props[inputDemoValues]{Ref: ref, OnValuesChange: values}, form.Item(form.ItemProps{Name: form.Path("draft"), Normalize: expr.If(expr.Call("equal", expr.Value(), expr.Literal("")), expr.Literal("normalized"), expr.Value())}, input.Search(input.SearchProps{Props: input.Props{ID: "native-input", AllowClear: true, OnChange: changed, OnClear: cleared}, OnSearch: searched})))
 			return inputSearchAuditTemplate(body).Render(ctx, w)
 		}
 		var profiles []struct {

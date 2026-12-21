@@ -190,7 +190,7 @@ func TestPreparationSingleRenderAndRootDefaults(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	page, e := app.Prepare(t.Context(), antgo.PageProps{Config: config.Props{Spin: &config.SpinConfig{Indicator: ref, Config: semantic.Config{Class: "root-default"}}}}, antgo.Group(spin.New(spin.Props{ID: "root-spin"}), config.Provider(config.Props{Spin: &config.SpinConfig{}}, spin.New(spin.Props{ID: "empty-spin"}))))
+	page, e := app.Prepare(t.Context(), antgo.PageProps{Config: config.Props{Spin: &config.SpinConfig{Indicator: content.Use(ref), Config: semantic.Config{Class: "root-default"}}}}, antgo.Group(spin.New(spin.Props{ID: "root-spin"}), config.Provider(config.Props{Spin: &config.SpinConfig{}}, spin.New(spin.Props{ID: "empty-spin"}))))
 	if e != nil {
 		t.Fatal(e)
 	}

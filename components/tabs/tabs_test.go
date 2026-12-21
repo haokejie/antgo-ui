@@ -248,7 +248,7 @@ func TestMoreOpenPrecedenceAndZeroSlots(t *testing.T) {
 	if !strings.Contains(output, `&#34;visible&#34;:true`) || !strings.Contains(output, `&#34;legacy&#34;`) {
 		t.Fatal("legacy More lost its state or callback")
 	}
-	p.More = &tabs.More{BindOpen: state.Bind(state.New("more-open", true))}
+	p.More = &tabs.More{BindOpen: state.Bind(state.New("more-open", true)), Visible: option.Some(false)}
 	output = must(t, tabs.New(p))
 	if !strings.Contains(output, `&#34;visible&#34;:true`) || !strings.Contains(output, `&#34;more-open&#34;`) {
 		t.Fatal("More lost its bound open value")

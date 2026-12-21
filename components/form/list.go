@@ -103,7 +103,7 @@ type listRender struct {
 // List calls content with current fields and operations. NewListRenderer supplies
 // the explicit HTTP boundary needed to execute Go content again after a change.
 func List(props ListProps, content func([]ListField, ListOperations) templ.Component) templ.Component {
-	triggerNames := cloneTriggers(props.ValidateTriggers)
+	triggerNames := slices.Clone(props.ValidateTriggers)
 	initial, initialErr := initialJSON(props.InitialValue)
 	rules := make([]protocol.FormRule, len(props.Rules))
 	var ruleErr error
@@ -152,7 +152,7 @@ func List(props ListProps, content func([]ListField, ListOperations) templ.Compo
 		if err != nil {
 			return err
 		}
-		triggers, err := validationTriggers("", triggerNames, parent.triggers)
+		triggers, err := validationTriggers(triggerNames, parent.triggers)
 		if err != nil {
 			return err
 		}
@@ -362,7 +362,7 @@ func NewListFieldsRenderer[T any](endpointPath, region string, props Props[T], c
 }
 
 func newListRenderer[T any](endpointPath, region string, props Props[T], content func() templ.Component, fieldsOnly bool) (*ListRenderer[T], error) {
-	props.ValidateTriggers = cloneTriggers(props.ValidateTriggers)
+	props.ValidateTriggers = slices.Clone(props.ValidateTriggers)
 	if props.Ref.id == "" || !state.Bind(props.Ref.model).IsSet() || content == nil {
 		return nil, fmt.Errorf("form: List renderer requires a Ref and content")
 	}

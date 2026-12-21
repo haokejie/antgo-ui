@@ -252,10 +252,7 @@ func New(props Props, _ ...templ.Component) templ.Component {
 		}
 		size := p.Size
 		if size == "" {
-			size, err = configuration.DeclaredSize(ctx)
-			if err != nil {
-				return err
-			}
+			size = settings.ComponentSize
 		}
 		if p.Variant == "" {
 			value, _ := variantcontext.Supported(ctx, string(settings.StepsVariant), settings.Variant, "filled", "outlined")

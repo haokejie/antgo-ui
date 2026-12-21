@@ -150,7 +150,7 @@ func TestSearchPureResolversHaveIndependentPublicPropsAndFiniteStates(t *testing
 	calls := 0
 	registry, err := semantic.NewRegistry(semantic.Definition{Name: "go:search-config@1", Component: "InputSearch", Resolve: func(info semantic.Info) semantic.Slots {
 		p := info.Props.(input.SearchProps)
-		if p.Size != "middle" || p.ID != "" {
+		if p.Size != "" || p.ID != "" {
 			t.Fatal("not normalized public Search props", p)
 		}
 		if p.EnterButton != false {

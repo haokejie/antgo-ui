@@ -172,7 +172,7 @@ func TestAppAndProviderDefaultsMatchIndependentNativeSSR(t *testing.T) {
 			var body templ.Component = spin.New(p)
 			for i := len(tt.Input.Providers) - 1; i >= 0; i-- {
 				node, empty := convert(tt.Input.Providers[i].Indicator)
-				body = config.Provider(config.Props{Spin: &config.SpinConfig{IndicatorNode: node, EmptyIndicator: empty}}, body)
+				body = config.Provider(config.Props{Spin: &config.SpinConfig{Indicator: node, EmptyIndicator: empty}}, body)
 			}
 			html := spinAppHTML(t, app, config.Props{}, body)
 			root := tree(t, html)

@@ -9,7 +9,6 @@ import (
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
 	"github.com/haokejie/antgo-ui/internal/compact"
-	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/icons"
@@ -93,18 +92,10 @@ func Search(props SearchProps) templ.Component {
 		if err != nil {
 			return err
 		}
-		// Search only adds a size class for an explicitly supplied or inherited
-		// size. The internal Compact and its controls still use the resolved size.
-		classSize := p.Size
 		if p.Size == "" {
 			if outer := compact.Current(ctx); outer != nil {
-				p.Size, classSize = outer.Size, outer.Size
+				p.Size = outer.Size
 			} else {
-				declared, err := configuration.DeclaredSize(ctx)
-				if err != nil {
-					return err
-				}
-				classSize = string(declared)
 				p.Size = string(settings.ComponentSize)
 			}
 		}
@@ -205,7 +196,7 @@ func Search(props SearchProps) templ.Component {
 		if variant == config.Borderless || variant == config.Filled || variant == config.Underlined {
 			btnVariant = button.TextVariant
 		}
-		classes := templ.Classes(prefix, templ.KV(prefix+"-"+classSize, classSize != ""), callerClass, templ.KV(prefix+"-with-button", withButton), templ.KV(prefix+"-rtl", settings.Direction == config.RTL)).String()
+		classes := templ.Classes(prefix, templ.KV(prefix+"-"+p.Size, p.Size != ""), callerClass, templ.KV(prefix+"-with-button", withButton), templ.KV(prefix+"-rtl", settings.Direction == config.RTL)).String()
 		input := templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
 			return New(p.Props).Render(context.WithValue(ctx, searchKey{}, &searchState{Wire: search, StateKey: stateKey, States: states, Selected: selected.Key, RawID: id}), w)
 		})

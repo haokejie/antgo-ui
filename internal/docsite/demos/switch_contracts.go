@@ -53,6 +53,6 @@ func SwitchContracts(change event.Binding[switcher.Change], update event.Binding
 		form.Item(form.ItemProps{Label: "错误", HasFeedback: option.Some(true), ValidateStatus: option.Some(form.StatusError)}, input.New(input.Props{ID: "switch-icon-error", Placeholder: "内置错误图标"})),
 		form.Item(form.ItemProps{Label: "校验中", HasFeedback: option.Some(true), ValidateStatus: option.Some(form.StatusValidating)}, input.New(input.Props{ID: "switch-icon-validating", Placeholder: "内置校验图标"})),
 	))
-	shared := Scenario{ID: "switch-shared-contracts", Title: "图标前缀与显式尺寸", Description: "IconPrefixCls 独立于组件 PrefixCls 和 theme.inherit，支持根配置、嵌套继承与 Region 恢复。内置 Switch/Button Loading 和 Form 反馈图标共用同一标记、ARIA 与旋转规则；自定义图标由调用者控制。medium 与 middle 等价显示，默认配置仍保留 middle。", Wide: true, Content: config.Provider(config.Props{ID: "switch-contracts-scope", PrefixCls: "custom", IconPrefixCls: "glyph", ComponentSize: config.Medium}, themePanel("switch-contracts-panel", "共享图标和尺寸", icons...))}
+	shared := Scenario{ID: "switch-shared-contracts", Title: "图标前缀与显式尺寸", Description: "IconPrefixCls 独立于组件 PrefixCls 和 theme.inherit，支持根配置、嵌套继承与 Region 恢复。内置 Switch/Button Loading 和 Form 反馈图标共用同一标记、ARIA 与旋转规则；自定义图标由调用者控制。medium 和 middle 显示相同，回调保留显式设置的尺寸。", Wide: true, Content: config.Provider(config.Props{ID: "switch-contracts-scope", PrefixCls: "custom", IconPrefixCls: "glyph", ComponentSize: config.Medium}, themePanel("switch-contracts-panel", "共享图标和尺寸", icons...))}
 	return []Scenario{native, shared}
 }

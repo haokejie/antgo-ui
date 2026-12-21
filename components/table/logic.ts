@@ -343,10 +343,7 @@ export function tableSpec(
   };
   spec.virtual = c.virtual;
   if (c.virtual)
-    spec.listItemHeight = virtualItemHeight(
-      token ?? readVirtualToken(c.virtualToken),
-      c.size === "middle" ? "medium" : c.size,
-    );
+    spec.listItemHeight = virtualItemHeight(token ?? readVirtualToken(c.virtualToken), c.size);
   if (c.tableLayout !== undefined) spec.tableLayout = c.tableLayout;
   if (c.sticky) {
     validateContainerTarget(c.sticky.container);

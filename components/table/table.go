@@ -63,14 +63,17 @@ func (d *declaration[T]) component(renderer *rendererState[T]) templ.Component {
 		if e := render.Attributes(p.Attrs, "id", "class", "style", "lang"); e != nil {
 			return e
 		}
-		if p.Size == "" {
-			size, e := configuration.DeclaredSize(ctx)
-			if e != nil {
-				return e
-			}
-			p.Size = size
+		settings, e := config.CurrentConfig(ctx)
+		if e != nil {
+			return e
 		}
-		if p.Size != "" && p.Size != config.Small && p.Size != config.Middle && p.Size != config.Large {
+		if p.Size == "" {
+			p.Size = settings.ComponentSize
+		}
+		if p.Size == config.Middle {
+			p.Size = config.Medium
+		}
+		if p.Size != "" && p.Size != config.Small && p.Size != config.Medium && p.Size != config.Large {
 			return fmt.Errorf("table: invalid Size")
 		}
 		if p.Ref.ID() != "" {
@@ -78,10 +81,6 @@ func (d *declaration[T]) component(renderer *rendererState[T]) templ.Component {
 				return fmt.Errorf("table: ID and Ref disagree")
 			}
 			p.ID = p.Ref.ID()
-		}
-		settings, e := config.CurrentConfig(ctx)
-		if e != nil {
-			return e
 		}
 		scope, e := render.FromContext(ctx)
 		if e != nil {

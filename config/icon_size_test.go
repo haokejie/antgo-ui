@@ -7,6 +7,8 @@ import (
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/input"
+	"github.com/haokejie/antgo-ui/components/mentions"
+	"github.com/haokejie/antgo-ui/components/pagination"
 	"github.com/haokejie/antgo-ui/components/switcher"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/option"
@@ -75,7 +77,13 @@ func TestExplicitMediumAndLegacyMiddleAreAcceptedByCurrentControls(t *testing.T)
 		t.Fatal(err)
 	}
 	for _, size := range []string{"medium", "middle"} {
-		for _, control := range []templ.Component{switcher.New(switcher.Props{Size: switcher.Size(size)}), button.New(button.Props{Size: button.Size(size)}), input.New(input.Props{Size: size})} {
+		for _, control := range []templ.Component{
+			switcher.New(switcher.Props{Size: switcher.Size(size)}),
+			button.New(button.Props{Size: button.Size(size)}),
+			input.New(input.Props{Size: size}),
+			mentions.New(mentions.Props{Size: config.Size(size)}),
+			pagination.New(pagination.Props{Size: config.Size(size), Total: 10}),
+		} {
 			if _, err = app.Prepare(context.Background(), antgo.PageProps{Config: config.Props{ComponentSize: config.Size(size)}}, control); err != nil {
 				t.Fatalf("%s: %v", size, err)
 			}
@@ -89,7 +97,7 @@ func TestExplicitMediumAndLegacyMiddleAreAcceptedByCurrentControls(t *testing.T)
 	})); err != nil {
 		t.Fatal(err)
 	}
-	if current != config.Middle {
-		t.Fatalf("default changed %s", current)
+	if current != "" {
+		t.Fatalf("unspecified size became %q", current)
 	}
 }

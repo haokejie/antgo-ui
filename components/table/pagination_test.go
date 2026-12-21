@@ -12,18 +12,20 @@ func TestTablePaginationPlacement(t *testing.T) {
 	for _, tc := range []struct {
 		name      string
 		placement []string
-		position  string
+		position  []string
 		order     []string
 	}{
-		{"default", nil, "", []string{"table", "end"}},
-		{"top", []string{"topStart"}, "", []string{"start", "table"}},
-		{"bottom", []string{"bottomCenter"}, "", []string{"table", "center"}},
-		{"both", []string{"bottomStart", "topEnd"}, "", []string{"end", "table", "start"}},
-		{"first-per-edge", []string{"none", "topCenter", "topEnd", "bottomEnd", "bottomStart"}, "", []string{"center", "table", "end"}},
-		{"none", []string{"none"}, "bottomRight", []string{"table"}},
-		{"empty", []string{}, "bottomRight", []string{"table"}},
-		{"legacy", nil, "bottomLeft", []string{"table", "start"}},
-		{"prefer-placement", []string{"topEnd"}, "bottomLeft", []string{"end", "table"}},
+		{"default", nil, nil, []string{"table", "end"}},
+		{"top", []string{"topStart"}, nil, []string{"start", "table"}},
+		{"bottom", []string{"bottomCenter"}, nil, []string{"table", "center"}},
+		{"both", []string{"bottomStart", "topEnd"}, nil, []string{"end", "table", "start"}},
+		{"first-per-edge", []string{"none", "topCenter", "topEnd", "bottomEnd", "bottomStart"}, nil, []string{"center", "table", "end"}},
+		{"none", []string{"none"}, []string{"bottomRight"}, []string{"table"}},
+		{"empty", []string{}, []string{"bottomRight"}, []string{"table"}},
+		{"legacy", nil, []string{"bottomLeft"}, []string{"table", "start"}},
+		{"legacy-both", nil, []string{"topLeft", "bottomRight"}, []string{"start", "table", "end"}},
+		{"legacy-empty", nil, []string{}, []string{"table"}},
+		{"prefer-placement", []string{"topEnd"}, []string{"bottomLeft"}, []string{"end", "table"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			cfg := PaginationConfig{Placement: tc.placement, Position: tc.position, DefaultPageSize: option.Some(2.0)}
@@ -34,7 +36,9 @@ func TestTablePaginationPlacement(t *testing.T) {
 			if len(cfg.Placement) > 0 {
 				cfg.Placement[0] = "invalid-after-construction"
 			}
-			cfg.Position = "invalid-after-construction"
+			if len(cfg.Position) > 0 {
+				cfg.Position[0] = "invalid-after-construction"
+			}
 			body, _, err := renderSummaryTable(t, node)
 			if err != nil {
 				t.Fatal(err)

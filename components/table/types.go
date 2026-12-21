@@ -113,8 +113,8 @@ type PaginationConfig struct {
 	// Placement accepts topStart, topCenter, topEnd, bottomStart, bottomCenter, bottomEnd and none.
 	// Each edge uses its first entry. An empty slice or only none keeps paging without controls.
 	Placement []string
-	// Position retains the legacy single position when Placement is nil.
-	Position         string
+	// Deprecated: use Placement. Position accepts the upstream left/right names when Placement is nil.
+	Position         []string
 	Components       pagination.Components
 	ShowSizeChanger  any
 	PageSizeOptions  []any

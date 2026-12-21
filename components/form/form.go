@@ -212,7 +212,7 @@ func renderComponent[T any](props Props[T], itemsOnly bool, children ...templ.Co
 	feedback := snapshotFeedback(props.FeedbackIcons)
 	scroll, scrollErr := configuration.Scroll(props.ScrollToFirstError, props.ScrollOptions)
 	messages, messageErr := configuration.Messages(props.ValidateMessages)
-	triggers, triggerErr := validationTriggers("", props.ValidateTriggers, []string{"change"})
+	triggers, triggerErr := validationTriggers(props.ValidateTriggers, []string{"change"})
 	initial := props.InitialValues
 	var snapshot []byte
 	var initialErr error

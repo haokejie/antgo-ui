@@ -46,7 +46,7 @@ view := table.New(table.Props[Record]{
 
 `Sorter` 使用同步表达式，Value 为 `{record1, record2, sortOrder}`，返回有限 number。`OnFilter` 的 Value 为 `{value, record}`。过滤值支持 string、number、boolean；`FilteredValue` 和 `SortOrder` 保留显式受控声明，清空与未指定分别表达。`OnChange` 的 `Extra.CurrentDataSource` 使用 `value.Value` 保留递归树记录，调用 `Extra.Rows()` 解码为 `[]T`；Pagination、Sorter、Filters 中的动态对象使用 `value.Value` 保留字段 presence，可 Decode 到便利类型或 Lookup 检查某字段是否存在。
 
-`Pagination=nil` 启用默认分页，`false` 关闭，`PaginationConfig` 保留 Current/PageSize 的默认、受控和 Bind 来源。`Placement` 接受位置数组，顶部和底部各取第一个匹配项。例如 `[]string{"topStart", "bottomEnd"}` 在表格上下各显示一个同步分页器。空数组或仅含 none 时隐藏控件并保留数据分页。未提供 Placement 时沿用 Position，默认在底部末端显示。表内使用真实 Pagination。改变每页条数时，`PaginationConfig.OnChange` 的 `RecommendPage` 指出包含原页首条记录的建议页码。Filter 重置页码和分页回调次序由原 hooks 决定。`Selection[K]` 的 SelectedRowKeys/DefaultSelectedRowKeys/Bind 互斥，Disabled 表达式接收 `{record}`。SelectedRows 使用 `value.Value`，未知已选键对应的 undefined 记录不会伪造为业务零值。
+`Pagination=nil` 启用默认分页，`false` 关闭，`PaginationConfig` 保留 Current/PageSize 的默认、受控和 Bind 来源。`Placement` 接受位置数组，顶部和底部各取第一个匹配项。例如 `[]string{"topStart", "bottomEnd"}` 在表格上下各显示一个同步分页器。空数组或仅含 none 时隐藏控件并保留数据分页。仅当 `Placement` 为 nil 时才读取上游已弃用的 `Position` 列表，例如 `[]string{"topLeft", "bottomRight"}`。两者都未设置时默认在底部末端显示。表内使用真实 Pagination。改变每页条数时，`PaginationConfig.OnChange` 的 `RecommendPage` 指出包含原页首条记录的建议页码。Filter 重置页码和分页回调次序由原 hooks 决定。`Selection[K]` 的 SelectedRowKeys/DefaultSelectedRowKeys/Bind 互斥，Disabled 表达式接收 `{record}`。SelectedRows 使用 `value.Value`，未知已选键对应的 undefined 记录不会伪造为业务零值。
 
 Table 与已有 Table Provider 合并 13 个语义部位，header/body/pagination 别名沿统一规则转到各自 wrapper/root。实际 wrapper 和 inner table 都承载 Table 主题变量；内部 Spin、Pagination、Checkbox、Dropdown、Button 使用真实公共原语。
 

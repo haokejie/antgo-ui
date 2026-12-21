@@ -10,6 +10,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/message"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/event"
+	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/state"
@@ -33,8 +34,8 @@ func Forms(finish event.Binding[form.Submit[Profile]], failed event.Binding[form
 	return []Scenario{
 		{ID: "form-profile", Title: "类型化表单与本地规则", Description: "姓名同步去空白；邮箱在失焦时校验，确认密码依赖密码。只有通过校验才请求显式 Go 端点。", Wide: true, Content: antgo.Group(
 			config.Provider(config.Props{ID: "profile-config"}, themePanel("profile-panel", "资料表单", form.New(form.Props[Profile]{Ref: ref, Class: "docs-form", Layout: "vertical", OnFinish: finish, OnFinishFailed: failed},
-				form.Item(form.ItemProps{Name: form.Path("name"), Label: "姓名", Normalize: []string{"trim"}, Rules: []form.Rule{form.Required("请输入姓名"), {Min: option.Some(3.0), WarningOnly: option.Some(true), Message: "建议使用至少三个字符"}}}, input.New(input.Props{ID: "profile-name", AllowClear: true, Placeholder: "输入姓名"})),
-				form.Item(form.ItemProps{Name: form.Path("email"), Label: "邮箱", ValidateTrigger: "blur", Rules: []form.Rule{form.Required("请输入邮箱"), {Type: "email", Message: "请输入有效邮箱"}}}, input.New(input.Props{ID: "profile-email"})),
+				form.Item(form.ItemProps{Name: form.Path("name"), Label: "姓名", Normalize: expr.Trim(expr.Value()), Rules: []form.Rule{form.Required("请输入姓名"), {Min: option.Some(3.0), WarningOnly: option.Some(true), Message: "建议使用至少三个字符"}}}, input.New(input.Props{ID: "profile-name", AllowClear: true, Placeholder: "输入姓名"})),
+				form.Item(form.ItemProps{Name: form.Path("email"), Label: "邮箱", ValidateTriggers: []string{"blur"}, Rules: []form.Rule{form.Required("请输入邮箱"), {Type: "email", Message: "请输入有效邮箱"}}}, input.New(input.Props{ID: "profile-email"})),
 				form.Item(form.ItemProps{Name: form.Path("password"), Label: "密码", Rules: []form.Rule{form.Required("请输入密码"), {Min: option.Some(6.0), Message: "密码至少六位"}}}, input.New(input.Props{ID: "profile-password", Type: "password"})),
 				form.Item(form.ItemProps{Name: form.Path("confirm"), Label: "确认密码", Dependencies: []form.NamePath{form.Path("password")}, Rules: []form.Rule{form.Required("请确认密码"), {EqualTo: form.Path("password"), Message: "两次密码不一致"}}}, input.New(input.Props{ID: "profile-confirm", Type: "password"})),
 				form.Item(form.ItemProps{Name: form.Path("agree"), Rules: []form.Rule{{Type: "enum", Required: option.Some(true), Enum: []any{true}, Message: "请同意使用条款"}}}, checkbox.New(checkbox.Props{ID: "profile-agree"}, antgo.Text("同意使用条款"))),
@@ -114,7 +115,7 @@ func lifecycleForm() Scenario {
 func noStyleForm() Scenario {
 	return Scenario{ID: "form-no-style", Title: "NoStyle 与组合字段", Description: "两个字段直接参与布局，错误汇总在最近的有样式 Item；独立 NoStyle 字段不额外显示错误布局。隐藏字段仍参与收集和校验。", Wide: true, Content: form.New(form.Props[Profile]{ID: "no-style-form", Class: "docs-form", Layout: "vertical"},
 		form.Item(form.ItemProps{ID: "contact-item", Label: "联系人", Class: "docs-inline-fields", Required: option.Some(true)},
-			form.Item(form.ItemProps{Name: form.Path("name"), NoStyle: true, Normalize: []string{"trim"}, Rules: []form.Rule{form.Required("请输入姓名")}}, input.New(input.Props{ID: "no-style-name", Placeholder: "姓名"}), button.New(button.Props{ID: "no-style-child-action", OnClick: event.Do[button.Click](message.Success("组合字段按钮"))}, antgo.Text("字段按钮"))),
+			form.Item(form.ItemProps{Name: form.Path("name"), NoStyle: true, Normalize: expr.Trim(expr.Value()), Rules: []form.Rule{form.Required("请输入姓名")}}, input.New(input.Props{ID: "no-style-name", Placeholder: "姓名"}), button.New(button.Props{ID: "no-style-child-action", OnClick: event.Do[button.Click](message.Success("组合字段按钮"))}, antgo.Text("字段按钮"))),
 			form.Item(form.ItemProps{NoStyle: true}, form.Item(form.ItemProps{Name: form.Path("email"), NoStyle: true, Rules: []form.Rule{form.Required("请输入邮箱"), {Type: "email", Message: "邮箱格式不正确"}}}, input.New(input.Props{ID: "no-style-email", Placeholder: "邮箱"}))),
 		),
 		form.Item(form.ItemProps{Name: form.Path("nickname"), NoStyle: true, Rules: []form.Rule{{Min: option.Some(4.0), Message: "备注至少四个字符"}}}, input.New(input.Props{ID: "no-style-standalone", Placeholder: "独立字段，不输出错误布局"})),

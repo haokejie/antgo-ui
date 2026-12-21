@@ -25,19 +25,7 @@ func ruleTriggers(rule protocol.FormRule, allowed []string) error {
 	return nil
 }
 
-func cloneTriggers(events []string) []string {
-	if events == nil {
-		return nil
-	}
-	return append([]string{}, events...)
-}
-func validationTriggers(single string, events, inherited []string) ([]string, error) {
-	if single != "" && events != nil {
-		return nil, fmt.Errorf("form: ValidateTrigger and ValidateTriggers are mutually exclusive")
-	}
-	if single != "" {
-		events = []string{single}
-	}
+func validationTriggers(events, inherited []string) ([]string, error) {
 	if events == nil {
 		events = inherited
 	}

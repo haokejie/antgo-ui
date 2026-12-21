@@ -206,8 +206,7 @@ func (m *Manager) add(ctx context.Context, id, parent, owner string, config them
 		if err != nil {
 			return err
 		}
-		node, empty := SpinChoice(spinDefaults)
-		if err := ValidateSpinDefault(node, empty, contents.Registry(ctx)); err != nil {
+		if err := ValidateSpinDefault(spinDefaults.Indicator, spinDefaults.EmptyIndicator, contents.Registry(ctx)); err != nil {
 			return err
 		}
 	}
@@ -787,30 +786,6 @@ func Current(ctx context.Context) (theme.Resolved, error) {
 		effective.CSSVar = &css
 	}
 	return result, nil
-}
-
-// DeclaredSize preserves the absent ConfigProvider size. Components whose
-// upstream default is undefined must not consume the legacy middle default.
-func DeclaredSize(ctx context.Context) (Size, error) {
-	m, err := From(ctx)
-	if err != nil {
-		return "", err
-	}
-	id, err := render.ThemeID(ctx)
-	if err != nil {
-		return "", err
-	}
-	for id != "" {
-		r, ok := m.records[id]
-		if !ok {
-			return "", fmt.Errorf("config: unknown scope %s", id)
-		}
-		if size := r.wire.Definition.Config.Size; size != nil {
-			return Size(*size), nil
-		}
-		id = r.wire.Definition.Parent
-	}
-	return "", nil
 }
 
 func Restore(ctx context.Context, envelope protocol.Envelope) (context.Context, error) {

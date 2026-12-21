@@ -58,7 +58,7 @@ function providerDefaults(config: PageConfig): SpinDefaults {
   const defaults = config.themes.find(
     (scope) => scope.definition.id === "spin-default-provider-scope",
   )?.definition.config.spin;
-  if (!defaults?.indicatorNode) throw Error("missing finite Provider indicator");
+  if (!defaults?.indicator) throw Error("missing finite Provider indicator");
   return defaults;
 }
 async function replace(page: Page, mode: string, app = "a") {
@@ -93,7 +93,13 @@ test("App indicator SSR has three priority levels and a dedicated public example
     page.getByRole("heading", { level: 1, name: "Spin App 默认指示器", exact: true }),
   ).toHaveCount(1);
   await expect(root(page, "spin-default-example")).toContainText("SpinIndicator:");
-  await expect(root(page, "spin-default-api").locator("tbody tr")).toHaveCount(4);
+  const api = root(page, "spin-default-api");
+  await expect(api.locator("tbody tr td:first-child")).toHaveText([
+    "Props.Indicator / RenderIndicator / EmptyIndicator",
+    "SpinConfig.Indicator / EmptyIndicator",
+    "Options.SpinIndicator / EmptySpinIndicator",
+  ]);
+  await expect(api.locator("tbody tr").nth(1)).toContainText("content.Use(ref)");
   for (const [id, origin] of [
     ["app", "a"],
     ["provider", "provider"],
@@ -175,8 +181,8 @@ test("Provider finite nodes are serialized without flattening the App default in
     appScope = config.themes.find((scope) => scope.definition.id === "antgo-theme-root");
   expect(appScope).toBeDefined();
   expect(appScope?.definition.config.spin).toBeUndefined();
-  expect(defaults.indicator).toBeUndefined();
-  expect(defaults.indicatorNode?.kind).toBe("ref");
+  expect(defaults).not.toHaveProperty("indicatorNode");
+  expect(defaults.indicator?.kind).toBe("ref");
   await source(page, "spin-default-app", "a");
   await source(page, "spin-default-provider-reset", "a");
   healthy(log);
@@ -403,7 +409,13 @@ test("390px real taps operate an App-owned input without inline styles or invali
   await context.close();
 });
 
-for (const fault of ["legacy-and-node", "empty-and-node", "builtin", "registry"] as const) {
+for (const fault of [
+  "unknown-field",
+  "bare-ref",
+  "empty-and-node",
+  "builtin",
+  "registry",
+] as const) {
   test(`invalid Provider ${fault} is rejected before initial boot and a clean page can retry`, async ({
     page,
   }) => {
@@ -415,12 +427,13 @@ for (const fault of ["legacy-and-node", "empty-and-node", "builtin", "registry"]
           (_all, start, json, end) => {
             const config = JSON.parse(json) as PageConfig,
               defaults = providerDefaults(config),
-              node = defaults.indicatorNode;
+              node = defaults.indicator;
             if (node?.kind !== "ref" || !node.ref) throw Error("expected native Provider Ref");
-            if (fault === "legacy-and-node") defaults.indicator = { ...node.ref };
+            if (fault === "unknown-field") Object.assign(defaults, { indicatorNode: node });
+            else if (fault === "bare-ref") Object.assign(defaults, { indicator: { ...node.ref } });
             else if (fault === "empty-and-node") defaults.emptyIndicator = true;
             else if (fault === "builtin")
-              defaults.indicatorNode = { kind: "builtin", text: "empty.simple" };
+              defaults.indicator = { kind: "builtin", text: "empty.simple" };
             else node.ref.registry = "0".repeat(64);
             return start + JSON.stringify(config) + end;
           },
@@ -429,6 +442,7 @@ for (const fault of ["legacy-and-node", "empty-and-node", "builtin", "registry"]
     });
     await page.goto(`${url}&app=a`);
     let diagnostic = "config: Spin indicator owners are mutually exclusive";
+    if (fault === "unknown-field" || fault === "bare-ref") diagnostic = "antgo: unexpected field";
     if (fault === "builtin")
       diagnostic = "config: Spin indicator requires a native root or scalar fallback";
     if (fault === "registry") diagnostic = "content: invalid node or registry mismatch";

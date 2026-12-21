@@ -129,6 +129,8 @@
     "DestroyOnHidden": "被隐藏时是否销毁 DOM 结构。",
     "DestroyInactiveTabPane": "被隐藏时是否销毁 DOM 结构，使用 destroyOnHidden 代替。",
     "PopupRender": "自定义折叠菜单渲染。",
+    "BindOpen": "将溢出菜单的开关绑定到布尔模型，与 Open 互斥。",
+    "Visible": "上游已弃用。未设置 Open 和 BindOpen 时才使用此值。",
     "OnVisibleChange": "折叠菜单显示状态变化时调用，使用 onOpenChange 代替。",
     "Items": "配置选项卡内容。",
     "ActiveKey": "当前激活 tab 面板的 key。",

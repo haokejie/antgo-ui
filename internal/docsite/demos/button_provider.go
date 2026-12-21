@@ -21,7 +21,11 @@ const buttonProviderResolver = "go:button-provider@1"
 func buttonProviderDefinition() semantic.Definition {
 	return semantic.Definition{Name: buttonProviderResolver, Component: "Button", Resolve: func(info semantic.Info) semantic.Slots {
 		p := info.Props.(button.Props)
-		name := fmt.Sprintf("provider78-%s-%s-%s-%s-%t-%t", p.Color, p.Variant, p.Shape, p.Size, p.Disabled.Or(false), p.Loading.Active)
+		size := p.Size
+		if size == "" {
+			size = "unset"
+		}
+		name := fmt.Sprintf("provider78-%s-%s-%s-%s-%t-%t", p.Color, p.Variant, p.Shape, size, p.Disabled.Or(false), p.Loading.Active)
 		weight := "500"
 		if p.Disabled.Or(false) {
 			weight = "600"

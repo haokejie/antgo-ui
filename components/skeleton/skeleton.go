@@ -350,16 +350,16 @@ func element(kind string, props ElementProps, children ...templ.Component) templ
 		styles := semantic.Styles{"root": semanticstyles.MergeStyle(p.Styles["root"]), "content": semanticstyles.MergeStyle(p.Styles["content"], p.Style)}
 		warnings := []protocol.DevWarning{}
 		if kind == "avatar" || kind == "button" || kind == "input" {
-			size := p.Size
-			if size == nil {
-				size = string(settings.ComponentSize)
+			if p.Size == nil {
+				v.Size = string(settings.ComponentSize)
+			} else {
+				var numeric semantic.Style
+				v.Size, numeric, err = elementSize(p.Size, kind == "avatar")
+				if err != nil {
+					return err
+				}
+				styles["content"] = semanticstyles.MergeStyle(numeric, styles["content"])
 			}
-			var numeric semantic.Style
-			v.Size, numeric, err = elementSize(size, kind == "avatar")
-			if err != nil {
-				return err
-			}
-			styles["content"] = semanticstyles.MergeStyle(numeric, styles["content"])
 			if v.Size == "default" {
 				warnings = sizeWarning(ctx, settings.Warning)
 			}

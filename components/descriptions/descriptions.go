@@ -254,10 +254,7 @@ func New(props Props) templ.Component {
 			return err
 		}
 		if p.Size == "" {
-			p.Size, err = configuration.DeclaredSize(ctx)
-			if err != nil {
-				return err
-			}
+			p.Size = settings.ComponentSize
 		}
 		defaults := settings.Descriptions
 		if defaults == nil {

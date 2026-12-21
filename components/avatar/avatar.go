@@ -466,7 +466,11 @@ func appearance(p Props, settings config.Resolved, parent *protocol.AvatarContex
 		size = avatarcontext.CloneSize(parent.Size)
 	}
 	if size == nil {
-		size, e = avatarcontext.Size(string(settings.ComponentSize))
+		preset := settings.ComponentSize
+		if preset == "" {
+			preset = config.Medium
+		}
+		size, e = avatarcontext.Size(string(preset))
 		if e != nil {
 			return nil, "", e
 		}

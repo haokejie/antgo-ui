@@ -526,7 +526,7 @@ func resolveSettings(spec protocol.ConfigSpec, parent *protocol.ConfigResolved) 
 	if err := validateSpec(spec); err != nil {
 		return protocol.ConfigResolved{}, err
 	}
-	result := protocol.ConfigResolved{PrefixCls: "ant", IconPrefixCls: "anticon", Size: "middle", Direction: "ltr"}
+	result := protocol.ConfigResolved{PrefixCls: "ant", IconPrefixCls: "anticon", Direction: "ltr"}
 	if parent != nil {
 		result = *parent
 	} else {

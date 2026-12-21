@@ -243,7 +243,7 @@ func StyleClass(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		return nil, err
 	}
 	resolve := func(info semantic.Info) semantic.Slots {
-		if info.Props.(table.Props[person]).Size == config.Middle {
+		if info.Props.(table.Props[person]).Size == config.Medium {
 			return semantic.Slots{Styles: semantic.Styles{
 				"root":        {"border-radius": "8px", "box-shadow": "0 4px 20px rgba(0,0,0,0.3)"},
 				"title":       {"background-image": "linear-gradient(90deg,#6a5acd,#836fff)", "color": "#fff"},
@@ -253,7 +253,7 @@ func StyleClass(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		}
 		return semantic.Slots{}
 	}
-	second, err := sample("function-styles", "Table Function Styles", table.Props[person]{ResolveSemantic: resolve, Size: config.Middle})
+	second, err := sample("function-styles", "Table Function Styles", table.Props[person]{ResolveSemantic: resolve, Size: config.Medium})
 	if err != nil {
 		return nil, err
 	}

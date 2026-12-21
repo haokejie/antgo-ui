@@ -212,7 +212,7 @@ func TimePickerAudit(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 			p.Format, p.NeedConfirm, p.PreserveInvalidOnBlur = "HH:mm:ss", option.Some(false), true
 			p.ExtraFooter = content.View(timepickerAuditField("Region seed", "footer", event.Binding[input.Change]{}))
 			body := func(revision string) templ.Component {
-				f := form.New(form.Props[timepickerNormalFormValues]{Ref: ref, Layout: "vertical", OnFinish: finish.Binding(), OnValuesChange: changed}, form.Item(form.ItemProps{Name: form.Path("meeting"), Label: "Meeting time", NormalizeExpr: timepickerAuditNormalize(), HasFeedback: option.Some(true), Rules: []form.Rule{{Type: "date", Required: option.Some(true), Message: "Choose a time"}}}, timepicker.New(p)), button.New(button.Props{ID: id + "-submit", Type: button.Primary, HTMLType: button.Submit}, antgo.Text("Submit form")))
+				f := form.New(form.Props[timepickerNormalFormValues]{Ref: ref, Layout: "vertical", OnFinish: finish.Binding(), OnValuesChange: changed}, form.Item(form.ItemProps{Name: form.Path("meeting"), Label: "Meeting time", Normalize: timepickerAuditNormalize(), HasFeedback: option.Some(true), Rules: []form.Rule{{Type: "date", Required: option.Some(true), Message: "Choose a time"}}}, timepicker.New(p)), button.New(button.Props{ID: id + "-submit", Type: button.Primary, HTMLType: button.Submit}, antgo.Text("Submit form")))
 				return element.New("div", element.Props{Style: semantic.Style{"width": "100%", "max-width": "100%", "min-width": "0"}}, element.New("span", element.Props{ID: id + "-revision"}, antgo.Text(revision)), f)
 			}
 			refresh, err := event.NewEndpoint[button.Click]("/actions/timepicker/form-region/refresh", func(context.Context, button.Click) (event.Result, error) {

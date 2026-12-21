@@ -1,6 +1,6 @@
 .docs-site-symbols { position: absolute; pointer-events: none; }
 .docs-icon { display: inline-block; flex: none; width: 1em; height: 1em; fill: currentColor; }
-.docs-versions a .docs-arrow-icon, .docs-sidebar a[target] .docs-arrow-icon { transform: rotate(-45deg); }
+.docs-version .docs-arrow-icon, .docs-sidebar a[target] .docs-arrow-icon { transform: rotate(-45deg); }
 :where(.docs-home,.docs-site) {
   --docs-header: 64px;
   --docs-dialog-shadow: 0 20px 80px #031a4930;
@@ -32,7 +32,7 @@
 }
 .docs-home :is(h1,h2,p):where(:not(.docs-stage *)), #directory :is(h2,p) { margin: 0; }
 .docs-masthead a, #directory a, .docs-home a:where(:not(.docs-stage *)) { color: inherit; text-decoration: none; }
-:is(.docs-masthead,:where(#directory),.docs-home) :where(button:not([data-antgo-component]),summary):where(:not(.docs-stage *)) {
+:is(.docs-masthead,:where(#directory),.docs-home) :where(button:not([data-antgo-component])):where(:not(.docs-stage *)) {
   padding: 0;
   font: inherit;
   color: inherit;
@@ -42,7 +42,7 @@
 }
 #directory [hidden], .docs-site :is(.docs-back-top,.docs-catalog-grid a,.docs-catalog-group,.docs-no-results)[hidden], #docs-outline[hidden], #docs-outline a[hidden] { display: none; }
 :is(.docs-home,.docs-masthead,#directory) :focus-visible:where(:not(.docs-stage *)) { outline: 3px solid var(--docs-accent); outline-offset: 3px; }
-:is(.docs-home,.docs-masthead,#directory) :where(a,button,summary):where(:not(.docs-stage *)) { transition: color .16s, background-color .16s, border-color .16s; }
+:is(.docs-home,.docs-masthead,#directory) :where(a,button):where(:not(.docs-stage *)) { transition: color .16s, background-color .16s, border-color .16s; }
 
 .docs-masthead {
   position: sticky;
@@ -63,7 +63,7 @@
   font-size: 15px;
   white-space: nowrap;
 }
-.docs-brand, .docs-search-trigger, .docs-tools, .docs-tools > *, .docs-versions summary, .docs-header-row nav, .docs-header-row nav > * {
+.docs-brand, .docs-search-trigger, .docs-tools, .docs-tools > *, .docs-version, .docs-header-row nav, .docs-header-row nav > * {
   display: flex;
   align-items: center;
 }
@@ -112,32 +112,27 @@
   background: currentColor;
   border-radius: 4px;
 }
-.docs-versions { position: relative; margin-left: 6px; }
-.docs-masthead .docs-versions summary {
-  list-style: none;
+.docs-version {
+  margin-left: 6px;
   font-size: .91em;
   gap: .72em;
   border: 1px solid var(--docs-line);
   border-radius: 9px;
   padding: .29em .8em;
 }
-.docs-versions summary::-webkit-details-marker { display: none; }
-.docs-versions .docs-icon { font-size: .8em; }
-.docs-versions[open] .docs-down-icon { transform: rotate(180deg); }
-.docs-versions div, .docs-header-row nav.docs-expanded {
+.docs-version .docs-icon { font-size: .8em; }
+.docs-header-row nav.docs-expanded {
   background: var(--docs-surface);
   box-shadow: 0 10px 35px #0b28501a;
   border: 1px solid var(--docs-line);
   border-radius: 12px;
 }
-.docs-versions div { position: absolute; right: 0; top: calc(100% + 10px); padding: 6px; }
-.docs-versions a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 14px; font-size: 15px; border-radius: 6px; }
-.docs-versions a:hover, .docs-results a:is(:hover,:focus-visible) { color: var(--docs-accent); background: var(--docs-highlight); }
+.docs-results a:is(:hover,:focus-visible) { color: var(--docs-accent); background: var(--docs-highlight); }
 .docs-tools { gap: 22px; padding-left: 24px; border-left: 1px solid var(--docs-line); font-size: 1.44em; }
 .docs-tools > * { justify-content: center; }
 .docs-tools .docs-mobile-menu { display: none; }
 .docs-header-row :is(nav, .docs-tools) > :hover { color: var(--docs-accent); }
-.docs-masthead :is(.docs-search-trigger,.docs-versions summary):hover { border-color: var(--docs-accent); }
+.docs-masthead :is(.docs-search-trigger,.docs-version):hover { border-color: var(--docs-accent); }
 
 .docs-dialog {
   color: var(--docs-ink);
@@ -214,7 +209,7 @@ body:has(#directory[open]) { overflow: hidden; }
 }
 
 @media (max-width: 530px) {
-  .docs-versions { display: none; }
+  .docs-version { display: none; }
 }
 
 @media (max-width: 370px) {

@@ -76,7 +76,7 @@ export function paintNativeLayout(
   section.className = join(
     prefix,
     c.virtual && `${prefix}-virtual`,
-    c.size === "middle" && `${prefix}-medium`,
+    c.size === "medium" && `${prefix}-medium`,
     c.size === "small" && `${prefix}-small`,
     c.bordered && `${prefix}-bordered`,
     c.rows.length === 0 && `${prefix}-empty`,

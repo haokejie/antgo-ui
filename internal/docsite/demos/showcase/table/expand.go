@@ -136,7 +136,7 @@ func NestedTable(mux *http.ServeMux, app *antgo.App) (templ.Component, error) {
 		},
 	)
 	var examples []templ.Component
-	for _, size := range []config.Size{config.Large, config.Middle, config.Small} {
+	for _, size := range []config.Size{config.Large, config.Medium, config.Small} {
 		node, err := renderTable(
 			mux,
 			app,

@@ -59,13 +59,13 @@ func SpinDefaults(variant string, update event.Binding[input.Change]) ([]Scenari
 	if err != nil {
 		return nil, err
 	}
-	cases := []templ.Component{spinDefaultCase("App 默认", spin.New(spinDefaultProps("spin-default-app", variant))), config.Provider(config.Props{ID: "spin-default-provider-scope", Spin: &config.SpinConfig{IndicatorNode: content.Use(provider)}}, spinList(spinDefaultCase("Provider", spin.New(spinDefaultProps("spin-default-provider", variant))), spinDefaultCase("空 Provider", config.Provider(config.Props{Spin: &config.SpinConfig{}}, spin.New(spinDefaultProps("spin-default-provider-reset", variant))))))}
+	cases := []templ.Component{spinDefaultCase("App 默认", spin.New(spinDefaultProps("spin-default-app", variant))), config.Provider(config.Props{ID: "spin-default-provider-scope", Spin: &config.SpinConfig{Indicator: content.Use(provider)}}, spinList(spinDefaultCase("Provider", spin.New(spinDefaultProps("spin-default-provider", variant))), spinDefaultCase("空 Provider", config.Provider(config.Props{Spin: &config.SpinConfig{}}, spin.New(spinDefaultProps("spin-default-provider-reset", variant))))))}
 	p := spinDefaultProps("spin-default-local", variant)
 	p.Indicator = content.Use(local)
-	cases = append(cases, config.Provider(config.Props{Spin: &config.SpinConfig{Indicator: provider}}, spinDefaultCase("局部 L", spin.New(p))))
+	cases = append(cases, config.Provider(config.Props{Spin: &config.SpinConfig{Indicator: content.Use(provider)}}, spinDefaultCase("局部 L", spin.New(p))))
 	p = spinDefaultProps("spin-default-local-null", variant)
 	p.Indicator = content.Null()
-	cases = append(cases, config.Provider(config.Props{Spin: &config.SpinConfig{Indicator: provider}}, spinDefaultCase("局部 null", spin.New(p))))
+	cases = append(cases, config.Provider(config.Props{Spin: &config.SpinConfig{Indicator: content.Use(provider)}}, spinDefaultCase("局部 null", spin.New(p))))
 	blocks := []templ.Component{}
 	for _, item := range []struct {
 		name string
@@ -74,7 +74,7 @@ func SpinDefaults(variant string, update event.Binding[input.Change]) ([]Scenari
 		p = spinDefaultProps("spin-default-local-"+item.name, variant)
 		p.Indicator = item.node
 		p.Percent = option.Value[float64]{}
-		blocks = append(blocks, config.Provider(config.Props{Spin: &config.SpinConfig{Indicator: provider}}, spinDefaultCase("局部 "+item.name, spin.New(p))))
+		blocks = append(blocks, config.Provider(config.Props{Spin: &config.SpinConfig{Indicator: content.Use(provider)}}, spinDefaultCase("局部 "+item.name, spin.New(p))))
 	}
 	for _, item := range []struct {
 		name string
@@ -82,7 +82,7 @@ func SpinDefaults(variant string, update event.Binding[input.Change]) ([]Scenari
 	}{{"false", content.Bool(false)}, {"zero", content.Number(0)}, {"empty", content.Text("")}, {"null", content.Null()}} {
 		p = spinDefaultProps("spin-default-provider-"+item.name, variant)
 		p.Percent = option.Value[float64]{}
-		blocks = append(blocks, config.Provider(config.Props{Spin: &config.SpinConfig{IndicatorNode: item.node}}, spinDefaultCase("Provider "+item.name, spin.New(p))))
+		blocks = append(blocks, config.Provider(config.Props{Spin: &config.SpinConfig{Indicator: item.node}}, spinDefaultCase("Provider "+item.name, spin.New(p))))
 	}
 	p = spinDefaultProps("spin-default-local-fragment", variant)
 	p.EmptyIndicator = true
@@ -108,7 +108,7 @@ func SpinDefaultsRegion(mode, variant string) templ.Component {
 			if err != nil {
 				return err
 			}
-			defaults = &config.SpinConfig{IndicatorNode: content.Use(ref)}
+			defaults = &config.SpinConfig{Indicator: content.Use(ref)}
 		case "empty":
 			defaults = &config.SpinConfig{}
 		case "local":

@@ -46,7 +46,7 @@
 - 声明可以复用。构造时按需要复制调用方可变的 map、slice 和嵌套配置，渲染时校验参数。App 共享不可变配置，ID、模型、主题和资源由当前请求持有。
 - `Document` 使用 `Prepare` 缓冲首屏。显式子项在前，templ 插槽在后，消费后清除继承的 children。同一份内容只执行一次，收集资源时不预渲染第二遍。无效配置、重复 ID 和保留属性冲突应明确报错。
 - 用 [`option.Value`](option/) 区分省略、null 和显式零值。对 [`content.Node`](content/content.go) 分清声明存在、可渲染和条件判断。数字 `0` 可以渲染，但逻辑值为假。例如 Input 的前后缀用 `Renderable()`，不能因为值为 0 丢掉插槽。
-- 保持已有调用方式。兼容旧字段时，在一个入口明确优先级、冲突处理和弃用条件。使用方可观察的变化要更新对应 README 或演示。Go 用 `gofmt`，TypeScript 遵循[严格类型配置](tools/web/tsconfig.browser.json)和 [Biome](biome.json)。
+- 以 AntGo UI v1.0.0 为基线，不为 v0.x 单独保留过渡接口。固定上游仍支持的旧字段在一个入口明确优先级和冲突处理。使用方可观察的变化要更新对应 README 或演示。Go 用 `gofmt`，TypeScript 遵循[严格类型配置](tools/web/tsconfig.browser.json)和 [Biome](biome.json)。
 
 ### 首屏渲染模式
 

@@ -2,6 +2,9 @@ import { parsePageConfig } from "../../internal/browser/generated/protocol";
 import { expect, test } from "../../tools/web/testing";
 import { openComponent, watchControlStyles, watchDOMWrites } from "./component-interaction";
 
+const releaseVersion = "v1.0.0";
+const installCommand = `go get -tool github.com/haokejie/antgo-ui/cmd/antgo@${releaseVersion}`;
+
 test("docs render meaningful SSR HTML and only their required resources", {
   tag: "@smoke",
 }, async ({ page, request }) => {
@@ -11,7 +14,7 @@ test("docs render meaningful SSR HTML and only their required resources", {
   expect(response.status()).toBe(200);
   const html = await response.text();
   expect(html).toContain("用 Go 构建 Ant Design 界面");
-  expect(html).toContain("go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest");
+  expect(html).toContain(installCommand);
   const configText = /<script\b[^>]*\bid="antgo-config"[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1];
   if (!configText) throw Error("missing SSR PageConfig");
   const config = parsePageConfig(JSON.parse(configText));
@@ -62,6 +65,9 @@ test("docs render meaningful SSR HTML and only their required resources", {
   );
   await page.goto("/");
   await expect(page).toHaveTitle("概览 · AntGo UI");
+  const release = page.getByRole("link", { name: `${releaseVersion} 更新记录`, exact: true });
+  await expect(release).toHaveText(releaseVersion);
+  await expect(release).toHaveAttribute("href", "https://github.com/haokejie/antgo-ui/releases");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   const stylesheets = await page
     .locator('link[rel="stylesheet"]')
@@ -192,10 +198,7 @@ test("homepage copies the visible Go code, install command and example link", as
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-copied", snippet);
   await page.getByRole("button", { name: "复制安装命令" }).click();
-  await expect(html).toHaveAttribute(
-    "data-copied",
-    "go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest",
-  );
+  await expect(html).toHaveAttribute("data-copied", installCommand);
   await preview.getByRole("button", { name: "复制链接" }).click();
   await expect(html).toHaveAttribute("data-copied", new URL("#invite", page.url()).href);
   await healthy();
@@ -631,6 +634,8 @@ test("documentation renders a live first example and copies its Go source", asyn
   page.on("pageerror", (error) => errors.push(error.message));
   await page.addInitScript(captureClipboard);
   await page.goto("/getting-started?csp=strict");
+  await expect(page.getByRole("heading", { name: "安装与升级" })).toBeVisible();
+  await expect(page.getByText(installCommand, { exact: true })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await page.getByRole("button", { name: "点击体验" }).click();
   await expect(page.getByText("你好，AntGo UI！", { exact: true })).toBeVisible();

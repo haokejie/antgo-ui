@@ -1089,7 +1089,7 @@ function isRecord(value) {
 
 // internal/browser/generated/protocol.ts
 var definitions = {
-  version: 155,
+  version: 156,
   types: {
     DelayedActions: {
       delay: {
@@ -2450,7 +2450,7 @@ var definitions = {
       },
       size: {
         type: "string",
-        enum: ["small", "medium", "middle", "large"],
+        enum: ["", "small", "medium", "middle", "large"],
       },
       disabled: {
         type: "boolean",
@@ -4010,7 +4010,7 @@ var definitions = {
     CompactContext: {
       size: {
         type: "string",
-        enum: ["small", "medium", "middle", "large"],
+        enum: ["", "small", "medium", "middle", "large"],
       },
       orientation: {
         type: "string",
@@ -4714,16 +4714,12 @@ var definitions = {
       semantic: {
         type: "SemanticDefaults",
       },
-      indicatorNode: {
+      indicator: {
         type: "ContentNode",
         optional: true,
       },
       emptyIndicator: {
         type: "boolean",
-        optional: true,
-      },
-      indicator: {
-        type: "ContentRef",
         optional: true,
       },
     },
@@ -8991,7 +8987,7 @@ var definitions = {
       },
       size: {
         type: "string",
-        enum: ["", "small", "middle", "large"],
+        enum: ["", "small", "medium", "middle", "large"],
       },
       variant: {
         type: "string",
@@ -11240,7 +11236,7 @@ var definitions = {
       },
       size: {
         type: "string",
-        enum: ["", "small", "middle", "large"],
+        enum: ["", "small", "medium", "middle", "large"],
       },
     },
     CarouselSlide: {
@@ -12872,9 +12868,6 @@ var definitions = {
       pageSizeBinding: {
         type: "ValueBinding",
         optional: true,
-      },
-      position: {
-        type: "string",
       },
       total: {
         type: "number",

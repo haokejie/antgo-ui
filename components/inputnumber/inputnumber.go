@@ -304,11 +304,7 @@ func New[T any](props Props[T]) templ.Component {
 			if state := compact.Current(ctx); state != nil {
 				size = config.Size(state.Size)
 			} else {
-				declared, e := configuration.DeclaredSize(ctx)
-				if e != nil {
-					return e
-				}
-				size = config.Size(declared)
+				size = settings.ComponentSize
 			}
 		}
 		if !slices.Contains([]config.Size{"", config.Small, config.Medium, config.Middle, config.Large}, size) {

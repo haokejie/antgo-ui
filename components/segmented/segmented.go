@@ -232,10 +232,7 @@ func New[T any](props Props[T]) templ.Component {
 		}
 		mergedSize := p.Size
 		if mergedSize == "" {
-			mergedSize, err = configuration.DeclaredSize(ctx)
-			if err != nil {
-				return err
-			}
+			mergedSize = settings.ComponentSize
 		}
 		motionName := p.MotionName
 		if motionName == "" {

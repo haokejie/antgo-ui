@@ -5,7 +5,6 @@
   const results = directory.querySelector(".docs-results");
   const guides = results.querySelector(".docs-guide-links");
   const links = Array.from(results.querySelectorAll("a"));
-  const versions = document.querySelector(".docs-versions");
   const menu = document.querySelector(".docs-mobile-menu");
   const nav = document.querySelector("#home-nav");
 
@@ -17,7 +16,6 @@
 
   menu.addEventListener("click", () => toggleMenu(!nav.classList.contains("docs-expanded")));
   document.addEventListener("click", (event) => {
-    if (!versions.contains(event.target)) versions.open = false;
     if (!menu.contains(event.target)) toggleMenu(false);
   });
 
@@ -34,7 +32,6 @@
   }
 
   function openDirectory(componentsOnly) {
-    versions.open = false;
     toggleMenu(false);
     directory.querySelector("h2").textContent = componentsOnly ? "全部组件" : "搜索文档和组件";
     guides.hidden = componentsOnly;
@@ -74,9 +71,7 @@
       event.preventDefault();
       openDirectory(false);
     } else if (event.key === "Escape" && !directory.open) {
-      if (versions.open) versions.querySelector("summary").focus();
       if (nav.classList.contains("docs-expanded")) menu.focus();
-      versions.open = false;
       toggleMenu(false);
     }
   });

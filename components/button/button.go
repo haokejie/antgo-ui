@@ -46,7 +46,7 @@ type Size string
 const (
 	Small  Size = "small"
 	Medium Size = "medium"
-	// Middle 兼容旧写法，新代码推荐使用 button.Medium。
+	// Deprecated: 请使用 button.Medium。Ant Design 6.7.4 仍支持 middle。
 	Middle Size = "middle"
 	Large  Size = "large"
 )
@@ -119,7 +119,7 @@ type Props struct {
 	Attrs templ.Attributes
 	// Type 选择预设外观。主操作使用 button.Primary。
 	Type Type
-	// Size 省略时继承紧凑组或全局尺寸。默认中号，新代码可用 button.Medium。
+	// Size 省略时继承紧凑组或全局尺寸。都未设置时显示为中号，回调中的 Size 为空字符串。
 	Size Size
 	// Shape 设置按钮形状，省略时继承 Provider 的按钮配置。
 	Shape Shape

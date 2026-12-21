@@ -207,7 +207,7 @@ func GroupingColumns() templ.Component {
 	return table.New(table.Props[employee]{
 		Columns:    cols,
 		DataSource: rows,
-		Size:       config.Middle,
+		Size:       config.Medium,
 		Bordered:   true,
 		Scroll:     &table.ScrollConfig{X: "calc(700px + 50%)", Y: 235},
 	})

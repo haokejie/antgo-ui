@@ -39,7 +39,7 @@ import { Button, ConfigProvider, Input, theme } from 'antd';
 let root;
 const h = React.createElement;
 const defaults = { color: 'purple', variant: 'filled', shape: 'round', autoInsertSpace: false, loadingIcon: h(ReloadOutlined) };
-const provider = ({props:p}) => ({root: 'provider78-'+[p.color,p.variant,p.shape,p.size ?? 'middle',!!p.disabled,!!p.loading].join('-'),icon:'provider78-icon',content:'provider78-content'});
+const provider = ({props:p}) => ({root: 'provider78-'+[p.color,p.variant,p.shape,p.size ?? 'unset',!!p.disabled,!!p.loading].join('-'),icon:'provider78-icon',content:'provider78-content'});
 const styles = ({props:p}) => ({root:{borderColor:'red',padding:'12px',fontWeight:p.disabled?'600':'500'},icon:{opacity:'0.7'},content:{letterSpacing:'0.2px'}});
 const clear = {root:{borderTopColor:'',paddingLeft:''}};
 globalThis.buttonProviderOracle = (disabled=false, mode='default', searchVariant) => {
@@ -189,13 +189,13 @@ test("Button registered callbacks and CSSOM clears match native before and after
       selector === "#btn78-search-search-button" ? "#btn78-search + button" : selector,
     );
   await expect(page.locator("#btn78-live")).toHaveClass(
-    /provider78-purple-filled-round-middle-false-false/,
+    /provider78-purple-filled-round-unset-false-false/,
   );
   await page.locator("#btn78-toggle").click();
   await native(oracle, true);
   await expect(page.locator("#btn78-live")).toBeDisabled();
   await expect(page.locator("#btn78-live")).toHaveClass(
-    /provider78-purple-filled-round-middle-true-false/,
+    /provider78-purple-filled-round-unset-true-false/,
   );
   for (const selector of ["#btn78-live", "#btn78-search-search-button"])
     await compare(
@@ -215,14 +215,14 @@ test("Search standard Button resolves Provider callback through live variant cha
 }) => {
   const errors = await open(page);
   const button = page.locator("#btn78-search-search-button");
-  await expect(button).toHaveClass(/provider78-primary-solid-round-middle-false-false/);
+  await expect(button).toHaveClass(/provider78-primary-solid-round-unset-false-false/);
   await page.locator("#btn78-variant-filled").click();
-  await expect(button).toHaveClass(/provider78-primary-text-round-middle-false-false/);
+  await expect(button).toHaveClass(/provider78-primary-text-round-unset-false-false/);
   await expect(button).not.toHaveClass(/provider78-primary-solid/);
   await page.locator("#btn78-toggle").click();
-  await expect(button).toHaveClass(/provider78-primary-text-round-middle-true-false/);
+  await expect(button).toHaveClass(/provider78-primary-text-round-unset-true-false/);
   await page.locator("#btn78-variant-reset").click();
-  await expect(button).toHaveClass(/provider78-primary-solid-round-middle-true-false/);
+  await expect(button).toHaveClass(/provider78-primary-solid-round-unset-true-false/);
   expect(errors).toEqual([]);
 });
 
@@ -231,10 +231,10 @@ test("Button callback selects delayed loading and survives real HTTP Region rest
 }) => {
   const errors = await open(page);
   await expect(page.locator("#btn78-delayed")).toHaveClass(
-    /provider78-purple-filled-round-middle-false-true/,
+    /provider78-purple-filled-round-unset-false-true/,
   );
   await expect(page.locator("#btn78-region")).toHaveClass(
-    /provider78-purple-filled-round-middle-false-true/,
+    /provider78-purple-filled-round-unset-false-true/,
   );
   const response = page.waitForResponse((r) =>
     r.url().endsWith("/actions/button-provider-refresh"),
@@ -242,7 +242,7 @@ test("Button callback selects delayed loading and survives real HTTP Region rest
   await page.locator("#btn78-refresh").click();
   expect((await response).status()).toBe(200);
   await expect(page.locator("#btn78-region")).toHaveClass(
-    /provider78-purple-filled-round-middle-false-true/,
+    /provider78-purple-filled-round-unset-false-true/,
   );
   await expect(
     page.locator("#btn78-region [data-antgo-part~='button-loading-icon'] svg[data-icon='reload']"),
@@ -273,17 +273,17 @@ test("Search false EnterButton inherits Provider appearance and restores it afte
   const oracle = await context.newPage();
   await native(oracle);
   const button = page.locator("#btn78-false-search-search-button");
-  await expect(button).toHaveClass(/provider78-purple-filled-round-middle-false-false/);
+  await expect(button).toHaveClass(/provider78-purple-filled-round-unset-false-false/);
   await compare(page, oracle, "#btn78-false-search-search-button", "#btn78-false-search + button");
   await compare(page, oracle, "#btn78-solid-search-search-button", "#btn78-solid-search + button");
   await page.locator("#btn78-variant-filled").click();
   await native(oracle, false, "default", "filled");
-  await expect(button).toHaveClass(/provider78-default-text-round-middle-false-false/);
+  await expect(button).toHaveClass(/provider78-default-text-round-unset-false-false/);
   await expect(button).not.toHaveClass(/ant-btn-color-purple/);
   await compare(page, oracle, "#btn78-false-search-search-button", "#btn78-false-search + button");
   await page.locator("#btn78-variant-reset").click();
   await native(oracle);
-  await expect(button).toHaveClass(/provider78-purple-filled-round-middle-false-false/);
+  await expect(button).toHaveClass(/provider78-purple-filled-round-unset-false-false/);
   await expect(button).not.toHaveClass(/ant-btn-variant-text/);
   await compare(page, oracle, "#btn78-false-search-search-button", "#btn78-false-search + button");
   expect(errors).toEqual([]);

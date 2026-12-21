@@ -48,7 +48,7 @@ const config = (extra) => ({
   zeroRuntime: false,
   rtl: false,
   bordered: false,
-  size: "middle",
+  size: "medium",
   showHeader: true,
   loading: false,
   semantics: [{ key: "static", classNames: {}, styles: [] }],
@@ -80,7 +80,6 @@ test("Table expressions receive original records and model pagination reads its 
       currentControlled: false,
       pageSizeControlled: false,
       currentBinding: { model: "page", path: [] },
-      position: "bottomRight",
     },
   });
   let current = 2;
@@ -134,7 +133,6 @@ test("Table pagination callback retains declared options without inventing defau
       currentControlled: false,
       pageSizeControlled: false,
       showSizeChanger: false,
-      position: "bottomRight",
     },
   });
   const result = api.prepare({ config: c, prefix: "ant-table" });
@@ -231,7 +229,6 @@ test("Table Renderer prepares resolved controlled pagination and expansion witho
       pageSize: 2,
       currentControlled: true,
       pageSizeControlled: true,
-      position: "bottomRight",
     },
     expandable: {
       keys: [],

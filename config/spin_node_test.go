@@ -16,7 +16,7 @@ import (
 	"testing"
 )
 
-func TestProviderSpinNodesAndLegacyReadbackRoundTrip(t *testing.T) {
+func TestProviderSpinIndicatorRoundTrip(t *testing.T) {
 	r, err := content.NewRegistry(content.Definition{Name: "go:provider-spin@1", Root: func(attrs templ.Attributes, _ templ.Component) templ.Component {
 		attrs["data-selected"] = "provider"
 		return element.HTML("span")(attrs, antgo.Text("provider"))
@@ -45,13 +45,12 @@ func TestProviderSpinNodesAndLegacyReadbackRoundTrip(t *testing.T) {
 		want     string
 		dots     bool
 	}{
-		{name: "legacy", defaults: &config.SpinConfig{Indicator: provider}, want: "provider"},
-		{name: "node-ref", defaults: &config.SpinConfig{IndicatorNode: content.Use(provider)}, want: "provider"},
-		{name: "node-null", defaults: &config.SpinConfig{IndicatorNode: content.Null()}, want: "app"},
+		{name: "node-ref", defaults: &config.SpinConfig{Indicator: content.Use(provider)}, want: "provider"},
+		{name: "node-null", defaults: &config.SpinConfig{Indicator: content.Null()}, want: "app"},
 		{name: "empty-object", defaults: &config.SpinConfig{}, want: "app"},
-		{name: "false", defaults: &config.SpinConfig{IndicatorNode: content.Bool(false)}, dots: true},
-		{name: "zero", defaults: &config.SpinConfig{IndicatorNode: content.Number(0)}, dots: true},
-		{name: "empty-text", defaults: &config.SpinConfig{IndicatorNode: content.Text("")}, dots: true},
+		{name: "false", defaults: &config.SpinConfig{Indicator: content.Bool(false)}, dots: true},
+		{name: "zero", defaults: &config.SpinConfig{Indicator: content.Number(0)}, dots: true},
+		{name: "empty-text", defaults: &config.SpinConfig{Indicator: content.Text("")}, dots: true},
 		{name: "fragment", defaults: &config.SpinConfig{EmptyIndicator: true}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -61,22 +60,8 @@ func TestProviderSpinNodesAndLegacyReadbackRoundTrip(t *testing.T) {
 					return err
 				}
 				v := current.Spin
-
-				if v != nil {
-					before, err := tt.defaults.IndicatorNode.MarshalJSON()
-					if err != nil {
-						return err
-					}
-					after, err := v.IndicatorNode.MarshalJSON()
-					if err != nil {
-						return err
-					}
-					if !bytes.Equal(before, after) {
-						t.Fatal("Provider indicator value changed during readback")
-					}
-				}
-				if v == nil || v.Indicator != tt.defaults.Indicator || v.IndicatorNode.Kind() != tt.defaults.IndicatorNode.Kind() || v.EmptyIndicator != tt.defaults.EmptyIndicator {
-					t.Fatal("Provider node/legacy readback changed")
+				if v == nil || v.Indicator != tt.defaults.Indicator || v.EmptyIndicator != tt.defaults.EmptyIndicator {
+					t.Fatal("Provider indicator readback changed")
 				}
 				return config.Provider(config.Props{Spin: v}, spin.New(spin.Props{ID: "roundtrip"})).Render(ctx, w)
 			})
@@ -122,9 +107,9 @@ func TestInvalidProviderSpinNodeOwnersStopBeforeChildren(t *testing.T) {
 		t.Fatal(err)
 	}
 	cases := []*config.SpinConfig{
-		{Indicator: ref, IndicatorNode: content.Null()}, {Indicator: ref, EmptyIndicator: true}, {IndicatorNode: content.Null(), EmptyIndicator: true},
-		{IndicatorNode: content.View(templ.NopComponent)}, {IndicatorNode: content.Builtin("empty.simple")}, {IndicatorNode: content.Number(math.Inf(1))},
-		{IndicatorNode: content.Use(plainRef)},
+		{Indicator: content.Use(ref), EmptyIndicator: true}, {Indicator: content.Null(), EmptyIndicator: true},
+		{Indicator: content.View(templ.NopComponent)}, {Indicator: content.Builtin("empty.simple")}, {Indicator: content.Number(math.Inf(1))},
+		{Indicator: content.Use(plainRef)},
 	}
 	for i, defaults := range cases {
 		for _, root := range []bool{false, true} {
@@ -145,12 +130,12 @@ func TestInvalidProviderSpinNodeOwnersStopBeforeChildren(t *testing.T) {
 			}
 		}
 	}
-	// A registered ordinary Content Ref cannot be promoted into a Root by the new field.
+	// A registered ordinary Content Ref cannot serve as a native root.
 	plainApp, err := antgo.New(antgo.Options{Contents: plain})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err = plainApp.Prepare(t.Context(), antgo.PageProps{Config: config.Props{Spin: &config.SpinConfig{IndicatorNode: content.Use(plainRef)}}}, spin.New(spin.Props{Spinning: option.Some(false)})); err == nil {
+	if _, err = plainApp.Prepare(t.Context(), antgo.PageProps{Config: config.Props{Spin: &config.SpinConfig{Indicator: content.Use(plainRef)}}}, spin.New(spin.Props{Spinning: option.Some(false)})); err == nil {
 		t.Fatal("plain content acquired Root capability")
 	}
 }

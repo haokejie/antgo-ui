@@ -191,10 +191,7 @@ func New(props Props, children ...templ.Component) templ.Component {
 		}
 		size := p.Size
 		if size == "" {
-			size, err = configuration.DeclaredSize(ctx)
-			if err != nil {
-				return err
-			}
+			size = settings.ComponentSize
 		}
 		if size != "" && size != config.Small && size != config.Medium && size != config.Middle && size != config.Large {
 			return fmt.Errorf("divider: invalid size %q", size)

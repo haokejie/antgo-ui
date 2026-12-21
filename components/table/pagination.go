@@ -14,6 +14,7 @@ import (
 
 func (p PaginationConfig) clone() PaginationConfig {
 	p.Placement = slices.Clone(p.Placement)
+	p.Position = slices.Clone(p.Position)
 	p.PageSizeOptions = slices.Clone(p.PageSizeOptions)
 	return p
 }
@@ -25,10 +26,10 @@ type paginationLayout struct {
 func (p PaginationConfig) layout() (paginationLayout, error) {
 	placements := p.Placement
 	if placements == nil {
-		if p.Position == "" {
-			return paginationLayout{bottom: "end"}, nil
-		}
-		placements = []string{p.Position}
+		placements = p.Position
+	}
+	if placements == nil {
+		return paginationLayout{bottom: "end"}, nil
 	}
 	var layout paginationLayout
 	for _, placement := range placements {
@@ -55,25 +56,6 @@ func (p PaginationConfig) layout() (paginationLayout, error) {
 		}
 	}
 	return layout, nil
-}
-
-// Keep the legacy single position in the wire format. The two controls are
-// rendered independently and share the table's current page and size.
-func (l paginationLayout) position() string {
-	edge, align := "bottom", l.bottom
-	if align == "" {
-		edge, align = "top", l.top
-	}
-	switch align {
-	case "start":
-		return edge + "Left"
-	case "center":
-		return edge + "Center"
-	case "end":
-		return edge + "Right"
-	default:
-		return "none"
-	}
 }
 
 type tablePager struct {
@@ -113,7 +95,7 @@ func (p *tablePager) prepare(ctx context.Context, input any, wire map[string]any
 	if e != nil {
 		return e
 	}
-	v := map[string]any{"current": current, "pageSize": size, "currentControlled": controlled, "pageSizeControlled": sizeControlled, "position": p.layout.position()}
+	v := map[string]any{"current": current, "pageSize": size, "currentControlled": controlled, "pageSizeControlled": sizeControlled}
 	if binding != nil {
 		v["currentBinding"] = binding
 	}

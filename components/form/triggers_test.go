@@ -10,14 +10,14 @@ import (
 
 func TestValidationTriggersRejectConflictsInvalidSubsetsAndTimerRanges(t *testing.T) {
 	for name, item := range map[string]form.ItemProps{
-		"mixed triggers":      {ValidateTrigger: "change", ValidateTriggers: []string{"blur"}},
-		"invalid trigger":     {ValidateTriggers: []string{"click"}},
-		"duplicate trigger":   {ValidateTriggers: []string{"change", "change"}},
-		"rule outside subset": {ValidateTriggers: []string{"change"}, Rules: []form.Rule{{Required: option.Some(true), ValidateTriggers: []string{"blur"}}}},
-		"conflicting order":   {ValidateFirst: true, ValidateParallel: true},
-		"negative debounce":   {ValidateDebounce: -time.Millisecond},
-		"fractional debounce": {ValidateDebounce: time.Nanosecond},
-		"overflow debounce":   {ValidateDebounce: 2147483648 * time.Millisecond},
+		"disabled item with rule trigger": {ValidateTriggers: []string{}, Rules: []form.Rule{{Required: option.Some(true), ValidateTriggers: []string{"change"}}}},
+		"invalid trigger":                 {ValidateTriggers: []string{"click"}},
+		"duplicate trigger":               {ValidateTriggers: []string{"change", "change"}},
+		"rule outside subset":             {ValidateTriggers: []string{"change"}, Rules: []form.Rule{{Required: option.Some(true), ValidateTriggers: []string{"blur"}}}},
+		"conflicting order":               {ValidateFirst: true, ValidateParallel: true},
+		"negative debounce":               {ValidateDebounce: -time.Millisecond},
+		"fractional debounce":             {ValidateDebounce: time.Nanosecond},
+		"overflow debounce":               {ValidateDebounce: 2147483648 * time.Millisecond},
 	} {
 		t.Run(name, func(t *testing.T) {
 			item.Name = form.Path("name")

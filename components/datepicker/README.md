@@ -56,9 +56,9 @@ datepicker.Multiple(datepicker.MultipleProps{
 
 单值和范围可用 `Format: datepicker.MaskFormat("YYYY-MM-DD")` 启用分段输入。可编辑分段为 `YYYY`、`MM`、`DD`、`HH`、`mm`、`ss`、`SSS`。左右键和点击定位分段，上下键调整分段值，Delete 与退格清除当前分段。粘贴使用完整格式进行严格解析。失焦时由 `PreserveInvalidOnBlur` 决定是否保留无效草稿。Form、模型和回调沿用原来的日期类型与提交流程。多选采用相同的展示格式，通过面板和标签操作日期。
 
-真实根与浮层支持 11 个语义路径：root、prefix、input、suffix、popup.root/header/body/content/item/footer/container。popup 每一 part 的本地属性字典整体替换 Provider 对应字典；根等普通 part 按属性合并。旧 `classNames.popup` 映射到 popup.root，不能在同一声明同时给两个名称；PopupClassName 优先于 DropdownClassName，PopupStyle 最后覆盖 popup.root。popup z-index 首组接受有限数值字面量，保留显式 0；复杂 CSS 表达式明确拒绝。
+真实根与浮层支持 11 个语义路径：root、prefix、input、suffix、popup.root/header/body/content/item/footer/container。popup 每一 part 的本地属性字典整体替换 Provider 对应字典；根等普通 part 按属性合并。`classNames.popup` 和 `classNames.popup.root` 指向同一部位，不能同时声明；PopupClassName 优先于 DropdownClassName，PopupStyle 最后覆盖 popup.root。popup z-index 首组接受有限数值字面量，保留显式 0；复杂 CSS 表达式明确拒绝。
 
-单值、范围与多选的 Renderer 兼容旧的 `DateRender` 和 `MonthCellRender`。同时声明 `CellRender` 时使用它。
+单值、范围与多选模式都可以用 `RendererConfig.CellRender` 自定义单元格内容。
 
 `Cells` 和 `ExtraFooter` 是单次准备的真实 Go 内容。需要随导航重新运行的 `CellRender`、`PanelRender`、`RenderExtraFooter`、Go `DisabledDate` 使用 `NewRenderer(path, props, RendererConfig)`，将 `Renderer` 注册到 `app.EventHandler`，页面渲染 `renderer.DatePicker()`。它通过真实 Query/Region 更新面板来源；`CellInfo.Origin()` 和 `PanelInfo.Origin()` 最多渲染一次。内容中的控件可用 `ContentRole(ctx).Owner/CellKey/Type/Part` 派生稳定 ID/Key，Region 才能恢复草稿。有限来源不克隆已挂载 DOM。
 
@@ -116,4 +116,4 @@ Format 也接受纯 `expr.Expression` 和混合 `[]any`。表达式读取当前 
 
 `AllowClear` 接受布尔值或 `config.InputClearOptions`。对象中的 `ClearIcon`、`Disabled`、`TabIndex` 和 `Label` 逐项继承，`Disabled: option.Some(true)` 隐藏清除按钮。设置 `TabIndex: option.Some(-1)` 可从 Tab 顺序移除按钮。已有的 `ClearIcon` 在本地 `AllowClear` 对象未指定图标时仍然生效。
 
-`Components.NowButton` 和 `Components.OKButton` 用 `element.Renderer` 分别自定义今天或此刻按钮和确认按钮。工厂应向单个原生 button 转发全部属性和子内容，保留禁用、键盘和非提交行为。旧的 `Components.Button` 仅在没有指定 `OKButton` 时使用。默认确认按钮保持小号主按钮样式。
+`Components.NowButton` 和 `Components.OKButton` 用 `element.Renderer` 分别自定义今天或此刻按钮和确认按钮。工厂应向单个原生 button 转发全部属性和子内容，保留禁用、键盘和非提交行为。默认确认按钮保持小号主按钮样式。

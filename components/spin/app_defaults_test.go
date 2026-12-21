@@ -80,12 +80,12 @@ func TestAppSpinIndicatorPriorityAndScalarBlocking(t *testing.T) {
 		want     string
 		empty    bool
 	}{
-		{name: "app", want: "app"}, {name: "provider", provider: &config.SpinConfig{Indicator: refs["provider"]}, want: "provider"},
+		{name: "app", want: "app"}, {name: "provider", provider: &config.SpinConfig{Indicator: content.Use(refs["provider"])}, want: "provider"},
 		{name: "empty provider still app", provider: &config.SpinConfig{}, want: "app"},
-		{name: "local", props: spin.Props{Indicator: content.Use(refs["local"])}, provider: &config.SpinConfig{Indicator: refs["provider"]}, want: "local"},
-		{name: "local null", props: spin.Props{Indicator: content.Null()}, provider: &config.SpinConfig{Indicator: refs["provider"]}, want: "provider"},
+		{name: "local", props: spin.Props{Indicator: content.Use(refs["local"])}, provider: &config.SpinConfig{Indicator: content.Use(refs["provider"])}, want: "local"},
+		{name: "local null", props: spin.Props{Indicator: content.Null()}, provider: &config.SpinConfig{Indicator: content.Use(refs["provider"])}, want: "provider"},
 		{name: "local null app", props: spin.Props{Indicator: content.Null()}, want: "app"},
-		{name: "local empty valid element", props: spin.Props{EmptyIndicator: true}, provider: &config.SpinConfig{Indicator: refs["provider"]}, empty: true},
+		{name: "local empty valid element", props: spin.Props{EmptyIndicator: true}, provider: &config.SpinConfig{Indicator: content.Use(refs["provider"])}, empty: true},
 	}
 	for _, n := range []content.Node{content.Bool(false), content.Bool(true), content.Number(0), content.Number(23), content.Text(""), content.Text("text")} {
 		cases = append(cases, struct {
@@ -94,7 +94,7 @@ func TestAppSpinIndicatorPriorityAndScalarBlocking(t *testing.T) {
 			provider *config.SpinConfig
 			want     string
 			empty    bool
-		}{name: fmt.Sprintf("scalar %s %v", n.Kind(), n), props: spin.Props{Indicator: n}, provider: &config.SpinConfig{Indicator: refs["provider"]}})
+		}{name: fmt.Sprintf("scalar %s %v", n.Kind(), n), props: spin.Props{Indicator: n}, provider: &config.SpinConfig{Indicator: content.Use(refs["provider"])}})
 	}
 	for _, tt := range cases {
 		t.Run(tt.name, func(t *testing.T) {
@@ -127,7 +127,7 @@ func TestAppSpinIndicatorPriorityAndScalarBlocking(t *testing.T) {
 		})
 	}
 	// A non-nil empty child clears the root Provider object, not the App default.
-	html := spinAppHTML(t, a, config.Props{Spin: &config.SpinConfig{Indicator: refs["provider"]}}, config.Provider(config.Props{Spin: &config.SpinConfig{}}, spin.New(spin.Props{ID: "reset"})))
+	html := spinAppHTML(t, a, config.Props{Spin: &config.SpinConfig{Indicator: content.Use(refs["provider"])}}, config.Provider(config.Props{Spin: &config.SpinConfig{}}, spin.New(spin.Props{ID: "reset"})))
 	if !strings.Contains(html, `data-selected="app"`) {
 		t.Fatal("empty Provider erased App default")
 	}
@@ -154,7 +154,7 @@ func TestEmptyAndScalarAppSpinDefaults(t *testing.T) {
 	if strings.Contains(html, `data-antgo-spin-holder=`) || strings.Contains(html, `data-selected=`) {
 		t.Fatal("valid empty App default did not remain empty")
 	}
-	html = spinAppHTML(t, a, config.Props{Spin: &config.SpinConfig{Indicator: refs["provider"]}}, spin.New(spin.Props{}))
+	html = spinAppHTML(t, a, config.Props{Spin: &config.SpinConfig{Indicator: content.Use(refs["provider"])}}, spin.New(spin.Props{}))
 	if !strings.Contains(html, `data-selected="provider"`) {
 		t.Fatal("App empty default overrode Provider")
 	}

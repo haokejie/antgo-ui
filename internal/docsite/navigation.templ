@@ -52,20 +52,10 @@ templ siteHeader(nav siteNav) {
 					}
 				>兼容性</a>
 			</nav>
-			<details class="docs-versions">
-				<summary aria-label="版本与更新记录">
-					{ releases[0] }
-					@siteGlyph("down")
-				</summary>
-				<div>
-					for _, version := range releases {
-						<a href={ templ.SafeURL(repositoryURL + "/releases/tag/" + version) } target="_blank" rel="noopener noreferrer">
-							{ version } 更新记录
-							@siteGlyph("arrow")
-						</a>
-					}
-				</div>
-			</details>
+			<a class="docs-version" href={ repositoryURL + "/releases" } target="_blank" rel="noopener noreferrer" aria-label={ releaseVersion + " 更新记录" }>
+				{ releaseVersion }
+				@siteGlyph("arrow")
+			</a>
 			<div class="docs-tools">
 				if nav.Dark {
 					<button type="button" data-theme-choice="light" aria-label="切换到浅色模式">

@@ -40,7 +40,7 @@ export function readLayout(root: HTMLElement, current = false): LayoutContext {
   }
   validateAnchorContext(value.anchor);
   validateAnchorContext(value.tooltipProvider?.anchor);
-  if (value.compact && !["small", "medium", "middle", "large"].includes(value.compact.size))
+  if (value.compact && !["", "small", "medium", "middle", "large"].includes(value.compact.size))
     throw Error("compact: invalid size");
   if ((value.tooltipUnique === "") !== (value.tooltipProvider === undefined))
     throw Error("tooltip: invalid Provider context");

@@ -343,15 +343,11 @@ export function configuration(
   if (spec.spin) {
     const d = spec.spin.semantic;
     const spin = spec.spin;
-    const owners =
-      Number(spin.indicator !== undefined) +
-      Number(spin.indicatorNode !== undefined) +
-      Number(spin.emptyIndicator === true);
-    if (owners > 1) throw new Error("config: Spin indicator owners are mutually exclusive");
-    if (spin.indicator) validateRootRef(spin.indicator, contents);
-    if (spin.indicatorNode) {
-      validateContent(spin.indicatorNode, contents);
-      const node = spin.indicatorNode;
+    if (spin.indicator !== undefined && spin.emptyIndicator)
+      throw new Error("config: Spin indicator owners are mutually exclusive");
+    const node = spin.indicator;
+    if (node) {
+      validateContent(node, contents);
       if (node.kind === "ref") {
         if (!node.ref) throw new Error("config: Spin indicator reference is missing");
         validateRootRef(node.ref, contents);
@@ -1356,7 +1352,7 @@ export function resolveConfiguration(
   const base: ConfigResolved = parent ?? {
     prefixCls: "ant",
     iconPrefixCls: "anticon",
-    size: "middle",
+    size: "",
     disabled: false,
     direction: "ltr",
     locale: { name: "en_US", data: defaultLocale },

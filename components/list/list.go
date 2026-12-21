@@ -79,10 +79,7 @@ func New[T any](props Props[T], children ...templ.Component) templ.Component {
 			return err
 		}
 		if p.Size == "" {
-			size, e := configuration.DeclaredSize(ctx)
-			if e != nil {
-				return e
-			}
+			size := settings.ComponentSize
 			if size == config.Small {
 				p.Size = Small
 			} else if size == config.Large {

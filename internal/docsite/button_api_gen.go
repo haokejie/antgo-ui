@@ -6,7 +6,7 @@ var buttonPropsAPI = []apiField{
 	{Name: "Type", Type: "button.Type", Description: "选择预设外观。主操作使用 button.Primary。", Default: "default"},
 	{Name: "Color", Type: "string", Description: "指定颜色。与 Variant 一起设置时优先于 Type 和 Danger。", Default: "default"},
 	{Name: "Variant", Type: "button.Variant", Description: "设置填充、描边等外观，单独指定 Solid 时使用主色。", Default: "outlined"},
-	{Name: "Size", Type: "button.Size", Description: "省略时继承紧凑组或全局尺寸。默认中号，新代码可用 button.Medium。", Default: "middle"},
+	{Name: "Size", Type: "button.Size", Description: "省略时继承紧凑组或全局尺寸。都未设置时显示为中号，回调中的 Size 为空字符串。", Default: ""},
 	{Name: "Shape", Type: "button.Shape", Description: "设置按钮形状，省略时继承 Provider 的按钮配置。", Default: "default"},
 	{Name: "Icon", Type: "templ.Component", Description: "在按钮内显示图标。只有图标时，请用 Attrs 提供 aria-label。", Default: ""},
 	{Name: "IconPlacement", Type: "button.IconPlacement", Description: "将图标放在文字前面或后面。", Default: "start"},
@@ -66,7 +66,7 @@ var buttonEnums = []apiEnum{
 	{Name: "button.Size", Values: []apiValue{
 		{Name: "button.Small", Value: "small", Description: ""},
 		{Name: "button.Medium", Value: "medium", Description: ""},
-		{Name: "button.Middle", Value: "middle", Description: "兼容旧写法，新代码推荐使用 button.Medium。"},
+		{Name: "button.Middle", Value: "middle", Description: "Deprecated: 请使用 button.Medium。Ant Design 6.7.4 仍支持 middle。"},
 		{Name: "button.Large", Value: "large", Description: ""},
 	}},
 	{Name: "button.Shape", Values: []apiValue{

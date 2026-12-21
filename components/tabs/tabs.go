@@ -160,7 +160,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	}
 	if p.More != nil {
 		m := p.More
-		if (m.Open.IsSet() && m.BindOpen.IsSet()) || (!m.Open.IsSet() && !m.BindOpen.IsSet() && m.BindVisible.IsSet() && m.Visible.IsSet()) {
+		if m.Open.IsSet() && m.BindOpen.IsSet() {
 			return fmt.Errorf("tabs: More open has two owners")
 		}
 		for _, value := range []bool{m.Open.IsNull(), m.Visible.IsNull(), m.AutoDestroy.IsNull(), m.AutoFocus.IsNull(), m.Arrow.IsNull(), m.MinWidthMatchTrigger.IsNull(), m.MouseEnterDelay.IsNull(), m.MouseLeaveDelay.IsNull()} {
@@ -203,7 +203,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	if merged.Size == "" {
 		merged.Size = settings.ComponentSize
 	}
-	if merged.Size != "medium" && merged.Size != "middle" && merged.Size != "small" && merged.Size != "large" {
+	if merged.Size != "" && merged.Size != "medium" && merged.Size != "middle" && merged.Size != "small" && merged.Size != "large" {
 		return fmt.Errorf("tabs: invalid size")
 	}
 	position := "top"
@@ -376,7 +376,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 		present   bool
 		old, next string
 	}{{p.DestroyInactiveTabPane.IsSet() || itemDeprecated(p.Items), "destroyInactiveTabPane", "destroyOnHidden"}, {p.TabPosition.IsSet(), "tabPosition", "tabPlacement"}, {indicatorSizeTruthy(p.IndicatorSize), "indicatorSize", "indicator.size"}, {p.PopupClass.IsSet(), "popupClassName", "classNames.popup"},
-		{p.More != nil && (p.More.Visible.IsSet() || p.More.BindVisible.IsSet()), "more.visible", "more.open"},
+		{p.More != nil && p.More.Visible.IsSet(), "more.visible", "more.open"},
 		{p.More != nil && p.More.OnVisibleChange.IsSet(), "more.onVisibleChange", "more.onOpenChange"}} {
 		if x.present {
 			c.Warnings = append(c.Warnings, devwarning.Add(ctx, "Tabs", "deprecated", "`"+x.old+"` is deprecated. Please use `"+x.next+"` instead.", strict)...)
@@ -508,7 +508,7 @@ func (n node) Render(ctx context.Context, w io.Writer) error {
 	}
 
 	if !m.Open.IsSet() && !m.BindOpen.IsSet() {
-		m.Open, m.BindOpen = m.Visible, m.BindVisible
+		m.Open = m.Visible
 	}
 	if m.Icon.IsSet() {
 		v.More = contents.Render(m.Icon, nil)

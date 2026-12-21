@@ -608,11 +608,7 @@ func New[T any](props Props[T]) templ.Component {
 			if c := compact.Current(ctx); c != nil {
 				size = config.Size(c.Size)
 			} else {
-				declared, err := configuration.DeclaredSize(ctx)
-				if err != nil {
-					return err
-				}
-				size = config.Size(declared)
+				size = settings.ComponentSize
 			}
 		}
 		if size != "" && size != config.Medium && size != config.Middle && size != config.Small && size != config.Large {

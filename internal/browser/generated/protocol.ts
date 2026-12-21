@@ -1,9 +1,9 @@
 // Code generated from internal/schema/protocol.json; DO NOT EDIT.
 import { validate } from '../shared/schema';
-export const VERSION = 155;
+export const VERSION = 156;
 export type JSONValue = null | boolean | number | string | JSONValue[] | { [key: string]: JSONValue };
 export const definitions = {
-  "version": 155,
+  "version": 156,
   "types": {
     "DelayedActions": {
       "delay": {
@@ -1352,7 +1352,7 @@ export const definitions = {
       },
       "size": {
         "type": "string",
-        "enum": ["small", "medium", "middle", "large"]
+        "enum": ["", "small", "medium", "middle", "large"]
       },
       "disabled": {
         "type": "boolean"
@@ -2912,7 +2912,7 @@ export const definitions = {
     "CompactContext": {
       "size": {
         "type": "string",
-        "enum": ["small", "medium", "middle", "large"]
+        "enum": ["", "small", "medium", "middle", "large"]
       },
       "orientation": {
         "type": "string",
@@ -3616,16 +3616,12 @@ export const definitions = {
       "semantic": {
         "type": "SemanticDefaults"
       },
-      "indicatorNode": {
+      "indicator": {
         "type": "ContentNode",
         "optional": true
       },
       "emptyIndicator": {
         "type": "boolean",
-        "optional": true
-      },
-      "indicator": {
-        "type": "ContentRef",
         "optional": true
       }
     },
@@ -7893,7 +7889,7 @@ export const definitions = {
       },
       "size": {
         "type": "string",
-        "enum": ["", "small", "middle", "large"]
+        "enum": ["", "small", "medium", "middle", "large"]
       },
       "variant": {
         "type": "string",
@@ -10142,7 +10138,7 @@ export const definitions = {
       },
       "size": {
         "type": "string",
-        "enum": ["", "small", "middle", "large"]
+        "enum": ["", "small", "medium", "middle", "large"]
       }
     },
     "CarouselSlide": {
@@ -11774,9 +11770,6 @@ export const definitions = {
       "pageSizeBinding": {
         "type": "ValueBinding",
         "optional": true
-      },
-      "position": {
-        "type": "string"
       },
       "total": {
         "type": "number",
@@ -14821,7 +14814,7 @@ export type CompactContext = {
 first: boolean;
 last: boolean;
 orientation: "horizontal" | "vertical";
-size: "small" | "medium" | "middle" | "large";
+size: "" | "small" | "medium" | "middle" | "large";
 };
 export function parseCompactContext(value: unknown): CompactContext { validate(definitions.types, "CompactContext", value); return value as CompactContext; }
 export type ComponentAlgorithm = {
@@ -14933,7 +14926,7 @@ result?: SemanticDefaults;
 ribbon?: SemanticDefaults;
 segmented?: SemanticDefaults;
 select?: SelectDefaults;
-size: "small" | "medium" | "middle" | "large";
+size: "" | "small" | "medium" | "middle" | "large";
 skeleton?: SemanticDefaults;
 slider?: SemanticDefaults;
 space?: SpaceDefaults;
@@ -16477,7 +16470,7 @@ rootPrefix: string;
 rtl: boolean;
 semantics: (SemanticState)[];
 showCount?: boolean;
-size: "" | "small" | "middle" | "large";
+size: "" | "small" | "medium" | "middle" | "large";
 split: string;
 status: string;
 textArea: InputTextArea;
@@ -16927,7 +16920,7 @@ showPrevNextJumpers: boolean;
 showSizeChanger: boolean;
 showTitle: boolean;
 simple: boolean;
-size: "" | "small" | "middle" | "large";
+size: "" | "small" | "medium" | "middle" | "large";
 total: number;
 valueCodec?: Codec;
 variant: "outlined" | "filled" | "borderless" | "underlined";
@@ -17657,8 +17650,7 @@ warnings?: (DevWarning)[];
 export function parseSpinConfig(value: unknown): SpinConfig { validate(definitions.types, "SpinConfig", value); return value as SpinConfig; }
 export type SpinDefaults = {
 emptyIndicator?: boolean;
-indicator?: ContentRef;
-indicatorNode?: ContentNode;
+indicator?: ContentNode;
 semantic: SemanticDefaults;
 };
 export function parseSpinDefaults(value: unknown): SpinDefaults { validate(definitions.types, "SpinDefaults", value); return value as SpinDefaults; }
@@ -18019,7 +18011,6 @@ onShowSizeChange?: Binding;
 pageSize: number;
 pageSizeBinding?: ValueBinding;
 pageSizeControlled: boolean;
-position: string;
 showSizeChanger?: boolean;
 total?: number;
 };

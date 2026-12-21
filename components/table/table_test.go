@@ -18,6 +18,21 @@ import (
 	"testing"
 )
 
+func TestMediumSizeAndUpstreamMiddleAlias(t *testing.T) {
+	for _, size := range []config.Size{config.Medium, config.Middle} {
+		body, _, err := renderSummaryTable(t, New(Props[summaryRecord]{
+			ID: "table-size", Size: size, DataSource: virtualSSRRecords(1),
+			Columns: []Column[summaryRecord]{{Key: "key", DataIndex: "key", Title: content.Text("Record")}},
+		}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(body, "ant-table-medium") {
+			t.Fatalf("missing medium table class for %q", size)
+		}
+	}
+}
+
 func TestRowKeysKeepPrimitiveIdentityAndNeverUseIndex(t *testing.T) {
 	for _, v := range []any{1.25, 1e-7, "1", float64(1), "<\u2028"} {
 		raw, e := primitiveKey(v)

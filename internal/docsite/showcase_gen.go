@@ -335,7 +335,7 @@ var showcaseFactories = map[string]exampleFactory{
 	"form-demo-layout-can-wrap":                 {render: demoform.LayoutCanWrap},
 	"form-demo-warning-only":                    {render: demoform.WarningOnly},
 	"form-demo-useWatch":                        {register: demoform.UseWatch},
-	"form-demo-validate-trigger":                {render: demoform.ValidateTrigger},
+	"form-demo-validate-trigger":                {render: demoform.ValidateTriggers},
 	"form-demo-validate-only":                   {render: demoform.ValidateOnly},
 	"form-demo-form-item-path":                  {render: demoform.FormItemPath},
 	"form-demo-dynamic-form-item":               {register: demoform.DynamicFormItem},
