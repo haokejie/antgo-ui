@@ -56,11 +56,9 @@ func (v Value) node() protocol.DateValue {
 	return *v.wire
 }
 func (v Value) MarshalJSON() ([]byte, error) {
-	n := v.node()
-	if err := datevalue.Validate(n); err != nil {
-		return nil, err
-	}
-	return protocol.Marshal("DateValue", n)
+	// Values are immutable and validated at construction or JSON ingress.
+	// Serializing the same value for multiple picker projections needs no VM.
+	return json.Marshal(v.node())
 }
 func (v *Value) UnmarshalJSON(raw []byte) error {
 	if v == nil {

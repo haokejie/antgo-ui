@@ -2,13 +2,8 @@ package inputnumber
 
 import (
 	"context"
-	"encoding/json"
-	"fmt"
-	"github.com/dop251/goja"
-	"github.com/haokejie/antgo-ui/internal/jsjson"
+
 	"github.com/haokejie/antgo-ui/internal/ssreval"
-	"sync"
-	"time"
 )
 
 type numberView struct {
@@ -20,49 +15,12 @@ type numberView struct {
 	DownDisabled bool    `json:"downDisabled"`
 }
 
-var compiled = sync.OnceValues(func() (*goja.Program, error) {
-	return goja.Compile("antgo-inputnumber-ssr.js", program, true)
-})
+var evaluation = ssreval.New("inputnumber", "AntgoInputNumber", program, nil)
 
-// SSR 和客户端共用十进制运算和表达式程序。
+// The evaluator returns only display data. Keep the original decimal strings
+// in the component declaration for the browser.
 func evaluate(ctx context.Context, input any) (numberView, error) {
-	if err := ctx.Err(); err != nil {
-		return numberView{}, err
-	}
-	raw, err := json.Marshal(input)
-	if err != nil {
-		return numberView{}, err
-	}
-	code, err := compiled()
-	if err != nil {
-		return numberView{}, err
-	}
-	vm := goja.New()
-	vm.SetFieldNameMapper(goja.TagFieldNameMapper("json", true))
-	vm.SetMaxCallStackSize(256)
-	callCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
-	defer cancel()
-	stop := context.AfterFunc(callCtx, func() { vm.Interrupt(callCtx.Err()) })
-	defer stop()
-	if _, err = vm.RunProgram(code); err != nil {
-		return numberView{}, fmt.Errorf("inputnumber: initialize SSR: %w", err)
-	}
-	data, err := jsjson.Decode(vm, raw)
-	if err != nil {
-		return numberView{}, err
-	}
-	call, err := ssreval.Method(vm, "inputnumber", vm.Get("AntgoInputNumber"), "prepareSSR")
-	if err != nil {
-		return numberView{}, err
-	}
-	result, err := call(goja.Undefined(), data)
-	if err != nil {
-		return numberView{}, fmt.Errorf("inputnumber: SSR: %w", err)
-	}
-	// 仅导出显示结果，业务字符串仍保存在原wire中供浏览器无损恢复。
 	var out numberView
-	if err = vm.ExportTo(result, &out); err != nil {
-		return out, err
-	}
-	return out, nil
+	err := evaluation.Call(evaluation.ForRender(ctx), "prepareSSR", input, &out)
+	return out, err
 }

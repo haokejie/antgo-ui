@@ -5,11 +5,24 @@ import (
 	"fmt"
 	"github.com/haokejie/antgo-ui/date"
 	"github.com/haokejie/antgo-ui/internal/protocol"
+	"github.com/haokejie/antgo-ui/internal/render"
 	"time"
 )
 
-func Capture(value date.Value, policy date.ClockPolicy) (date.Value, protocol.DateClock, error) {
-	return capture(value, policy, time.Now())
+func Capture(scope *render.Scope, value date.Value, policy date.ClockPolicy) (date.Value, protocol.DateClock, error) {
+	if !value.IsUndefined() {
+		return capture(value, policy, scope.Instant())
+	}
+	type clockKey date.ClockPolicy
+	type snapshot struct {
+		now   date.Value
+		clock protocol.DateClock
+	}
+	s, err := render.Memoize(scope, clockKey(policy), func() (snapshot, error) {
+		now, clock, err := capture(value, policy, scope.Instant())
+		return snapshot{now, clock}, err
+	})
+	return s.now, s.clock, err
 }
 
 func capture(value date.Value, policy date.ClockPolicy, instant time.Time) (date.Value, protocol.DateClock, error) {

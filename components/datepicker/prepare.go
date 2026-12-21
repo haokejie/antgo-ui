@@ -9,6 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/expr"
 	"github.com/haokejie/antgo-ui/internal/control"
 	"github.com/haokejie/antgo-ui/internal/protocol"
+	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"
@@ -70,6 +71,31 @@ func cloneFormat(raw any) any {
 		return slices.Clone(v)
 	}
 	return raw
+}
+
+type inputConfig struct {
+	Placeholder      string
+	RangePlaceholder [2]string
+	FormatList       []string
+	NeedConfirm      bool
+}
+
+func resolveInputs(ctx context.Context, scope *render.Scope, input map[string]any) (inputConfig, error) {
+	if err := ctx.Err(); err != nil {
+		return inputConfig{}, err
+	}
+	raw, err := json.Marshal(input)
+	if err != nil {
+		return inputConfig{}, err
+	}
+	// Match the exact input sent to the shared program, including explicit
+	// false, locale overrides, custom formats and time options.
+	type inputKey string
+	return render.Memoize(scope, inputKey(raw), func() (inputConfig, error) {
+		var result inputConfig
+		err := run(ctx, "resolveInputs", json.RawMessage(raw), &result)
+		return result, err
+	})
 }
 
 func formats(raw any) ([]string, []protocol.DatePickerFormat, bool, error) {
@@ -251,6 +277,15 @@ func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protoco
 			modes = []PanelMode{Time}
 		}
 		for _, mode := range modes {
+			// With no resolver the slots are identical for every mode, including
+			// the two disabled states. Do not clone props or merge empty styles again.
+			key := fmt.Sprintf("%t:%s", disabled, mode)
+			if len(out) > 0 && !d.Resolve.IsSet() && p.ResolveSemantic == nil {
+				state := out[0]
+				state.Key = key
+				out = append(out, state)
+				continue
+			}
 			raw := clone(p)
 			raw.Disabled = option.Some(disabled)
 			raw.Mode = option.Some(mode)
@@ -333,7 +368,7 @@ func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protoco
 					}
 				}
 			}
-			state := protocol.SemanticState{Key: fmt.Sprintf("%t:%s", disabled, mode), ClassNames: semanticstyles.MergeClasses(base.ClassNames, provider.ClassNames, own.ClassNames, local.ClassNames), Styles: []protocol.SemanticStyle{}}
+			state := protocol.SemanticState{Key: key, ClassNames: semanticstyles.MergeClasses(base.ClassNames, provider.ClassNames, own.ClassNames, local.ClassNames), Styles: []protocol.SemanticStyle{}}
 			for _, part := range parts {
 				if strings.HasPrefix(part, "popup.") {
 					selected := semanticstyles.DatePickerPopupPart(part, base.Styles, provider.Styles, own.Styles, local.Styles)
@@ -351,7 +386,9 @@ func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protoco
 							return nil, fmt.Errorf("datepicker: popup z-index requires a finite numeric literal")
 						}
 					}
-					state.Styles = append(state.Styles, style)
+					if len(style.Properties) > 0 {
+						state.Styles = append(state.Styles, style)
+					}
 					continue
 				}
 				layers := []semantic.Style{base.Styles[part], provider.Styles[part]}
@@ -362,7 +399,9 @@ func semanticStates(ctx context.Context, p Props, d *semantic.Config) ([]protoco
 				if part == "root" {
 					layers = append(layers, p.Style)
 				}
-				state.Styles = append(state.Styles, semanticstyles.OrderedStyle(part, layers...))
+				if style := semanticstyles.OrderedStyle(part, layers...); len(style.Properties) > 0 {
+					state.Styles = append(state.Styles, style)
+				}
 			}
 			out = append(out, state)
 		}

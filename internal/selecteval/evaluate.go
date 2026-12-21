@@ -11,7 +11,7 @@ import (
 
 var evaluation = ssreval.New("selectbox", "AntgoSelectSearch", program, nil)
 
-func Begin(ctx context.Context) context.Context { return evaluation.Begin(ctx) }
+func Begin(ctx context.Context) context.Context { return evaluation.ForRender(ctx) }
 
 // Prepare resolves the initial selection through the browser's trusted data,
 // metadata and search modules. Input and output are JSON data only.

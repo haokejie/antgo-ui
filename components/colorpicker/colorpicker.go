@@ -249,7 +249,7 @@ func New(props Props) templ.Component {
 		var initial initialView
 		if renderMode == rendering.Browser {
 			initial = browserControls(p, states, open, disabled || initialOff)
-		} else if e = run(ctx, "prepare", map[string]any{"config": wire, "disabled": disabled || initialOff}, &initial); e != nil {
+		} else if e = evaluation.Call(evaluation.ForRender(ctx), "prepare", map[string]any{"config": wire, "disabled": disabled || initialOff}, &initial); e != nil {
 			return e
 		}
 		raw, e := json.Marshal(wire)

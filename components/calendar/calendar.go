@@ -14,6 +14,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/configuration"
 	"github.com/haokejie/antgo-ui/internal/contents"
 	"github.com/haokejie/antgo-ui/internal/control"
+	"github.com/haokejie/antgo-ui/internal/dateclock"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/calendarstyles"
@@ -28,11 +29,11 @@ import (
 
 type nativeCell struct {
 	Key, ContentKey, Title, Text, OriginText, Type  string
-	Value                                           date.Value
+	Value                                           json.RawMessage
 	InView, Selected, Today, ContentToday, Disabled bool
 }
 type nativeWeek struct {
-	Value    date.Value
+	Value    json.RawMessage
 	Text     string
 	Disabled bool
 }
@@ -101,7 +102,7 @@ func Styles() templ.Component {
 func New(props Props) templ.Component {
 	frozen := clone(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		ctx = evaluation.Begin(ctx)
+		ctx = evaluation.ForRender(ctx)
 		ctx = templ.ClearChildren(ctx)
 		p := clone(frozen)
 		if p.Fullscreen.IsNull() {
@@ -141,9 +142,9 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		n, clock, e := now(p)
+		n, clock, e := dateclock.Capture(scope, p.Now, p.Clock)
 		if e != nil {
-			return e
+			return fmt.Errorf("calendar: %w", e)
 		}
 		value, controlled, binding, mode, modeControlled, modeBinding, e := sources(ctx, p, n)
 		if e != nil {
@@ -332,8 +333,7 @@ func New(props Props) templ.Component {
 		for _, row := range initial.Panel.Rows {
 			out := rowView{Key: row.Key, Week: row.Week}
 			if row.Week != nil {
-				raw, _ := json.Marshal(row.Week.Value)
-				out.WeekJSON = string(raw)
+				out.WeekJSON = string(row.Week.Value)
 			}
 			for _, cell := range row.Cells {
 				body, exists := cellBodies[cell.ContentKey]
@@ -353,7 +353,11 @@ func New(props Props) templ.Component {
 						return origin.Render(ctx, w)
 					})
 					r := Role{id, cell.ContentKey, cell.Type, "cell"}
-					node, e := callback(context.WithValue(control.WithoutField(ctx), roleKey{}, r), cell.Value, CellInfo{Today: n, Type: cell.Type, Locale: language, origin: once})
+					var cellDate date.Value
+					if e := json.Unmarshal(cell.Value, &cellDate); e != nil {
+						return e
+					}
+					node, e := callback(context.WithValue(control.WithoutField(ctx), roleKey{}, r), cellDate, CellInfo{Today: n, Type: cell.Type, Locale: language, origin: once})
 					if e != nil {
 						return e
 					}
@@ -393,15 +397,7 @@ func New(props Props) templ.Component {
 			}
 		}
 		wire["cells"] = cellSources
-		raw, e := json.Marshal(wire)
-		if e != nil {
-			return e
-		}
-		c, e := protocol.Decode[protocol.CalendarConfig]("CalendarConfig", raw)
-		if e != nil {
-			return e
-		}
-		encoded, e := protocol.Marshal("CalendarConfig", c)
+		encoded, e := protocol.Marshal("CalendarConfig", wire)
 		if e != nil {
 			return e
 		}
@@ -491,9 +487,8 @@ func nodeWithSelectContext(child templ.Component) templ.Component {
 	})
 }
 func (v cellView) attrs() templ.Attributes {
-	raw, _ := json.Marshal(v.Value)
 	classes := []any{v.Prefix + "-cell", v.State.ClassNames["item"], templ.KV(v.Prefix+"-cell-disabled", v.Disabled), templ.KV(v.Prefix+"-cell-selected", v.Selected), templ.KV(v.Prefix+"-cell-in-view", v.InView), templ.KV(v.Prefix+"-cell-today", v.Today)}
-	a := templ.Attributes{"class": templ.Classes(classes...).String(), "data-antgo-calendar-cell": v.ContentKey, "data-antgo-calendar-value": string(raw), "data-antgo-semantic-part": "item", "data-antgo-semantic-part-owner": v.Owner}
+	a := templ.Attributes{"class": templ.Classes(classes...).String(), "data-antgo-calendar-cell": v.ContentKey, "data-antgo-calendar-value": string(v.Value), "data-antgo-semantic-part": "item", "data-antgo-semantic-part-owner": v.Owner}
 	if v.Title != "" {
 		a["title"] = v.Title
 	}

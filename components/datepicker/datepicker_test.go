@@ -21,6 +21,7 @@ import (
 	"html"
 	"io"
 	"math"
+	"reflect"
 	"regexp"
 	"strings"
 	"testing"
@@ -391,6 +392,48 @@ func TestPickerUsesSeparateNativeFooterButtons(t *testing.T) {
 		}
 		if tc.buttons.NowButton != nil && (!strings.Contains(now, `data-role="today"`) || strings.Contains(body, `data-role="legacy"`)) {
 			t.Fatal("custom buttons did not take precedence")
+		}
+	}
+}
+
+func TestSiblingPickersShareImplicitInstantButKeepTheirOwnConfiguration(t *testing.T) {
+	scope := render.NewScope()
+	ctx, _, err := configuration.Initialize(render.WithScope(t.Context(), scope), theme.Config{}, protocol.ConfigSpec{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	read := func(p Props) protocol.DatePickerConfig {
+		t.Helper()
+		var body bytes.Buffer
+		if err := New(p).Render(ctx, &body); err != nil {
+			t.Fatal(err)
+		}
+		match := regexp.MustCompile(`data-antgo-props="([^"]*)"`).FindStringSubmatch(body.String())
+		if len(match) != 2 {
+			t.Fatal("missing descriptor")
+		}
+		var c protocol.DatePickerConfig
+		if err := json.Unmarshal([]byte(html.UnescapeString(match[1])), &c); err != nil {
+			t.Fatal(err)
+		}
+		return c
+	}
+	first := read(Props{ID: "first"})
+	custom := read(Props{ID: "custom", Now: day(t, 2024, 2, 29), Format: "DD/MM/YYYY", NeedConfirm: option.Some(true), Placeholder: "custom"})
+	offset := read(Props{ID: "offset", Clock: date.ClockPolicy{Domain: date.ClockFixedOffset, OffsetSeconds: 19800}})
+	last := read(Props{ID: "last"})
+	if first.Now.Civil == nil || last.Now.Civil == nil || !reflect.DeepEqual(first.Now, last.Now) || first.Clock.Domain != "utc" || last.Clock.Domain != "utc" {
+		t.Fatal("inconsistent implicit snapshots", first.Now, last.Now)
+	}
+	if offset.Now.EpochMs == nil || int64(*offset.Now.EpochMs) != scope.Instant().UnixMilli() || offset.Clock.OffsetSeconds != 19800 {
+		t.Fatal("fixed offset must use the same instant", offset.Now, offset.Clock)
+	}
+	if custom.Now.Civil.Day != 29 || custom.Clock.Domain != "snapshot" || !custom.NeedConfirm || custom.Placeholder != "custom" || custom.Formats[0] != "DD/MM/YYYY" || last.NeedConfirm || last.Placeholder != first.Placeholder || last.Formats[0] != first.Formats[0] {
+		t.Fatal("picker options leaked across siblings")
+	}
+	for _, state := range first.Semantics {
+		if state.Styles == nil || len(state.Styles) != 0 {
+			t.Fatal("default states must use empty style arrays", state)
 		}
 	}
 }

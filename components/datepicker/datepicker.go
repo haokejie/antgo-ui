@@ -44,7 +44,7 @@ func Styles() templ.Component {
 func New(props Props) templ.Component {
 	frozen := clone(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		ctx = evaluation.Begin(ctx)
+		ctx = evaluation.ForRender(ctx)
 		ctx = templ.ClearChildren(ctx)
 		p := clone(frozen)
 		if len(p.Components.Panels) != 0 && p.renderer == nil {
@@ -156,7 +156,7 @@ func New(props Props) templ.Component {
 		if e != nil {
 			return e
 		}
-		now, clock, e := dateclock.Capture(p.Now, p.Clock)
+		now, clock, e := dateclock.Capture(scope, p.Now, p.Clock)
 		if e != nil {
 			return e
 		}
@@ -294,16 +294,11 @@ func New(props Props) templ.Component {
 		} else if p.Placeholder == "" {
 			resolve["placeholder"] = "single"
 		}
-		var timeConfig struct {
-			Placeholder      string
-			RangePlaceholder [2]string
-			FormatList       []string
-			NeedConfirm      bool
-		}
-		if e = run(ctx, "resolveInputs", resolve, &timeConfig); e != nil {
+		timeConfig, e := resolveInputs(ctx, scope, resolve)
+		if e != nil {
 			return e
 		}
-		fs = timeConfig.FormatList
+		fs = slices.Clone(timeConfig.FormatList)
 		needConfirm := timeConfig.NeedConfirm
 		if p.Disabled.IsNull() || p.ShowNow.IsNull() || p.Bordered.IsNull() {
 			return fmt.Errorf("datepicker: Disabled/ShowNow cannot be null")
@@ -1046,15 +1041,7 @@ func New(props Props) templ.Component {
 		if len(timeSources) > 0 {
 			wire["timeCells"] = timeSources
 		}
-		raw, e := json.Marshal(wire)
-		if e != nil {
-			return e
-		}
-		c, e := protocol.Decode[protocol.DatePickerConfig]("DatePickerConfig", raw)
-		if e != nil {
-			return e
-		}
-		encoded, e := protocol.Marshal("DatePickerConfig", c)
+		encoded, e := protocol.Marshal("DatePickerConfig", wire)
 		if e != nil {
 			return e
 		}

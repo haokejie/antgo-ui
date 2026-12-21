@@ -6,7 +6,7 @@ import type {
 import { evaluateExpression } from "../../internal/browser/shared/expression";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { readDateValue } from "../../internal/datevalue/native_gen.mjs";
-import { buildPanel } from "../../internal/pickerpanel/model.mjs";
+import { buildPanel, probePanel } from "../../internal/pickerpanel/model.mjs";
 import { buildTimePanel } from "../../internal/pickertime/model.mjs";
 import {
   cellFormatter,
@@ -20,14 +20,12 @@ import {
 import {
   initialRange,
   type Mode,
+  projectRangeView,
   type RangeRenderContext,
   type RangeSpec,
   type RangeState,
   type RangeTimeOptions,
   type RangeValue,
-  rangePanelInputs,
-  rangePresentation,
-  rangeTimeInput,
 } from "./model.mjs";
 
 export function rangeValues(value: unknown): RangeValue | null {
@@ -203,9 +201,14 @@ export function rangeSpec(
   }
   return out;
 }
-export function rangePanels(c: DatePickerConfig, state: RangeState, sp = rangeSpec(c)) {
+export function rangePanels(
+  c: DatePickerConfig,
+  state: RangeState,
+  sp = rangeSpec(c),
+  view = projectRangeView(state, sp),
+) {
   const key = cellFormatter(sp.now, sp.locale);
-  return rangePanelInputs(state, sp).map(({ side, input }) => {
+  return view.panelInputs().map(({ side, input }) => {
     const panel = buildPanel(input);
     for (const row of panel.rows)
       for (const cell of row.cells)
@@ -215,10 +218,15 @@ export function rangePanels(c: DatePickerConfig, state: RangeState, sp = rangeSp
     return { side, ...panel };
   });
 }
-export function rangeTimePanel(c: DatePickerConfig, state: RangeState, sp = rangeSpec(c)) {
+export function rangeTimePanel(
+  c: DatePickerConfig,
+  state: RangeState,
+  sp = rangeSpec(c),
+  view?: ReturnType<typeof projectRangeView>,
+) {
   if (c.picker !== "time" && (!c.showTime || state.mode[state.activeIndex] !== "date"))
     return undefined;
-  return buildTimePanel(rangeTimeInput(state, sp));
+  return buildTimePanel((view ?? projectRangeView(state, sp)).timeInput());
 }
 export function prepareRange(arg: {
   browser?: boolean;
@@ -230,9 +238,10 @@ export function prepareRange(arg: {
   const c = arg.config,
     sp = rangeSpec(c),
     state = initialRange(sp),
-    ui = rangePresentation(state, sp),
+    view = projectRangeView(state, sp),
+    ui = view.presentation(),
     panels = arg.browser
-      ? rangePanelInputs(state, sp).map(({ side, input }) => ({
+      ? view.panelInputs().map(({ side, input }) => ({
           side,
           type: input.mode,
           className: `${arg.prefix}-${input.mode}-panel`,
@@ -240,7 +249,7 @@ export function prepareRange(arg: {
           headers: [],
           header: { actions: [], views: [] },
         }))
-      : rangePanels(c, state, sp),
+      : rangePanels(c, state, sp, view),
     mode = state.mode[state.activeIndex],
     s = semantic(c, mode);
   if (c.picker !== "time" && !panels.length)
@@ -251,7 +260,7 @@ export function prepareRange(arg: {
       c.picker === "time"
         ? { type: "time", headers: [], rows: [], header: { actions: [], views: [] } }
         : panels[0],
-    timePanel: rangeTimePanel(c, state, sp),
+    timePanel: rangeTimePanel(c, state, sp, view),
     inputs: ui.inputs,
     classes: rootClasses(
       arg.prefix,
@@ -281,7 +290,8 @@ export function rangeProbes(arg: { config: DatePickerConfig }) {
     values.push({ value, mode: info.type, ...(info.from ? { from: info.from } : {}) });
     return false;
   };
-  for (const { input } of rangePanelInputs(state, sp)) buildPanel(input);
-  rangePresentation(state, sp);
+  const view = projectRangeView(state, sp);
+  for (const { input } of view.panelInputs()) probePanel(input);
+  view.presentation();
   return values;
 }

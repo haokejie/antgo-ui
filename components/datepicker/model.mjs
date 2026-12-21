@@ -827,12 +827,11 @@ function mountSources(lifecycle) {
     const activeCalendarValue = mergedActiveIndex === 0 ? startCalendarValue : endCalendarValue;
     const inactiveCalendarValue = mergedActiveIndex === 0 ? endCalendarValue : startCalendarValue;
     const getDefaultPickerValue = (index) => {
-      let now = generateConfig.getNow();
-      if (isTimePicker) {
-        now = fillTime(generateConfig, now);
-      }
       const calendarDate = index === 0 ? startCalendarValue : endCalendarValue;
-      return defaultPickerValue[index] || calendarDate || now;
+      const selected = defaultPickerValue[index] || calendarDate;
+      if (selected) return selected;
+      const now = generateConfig.getNow();
+      return isTimePicker ? fillTime(generateConfig, now) : now;
     };
     const [startPickerValue, endPickerValue] = pickerValue;
     const [mergedStartPickerValue, setStartPickerValue] = lifecycle.scope(
@@ -2294,12 +2293,24 @@ export function pendingFrames(state) {
     })),
   ].sort((a, b) => a.id - b.id);
 }
-export function presentation(previous, spec) {
+// All views of a single snapshot can read the same hook result. Do not
+// retain this projection across transitions or use it for live input events.
+export function projectView(previous, spec) {
   const state = clone(previous),
     h = host(state, []);
   h.reset();
-  const api = render(state, spec, h, []),
-    value = api.selectorValues,
+  const api = render(state, spec, h, []);
+  return {
+    presentation: () => describe(state, spec, api),
+    panelInput: () => describePanel(previous, spec, api),
+    timeInput: () => describeTime(previous, spec, api),
+  };
+}
+export function presentation(previous, spec) {
+  return projectView(previous, spec).presentation();
+}
+function describe(state, spec, api) {
+  const value = api.selectorValues,
     disabled = !!spec.disabled,
     isReactRenderable = Boolean,
     clearConfig = { disabled: spec.allowClear === false, clearIcon: true },
@@ -2504,11 +2515,11 @@ export function transition(previous, actions, spec) {
   return { state: clone(state), effects: clone(effects) };
 }
 export function panelInput(state, spec) {
-  const snapshot = clone(state),
-    h = host(snapshot, []);
-  h.reset();
-  const api = render(snapshot, spec, h, []),
-    value = !spec.multiple && state.calendar ? projectSelection(state.calendar, state, spec) : null;
+  return projectView(state, spec).panelInput();
+}
+function describePanel(state, spec, api) {
+  const value =
+    !spec.multiple && state.calendar ? projectSelection(state.calendar, state, spec) : null;
   return {
     now: spec.now,
     locale: spec.locale,
@@ -2532,10 +2543,9 @@ export function renderValues(state, spec) {
   return render(snapshot, spec, h, []).selectorValues.map(readDateValue);
 }
 export function timeInput(state, spec) {
-  const snapshot = clone(state),
-    h = host(snapshot, []);
-  h.reset();
-  const api = render(snapshot, spec, h, []);
+  return projectView(state, spec).timeInput();
+}
+function describeTime(state, spec, api) {
   if (!api.showTime) throw Error("datepicker: no time panel");
   return {
     now: projectSelection(spec.now, state, spec),
@@ -3345,9 +3355,19 @@ function rangeAPI(previous, spec) {
 export function rangeRenderValues(state, spec) {
   return rangeLogical(rangeAPI(state, spec).api.calendarValue);
 }
+export function projectRangeView(previous, spec) {
+  const { state, api } = rangeAPI(previous, spec);
+  return {
+    presentation: () => describeRange(state, spec, api),
+    panelInputs: () => describeRangePanels(previous, spec, api),
+    timeInput: () => describeRangeTime(previous, spec, api),
+  };
+}
 export function rangePresentation(previous, spec) {
-  const { state, api } = rangeAPI(previous, spec),
-    value = api.selectorValues,
+  return projectRangeView(previous, spec).presentation();
+}
+function describeRange(state, spec, api) {
+  const value = api.selectorValues,
     disabled = separateConfig(spec.disabled, false),
     isReactRenderable = Boolean,
     clearConfig = { disabled: spec.allowClear === false, clearIcon: true },
@@ -3393,9 +3413,8 @@ export function rangePresentation(previous, spec) {
     }),
   };
 }
-function panelProjection(state, spec) {
-  const { api } = rangeAPI(state, spec),
-    currentPickerValue = api.currentPickerValue,
+function panelProjection(state, spec, api) {
+  const currentPickerValue = api.currentPickerValue,
     base = {
       now: spec.now,
       locale: api.locale,
@@ -3412,10 +3431,13 @@ function panelProjection(state, spec) {
       ...(spec.minDate ? { minDate: rangeProjectSelection(spec.minDate, state, spec) } : {}),
       ...(spec.maxDate ? { maxDate: rangeProjectSelection(spec.maxDate, state, spec) } : {}),
     };
-  return { api, base };
+  return base;
 }
 export function rangePanelInputs(state, spec) {
-  const { api, base } = panelProjection(state, spec);
+  return projectRangeView(state, spec).panelInputs();
+}
+function describeRangePanels(state, spec, api) {
+  const base = panelProjection(state, spec, api);
   if (api.mergedMode === "time") return [];
   if (!api.multiplePanel) return [{ side: "left", input: base }];
   return [
@@ -3431,11 +3453,11 @@ export function rangePanelInputs(state, spec) {
   ];
 }
 export function rangePanelPlan(state, action, spec, side = "left") {
-  const { api, base } = panelProjection(state, spec),
+  const { api } = rangeAPI(state, spec),
     input =
       api.mergedMode === "time"
-        ? { ...base, picker: "time", mode: "time" }
-        : rangePanelInputs(state, spec).find((panel) => panel.side === side)?.input;
+        ? { ...panelProjection(state, spec, api), picker: "time", mode: "time" }
+        : describeRangePanels(state, spec, api).find((panel) => panel.side === side)?.input;
   if (!input) throw Error("datepicker range: unavailable panel side");
   const source = panelEventPlan(input, action),
     actions = [],
@@ -3460,7 +3482,9 @@ export function rangePanelPlan(state, action, spec, side = "left") {
   return actions;
 }
 export function rangeTimeInput(state, spec) {
-  const { api } = rangeAPI(state, spec);
+  return projectRangeView(state, spec).timeInput();
+}
+function describeRangeTime(state, spec, api) {
   if (!api.showTime) throw Error("datepicker range: no time panel");
   return {
     now: rangeProjectSelection(spec.now, state, spec),

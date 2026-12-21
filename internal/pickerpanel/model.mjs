@@ -157,17 +157,7 @@ function formatValue(value, { generateConfig, locale, format }) {
     : generateConfig.locale.format(locale.locale, value, format);
 }
 function fillTime(generateConfig, date, time) {
-  let tmpDate = date;
-  const getFn = ["getHour", "getMinute", "getSecond", "getMillisecond"];
-  const setFn = ["setHour", "setMinute", "setSecond", "setMillisecond"];
-  setFn.forEach((fn, index) => {
-    if (time) {
-      tmpDate = generateConfig[fn](tmpDate, generateConfig[getFn[index]](time));
-    } else {
-      tmpDate = generateConfig[fn](tmpDate, 0);
-    }
-  });
-  return tmpDate;
+  return generateConfig.withTime(date, time);
 }
 function fillTimeFormat(showHour, showMinute, showSecond, showMillisecond, showMeridiem) {
   const cells = [];
@@ -302,6 +292,19 @@ function useInfo(props, panelType) {
   };
   return [info, now];
 }
+// The accessible week-number label is the only header with inline layout.
+// Expose its static rule without constructing a throwaway week panel.
+export const weekHeaderLabel = Object.freeze({
+  key: "empty",
+  style: Object.freeze({
+    width: 0,
+    height: 0,
+    position: "absolute",
+    overflow: "hidden",
+    opacity: 0,
+  }),
+});
+
 function projectDatePanel(props) {
   const {
     prefixCls,
@@ -370,12 +373,8 @@ function projectDatePanel(props) {
     headerCells.push(
       viewOps.createElement(
         "th",
-        { key: "empty" },
-        viewOps.createElement(
-          "span",
-          { style: { width: 0, height: 0, position: "absolute", overflow: "hidden", opacity: 0 } },
-          locale.week,
-        ),
+        { key: weekHeaderLabel.key },
+        viewOps.createElement("span", { style: weekHeaderLabel.style }, locale.week),
       ),
     );
   }
@@ -846,7 +845,7 @@ function projectWeekPanel(props) {
   };
   return projectDatePanel({ ...props, mode: "week", panelName: "week", rowClassName });
 }
-function sourcePanelBody(props, usePanelContext) {
+function sourcePanelBody(props, usePanelContext, probeOnly) {
   const {
     rowNum,
     colNum,
@@ -903,6 +902,9 @@ function sourcePanelBody(props, usePanelContext) {
           rowNode.push(prefixColumn(rowStartDate));
         }
       }
+      // Probe the identical cells (including week numbers) in source order,
+      // without building titles, class names, event handlers or render nodes.
+      if (probeOnly) continue;
       let inRange = false;
       let rangeStart = false;
       let rangeEnd = false;
@@ -978,6 +980,7 @@ function sourcePanelBody(props, usePanelContext) {
         ),
       );
     }
+    if (probeOnly) continue;
     rows.push(
       viewOps.createElement(
         "tr",
@@ -986,6 +989,7 @@ function sourcePanelBody(props, usePanelContext) {
       ),
     );
   }
+  if (probeOnly) return;
   return viewOps.createElement(
     "div",
     { className: joinClasses(`${prefixCls}-body`, classNames.body), style: styles.body },
@@ -1143,12 +1147,13 @@ function checkMode(mode) {
 }
 export function createPanelEnvironment(input) {
   const engine = createDateEngine(
-    { now: readDateValue(input.now), locale: input.locale.locale },
+    { now: input.now, locale: input.locale.locale },
     { immutableInputs: true },
   );
   const get = (name) => (date) => engine.fields(date)[name];
   const generateConfig = {
     getNow: () => engine.now(),
+    withTime: engine.withTime,
     getYear: get("year"),
     getMonth: (date) => engine.fields(date).month - 1,
     getDate: get("day"),
@@ -1229,7 +1234,7 @@ function textOf(value) {
   if (typeof value === "object") return textOf(value.props?.children);
   return String(value);
 }
-function project(input, headersOnly = false) {
+function project(input, projection) {
   const { generateConfig, pickerValue } = environment(input),
     prefixCls = input.prefixCls ?? "ant-picker",
     locale = fillLocale(input.locale),
@@ -1257,12 +1262,14 @@ function project(input, headersOnly = false) {
     week: projectWeekPanel,
   };
   const projected = creators[input.mode](props);
+  if (projection === "probes")
+    return sourcePanelBody(projected.bodyProps, () => projected.info, true);
   const headerCells = (projected.bodyProps.headerCells || []).map((cell) => ({
     key: String(cell.key),
     text: textOf(cell.props.children),
     ...(cell.props.children?.props?.style ? { labelStyle: cell.props.children.props.style } : {}),
   }));
-  if (headersOnly) return headerCells;
+  if (projection === "headers") return headerCells;
   if (projected.bodyProps.prefixColumn) {
     const prefix = projected.bodyProps.prefixColumn;
     projected.bodyProps.prefixColumn = (value) => ({ ...prefix(value), cellValue: value });
@@ -1379,7 +1386,10 @@ function project(input, headersOnly = false) {
 
 export { fillTime, formatValue, isSame, isSameTimestamp };
 export function buildHeaderCells(input) {
-  return project(input, true);
+  return project(input, "headers");
+}
+export function probePanel(input) {
+  project(input, "probes");
 }
 export function buildPanel(input) {
   return project(input);

@@ -229,7 +229,7 @@ func searchConfig[T any](p Props[T]) (protocol.TreeSelectSearch, option.Value[st
 func New[T any](p Props[T]) templ.Component { return build(clone(p)) }
 func build[T any](frozen Props[T]) templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		ctx = evaluation.Begin(ctx)
+		ctx = evaluation.ForRender(ctx)
 		p := clone(frozen)
 		if p.ListHeight.IsNull() || p.ListItemHeight.IsNull() || p.ListItemScrollOffset.IsNull() || p.Virtual.IsNull() || p.MaxCount.IsNull() {
 			return fmt.Errorf("treeselect: list dimensions, virtual and MaxCount cannot be null")

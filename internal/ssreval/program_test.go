@@ -39,3 +39,49 @@ func TestRenderScope(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+func TestForRenderSharesOnlySuccessfulCallsInOneProgram(t *testing.T) {
+	program := func() *Program {
+		return New("shared", "Shared", `let n=0;const Shared={next:()=>++n,fail:()=>{n++;throw Error("failed")}}`, nil)
+	}
+	p, q := program(), program()
+	var m Metrics
+	ctx := WithRender(WithMetrics(t.Context(), &m))
+	check := func(ctx context.Context, p *Program, want int) {
+		t.Helper()
+		var got int
+		if err := p.Call(p.ForRender(ctx), "next", nil, &got); err != nil || got != want {
+			t.Fatalf("got %d, want %d, err %v", got, want, err)
+		}
+	}
+	check(ctx, p, 1)
+	check(ctx, p, 2)
+	check(ctx, q, 1)
+	check(WithRender(p.ForRender(ctx)), p, 1)
+	check(ctx, p, 3)
+	var out int
+	if err := p.Call(p.ForRender(ctx), "fail", nil, &out); err == nil {
+		t.Fatal("expected failure")
+	}
+	check(ctx, p, 1)
+	if n := m.VMs.Load(); n != 4 {
+		t.Fatalf("created %d VMs, want 4", n)
+	}
+	check(t.Context(), p, 1)
+	check(t.Context(), p, 1)
+}
+
+func TestForRenderOverlappingCalls(t *testing.T) {
+	p := New("shared", "Shared", `let current;const Shared={copy:v=>{current=v;for(let i=0;i<1000;i++){}return current}}`, nil)
+	ctx := WithRender(t.Context())
+	var wg sync.WaitGroup
+	for i := range 12 {
+		wg.Go(func() {
+			var got int
+			if err := p.Call(p.ForRender(ctx), "copy", i, &got); err != nil || got != i {
+				t.Errorf("got %d, want %d, err %v", got, i, err)
+			}
+		})
+	}
+	wg.Wait()
+}

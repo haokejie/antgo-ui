@@ -178,7 +178,7 @@ test("Region restoration reaches a stable Go footer mounted only when the picker
 });
 
 test("popup classes and arrow variables use the measured placement after a flip", async () => {
-  const sourceFile = await source("native_gen.mjs");
+  const sourceFile = await source("model.mjs");
   let table;
   const visit = (node) => {
     if (ts.isVariableDeclaration(node) && node.name.getText(sourceFile) === "placements")

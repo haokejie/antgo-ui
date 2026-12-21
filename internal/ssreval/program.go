@@ -37,6 +37,29 @@ func New(name, global, source string, install func(*goja.Runtime) error) *Progra
 	})}
 }
 
+type renderKey struct{}
+
+// WithRender bounds reusable runtimes to a single document or fragment render.
+// A new render replaces the pool, even if it inherits the caller's context.
+func WithRender(ctx context.Context) context.Context {
+	return context.WithValue(ctx, renderKey{}, new(sync.Map))
+}
+
+// ForRender is for pure programs whose exports never retain caller state.
+// Programs are isolated by identity. Call checks out each VM exclusively, so
+// an overlapping call uses its own VM and a failed call cannot poison a sibling.
+func (p *Program) ForRender(ctx context.Context) context.Context {
+	pool, ok := ctx.Value(renderKey{}).(*sync.Map)
+	if !ok {
+		return p.Begin(ctx)
+	}
+	slot, ok := pool.Load(p)
+	if !ok {
+		slot, _ = pool.LoadOrStore(p, new(atomic.Pointer[goja.Runtime]))
+	}
+	return context.WithValue(ctx, p, slot)
+}
+
 // Begin gives one render its own evaluator. A nested render gets another slot,
 // and a concurrent or reentrant call can never borrow a VM that is executing.
 func (p *Program) Begin(ctx context.Context) context.Context {

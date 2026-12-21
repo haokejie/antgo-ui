@@ -15,11 +15,14 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/a-h/templ"
 	"github.com/haokejie/antgo-ui/internal/assets"
 	"github.com/haokejie/antgo-ui/internal/codec"
 	"github.com/haokejie/antgo-ui/internal/protocol"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"github.com/haokejie/antgo-ui/key"
 )
 
@@ -149,6 +152,8 @@ func ApplicationFrom(ctx context.Context) (Application, error) {
 
 // Scope is owned by one render call, never by an App or a global registry.
 type Scope struct {
+	instant        time.Time
+	projections    sync.Map
 	ID             string
 	resources      []string
 	interactive    bool
@@ -170,7 +175,7 @@ type registeredModel struct {
 }
 
 func NewScope() *Scope {
-	return &Scope{ID: "page-" + rand.Text(), ids: make(map[string]struct{}), models: make(map[string]registeredModel), modelRegions: make(map[string]map[string]bool)}
+	return &Scope{instant: time.Now(), ID: "page-" + rand.Text(), ids: make(map[string]struct{}), models: make(map[string]registeredModel), modelRegions: make(map[string]map[string]bool)}
 }
 
 // RequireRootContent registers a page-local service once. Its content is rendered
@@ -301,8 +306,31 @@ func (s *Scope) SetModelInitial(name string, initial json.RawMessage) error {
 	s.models[name] = model
 	return nil
 }
+
+// Memoize shares successful immutable results within one render. Callers use
+// a private key type that includes every input to their projection. Overlapping
+// calls can compute independently so callbacks never hold a shared lock.
+func Memoize[K comparable, V any](s *Scope, key K, compute func() (V, error)) (V, error) {
+	type projectionKey struct{ input K }
+	keyID := projectionKey{input: key}
+	type entry struct{ value V }
+	if hit, ok := s.projections.Load(keyID); ok {
+		return hit.(entry).value, nil
+	}
+	result, err := compute()
+	if err != nil {
+		return result, err
+	}
+	stored, _ := s.projections.LoadOrStore(keyID, entry{result})
+	return stored.(entry).value, nil
+}
+
+// Instant is the shared reference instant for implicit clocks in this render.
+// Each date component still applies its own explicit Now, zone or offset.
+func (s *Scope) Instant() time.Time { return s.instant }
+
 func WithScope(ctx context.Context, scope *Scope) context.Context {
-	return context.WithValue(ctx, contextKey{}, scope)
+	return context.WithValue(ssreval.WithRender(ctx), contextKey{}, scope)
 }
 func FromContext(ctx context.Context) (*Scope, error) {
 	s, ok := ctx.Value(contextKey{}).(*Scope)

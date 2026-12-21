@@ -81,6 +81,9 @@ function clipped(value: bigint): number {
   return Number(value);
 }
 export function epoch(value: DateCivil, offsetSeconds: number): number {
+  return checkedEpoch(value, offsetSeconds);
+}
+function checkedEpoch(value: unknown, offsetSeconds: unknown) {
   const c = civil(value, true);
   const offset = integer(offsetSeconds, "offsetSeconds");
   return clipped(carrier(c, true) - BigInt(offset) * 1000n);
@@ -110,7 +113,7 @@ export function validateDateValue(value: unknown): asserts value is DateValue {
           : ["kind", "civil", "epochMs", "offsetSeconds"],
         "value",
       );
-      const expected = epoch(civil(v.civil, true), integer(v.offsetSeconds, "offsetSeconds"));
+      const expected = checkedEpoch(v.civil, v.offsetSeconds);
       if (integer(v.epochMs, "epochMs") !== expected) fail("civil/offset/epoch equation mismatch");
       if (zoned) {
         if (

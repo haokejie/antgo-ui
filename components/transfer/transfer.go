@@ -93,7 +93,7 @@ func Styles() templ.Component {
 func New[K any](props Props[K]) templ.Component {
 	frozen, freezeErr := cloneProps(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		ctx = evaluation.Begin(ctx)
+		ctx = evaluation.ForRender(ctx)
 		if freezeErr != nil {
 			return freezeErr
 		}

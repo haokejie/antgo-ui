@@ -63,3 +63,24 @@ func TestTransferEvaluationDoesNotScaleWithRows(t *testing.T) {
 		}
 	}
 }
+
+func TestPickerRenderReusesVMAndInputConfiguration(t *testing.T) {
+	app, err := antgo.New(antgo.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, count := range []int{1, 10, 100} {
+		var m ssreval.Metrics
+		page := app.Document(antgo.PageProps{Title: "Pickers"}, repeatedPickers(count))
+		if err := page.Render(ssreval.WithMetrics(t.Context(), &m), io.Discard); err != nil {
+			t.Fatal(err)
+		}
+		if vms := m.VMs.Load(); vms != 1 {
+			t.Fatalf("%d pickers created %d VMs, want 1", count, vms)
+		}
+		// One shared input configuration, one independent view per picker.
+		if calls := m.Calls.Load(); calls != uint64(count+1) {
+			t.Fatalf("%d pickers made %d calls, want %d", count, calls, count+1)
+		}
+	}
+}

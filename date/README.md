@@ -30,4 +30,4 @@ Resolver 是调用方明确提供的 Go 时区能力。缺少 resolver 返回 `E
 
 Calendar、DatePicker 和 TimePicker 接收整分钟偏移的 IANA 地区时间。服务端使用 `time.LoadLocation`，浏览器使用 `Intl.DateTimeFormat`。双方校验 zone 与已存瞬时的偏移是否一致，规则不一致时返回错误。JSON 往返保留 kind、civil、epoch、offset 和 zone。
 
-`ClockPolicy` 是日期组件共用的今天时钟政策，与选中值独立。未指定 Now/Domain 时使用公开约定的 UTC civil 域；显式 Now 且无 Domain 时固定该快照。ClockFixedOffset 使用明确的整分钟偏移，ClockSnapshot 要求有效 Now。不从服务器或浏览器当地时区猜测业务日期。Calendar 的同名类型和常量保留为这些公共定义的别名。
+`ClockPolicy` 是日期组件共用的今天时钟政策，与选中值独立。同一次页面或片段渲染中，未指定 `Now` 的组件共用渲染开始时的参考时刻，各自按 `ClockPolicy` 换算日期。未指定 `Now` 和 `Domain` 时使用 UTC，显式指定 `Now` 且无 `Domain` 时固定该快照。ClockFixedOffset 使用明确的整分钟偏移，ClockSnapshot 要求有效 Now。不从服务器或浏览器当地时区猜测业务日期。Calendar 的同名类型和常量保留为这些公共定义的别名。

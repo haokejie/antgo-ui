@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"github.com/haokejie/antgo-ui/date"
 	"github.com/haokejie/antgo-ui/internal/control"
-	"github.com/haokejie/antgo-ui/internal/dateclock"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/option"
@@ -36,13 +35,6 @@ func wireDate(v date.Value) (protocol.DateValue, error) {
 	var out protocol.DateValue
 	e = json.Unmarshal(raw, &out)
 	return out, e
-}
-func now(p Props) (date.Value, protocol.DateClock, error) {
-	value, clock, err := dateclock.Capture(p.Now, p.Clock)
-	if err != nil {
-		return value, clock, fmt.Errorf("calendar: %w", err)
-	}
-	return value, clock, nil
 }
 func sources(ctx context.Context, p Props, now date.Value) (date.Value, bool, *protocol.ValueBinding, Mode, bool, *protocol.ValueBinding, error) {
 	var explicit option.Value[date.Value]
@@ -75,6 +67,12 @@ func sources(ctx context.Context, p Props, now date.Value) (date.Value, bool, *p
 func semantics(ctx context.Context, p Props, d *semantic.Config, value date.Value) ([]protocol.SemanticState, error) {
 	out := []protocol.SemanticState{}
 	for _, mode := range []Mode{Month, Year} {
+		if len(out) > 0 && !d.Resolve.IsSet() && p.ResolveSemantic == nil {
+			state := out[0]
+			state.Key = string(mode)
+			out = append(out, state)
+			continue
+		}
 		raw := clone(p)
 		raw.Fullscreen = option.Some(p.Fullscreen.Or(true))
 		if p.BindMode.IsSet() {
@@ -111,7 +109,9 @@ func semantics(ctx context.Context, p Props, d *semantic.Config, value date.Valu
 			if part == "root" {
 				layers = append(layers, p.Style)
 			}
-			state.Styles = append(state.Styles, semanticstyles.OrderedStyle(part, layers...))
+			if style := semanticstyles.OrderedStyle(part, layers...); len(style.Properties) > 0 {
+				state.Styles = append(state.Styles, style)
+			}
 		}
 		out = append(out, state)
 	}

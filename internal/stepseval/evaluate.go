@@ -12,7 +12,7 @@ import (
 
 var evaluation = ssreval.New("steps", "AntgoSteps", program, nil)
 
-func Begin(ctx context.Context) context.Context { return evaluation.Begin(ctx) }
+func Begin(ctx context.Context) context.Context { return evaluation.ForRender(ctx) }
 
 func Plan(ctx context.Context, input protocol.StepPlanInput) (protocol.StepsPlan, error) {
 	var output protocol.StepsPlan

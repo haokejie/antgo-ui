@@ -55,7 +55,7 @@
 - Browser 只准备容器、必要结构和配置。复用浏览器既有的更新逻辑生成首屏，避免 Go 完整算一遍再丢掉结果。Server 复用既有 SSR 投影，保持初始值、语义和键的一致性。用真实内容验证挂载、局部刷新、焦点、卸载和回滚。临时首屏样式与运行时样式分开管理，遵循同一套 nonce 和归属检查。
 - 模式只控制首屏。模型、事件、权限和按需取数仍按原协议处理。新增策略时，在 [渲染模式说明](internal/docsite/guides/rendering.templ) 和组件 API 中记录选择条件。测试需对照原始 HTML 和挂载后的实际交互，并覆盖不支持的组合。
 - 多次复用同一声明时，只可复用与当前请求无关的不可变数据。以 [Table](components/table/records.go) 为例，固定行键的浏览器表格可通过 `protocol.PrepareField` 预先校验行数据。同一声明在不同 Provider 下渲染时，要重新判断行键和适用的渲染模式。模型、事件、主题及 Go 回调按请求处理。
-- 同一组件依次调用多个纯 JSON 投影时，可用 [ssreval](internal/ssreval/program.go) 在渲染入口调用 `evaluation.Begin(ctx)`。编译结果可以共享，运行时仅限本次渲染，执行失败后丢弃。循环中的纯数据转换尽量合并，保留 Go 回调顺序和原有类型语义。
+- [ssreval](internal/ssreval/program.go) 的 `evaluation.Begin(ctx)` 为单个组件提供独立运行时。确认程序只做纯 JSON 投影且不保留实例状态后，可用 `evaluation.ForRender(ctx)` 在同一次页面或片段渲染内复用该程序的运行时。并发和重入调用独占各自的运行时，失败或取消后丢弃。跨请求只共享编译结果。循环中的纯数据转换尽量合并，保留 Go 回调顺序和原有类型语义。
 - 浏览器端校验和挂载重复读取同一份稳定声明时，可用 [readDeclaration](internal/browser/runtime/lifecycle.ts) 复用结果。缓存只在这次挂载内有效。模型、当前时间、主题等动态值按实际使用时的上下文读取。局部事务能确定受影响的模型时，向 `checkpointNative` 传入模型名，依赖范围不明时保留完整回滚。
 
 ### 添加组件或能力

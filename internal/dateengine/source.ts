@@ -284,10 +284,33 @@ export function createDateEngine(
     }
     return restore(next, value);
   }
+  const civilFields = project((input: DateValue) => {
+    const value = usable(input);
+    // Civil inputs were range-checked during admission. They need no Dayjs round trip.
+    if ((value.kind === "date-only" || value.kind === "local-datetime") && value.civil)
+      return fullCivil(value.civil);
+    return fields(carrier(value));
+  });
+  function withTime(input: DateValue, time?: DateValue): DateValue {
+    const { hour = 0, minute = 0, second = 0, millisecond = 0 } = time ? civilFields(time) : {};
+    const value = usable(input);
+    // Offset transitions, DST gaps and the upper TimeClip boundary must still
+    // see each intermediate setter, in order.
+    if (value.civil && value.civil.year < 275760) {
+      if (value.kind === "date-only") return { kind: value.kind, civil: { ...value.civil } };
+      if (value.kind === "local-datetime")
+        return { kind: value.kind, civil: { ...value.civil, hour, minute, second, millisecond } };
+    }
+    let result = transform(input, "hour", hour, false);
+    result = transform(result, "minute", minute, false);
+    result = transform(result, "second", second, false);
+    return transform(result, "millisecond", millisecond, false);
+  }
   return {
     now: () => readDateValue(now),
     zoned: zones.resolve,
-    fields: project((input: DateValue) => fields(carrier(usable(input)))),
+    fields: civilFields,
+    withTime,
     format: (input: DateValue, format: string) =>
       config.locale.format(locale, projected(usable(input)), text(format)),
     parse: (

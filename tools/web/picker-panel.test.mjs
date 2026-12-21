@@ -7,7 +7,14 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { build } from "esbuild";
-import { buildHeaderCells, buildPanel, eventPlan } from "../../internal/pickerpanel/model.mjs";
+import {
+  buildHeaderCells,
+  buildPanel,
+  createPanelEnvironment,
+  eventPlan,
+  fillTime,
+  probePanel,
+} from "../../internal/pickerpanel/model.mjs";
 
 const require = createRequire(import.meta.url);
 const React = require("react"),
@@ -323,4 +330,58 @@ test("month quarter year week picker finishes only its own mode and preserves or
     assert.deepEqual(eventPlan(same, { type: "select", value: target }).events, sameSource.events);
     assert.ok(!sameSource.events.some((event) => event.type === "change"));
   }
+});
+
+test("disabled date probes visit the same cells and week prefixes in the same order", () => {
+  for (const mode of ["date", "week", "month", "quarter", "year", "decade"]) {
+    const collect = (project) => {
+      const calls = [];
+      project({
+        ...base,
+        mode,
+        showWeek: true,
+        disabledDate(value, info) {
+          calls.push([value, info.type]);
+          return value.civil.day % 2 === 0;
+        },
+      });
+      return calls;
+    };
+    const expected = collect(buildPanel);
+    assert.ok(expected.length, mode);
+    assert.deepEqual(collect(probePanel), expected, mode);
+  }
+});
+
+test("filling civil time preserves the ordered setters for instants and boundaries", () => {
+  const { generateConfig: config, engine } = createPanelEnvironment(base);
+  const local = (hour, minute) => ({
+    kind: "local-datetime",
+    civil: { year: 2024, month: 3, day: 10, hour, minute, second: 12, millisecond: 345 },
+  });
+  const start = local(1, 30);
+  const values = [
+    base.now,
+    start,
+    {
+      kind: "offset-datetime",
+      civil: start.civil,
+      offsetSeconds: -18000,
+      epochMs: Date.UTC(2024, 2, 10, 6, 30, 12, 345),
+    },
+    engine.zoned(start.civil, "America/New_York"),
+    date(275760, 9, 13),
+  ];
+  for (const value of values) {
+    for (const time of [undefined, local(2, 45), local(15, 0)]) {
+      const original = structuredClone(value);
+      let expected = value;
+      for (const field of ["Hour", "Minute", "Second", "Millisecond"]) {
+        expected = config[`set${field}`](expected, time ? config[`get${field}`](time) : 0);
+      }
+      assert.deepEqual(fillTime(config, value, time), expected);
+      assert.deepEqual(value, original);
+    }
+  }
+  assert.throws(() => fillTime(config, start, local(24, 0)), /hour/);
 });

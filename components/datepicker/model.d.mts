@@ -212,3 +212,14 @@ export declare function pendingFrames(state:RangeState):RangeEffect[];
 export declare const rangePopupRetries:number;
 export declare function rangePopupLayout(input:{activeInfo:[number,number,number];containerWidth:number;arrowWidth:number;wrapperRect?:{left:number;right:number;height:number};rtl:boolean;retryTimes:number}):{retryTimes:number;arrowOffset?:number;containerOffset?:number};
 export declare function rangeActiveBar(inputRect:{left:number;right:number;width:number}|null,parentRect:{left:number;width:number},previous?:{position:string;width:number;left?:number}):{style:{position:string;width:number;left?:number};activeInfo?:[number,number,number]};
+
+export declare function projectView(state: AnyState, spec: AnySpec): {
+  presentation(): SinglePresentation | MultiplePresentation;
+  panelInput(): PanelInput;
+  timeInput(): TimeInput;
+};
+export declare function projectRangeView(state: RangeState, spec: RangeSpec): {
+  presentation(): RangePresentation;
+  panelInputs(): RangePanelInput[];
+  timeInput(): TimeInput;
+};

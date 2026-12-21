@@ -50,7 +50,7 @@ func Styles() templ.Component {
 func New(props Props) templ.Component {
 	frozen := cloneProps(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		ctx = evaluation.Begin(ctx)
+		ctx = evaluation.ForRender(ctx)
 		ctx = templ.ClearChildren(ctx)
 		p := cloneProps(frozen)
 		if p.Ref.ID() != "" {

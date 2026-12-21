@@ -23,12 +23,13 @@ import { cssValue } from "../../internal/browser/theme/css";
 import { createDateEngine } from "../../internal/dateengine/source";
 import { readDateValue } from "../../internal/datevalue/native_gen.mjs";
 import {
-  buildHeaderCells,
   buildPanel,
   fillLocale,
   type Locale,
   type Mode,
   type Panel,
+  probePanel,
+  weekHeaderLabel,
 } from "../../internal/pickerpanel/model.mjs";
 import {
   buildTimePanel,
@@ -44,11 +45,10 @@ import {
   initial,
   type LogicalDate,
   multipleRestLabel,
-  panelInput,
   placements,
   presentation,
+  projectView,
   type Spec,
-  timeInput,
 } from "./model.mjs";
 import { prepareRange, rangeProbes } from "./range-logic";
 export const parts = [
@@ -428,9 +428,14 @@ export function resolveInputs(
 export function timeCellKey(subType: string, value: number | string): string {
   return JSON.stringify([subType, value]);
 }
-export function timePanel(c: DatePickerConfig, state: AnyState, sp = spec(c)) {
+export function timePanel(
+  c: DatePickerConfig,
+  state: AnyState,
+  sp = spec(c),
+  view?: ReturnType<typeof projectView>,
+) {
   if (c.picker !== "time" && (!c.showTime || state.mode !== "date")) return null;
-  return buildTimePanel(timeInput(state, sp));
+  return buildTimePanel((view ?? projectView(state, sp)).timeInput());
 }
 export function semantic(c: DatePickerConfig, mode: string, disabled = c.disabled): SemanticState {
   const s = c.semantics.find((s) => s.key === `${disabled}:${mode}`);
@@ -439,25 +444,15 @@ export function semantic(c: DatePickerConfig, mode: string, disabled = c.disable
 }
 function headerStyleRules(id: string, c: DatePickerConfig): SemanticRule[] {
   if (c.picker === "time") return [];
-  const headers = buildHeaderCells({
-    now: c.now,
-    locale: language(c),
-    picker: "week",
-    mode: "week",
-    prefixCls: c.prefixCls,
-    pickerValue: c.now,
-    values: [],
-  });
-  return headers
-    .filter((cell) => cell.labelStyle)
-    .map((cell) => ({
-      selector: `[data-antgo-datepicker-popup="${quote(id)}"] [data-antgo-datepicker-panel-type] [data-antgo-datepicker-header-label="${quote(cell.key)}"]`,
-      declarations: Object.entries(cell.labelStyle ?? {}).map(([property, value]) => {
-        const name = property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-        validateCSSProperty(name);
-        return [name, cssValue(String(value)), ""];
+  return [
+    {
+      selector: `[data-antgo-datepicker-popup="${quote(id)}"] [data-antgo-datepicker-panel-type] [data-antgo-datepicker-header-label="${quote(weekHeaderLabel.key)}"]`,
+      declarations: Object.entries(weekHeaderLabel.style).map(([property, value]) => {
+        validateCSSProperty(property);
+        return [property, cssValue(String(value)), ""];
       }),
-    }));
+    },
+  ];
 }
 export const stylePlan = (id: string, c: DatePickerConfig) => {
   const owner = quote(id);
@@ -563,7 +558,12 @@ export function cellFormatter(now: DateValue, locale: Locale) {
 export function cellKey(arg: { value: DateValue; mode: Mode; now: DateValue; locale: string }) {
   return cellFormatter(arg.now, { locale: arg.locale })(arg.mode, arg.value);
 }
-export function panel(c: DatePickerConfig, state: AnyState, specification = spec(c)) {
+export function panel(
+  c: DatePickerConfig,
+  state: AnyState,
+  specification = spec(c),
+  view?: ReturnType<typeof projectView>,
+) {
   if (c.picker === "time")
     return {
       type: "time",
@@ -571,7 +571,7 @@ export function panel(c: DatePickerConfig, state: AnyState, specification = spec
       rows: [],
       header: { actions: [], views: [] },
     } as unknown as Panel;
-  const p = buildPanel(panelInput(state, specification)),
+  const p = buildPanel((view ?? projectView(state, specification)).panelInput()),
     key = cellFormatter(specification.now, specification.locale);
   for (const row of p.rows)
     for (const cell of row.cells)
@@ -592,7 +592,8 @@ export function prepare(arg: {
     sp = spec(c),
     state = initial({ ...sp, pickerValueControlled: true, modeControlled: true }),
     s = semantic(c, state.mode),
-    ui = presentation(state, sp);
+    view = projectView(state, sp),
+    ui = view.presentation();
   const keys = "multiple" in ui && ui.multiple ? tagKeys(ui.tags.map((t) => t.value)) : [];
   const tags =
       "multiple" in ui && ui.multiple
@@ -617,8 +618,8 @@ export function prepare(arg: {
           headers: [],
           header: { actions: [], views: [] },
         }
-      : panel(c, state, sp),
-    timePanel: timePanel(c, state, sp),
+      : panel(c, state, sp, view),
+    timePanel: timePanel(c, state, sp, view),
     text: "multiple" in ui && ui.multiple ? ui.inputValue : state.text,
     classes: rootClasses(arg.prefix, c, state, s, arg.cssVar),
     size: "inputSize" in ui ? ui.inputSize : 0,
@@ -647,13 +648,14 @@ export function probes(arg: { config: DatePickerConfig }) {
     return false;
   };
   const state = initial({ ...sp, pickerValueControlled: true, modeControlled: true });
-  presentation(state, sp);
-  if (c.picker !== "time") buildPanel(panelInput(state, sp));
+  const view = projectView(state, sp);
+  view.presentation();
+  if (c.picker !== "time") probePanel(view.panelInput());
   if (state.mode !== "time")
     values.push({
       value:
         c.showTime && state.mode === "date" && !state.multiple && !sp.multiple
-          ? timeInput(state, sp).now
+          ? view.timeInput().now
           : sp.now,
       mode: state.mode,
     });

@@ -2,6 +2,7 @@ import { readDateValue } from "../../internal/datevalue/native_gen.mjs";
 import {
   createPanelEnvironment,
   fillLocale,
+  probePanel as probeSharedPanel,
   buildPanel as sharedPanel,
 } from "../../internal/pickerpanel/model.mjs";
 
@@ -243,13 +244,10 @@ function defaultContent(date, info, generateConfig, today, prefixCls, calendarPr
   };
   return (mode === "month" ? dateRender : monthRender)(date, info);
 }
-export function buildPanel(input) {
-  const { generateConfig, value, now } = environment(input),
-    prefixCls = "ant-picker",
-    calendarPrefixCls = `${prefixCls}-calendar`,
-    type = input.mode === "year" ? "month" : "date",
+function panelInput(input, { generateConfig, value, now }) {
+  const type = input.mode === "year" ? "month" : "date",
     locale = fillLocale(input.locale);
-  const panel = sharedPanel({
+  return {
     now,
     locale,
     picker: type,
@@ -259,7 +257,19 @@ export function buildPanel(input) {
     showWeek: input.showWeek,
     hideHeader: true,
     disabledDate: disabledRule(input, generateConfig, type),
-  });
+  };
+}
+export function probePanel(input) {
+  probeSharedPanel(panelInput(input, environment(input)));
+}
+export function buildPanel(input) {
+  const env = environment(input),
+    { generateConfig, now } = env,
+    prefixCls = "ant-picker",
+    calendarPrefixCls = `${prefixCls}-calendar`,
+    props = panelInput(input, env),
+    { mode: type, locale } = props,
+    panel = sharedPanel(props);
   return {
     type,
     headers: panel.headers,

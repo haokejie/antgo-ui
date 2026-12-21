@@ -7,7 +7,15 @@ import { evaluateExpression } from "../../internal/browser/shared/expression";
 import { prepareSemanticStyle } from "../../internal/browser/shared/semantic-styles";
 import { createDateEngine } from "../../internal/dateengine/source";
 import { readDateValue } from "../../internal/datevalue/native_gen.mjs";
-import { buildPanel, header, type Input, type Locale, type Mode, type Panel } from "./model.mjs";
+import {
+  buildPanel,
+  header,
+  type Input,
+  type Locale,
+  type Mode,
+  type Panel,
+  probePanel,
+} from "./model.mjs";
 export const parts = ["root", "header", "body", "content", "item", "itemContent"];
 export function lang(c: CalendarConfig): Locale {
   const value = c.locale.data.Calendar;
@@ -156,7 +164,7 @@ export function probes(arg: { config: CalendarConfig }) {
     values.push(value);
     return false;
   };
-  buildPanel(i);
+  probePanel(i);
   return values;
 }
 export function cellKey(arg: { value: DateValue; mode: Mode; now: DateValue; locale: string }) {

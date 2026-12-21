@@ -46,6 +46,7 @@ export interface Header {
 }
 export interface Event { type: "panelChange" | "change" | "select"; value: DateValue; mode?: Mode; source?: Source; }
 export interface Transition extends State { events: Event[]; }
+export declare function probePanel(input: Input): void;
 export declare function buildPanel(input: Input): Panel;
 export declare function header(input: Input): Header;
 export declare function initial(input: {now: DateValue; value?: DateValue; defaultValue?: DateValue; mode?: Mode}): State;

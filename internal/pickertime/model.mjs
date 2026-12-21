@@ -574,16 +574,8 @@ function sourceTimeBody(props, usePanelContext) {
   };
   const triggerDateTmpl = viewOps.useMemo(() => {
     let tmpl = value || pickerValue || generateConfig.getNow();
-    if (isNonNullable(hour)) {
-      tmpl = generateConfig.setHour(tmpl, hour);
-      tmpl = generateConfig.setMinute(tmpl, minute);
-      tmpl = generateConfig.setSecond(tmpl, second);
-      tmpl = generateConfig.setMillisecond(tmpl, millisecond);
-    } else if (isNonNullable(pickerHour)) {
-      tmpl = generateConfig.setHour(tmpl, pickerHour);
-      tmpl = generateConfig.setMinute(tmpl, pickerMinute);
-      tmpl = generateConfig.setSecond(tmpl, pickerSecond);
-      tmpl = generateConfig.setMillisecond(tmpl, pickerMillisecond);
+    if (isNonNullable(hour) || isNonNullable(pickerHour)) {
+      tmpl = fillTime(generateConfig, tmpl, value || pickerValue);
     } else if (isNonNullable(validHour)) {
       tmpl = generateConfig.setHour(tmpl, validHour);
       tmpl = generateConfig.setMinute(tmpl, validMinute);
@@ -779,6 +771,11 @@ function sourceUseScrollTo(ulRef, value, viewOps, raf, isVisible) {
   const syncScroll = useEvent(startScroll);
   return [syncScroll, stopScroll, isScrolling];
 }
+// The static projection and the interactive column use the same selection
+// rule. optionalValue is only the scroll/focus target for an empty input.
+function unitSelected(value, unitValue) {
+  return value === unitValue;
+}
 function sourceTimeColumn(
   props,
   usePanelContext,
@@ -887,7 +884,7 @@ function sourceTimeColumn(
     },
     units.map(({ label, value: unitValue, disabled }) => {
       const inner = viewOps.createElement("div", { className: `${cellPrefixCls}-inner` }, label);
-      const isSelected = value === unitValue;
+      const isSelected = unitSelected(value, unitValue);
       return viewOps.createElement(
         "li",
         {
@@ -958,9 +955,13 @@ function sourceDateTime(props) {
 
 export { flattenUnits, useTimeInfo as timeInfo };
 export const scrollDelay = SCROLL_DELAY;
-export function projectValue(value, representation, environment) {
-  const { engine } = createPanelEnvironment(environment),
-    civil = engine.fields(readDateValue(value)),
+export function projectValue(
+  value,
+  representation,
+  environment,
+  engine = createPanelEnvironment(environment).engine,
+) {
+  const civil = engine.fields(value),
     r = representation;
   if (r.kind === "date-only")
     return readDateValue({
@@ -1024,12 +1025,11 @@ function context(input, events) {
     locale = fillLocale(input.locale),
     _value = input.values?.[0] || null;
   for (const date of [input.pickerValue, ...(input.values || [])]) {
-    const dto = readDateValue(date);
-    if (dto.kind === "date-only") throw Error("picker time: clock-bearing values are required");
-    engine.fields(dto);
+    engine.fields(date);
+    if (date.kind === "date-only") throw Error("picker time: clock-bearing values are required");
   }
   const reference = input.values?.[0] || input.pickerValue;
-  generateConfig.getNow = () => projectValue(input.now, reference, input);
+  generateConfig.getNow = () => projectValue(input.now, reference, input, engine);
   return {
     generateConfig,
     locale,
@@ -1055,38 +1055,17 @@ function timeColumns(input, events) {
     ).filter((item) => item && item.type === TimeColumn),
   };
 }
-function classFlags(values, out = {}) {
-  if (Array.isArray(values)) for (const value of values) classFlags(value, out);
-  else if (typeof values === "string") for (const value of values.split(" ")) out[value] = true;
-  else if (values && typeof values === "object") Object.assign(out, values);
-  return out;
-}
-function projectColumn(column, info) {
-  const useScrollTo = () => [() => {}, () => {}, () => false],
-    tree = sourceTimeColumn(
-      column.props,
-      () => info,
-      { ...viewOps, useRef: (value) => ({ current: value }) },
-      useScrollTo,
-      () => {},
-      () => {},
-      () => {},
-    );
+function projectColumn({ props: { type, value, optionalValue, units } }) {
   return {
-    type: column.props.type,
-    value: column.props.value,
-    ...(column.props.optionalValue === undefined
-      ? {}
-      : { optionalValue: column.props.optionalValue }),
-    units: tree.props.children.map((li) => {
-      const flags = classFlags(li.props.className);
-      return {
-        label: String(li.props.children.props.children),
-        value: li.props["data-value"],
-        disabled: !!flags["ant-picker-time-panel-cell-disabled"],
-        selected: !!flags["ant-picker-time-panel-cell-selected"],
-      };
-    }),
+    type,
+    value,
+    ...(optionalValue === undefined ? {} : { optionalValue }),
+    units: units.map((unit) => ({
+      label: String(unit.label),
+      value: unit.value,
+      disabled: !!unit.disabled,
+      selected: unitSelected(value, unit.value),
+    })),
   };
 }
 export function buildTimePanel(input) {
@@ -1096,7 +1075,7 @@ export function buildTimePanel(input) {
     format = input.time.format;
   return {
     headerText: value ? formatValue(value, { locale, format, generateConfig }) : " ",
-    columns: columns.map((column) => projectColumn(column, info)),
+    columns: columns.map(projectColumn),
   };
 }
 export function timeEvent(input, action) {

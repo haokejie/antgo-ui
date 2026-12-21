@@ -31,7 +31,9 @@ export interface Panel { type: Mode; className:string; headers: string[]; header
 export interface Event { type: "select" | "change" | "pickerValueChange" | "panelChange"; value?: DateValue; mode?: Mode; }
 export interface Transition { values: DateValue[]; pickerValue: DateValue; mode: Mode; events: Event[]; }
 export type Action = {type:"select"; value:DateValue} | {type:"pickerValue";value:DateValue;triggerPanelEvent?:boolean} | {type:"mode";mode:Mode;value?:DateValue} | {type:"header";key:HeaderKey};
+export declare const weekHeaderLabel: {readonly key:string;readonly style:Readonly<Record<string,number|string>>};
 export declare function buildHeaderCells(input: Input): Panel["headerCells"];
+export declare function probePanel(input: Input): void;
 export declare function buildPanel(input: Input): Panel;
 export interface TimeEventInput extends Omit<Input,"picker"|"mode"> {picker:"time";mode:"time";}
 export type TimeAction = Extract<Action,{type:"select"|"pickerValue"}>;
