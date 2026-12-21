@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/haokejie/antgo-ui/internal/jsjson"
 	"github.com/haokejie/antgo-ui/internal/protocol"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 
@@ -77,9 +78,9 @@ func Evaluate(ctx context.Context, request Request) (Result, error) {
 	if entry == nil || goja.IsUndefined(entry) || goja.IsNull(entry) {
 		return output, fmt.Errorf("date: generated engine entry missing")
 	}
-	call, ok := goja.AssertFunction(entry.ToObject(vm).Get("evaluate"))
-	if !ok {
-		return output, fmt.Errorf("date: generated engine evaluator missing")
+	call, err := ssreval.Method(vm, "date", entry, "evaluate")
+	if err != nil {
+		return output, err
 	}
 	result, err := call(goja.Undefined(), input)
 	if err != nil {

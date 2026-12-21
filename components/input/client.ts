@@ -807,8 +807,8 @@ export const mount: Mount = (root, context) => {
         const parent = readInputParentValue(root);
         // A standalone edit updates this input only. Actions delivered after
         // commit own their rollback, so they don't need a page-wide snapshot here.
-        if (config.binding || parent || root.dataset.antgoForm)
-          restoreNative = context.checkpointNative();
+        if (parent || root.dataset.antgoForm) restoreNative = context.checkpointNative();
+        else if (config.binding) restoreNative = context.checkpointNative([config.binding.model]);
         // Search observes the original clear proposal before Form normalizes it.
         // The existing publication savepoint still discards it on rollback.
         if (clearEvent) search(proposed, "clear", clearEvent);

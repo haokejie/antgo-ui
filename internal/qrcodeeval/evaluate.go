@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 
@@ -41,9 +42,9 @@ func Plan(ctx context.Context, input protocol.QRCodePlanInput) (protocol.QRCodeP
 	if _, err = vm.RunProgram(code); err != nil {
 		return output, fmt.Errorf("qrcode: initialize encoder: %w", err)
 	}
-	call, ok := goja.AssertFunction(vm.Get("AntgoQRCode").ToObject(vm).Get("plan"))
-	if !ok {
-		return output, fmt.Errorf("qrcode: encoder entry missing")
+	call, err := ssreval.Method(vm, "qrcode", vm.Get("AntgoQRCode"), "plan")
+	if err != nil {
+		return output, err
 	}
 	result, err := call(goja.Undefined(), vm.ToValue(data))
 	if err != nil {

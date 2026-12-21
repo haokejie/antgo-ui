@@ -15,6 +15,7 @@ import (
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
 	"github.com/haokejie/antgo-ui/components/colorpicker"
+	"github.com/haokejie/antgo-ui/components/datepicker"
 	"github.com/haokejie/antgo-ui/components/divider"
 	"github.com/haokejie/antgo-ui/components/flex"
 	"github.com/haokejie/antgo-ui/components/form"
@@ -23,6 +24,7 @@ import (
 	"github.com/haokejie/antgo-ui/components/selectbox"
 	"github.com/haokejie/antgo-ui/components/slider"
 	"github.com/haokejie/antgo-ui/components/table"
+	"github.com/haokejie/antgo-ui/components/transfer"
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
@@ -71,6 +73,22 @@ func action(id string, change event.Action) templ.Component {
 	return button.New(button.Props{ID: id, OnClick: event.Do[button.Click](change)}, antgo.Text(id))
 }
 
+func repeatedPickers(count int) templ.Component {
+	items := make([]templ.Component, count)
+	for i := range items {
+		items[i] = datepicker.New(datepicker.Props{})
+	}
+	return flex.New(flex.Props{Wrap: true}, items...)
+}
+
+func transferRows(count int) templ.Component {
+	items := make([]transfer.Item, count)
+	for i := range items {
+		items[i] = transfer.Item{Key: strconv.Itoa(i), Title: fmt.Sprintf("Item %d", i)}
+	}
+	return transfer.New(transfer.Props[string]{DataSource: items})
+}
+
 func fixtures(app *antgo.App, mux *http.ServeMux) (map[string]templ.Component, error) {
 	var buttons []templ.Component
 	for range 1000 {
@@ -113,14 +131,20 @@ func fixtures(app *antgo.App, mux *http.ServeMux) (map[string]templ.Component, e
 		}),
 		button.New(button.Props{ID: "preview", Type: button.Primary}, antgo.Text("Preview")))
 	return map[string]templ.Component{
-		"drag":      antgo.Group(drag, input.New(input.Props{ID: "unrelated"})),
-		"static":    flex.New(flex.Props{}, antgo.Text("Start"), divider.New(divider.Props{}), antgo.Text("End")),
-		"buttons":   antgo.Group(buttons...),
-		"fields":    fields(100),
-		"table":     grid(10000),
-		"themes":    nested,
-		"lifecycle": antgo.Group(dialog, region),
-		"dashboard": antgo.Group(dialog, region, fields(12), grid(1000)),
+		"drag":          antgo.Group(drag, input.New(input.Props{ID: "unrelated"})),
+		"static":        flex.New(flex.Props{}, antgo.Text("Start"), divider.New(divider.Props{}), antgo.Text("End")),
+		"buttons":       antgo.Group(buttons...),
+		"fields":        fields(100),
+		"table":         grid(10000),
+		"pickers-1":     repeatedPickers(1),
+		"pickers-10":    repeatedPickers(10),
+		"pickers-100":   repeatedPickers(100),
+		"transfer-10":   transferRows(10),
+		"transfer-100":  transferRows(100),
+		"transfer-1000": transferRows(1000),
+		"themes":        nested,
+		"lifecycle":     antgo.Group(dialog, region),
+		"dashboard":     antgo.Group(dialog, region, fields(12), grid(1000)),
 	}, nil
 }
 

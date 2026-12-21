@@ -413,6 +413,18 @@ export function resolveTime(arg: {
   if (arg.showTime) sp.showTime = timeOptions(arg.showTime);
   return resolveTimeConfig(sp);
 }
+export function resolveInputs(
+  arg: Parameters<typeof resolveTime>[0] & { placeholder?: "single" | "range" },
+) {
+  const { placeholder, ...options } = arg;
+  const { formatList, needConfirm } = resolveTime(options);
+  return {
+    formatList,
+    needConfirm,
+    placeholder: placeholder === "single" ? resolvePlaceholder(options) : undefined,
+    rangePlaceholder: placeholder === "range" ? resolveRangePlaceholder(options) : undefined,
+  };
+}
 export function timeCellKey(subType: string, value: number | string): string {
   return JSON.stringify([subType, value]);
 }

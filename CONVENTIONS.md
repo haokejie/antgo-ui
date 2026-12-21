@@ -53,6 +53,8 @@
 - Browser 只准备容器、必要结构和配置。复用浏览器既有的更新逻辑生成首屏，避免 Go 完整算一遍再丢掉结果。Server 复用既有 SSR 投影，保持初始值、语义和键的一致性。用真实内容验证挂载、局部刷新、焦点、卸载和回滚。临时首屏样式与运行时样式分开管理，遵循同一套 nonce 和归属检查。
 - 模式只控制首屏。模型、事件、权限和按需取数仍按原协议处理。新增策略时，在 [渲染模式说明](internal/docsite/rendering.templ) 和组件 API 中记录选择条件。测试需对照原始 HTML 和挂载后的实际交互，并覆盖不支持的组合。
 - 多次复用同一声明时，只可复用与当前请求无关的不可变数据。以 [Table](components/table/records.go) 为例，固定行键的浏览器表格可通过 `protocol.PrepareField` 预先校验行数据。同一声明在不同 Provider 下渲染时，要重新判断行键和适用的渲染模式。模型、事件、主题及 Go 回调按请求处理。
+- 同一组件依次调用多个纯 JSON 投影时，可用 [ssreval](internal/ssreval/program.go) 在渲染入口调用 `evaluation.Begin(ctx)`。编译结果可以共享，运行时仅限本次渲染，执行失败后丢弃。循环中的纯数据转换尽量合并，保留 Go 回调顺序和原有类型语义。
+- 浏览器端校验和挂载重复读取同一份稳定声明时，可用 [readDeclaration](internal/browser/runtime/lifecycle.ts) 复用结果。缓存只在这次挂载内有效。模型、当前时间、主题等动态值按实际使用时的上下文读取。局部事务能确定受影响的模型时，向 `checkpointNative` 传入模型名，依赖范围不明时保留完整回滚。
 
 ### 添加组件或能力
 
@@ -234,11 +236,14 @@ go test ./tools/perf -run '^$' -bench BenchmarkRender -benchmem -count=3
 go test ./components/table -run '^$' -bench BenchmarkFreshTable -benchmem -count=3
 npm --prefix tools/web run perf
 npm --prefix tools/web run perf -- fields drag
+npm --prefix tools/web run perf:components
 ```
 
-`BenchmarkRender` 统计复用页面声明时执行一次 `Document.Render` 的耗时、累计分配字节和分配次数。`BenchmarkFreshTable` 每轮重新创建声明并渲染表格，覆盖查询得到一批新数据后的首次开销。两个基准使用不同的页面结构，分别做同场景前后对比。定位 CPU 或内存热点可配合 `-cpuprofile`、`-memprofile` 和 `go tool pprof`，把输出写到仓库外。
+`BenchmarkRender` 统计复用页面声明时执行一次 `Document.Render` 的耗时、累计分配字节和分配次数。使用共享求值器的场景还会报告该求值器创建的 VM 数、调用次数和输入字节数。`BenchmarkFreshTable` 每轮重新创建声明并渲染表格，覆盖查询得到一批新数据后的首次开销。两个基准使用不同的页面结构，分别做同场景前后对比。定位 CPU 或内存热点可配合 `-cpuprofile`、`-memprofile` 和 `go tool pprof`，把输出写到仓库外。
 
 [浏览器基准](tools/web/perf.mjs)自行启动临时本地服务，每个场景使用新的浏览器上下文。输出每页一行 JSON，记录响应首字节、首次内容绘制、运行时就绪、长任务、资源体积、DOM 规模及垃圾回收后的堆占用。纯静态页以 DOMContentLoaded 计时。耗时和帧间隔用于同机对比，断言检查交互结果、额外请求、重复渲染和生命周期。连续执行 100 轮弹窗和 Region 操作时，在第 50 和第 100 轮等待波纹结束后再比较节点与监听器数量。
+
+`pickers-1`、`pickers-10`、`pickers-100` 比较同一页面中不同实例数量下的首次和再次打开耗时。`transfer-10`、`transfer-100`、`transfer-1000` 比较同一组件的数据量变化。[组件目录基准](tools/web/perf-components.mjs)从总览读取路由，分别记录就绪、最长任务和离页清理时间。指定 `ANTGO_PERF_URL` 可复用已启动的文档服务。
 
 ### 浏览器检查
 

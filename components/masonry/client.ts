@@ -7,6 +7,7 @@ import {
   type ComponentContext,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
@@ -54,8 +55,8 @@ function read(root: HTMLElement) {
   if (new Set(keys.map(String)).size !== keys.length) throw Error("masonry: duplicate motion key");
   return { c, bank, sources, keys, records: c.items.map(recordOf), prefix: componentPrefix(root) };
 }
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  readDeclaration(root, context, read);
 };
 export function project(
   root: HTMLElement,
@@ -74,7 +75,7 @@ type Row = {
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, bank, sources, keys, records, prefix } = read(root);
+    const { c, bank, sources, keys, records, prefix } = readDeclaration(root, context, read);
     let shown = false,
       ready = false,
       busy = false,

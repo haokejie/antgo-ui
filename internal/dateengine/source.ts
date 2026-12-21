@@ -137,6 +137,19 @@ function readUsable(value: unknown): DateValue {
   return v;
 }
 
+// Several projections of a single picker use the same clock and locale.
+// Reuse only the private Dayjs factory and its installed plugins. Dates,
+// validation and zone caches remain local to each engine.
+let lastAdapter:
+  | { epoch: number; locale: string; native: ReturnType<typeof createNative> }
+  | undefined;
+function adapter(nowEpoch: number, locale: string) {
+  if (lastAdapter?.epoch === nowEpoch && lastAdapter.locale === locale) return lastAdapter.native;
+  const native = createNative(nowEpoch, locale);
+  lastAdapter = { epoch: nowEpoch, locale, native };
+  return native;
+}
+
 // UTC here defines a private civil calendar carrier. Its epoch is never emitted
 // as a business instant for date-only/local-datetime values.
 export function createDateEngine(
@@ -165,7 +178,7 @@ export function createDateEngine(
   const now = usable(environment.now);
   if (!now.civil) fail("now must be a valid civil snapshot");
   const locale = text(environment.locale);
-  const native = createNative(epoch(fullCivil(now.civil), 0), locale);
+  const native = adapter(epoch(fullCivil(now.civil), 0), locale);
   const config = native.config;
 
   function fields(value: Day): DateCivil {

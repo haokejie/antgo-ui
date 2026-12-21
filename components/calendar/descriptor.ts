@@ -38,6 +38,6 @@ export function read(root: HTMLElement) {
   validateClock(c.clock);
   if (c.disabledDate) validateExpression(c.disabledDate, false);
   header(input(c));
-  stylePlan(root.id, c);
-  return { c, prefix, sources };
+  const styles = stylePlan(root.id, c);
+  return { styles, c, prefix, sources };
 }

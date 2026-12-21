@@ -165,6 +165,8 @@ function semanticRules(
         numbers.some((name) => !Object.hasOwn(style.properties, name) || !style.properties[name])
       )
         throw Error("semantic: invalid numeric style source");
+      // Empty semantic parts still participate in validation, but have no CSSOM work.
+      if (!names.length && !overrides?.get(state.key)?.has(style.part)) continue;
       let selector: string;
       if (namespace === "menu") {
         const suffix = options.partSuffix?.[style.part] ?? "";
@@ -232,13 +234,18 @@ export function semanticCSS(
 // where distinct internal numbers stringify to the same CSS text.
 class PreparedSemanticStyle {
   readonly css: string;
-  private readonly signature: string;
+  private cachedSignature?: string;
+  // A server render only consumes the CSS. The ordered signature is needed
+  // when a browser first writes or compares a live stylesheet.
+  private get signature(): string {
+    this.cachedSignature ??= JSON.stringify(this.rules);
+    return this.cachedSignature;
+  }
   constructor(
     private readonly owner: string,
     private readonly rules: SemanticRule[],
   ) {
     this.css = semanticText(rules);
-    this.signature = JSON.stringify(rules);
   }
   mount(root: HTMLElement): () => void {
     if (root.id !== this.owner) throw Error("semantic: plan owner mismatch");
@@ -329,7 +336,7 @@ export function prepareSemanticStyle(
 ) {
   return new PreparedSemanticStyle(owner, [
     ...semanticRules(owner, states, parts, options, overrides),
-    ...additionalRules,
+    ...additionalRules.filter((rule) => rule.declarations.length || rule.order?.length),
   ]);
 }
 // Recreated from the validated descriptor on every mount, including rollback.

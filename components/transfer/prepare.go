@@ -60,7 +60,8 @@ func cloneProps[K any](p Props[K]) (Props[K], error) {
 	return p, nil
 }
 func sourceRecords[K any](ctx context.Context, p Props[K]) ([]map[string]any, []Item, []content.Node, error) {
-	metadata := []map[string]any{}
+	metadata := make([]map[string]any, 0, len(p.DataSource))
+	records := make([]map[string]any, 0, len(p.DataSource))
 	items := slices.Clone(p.DataSource)
 	labels := []content.Node{}
 	seen := map[string]bool{}
@@ -160,9 +161,9 @@ func sourceRecords[K any](ctx context.Context, p Props[K]) ([]map[string]any, []
 		if result.Value.IsNull() {
 			return nil, nil, nil, fmt.Errorf("transfer: render value cannot be null")
 		}
-		var text string
+		row := map[string]any{"item": record}
 		if explicit, ok := result.Value.Get(); ok {
-			text = explicit
+			row["text"] = explicit
 		} else {
 			var scalar any
 			switch result.Label.Kind() {
@@ -173,17 +174,28 @@ func sourceRecords[K any](ctx context.Context, p Props[K]) ([]map[string]any, []
 			case "view", "ref":
 				scalar = map[string]any{"element": true}
 			}
-			if err = run(ctx, "text", map[string]any{"result": scalar, "item": record}, &text); err != nil {
-				return nil, nil, nil, err
-			}
+			row["result"] = scalar
 		}
-		var recordWire protocol.ComputedValue
-		if err = run(ctx, "encode", record, &recordWire); err != nil {
-			return nil, nil, nil, err
-		}
-		metadata = append(metadata, map[string]any{"key": kw, "record": recordWire, "renderedText": text, "disabled": item.Disabled, "source": fmt.Sprintf("label-%d", i)})
+		records = append(records, row)
+		metadata = append(metadata, map[string]any{"key": kw, "disabled": item.Disabled, "source": fmt.Sprintf("label-%d", i)})
 		items[i] = item
 		labels = append(labels, result.Label)
+	}
+	if len(records) > 0 {
+		var encoded []struct {
+			Record       protocol.ComputedValue
+			RenderedText string
+		}
+		if err := run(ctx, "encodeRecords", records, &encoded); err != nil {
+			return nil, nil, nil, err
+		}
+		if len(encoded) != len(metadata) {
+			return nil, nil, nil, fmt.Errorf("transfer: encoded record count mismatch")
+		}
+		for i, v := range encoded {
+			metadata[i]["record"] = v.Record
+			metadata[i]["renderedText"] = v.RenderedText
+		}
 	}
 	return metadata, items, labels, nil
 }

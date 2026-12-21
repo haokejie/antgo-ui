@@ -1299,3 +1299,25 @@ for (const [slug, query, holder, row, trigger] of [
     await healthy();
   });
 }
+
+test("DatePicker gallery includes offscreen controls before scrolling", async ({ page }) => {
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  const healthy = await openComponent(page, "/components/date-picker");
+  const input = page.locator("#date-picker-demo-suffix input").first();
+  await expect(input).toBeAttached();
+  const first = page.locator("#date-picker-demo-basic input").first();
+  await first.fill("2025-12-30");
+  await first.press("Enter");
+  await expect(first).toHaveValue("2025-12-30");
+  await input.scrollIntoViewIfNeeded();
+  await input.click();
+  await expect(page.locator("[data-antgo-datepicker-popup]:visible")).toHaveCount(1);
+  await input.press("Escape");
+  await first.scrollIntoViewIfNeeded();
+  await expect(first).toHaveValue("2025-12-30");
+  expect(posts).toEqual([]);
+  await healthy();
+});

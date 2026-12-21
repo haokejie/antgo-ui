@@ -46,7 +46,34 @@ export type PreparedChange = { commit: () => void; rollback: () => void };
 export type PreparedTreeChange = PreparedChange & {
   snapshots: ReadonlyMap<ParentNode, Map<string, InstanceSnapshot>>;
 };
+type Declaration = {
+  read: (root: HTMLElement) => unknown;
+  props: string | undefined;
+  source: Element | null;
+  value: unknown;
+};
+// Opt in only for readers of stable declaration data. A Region preview and a
+// later commit must never share a cache, even if they refer to the same root.
+export function readDeclaration<T>(
+  root: HTMLElement,
+  context: ComponentContext,
+  read: (root: HTMLElement) => T,
+): T {
+  const cache = context.declarations;
+  if (!cache) return read(root);
+  const entry = cache.get(root);
+  if (
+    entry?.read === read &&
+    entry.props === root.dataset.antgoProps &&
+    entry.source === root.nextElementSibling
+  )
+    return entry.value as T;
+  const value = read(root);
+  cache.set(root, { read, props: root.dataset.antgoProps, source: root.nextElementSibling, value });
+  return value;
+}
 export type ComponentContext = {
+  declarations?: Map<HTMLElement, Declaration> | undefined;
   parentOf?: (node: Node) => ParentNode | null;
   models: Models;
   events: Events;
@@ -148,6 +175,10 @@ export class Runtime {
   private readonly inputDeclarations = new WeakMap<HTMLElement, Element>();
   private readonly modules = new Map<string, ClientModule>();
   private readonly tokenConsumers: TokenConsumers;
+  private closing = false;
+  get disposed() {
+    return this.closing;
+  }
   private snapshotMode: "native" | undefined;
   private retired = new Map<string, Pick<InstanceSnapshot, "type" | "data">>();
   constructor(
@@ -216,6 +247,7 @@ export class Runtime {
     models = this.context.models,
     themes: ThemeGraph = this.context.themes.graph,
     parent?: ParentNode,
+    declarations?: Map<HTMLElement, Declaration>,
   ): void {
     this.context.themes.validate(tree, themes);
     this.tokenConsumers.validate(tree, themes);
@@ -227,7 +259,7 @@ export class Runtime {
       const identity = this.identity(root);
       if (identities.has(identity)) throw new Error("antgo: duplicate component identity");
       identities.add(identity);
-      const context: ComponentContext = { ...this.context, models };
+      const context: ComponentContext = { ...this.context, models, declarations };
       if (parent)
         context.parentOf = (node) => (node.parentNode === tree ? parent : logicalParent(node));
       module.validate(root, context);
@@ -246,18 +278,21 @@ export class Runtime {
     const original = models.snapshot();
     const preview = models.preview([]);
     const transition = this.prepareChange({ removed: [], added: [tree] }, preview);
-    this.validate(tree, preview);
+    const declarations = new Map<HTMLElement, Declaration>();
+    this.validate(tree, preview, this.context.themes.graph, undefined, declarations);
     const restoreNative = this.checkpointNative();
     const batch = models.batch({ mount: owned });
     const publication = this.context.events.publication();
     try {
       transition.commit();
       models.restore(preview.snapshot());
-      const autoFocus = this.mountPrepared(tree, retained);
+      const autoFocus = this.mountPrepared(tree, retained, declarations);
+      declarations.clear();
       if (needsRefresh(tree, owned, original, preview)) models.refresh();
       this.context.events.autoFocus(autoFocus);
       batch.commit();
     } catch (error) {
+      declarations.clear();
       const errors: unknown[] = [error];
       const attempt = (action: () => void) => {
         try {
@@ -279,7 +314,11 @@ export class Runtime {
     }
     publication.commit();
   }
-  mountPrepared(tree: ParentNode, retained?: ReadonlySet<HTMLElement>): HTMLElement[] {
+  mountPrepared(
+    tree: ParentNode,
+    retained?: ReadonlySet<HTMLElement>,
+    declarations?: Map<HTMLElement, Declaration>,
+  ): HTMLElement[] {
     const mounted: HTMLElement[] = [];
     const consumed: Node[] = [];
     const completions: { root: HTMLElement; complete: () => void }[] = [];
@@ -299,9 +338,8 @@ export class Runtime {
         const module = this.modules.get(root.dataset.antgoComponent ?? "");
         if (!module) throw new Error("antgo: module not prepared");
         const declaration = this.inputDeclarations.get(root) ?? nativeInputDeclaration(root);
-        const instance = this.context.models.mountingOwner(root, () =>
-          module.mount(root, this.context),
-        );
+        const context = declarations?.has(root) ? { ...this.context, declarations } : this.context;
+        const instance = this.context.models.mountingOwner(root, () => module.mount(root, context));
         this.instances.set(root, instance);
         if (declaration) this.inputDeclarations.set(root, declaration);
         mounted.push(root);
@@ -468,6 +506,7 @@ export class Runtime {
   // Native form state can differ from a component's logical value. Capture it
   // once at the transaction boundary and restore only after all model observers.
   checkpointNative(owners?: ReadonlySet<HTMLElement>): () => void {
+    if (this.closing) return () => {};
     const saved = this.nativeSnapshots(owners);
     return () => {
       const errors: unknown[] = [];
@@ -658,13 +697,35 @@ export class Runtime {
       },
     };
   }
+  // A discarded document has no future rollback target. Drain all instances,
+  // including detached portals, exactly once even during recursive cleanup.
+  disposeDocument(tree: Document): void {
+    if (this.closing) return;
+    this.closing = true;
+    const errors: unknown[] = [];
+    const attempt = (fn: () => void) => {
+      try {
+        fn();
+      } catch (error) {
+        errors.push(error);
+      }
+    };
+    attempt(() => this.context.events.dispose());
+    attempt(() => this.tokenConsumers.remove(tree));
+    const instances = [...this.instances.values()];
+    this.instances.clear();
+    for (const instance of instances) attempt(() => instance.destroy());
+    if (errors.length) throw new AggregateError(errors, "antgo: document cleanup failed");
+  }
   destroy(tree: ParentNode, retained?: ReadonlySet<HTMLElement>, owned = false): void {
+    if (this.closing) return;
     const models = this.context.models;
     const original = models.snapshot();
     const styleOrder = this.context.themes.styleOrder();
-    const snapshots = this.capture(tree);
     const preview = models.preview([]);
     const transition = this.prepareChange({ removed: [tree], added: [] }, preview);
+    const snapshots = transition.snapshots.get(tree);
+    if (!snapshots) throw Error("antgo: missing removal checkpoint");
     const restoreNative = this.checkpointNative();
     const focus = captureFocus();
     const batch = models.batch();

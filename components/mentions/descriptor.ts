@@ -33,6 +33,6 @@ export function read(root: HTMLElement) {
   };
   inspect(source.content);
   records(c);
-  stylePlan(root.id, c);
-  return { c, prefix, input, source, wrapper, counter };
+  const styles = stylePlan(root.id, c);
+  return { styles, c, prefix, input, source, wrapper, counter };
 }

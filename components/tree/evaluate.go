@@ -7,6 +7,7 @@ import (
 	"github.com/dop251/goja"
 	"github.com/haokejie/antgo-ui/internal/jsjson"
 	"github.com/haokejie/antgo-ui/internal/protocol"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 )
@@ -114,23 +115,8 @@ func encodeData(ctx context.Context, input []json.RawMessage) ([]protocol.Comput
 	return out, err
 }
 
-// The bundled module exposes its methods through JavaScript getters.
-// Invoke them through a callable so a concurrent interrupt returns an error
-// instead of escaping Object.Get as a panic.
 func treeMethod(vm *goja.Runtime, method string) (goja.Callable, error) {
-	get, ok := goja.AssertFunction(vm.Get("Reflect").ToObject(vm).Get("get"))
-	if !ok {
-		return nil, fmt.Errorf("tree: missing Reflect.get")
-	}
-	value, err := get(goja.Undefined(), vm.Get("AntgoTree"), vm.ToValue(method))
-	if err != nil {
-		return nil, fmt.Errorf("tree: resolve SSR %s: %w", method, err)
-	}
-	call, ok := goja.AssertFunction(value)
-	if !ok {
-		return nil, fmt.Errorf("tree: missing SSR %s", method)
-	}
-	return call, nil
+	return ssreval.Method(vm, "tree", vm.Get("AntgoTree"), method)
 }
 
 func run(ctx context.Context, method string, raw json.RawMessage) (json.RawMessage, error) {

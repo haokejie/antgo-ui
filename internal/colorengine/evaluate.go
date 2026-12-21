@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/haokejie/antgo-ui/internal/jsjson"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 
@@ -47,9 +48,9 @@ func Call(ctx context.Context, name string, input, output any) error {
 	if entry == nil || goja.IsUndefined(entry) || goja.IsNull(entry) {
 		return fmt.Errorf("color: generated engine entry missing")
 	}
-	call, ok := goja.AssertFunction(entry.ToObject(vm).Get(name))
-	if !ok {
-		return fmt.Errorf("color: unknown engine method %q", name)
+	call, err := ssreval.Method(vm, "color", entry, name)
+	if err != nil {
+		return err
 	}
 	result, err := call(goja.Undefined(), data)
 	if err != nil {

@@ -135,6 +135,7 @@ export function paintDatePanel(
     }
     head.replaceChildren(tr);
   } else table.tHead?.remove();
+  const empty = !tbody.rows.length;
   const old = new Map<string, HTMLTableCellElement>();
   for (const row of rows.values()) for (const [key, node] of row.cells) old.set(key, node);
   if (!rows.size)
@@ -193,7 +194,7 @@ export function paintDatePanel(
           inner.textContent = cell.text;
           node.append(inner);
         }
-        added.push(node);
+        if (record) added.push(node);
       } else if (
         !c.cells.some((v) => v.key === key && v.mode === cell.type) &&
         node.firstElementChild &&
@@ -211,9 +212,14 @@ export function paintDatePanel(
     tbody,
     [...nextRows.values()].map((r) => r.node),
   );
-  for (const node of old.values()) retire(node);
+  for (const node of old.values()) {
+    if (c.cells.length) retire(node);
+    else node.remove();
+  }
 
-  for (const node of added) context.mountOwned(node);
+  // All cells of a new body can be committed in a single subtree transaction.
+  if (empty && added.length > 1) context.mountOwned(tbody);
+  else for (const node of added) context.mountOwned(node);
 
   return { rows: nextRows, cells: nextCells };
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 
@@ -39,9 +40,9 @@ func Plan(ctx context.Context, input json.RawMessage) (json.RawMessage, error) {
 	if _, err = vm.RunProgram(code); err != nil {
 		return nil, fmt.Errorf("splitter: initialize layout: %w", err)
 	}
-	call, ok := goja.AssertFunction(vm.Get("AntgoSplitter").ToObject(vm).Get("prepareSSR"))
-	if !ok {
-		return nil, fmt.Errorf("splitter: generated layout entry is missing")
+	call, err := ssreval.Method(vm, "splitter", vm.Get("AntgoSplitter"), "prepareSSR")
+	if err != nil {
+		return nil, err
 	}
 	result, err := call(goja.Undefined(), vm.ToValue(data))
 	if err != nil {

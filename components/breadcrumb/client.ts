@@ -3,6 +3,7 @@ import {
   type ComponentContext,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import {
@@ -50,8 +51,8 @@ function read(root: HTMLElement) {
   });
   return { config, prefix, targets, styles };
 }
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  readDeclaration(root, context, read);
 };
 export function project(
   root: HTMLElement,
@@ -66,7 +67,7 @@ export function project(
 }
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { config, prefix, targets, styles } = read(root);
+    const { config, prefix, targets, styles } = readDeclaration(root, context, read);
     owner.cleanup(styles.mount(root));
     context.events.devWarning(root, config.warnings);
     mountDOMEvents(root, config.events, context, owner.signal);

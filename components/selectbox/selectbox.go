@@ -19,6 +19,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"github.com/haokejie/antgo-ui/internal/render"
 	"github.com/haokejie/antgo-ui/internal/schema/selectstyles"
+	"github.com/haokejie/antgo-ui/internal/selecteval"
 	"github.com/haokejie/antgo-ui/internal/selectfamily"
 	"github.com/haokejie/antgo-ui/internal/semanticstyles"
 	"github.com/haokejie/antgo-ui/internal/variantcontext"
@@ -262,7 +263,7 @@ func Styles() templ.Component {
 func New[T any](props Props[T]) templ.Component {
 	props = cloneSelectProps(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		ctx, family := selectfamily.Consume(ctx)
+		ctx, family := selectfamily.Consume(selecteval.Begin(ctx))
 		if err := selectfamily.Validate(family); err != nil {
 			return err
 		}

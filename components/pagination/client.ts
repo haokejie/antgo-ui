@@ -1076,9 +1076,10 @@ export const mount: Mount = (root, context) =>
       afterMount: (tree) => {
         // Other owners can mount virtual rows without changing this pager.
         if (!tree.contains(root) && !(ul && (tree.contains(ul) || ul.contains(tree)))) return;
-        // A public destroy removes the live list, but preserves its source template.
+        // The enclosing mount already owns rollback, including children of
+        // the pager recreated from its template after a public destroy.
         if (!ul) paint(false);
-        if (readPaginationParent(root)) update();
+        else if (readPaginationParent(root)) paint();
         parent?.sync();
       },
     };

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/dop251/goja"
 	"github.com/haokejie/antgo-ui/internal/jsjson"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 )
@@ -50,9 +51,9 @@ func evaluate(ctx context.Context, input any) (numberView, error) {
 	if err != nil {
 		return numberView{}, err
 	}
-	call, ok := goja.AssertFunction(vm.Get("AntgoInputNumber").ToObject(vm).Get("prepareSSR"))
-	if !ok {
-		return numberView{}, fmt.Errorf("inputnumber: missing SSR entry")
+	call, err := ssreval.Method(vm, "inputnumber", vm.Get("AntgoInputNumber"), "prepareSSR")
+	if err != nil {
+		return numberView{}, err
 	}
 	result, err := call(goja.Undefined(), data)
 	if err != nil {

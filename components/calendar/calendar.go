@@ -101,6 +101,7 @@ func Styles() templ.Component {
 func New(props Props) templ.Component {
 	frozen := clone(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		ctx = evaluation.Begin(ctx)
 		ctx = templ.ClearChildren(ctx)
 		p := clone(frozen)
 		if p.Fullscreen.IsNull() {

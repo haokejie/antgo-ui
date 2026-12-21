@@ -10,6 +10,7 @@
     "format": "biome check --write ../../internal/browser ../../components ../../tests/browser *.json *.mjs ../../biome.json",
     "test": "playwright test",
     "perf": "node perf.mjs",
+    "perf:components": "node perf-components.mjs",
     "qa:component": "node qa.mjs component",
     "qa:quick": "node qa-quick.mjs",
     "qa:shared": "node qa.mjs shared",

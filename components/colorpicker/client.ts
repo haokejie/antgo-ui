@@ -7,6 +7,7 @@ import {
   type ComponentContext,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { computedValue } from "../../internal/browser/shared/computed";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
@@ -36,7 +37,7 @@ import { encodeColor, gradientAt } from "../../internal/colorengine/native_gen.m
 import rules from "../../internal/schema/colorpickerstyles/rules.json";
 import links from "../../internal/schema/sharedlinkstyles/rules.json";
 import { read } from "./descriptor";
-import { colorLocale, geometryStyle, preparedSpec, semantics, spec, stylePlan } from "./logic";
+import { colorLocale, geometryStyle, preparedSpec, semantics, spec } from "./logic";
 import {
   type Action,
   type Effect,
@@ -52,8 +53,8 @@ import {
 import { paintView } from "./view";
 
 const json = (value: unknown): JSONValue => structuredClone(value) as JSONValue;
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  readDeclaration(root, context, read);
 };
 export function project(
   root: HTMLElement,
@@ -109,10 +110,10 @@ export function project(
 type Child = { sync: () => void; dispose: () => void };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, prefix, source, trigger, sources } = read(root),
+    const { styles, c, prefix, source, trigger, sources } = readDeclaration(root, context, read),
       id = c.triggerId;
     if (c.warnings) context.events.devWarning(root, c.warnings);
-    owner.cleanup(ownSemanticStyle(root, stylePlan(root.id, c)));
+    owner.cleanup(ownSemanticStyle(root, styles));
     const theme = () => context.themes.graph.require(root.dataset.antgoTheme ?? "");
     const sp = () => {
       const actual = theme(),

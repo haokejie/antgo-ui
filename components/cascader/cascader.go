@@ -184,6 +184,7 @@ func resolveBinding[T any](ctx context.Context, binding state.Binding[T]) (*prot
 }
 func build[K, T any](frozen props[K, T], multiple, isPanel bool) templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		ctx = evaluation.Begin(ctx)
 		p := clone(frozen)
 		settings, e := config.CurrentConfig(ctx)
 		if e != nil {

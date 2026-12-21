@@ -4,6 +4,7 @@ import {
   type InstanceSnapshot,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { domSnapshot, mountDOMEvents } from "../../internal/browser/shared/dom-events";
 import { latestFrame } from "../../internal/browser/shared/frame";
@@ -50,12 +51,12 @@ import {
 } from "./native_gen.mjs";
 
 type Row = { node: HTMLElement; source: string };
-export const validate = (root: HTMLElement, _context: ComponentContext) => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext) => {
+  readDeclaration(root, context, read);
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, sources, holder, inner } = read(root);
+    const { c, sources, holder, inner } = readDeclaration(root, context, read);
     owner.cleanup(ownSemanticStyle(root, stylePlan(root.id, c)));
     const initial = plan(c),
       geometry = ownMutableStyle(root, "listy", prepare({ id: root.id, config: c }).geometryCSS),

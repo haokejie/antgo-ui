@@ -1,5 +1,4 @@
 import type {
-  ComputedValue,
   JSONValue,
   SemanticState,
   TransferConfig,
@@ -218,11 +217,11 @@ export function prepare(input: { id: string; prefix: string; config: TransferCon
     css: css(input.id, input.prefix, c),
   };
 }
-export function encode(input: unknown): ComputedValue {
-  return computedValue(input);
-}
-export function text(input: { result: unknown; item: DataRecord }) {
-  return renderedText(input.result, input.item);
+export function encodeRecords(rows: { result?: unknown; item: DataRecord; text?: string }[]) {
+  return rows.map(({ item, text, result }) => ({
+    record: computedValue(item),
+    renderedText: text ?? renderedText(result, item),
+  }));
 }
 export function decodeKeys(input: { codec: TransferConfig["keysCodec"]; raw: JSONValue }) {
   return computedValue(keys(logicalValue(input.codec, input.raw)));

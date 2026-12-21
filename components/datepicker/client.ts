@@ -15,6 +15,7 @@ import {
   type ComponentContext,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { registerButtonParent } from "../../internal/browser/shared/button-parent";
 import { computedValue } from "../../internal/browser/shared/computed";
@@ -68,7 +69,6 @@ import {
   semantic,
   signature,
   spec,
-  stylePlan,
   tagCount,
   tagKeys,
   tagLayout,
@@ -107,11 +107,13 @@ const day = (value: DateValue) =>
 const initialGeometry = "/* DatePicker popup geometry */";
 type Row = { node: HTMLTableRowElement; cells: Map<string, HTMLTableCellElement> };
 export const identity = (root: HTMLElement) => {
-  const r = read(root);
-  return r.c.multiple || r.c.range ? root.id : r.input.id;
+  const input = root.querySelector<HTMLInputElement>(
+    ':scope > [data-antgo-part="datepicker-input-holder"] > input[data-antgo-part="datepicker-input"]',
+  );
+  return input ? input.id : root.id;
 };
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  readDeclaration(root, context, read);
 };
 // Renderer replaces only its own picker, while the named Item remains mounted.
 // Project its declared value owner before Form reconciles that replacement.
@@ -154,12 +156,19 @@ export function project(
   root.dataset.antgoFieldControl = field.control;
   root.dataset.antgoProps = JSON.stringify(c);
 }
-export const mount: Mount = (root, context) =>
-  read(root).c.range ? mountRange(root, context) : mountSingle(root, context);
-const mountSingle: Mount = (root, context) =>
+export const mount: Mount = (root, context) => {
+  const data = readDeclaration(root, context, read);
+  if (data.range) return mountRange(root, context, data);
+  return mountSingle(root, context, data);
+};
+const mountSingle = (
+  root: HTMLElement,
+  context: ComponentContext,
+  data: Extract<ReturnType<typeof read>, { range: false }>,
+) =>
   lifecycle((owner) => {
-    const { c, prefix, input, sources } = read(root),
-      sheet = stylePlan(root.id, c).own(root),
+    const { styles, c, prefix, input, sources } = data,
+      sheet = styles.own(root),
       geometry = ownMutableStyle(root, "datepicker", initialGeometry);
     owner.cleanup(sheet.dispose);
     owner.cleanup(geometry.dispose);
@@ -174,7 +183,7 @@ const mountSingle: Mount = (root, context) =>
         "datepicker",
       ),
     );
-    let state = initial(spec(c)),
+    let state = data.preparedState,
       busy = false,
       restoring = false,
       disposed = false,
@@ -191,7 +200,7 @@ const mountSingle: Mount = (root, context) =>
       lastPanel: Panel | undefined,
       rows = new Map<string, Row>(),
       cells = new Map<HTMLElement, PanelSelection>();
-    const preparedValues = c.multiple ? renderValues(state, spec(c)) : c.value;
+    const preparedValues = c.multiple ? renderValues(state, data.preparedSpec) : c.value;
     const retired = new Set<HTMLElement>(),
       openFrames = new Map<string, number>(),
       postPaint: Action[] = [];

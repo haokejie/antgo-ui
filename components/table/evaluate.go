@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/dop251/goja"
 	"github.com/haokejie/antgo-ui/internal/jsjson"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"maps"
 	"sync"
 	"time"
@@ -61,7 +62,12 @@ func (e *evaluator) call(ctx context.Context, method string, input any, resolve 
 	callCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
 	stop := context.AfterFunc(callCtx, func() { vm.Interrupt(callCtx.Err()) })
-	defer stop()
+	success := false
+	defer func() {
+		if !stop() || !success {
+			e.vm, e.rows = nil, nil
+		}
+	}()
 	if e.vm == nil {
 		if _, err = vm.RunProgram(code); err != nil {
 			return fmt.Errorf("table: initialize SSR: %w", err)
@@ -80,9 +86,9 @@ func (e *evaluator) call(ctx context.Context, method string, input any, resolve 
 			return err
 		}
 	}
-	call, ok := goja.AssertFunction(vm.Get("AntgoTable").ToObject(vm).Get(method))
-	if !ok {
-		return fmt.Errorf("table: missing SSR %s", method)
+	call, err := ssreval.Method(vm, "table", vm.Get("AntgoTable"), method)
+	if err != nil {
+		return err
 	}
 	stringify, ok := goja.AssertFunction(vm.Get("JSON").ToObject(vm).Get("stringify"))
 	if !ok {
@@ -124,5 +130,12 @@ func (e *evaluator) call(ctx context.Context, method string, input any, resolve 
 	if goja.IsUndefined(value) {
 		return fmt.Errorf("table: undefined SSR result")
 	}
-	return json.Unmarshal([]byte(value.String()), out)
+	if err := json.Unmarshal([]byte(value.String()), out); err != nil {
+		return err
+	}
+	if err := callCtx.Err(); err != nil {
+		return err
+	}
+	success = true
+	return nil
 }

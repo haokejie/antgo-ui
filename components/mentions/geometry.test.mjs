@@ -46,7 +46,7 @@ before(async () => {
   assert.match(initializer, /ownMutableStyle\(root, "mentions-popup", initialGeometryCSS\)/);
   const result = await build({
     stdin: {
-      contents: `import {ownMutableStyle,semanticStyleID,quote} from "../../internal/browser/shared/semantic-styles"; import {measureAlign} from "../../internal/browser/floating/measure"; const ${initial}; export const measurement=(root)=>{const ${selector};const ${measurement};return measurementCSS}; export {measureAlign}; export const mount=(root)=>${initializer}; export {initialGeometryCSS,semanticStyleID};`,
+      contents: `import {ownMutableStyle,semanticStyleID,quote} from "../../internal/browser/shared/semantic-styles"; import {measureAlign,clippedMeasurementCSS} from "../../internal/browser/floating/measure"; const ${initial}; export const measurement=(root)=>{const ${selector};const ${measurement};return measurementCSS}; export {measureAlign}; export const mount=(root)=>${initializer}; export {initialGeometryCSS,semanticStyleID};`,
       resolveDir: new URL(".", import.meta.url).pathname,
       loader: "ts",
     },

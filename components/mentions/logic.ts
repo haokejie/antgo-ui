@@ -157,8 +157,8 @@ export function parseMentions(input: {
   return getMentions(input.text, input.config);
 }
 
-export function encode(input: unknown) {
-  return computedValue(input);
+export function encodeOptions(options: unknown[]) {
+  return options.map((option) => computedValue(option));
 }
 
 export function optionKeys(input: { options: MentionsConfig["options"]; id: string }) {

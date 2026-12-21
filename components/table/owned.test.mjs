@@ -196,7 +196,7 @@ test("Table mounted detail hide/show keeps the same Renderer frame while first m
       c: { virtual: false, columns: spec.columns, expandable: spec.expandable },
       // Expandable rows always include mounted detail state in the frame.
       reorderOnly: false,
-      virtualGo: true,
+      hasRowContent: spec.expandable.expandedRowRender,
       viewportVirtual: () => undefined,
       businessFrames: new WeakMap(),
       dataFrames: new WeakMap(),

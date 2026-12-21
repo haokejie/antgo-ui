@@ -393,8 +393,12 @@ export const mount: Mount = (root, context) =>
           snapshots: context.captureTree(node),
           restoreRegions: context.checkpointRegions(node),
         })),
-        focus = captureFocus(),
-        native = c.binding ? context.checkpointNative() : undefined;
+        focus = captureFocus();
+      let native: (() => void) | undefined;
+      if (c.binding) {
+        const standalone = !root.dataset.antgoForm && !readInputNumberParentValue(root);
+        native = context.checkpointNative(standalone ? [c.binding.model] : undefined);
+      }
       busy = true;
       try {
         action();

@@ -494,6 +494,11 @@ export class Events {
     this.channels.get(key)?.abort?.abort();
     this.channels.delete(key);
   }
+  dispose(): void {
+    // Detached owners and in-flight queries may outlive their DOM until cleanup.
+    this.channels.clear();
+    for (const root of new Set([...this.owners.keys(), ...this.timers.keys()])) this.abort(root);
+  }
   destroyTree(tree: ParentNode, retained?: ReadonlySet<HTMLElement>): void {
     for (const owner of new Set([...this.owners.keys(), ...this.timers.keys()]))
       if (!retained?.has(owner) && logicalContains(tree, owner)) this.abort(owner);

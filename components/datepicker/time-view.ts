@@ -139,6 +139,7 @@ export function paintTimeView(view: TimeView, plan: TimePanel | null) {
         .filter((node): node is HTMLElement => node instanceof HTMLElement)
         .map((node) => [node.dataset.antgoDatepickerTimeKey, node]),
     );
+    const empty = !existing.size;
     const units: HTMLElement[] = [],
       added: HTMLElement[] = [];
     for (const unit of column.units) {
@@ -167,13 +168,17 @@ export function paintTimeView(view: TimeView, plan: TimePanel | null) {
           inner.textContent = unit.label;
           node.append(inner);
         }
-        added.push(node);
+        if (record) added.push(node);
       } else if (!record && node.firstElementChild) node.firstElementChild.textContent = unit.label;
       units.push(node);
     }
     order(ul, units);
-    for (const node of existing.values()) retire(node);
-    for (const node of added) context.mountOwned(node);
+    for (const node of existing.values()) {
+      if (c.timeCells?.length) retire(node);
+      else node.remove();
+    }
+    if (empty && added.length > 1) context.mountOwned(ul);
+    else for (const node of added) context.mountOwned(node);
     const props: ScrollProps = {
       locale: language(c),
       units: column.units,

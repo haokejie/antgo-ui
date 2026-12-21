@@ -4,6 +4,7 @@ import {
   type ComponentContext,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { computedValue } from "../../internal/browser/shared/computed";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
@@ -80,9 +81,13 @@ function trackTextareaValue(input: HTMLTextAreaElement) {
 
 const initialGeometryCSS = "/* Mentions popup geometry */";
 
-export const identity = (root: HTMLElement) => read(root).input.id;
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const identity = (root: HTMLElement) => {
+  const input = root.querySelector("textarea");
+  if (!input?.id) throw Error("mentions: invalid textarea identity");
+  return input.id;
+};
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  readDeclaration(root, context, read);
 };
 export const project = (
   root: HTMLElement,
@@ -92,8 +97,12 @@ export const project = (
 ) => projectTextArea(root, previous, preserve);
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, prefix, input, source, wrapper, counter } = read(root),
-      sheet = stylePlan(root.id, c).own(root),
+    const { styles, c, prefix, input, source, wrapper, counter } = readDeclaration(
+        root,
+        context,
+        read,
+      ),
+      sheet = styles.own(root),
       geometry = ownMutableStyle(root, "mentions-popup", initialGeometryCSS),
       sizing: TextAreaSizingConfig = {
         textArea: c.textArea,

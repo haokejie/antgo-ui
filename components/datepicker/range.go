@@ -410,7 +410,7 @@ func rangeBindings(ctx context.Context, p RangeProps) (map[string]*protocol.Bind
 	}
 	return result, nil
 }
-func rangeWire(ctx context.Context, wire map[string]any, p Props, v valueSources, id string, language protocol.LocaleSpec) error {
+func rangeWire(ctx context.Context, wire map[string]any, p Props, v valueSources, id string, defaultPlaceholder [2]string) error {
 	r := p.rangeState
 	rp := r.props
 	for _, name := range []string{"value", "values", "mode", "pickerValue", "defaultPickerValue"} {
@@ -461,20 +461,10 @@ func rangeWire(ctx context.Context, wire map[string]any, p Props, v valueSources
 		}
 		wire["rangeDefaultOpenValues"] = r.defaultOpen
 	}
-	placeholder, ok := rp.Placeholder.Get()
 	if rp.Placeholder.IsNull() {
 		return fmt.Errorf("datepicker: range Placeholder cannot be null")
 	}
-	if !ok {
-		picker, e := resolvedPicker(p)
-		if e != nil {
-			return e
-		}
-		if e = run(ctx, "resolveRangePlaceholder", map[string]any{"locale": language, "picker": picker}, &placeholder); e != nil {
-			return e
-		}
-	}
-	wire["rangePlaceholders"] = placeholder
+	wire["rangePlaceholders"] = rp.Placeholder.Or(defaultPlaceholder)
 	bindings, e := rangeBindings(ctx, rp)
 	if e != nil {
 		return e

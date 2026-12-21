@@ -43,6 +43,6 @@ export function read(root: HTMLElement) {
   const sp = preparedSpec(c);
   if (c.renderState === undefined) initial(sp);
   else readState(c.renderState, sp);
-  stylePlan(root.id, c);
-  return { c, prefix, source, trigger, popup, sources };
+  const styles = stylePlan(root.id, c);
+  return { styles, c, prefix, source, trigger, popup, sources };
 }

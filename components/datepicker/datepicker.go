@@ -44,6 +44,7 @@ func Styles() templ.Component {
 func New(props Props) templ.Component {
 	frozen := clone(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		ctx = evaluation.Begin(ctx)
 		ctx = templ.ClearChildren(ctx)
 		p := clone(frozen)
 		if len(p.Components.Panels) != 0 && p.renderer == nil {
@@ -286,11 +287,20 @@ func New(props Props) templ.Component {
 		if show != nil {
 			resolve["showTime"] = show
 		}
-		var timeConfig struct {
-			FormatList  []string
-			NeedConfirm bool
+		if p.rangeState != nil {
+			if !p.rangeState.props.Placeholder.IsSet() {
+				resolve["placeholder"] = "range"
+			}
+		} else if p.Placeholder == "" {
+			resolve["placeholder"] = "single"
 		}
-		if e = run(ctx, "resolveTime", resolve, &timeConfig); e != nil {
+		var timeConfig struct {
+			Placeholder      string
+			RangePlaceholder [2]string
+			FormatList       []string
+			NeedConfirm      bool
+		}
+		if e = run(ctx, "resolveInputs", resolve, &timeConfig); e != nil {
 			return e
 		}
 		fs = timeConfig.FormatList
@@ -478,7 +488,7 @@ func New(props Props) templ.Component {
 			delete(wire, "showNow")
 		}
 		if p.rangeState != nil {
-			if e = rangeWire(ctx, wire, p, values, id, localeWire); e != nil {
+			if e = rangeWire(ctx, wire, p, values, id, timeConfig.RangePlaceholder); e != nil {
 				return e
 			}
 		}
@@ -492,11 +502,7 @@ func New(props Props) templ.Component {
 			wire["autoComplete"] = "off"
 		}
 		if p.Placeholder == "" && p.rangeState == nil {
-			var placeholder string
-			if e = run(ctx, "resolvePlaceholder", map[string]any{"locale": localeWire, "picker": picker}, &placeholder); e != nil {
-				return e
-			}
-			wire["placeholder"] = placeholder
+			wire["placeholder"] = timeConfig.Placeholder
 		}
 		if offset != nil {
 			wire["valueOffsetSeconds"] = *offset

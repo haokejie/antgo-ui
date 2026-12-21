@@ -3,6 +3,7 @@ import {
   type ComponentContext,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { registerButtonParent } from "../../internal/browser/shared/button-parent";
 import { registerCheckboxParent } from "../../internal/browser/shared/checkbox-parent";
@@ -58,14 +59,14 @@ type Section = {
   pagination?: Parent | undefined;
   dropdown: string;
 };
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  const { c } = read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  const { c } = readDeclaration(root, context, read);
   validateDOMEvents(c.events);
   if (c.filter) validateExpression(c.filter, false);
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, sources, prefix } = read(root),
+    const { c, sources, prefix } = readDeclaration(root, context, read),
       state = initial(c),
       sections = new Map<Side, Section>(),
       buttons: ((() => void) & { sync: () => void })[] = [];

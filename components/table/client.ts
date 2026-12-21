@@ -11,6 +11,7 @@ import {
   type InstanceSnapshot,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { registerCheckboxParent } from "../../internal/browser/shared/checkbox-parent";
 import { computedValue } from "../../internal/browser/shared/computed";
@@ -106,12 +107,12 @@ const hashKey = (key: Key) =>
   sha256(new TextEncoder().encode(`${typeof key}\0${String(key)}`)).slice(0, 16);
 
 export { project } from "./cell-update";
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  readDeclaration(root, context, read);
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, prefix, sources } = read(root),
+    const { c, prefix, sources } = readDeclaration(root, context, read),
       sheet = stylePlan(root.id, c).own(root);
     owner.cleanup(sheet.dispose);
     const responsive = c.columns.some((column) => column.responsive !== undefined);

@@ -10,7 +10,7 @@ import type {
   JSONValue,
   ValueBinding,
 } from "../../internal/browser/generated/protocol";
-import { lifecycle, type Mount } from "../../internal/browser/runtime/lifecycle";
+import { type ComponentContext, lifecycle } from "../../internal/browser/runtime/lifecycle";
 import { registerButtonParent } from "../../internal/browser/shared/button-parent";
 import { computedValue } from "../../internal/browser/shared/computed";
 import { createPopupMotion } from "../../internal/browser/shared/css-motion";
@@ -40,7 +40,7 @@ import rules from "../../internal/schema/datepickerstyles/rules.json";
 import links from "../../internal/schema/sharedlinkstyles/rules.json";
 import { syncAppearance } from "./appearance";
 import { registerDatePicker } from "./control";
-import { read } from "./descriptor";
+import type { read } from "./descriptor";
 import {
   eventValue,
   modelValue,
@@ -49,7 +49,6 @@ import {
   rootClasses,
   semantic,
   signature,
-  stylePlan,
 } from "./logic";
 import { bindMaskInput } from "./mask-input";
 import {
@@ -93,13 +92,17 @@ function order(parent: Node, nodes: readonly Node[]) {
     if (parent.childNodes[i] !== node) parent.insertBefore(node, parent.childNodes[i] ?? null);
   });
 }
-export const mountRange: Mount = (root, context) =>
+export const mountRange = (
+  root: HTMLElement,
+  context: ComponentContext,
+  data: Extract<ReturnType<typeof read>, { range: true }>,
+) =>
   lifecycle((owner) => {
-    const { c, prefix, sources } = read(root),
+    const { styles, c, prefix, sources, preparedSpec, preparedState } = data,
       inputs = [
         ...root.querySelectorAll<HTMLInputElement>("input[data-antgo-datepicker-range-input]"),
       ] as [HTMLInputElement, HTMLInputElement],
-      sheet = stylePlan(root.id, c).own(root),
+      sheet = styles.own(root),
       selector = `[data-antgo-datepicker-popup="${quote(root.id)}"]`.repeat(2),
       measurement = clippedMeasurementCSS(selector),
       geometry = ownMutableStyle(root, "datepicker", "/* RangePicker geometry */"),
@@ -108,7 +111,7 @@ export const mountRange: Mount = (root, context) =>
     owner.cleanup(geometry.dispose);
     owner.cleanup(position.dispose);
     owner.cleanup(registerInputControl(root, inputs[0]));
-    let state = initialRange(rangeSpec(c)),
+    let state = preparedState,
       busy = false,
       disposed = false,
       restoring = false,
@@ -134,8 +137,6 @@ export const mountRange: Mount = (root, context) =>
       rows = new Map<number, PanelRows>(),
       cells = new Map<HTMLElement, { cell: PanelSelection; side: RangeSide }>(),
       timeColumns: TimeColumns = new Map();
-    const preparedSpec = rangeSpec(c),
-      preparedState = initialRange(preparedSpec);
     for (const i of [0, 1] as const)
       owner.cleanup(
         ownNativeInputValue(
@@ -761,9 +762,8 @@ export const mountRange: Mount = (root, context) =>
       popup.className = popupClasses();
       activePosition();
     }
-    function activePosition() {
-      const ui = rangePresentation(state, specification()),
-        holder = inputs[ui.activeIndex].parentElement;
+    function activePosition(index = rangePresentation(state, specification()).activeIndex) {
+      const holder = inputs[index].parentElement;
       if (!holder) return;
       const bar = rangeActiveBar(holder.getBoundingClientRect(), root.getBoundingClientRect());
       if (!bar.activeInfo || bar.style.left === undefined)
@@ -886,7 +886,7 @@ export const mountRange: Mount = (root, context) =>
         }
         motion.afterPaint();
       }
-      activePosition();
+      activePosition(ui.activeIndex);
     }
     function snapshot(): JSONValue {
       const field = pickerFieldSnapshot(root, c);

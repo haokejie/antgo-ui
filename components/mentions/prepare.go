@@ -112,8 +112,8 @@ func expression(value any) (*protocol.Expression, bool, error) {
 	return &wire, true, err
 }
 func optionRecords(ctx context.Context, p Props) ([]map[string]any, error) {
-	out := []map[string]any{}
-	for i, item := range p.Options {
+	records := make([]map[string]any, 0, len(p.Options))
+	for _, item := range p.Options {
 		record := map[string]any{}
 		if item.Data != nil {
 			raw, e := json.Marshal(item.Data)
@@ -181,11 +181,21 @@ func optionRecords(ctx context.Context, p Props) ([]map[string]any, error) {
 				}
 			}
 		}
-		var wire protocol.ComputedValue
-		if err := run(ctx, "encode", record, &wire); err != nil {
-			return nil, err
-		}
-		out = append(out, map[string]any{"record": wire, "source": fmt.Sprintf("option-%d", i)})
+		records = append(records, record)
+	}
+	out := make([]map[string]any, len(records))
+	if len(records) == 0 {
+		return out, nil
+	}
+	var encoded []protocol.ComputedValue
+	if err := run(ctx, "encodeOptions", records, &encoded); err != nil {
+		return nil, err
+	}
+	if len(encoded) != len(records) {
+		return nil, fmt.Errorf("mentions: encoded option count mismatch")
+	}
+	for i, v := range encoded {
+		out[i] = map[string]any{"record": v, "source": fmt.Sprintf("option-%d", i)}
 	}
 	return out, nil
 }

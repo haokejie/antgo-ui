@@ -7,6 +7,7 @@ import (
 	"github.com/dop251/goja"
 	"github.com/haokejie/antgo-ui/internal/jsjson"
 	"github.com/haokejie/antgo-ui/internal/protocol"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 )
@@ -49,9 +50,9 @@ func evaluate(ctx context.Context, input any) (listPlan, error) {
 	if err != nil {
 		return out, err
 	}
-	call, ok := goja.AssertFunction(vm.Get("AntgoList").ToObject(vm).Get("prepareSSR"))
-	if !ok {
-		return out, fmt.Errorf("list: missing SSR entry")
+	call, err := ssreval.Method(vm, "list", vm.Get("AntgoList"), "prepareSSR")
+	if err != nil {
+		return out, err
 	}
 	result, err := call(goja.Undefined(), data)
 	if err != nil {

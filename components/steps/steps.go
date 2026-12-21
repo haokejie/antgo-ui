@@ -217,13 +217,14 @@ func New(props Props, _ ...templ.Component) templ.Component {
 			itemCountBinding = &count
 			activeInput.Items = planInput.Items[:int(n)]
 		}
-		plan, err := stepseval.Plan(ctx, activeInput)
+		evalCtx := stepseval.Begin(ctx)
+		plan, err := stepseval.Plan(evalCtx, activeInput)
 		if err != nil {
 			return err
 		}
 		xsInput := activeInput
 		xsInput.Xs = true
-		xsPlan, err := stepseval.Plan(ctx, xsInput)
+		xsPlan, err := stepseval.Plan(evalCtx, xsInput)
 		if err != nil {
 			return err
 		}

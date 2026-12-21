@@ -24,6 +24,7 @@ function mountKnown(
   retained?: ReadonlySet<HTMLElement>,
   owned = false,
 ): void {
+  if (runtime.disposed) return;
   const undo = manager.checkpoint(tree);
   try {
     manager.register(tree);
@@ -40,6 +41,7 @@ function destroyKnown(
   retained?: ReadonlySet<HTMLElement>,
   owned = false,
 ): void {
+  if (runtime.disposed) return;
   const undo = manager.checkpoint(tree);
   try {
     manager.invalidate(tree);
@@ -175,6 +177,7 @@ export async function boot(
       destroyOwned: (tree) => destroyKnown(runtime, manager, tree, undefined, true),
       replaceOwnedInputs: (tree, content) => replaceOwnedInputs(runtime, manager, tree, content),
       releaseContent: (owner) => {
+        if (runtime.disposed) return;
         const previous = themes.graph;
         const roots = [...previous.records.values()]
           .filter((record) => record.definition.owner === owner)
@@ -232,7 +235,7 @@ export async function boot(
     if (!event.persisted) {
       observer.disconnect();
       disconnectBindings();
-      runtime.destroy(document);
+      runtime.disposeDocument(document);
     }
   });
   document.documentElement.dataset.antgoReady = "true";

@@ -60,6 +60,7 @@ func makeComponent(kind string, raw BlockProps, level option.Value[float64], lin
 	frozen := cloneBlock(raw)
 	children = slices.Clone(children)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		ctx = evaluation.Begin(ctx)
 		p := cloneBlock(frozen)
 		ctx, actual := render.Children(ctx, children)
 		var err error

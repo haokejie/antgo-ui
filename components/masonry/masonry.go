@@ -28,6 +28,7 @@ type view struct {
 func New[T any](props Props[T], _ ...templ.Component) templ.Component {
 	frozen := cloneProps(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		ctx = evaluation.Begin(ctx)
 		p := cloneProps(frozen)
 		ctx = templ.ClearChildren(ctx)
 		if err := render.Attributes(p.Attrs, "id", "class", "style"); err != nil {

@@ -81,8 +81,29 @@ export function read(root: HTMLElement) {
   validateClock(c.clock);
   if (c.disabledDate) validateExpression(c.disabledDate, false);
   if (!c.formats.length || c.formats.some((f) => !f)) throw Error("datepicker: empty format");
-  if (c.range) initialRange(rangeSpec(c));
-  else initial(spec(c));
-  stylePlan(root.id, c);
-  return { c, prefix, input, sources };
+  const styles = stylePlan(root.id, c);
+  if (c.range) {
+    const preparedSpec = rangeSpec(c);
+    return {
+      range: true as const,
+      styles,
+      c,
+      prefix,
+      input,
+      sources,
+      preparedSpec,
+      preparedState: initialRange(preparedSpec),
+    };
+  }
+  const preparedSpec = spec(c);
+  return {
+    range: false as const,
+    styles,
+    c,
+    prefix,
+    input,
+    sources,
+    preparedSpec,
+    preparedState: initial(preparedSpec),
+  };
 }

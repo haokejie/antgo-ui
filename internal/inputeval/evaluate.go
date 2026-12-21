@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 
@@ -72,9 +73,9 @@ func run(ctx context.Context, method string, input any) (goja.Value, *goja.Runti
 	if _, err = vm.RunProgram(code); err != nil {
 		return nil, nil, fmt.Errorf("input: initialize evaluator: %w", err)
 	}
-	call, ok := goja.AssertFunction(vm.Get("AntgoCount").ToObject(vm).Get(method))
-	if !ok {
-		return nil, nil, fmt.Errorf("input: generated evaluator entry missing")
+	call, err := ssreval.Method(vm, "input", vm.Get("AntgoCount"), method)
+	if err != nil {
+		return nil, nil, err
 	}
 	result, err := call(goja.Undefined(), vm.ToValue(data))
 	if err != nil {

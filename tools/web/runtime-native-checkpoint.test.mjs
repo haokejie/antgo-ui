@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { before, test } from "node:test";
 import { build } from "esbuild";
 
-let Runtime;
+let Runtime, readDeclaration;
 before(async () => {
   const result = await build({
     stdin: {
-      contents: 'export {Runtime} from "../../internal/browser/runtime/lifecycle";',
+      contents: 'export {Runtime,readDeclaration} from "../../internal/browser/runtime/lifecycle";',
       resolveDir: import.meta.dirname,
       loader: "ts",
     },
@@ -15,7 +15,7 @@ before(async () => {
     format: "esm",
     write: false,
   });
-  ({ Runtime } = await import(
+  ({ Runtime, readDeclaration } = await import(
     `data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`
   ));
 });
@@ -172,4 +172,73 @@ test("nested captures use native rollback mode only for the lifetime of the chec
   assert.throws(() => runtime.checkpointNative(), /capture failed/);
   capture();
   assert.deepEqual(modes, ["native", undefined]);
+});
+
+test("terminal cleanup skips snapshots and releases detached and nested owners exactly once", () => {
+  const events = [];
+  const tree = {};
+  const runtime = new Runtime(
+    { themes: { development: false }, events: { dispose: () => events.push("events") } },
+    {},
+    new Set(),
+  );
+  const detached = { isConnected: false };
+  runtime.instances.set(
+    {},
+    {
+      snapshot() {
+        throw Error("terminal teardown must not take a snapshot");
+      },
+      destroy() {
+        events.push("parent");
+        runtime.destroy(detached);
+      },
+    },
+  );
+  runtime.instances.set(detached, {
+    destroy() {
+      events.push("child");
+    },
+  });
+  runtime.disposeDocument(tree);
+  runtime.disposeDocument(tree);
+  assert.deepEqual(events, ["events", "parent", "child"]);
+  assert.equal(runtime.instances.size, 0);
+});
+
+test("prepared declarations belong to a single mount and change with the root or its source", () => {
+  const root = { dataset: { antgoProps: "a" }, nextElementSibling: {} };
+  const ctx = { declarations: new Map() };
+  let calls = 0;
+  const read = () => ++calls;
+  assert.equal(readDeclaration(root, ctx, read), 1);
+  assert.equal(readDeclaration(root, ctx, read), 1);
+  root.dataset.antgoProps = "b";
+  assert.equal(readDeclaration(root, ctx, read), 2);
+  root.nextElementSibling = {};
+  assert.equal(readDeclaration(root, ctx, read), 3);
+  assert.equal(readDeclaration(root, { declarations: new Map() }, read), 4);
+  assert.equal(readDeclaration(root, {}, read), 5);
+});
+
+test("a known owner takes one snapshot regardless of the number of unrelated inputs", () => {
+  const { runtime, instances } = environment();
+  const active = { isConnected: true };
+  const calls = [];
+  instances.set(active, {
+    native: {
+      snapshot: () => calls.push("snapshot"),
+      restore: () => calls.push("restore"),
+    },
+  });
+  for (let i = 0; i < 100; i++) {
+    instances.set(
+      { isConnected: true },
+      {
+        native: { snapshot: () => assert.fail("unrelated input captured") },
+      },
+    );
+  }
+  runtime.checkpointNative(new Set([active]))();
+  assert.deepEqual(calls, ["snapshot", "restore"]);
 });

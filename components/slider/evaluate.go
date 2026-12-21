@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"github.com/dop251/goja"
 	"github.com/haokejie/antgo-ui/internal/jsjson"
+	"github.com/haokejie/antgo-ui/internal/ssreval"
 	"sync"
 	"time"
 )
@@ -60,9 +61,9 @@ func evaluate(ctx context.Context, input any) (sliderLayout, error) {
 	if err != nil {
 		return out, err
 	}
-	call, ok := goja.AssertFunction(vm.Get("AntgoSlider").ToObject(vm).Get("prepareSSR"))
-	if !ok {
-		return out, fmt.Errorf("slider: missing SSR entry")
+	call, err := ssreval.Method(vm, "slider", vm.Get("AntgoSlider"), "prepareSSR")
+	if err != nil {
+		return out, err
 	}
 	result, err := call(goja.Undefined(), data)
 	if err != nil {

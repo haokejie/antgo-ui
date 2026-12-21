@@ -10,7 +10,22 @@ import { chromium } from "@playwright/test";
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), "antgo-perf-"));
 const cycles = 100;
-const pages = ["static", "buttons", "fields", "table", "themes", "lifecycle", "drag", "dashboard"];
+const pages = [
+  "static",
+  "buttons",
+  "fields",
+  "table",
+  "themes",
+  "lifecycle",
+  "drag",
+  "dashboard",
+  "pickers-1",
+  "pickers-10",
+  "pickers-100",
+  "transfer-10",
+  "transfer-100",
+  "transfer-1000",
+];
 let server;
 let browser;
 
@@ -149,6 +164,44 @@ async function measure(base, name) {
       await page.locator(".ant-flex").evaluate((node) => getComputedStyle(node).display),
       "flex",
     );
+  }
+  if (name.startsWith("pickers-")) {
+    const inputs = page.locator('input[data-antgo-part="datepicker-input"]');
+    assert.equal(await inputs.count(), Number(name.split("-")[1]));
+    const popup = page.locator("[data-antgo-datepicker-popup]:visible");
+    for (const key of ["openMs", "reopenMs"]) {
+      const visible = page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            document.addEventListener(
+              "pointerdown",
+              () => {
+                const start = performance.now();
+                const tick = () => {
+                  const popup = document.querySelector(
+                    "[data-antgo-datepicker-popup]:not(.ant-picker-dropdown-hidden)",
+                  );
+                  if (
+                    popup?.getBoundingClientRect().height &&
+                    Number(getComputedStyle(popup).opacity) > 0
+                  )
+                    resolve(Math.round(performance.now() - start));
+                  else if (performance.now() - start < 5000) requestAnimationFrame(tick);
+                  else resolve(null);
+                };
+                requestAnimationFrame(tick);
+              },
+              { once: true },
+            );
+          }),
+      );
+      await inputs.first().click();
+      result[key] = await visible;
+      assert.notEqual(result[key], null);
+      assert.equal(await popup.locator("td").count(), 42);
+      await page.keyboard.press("Escape");
+      await popup.waitFor({ state: "hidden" });
+    }
   }
   if (name === "themes") {
     const scopes = await page

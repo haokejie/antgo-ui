@@ -142,6 +142,7 @@ func semanticState[T any](ctx context.Context, p Props[T], d *semantic.Config) (
 func New[T any](props Props[T]) templ.Component {
 	frozen := clone(props)
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		ctx = evaluation.Begin(ctx)
 		p := clone(frozen)
 		if p.ItemRender == nil {
 			return fmt.Errorf("listy: ItemRender is required")

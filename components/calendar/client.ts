@@ -9,6 +9,7 @@ import {
   type ComponentContext,
   lifecycle,
   type Mount,
+  readDeclaration,
 } from "../../internal/browser/runtime/lifecycle";
 import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { fieldChange, fieldValidate, normalize } from "../../internal/browser/shared/fields";
@@ -27,16 +28,7 @@ import { registerCalendar } from "./control";
 import { read } from "./descriptor";
 import { orderChildren } from "./dom";
 import { headerSynchronizer } from "./header-sync";
-import {
-  cellClasses,
-  clockValue,
-  input,
-  lang,
-  rootClasses,
-  semantic,
-  signature,
-  stylePlan,
-} from "./logic";
+import { cellClasses, clockValue, input, lang, rootClasses, semantic, signature } from "./logic";
 import {
   buildPanel,
   type Cell,
@@ -53,13 +45,13 @@ import {
 type Row = { node: HTMLTableRowElement; cells: Map<string, HTMLTableCellElement> };
 const json = (value: unknown): JSONValue => JSON.parse(JSON.stringify(value));
 const day = (v: DateValue) => JSON.stringify([v.kind, v.civil?.year, v.civil?.month, v.civil?.day]);
-export const validate = (root: HTMLElement, _context: ComponentContext): void => {
-  read(root);
+export const validate = (root: HTMLElement, context: ComponentContext): void => {
+  readDeclaration(root, context, read);
 };
 export const mount: Mount = (root, context) =>
   lifecycle((owner) => {
-    const { c, prefix, sources } = read(root),
-      sheet = stylePlan(root.id, c).own(root);
+    const { styles, c, prefix, sources } = readDeclaration(root, context, read),
+      sheet = styles.own(root);
     owner.cleanup(sheet.dispose);
     const foundTable = root.querySelector<HTMLTableElement>(`table.${CSS.escape(prefix)}-content`),
       foundPanel = root.querySelector<HTMLElement>("[data-antgo-calendar-panel-type]");
@@ -306,6 +298,7 @@ export const mount: Mount = (root, context) =>
           .filter(Boolean)
           .join(" ");
       }
+      return !!record;
     }
     function paintPanel(plan: Panel, n: DateValue) {
       const s = state(),
@@ -381,17 +374,20 @@ export const mount: Mount = (root, context) =>
             existing = oldCells.get(key),
             td = existing ?? document.createElement("td");
           oldCells.delete(key);
-          paintCell(td, cell, key, !existing);
+          const custom = paintCell(td, cell, key, !existing);
           ordered.push(td);
           cells.set(key, td);
-          if (!existing && ready) added.push(td);
+          if (custom && !existing && ready) added.push(td);
         }
         orderChildren(node, ordered);
         orderedRows.push(node);
         nextRows.set(row.key, { node, cells });
       }
       orderChildren(tbody, orderedRows);
-      for (const node of oldCells.values()) retire(node);
+      for (const node of oldCells.values()) {
+        if (c.cells.length) retire(node);
+        else node.remove();
+      }
       for (const [key, row] of rows)
         if (!nextRows.has(key)) {
           row.node.remove();
