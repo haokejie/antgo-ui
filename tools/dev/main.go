@@ -204,7 +204,7 @@ events.onmessage = e => {
 			{"go", "build", "-tags=antgo_dev", "-o", ".tmp/antgo-docs", "./cmd/docs"},
 		}
 		if browserOnly {
-			commands = [][]string{{"npm", "--prefix", "tools/web", "run", "build:dev"}}
+			commands = [][]string{{"go", "run", "./tools/generate", "-assets-only", "-dev"}}
 		}
 		for _, args := range commands {
 			cmd := buildCommand(ctx, args[0], args[1:]...)
@@ -298,7 +298,7 @@ func sourceHash() (sourceDigest, error) {
 		}
 		name := filepath.ToSlash(path)
 		if d.IsDir() {
-			if d.Name() == "node_modules" || d.Name() == "test-results" || d.Name() == "playwright-report" || strings.HasPrefix(d.Name(), ".") && path != "." || name == "internal/assets/dist" || name == "internal/browser/generated" {
+			if d.Name() == "node_modules" || d.Name() == "test-results" || d.Name() == "playwright-report" || strings.HasPrefix(d.Name(), ".") && path != "." || name == "internal/assets/antgo_assets" || name == "internal/browser/generated" {
 				return filepath.SkipDir
 			}
 			return nil

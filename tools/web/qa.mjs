@@ -277,7 +277,6 @@ export async function main(argv, { quick = false } = {}) {
   // Refuse to replace evidence from an earlier execution, including failures.
   await writeFile(summaryFile, "{}\n", { flag: "wx" });
   const browserReport = path.join(output, "browser-results.json");
-  const manifest = await json(path.join(root, "internal/assets/dist/manifest.json"));
   let kind = "scoped-browser-run";
   if (plan.evidenceLevel === "development") kind = plan.mode;
   if (values["failed-from"]) kind = "supplemental";
@@ -297,7 +296,6 @@ export async function main(argv, { quick = false } = {}) {
     startedAt: new Date().toISOString(),
     status: "running",
     browserReport,
-    build: manifest.build,
     head: (await git("rev-parse", "HEAD")).trim(),
     environment: {
       node: process.version,
@@ -394,13 +392,15 @@ export async function main(argv, { quick = false } = {}) {
           "Generated assets/typecheck/lint check failed; browser checks were not started",
         );
       }
+      const manifest = await json(path.join(root, "internal/assets/antgo_assets/manifest.json"));
+      summary.build = manifest.build;
     }
     if (values["base-url"] && !values.list) {
       if (changed.some((file) => /^(?:internal\/docsite\/|cmd\/docs\/)/.test(file)))
         throw Error(
           "Docs/fixture source changed; use the owned server so stale fixtures cannot share the same asset build",
         );
-      await verifyServer(values["base-url"], manifest.build);
+      await verifyServer(values["base-url"], summary.build);
     }
     const before = await workingTree();
     summary.workingTreeToken = before;

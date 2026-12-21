@@ -365,7 +365,10 @@ test("Region replans closed content after an old leave step restores open state 
   // Skeleton styles live in the theme. Its first dynamically loaded resource
   // is the module entry declared by the active build.
   const manifest = JSON.parse(
-    await readFile(path.resolve(__dirname, "../../internal/assets/dist/manifest.json"), "utf8"),
+    await readFile(
+      path.resolve(__dirname, "../../internal/assets/antgo_assets/manifest.json"),
+      "utf8",
+    ),
   );
   const entry = manifest.resources.skeleton.js.at(-1) as string;
   expect(entry).toBeTruthy();

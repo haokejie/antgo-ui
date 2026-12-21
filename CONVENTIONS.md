@@ -6,9 +6,11 @@
 
 ## 日常开发
 
+首次检出或更新源码后，在仓库根目录执行 `go tool antgo generate`。文档站、示例和使用 `antgo.New` 的测试共用这份本地资源。只运行这些程序时无需安装 Node。
+
 | 要做的事 | 从这里开始 |
 | --- | --- |
-| 看已有组件和示例 | `go run ./cmd/docs`，打开 <http://127.0.0.1:8080>。仓库自带生成物，只需要 Go。 |
+| 看已有组件和示例 | 执行 `go run ./cmd/docs`，打开 <http://127.0.0.1:8080>。 |
 | 修一个 Go 组件 | 先复用或补充能复现问题的测试。改 Button 可从 `go test ./components/button` 开始。改完按[生成文件](#生成文件)判断是否需要重新生成。 |
 | 边改边看页面 | `go run ./tools/dev` 使用未压缩的 JS 和 CSS，浏览器可以通过 source map 调试 TS。保存后自动刷新。与 `cmd/docs` 二选一，默认使用 8080，内部服务使用 8091。 |
 | 排查浏览器交互 | 先用 `npm --prefix tools/web run qa:quick -- Button --plan` 查看将运行的文件。已知问题所在时，直接做[单文件检查](#浏览器检查)。 |
@@ -24,7 +26,7 @@
 | --- | --- | --- |
 | 组件 API 和首屏 HTML | [Button 入口](components/button/element.go)、[渲染](components/button/button.go)、[模板](components/button/button.templ) | 同包的 `*_test.go` 和已有调用方 |
 | 浏览器行为 | 组件的 [client.ts](components/button/client.ts) | [生命周期](internal/browser/runtime/lifecycle.ts)、[共享能力](internal/browser/shared/) |
-| 组件和弹层样式 | [样式开发规范](#样式开发规范)、组件目录的 `style.css` 和 [结构样式模板](internal/schema/) | [Go 展开](internal/structuralstyles/styles.go)、[浏览器展开](internal/browser/shared/structural-rules.ts)、[静态打包](tools/web/build.mjs) |
+| 组件和弹层样式 | [样式开发规范](#样式开发规范)、组件目录的 `style.css` 和 [结构样式模板](internal/schema/) | [Go 展开](internal/structuralstyles/styles.go)、[浏览器展开](internal/browser/shared/structural-rules.ts)、[静态打包](internal/assetbuild/build.go) |
 | 页面、事件和局部更新 | [App](antgo.go)、[event](event/)、[Region](region.go) | [请求作用域](internal/render/)、[浏览器运行时](internal/browser/runtime/) |
 | 通用配置、主题和语言 | [config](config/)、[theme](theme/)、[locale](locale/) | [配置编解码](internal/configuration/)、[主题规则](internal/schema/theme/)、[语言源](internal/schema/locales.json) |
 | 数据结构和跨端字段 | [协议定义](internal/schema/protocol.json)、[应用数据编码](internal/codec/) | [Go 校验](internal/protocol/validate.go)、[浏览器校验](internal/browser/shared/schema.ts) |
@@ -59,7 +61,7 @@
 ### 添加组件或能力
 
 1. 先核对[固定上游](tests/conformance/upstream.json)中实际的参数、默认值、DOM 和交互。沿用同类组件的 Props、事件和内容类型。只供一个组件使用的逻辑就近维护，有共同语义时复用共享实现。
-2. 依照[首屏渲染模式](#首屏渲染模式)输出 HTML 和配置。需要脚本或样式时，通过 `scope.Require` 声明资源。[构建器](tools/web/build.mjs)按组件目录发现 `client.ts` 和 `style.css`。另有静态样式、特殊前缀或独立入口时，再核对相应登记。
+2. 依照[首屏渲染模式](#首屏渲染模式)输出 HTML 和配置。需要脚本或样式时，通过 `scope.Require` 声明资源。[构建器](internal/assetbuild/build.go)按组件目录发现 `client.ts` 和 `style.css`。另有静态样式、特殊前缀或独立入口时，再核对相应登记。
 3. 有交互的组件在真实根节点登记，通过现有 `mount` 和 `lifecycle` 管理订阅和清理。包装已有组件时保留真实控件和事件来源，不重复实现值、焦点、键盘或浮层控制。
 4. 在 [componentGroups](internal/docsite/component_pages.go) 的对应分类登记组件页，路由、搜索、侧栏和总览共用这份清单。总览配图放在 [covers](internal/docsite/static/covers/)，按路由末段命名并记录来源。正常演示使用公共 API，压力测试和故障注入场景与正常演示隔离。新增浏览器用例要登记测试归属。
 
@@ -192,11 +194,11 @@
 
 ## 生成文件
 
-交付前用 `go run ./tools/generate`。它生成图标、语言、主题、协议、组件计算代码、站点清单和 templ，再执行 TS 类型检查、Biome 检查及 esbuild 打包。发布用的 JS 和 CSS 会压缩到 [分发目录](internal/assets/dist/)，由 Go 嵌入。浏览器按页面和局部更新所需的组件动态加载资源。
+交付前用 `go run ./tools/generate`。它生成图标、语言、主题、协议、组件计算代码、站点清单和 templ，再执行 TS 类型检查、Biome 检查及 esbuild 打包。[Go 构建器](internal/assetbuild/)按锁文件校验浏览器用到的依赖版本，将实际引用的源码和包描述同步到 `internal/assetbuild/sources/`，供业务端离线打包。组件维护和上游提取仍使用 Node。浏览器按页面和局部更新所需的组件动态加载资源。
 
-`go run ./tools/dev` 首次启动时执行生成和检查，将开发资源写入 `.tmp/antgo-assets/`。开发期间 templ 用 `-lazy` 跳过未更新的模板。只改组件 `client.ts`、`*-client.ts`、`style.css` 或基础样式时，保存后仅重新打包浏览器资源并重启已有文档服务。共享逻辑可能参与 Go 端渲染，改动后仍执行完整开发构建。开发服务不会更新分发目录。
+`go run ./tools/dev` 首次启动时执行生成和检查，将开发资源写入 `.tmp/antgo-assets/`。开发期间 templ 用 `-lazy` 跳过未更新的模板。只改组件 `client.ts`、`*-client.ts`、`style.css` 或基础样式时，保存后仅重新打包浏览器资源并重启已有文档服务。共享逻辑可能参与 Go 端渲染，改动后仍执行完整开发构建。开发服务不会覆盖 `go tool antgo generate` 生成的生产资源。
 
-已有最新生成代码，只需单独打包浏览器资源时，开发用 `npm --prefix tools/web run build:dev`，发布用 `npm --prefix tools/web run build`。两者使用不同的构建指纹。
+只用 Go 生成生产资源时执行 `go tool antgo generate`。在本仓库运行会写入 `internal/assets/antgo_assets/` 和同目录的 `antgo_assets_gen.go`，这两项由 Git 忽略。业务模块的首次安装、升级和输出位置见 [README](README.md#安装)。维护端单独刷新浏览器依赖并打包用 `go run ./tools/generate -assets-only`，开发包用 `go run ./tools/generate -assets-only -dev`。两者使用不同的构建指纹。
 
 | 修改了什么 | 需要做什么 |
 | --- | --- |
@@ -210,7 +212,7 @@
 
 **检查也会写文件。** `go run ./tools/generate -check` 会在当前工作区完整生成，再比较运行前后的文件内容。若报差异，先确认输入和生成结果，检查 `git diff` 及新增文件。保留必要的生成物，不要手改输出或靠重复运行消除报错。
 
-[生成器](tools/generate/main.go)检查 `*_templ.go`、`*_gen.go`、`*_gen.mjs`、`*_gen.d.mts`、[浏览器生成目录](internal/browser/generated/)、站点清单和[分发目录](internal/assets/dist/)。这些文件随源码交付。打包会清理旧资源，提交时同时核对新增和删除项，不能只提交 manifest。
+[生成器](tools/generate/main.go)检查 `*_templ.go`、`*_gen.go`、`*_gen.mjs`、`*_gen.d.mts`、[浏览器生成目录](internal/browser/generated/)、站点清单和浏览器依赖源码。上述编译输入随模块交付。生产 JS、CSS、manifest 和嵌入注册文件由应用构建时生成，不提交到 Git。
 
 ## 选择检查
 
@@ -222,14 +224,14 @@
 | Go 行为或 SSR | `go test ./components/button`，定位单例时可加 `-run` | 共享 API、编码或组合变化时，加测直接使用它的包 |
 | 浏览器纯逻辑 | `node --test tools/web/button-parent.test.mjs` | 涉及真实 DOM、焦点、键盘、输入法、滚动或动画时用 Playwright |
 | 主题、语言或 Select 计算 | 运行 `npm --prefix tools/web run test:theme`，语言包或 Select 对应的脚本名为 `test:locale` 或 `test:select` | 样式或交互变化时补相关组件和视口 |
-| 资源、生成器或 QA 工具 | 按需运行 `go test ./tools/generate`、`npm --prefix tools/web run test:build` 或 `npm --prefix tools/web run test:qa` | 影响实际加载时，检查资源组、严格 CSP 和示例 |
+| 资源、生成器或 QA 工具 | 按需运行 `go test ./cmd/antgo ./internal/assetbuild ./internal/assets ./tools/generate`、`npm --prefix tools/web run test:build` 或 `npm --prefix tools/web run test:qa` | 影响实际加载时，检查资源组、严格 CSP 和示例 |
 | 跨组件或发布验收 | 按影响选择 `go test ./...`、`go vet ./...`、相关包 `go test -race` 和下方共享回归 | 无法界定影响或最终整库验收时，执行完整回归并核对视觉、触摸和分发 |
 
 修改 TS 时，可用 `npm --prefix tools/web run typecheck` 或 `npm --prefix tools/web run lint` 单独定位问题。`npm --prefix tools/web run format` 会写入多处文件，局部修改优先只格式化目标文件。
 
 ### 性能回归
 
-[固定场景](tools/perf/main.go)使用项目组件和生产资源。对比同一设备、相同版本的 Go 与 Chromium，先更新生成物，再分别运行以下命令。不要在构建或其他压测同时运行时比较耗时。
+[固定场景](tools/perf/main.go)使用项目组件和生产资源。对比同一设备、相同版本的 Go 与 Chromium，先执行 `go tool antgo generate`，再分别运行以下命令。不要在构建或其他压测同时运行时比较耗时。
 
 ```sh
 go test ./tools/perf -run '^$' -bench BenchmarkRender -benchmem -count=3
@@ -276,4 +278,4 @@ npm --prefix tools/web run perf:components
 
 1. 用 `git status -sb` 和 `git diff` 检查源码、文档、生成物及新增文件。用 `git diff --check` 核对格式。验证记录说明实际范围和缺口，日志、截图和临时报告放在仓库外。
 2. 获授权提交时复核 `git diff --cached` 和 `git diff --cached --check`。使用 Conventional Commits。不要提交凭证、缓存、私有资料和无关改动。
-3. 同步或发布前，确认目标分支、公开模块路径、导入示例、第三方许可和对应构建。协议、manifest、JS 与 CSS 随同一构建交付。对外发布时从独立 Go 模块验证指定版本安装、SSR、资源读取和示例编译。
+3. 同步或发布前，确认目标分支、公开模块路径、导入示例、第三方许可和对应构建。确认用选定模块版本执行 `go tool antgo generate` 后，协议、manifest、JS 与 CSS 匹配。对外发布时从独立 Go 模块验证指定版本安装、SSR、资源读取和示例编译。

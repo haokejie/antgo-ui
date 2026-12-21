@@ -38,7 +38,15 @@ type Bundle struct {
 }
 
 func Load() (*Bundle, error) {
-	raw, err := readAsset("manifest.json")
+	files, err := source()
+	if err != nil {
+		return nil, err
+	}
+	return load(files)
+}
+
+func load(files fs.FS) (*Bundle, error) {
+	raw, err := fs.ReadFile(files, "manifest.json")
 	if err != nil {
 		return nil, fmt.Errorf("antgo manifest: %w", err)
 	}
@@ -56,7 +64,7 @@ func Load() (*Bundle, error) {
 		if !fs.ValidPath(name) || path.Base(name) != name {
 			return nil, fmt.Errorf("antgo: invalid manifest path %q", name)
 		}
-		data, err := readAsset(name)
+		data, err := fs.ReadFile(files, name)
 		if err != nil {
 			return nil, err
 		}

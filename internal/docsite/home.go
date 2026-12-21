@@ -15,7 +15,7 @@ import (
 	"github.com/a-h/templ"
 )
 
-const installCommand = "go get github.com/haokejie/antgo-ui@latest"
+const installCommand = "go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest"
 
 type homeInvitation struct {
 	Email string

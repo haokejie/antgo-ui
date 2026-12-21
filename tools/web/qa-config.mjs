@@ -16,7 +16,7 @@ export function acceptanceConfig(options = {}) {
   const binary = process.platform === "win32" ? ".\\docs.exe" : "./docs";
   const launch = options.serverDir
     ? binary
-    : "asdf current golang && go version && go run ../../cmd/docs";
+    : "asdf current golang && go version && go -C ../.. tool antgo generate && go run ../../cmd/docs";
   const projects = [];
   for (const browserName of options.browsers ?? ["chromium"]) {
     const eligible =

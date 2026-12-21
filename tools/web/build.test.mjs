@@ -8,8 +8,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
-const buildSource = await readFile(new URL("./build.mjs", import.meta.url));
-const esbuild = path.dirname(path.dirname(fileURLToPath(import.meta.resolve("esbuild"))));
+const rootDir = fileURLToPath(new URL("../..", import.meta.url));
 
 test("component style templates keep hash scopes outside class names", async () => {
   const schema = new URL("../../internal/schema/", import.meta.url);
@@ -26,12 +25,18 @@ test("component style templates keep hash scopes outside class names", async () 
 test("asset names and bytes track production inputs independently of workspace layout and tests", async (t) => {
   const temp = await mkdtemp(path.join(os.tmpdir(), "antgo-build-"));
   t.after(() => rm(temp, { recursive: true, force: true }));
+  const build = path.join(temp, "generate");
+  await exec("go", ["build", "-o", build, "./tools/generate"], { cwd: rootDir });
   const dependencies = path.join(temp, "dependencies");
   await mkdir(path.join(dependencies, "fixture-dependency"), { recursive: true });
-  await symlink(esbuild, path.join(dependencies, "esbuild"), "dir");
   await writeFile(
     path.join(dependencies, "fixture-dependency/package.json"),
-    JSON.stringify({ name: "fixture-dependency", type: "module", exports: "./index.js" }),
+    JSON.stringify({
+      name: "fixture-dependency",
+      version: "1.0.0",
+      type: "module",
+      exports: "./index.js",
+    }),
   );
   await writeFile(
     path.join(dependencies, "fixture-dependency/index.js"),
@@ -41,8 +46,8 @@ test("asset names and bytes track production inputs independently of workspace l
   async function buildFixture(name, overrides = {}) {
     const root = path.join(temp, name);
     const files = {
-      "tools/web/build.mjs": buildSource,
-      "tools/web/package-lock.json": '{"lockfileVersion": 3, "packages": {}}\n',
+      "tools/web/package-lock.json":
+        '{"lockfileVersion": 3, "packages": {"node_modules/fixture-dependency":{"version":"1.0.0"}}}\n',
       "go.mod": "module fixture\n\ngo 1.26.0\n",
       "THIRD_PARTY_NOTICES.md": "Fixture license.\n",
       "internal/schema/protocol.json": '{"version": 1}\n',
@@ -66,8 +71,8 @@ test("asset names and bytes track production inputs independently of workspace l
       await writeFile(target, content);
     }
     await symlink(dependencies, path.join(root, "tools/web/node_modules"), "dir");
-    await exec(process.execPath, ["tools/web/build.mjs"], { cwd: root });
-    return readOutput(path.join(root, "internal/assets/dist"));
+    await exec(build, ["-assets-only"], { cwd: root });
+    return readOutput(path.join(root, "internal/assets/antgo_assets"));
   }
 
   async function readOutput(dist) {
@@ -108,11 +113,11 @@ test("asset names and bytes track production inputs independently of workspace l
   const originalManifest = JSON.parse(first["manifest.json"]);
   await t.test("development keeps TS sources separate from the minified release", async () => {
     const root = path.join(temp, "workspace");
-    await exec(process.execPath, ["tools/web/build.mjs", "--dev"], { cwd: root });
+    await exec(build, ["-assets-only", "-dev"], { cwd: root });
     const dev = await readOutput(path.join(root, ".tmp/antgo-assets"));
     const manifest = JSON.parse(dev["manifest.json"]);
     assert.notEqual(manifest.build, originalManifest.build);
-    assert.deepEqual(await readOutput(path.join(root, "internal/assets/dist")), first);
+    assert.deepEqual(await readOutput(path.join(root, "internal/assets/antgo_assets")), first);
     for (const [name, contents] of Object.entries(first)) {
       assert.ok(!name.endsWith(".map"));
       assert.doesNotMatch(contents, /sourceMappingURL/);
@@ -162,7 +167,7 @@ test("asset names and bytes track production inputs independently of workspace l
 test("production notices retain the locked package licenses", async () => {
   const read = (name) => readFile(new URL(name, import.meta.url), "utf8");
   const notices = await read("../../THIRD_PARTY_NOTICES.md");
-  assert.equal(await read("../../internal/assets/dist/THIRD_PARTY_NOTICES.md"), notices);
+  assert.equal(await read("../../internal/assets/antgo_assets/THIRD_PARTY_NOTICES.md"), notices);
   const { packages } = JSON.parse(await read("./package-lock.json"));
   for (const [name, file] of [
     ["clsx", "license"],

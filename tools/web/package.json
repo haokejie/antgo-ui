@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "build:dev": "node build.mjs --dev",
+    "build": "go -C ../.. run ./tools/generate -assets-only",
+    "build:dev": "go -C ../.. run ./tools/generate -assets-only -dev",
     "typecheck": "tsc -p tsconfig.browser.json && tsc -p tsconfig.tools.json",
     "lint": "biome check ../../internal/browser ../../components ../../tests/browser *.json *.mjs ../../biome.json && node --test styles.test.mjs",
     "format": "biome check --write ../../internal/browser ../../components ../../tests/browser *.json *.mjs ../../biome.json",

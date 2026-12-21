@@ -46,14 +46,14 @@ func cspGuide() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div><div class=\"demo-description\"><h3>验证动态样式</h3><p>本页已启用严格 CSP。切换主色时，两个按钮应同时变色，页面无需刷新。可在浏览器中检查主题样式是否沿用了当前页面的 nonce。</p></div></section><h2>运行独立示例</h2><pre><code>go run ./examples/csp</code></pre><p>在仓库根目录运行，打开 <code>http://127.0.0.1:8082</code>。点击“获取服务器时间”，Go 端点会返回局部内容，浏览器按需加载 Alert 和样式。</p><h2>在 Go 中设置响应头</h2><p>在注册 <code>mux.Handle(app.AssetPrefix(), app.Assets())</code> 后，为 HTML 请求设置策略。下例使用标准库 <code>crypto/rand</code>，适用于仅加载同源资源的示例。</p><pre><code>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div><div class=\"demo-description\"><h3>验证动态样式</h3><p>本页已启用严格 CSP。切换主色时，两个按钮应同时变色，页面无需刷新。可在浏览器中检查主题样式是否沿用了当前页面的 nonce。</p></div></section><h2>运行独立示例</h2><p>在仓库根目录先执行 <code>go tool antgo generate</code>，再启动示例。</p><pre><code>go run ./examples/csp</code></pre><p>打开 <code>http://127.0.0.1:8082</code>。点击“获取服务器时间”，Go 端点会返回局部内容，浏览器按需加载 Alert 和样式。</p><h2>在 Go 中设置响应头</h2><p>在注册 <code>mux.Handle(app.AssetPrefix(), app.Assets())</code> 后，为 HTML 请求设置策略。下例使用标准库 <code>crypto/rand</code>，适用于仅加载同源资源的示例。</p><pre><code>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(cspExample)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/csp.templ`, Line: 26, Col: 24}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/csp.templ`, Line: 27, Col: 24}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -66,7 +66,7 @@ func cspGuide() templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs("antgo.Options{Development: true}")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/csp.templ`, Line: 43, Col: 53}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/docsite/csp.templ`, Line: 44, Col: 53}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {

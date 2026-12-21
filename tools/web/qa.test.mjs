@@ -143,14 +143,17 @@ test("invalid and missing test paths cannot silently reduce acceptance", () => {
 test("narrow scope refuses unrelated components, shared sources and standalone generated/dependency changes", () => {
   const button = makePlan(catalog, "component", ["Button"]);
   assert.deepEqual(
-    scopeConflicts(button, ["components/button/client.ts", "internal/assets/dist/chunk-new.js"]),
+    scopeConflicts(button, [
+      "components/button/client.ts",
+      "internal/assets/antgo_assets/chunk-new.js",
+    ]),
     [],
   );
   for (const file of [
     "components/input/client.ts",
     "internal/browser/shared/dom-events.ts",
     "go.mod",
-    "internal/assets/dist/runtime.js",
+    "internal/assets/antgo_assets/runtime.js",
     "tools/web/package-lock.json",
   ])
     assert.ok(scopeConflicts(button, [file]).includes(file));

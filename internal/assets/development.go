@@ -3,13 +3,16 @@
 package assets
 
 import (
+	"embed"
+	"io/fs"
 	"os"
-	"path/filepath"
 )
 
 const production = false
 
-// tools/dev starts the docs process from the repository root after each build.
-func readAsset(name string) ([]byte, error) {
-	return os.ReadFile(filepath.Join(".tmp", "antgo-assets", name))
+// tools/dev always uses the unminified development build.
+func Register(embed.FS, string, string) {}
+
+func source() (fs.FS, error) {
+	return os.DirFS(".tmp/antgo-assets"), nil
 }

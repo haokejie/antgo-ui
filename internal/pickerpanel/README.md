@@ -6,4 +6,4 @@
 
 原 PickerPanel 没有方向键处理器，仅声明 tabIndex；本层不添加面板键盘行为。输入的 Enter/Tab/Escape 属于 SinglePicker/Selector，另由同源 single 状态机负责。
 
-生成顺序为 picker-panel-source → calendar-source/datepicker-source → 各组件 SSR 程序。普通使用者只消费生成产物，无需 Node 或 React runtime。
+生成顺序为 picker-panel-source → calendar-source/datepicker-source → 各组件 SSR 程序。

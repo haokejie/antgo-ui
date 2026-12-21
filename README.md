@@ -6,10 +6,33 @@ Go + templ 组件库，支持服务端与浏览器协作渲染，以 Ant Design 
 
 ## 安装
 
-在使用 Go 1.26.0 或更高版本的业务项目中运行以下命令。组件库已内嵌压缩后的 JS 和 CSS，浏览器按页面及局部更新所需的组件加载资源。业务项目只需 Go，无需安装 Node 或单独打包。
+使用 Go 1.26.0 或更高版本。在业务模块中运行一次以下命令，安装组件库并登记资源生成工具。从旧版迁移的项目也需要登记工具。
+
+```sh
+go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest
+```
+
+如果最新发布版还不包含 `cmd/antgo`，将安装和升级命令中的 `@latest` 换成 `@main`，使用 GitHub 主分支。
+
+将页面代码保存到 Go 包中，再在调用 `antgo.New` 的包目录执行以下命令。构建只需 Go，无需 Node 或 npm。
+
+```sh
+go tool antgo generate
+go build .
+```
+
+生成器按当前模块选定的版本打包 JS 和 CSS，将资源和清单嵌入应用。`antgo.New` 的用法不变。
+
+- **入口目录**。入口在 `cmd/server` 时，可以从模块根目录执行 `go tool antgo generate ./cmd/server` 和 `go build ./cmd/server`。多个入口可以复用同一个初始化包，每个应用只注册一份资源。
+- **本地运行**。用 `go run .` 运行整个包。单独执行 `go run main.go` 会漏掉自动生成的资源注册文件。
+- **版本控制和 CI**。提交 `go.mod` 和 `go.sum`，将生成的 `antgo_assets/` 和 `antgo_assets_gen.go` 加入业务项目的 `.gitignore`。在新工作区测试或编译前先生成资源。
+
+**后续升级**只需更新库版本并重新生成。普通业务代码改动可以直接 `go build .`。使用本地 `replace` 时，组件库源码变化后也要重新生成。
 
 ```sh
 go get github.com/haokejie/antgo-ui@latest
+go tool antgo generate
+go build .
 ```
 
 根包名为 `antgo`，按需导入组件。例如，使用 Button 需要以下两个包。
@@ -59,7 +82,7 @@ return app.Document(page, body).Render(ctx, w)
 
 ## 从 6.6.7 升级
 
-React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/tag/6.7.4)。服务端协议升级到 v153，使用自托管静态资源的项目请同时更新 manifest 和对应文件。
+React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/tag/6.7.4)。请按[安装步骤](#安装)重新生成资源。自行托管静态资源时，将同一次构建生成的 manifest、JS 和 CSS 一起部署，确保与[服务端协议](internal/schema/protocol.json)匹配。
 
 - Alert 自定义容器圆角改用 `containerBorderRadius`。Button、Tag、Alert、Steps 和 Timeline 支持全局 `Variant`，分割线可单独设置 `config.Props.DividerVariant`。
 - 清除按钮支持 `Label` 和 `TabIndex`。设置 `Disabled: option.Some(true)` 时不渲染该按钮。输入框默认读屏文案取自 `global.clear`，OTP 单元格使用 `Input.otpCell`。
@@ -69,15 +92,16 @@ React 参照版本为 [6.7.4](https://github.com/ant-design/ant-design/releases/
 
 ## 本地运行
 
-在仓库根目录启动文档站，访问 <http://127.0.0.1:8080>。
+在仓库根目录生成本地资源后启动文档站，访问 <http://127.0.0.1:8080>。
 
 ```sh
+go tool antgo generate
 go run ./cmd/docs
 ```
 
-这个命令使用内嵌的发布资源。修改组件库源码时，用 `go run ./tools/dev` 启动[开发服务](CONVENTIONS.md#日常开发)，保存后自动刷新。开发服务提供未压缩的 JS、CSS 和用于调试 TypeScript 的 source map。`antgo.Options.Development` 控制运行时诊断，不切换资源版本。
+文档站使用上一步生成的压缩资源。修改组件库源码时，用 `go run ./tools/dev` 启动[开发服务](CONVENTIONS.md#日常开发)，保存后自动刷新。开发服务提供未压缩的 JS、CSS 和用于调试 TypeScript 的 source map。`antgo.Options.Development` 控制运行时诊断，不切换资源版本。
 
-也可以按接入方式选择一个示例。文档站和 net/http 示例共用 8080 端口，请分开运行。
+生成资源后，也可以直接运行以下示例。文档站和 net/http 示例共用 8080 端口，请分开运行。
 
 | 示例 | 根目录命令 | 地址 |
 | --- | --- | --- |
@@ -186,7 +210,7 @@ divider.New(divider.Props{
 
 支持水平/垂直、逻辑与物理标题位置、线型、尺寸、Plain、ConfigProvider 与函数语义样式；Go 和 templ children 使用同一入口。未指定 Size 保留上游未配置状态；方向配置控制标题位置归一，DOM 的 dir/lang 沿真实属性和祖先继承。Title 可直接使用 content.Bool(true)、content.Number(0) 或 content.View(templ.NopComponent)，与 children 互斥；HasTitle 保留不透明 Go/templ 内容的显式存在性桥。垂直模式不会执行隐藏内容。OrientationMargin 保留字符串 CSS 值，OrientationMarginNumber 保留原生数值长度；两者互斥。Ref.ID() 定位原生 div，三部位语义分别为 root、rail、content。
 
-Divider 使用 theme.Config.Hashed 与 ZeroRuntime 的独立布尔配置，沿 Provider 继承（inherit=false 仍保留父样式模式）。正常模式按前缀和 hash 收集 nonce 结构样式；ZeroRuntime=true 停止该结构 hook，需要显式在 Head 或内容中加入 divider.Styles()，加载随库分发的默认前缀静态 CSS。主题变量和语义样式仍由原作用域管理。
+Divider 使用 theme.Config.Hashed 与 ZeroRuntime 的独立布尔配置，沿 Provider 继承（inherit=false 仍保留父样式模式）。正常模式按前缀和 hash 收集 nonce 结构样式；ZeroRuntime=true 停止该结构 hook，需要显式在 Head 或内容中加入 divider.Styles()，加载使用默认前缀的静态 CSS。主题变量和语义样式仍由原作用域管理。
 
 ## CSS 变量命名空间
 
@@ -1472,7 +1496,7 @@ func main() {
 
 ### Radio 单选框
 
-单项、按钮及泛型 Group 共用同一个输入生命周期。完整程序使用普通 Go 和随库分发的资源：
+单项、按钮及泛型 Group 共用同一个输入生命周期。以下示例演示如何在 Go 中使用 Radio。
 
 ```go
 package main

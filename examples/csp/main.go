@@ -1,4 +1,5 @@
-// Run with go run ./examples/csp and open http://127.0.0.1:8082.
+// Run go tool antgo generate at the repository root, then go run ./examples/csp.
+// Open http://127.0.0.1:8082.
 package main
 
 import (

@@ -19,8 +19,9 @@ templ cspGuide() {
 		</div>
 	</section>
 	<h2>运行独立示例</h2>
+	<p>在仓库根目录先执行 <code>go tool antgo generate</code>，再启动示例。</p>
 	<pre><code>go run ./examples/csp</code></pre>
-	<p>在仓库根目录运行，打开 <code>http://127.0.0.1:8082</code>。点击“获取服务器时间”，Go 端点会返回局部内容，浏览器按需加载 Alert 和样式。</p>
+	<p>打开 <code>http://127.0.0.1:8082</code>。点击“获取服务器时间”，Go 端点会返回局部内容，浏览器按需加载 Alert 和样式。</p>
 	<h2>在 Go 中设置响应头</h2>
 	<p>在注册 <code>mux.Handle(app.AssetPrefix(), app.Assets())</code> 后，为 HTML 请求设置策略。下例使用标准库 <code>crypto/rand</code>，适用于仅加载同源资源的示例。</p>
 	<pre><code>{ cspExample }</code></pre>

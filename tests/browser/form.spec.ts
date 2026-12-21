@@ -241,7 +241,10 @@ test("Form Region mount failure restores validation metadata and working fields"
 
 test("the Form validation entry is loaded only by pages that use Form", async ({ page }) => {
   const manifest = JSON.parse(
-    await readFile(path.resolve(__dirname, "../../internal/assets/dist/manifest.json"), "utf8"),
+    await readFile(
+      path.resolve(__dirname, "../../internal/assets/antgo_assets/manifest.json"),
+      "utf8",
+    ),
   );
   const entry = manifest.resources.form.js.at(-1) as string;
   expect(entry).toBeTruthy();

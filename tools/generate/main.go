@@ -12,14 +12,20 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+
+	"github.com/haokejie/antgo-ui/internal/assetbuild"
 )
 
 func main() {
+	assetsOnly := flag.Bool("assets-only", false, "refresh browser dependencies and build assets from existing sources")
 	check := flag.Bool("check", false, "fail if generation changes checked-in artifacts")
 	dev := flag.Bool("dev", false, "build unminified browser assets for tools/dev")
 	apiOnly := flag.Bool("api-only", false, "generate only the component API reference")
 	protocolOnly := flag.Bool("protocol-only", false, "generate only Go and TypeScript protocol types")
 	flag.Parse()
+	if *assetsOnly && (*apiOnly || *protocolOnly || *check) {
+		log.Fatal("-assets-only may only be combined with -dev")
+	}
 	if *apiOnly && (*dev || *check || *protocolOnly) {
 		log.Fatal("-api-only must be used alone")
 	}
@@ -28,6 +34,10 @@ func main() {
 	}
 	if _, err := os.Stat("go.mod"); err != nil {
 		log.Fatal("run from repository root")
+	}
+	if *assetsOnly {
+		buildAssets(*dev)
+		return
 	}
 	if *apiOnly {
 		if err := generateDocAPI(); err != nil {
@@ -119,16 +129,14 @@ func main() {
 		log.Fatal(err)
 	}
 	templ := []string{"go", "run", "github.com/a-h/templ/cmd/templ@v0.3.1070", "generate"}
-	build := "build"
+
 	if *dev {
 		templ = append(templ, "-lazy")
-		build = "build:dev"
 	}
 	for _, args := range [][]string{
 		templ,
 		{"npm", "--prefix", "tools/web", "run", "typecheck"},
 		{"npm", "--prefix", "tools/web", "run", "lint"},
-		{"npm", "--prefix", "tools/web", "run", build},
 	} {
 		cmd := exec.Command(args[0], args[1:]...)
 		cmd.Stdout = os.Stdout
@@ -137,6 +145,7 @@ func main() {
 			log.Fatalf("%s: %v", strings.Join(args, " "), err)
 		}
 	}
+	buildAssets(*dev)
 	if *check {
 		after, err := snapshot()
 		if err != nil {
@@ -147,6 +156,28 @@ func main() {
 		}
 	}
 }
+
+func buildAssets(dev bool) {
+	root, err := os.Getwd()
+	if err != nil {
+		log.Fatal(err)
+	}
+	if dev {
+		if err := assetbuild.Development(root); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
+	if err := assetbuild.SyncSources(root); err != nil {
+		log.Fatal(err)
+	}
+	id, err := assetbuild.Generate(root, assetbuild.Library(root))
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("AntGo assets", id)
+}
+
 func snapshot() ([]byte, error) {
 	var out bytes.Buffer
 	err := filepath.WalkDir(".", func(path string, d fs.DirEntry, err error) error {
@@ -160,9 +191,12 @@ func snapshot() ([]byte, error) {
 			return nil
 		}
 		name := filepath.ToSlash(path)
+		if name == "internal/assets/antgo_assets_gen.go" {
+			return nil
+		}
 		if strings.HasSuffix(name, "_templ.go") || strings.HasSuffix(name, "_gen.go") ||
 			strings.HasSuffix(name, "_gen.mjs") || strings.HasSuffix(name, "_gen.d.mts") ||
-			strings.HasPrefix(name, "internal/assets/dist/") || strings.HasPrefix(name, "internal/browser/generated/") ||
+			strings.HasPrefix(name, "internal/assetbuild/sources/") || strings.HasPrefix(name, "internal/browser/generated/") ||
 			name == "internal/docsite/content/catalog.json" || name == "internal/docsite/content/reference_gen.json" {
 			data, err := os.ReadFile(path)
 			if err != nil {

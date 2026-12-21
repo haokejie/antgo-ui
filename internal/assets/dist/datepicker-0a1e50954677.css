@@ -1,3 +1,0 @@
-/*! DatePicker uses its pinned public style hook, including the shared PickerPanel,
-   variants, multiple/range rules, compact rules and eight motion effects.
-   The input belongs to Picker and does not use the Ant Design Input skin. */[data-antgo-part=datepicker-input],[data-antgo-part=datepicker-input]:before,[data-antgo-part=datepicker-input]:after{box-sizing:revert}:where([data-antgo-part=datepicker-container]){margin-inline-end:auto}

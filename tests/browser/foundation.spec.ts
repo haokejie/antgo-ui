@@ -11,7 +11,7 @@ test("docs render meaningful SSR HTML and only their required resources", {
   expect(response.status()).toBe(200);
   const html = await response.text();
   expect(html).toContain("用 Go 构建 Ant Design 界面");
-  expect(html).toContain("go get github.com/haokejie/antgo-ui@latest");
+  expect(html).toContain("go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest");
   const configText = /<script\b[^>]*\bid="antgo-config"[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1];
   if (!configText) throw Error("missing SSR PageConfig");
   const config = parsePageConfig(JSON.parse(configText));
@@ -192,7 +192,10 @@ test("homepage copies the visible Go code, install command and example link", as
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-copied", snippet);
   await page.getByRole("button", { name: "复制安装命令" }).click();
-  await expect(html).toHaveAttribute("data-copied", "go get github.com/haokejie/antgo-ui@latest");
+  await expect(html).toHaveAttribute(
+    "data-copied",
+    "go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest",
+  );
   await preview.getByRole("button", { name: "复制链接" }).click();
   await expect(html).toHaveAttribute("data-copied", new URL("#invite", page.url()).href);
   await healthy();

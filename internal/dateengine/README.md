@@ -1,6 +1,6 @@
 # 共用日期 engine
 
-`source.ts` 是 Goja 与客户端的共同入口；`tools/web/date-engine-source.mjs` 从固定 Dayjs 1.11.23 和 picker 1.17.0 AST 生成私有 factory、插件、locale 与原 adapter。普通消费者使用仓内生成物，不需要 Node。Go 使用 `Evaluate(ctx, Request)`，内部 TS 使用 `createDateEngine({now, locale})`。
+`source.ts` 是 Goja 与客户端的共同入口；`tools/web/date-engine-source.mjs` 从固定 Dayjs 1.11.23 和 picker 1.17.0 AST 生成私有 factory、插件、locale 与原 adapter。Go 使用 `Evaluate(ctx, Request)`，内部 TS 使用 `createDateEngine({now, locale})`。
 
 `now` 必须显式提供有效 civil 快照；locale 必须由原 Dayjs 数据支持。每个实例独立注册插件和 locale，不修改全局 Dayjs、Date、TZ 或 Go `time.Local`。原 factory 的 Date 是私有 UTC civil 环境，避免原 `getFixedDate` format-array 与不完整 parse 回到宿主当地日期。这个 UTC carrier 的 epoch 不会变成 date-only/local-datetime 的业务瞬时。
 

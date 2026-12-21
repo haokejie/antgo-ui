@@ -6,3 +6,5 @@
 /tools/web/playwright-report/
 /.tmp/
 /bin/
+/internal/assets/antgo_assets/
+/internal/assets/antgo_assets_gen.go

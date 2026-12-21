@@ -261,7 +261,7 @@ export function scopeConflicts(plan, changes, { dependencyChanged = false } = {}
   const shared = changes.filter(
     (f) =>
       !plan.demoFiles.includes(f) &&
-      /^(?:internal\/(?!assets\/dist\/)|config\/|theme\/|locale\/|state\/|event\/|expr\/|value\/|option\/|element\/|semantic\/|[^/]+\.go$|go\.(?:mod|sum)$|tools\/web\/(?:build\.mjs|package-lock\.json)$)/.test(
+      /^(?:internal\/(?!assets\/antgo_assets\/)|config\/|theme\/|locale\/|state\/|event\/|expr\/|value\/|option\/|element\/|semantic\/|[^/]+\.go$|go\.(?:mod|sum)$|cmd\/antgo\/|tools\/web\/package-lock\.json$)/.test(
         f,
       ),
   );
@@ -269,14 +269,14 @@ export function scopeConflicts(plan, changes, { dependencyChanged = false } = {}
   for (const file of components)
     if (!plan.componentPaths.some((prefix) => file.startsWith(prefix))) shared.push(file);
   if (!components.length)
-    shared.push(...changes.filter((f) => f.startsWith("internal/assets/dist/")));
+    shared.push(...changes.filter((f) => f.startsWith("internal/assets/antgo_assets/")));
   if (plan.scope === "component") return shared;
   const permitted = {
     theme: /^(?:theme\/|internal\/schema\/theme\/)/,
     configuration: /^config\//,
     locale: /^(?:locale\/|internal\/schema\/locale\/)/,
     styles: /^internal\/(?:browser\/base\.css|schema\/)/,
-    assets: /^(?:internal\/assets\/|tools\/web\/build\.mjs$)/,
+    assets: /^(?:internal\/(?:assets|assetbuild)\/|cmd\/antgo\/|assets\.go$)/,
   };
   return shared.filter((f) => !plan.targets.some((target) => permitted[target]?.test(f)));
 }

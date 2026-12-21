@@ -20,6 +20,6 @@ treeselect.New[*string](treeselect.Props[*string]{
 
 标题、图标和标签接受 Go 内容。需要随状态持续重算的 `TreeTitleRender` / `TagRender` 使用 `NewRenderer`，注册其显式查询 endpoint 并渲染 `TreeSelect()`；`Version` 随捕获的业务来源更新。`Ref` 操作真实输入和树；`ScrollTo` 的数字参数表示像素位置，`ScrollConfig` 可按 key / index 定位。
 
-组件复用真实 Select BaseSelect 与 Tree，SSR 和浏览器共用固定上游规则。`Provider.TreeSelect` 支持 variant、switcherIcon 和十三个语义部位；主题使用七个 TreeSelect token。普通 Go 消费者使用随库分发的资源，无需 Node。
+组件复用真实 Select BaseSelect 与 Tree，SSR 和浏览器共用固定上游规则。`Provider.TreeSelect` 支持 variant、switcherIcon 和十三个语义部位；主题使用七个 TreeSelect token。资源生成步骤见[安装说明](../../README.md#安装)。
 
 正常演示与 Go 用法在 `/components/tree-select`。完整 API、组合和最终验收的剩余范围见 `tests/conformance/coverage.json`。

@@ -1,1 +1,0 @@
-var n=new WeakMap;function i(e,t){if(n.has(e))throw Error("menu: duplicate parent owner");if(typeof t.click!="function")throw Error("menu: invalid parent callback");let r={parent:t};return n.set(e,r),()=>{n.get(e)===r&&n.delete(e)}}function o(e){let t=n.get(e);if(!t)throw Error("menu: missing parent owner");t.parent.click()}export{i as a,o as b};
