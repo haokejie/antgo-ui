@@ -283,7 +283,11 @@ func StyleClass() templ.Component {
 
 func choose(id string, choices []string, render func(string) templ.Component) templ.Component {
 	selected := state.New(id, choices[0])
-	controls := segmented.New(segmented.Props[string]{Options: segmented.Values(choices...), Bind: state.Bind(selected), Style: semantic.Style{"max-width": "100%", "overflow-x": "auto"}})
+	controls := segmented.New(segmented.Props[string]{
+		Options: segmented.Values(choices...),
+		Bind:    state.Bind(selected),
+		Style:   semantic.Style{"align-self": "flex-start", "max-width": "100%", "overflow-x": "auto"},
+	})
 	list := []templ.Component{controls}
 	for _, choice := range choices {
 		list = append(list, antgo.ShowWhen(state.Is(selected, choice), render(choice)))

@@ -228,7 +228,11 @@ func CustomizedColor() templ.Component {
 	}
 	labels := []string{"Ocean", "Sunset", "Aurora", "Forest", "Ember", "Nebula"}
 	selected := state.New("border-beam-color", labels[0])
-	items := []templ.Component{segmented.New(segmented.Props[string]{Options: segmented.Values(labels...), Bind: state.Bind(selected), Style: semantic.Style{"max-width": "100%", "overflow-x": "auto"}})}
+	items := []templ.Component{segmented.New(segmented.Props[string]{
+		Options: segmented.Values(labels...),
+		Bind:    state.Bind(selected),
+		Style:   semantic.Style{"align-self": "flex-start", "max-width": "100%", "overflow-x": "auto"},
+	})}
 	for _, label := range labels {
 		items = append(items, antgo.ShowWhen(state.Is(selected, label), preview(label)))
 	}

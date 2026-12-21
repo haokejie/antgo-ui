@@ -593,5 +593,5 @@ func choose(id string, choices []string, render func(string) templ.Component) te
 	for _, choice := range choices {
 		list = append(list, antgo.ShowWhen(state.Is(selected, choice), render(choice)))
 	}
-	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"}, list...)
+	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium", Align: "start"}, list...)
 }

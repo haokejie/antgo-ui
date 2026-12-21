@@ -179,7 +179,11 @@ func CollapsibleIcon() templ.Component {
 		}})
 	}
 	return flex.New(flex.Props{Orientation: flex.Vertical, Gap: "medium"},
-		segmented.New(segmented.Props[string]{Options: segmented.Values("true", "false", "auto"), Bind: state.Bind(icons)}),
+		segmented.New(segmented.Props[string]{
+			Options: segmented.Values("true", "false", "auto"),
+			Bind:    state.Bind(icons),
+			Style:   semantic.Style{"align-self": "flex-start"},
+		}),
 		antgo.ShowWhen(state.Is(icons, "true"), show("true")),
 		antgo.ShowWhen(state.Is(icons, "false"), show("false")),
 		antgo.ShowWhen(state.Is(icons, "auto"), show("auto")))

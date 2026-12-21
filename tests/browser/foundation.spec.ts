@@ -1034,6 +1034,33 @@ test("Showcase sorting respects reduced motion", async ({ page }) => {
   await healthy();
 });
 
+for (const [slug, examples] of Object.entries({
+  "border-beam": ["customized-color"],
+  drawer: ["placement", "extra", "resizable", "size"],
+  menu: ["theme", "submenu-theme"],
+  "qr-code": ["download"],
+  splitter: ["collapsibleIcon"],
+  tabs: ["custom-indicator", "placement", "slide"],
+})) {
+  test(`Showcase ${slug} keeps Segmented controls sized to their options`, async ({ page }) => {
+    await page.setViewportSize({ width: 1591, height: 1000 });
+    const healthy = await openComponent(page, `/components/${slug}`);
+    for (const example of examples) {
+      const control = page.locator(`#${slug}-demo-${example} .demo-stage .ant-segmented`);
+      await expect(control).toBeVisible();
+      const gap = await control.evaluate((root) => {
+        const last = root.querySelector(".ant-segmented-item:last-child");
+        if (!last) throw Error("missing Segmented option");
+        const end =
+          root.getBoundingClientRect().right - parseFloat(getComputedStyle(root).paddingRight);
+        return end - last.getBoundingClientRect().right;
+      });
+      expect(Math.abs(gap), example).toBeLessThan(1);
+    }
+    await healthy();
+  });
+}
+
 test("Showcase initial layout reserves space for browser controls on narrow screens", async ({
   page,
 }) => {

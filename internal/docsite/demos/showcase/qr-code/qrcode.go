@@ -125,7 +125,11 @@ func Download() templ.Component {
 		))
 	}
 	return stack(
-		segmented.New(segmented.Props[string]{Options: segmented.Values("canvas", "svg"), Bind: state.Bind(kind)}),
+		segmented.New(segmented.Props[string]{
+			Options: segmented.Values("canvas", "svg"),
+			Bind:    state.Bind(kind),
+			Style:   semantic.Style{"align-self": "flex-start"},
+		}),
 		preview("canvas"), preview("svg"),
 	)
 }
