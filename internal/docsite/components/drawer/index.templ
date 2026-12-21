@@ -1,0 +1,13 @@
+package drawerdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ DrawerExample }</code></pre>
+		<p>Open 声明受控状态，Bind 连接布尔模型；OnClose 接收关闭按钮、遮罩或 Escape 的真实事件，由调用方更新模型。AfterOpenChange 在面板动画完成后提供打开状态。</p>
+		<p>Placement 选择四个方向，Size 和 DefaultSize 支持像素数值、CSS 尺寸和 default / large。Resizable 可设置 OnResizeStart、OnResize、OnResizeEnd，均接收当前数值尺寸；MaxSize 限制拖动尺寸。Push 配置嵌套面板的推开距离。</p>
+		<p>Title、Extra、Footer、CloseIcon 和 DrawerRender 接受真实 Go 内容。ForceRender 提前挂载内容，DestroyOnHidden 在关闭动画后销毁。Loading 显示骨架屏；默认关闭后保留输入控件与草稿。</p>
+		<p>GetContainer 接受 CSS selector、container.Element 或 false，未指定时继承 Provider 容器。Mask、Closable、Focusable 分别控制遮罩、关闭按钮和焦点；Keyboard 控制 Escape。ClassNames / Styles 支持 root、mask、wrapper、section、header、title、extra、body、footer、dragger、close；旧 content 部位遵循固定上游的弃用行为。zeroRuntime 使用 drawer.Styles()。</p>
+	}
+}

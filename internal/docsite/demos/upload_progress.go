@@ -23,33 +23,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const UploadProgressExample = `upload.New(upload.Props{
-    ID: "attachments", Action: "/upload", Name: option.Some("attachment"),
-    Progress: &progress.Props{
-        ShowInfo: option.Some(true),
-        Size: progress.SizePair{Width: 288.0, Height: option.Some(14.0)},
-        StrokeLinecap: "butt",
-        StrokeColor: progress.Gradient{{Position: "0%", Color: "#13c2c2"}, {Position: "100%", Color: "#722ed1"}},
-        Success: &progress.SuccessOptions{Percent: option.Some(20.0), StrokeColor: "#52c41a"},
-        Attrs: templ.Attributes{"aria-label": "附件处理进度"},
-    },
-}, button.New(button.Props{}, antgo.Text("选择文件")))
-// Progress 使用原生 progressProps 的最终百分比，沿用真实 Progress 控件。
-// FormatTemplate / RoundingMode 在浏览器同步运行；Go 回调需显式 Upload Renderer。
-renderer, err := upload.NewRenderer("/queries/attachments/progress", upload.Props{
-    ID: "formatted-attachments", Action: "/upload",
-    Progress: &progress.Props{
-        ShowInfo: option.Some(true), Steps: option.Some(7.0),
-        Format: func(percent, success float64) content.Node {
-            return content.Text(fmt.Sprintf("已处理 %.1f%%", percent))
-        },
-        Rounding: func(step float64) float64 { return math.Floor(step) + 1 },
-    },
-}, upload.RendererConfig{Version: "attachment-progress-v1"})
-if err != nil { return err }
-mux.Handle(renderer.Path(), app.EventHandler(renderer))
-renderer.Upload(button.New(button.Props{}, antgo.Text("选择文件")))`
-
 func UploadProgressScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	makeUpload := func(profile string, style progress.Props, values []float64) (templ.Component, error) {
 		id := "upload-progress-" + profile + "-control"

@@ -1,0 +1,371 @@
+/* Reference: antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/carousel/style/index.ts (full slick structure, horizontal/vertical dot keyframes and RTL) */
+__HASH__[class~="__PREFIX__"] {
+  font-family: var(--ant-font-family);
+  font-size: var(--ant-font-size);
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"]::before,__HASH__[class~="__PREFIX__"]::after {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"],__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"] {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"]::before,__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"]::before,__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"]::after,__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"]::after {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ant-color-text);
+  font-size: var(--ant-font-size);
+  line-height: var(--ant-line-height);
+  list-style: none;
+  font-family: var(--ant-font-family);
+}
+
+__HASH__[class~="__PREFIX__"] .slick-slider {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-slider .slick-track,__HASH__[class~="__PREFIX__"] .slick-slider .slick-list {
+  transform: translate3d(0, 0, 0);
+  touch-action: pan-y;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-list {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-list:focus {
+  outline: none;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-list .slick-slide {
+  pointer-events: none;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-list .slick-slide input[class~="__ROOT_PREFIX__-radio-input"],__HASH__[class~="__PREFIX__"] .slick-list .slick-slide input[class~="__ROOT_PREFIX__-checkbox-input"] {
+  visibility: hidden;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-list .slick-slide.slick-active {
+  pointer-events: auto;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-list .slick-slide.slick-active input[class~="__ROOT_PREFIX__-radio-input"],__HASH__[class~="__PREFIX__"] .slick-list .slick-slide.slick-active input[class~="__ROOT_PREFIX__-checkbox-input"] {
+  visibility: visible;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-list .slick-slide >div>div {
+  vertical-align: bottom;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-track {
+  position: relative;
+  top: 0;
+  inset-inline-start: 0;
+  display: block;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-track::before,__HASH__[class~="__PREFIX__"] .slick-track::after {
+  display: table;
+  content: "";
+}
+
+__HASH__[class~="__PREFIX__"] .slick-track::after {
+  clear: both;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-slide {
+  display: none;
+  float: left;
+  height: 100%;
+  min-height: 1px;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-slide img {
+  display: block;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-initialized .slick-slide {
+  display: block;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-vertical .slick-slide {
+  display: block;
+  height: auto;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-prev,__HASH__[class~="__PREFIX__"] .slick-next {
+  position: absolute;
+  top: 50%;
+  width: var(--ant-carousel-arrow-size);
+  height: var(--ant-carousel-arrow-size);
+  transform: translateY(-50%);
+  color: #fff;
+  opacity: 0.4;
+  background: transparent;
+  padding: 0;
+  line-height: 0;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  z-index: 1;
+  transition: opacity var(--ant-motion-duration-slow);
+}
+
+__HASH__[class~="__PREFIX__"] .slick-prev:hover,__HASH__[class~="__PREFIX__"] .slick-next:hover,__HASH__[class~="__PREFIX__"] .slick-prev:focus,__HASH__[class~="__PREFIX__"] .slick-next:focus {
+  opacity: 1;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-prev.slick-disabled,__HASH__[class~="__PREFIX__"] .slick-next.slick-disabled {
+  pointer-events: none;
+  opacity: 0;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-prev::after,__HASH__[class~="__PREFIX__"] .slick-next::after {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc((var(--ant-carousel-arrow-size) - calc(var(--ant-carousel-arrow-size) / 1.4142135623730951)) / 2);
+  inset-inline-start: calc((var(--ant-carousel-arrow-size) - calc(var(--ant-carousel-arrow-size) / 1.4142135623730951)) / 2);
+  display: inline-block;
+  width: calc(var(--ant-carousel-arrow-size) / 1.4142135623730951);
+  height: calc(var(--ant-carousel-arrow-size) / 1.4142135623730951);
+  border: 0 solid currentcolor;
+  border-inline-start-width: 2px;
+  border-block-start-width: 2px;
+  border-radius: 1px;
+  content: "";
+}
+
+__HASH__[class~="__PREFIX__"] .slick-prev {
+  inset-inline-start: var(--ant-carousel-arrow-offset);
+}
+
+__HASH__[class~="__PREFIX__"] .slick-prev::after {
+  transform: rotate(-45deg);
+}
+
+__HASH__[class~="__PREFIX__"] .slick-next {
+  inset-inline-end: var(--ant-carousel-arrow-offset);
+}
+
+__HASH__[class~="__PREFIX__"] .slick-next::after {
+  transform: rotate(135deg);
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 15;
+  display: flex!important;
+  justify-content: center;
+  padding-inline-start: 0;
+  margin: 0;
+  list-style: none;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots-bottom {
+  bottom: var(--ant-carousel-dot-offset);
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots-top {
+  top: var(--ant-carousel-dot-offset);
+  bottom: auto;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots li {
+  position: relative;
+  display: inline-block;
+  flex: 0 1 auto;
+  box-sizing: content-box;
+  width: var(--ant-carousel-dot-width);
+  height: var(--ant-carousel-dot-height);
+  margin-inline: var(--ant-carousel-dot-gap);
+  padding: 0;
+  text-align: center;
+  text-indent: -999px;
+  vertical-align: top;
+  transition: all var(--ant-motion-duration-slow);
+  border-radius: var(--ant-carousel-dot-height);
+  overflow: hidden;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots li::after {
+  display: block;
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 0;
+  height: var(--ant-carousel-dot-height);
+  content: "";
+  background: transparent;
+  border-radius: var(--ant-carousel-dot-height);
+  opacity: 1;
+  outline: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots li button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--ant-carousel-dot-height);
+  padding: 0;
+  color: transparent;
+  font-size: 0;
+  background: var(--ant-color-bg-container);
+  border: 0;
+  border-radius: var(--ant-carousel-dot-height);
+  outline: none;
+  cursor: pointer;
+  opacity: 0.2;
+  transition: all var(--ant-motion-duration-slow);
+  overflow: hidden;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots li button:hover {
+  opacity: 0.75;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots li button::after {
+  position: absolute;
+  inset: calc(var(--ant-carousel-dot-gap) * -1);
+  content: "";
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots li.slick-active {
+  width: var(--ant-carousel-dot-active-width);
+  position: relative;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots li.slick-active:hover {
+  opacity: 1;
+}
+
+__HASH__[class~="__PREFIX__"] .slick-dots li.slick-active::after {
+  background: var(--ant-color-bg-container);
+  animation-name: __KEYFRAME_PREFIX____COMPONENT_PREFIX__-dot-animation;
+  animation-duration: var(--dot-duration);
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-prev,__HASH__[class~="__PREFIX__-vertical"] .slick-next {
+  inset-inline-start: 50%;
+  margin-block-start: unset;
+  transform: translateX(-50%);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-prev {
+  inset-block-start: var(--ant-carousel-arrow-offset);
+  inset-inline-start: 50%;
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-prev::after {
+  transform: rotate(45deg);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-next {
+  inset-block-start: auto;
+  inset-block-end: var(--ant-carousel-arrow-offset);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-next::after {
+  transform: rotate(-135deg);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots {
+  top: 50%;
+  bottom: auto;
+  flex-direction: column;
+  width: var(--ant-carousel-dot-height);
+  height: auto;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots-start {
+  inset-inline-end: auto;
+  inset-inline-start: var(--ant-carousel-dot-offset);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots-end {
+  inset-inline-end: var(--ant-carousel-dot-offset);
+  inset-inline-start: auto;
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots li {
+  width: var(--ant-carousel-dot-height);
+  height: var(--ant-carousel-dot-width);
+  margin: var(--ant-margin-xxs) 0;
+  vertical-align: baseline;
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots li button {
+  width: var(--ant-carousel-dot-height);
+  height: var(--ant-carousel-dot-width);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots li::after {
+  width: var(--ant-carousel-dot-height);
+  height: 0;
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots li.slick-active {
+  width: var(--ant-carousel-dot-height);
+  height: var(--ant-carousel-dot-active-width);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots li.slick-active button {
+  width: var(--ant-carousel-dot-height);
+  height: var(--ant-carousel-dot-active-width);
+}
+
+__HASH__[class~="__PREFIX__-vertical"] .slick-dots li.slick-active::after {
+  width: var(--ant-carousel-dot-height);
+  height: var(--ant-carousel-dot-width);
+  animation-name: __KEYFRAME_PREFIX____COMPONENT_PREFIX__-dot-vertical-animation;
+  animation-duration: var(--dot-duration);
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+__HASH__[class~="__PREFIX__-rtl"] {
+  direction: rtl;
+}
+
+@keyframes __KEYFRAME_PREFIX____COMPONENT_PREFIX__-dot-animation {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--ant-carousel-dot-active-width);
+  }
+}
+
+@keyframes __KEYFRAME_PREFIX____COMPONENT_PREFIX__-dot-vertical-animation {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--ant-carousel-dot-active-width);
+  }
+}

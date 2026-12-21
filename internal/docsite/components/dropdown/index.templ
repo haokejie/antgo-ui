@@ -1,0 +1,12 @@
+package dropdowndemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ DropdownExample }</code></pre>
+		<p>Menu 使用 menu.Props 声明条目，默认不选择；显式启用 Selectable 和 Multiple 后，选择条目保留菜单。Trigger 可组合 Hover、Click、ContextMenu，Placement 设置方向，Arrow 和 PointAtCenter 控制箭头。</p>
+		<p>Open 是受控声明，Bind 连接布尔模型，二者互斥。OnOpenChange 提供 Open 和 Info.Source（trigger 或 menu）。PopupRender 接收菜单来源，可用 origin.Component() 与真实 Go 控件组合；默认关闭保留内容，DestroyOnHidden 可销毁。服务端回调在 SSR 或 Region 更新时执行。</p>
+		<p>RenderTrigger 必须完整转发属性给一个真实 HTML 根；ButtonTrigger 直接使用已有 Button。Dropdown.Button 提供左主按钮与右菜单按钮。Provider 支持 root、item、itemTitle、itemIcon、itemContent 五个语义部位；zeroRuntime 使用 dropdown.Styles()。</p>
+	}
+}

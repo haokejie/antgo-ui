@@ -12,7 +12,7 @@ import {
   type State,
   toPathKey,
   toPathOptions,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 export type Inputs = { value?: unknown; search?: string; open?: boolean; disabled?: boolean };
 export function spec(c: CascaderConfig, input: Inputs = {}): Spec {

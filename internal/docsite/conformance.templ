@@ -1,5 +1,7 @@
 package docsite
 
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
 import "github.com/haokejie/antgo-ui/components/progress"
 import "github.com/haokejie/antgo-ui/option"
 import "fmt"
@@ -8,10 +10,10 @@ templ coverageStatistics(summary coverageSummary, quickBuild string) {
 	<section class="docs-coverage-summary" aria-label="覆盖统计">
 		<div class="docs-coverage-heading">
 			<h2>覆盖统计</h2>
-            if quickBuild != "" {
-              <span>最近快速验证 · Chromium · 构建 { quickBuild }</span>
-            }
-        </div>
+			if quickBuild != "" {
+				<span>最近快速验证 · Chromium · 构建 { quickBuild }</span>
+			}
+		</div>
 		<dl class="docs-coverage-counts">
 			<div><dt>范围总数</dt><dd>{ fmt.Sprint(summary.Total) }<span>项</span></dd><dd class="docs-coverage-description">公开组件及基础能力</dd></div>
 			for _, status := range summary.statuses() {
@@ -29,13 +31,77 @@ templ coverageStatistics(summary coverageSummary, quickBuild string) {
 			</div>
 			<div>
 				<div class="docs-coverage-progress-label"><span>快速验证</span><strong>{ fmt.Sprintf("%.1f%%", summary.percent(summary.Quick)) }<small>{ fmt.Sprintf("%d / %d 项", summary.Quick, summary.Total) }</small></strong></div>
-                @progress.New(progress.Props{ID: "coverage-quick-progress", Percent: option.Some(summary.percent(summary.Quick)), ShowInfo: option.Some(false), Size: "small", StrokeColor: "var(--ant-color-primary)", Attrs: templ.Attributes{"aria-label": "快速验证进度", "aria-valuetext": summary.progressText(summary.Quick)}})
-            </div>
-            <div>
-                <div class="docs-coverage-progress-label"><span>完整验证</span><strong>{ fmt.Sprintf("%.1f%%", summary.percent(summary.Verified)) }<small>{ fmt.Sprintf("%d / %d 项", summary.Verified, summary.Total) }</small></strong></div>
+				@progress.New(progress.Props{ID: "coverage-quick-progress", Percent: option.Some(summary.percent(summary.Quick)), ShowInfo: option.Some(false), Size: "small", StrokeColor: "var(--ant-color-primary)", Attrs: templ.Attributes{"aria-label": "快速验证进度", "aria-valuetext": summary.progressText(summary.Quick)}})
+			</div>
+			<div>
+				<div class="docs-coverage-progress-label"><span>完整验证</span><strong>{ fmt.Sprintf("%.1f%%", summary.percent(summary.Verified)) }<small>{ fmt.Sprintf("%d / %d 项", summary.Verified, summary.Total) }</small></strong></div>
 				@progress.New(progress.Props{ID: "coverage-verified-progress", Percent: option.Some(summary.percent(summary.Verified)), ShowInfo: option.Some(false), Size: "small", StrokeColor: "var(--ant-color-success)", Attrs: templ.Attributes{"aria-label": "完整验证进度", "aria-valuetext": summary.progressText(summary.Verified)}})
 			</div>
 		</div>
 		<p class="docs-coverage-explanation">快速验证检查每项的代表性行为，展开详情可查看用例。完整验证还要求 API、状态、交互、视觉、主题和响应式均通过验收。两项进度分别统计。</p>
 	</section>
+}
+
+templ coverageArticle(catalog catalog) {
+	<h1>兼容性覆盖</h1>
+	<p class="docs-lead">对照 Ant Design 6.7.4 的公开接口，查看每个组件的 Go 包、测试依据和已知差异。</p>
+	<div class="docs-notice">清单包含 { fmt.Sprint(len(catalog.Components)) } 项公开组件和基础能力。标为 <code>partial</code> 的项目仍有功能差异，或缺少完整验证。展开详情可查看依据。</div>
+	@coverageStatistics(catalog.Coverage, catalog.QuickBuild)
+	<h2 id="compatibility">兼容性清单</h2>
+	<div class="docs-coverage-filters">
+		<label class="docs-filter">
+			@shared.Glyph("search")
+			<input type="search" aria-label="筛选兼容性清单" placeholder="组件名称或 Go 包名"/>
+		</label>
+		<select aria-label="覆盖状态">
+			<option value="">全部状态</option>
+			for _, item := range catalog.Coverage.statuses() {
+				<option value={ item.Status }>{ item.Label }</option>
+			}
+		</select>
+		<output aria-live="polite"></output>
+	</div>
+	<div class="docs-table-scroll docs-coverage-table">
+		<table aria-label="兼容性覆盖清单">
+			<thead><tr><th>上游导出</th><th>Go 包</th><th>覆盖状态</th><th>上游 API 行数</th><th>当前范围与缺口</th></tr></thead>
+			<tbody>
+				for _, component := range catalog.Components {
+					<tr data-status={ component.Status }>
+						<td>{ component.Upstream }</td>
+						<td><code>{ component.Package }</code></td>
+						<td><span class={ "docs-status", "docs-status-" + component.Status }>{ component.Status }</span></td>
+						<td>{ fmt.Sprint(len(component.APIRows)) }</td>
+						<td>
+							<details class="docs-coverage-details" data-coverage-component={ component.Upstream }>
+								<summary aria-label={ component.Upstream + " 兼容性详情" }>
+									if component.Status == "verified" {
+										核验依据
+									} else {
+										范围与缺口
+									}
+								</summary>
+								<p>{ component.Review }</p>
+								if component.Quick != nil {
+									<p class="docs-coverage-check"><strong>快速验证通过</strong> · <code>{ component.Quick.File }</code><br/>{ component.Quick.Title }</p>
+								}
+								if component.Proof != "" {
+									<p>{ component.Proof }</p>
+								}
+								<a href={ "https://github.com/ant-design/ant-design/tree/f7d669e065e0d1a4cc0f36c9afbb37a98a699812/" + component.Source } target="_blank" rel="noopener noreferrer">React 6.7.4 · { component.Source }</a>
+								if len(component.Gaps) > 0 {
+									<p><strong>使用限制与待验证场景</strong></p>
+									<ul>
+										for _, gap := range component.Gaps {
+											<li>{ gap }</li>
+										}
+									</ul>
+								}
+							</details>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+	<p class="docs-no-results" hidden>没有匹配的记录，请调整关键词或覆盖状态。</p>
 }

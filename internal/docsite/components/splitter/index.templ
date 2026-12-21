@@ -1,0 +1,13 @@
+package splitterdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ SplitterExample }</code></pre>
+		<p>Panel 或 Items 声明面板。DefaultSize 设置初始尺寸，Size 设置受控尺寸；Min 和 Max 限制拖动范围，数字表示像素，百分比字符串按容器尺寸换算。Resizable 可关闭相邻面板之间的拖动。</p>
+		<p>Orientation 选择横向或纵向，Lazy 在松开后提交尺寸。Collapsible 设置折叠方向、图标和动画；默认保留 Go 内容，DestroyOnHidden 可在折叠时销毁。折叠按钮支持 Enter 和空格。</p>
+		<p>Bind 连接尺寸数组模型，与显式 Panel.Size 互斥。OnResizeStart、OnResize、OnResizeEnd 接收实际像素数组；OnCollapse 同时提供折叠状态和尺寸。OnDraggerDoubleClick 提供手柄索引，可由调用方恢复模型尺寸。</p>
+		<p>Provider 支持 root、panel、dragger.default 和 dragger.active。固定上游只应用 dragger.default 样式，active 类在拖动时叠加；zeroRuntime 使用 splitter.Styles()。</p>
+	}
+}

@@ -1,0 +1,10 @@
+package stepsdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ StepsExample }</code></pre>
+		<p>Items 按顺序声明步骤，Title 和 Content 分别显示标题和说明。Current 指定当前步骤，默认从 0 开始计数。使用 Bind 连接数值模型后，可通过鼠标或键盘切换步骤。OnChange 接收新的步骤索引。</p>
+	}
+}

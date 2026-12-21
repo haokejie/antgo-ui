@@ -1,0 +1,15 @@
+package radiodemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ radioExample }</code></pre>
+		<h2>值、状态与内容</h2>
+		<p>New / Button 使用同一实现。Checked / DefaultChecked / Bind 支持受控、非受控与 bool 模型；受控值优先于默认值。Group 通过 GroupProps[T] / Choice[T] 传递类型化选项，Value / DefaultValue 为 option.Value[*T]，Bind 为 state.Binding[*T]。T 支持 string / number / boolean 或异质 value.Value。省略初值保留 undefined，显式 null 表示空选择；重复值保持独立原生 input。对象引用身份与非有限值仍列为缺口，不以 JSON 结构相等替代引用相等。</p>
+		<p>非空 Options 覆盖 children，空 Options 保留；Label 与 Go / templ 内容单次渲染，HasLabel 可声明 opaque 空内容。Provider.Radio 整体替换，只作用成员的 root / icon / label；Radio.Group 与 Checkbox.Group 支持 root、item、itemIcon 和 itemLabel。成员样式依次合并 Provider、Group 和成员声明。ResolveSemantic 在 Go 渲染时读取当前组值和生效配置。显式子项 Disabled=false 可覆盖 Group，Options 中则按 option.disabled || group.disabled。</p>
+		<h2>原生交互与 Ref</h2>
+		<p>原生键盘和同 name 互斥保持浏览器行为；Group 自己只有一个选择值，成员先通知，组值变化后才通知 Group。未受控单项的 wrapper-checked 不跟随内部状态更新。普通 HTML form.reset 只重置 DOM input；Form.Reset 通过已有字段事务重新建立状态。异步 Go 回调接收快照，不能同步执行 React SyntheticEvent 方法；同步选项用 Events 声明。</p>
+		<p>Ref.ID() / InputID() 指实际 input，NativeElementID() 指原生内部 span，WrapperID() 指外层 label；这是明确的 Go ID 映射。Focus / Blur 使用既有事件 publication。组件资源按需加载，结构规则由共享前缀样式维护，语义样式使用 nonce，16 个组件 token 与全局作用域一致。</p>
+	}
+}

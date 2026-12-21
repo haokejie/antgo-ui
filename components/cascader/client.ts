@@ -36,7 +36,7 @@ import {
   toPathKey,
   toPathOptions,
   transition,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { createView, type Sources } from "./view";
 
 const json = (value: unknown) => structuredClone(value) as JSONValue;

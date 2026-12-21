@@ -12,14 +12,6 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
-const FloatButtonExample = `floatbutton.Group(floatbutton.GroupProps{
-    Props: floatbutton.Props{Type: floatbutton.Primary},
-    Trigger: floatbutton.ClickTrigger,
-},
-    floatbutton.New(floatbutton.Props{Tooltip: "帮助"}),
-    floatbutton.New(floatbutton.Props{Tooltip: "反馈"}),
-)`
-
 func floatButtonPreview(children ...templ.Component) templ.Component {
 	return element.New("div", element.Props{Style: semantic.Style{"height": "220px", "width": "100%", "position": "relative", "display": "flex", "align-items": "center", "gap": "16px"}}, children...)
 }

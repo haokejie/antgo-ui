@@ -1,0 +1,36 @@
+package datepickerdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ DatePickerExample }</code></pre>
+		<h3>月、季度、年与整周</h3>
+		<pre><code>{ DatePickerModesExample }</code></pre>
+		<h3>周期范围与多选</h3>
+		<pre><code>{ DatePickerPeriodExample }</code></pre>
+		<p>RangeProps.Picker 与 MultipleProps.Picker 同样支持 Month、Quarter、Year、Week，默认 Date。范围使用对应粒度的原双面板，临时 Mode 与最终 Picker 独立；两端值仍是 *datepicker.RangeValue，多选仍是 []date.Value。周号、跨年归属、比较与增删均沿当前 locale 和 Dayjs。</p>
+		<p>周期多选保留源组件的行为：初始数组不预先去重，面板点击切换一个同周期项，标签关闭移除该周期的全部项。默认 Order=true 只按原提交时机排序；Order=false 保留选择顺序。日期值不会按月份、季度、年份或周显示格式额外截断。清空的 null 与逐项移除后的空数组保持区别，Form/Region 继续使用同一模型。</p>
+		<p>Picker 选择 Date、Month、Quarter、Year 或 Week，省略时为 Date。它决定最终选择粒度；Mode 只控制临时面板，例如季度选择可先展示年份面板，选年后回到季度面板，选季度才提交。Value、PickerValue、Mode 与各自绑定保持独立。</p>
+		<p>默认格式沿原组件使用 YYYY-MM、YYYY-[Q]Q、YYYY 和 gggg-wo。Week 的周号、起始日及跨年归属由当前 locale 决定；原子模型仍保存完整 date.Value，DateString 提供按模式显示的文字。输入、清空与外部模型更新共用原状态机，Go 单元格回调获得实际 quarter 或 week 类型。</p>
+		<p>Value、DefaultValue 与 Bind 使用原子 date.Value。null 表示空值，未给值时输入框保持为空；Now 只提供面板游标和“今天”。ValueKind 默认使用仅日期，已有有效值保留其种类、clock 与 offset；固定 offset 空值策略须明确声明。</p>
+		<p>Format 接受字符串或字符串列表，首项负责显示，多项按顺序严格解析。输入草稿、面板候选值与已提交值独立处理。有效日期沿原提交流程更新模型，支持 Enter、Tab、Escape、清空、确认、独立 Open / Mode / PickerValue 及对应 Bind。</p>
+		<h3>分段日期输入</h3>
+		<pre><code>{ DatePickerMaskExample }</code></pre>
+		<p>MaskFormat 支持 YYYY、MM、DD、HH、mm、ss、SSS 分段。左右键移动分段，上下键调整分段值，退格或 Delete 清除当前分段。符合格式的完整日期可粘贴。失焦时按 PreserveInvalidOnBlur 决定是否保留无效草稿，Form 仍使用 date.Value 或原子日期对。Multiple 按格式显示标签，并继续通过面板选择。</p>
+		<p>OnChange 与 OnCalendarChange 的 DateString 使用 value.Value，保留 string、null、undefined；字符串可用 Decode(&amp;text) 读取。清空值使用 date.Null()。命名 Form.Item 复用日期 codec、normalize、required/type=date 与真实 typed submit。</p>
+		<h3>多选日期</h3>
+		<p>datepicker.Multiple 使用 MultipleProps 与 typed []date.Value 绑定。Value、DefaultValue 使用 option.Value 区分未指定、null 和显式空数组；清除可能产生 null，删完最后一项可产生空数组，两者不会合并。MultipleChange 的 DateString 保留原字符串数组或 null。</p>
+		<p>Order 默认 true，按原 calendar 和提交时机排序，初始数组不会预排序或去重。多选默认不要求确认，但逐格选择不自动关闭；显式 NeedConfirm 可显示确认按钮。MaxTagCount 的数字或 responsive 只控制标签折叠，不限制模型中的日期数。</p>
+		<p>MultipleRef 操作同一选择器的 Focus/Blur，不承诺不存在的 InputID。Go 标签通过有限 Tags 或 NewMultipleRenderer 配置中的 TagRender 提供，TagInfo.Origin 与 Close 保留原标签及关闭动作。多选沿用 DatePicker 语义、Provider 和主题，不支持 time/showTime 组合。</p>
+		<h3>日期范围</h3>
+		<p>datepicker.Range 使用 RangeProps 与单个 typed 范围模型。RangeValue 是两个 date.Value 的固定数组，指针保留顶层 null，每端继续保留 date.Null 与 date.Undefined；Value/DefaultValue 的 option 区分未指定和显式空范围。固定数组在解码前校验两个元素，拒绝静默补齐或截断。</p>
+		<p>两个输入共享同一范围值。RangeRef.WithInputIDs 可以分别设置两端的输入 ID，留空的一端沿用默认值。通过 RangeRef.InputID(0/1) 获取 ID，通过 Focus(index) 聚焦。需要确认时，修改起始端后先点确定，再选择和确认结束端。Disabled 可分别禁用两端，AllowEmpty 控制允许空端点，日期模式显示双面板；ShowTime 的 RangeTimeOptions 保留两端默认时间。表单提交使用 *datepicker.RangeValue，DateString 仍保留原数组或 null。</p>
+		<p>RangePicker 配置只负责 Class、Style、Variant、Separator；日期/时间语义与 suffix、clear 继续使用对应 Provider。Go 单元格、面板和页脚通过显式 RangeRenderer 更新，内容身份保留端点和面板位置，Region 沿用同一模型与浮层生命周期。</p>
+		<p>ShowWeek 独立开关周号列。PreviewValue 设为 option.Some(false) 后，悬停日期时保留输入文字。PrevIcon、NextIcon、SuperPrevIcon、SuperNextIcon 可替换四个导航图标。</p>
+		<p>默认头部使用原生导航按钮。Cells 与 ExtraFooter 可提供有限 Go 内容；持续 CellRender、PanelRender、ExtraFooter 或 DisabledDate 回调通过明确版本的 HTTP Renderer 执行。Provider.DatePicker 支持语义、Variant、SuffixIcon 与 AllowClear；popup 同名 part 的局部样式字典整体替换 Provider，PopupStyle 最后逐属性覆盖。</p>
+		<p>ShowTime 接受 bool 或 TimeOptions，复用同一输入与日期模型显示日期和时间。NeedConfirm 使用 option.Value[bool]；时间模式默认需要确认，Some(false) 明确关闭确认。日期时间值使用 local-datetime 或明确的 offset-datetime，不能用 date-only 丢弃选中的时间。</p>
+		<p>ClockBrowser 在浏览器接管后使用当地时间。ClockZone 配合 Zone 指定 IANA 时区，例如 Asia/Shanghai。时钟只影响当前时间和默认游标。</p>
+		<p>日期组件共用 Dayjs 1.11.23 和公共 date.ClockPolicy。未指定 Now / Clock 时使用 UTC calendar 域，与浏览器当地时区默认值不同；显式 Now 未指定 Clock 时保持快照。函数或 mask 格式等完整能力仍见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

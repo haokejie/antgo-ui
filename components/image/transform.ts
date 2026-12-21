@@ -7,7 +7,7 @@ import {
   type Transform,
   wheelRatio,
   zoom,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 const initial = (): Transform => ({ x: 0, y: 0, rotate: 0, scale: 1, flipX: false, flipY: false });
 export type TransformSaved = {

@@ -1,0 +1,37 @@
+package guides
+
+templ Warnings(gallery templ.Component) {
+	<h1>开发诊断</h1>
+	<p class="docs-lead">开发模式提示兼容 API 的迁移方式，生产模式保持安静。打开浏览器控制台查看诊断。</p>
+	<p><a href="/configuration/warnings">开发模式</a> · <a href="/configuration/warnings?mode=production">生产模式</a> · <a href="/configuration">通用配置</a></p>
+	<p>在 antgo.Options 中设置 Development: true；Warning 控制局部诊断级别，空对象恢复默认严格模式。</p>
+	@gallery
+	<h2>Go 用法</h2>
+	<pre><code>{ warningExample }</code></pre>
+	<h2>诊断配置与输出</h2>
+	<div class="docs-table-scroll">
+		<table aria-label="开发诊断参数">
+			<thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead>
+			<tbody>
+				<tr><td>Options.Development</td><td>启用 Go 与浏览器开发诊断</td><td>false</td></tr>
+				<tr><td>Options.WarningHandler</td><td>成功 Go 渲染后接收 Warning；不同请求可并发调用</td><td>标准日志</td></tr>
+				<tr><td>Warning.Strict</td><td>false 聚合弃用信息；usage/breaking 仍逐条输出</td><td>严格模式</td></tr>
+				<tr><td>config.Props.Warning</td><td>nil 继承；空对象恢复严格模式；Strict=null 报错</td><td>继承</td></tr>
+			</tbody>
+		</table>
+	</div>
+	<p>Go 按请求去重并提供完整聚合快照；浏览器按页面去重，首条 console.warn 的聚合对象会继续更新。SSR 失败和浏览器挂载回滚不发布；Go 成功响应与浏览器成功挂载分别诊断。</p>
+}
+
+const warningExample = `app, err := antgo.New(antgo.Options{
+    Development: true,
+    WarningHandler: func(w antgo.Warning) { log.Print(w.Message, w.Deprecated) },
+})
+if err != nil { log.Fatal(err) }
+page := app.Document(antgo.PageProps{},
+    config.Provider(config.Props{Warning: &config.WarningConfig{
+        Strict: option.Some(false),
+    }}, switcher.New(switcher.Props{Size: switcher.Default})),
+)
+// Replace Default with Medium to remove this Switch migration warning.
+// Render page with the same standard Go or templ integration.`

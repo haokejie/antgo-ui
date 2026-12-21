@@ -1,1 +1,1 @@
-export * from "./native_gen.mjs";
+export * from "./model.mjs";

@@ -1,7 +1,15 @@
-import { isSupportPath2d } from "@rc-component/qrcode/es/utils";
 import type { QRCodePlan, QRCodePlanInput } from "../../internal/browser/generated/protocol";
 
-// rc-qrcode's canvas effect, including its non-Path2D branch and failed-image behavior.
+const isSupportPath2d = (() => {
+  if (typeof Path2D === "undefined") return false;
+  try {
+    new Path2D().addPath(new Path2D());
+    return true;
+  } catch {
+    // Some browsers expose a partial Path2D implementation.
+    return false;
+  }
+})();
 export function draw(
   canvas: HTMLCanvasElement,
   input: QRCodePlanInput,

@@ -1,0 +1,166 @@
+{
+  "Group": "通用",
+  "Order": 4,
+  "Subtitle": "排版",
+  "Slug": "typography",
+  "Name": "Typography",
+  "Package": "typography",
+  "Upstream": "typography",
+  "Description": "文本的基本格式。",
+  "When": "当需要展示标题、段落、列表内容时使用，如文章/博客/日志的文本样式。当需要一列基于文本的基础操作时，如拷贝/省略/可编辑。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "展示文档样例。"
+    },
+    {
+      "Key": "title",
+      "Title": "标题组件",
+      "Description": "展示不同级别的标题。"
+    },
+    {
+      "Key": "text",
+      "Title": "文本与超链接组件",
+      "Description": "内置不同样式的文本以及超链接组件。"
+    },
+    {
+      "Key": "shimmer",
+      "Title": "闪烁文字",
+      "Description": "文字闪烁效果，常用于展示“正在思考/加载”状态。通过 Shimmer 为 Text、Title、Paragraph 和 Link 开启效果。"
+    },
+    {
+      "Key": "editable",
+      "Title": "可编辑",
+      "Description": "提供可编辑的交互能力。"
+    },
+    {
+      "Key": "copyable",
+      "Title": "可复制",
+      "Description": "提供可复制的交互能力及相关配置。"
+    },
+    {
+      "Key": "ellipsis",
+      "Title": "省略号",
+      "Description": "多行文本省略。你可以通过 Tooltip 属性配置省略展示内容，大量文本时推荐优先使用 Expandable。"
+    },
+    {
+      "Key": "ellipsis-controlled",
+      "Title": "受控省略展开/收起",
+      "Description": "受控多行文本省略。"
+    },
+    {
+      "Key": "ellipsis-middle",
+      "Title": "省略中间",
+      "Description": "使用省略后缀保留文本末尾信息，适合显示较长的文件名。"
+    },
+    {
+      "Key": "suffix",
+      "Title": "后缀",
+      "Description": "添加后缀的省略。"
+    },
+    {
+      "Key": "table",
+      "Title": "表格",
+      "Description": "为 Typography 内的原生 <table> 元素提供默认样式，适用于在文档中展示表格内容（如价格表、对比表等），无需使用完整的 Table 组件。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含排版基础样式、布局和定位。"
+    },
+    {
+      "Name": "actions",
+      "Description": "操作区域元素，包含复制、编辑、展开/收起等操作按钮的布局和间距样式。"
+    },
+    {
+      "Name": "action",
+      "Description": "单个操作按钮元素，包括复制、编辑、展开、收起按钮的样式，如内边距、圆角、颜色等。"
+    },
+    {
+      "Name": "textarea",
+      "Description": "可编辑模式下的 TextArea 元素样式，用于自定义编辑输入框的类名和内联样式。"
+    }
+  ],
+  "Fields": {
+    "RowsBind": "将段落或标题的省略行数绑定到本地数值，与 Rows 互斥。",
+    "Placement": "设置操作栏相对于文本的位置。",
+    "Type": "文本类型。",
+    "Disabled": "禁用文本。",
+    "Code": "添加代码样式。",
+    "Mark": "添加标记样式。",
+    "Underline": "添加下划线样式。",
+    "Delete": "添加删除线样式。",
+    "Strong": "是否加粗。",
+    "Keyboard": "添加键盘样式。",
+    "Italic": "是否斜体。",
+    "Actions": "配置操作栏。",
+    "Editable": "是否可编辑，为对象时可对编辑进行控制。",
+    "Copyable": "是否可拷贝，为对象时可进行各种自定义。",
+    "Ellipsis": "自动溢出省略，为对象时不能设置省略行数、是否可展开、onExpand 展开事件。",
+    "Shimmer": "展示闪烁文字效果，为对象时可进行配置。",
+    "Text": "拷贝到剪切板里的文本。",
+    "Icon": "自定义拷贝图标：[默认图标, 拷贝后的图标]。",
+    "Tooltips": "自定义提示文案，为 false 时隐藏文案。",
+    "Format": "剪切板数据的 Mime Type。",
+    "TabIndex": "自定义复制按钮的 tabIndex。",
+    "OnCopy": "拷贝成功的回调函数。",
+    "Editing": "控制是否是编辑中状态。",
+    "Tooltip": "自定义提示文本，为 false 时关闭。",
+    "EnterIcon": "编辑文本时显示的确认图标。",
+    "TriggerType": "编辑模式触发器类型，图标、文本或者两者都设置（不设置图标作为触发器时它会隐藏）。",
+    "MaxLength": "编辑中文本域最大长度。",
+    "AutoSize": "自动 resize 文本域。",
+    "OnStart": "进入编辑中状态时触发。",
+    "OnCancel": "按 ESC 退出编辑状态时触发。",
+    "OnEnd": "按 ENTER 结束编辑状态时触发。",
+    "OnChange": "文本域编辑完成时触发。",
+    "Rows": "最多显示的行数。",
+    "Expandable": "是否可展开。",
+    "Suffix": "自定义省略内容后缀。",
+    "Symbol": "自定义展开描述文案。",
+    "DefaultExpanded": "默认展开或收起。",
+    "Expanded": "展开或收起。",
+    "OnExpand": "点击展开或收起时的回调。",
+    "OnEllipsis": "触发省略时的回调。",
+    "Duration": "光斑扫过时间，单位为秒。数字默认等待 1 秒，数组可分别设置扫过和等待时间。",
+    "Level": "重要程度，相当于 h1、h2、h3、h4、h5。"
+  },
+  "Defaults": {
+    "ActionsConfig.Placement": "end",
+    "BlockProps.Disabled": "false",
+    "BlockProps.Code": "false",
+    "BlockProps.Mark": "false",
+    "BlockProps.Underline": "false",
+    "BlockProps.Delete": "false",
+    "BlockProps.Strong": "false",
+    "BlockProps.Keyboard": "false",
+    "BlockProps.Italic": "false",
+    "BlockProps.Editable": "false",
+    "BlockProps.Copyable": "false",
+    "BlockProps.Ellipsis": "false",
+    "BlockProps.Shimmer": "false",
+    "CopyConfig.TabIndex": "0",
+    "EditConfig.Editing": "false",
+    "EditConfig.Tooltip": "编辑",
+    "EditConfig.AutoSize": "true",
+    "EditConfig.TabIndex": "0",
+    "EllipsisConfig.Rows": "1",
+    "EllipsisConfig.Symbol": "展开 收起",
+    "EllipsisConfig.Tooltip": "编辑",
+    "ShimmerConfig.Duration": "1",
+    "TitleProps.Level": "1"
+  },
+  "Tokens": {
+    "titleMarginBottom": "标题下间距",
+    "titleMarginTop": "标题上间距"
+  },
+  "FAQ": [
+    {
+      "Question": "标题和段落如何选择？",
+      "Answer": "标题用 Title 表示层级，正文用 Paragraph，行内强调或标记用 Text。省略多行文本时要给容器留出可测量的宽度。"
+    }
+  ]
+}

@@ -2,7 +2,6 @@ package docsite
 
 import (
 	"net/http"
-	"net/url"
 	"strings"
 )
 
@@ -75,16 +74,8 @@ func documentation(nav siteNav) documentNav {
 	if nav.Route == overviewRoute {
 		d.Current = order[0]
 	}
-	if nav.Section == "组件" && d.Category != "" {
-		d.Package = strings.ToLower(d.Current.Name())
-		switch d.Package {
-		case "icon":
-			d.Package = "icons"
-		case "select":
-			d.Package = "selectbox"
-		case "switch":
-			d.Package = "switcher"
-		}
+	if nav.Showcase != nil {
+		d.Package = nav.Showcase.Package
 	}
 	for i, page := range order {
 		if page == d.Current {
@@ -105,8 +96,4 @@ func (d documentNav) packagePath() string {
 		return d.Package
 	}
 	return "components/" + d.Package
-}
-
-func (d documentNav) exampleURL(id string) string {
-	return d.Route + "?example=" + url.QueryEscape(id)
 }

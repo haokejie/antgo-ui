@@ -106,7 +106,7 @@ before(async () => {
         import {followCarousel} from "./control";
         import {latestFrame} from "../../internal/browser/shared/frame";
         import {slideHandler, changeSlide, autoplay, pause, play, initializedState, getOnDemandLazySlides,
-          getTrackCSS, getTrackLeft, swipeStart, swipeMove, swipeEnd} from "./native_gen.mjs";
+          getTrackCSS, getTrackLeft, swipeStart, swipeMove, swipeEnd} from "./model.mjs";
         import {isRecord} from "../../internal/browser/shared/schema";
         export function create(clock, overrides = {}, count = 3, responsive = []) {
           const {setTimeout, setInterval, clearTimeout, clearInterval, performance} = clock;

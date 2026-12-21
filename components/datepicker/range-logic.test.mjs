@@ -14,7 +14,7 @@ const result = await build({
 const api = await import(
   `data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`
 );
-const native = await import("./native_gen.mjs");
+const native = await import("./model.mjs");
 const day = (value) => ({ kind: "date-only", civil: { year: 2026, month: 11, day: value } });
 const clock = (hour) => ({
   kind: "local-datetime",

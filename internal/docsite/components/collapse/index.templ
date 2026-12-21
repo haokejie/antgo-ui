@@ -1,0 +1,10 @@
+package collapsedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ CollapseExample }</code></pre>
+		<p>Items 声明标题和内容，Accordion 启用手风琴。ActiveKey 为受控值，DefaultActiveKey 为初始值，BindActiveKey 绑定字符串数组模型；OnChange 发送展开项的键数组。Collapsible 设置标题、图标或禁用操作，ForceRender 提前挂载内容，DestroyOnHidden 在收起后销毁内容。zeroRuntime 使用 collapse.Styles()。</p>
+	}
+}

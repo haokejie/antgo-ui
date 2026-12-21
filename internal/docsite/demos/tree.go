@@ -17,19 +17,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const TreeExample = `selected := state.New("selected", []string{})
-tree.New(tree.Props[string]{
-    ID: "project-tree", BindSelected: state.Bind(selected),
-    DefaultExpandedKeys: option.Some([]string{"project"}),
-    TreeData: []tree.Node{{
-        Key: "project", Title: content.Text("项目"),
-        Children: []tree.Node{
-            {Key: "docs", Title: content.Text("文档")},
-            {Key: "src", Title: content.Text("源码")},
-        },
-    }},
-})`
-
 func treeNormalNodes() []tree.Node {
 	return []tree.Node{{Key: "project", Title: content.Text("AntGo UI"), Children: []tree.Node{
 		{Key: "docs", Title: content.Text("文档"), Children: []tree.Node{

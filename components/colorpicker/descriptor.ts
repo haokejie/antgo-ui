@@ -5,7 +5,7 @@ import {
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { validatePreparedContent } from "../../internal/browser/shared/prepared-content";
 import { preparedSpec, stylePlan } from "./logic";
-import { initial, readState } from "./native_gen.mjs";
+import { initial, readState } from "./model.mjs";
 export function read(root: HTMLElement) {
   const c = parseColorPickerConfig(JSON.parse(root.dataset.antgoProps ?? "")),
     prefix = componentPrefix(root);

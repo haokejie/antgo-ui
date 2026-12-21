@@ -48,7 +48,7 @@ import {
   stickyHeader,
   toTaggedKey,
   virtualScroll,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 type Row = { node: HTMLElement; source: string };
 export const validate = (root: HTMLElement, context: ComponentContext) => {

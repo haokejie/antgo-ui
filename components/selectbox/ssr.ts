@@ -12,7 +12,7 @@ import { validateBaseSelectFrame } from "../../internal/browser/shared/base-sele
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { logicalValue } from "../../internal/browser/shared/sparse";
-import { comboNoValue, comboSearch } from "../autocomplete/native_gen.mjs";
+import { comboNoValue, comboSearch } from "../autocomplete/model.mjs";
 import {
   collectOptions,
   convert2LabelValues,

@@ -31,7 +31,7 @@ before(async () => {
     ["react", "19.2.5"],
   ])
     assert.equal(require(`${name}/package.json`).version, version);
-  candidate = await import("../../components/mentions/native_gen.mjs");
+  candidate = await import("../../components/mentions/model.mjs");
   assert.deepEqual(
     Object.keys(candidate).sort(),
     [

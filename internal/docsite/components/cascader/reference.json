@@ -1,0 +1,247 @@
+{
+  "Group": "数据录入",
+  "Order": 2,
+  "Subtitle": "级联选择",
+  "Slug": "cascader",
+  "Name": "Cascader",
+  "Package": "cascader",
+  "Upstream": "cascader",
+  "Description": "级联选择框。",
+  "When": "需要从一组相关联的数据集合进行选择，例如省市区，公司层级，事物分类等。从一个较大的数据集合中进行选择时，用多级分类进行分隔，方便选择。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "省市区级联。"
+    },
+    {
+      "Key": "default-value",
+      "Title": "默认值",
+      "Description": "默认值通过数组的方式指定。"
+    },
+    {
+      "Key": "custom-trigger",
+      "Title": "可以自定义显示",
+      "Description": "切换按钮和结果分开。"
+    },
+    {
+      "Key": "hover",
+      "Title": "移入展开",
+      "Description": "通过移入展开下级菜单，点击完成选择。"
+    },
+    {
+      "Key": "disabled-option",
+      "Title": "禁用选项",
+      "Description": "通过指定 Options 里的 Disabled 字段。"
+    },
+    {
+      "Key": "change-on-select",
+      "Title": "选择即改变",
+      "Description": "这种交互允许只选中父级选项。"
+    },
+    {
+      "Key": "multiple",
+      "Title": "多选",
+      "Description": "一次性选择多个选项。通过添加 DisableCheckbox 属性,选择具体某一个checkbox禁用 。可以通过类名修改禁用的样式。"
+    },
+    {
+      "Key": "showCheckedStrategy",
+      "Title": "自定义回填方式",
+      "Description": "通过设置 ShowCheckedStrategy 选择回填方式。"
+    },
+    {
+      "Key": "size",
+      "Title": "大小",
+      "Description": "不同大小的级联选择器。"
+    },
+    {
+      "Key": "custom-render",
+      "Title": "自定义已选项",
+      "Description": "例如给最后一项加上邮编链接。"
+    },
+    {
+      "Key": "search",
+      "Title": "搜索",
+      "Description": "可以直接搜索选项并选择。"
+    },
+    {
+      "Key": "lazy",
+      "Title": "动态加载选项",
+      "Description": "使用 LoadData 实现动态加载选项。"
+    },
+    {
+      "Key": "fields-name",
+      "Title": "自定义字段名",
+      "Description": "自定义字段名。"
+    },
+    {
+      "Key": "suffix",
+      "Title": "前后缀",
+      "Description": "通过 Prefix 自定义前缀，通过 Suffix 自定义选择框后缀，通过 ExpandIcon 自定义次级菜单展开图标。"
+    },
+    {
+      "Key": "custom-dropdown",
+      "Title": "扩展菜单",
+      "Description": "使用 PopupRender 对下拉菜单进行自由扩展。"
+    },
+    {
+      "Key": "placement",
+      "Title": "弹出位置",
+      "Description": "可以通过 Placement 手动指定弹出的位置。"
+    },
+    {
+      "Key": "variant",
+      "Title": "形态变体",
+      "Description": "Cascader 形态变体，可选 outlined filled borderless underlined 四种形态。"
+    },
+    {
+      "Key": "status",
+      "Title": "自定义状态",
+      "Description": "使用 Status 为 Cascader 添加状态，可选 error 或者 warning。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    },
+    {
+      "Key": "panel",
+      "Title": "面板使用",
+      "Description": "适用于一些需要内嵌适用的场景。",
+      "Wide": true
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含相对定位、行内 flex 布局、光标样式、过渡动画、边框等选择器容器的基础样式。"
+    },
+    {
+      "Name": "prefix",
+      "Description": "前缀元素，包含前缀内容的布局和样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "多选容器，包含已选项的布局、间距、换行相关样式。"
+    },
+    {
+      "Name": "placeholder",
+      "Description": "占位符元素，包含占位符文本的字体样式和颜色。"
+    },
+    {
+      "Name": "clear",
+      "Description": "清除按钮元素，包含清除按钮的布局、样式和交互效果。"
+    },
+    {
+      "Name": "input",
+      "Description": "输入框元素，包含搜索输入框的样式、光标控制、字体继承等搜索相关样式，去除了边框样式。"
+    },
+    {
+      "Name": "suffix",
+      "Description": "后缀元素，包含后缀内容的布局和样式，如清除按钮、箭头图标等。"
+    },
+    {
+      "Name": "item",
+      "Description": "多选项元素，包含边框、背景、内边距、外边距样式。"
+    },
+    {
+      "Name": "itemContent",
+      "Description": "多选项内容区域，包含文字的省略样式。"
+    },
+    {
+      "Name": "itemRemove",
+      "Description": "多选项移除按钮，包含字体相关样式。"
+    }
+  ],
+  "Fields": {
+    "RenderMode": "首屏渲染位置，省略时继承。Auto 在浏览器生成普通选择框回显，独立面板根据选项数量决定。自定义 Go 内容使用 Server。",
+    "BindPlacement": "绑定弹层位置。与 Placement 互斥，改变位置时保留选择和输入。",
+    "Value": "指定选中项。",
+    "Label": "清除按钮的无障碍名称。",
+    "Disabled": "禁用。",
+    "Filter": "接收 inputValue path 两个参数，当 path 符合筛选条件时，应返回 true，反之则返回 false。",
+    "Sort": "用于排序 filter 后的选项。",
+    "MatchInputWidth": "搜索结果列表是否与输入框同宽（效果）。",
+    "AutoClearSearchValue": "是否在选中项后清空搜索框，只在 multiple 为 true 时有效。",
+    "Limit": "搜索结果展示数量。",
+    "Render": "用于渲染 filter 后的选项。",
+    "Options": "可选项数据源。",
+    "DefaultValue": "默认的选中项。",
+    "ExpandIcon": "自定义次级菜单展开图标。",
+    "LoadingIcon": "自定义的加载图标。",
+    "NotFoundContent": "当下拉列表为空时显示的内容。",
+    "ChangeOnSelect": "单选时生效（multiple 下始终都可以选择），点选每级菜单选项值都会发生变化。",
+    "ShowCheckedStrategy": "定义选中项回填的方式（仅在 multiple 为 true 时生效）。",
+    "ExpandTrigger": "次级菜单的展开方式，可选 'click' 和 'hover'。",
+    "OptionRender": "自定义渲染下拉选项。",
+    "LoadData": "用于动态加载选项，无法与 showSearch 一起使用。",
+    "OnChange": "选择完成后的回调。",
+    "AllowClear": "是否显示清除按钮。",
+    "ClearIcon": "自定义清除图标。",
+    "Prefix": "自定义前缀。",
+    "Suffix": "自定义的选择框后缀。以防止后缀被用于其他交互，替换的后缀默认不会响应展开、收缩事件，可以通过添加 pointer-events: none 样式透传。",
+    "SuffixIcon": "自定义的选择框后缀图标，请使用 suffix 替代。",
+    "SearchIcon": "自定义的搜索图标。",
+    "RemoveIcon": "自定义的多选框清除图标。",
+    "ShowSearch": "在选择框中显示搜索框。",
+    "SearchValue": "设置搜索的值，需要与 showSearch 配合使用。",
+    "Open": "控制浮层显隐。",
+    "DefaultOpen": "是否默认展示浮层。",
+    "PopupClassName": "自定义浮层类名。",
+    "DropdownStyle": "下拉菜单的 style 属性，使用 styles.popup.root 替换。",
+    "PopupMenuColumnStyle": "下拉菜单列的样式，请使用 styles.popup.listItem 替换。",
+    "Placement": "浮层预设位置。",
+    "MaxTagCount": "最多显示多少个 tag，响应式模式会对性能产生损耗。",
+    "MaxTagTextLength": "最大显示的 tag 文本长度。",
+    "MaxTagPlaceholder": "隐藏 tag 时显示的内容。",
+    "Placeholder": "输入框占位文本。",
+    "Size": "输入框大小。",
+    "Variant": "形态变体。",
+    "Bordered": "是否带边框，请使用 variant 替代。",
+    "Status": "设置校验状态。",
+    "DisplayRender": "选择后展示的渲染函数。",
+    "TagRender": "自定义 tag 内容 render，仅在多选时生效。",
+    "PopupRender": "自定义下拉框内容。",
+    "OnSearch": "监听搜索，返回输入的值。",
+    "OnOpenChange": "显示/隐藏浮层的回调。",
+    "OnClear": "清除内容时回调。"
+  },
+  "Defaults": {
+    "Option.Label": "组件的本地化文案",
+    "Option.Disabled": "false",
+    "SearchConfig.MatchInputWidth": "true",
+    "SearchConfig.AutoClearSearchValue": "true",
+    "SearchConfig.Limit": "50",
+    "panelProps.Disabled": "false",
+    "panelProps.NotFoundContent": "暂无数据",
+    "panelProps.ChangeOnSelect": "false",
+    "panelProps.ExpandTrigger": "click",
+    "props.Disabled": "false",
+    "props.AllowClear": "true",
+    "props.NotFoundContent": "暂无数据",
+    "props.ShowSearch": "false",
+    "props.ChangeOnSelect": "false",
+    "props.ExpandTrigger": "click",
+    "props.Placement": "bottomLeft",
+    "props.Size": "medium",
+    "props.Variant": "outlined",
+    "props.Bordered": "true"
+  },
+  "Tokens": {
+    "controlItemWidth": "选项宽度",
+    "controlWidth": "选择器宽度",
+    "dropdownHeight": "下拉菜单高度",
+    "menuPadding": "选项菜单（单列）内间距",
+    "optionPadding": "选项内间距",
+    "optionSelectedBg": "选项选中时背景色",
+    "optionSelectedColor": "选项选中时文本颜色",
+    "optionSelectedFontWeight": "选项选中时字重"
+  },
+  "FAQ": [
+    {
+      "Question": "单选和多选的值有什么区别？",
+      "Answer": "单选保存一条由各级键组成的路径，多选保存多条路径。分别使用 Props[K] 和 MultipleProps[K]。"
+    }
+  ]
+}

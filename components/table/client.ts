@@ -86,7 +86,7 @@ import {
   type VirtualRowPlan,
   virtualPresentation,
   wheelScroll,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { cellSemantics, presentationSpec } from "./presentation";
 import {
   paintNativeAttributes,

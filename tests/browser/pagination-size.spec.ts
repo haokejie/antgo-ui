@@ -12,7 +12,10 @@ test("Pagination custom size changer updates the model, clamps page and forwards
         value: r.postDataJSON().data,
       });
   });
-  const health = await openComponent(page, "/components/pagination?example=size");
+  const health = await openComponent(
+    page,
+    "/components/pagination?fixtures=1&example=pagination-size",
+  );
   const root = page.locator("#pages-custom-root"),
     native = root.locator("select"),
     active = root.locator(".ant-pagination-item-active"),
@@ -50,7 +53,7 @@ test("Pagination custom size changer updates the model, clamps page and forwards
 });
 
 test("Table and its replacement page size control use the same row count", async ({ page }) => {
-  const health = await openComponent(page, "/components/table?example=page-size");
+  const health = await openComponent(page, "/components/table?fixtures=1&example=table-page-size");
   const root = page.locator("#table-normal-page-size"),
     selector = root.locator("select"),
     rows = root.locator(".ant-table-tbody > tr[data-row-key]");

@@ -4,7 +4,7 @@ import Module, { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
-import * as math from "../../components/tour/native_gen.mjs";
+import * as math from "../../components/tour/model.mjs";
 
 const require = createRequire(import.meta.url),
   React = require("react"),
@@ -533,10 +533,7 @@ test("mask cover geometry uses original SVG render; module runs without React or
       ).map((node) => node.props);
     assert.deepEqual(math.maskCovers(pos), expected);
   }
-  const source = readFileSync(
-      new URL("../../components/tour/native_gen.mjs", import.meta.url),
-      "utf8",
-    ),
+  const source = readFileSync(new URL("../../components/tour/model.mjs", import.meta.url), "utf8"),
     ts = require("typescript-ast");
   assert.equal(
     ts

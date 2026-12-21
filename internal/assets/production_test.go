@@ -3,24 +3,24 @@
 package assets
 
 import (
-	"runtime/debug"
-	"strings"
+	"io/fs"
 	"testing"
 )
 
-func TestAssetVersionFollowsLinkedModule(t *testing.T) {
-	const module = "example.org/ui"
-	dep := &debug.Module{Path: module, Version: "v0.0.1"}
-	info := &debug.BuildInfo{Deps: []*debug.Module{dep}}
-	if err := checkVersion(info, module, "v0.0.1"); err != nil {
+func TestEmbeddedFilesMatchManifest(t *testing.T) {
+	b, err := Load()
+	if err != nil {
 		t.Fatal(err)
 	}
-	dep.Version = "v0.0.2"
-	if err := checkVersion(info, module, "v0.0.1"); err == nil || !strings.Contains(err.Error(), "go tool antgo generate") {
-		t.Fatalf("missing regeneration instruction: %v", err)
-	}
-	dep.Replace = &debug.Module{Path: "example.org/fork", Version: "v0.0.3"}
-	if err := checkVersion(info, module, "v0.0.3"); err != nil {
+	src, err := source()
+	if err != nil {
 		t.Fatal(err)
+	}
+	entries, err := fs.ReadDir(src, ".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != len(b.manifest.Files)+1 {
+		t.Fatal("unexpected files embedded outside the manifest")
 	}
 }

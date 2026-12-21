@@ -1,4 +1,4 @@
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from '../../primitives/color';
 
 export const getAlphaColor = (baseColor: string, alpha: number) =>
   new FastColor(baseColor).setA(alpha).toRgbString();

@@ -1,7 +1,7 @@
 import type { ComputedValue } from "../../internal/browser/generated/protocol";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
 import { isRecord } from "../../internal/browser/shared/schema";
-import { nativePrepare } from "./method-native_gen.mjs";
+import { nativePrepare } from "./method-model.mjs";
 
 export function prepare(input: { config: ComputedValue; context?: ComputedValue }) {
   const config = readComputed(input.config),

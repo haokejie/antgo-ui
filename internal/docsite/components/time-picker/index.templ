@@ -1,0 +1,17 @@
+package timepickerdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ TimePickerExample }</code></pre>
+		<p>为空值指定命名时区时，将 ValueKind 设为 date.KindZonedInstant，并使用 ValueZone 指定 IANA 时区。OnSelect 可接收选择事件，Addon 提供自定义页脚。</p>
+		<p>Value、DefaultValue 与 Bind 使用同一原子 date.Value。空值不会自动选中 Now；时间值保留完整 civil 日期与 clock，默认使用 local-datetime，也可明确使用整分钟 offset-datetime。Clock 与已选值独立，默认 UTC，显式 Now 默认保持快照。</p>
+		<p>Format 管理显示与严格解析，ShowHour、Use12Hours、HourStep 等选项管理时间列、小时制和步长；DisabledTime、HideDisabledOptions 与 ChangeOnScroll 管理禁用项和滚动选择。NeedConfirm 区分缺省与显式 false；输入草稿、面板候选与已提交值仍由同一 picker 状态机管理。</p>
+		<p>PreviewValue 设为 option.Some(false) 后，单值、多选和范围输入都保留原文，选择和确认逻辑不变。</p>
+		<p>ClockBrowser 在浏览器接管后使用当地时间。ClockZone 配合 Zone 指定 IANA 时区，例如 Asia/Shanghai。时钟只影响当前时间和默认游标。</p>
+		<p>Provider.TimePicker 独立于 Provider.DatePicker，支持 root、prefix、input、suffix、popup.root、popup.content、popup.item、popup.footer、popup.container 九个语义部位。主题 token、样式与资源共用 DatePicker 域，不创建第二份时间组件主题。</p>
+		<p>timepicker.Range 使用 RangeProps 和固定两端的 *RangeValue，复用同一时间面板与范围模型。两端保留日期锚点和完整 clock，DefaultOpenValue 可分别指定；DisabledTime 还接收 range 和原 from 上下文。可在<a href="/components/date-picker#datepicker-range-basic">正常范围演示</a>中操作纯时间范围与日期时间范围。</p>
+		<p>时间单元格保留原来的数字或 am/pm 字符串与 SubType，不转换成假日期。Go 页脚与有限单元格沿现有内容所有权和稳定 Key 恢复；Form 与 Region 复用日期 codec、校验和 typed submit。完整能力与未验项见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

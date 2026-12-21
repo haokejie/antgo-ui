@@ -1,0 +1,15 @@
+package autocompletedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ AutoCompleteExample }</code></pre>
+		<p>旧数据可通过 DataSource 传入字符串、DataSourceItem 或 Option。显式设置的 Options 优先，包括空数组。WrapInput 可包装实际 Input 或 TextArea，自定义布局需保留一次该控件。</p>
+		<p>Value、DefaultValue 与 Bind 沿现有值所有权约定。自由输入会更新值，OnSelect 只在选择建议时触发；默认不按文本过滤建议，FilterOption 可提供同步 expr。DefaultActiveFirstOption 默认关闭，Backfill 只回填键盘高亮项。</p>
+		<p>AllowClear 默认 false，不继承 Provider.Select 的 clear 开关。键盘删除到空字符串仍是字符串；清除按钮提出 undefined，使用可空类型或 value.Value 保存该存在性，不能把它隐式改为空字符串。空 Options 时不显示弹层。</p>
+		<p>PopupRender 可包装一次 info.Origin 或提供替代内容。PopupContainer 控制挂载节点。ConfigProvider 的 PopupOverflow 接受 viewport 和 scroll，也适用于 Select、TreeSelect 和 Cascader。</p>
+		<p>默认复用 Select 的实际输入。单个自定义输入只接受 input.New 或 input.TextArea 声明，保留其 ID、值、样式和原事件，并先执行子输入回调再执行自动完成逻辑。Ref 的 Focus、Blur、ScrollTo 使用真实根查找实际输入，支持独立的子输入 ID。</p>
+		<p>使用 Select 的主题域、Provider 和样式；不新增 AutoComplete token 域。公开语义为 root、prefix、input、placeholder、content、clear、popup.root、popup.list、popup.listItem。自定义输入与动态语义 resolver 的组合、第三方输入及任意动态 Go 渲染仍有边界，完整状态见兼容性清单。远程建议通过显式 HTTP 和 Region 更新。</p>
+	}
+}

@@ -51,7 +51,7 @@ import {
   getScrollOffsetByThumbTop,
   MOTION_KEY,
   type NativeEvent,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { parentSemantics } from "./parent-config";
 import { resolveParentProps } from "./parent-props";
 import { treePresentation } from "./presentation";

@@ -1,0 +1,15 @@
+package treeselectdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ TreeSelectExample }</code></pre>
+		<p>RenderMaxTagPlaceholder 随 NewRenderer 接收被折叠的值和原节点。TagRenderInfo.IsMaxTag 区分汇总标签和单项标签。</p>
+		<p>PopupContainer 指定本实例的浮层容器。未指定时沿用 ConfigProvider 的配置。</p>
+		<p>New[T](Props[T]) 使用业务值类型：单选为标量，多选为切片；LabelInValue 可使用带 value、label 字段的 DTO。Value、DefaultValue 与 Bind 遵循统一所有权约定；命名 Form.Item 直接提供同一个字段来源。</p>
+		<p>TreeData 接受 Node，支持 Value、Title、Label、Children 和原始 Data；FieldNames 映射业务字段。TreeCheckable 启用级联勾选，TreeCheckStrictly 保留严格勾选的标签值；ShowCheckedStrategy 控制输出父项、子项或全部节点。</p>
+		<p>ShowSearch 可用 bool 或 SearchConfig，过滤表达式读取 inputValue 与 treeNode；TreeNodeFilterProp 指定搜索字段。无匹配时显示空状态，继续输入命中内容会恢复树节点，清空搜索恢复完整树。展开、加载键可用 Keys 和 BindKeys 明确声明；LoadData 通过真实 HTTP 请求加载，业务更新节点后由 Region 发布。Virtual、ListHeight 与 ListItemHeight 控制长树窗口。</p>
+		<p>Ref 操作真实输入框和树滚动。节点标题、图标与选择标签支持 Go 内容；持续重算的 TreeTitleRender、TagRender 使用显式版本 Renderer。Provider.TreeSelect 提供 variant、switcherIcon 与十三个语义部位。完整边界及未验项见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

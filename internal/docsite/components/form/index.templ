@@ -1,0 +1,53 @@
+package formdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ formExample }</code></pre>
+		<p>Form 和 Item 通过 LabelCol、WrapperCol 设置响应式列宽。LabelAlign 和 LabelWrap 控制对齐与换行，Colon、RequiredMark、Tooltip 和 HTMLFor 管理标签。ClassNames 和 Styles 支持 root、label、content、help、helpItem 和 extra。</p>
+		<p>无名联动项使用 form.NewUpdateRenderer，注册查询端点后把 r.Item() 放入所属 Form。Dependencies 指定触发字段，ShouldUpdate 比较前后值，两者选一。均省略时响应整个表单。</p>
+		<h3>根元素与透明 Form</h3>
+		<pre><code>{ FormComponentExample }</code></pre>
+		<h2>字段联动与表单操作</h2>
+		<div class="docs-table-scroll">
+			<table>
+				<thead><tr><th>入口</th><th>行为</th><th>默认</th></tr></thead>
+				<tbody>
+					<tr><td>state.Sparse / NewSparse</td><td>显式保留数组空位、null、零值与逻辑长度</td><td>零值为空数组</td></tr>
+					<tr><td>Ref / InitialValues</td><td>共享对象模型，二者互斥</td><td>空对象</td></tr>
+					<tr><td>Component / RootClass / Events</td><td>原生容器、element.Renderer 或 false；false 保留 children 与 Ref，无原生根事件。提交使用 OnFinish，支持原生捕获事件和 reset。</td><td>form</td></tr>
+					<tr><td>Item.Layout / PrefixCls / RootClass</td><td>Item 独立样式、当层配置前缀与主题；NoStyle 且未 hidden 时不输出包装</td><td>继承布局 / 当层配置</td></tr>
+					<tr><td>Layout / Size / Disabled</td><td>布局及输入配置；显式参数覆盖 Provider</td><td>horizontal / 继承</td></tr>
+					<tr><td>Preserve / Item.Preserve</td><td>字段移除时保留，或恢复初值/删除缺失属性；Item 优先</td><td>true / 继承</td></tr>
+					<tr><td>ClearOnDestroy</td><td>整表单卸载后清空模型；重新挂载合并初值</td><td>false</td></tr>
+					<tr><td>ItemContent(parentProps, children...)</td><td>区域外 styled/NoStyle 与命名控件父链，复用原包装</td><td>Items 中、父配置不变</td></tr>
+					<tr><td>NewListFieldsRenderer / Form(persistent...)</td><td>Form 内字段集合更新、持久内容、稳定 key 与原子同步</td><td>自动声明 Region</td></tr>
+					<tr><td>Items(props, children...)</td><td>Form 内 Region 的完整字段片段，复用同一 Ref/配置</td><td>显式 Ref 与 Region</td></tr>
+					<tr><td>Provider / Name / Instance</td><td>跨表单注册、嵌套回调、活查询/动作与局部恢复</td><td>Name 省略不注册</td></tr>
+					<tr><td>OnValuesChange / OnFieldsChange</td><td>规范化值投影、字段 metadata 与校验阶段的类型化快照</td><td>无绑定</td></tr>
+					<tr><td>OnFinish / OnFinishFailed</td><td>类型化事件、Message/Errors/Warnings、过期状态与原始字段存在性</td><td>无绑定</td></tr>
+					<tr><td>Item.Name / Rules</td><td>有类型的路径；本地规则、错误及警告</td><td>无名称的布局 Item</td></tr>
+					<tr><td>ResetFields(names)</td><td>精确字段初值、metadata 与子内容生命周期；NoStyle 和 List 同一事务</td><td>nil 全部 / 空 slice 无操作</td></tr>
+					<tr><td>ValidateFields / ValidateOptions</td><td>命名、Recursive、Dirty、ValidateOnly；显式类型化结果回调，保持提交回调独立</td><td>全部注册规则 / 更新 metadata</td></tr>
+					<tr><td>Query / Capture / Watch / Select</td><td>类型化浏览器查询、事务内捕获、本地监听与同步表达式投影；Preserve 读取未注册值</td><td>注册字段 / 本地 / text</td></tr>
+					<tr><td>HasFeedback / ValidateStatus / FeedbackIcons</td><td>自动/显式反馈状态、Form 默认与 Item 图标覆盖、实时 FeedbackText 投影</td><td>反馈关闭 / 自动状态</td></tr>
+					<tr><td>Item.NoStyle / Hidden</td><td>直接参与布局；错误汇总到最近有样式项；隐藏仍校验</td><td>false</td></tr>
+					<tr><td>Item.Help / HideHelp / Extra</td><td>固定/空说明、关闭显示与独立补充内容</td><td>自动消息 / false / 空</td></tr>
+					<tr><td>NewValidator / Rule.Validator</td><td>显式 Go 校验端点；只返回消息，旧等待可取消</td><td>无远程校验</td></tr>
+					<tr><td>Rule.Fields</td><td>按对象属性名或从零开始的数组索引设置规则，使用 map[string]Rule</td><td>无指定位置规则</td></tr>
+					<tr><td>Rule.DefaultField</td><td>数组父规则和指定位置规则通过后递归校验元素；沿用顶层 warningOnly 分类</td><td>无元素规则</td></tr>
+					<tr><td>Checkbox.Group</td><td>命名 Item 绑定普通标量数组，复用字段所有权和模型</td><td>未赋值显示空组</td></tr>
+					<tr><td>ValidateMessages / MessageVariables</td><td>Provider/Form 嵌套消息模板与 Item 字段变量</td><td>继承 locale</td></tr>
+					<tr><td>Dependencies / ValidateTriggers</td><td>依赖变更时重检。ValidateTriggers 支持 change 和 blur，字段默认继承 Form，规则限定事件子集，空切片关闭自动校验。</td><td>无依赖 / change</td></tr>
+					<tr><td>Normalize / Rule.Transform</td><td>均使用 expr.Expression。Normalize 在输入时更新模型，Transform 只转换本条规则的校验值。</td><td>无转换</td></tr>
+					<tr><td>ValidateFirst / ValidateParallel</td><td>串行首错或按完成顺序的并行首错，包含警告</td><td>全部规则</td></tr>
+					<tr><td>ValidateDebounce</td><td>事件验证等待；输入/重置/销毁取消，提交立即执行</td><td>0</td></tr>
+					<tr><td>SetFieldValue / SetFieldsValue</td><td>单路径赋值 / 深合并对象</td><td>显式动作</td></tr>
+					<tr><td>SetFields / ScrollToField / FocusField</td><td>字段消息与状态动作 / 容器内滚动 / 当前注册控件聚焦</td><td>显式动作</td></tr>
+					<tr><td>Reset / Submit</td><td>恢复初值并重新挂载字段 / 校验后提交</td><td>显式动作</td></tr>
+				</tbody>
+			</table>
+		</div>
+	}
+}

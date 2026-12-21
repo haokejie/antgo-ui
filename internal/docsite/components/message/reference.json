@@ -1,0 +1,123 @@
+{
+  "Group": "反馈",
+  "Order": 3,
+  "Subtitle": "全局提示",
+  "Slug": "message",
+  "Name": "Message",
+  "Package": "message",
+  "Upstream": "message",
+  "Description": "全局展示操作反馈信息。",
+  "When": "可提供成功、警告和错误等反馈信息。顶部居中显示并自动消失，是一种不打断用户操作的轻量级提示方式。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "hooks",
+      "Title": "在当前作用域中调用",
+      "Description": "在当前作用域中调用消息，继承外层的主题配置。"
+    },
+    {
+      "Key": "other",
+      "Title": "其他提示类型",
+      "Description": "包括成功、失败、警告。"
+    },
+    {
+      "Key": "duration",
+      "Title": "修改延时",
+      "Description": "自定义时长 10s，默认时长为 3s。"
+    },
+    {
+      "Key": "stack",
+      "Title": "堆叠",
+      "Description": "堆叠配置，默认关闭。超过阈值后的消息会被自动收起，可以通过 Threshold 设置触发堆叠的数量。折叠状态下仅展示最新的消息。"
+    },
+    {
+      "Key": "loading",
+      "Title": "加载中",
+      "Description": "进行全局 loading，异步自行移除。"
+    },
+    {
+      "Key": "thenable",
+      "Title": "连续显示消息",
+      "Description": "等上一条消息关闭后，再显示下一条提示。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构样式",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    },
+    {
+      "Key": "update",
+      "Title": "更新消息内容",
+      "Description": "可以通过唯一的 Key 来更新内容。"
+    },
+    {
+      "Key": "info",
+      "Title": "静态方法（不推荐）",
+      "Description": "静态方法无法消费 Context，不能动态响应 ConfigProvider 提供的各项配置，启用 layer 时还可能导致样式异常。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "消息项根元素，设置背景色、圆角、阴影、内边距和动画样式。"
+    },
+    {
+      "Name": "wrapper",
+      "Description": "图标与标题的包裹元素，设置内容布局、间距和对齐样式。"
+    },
+    {
+      "Name": "icon",
+      "Description": "图标元素，设置字体大小、行高和状态颜色样式。"
+    },
+    {
+      "Name": "title",
+      "Description": "标题元素，设置文本颜色、字号、行高和内容展示样式。"
+    },
+    {
+      "Name": "list",
+      "Description": "消息列表根元素，设置定位、层级、宽度、滚动区域和位置样式。"
+    },
+    {
+      "Name": "listContent",
+      "Description": "消息列表内容元素，设置消息项排列、间距和高度动画样式。"
+    }
+  ],
+  "Fields": {
+    "HolderProps.BindStack": "绑定堆叠开关，保留已显示的消息。与 Stack 互斥。",
+    "HolderProps.BindThreshold": "绑定堆叠阈值。单独使用时开启堆叠，与 Stack 互斥。",
+    "Key": "当前提示的唯一标志。",
+    "Content": "提示内容。",
+    "Icon": "自定义图标。",
+    "Duration": "自动关闭的延时，单位秒。设为 0 时不自动关闭。",
+    "PauseOnHover": "悬停时是否暂停计时器。",
+    "OnClick": "点击 message 时触发的回调函数。",
+    "OnClose": "关闭时触发的回调函数。",
+    "Top": "消息距离顶部的位置。",
+    "MaxCount": "最大显示数，超过限制时，最早的消息会被自动关闭。",
+    "RTL": "是否开启 RTL 模式。",
+    "GetContainer": "配置渲染节点的输出位置，但依旧为全屏展示。",
+    "Stack": "堆叠模式，超过阈值时会将所有消息收起。折叠状态下仅展示最新的消息。"
+  },
+  "Defaults": {
+    "Args.Duration": "3",
+    "Args.PauseOnHover": "true",
+    "HolderProps.PrefixCls": "ant-message",
+    "HolderProps.Top": "8",
+    "HolderProps.Duration": "3",
+    "HolderProps.PauseOnHover": "true",
+    "HolderProps.RTL": "false",
+    "HolderProps.Stack": "false"
+  },
+  "Tokens": {
+    "contentBg": "提示框背景色",
+    "contentPadding": "提示框内边距",
+    "zIndexPopup": "提示框 z-index"
+  },
+  "FAQ": [
+    {
+      "Question": "如何更新同一条消息？",
+      "Answer": "为加载和完成消息使用相同的键。异步操作完成后按键更新内容，避免生成两条互相独立的提示。"
+    }
+  ],
+  "Primary": "Args"
+}

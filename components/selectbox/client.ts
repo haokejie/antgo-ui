@@ -87,7 +87,7 @@ import {
   comboNoValue,
   comboSearch,
   comboSearchGate,
-} from "../autocomplete/native_gen.mjs";
+} from "../autocomplete/model.mjs";
 import { applyOptionAttributes, optionAttributes } from "./attributes";
 import { registerSelectControl, selectControlInput } from "./control";
 import {

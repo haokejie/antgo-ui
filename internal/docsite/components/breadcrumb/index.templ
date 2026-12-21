@@ -1,0 +1,12 @@
+package breadcrumbdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ BreadcrumbExample }</code></pre>
+		<p>Items 使用 ItemType 声明路径。Title 接受文字、标量、数组或 content.Node；Href 设置真实链接，Path 按层级累积，Params 替换路径与普通标题中的参数。ItemRender 接收当前项、参数、原始项数组和累计路径，可返回真实 Go 内容。</p>
+		<p>Separator 与 DropdownIcon 可由组件或 Provider 配置。Menu 组合现有 Menu 和 Dropdown，DropdownProps 控制展开方式；菜单项 Path 相对于当前项 Href 拼接。ClassNames / Styles 支持 root、item、separator 三个语义部位，Ref.ID 提供真实根元素身份。</p>
+		<p>Routes、Item、Separator 和 Fragment 保留旧声明兼容；新用法建议使用 Items。Provider 内容使用可序列化 content.Node 或注册内容引用，局部 Title 可直接组合 Go 控件。zeroRuntime 使用 breadcrumb.Styles()，普通 Go 消费者无需 Node。</p>
+	}
+}

@@ -1,10 +1,8 @@
 package docsite
 
 import (
-	"encoding/json"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/internal/docsite/demos"
-	"github.com/haokejie/antgo-ui/internal/docsite/reference"
 	"html"
 	"net/http/httptest"
 	"regexp"
@@ -67,31 +65,26 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 	gallery := section(overview, `id="main"`, "</main>")
 	cards := section(home, `class="docs-component-links"`, "</div>")
 	for path, id := range map[string]string{
-		"/components/switch?example=switch-demo-basic&csp=strict":    "switch-demo-basic",
-		"/components/table?example=table-demo-basic":                 "table-demo-basic",
-		"/components/button?example=types":                           "button-types",
-		"/components/float-button?example=buttons":                   "float-buttons",
-		"/components/float-button?example=float-buttons":             "float-buttons",
-		"/components/spin/defaults?example=default-priority":         "spin-default-priority",
-		"/components/switch?example=wave-demo":                       "wave-demo",
-		"/components/carousel?example=workflow-display-demo":         "workflow-display-demo",
-		"/components/table?example=capability-query-edit&csp=strict": "capability-query-edit",
+		"/components/switch?example=switch-demo-basic&csp=strict":               "switch-demo-basic",
+		"/components/table?example=table-demo-basic":                            "table-demo-basic",
+		"/components/button?fixtures=1&example=button-types":                    "button-types",
+		"/components/float-button?fixtures=1&example=float-buttons":             "float-buttons",
+		"/components/spin/defaults?fixtures=1&example=spin-default-priority":    "spin-default-priority",
+		"/components/switch?fixtures=1&example=wave-demo":                       "wave-demo",
+		"/components/carousel?fixtures=1&example=workflow-display-demo":         "workflow-display-demo",
+		"/components/table?fixtures=1&example=capability-query-edit&csp=strict": "capability-query-edit",
 	} {
 		body := get(path)
 		if strings.Count(body, `class="demo-stage"`) != 1 || !strings.Contains(body, `id="`+id+`"`) {
 			t.Fatalf("%s did not isolate %s", path, id)
 		}
 	}
-	var pages []reference.Page
-	data, err := content.ReadFile("content/reference_gen.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err = json.Unmarshal(data, &pages); err != nil {
-		t.Fatal(err)
-	}
 	expected := map[string][]string{}
-	for _, p := range pages {
+	for _, registration := range componentRegistry {
+		p, err := registration.read()
+		if err != nil {
+			t.Fatal(err)
+		}
 		for _, example := range p.Examples {
 			route := "/components/" + p.Slug
 			expected[route] = append(expected[route], p.Slug+"-demo-"+example.Key)
@@ -119,22 +112,20 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 		// Layout demos also render a main element. The outline follows the entire article.
 		main := section(body, `id="main"`, `<aside id="docs-outline"`)
 		for _, id := range []string{"when-to-use", "examples", "usage", "api", "semantic-dom", "design-token", "faq"} {
-			if !strings.Contains(main, `id="`+id+`"`) {
-				t.Fatalf("%s: missing section %s", page.Path, id)
+			if strings.Count(main, `id="`+id+`"`) != 1 {
+				t.Fatalf("%s: expected one section %s", page.Path, id)
 			}
 		}
-		if page.Path != "/components/button" {
-			ids := expected[page.Path]
-			if len(ids) == 0 || strings.Count(main, `class="demo-stage"`) != len(ids) || strings.Count(main, `class="docs-tool demo-code-toggle"`) != len(ids) {
-				t.Fatalf("%s: expected %d runnable examples with source", page.Path, len(ids))
-			}
-			rest := main
-			for _, id := range ids {
-				var ok bool
-				_, rest, ok = strings.Cut(rest, `id="`+id+`"`)
-				if !ok {
-					t.Fatalf("%s: missing or misplaced example %s", page.Path, id)
-				}
+		ids := expected[page.Path]
+		if len(ids) == 0 || strings.Count(main, `class="demo-stage"`) != len(ids) || strings.Count(main, `class="docs-tool demo-code-toggle"`) != len(ids) {
+			t.Fatalf("%s: expected %d runnable examples with source", page.Path, len(ids))
+		}
+		rest := main
+		for _, id := range ids {
+			var ok bool
+			_, rest, ok = strings.Cut(rest, `id="`+id+`"`)
+			if !ok {
+				t.Fatalf("%s: missing or misplaced example %s", page.Path, id)
 			}
 		}
 		h1 := heading.FindStringSubmatch(main)
@@ -149,16 +140,16 @@ func TestComponentPagesHaveNavigationAndRealDemos(t *testing.T) {
 	}
 }
 
-func TestComponentExampleKeepsExistingSuffixBeforeLiteralID(t *testing.T) {
+func TestComponentExampleRequiresExactID(t *testing.T) {
 	scenes := []demos.Scenario{{ID: "button-large"}, {ID: "button-button-large"}, {ID: "first-name"}, {ID: "second-name"}}
 	for _, tc := range []struct{ name, want string }{
-		{"large", "button-large"},
-		{"button-large", "button-button-large"},
+		{"large", ""},
+		{"button-large", "button-large"}, {"button-button-large", "button-button-large"},
 		{"first-name", "first-name"},
 		{"name", ""},
 		{"missing", ""},
 	} {
-		match, found := componentExample("/components/button", tc.name, scenes)
+		match, found := componentExample(tc.name, scenes)
 		if match.ID != tc.want || found != (tc.want != "") {
 			t.Errorf("example %q: got %q (%t), want %q", tc.name, match.ID, found, tc.want)
 		}

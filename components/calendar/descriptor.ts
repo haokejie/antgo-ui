@@ -4,7 +4,7 @@ import { validateExpression } from "../../internal/browser/shared/expression";
 import { validatePreparedContent } from "../../internal/browser/shared/prepared-content";
 import { validateClock } from "../../internal/dateclock/clock";
 import { input, stylePlan } from "./logic";
-import { header } from "./native_gen.mjs";
+import { header } from "./model.mjs";
 export function read(root: HTMLElement) {
   const c = parseCalendarConfig(JSON.parse(root.dataset.antgoProps ?? "")),
     prefix = componentPrefix(root),

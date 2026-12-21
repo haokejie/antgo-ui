@@ -1,0 +1,17 @@
+package transferdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ TransferExample }</code></pre>
+		<p>transfer.List 可单独渲染 Source 或 Target 列表。独立搜索框使用 transfer.Search，操作区使用 transfer.Operation，两者沿用真实 Input 和 Button 的事件。</p>
+		<p>TargetKeys 始终由外部控制：静态声明只提出移动结果，BindTargetKeys 接入可更新的模型。SelectedKeys 与 BindSelectedKeys 控制勾选项，省略时由组件保存选择。OnChange 返回 TargetKeys、Direction 和 MoveKeys，OnSelectChange 返回两侧选择。</p>
+		<p>DataSource 保留完整业务对象及字符串或数字身份，左栏按数据顺序、右栏按 TargetKeys 顺序展示。Render 显式返回 Label；Value 提供搜索与行标题使用的文本。未提供 Render 时不自动把 Title 当作展示标签。</p>
+		<p>ShowSearch 接受 bool 或 SearchConfig，两侧独立搜索。默认搜索区分大小写，FilterOption 可使用同步 expr；Direction 在 RTL 的 Section 渲染中翻转，OnChange、OnSearch、OnScroll 仍报告逻辑左右方向。</p>
+		<p>Pagination 支持开关或配置，每侧独立保存页码。固定 PageSize 由外部控制；菜单提供过滤结果全选、当前页选择与反选。OneWay 仅保留移入按钮，目标行使用删除按钮移回源列表。</p>
+		<p>Go Label 按每条记录的 source / target 角色各准备一次，ContentRole 可读取实际 Side 与 Index。跨栏会卸载旧内容并挂载另一侧来源；需要保留业务值时使用 Bind，显式 ID 应按角色区分。RenderAction 通过 ActionInfo.Render 生成真实 Button，先执行其回调，再移动项目。</p>
+		<p>Provider.Transfer 提供 SelectionsIcon 和语义默认值；公共部位支持 root、section、header、title、body、list、item、itemIcon、itemContent、footer、actions，另支持 source.* 与 target.* 的九个侧栏部位。普通 Style 作用根节点，旧 ListStyle / OperationStyle 低于对应语义样式。</p>
+		<p>ListRender 与 Go 内容回调的动态状态支持仍在完善；有限预备内容不能代表持续重执行 Go。完整能力、组合与未验范围见兼容性清单。</p>
+	}
+}

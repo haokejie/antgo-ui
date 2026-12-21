@@ -11,7 +11,7 @@ const rc = path.dirname(require.resolve("@rc-component/cascader/package.json"));
 const result = await build({
   stdin: {
     contents:
-      'export * from "./components/cascader/native_gen.mjs"; export {readComputed} from "./internal/browser/shared/computed.ts";',
+      'export * from "./components/cascader/model.mjs"; export {readComputed} from "./internal/browser/shared/computed.ts";',
     resolveDir: root,
   },
   nodePaths: [path.join(root, "tools/web/node_modules")],
@@ -484,17 +484,15 @@ test("locked source graph reuses Tree conduction without a React runtime", () =>
   assert.equal(require("antd/package.json").version, "6.7.4");
   assert.equal(require("@rc-component/cascader/package.json").version, "1.26.0");
   assert.ok(
-    Object.keys(result.metafile.inputs).some((file) =>
-      file.endsWith("components/tree/native_gen.mjs"),
-    ),
+    Object.keys(result.metafile.inputs).some((file) => file.endsWith("components/tree/model.mjs")),
   );
   assert.ok(
     Object.keys(result.metafile.inputs).every(
       (file) => !/[\\/]node_modules[\\/](?:react|react-dom)[\\/]/.test(file),
     ),
   );
-  const source = readFileSync(path.join(root, "components/cascader/native_gen.mjs"), "utf8");
-  const imported = source.match(/import \{ ([^}]+) \} from "\.\.\/tree\/native_gen\.mjs"/);
+  const source = readFileSync(path.join(root, "components/cascader/model.mjs"), "utf8");
+  const imported = source.match(/import \{ ([^}]+) \} from "\.\.\/tree\/model\.mjs"/);
   assert.deepEqual(
     imported?.[1]
       .split(",")

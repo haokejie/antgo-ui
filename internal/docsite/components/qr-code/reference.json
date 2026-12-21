@@ -1,0 +1,125 @@
+{
+  "Group": "数据展示",
+  "Order": 13,
+  "Subtitle": "二维码",
+  "Slug": "qr-code",
+  "Name": "QRCode",
+  "Package": "qrcode",
+  "Upstream": "qr-code",
+  "Description": "能够将文本转换生成二维码的组件，支持自定义配色和 Logo 配置。",
+  "When": "当需要将文本转换成为二维码时使用。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "base",
+      "Title": "基本使用",
+      "Description": "基本用法。"
+    },
+    {
+      "Key": "icon",
+      "Title": "带 Icon 的例子",
+      "Description": "带 Icon 的二维码。"
+    },
+    {
+      "Key": "status",
+      "Title": "不同的状态",
+      "Description": "可以通过 Status 的值控制二维码的状态，提供了 active、Expired、loading、Scanned 四个值。"
+    },
+    {
+      "Key": "customStatusRender",
+      "Title": "自定义状态渲染器",
+      "Description": "可以通过 StatusRender 的值控制二维码不同状态的渲染逻辑。"
+    },
+    {
+      "Key": "type",
+      "Title": "自定义渲染类型",
+      "Description": "左侧由浏览器绘制 Canvas，右侧由 Go 在首屏输出完整 SVG。只设置 Type 为 qrcode.SVG 时，SVG 也由浏览器生成。"
+    },
+    {
+      "Key": "customSize",
+      "Title": "自定义尺寸",
+      "Description": "使用 BindSize 在本地调节二维码大小，图标边长保持为二维码的四分之一。"
+    },
+    {
+      "Key": "customColor",
+      "Title": "自定义颜色",
+      "Description": "通过设置 Color 自定义二维码颜色，通过设置 BgColor 自定义背景颜色。"
+    },
+    {
+      "Key": "download",
+      "Title": "下载二维码",
+      "Description": "下载二维码的简单实现。"
+    },
+    {
+      "Key": "errorlevel",
+      "Title": "纠错比例",
+      "Description": "通过设置 ErrorLevel 调整不同的容错等级。"
+    },
+    {
+      "Key": "Popover",
+      "Title": "高级用法",
+      "Description": "带气泡卡片的例子。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置flex布局、内边距、背景色、边框、圆角和相对定位样式。"
+    },
+    {
+      "Name": "cover",
+      "Description": "遮罩层元素，设置绝对定位、层级、背景色和加载状态覆盖样式。"
+    }
+  ],
+  "Fields": {
+    "Bind": "绑定二维码文本。输入为空时隐藏二维码，恢复内容后重新显示。与 Value 互斥。",
+    "BindSize": "绑定二维码边长，单位为像素。与 Size 互斥。",
+    "BindErrorLevel": "绑定纠错等级，可选 L、M、Q、H。与 ErrorLevel 互斥。",
+    "IconSizeRatio": "图标边长与二维码边长的比例，尺寸变化时同步缩放。与 IconSize 互斥。",
+    "Value": "扫描后的文本。",
+    "Type": "输出格式。浏览器支持 qrcode.Canvas 和 qrcode.SVG。服务端只支持 SVG，可省略 Type。",
+    "RenderMode": "首屏编码位置。省略时继承，antgo.Auto 和 antgo.Browser 在浏览器中生成，antgo.Server 由 Go 直接输出完整 SVG。后续绑定更新在浏览器中完成。",
+    "Size": "二维码大小。",
+    "MarginSize": "留白（安静区）大小（单位为模块数），0 表示无留白。",
+    "Icon": "二维码中图片的地址（目前只支持图片地址）。",
+    "IconSize": "二维码中图片的大小。",
+    "Color": "二维码颜色。",
+    "BgColor": "二维码背景颜色。",
+    "ErrorLevel": "二维码纠错等级。",
+    "BoostLevel": "如果启用，自动提升纠错等级，结果的纠错级别可能会高于指定的纠错级别。",
+    "Bordered": "是否有边框。",
+    "Status": "二维码状态。",
+    "StatusRender": "自定义状态渲染器。"
+  },
+  "Defaults": {
+    "Props.Type": "canvas",
+    "Props.RenderMode": "继承，Auto 优先 browser",
+    "Props.Size": "160",
+    "Props.MarginSize": "0",
+    "Props.IconSize": "40",
+    "Props.Color": "#000",
+    "Props.BgColor": "transparent",
+    "Props.ErrorLevel": "M",
+    "Props.BoostLevel": "true",
+    "Props.Bordered": "true",
+    "Props.Status": "active"
+  },
+  "Tokens": {
+    "QRCodeCoverBackgroundColor": "二维码遮罩背景色"
+  },
+  "FAQ": [
+    {
+      "Question": "如何让二维码在 JavaScript 启动前就能扫描？",
+      "Answer": "设置 RenderMode 为 qrcode.Server。此时 Type 可以省略，也可以显式指定 qrcode.SVG。原来只设置 Type 为 qrcode.SVG 的页面，如需保留服务端首屏输出，请补上 RenderMode。"
+    },
+    {
+      "Question": "图标会影响扫码吗？",
+      "Answer": "图标会覆盖部分编码区域。控制图标尺寸并保留四周的留白，发布前用目标设备验证识别效果。"
+    }
+  ]
+}

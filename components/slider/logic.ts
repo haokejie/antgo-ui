@@ -28,7 +28,7 @@ import {
   type Offset,
   trackPosition,
   trackValues,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 export type SliderValue = number | number[] | null | undefined;
 export type SliderOptions = {

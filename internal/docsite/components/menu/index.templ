@@ -1,0 +1,12 @@
+package menudemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ MenuExample }</code></pre>
+		<p>Items 支持普通项、子菜单、分组与分隔线，Label / Icon / Extra 使用真实 Go 内容。SelectedKeys / OpenKeys 为受控值，DefaultSelectedKeys / DefaultOpenKeys 设初值，BindSelectedKeys / BindOpenKeys 复用字符串数组模型。Multiple 启用多选，Selectable 控制选择，Disabled 仅由菜单本身声明。</p>
+		<p>OnClick / OnSelect / OnDeselect 提供键、从叶到父的 KeyPath 和原始 ItemData，OnOpenChange 发送打开键列表。Menu 随 Sider 的折叠模型更新；水平空间不足时将真实条目移入更多菜单，Go 内容保持单一身份。Child / Fragment 保留子项声明写法，显式 Items（含空列表）优先。</p>
+		<p>Provider 支持十二个语义部位和注册的 ExpandIcon；subMenu 与 popup 的部位用点号表示。Go IconFunc 随受控 Region 渲染，浏览器交互使用普通内容声明；ContentRole 区分 label、tooltip 等真实内容位置，需复用显式 ID 的控件可按角色分配身份。标题提示沿现有有限内容预备机制，不能视为服务端按需执行。zeroRuntime 使用 menu.Styles()。</p>
+	}
+}

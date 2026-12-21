@@ -1,0 +1,14 @@
+package sliderdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ SliderExample }</code></pre>
+		<p>Props[T] 使用 float64 表示单值，[]float64 表示范围；Value、DefaultValue、Bind 沿用共享控制合同。Min / Max / Step 支持显式零值；Step 为 option.Null[float64]() 时只按 marks 和边界选择。</p>
+		<p>Range 支持 bool 或 RangeConfig，DraggableTrack 拖动整段范围，Editable 配合 MinCount / MaxCount 控制节点增删。Marks 的 Label 接受真实 content.Node。Disabled 支持 bool 或逐滑块的 bool 数组。</p>
+		<p>Orientation、Vertical、Reverse 与 Provider 的 RTL 共同决定方向。Ref.Focus / Blur 操作真实滑块，AriaLabelForHandle、AriaLabelledByForHandle 与 AriaValueTextFormatterForHandle 提供辅助信息。</p>
+		<p>TooltipConfig 复用 Tooltip 参数；默认显示当前数值，Formatter 使用同步 expr，显式 Null 隐藏提示。派生显示状态与标题来自滑动条本身，用户无需额外维护一个提示模型。</p>
+		<p>OnBeforeChange、OnChange、OnChangeComplete 接收类型化 Value。ClassNames / Styles / ResolveSemantic 对应 root、tracks、track、rail、handle；旧 HandleStyle / TrackStyle 等属性保留明确的覆盖顺序。组件仍在完整实现中，未完成项见兼容性清单。</p>
+	}
+}

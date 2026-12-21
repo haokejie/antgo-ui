@@ -1,0 +1,313 @@
+{
+  "locale": "hr",
+  "Pagination": {
+    "items_per_page": "/ str",
+    "jump_to": "Idi na",
+    "jump_to_confirm": "potvrdi",
+    "page": "",
+    "prev_page": "Prijašnja stranica",
+    "next_page": "Sljedeća stranica",
+    "prev_5": "Prijašnjih 5 stranica",
+    "next_5": "Sljedećih 5 stranica",
+    "prev_3": "Prijašnje 3 stranice",
+    "next_3": "Sljedeće 3 stranice",
+    "page_size": "Page Size"
+  },
+  "DatePicker": {
+    "lang": {
+      "placeholder": "Odaberite datum",
+      "yearPlaceholder": "Odaberite godinu",
+      "quarterPlaceholder": "Odaberite četvrtinu",
+      "monthPlaceholder": "Odaberite mjesec",
+      "weekPlaceholder": "Odaberite tjedan",
+      "rangePlaceholder": [
+        "Početni datum",
+        "Završni datum"
+      ],
+      "rangeYearPlaceholder": [
+        "Početna godina",
+        "Završna godina"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Početna četvrtina",
+        "Završna četvrtina"
+      ],
+      "rangeMonthPlaceholder": [
+        "Početni mjesec",
+        "Završni mjesec"
+      ],
+      "rangeWeekPlaceholder": [
+        "Početni tjedan",
+        "Završni tjedan"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "hr_HR",
+      "today": "Danas",
+      "now": "Sad",
+      "backToToday": "Natrag na danas",
+      "ok": "OK",
+      "clear": "Očisti",
+      "week": "Sedmica",
+      "month": "Mjesec",
+      "year": "Godina",
+      "timeSelect": "odaberite vrijeme",
+      "dateSelect": "odaberite datum",
+      "weekSelect": "Odaberite tjedan",
+      "monthSelect": "Odaberite mjesec",
+      "yearSelect": "Odaberite godinu",
+      "decadeSelect": "Odaberite desetljeće",
+      "previousMonth": "Prošli mjesec",
+      "nextMonth": "Sljedeći mjesec",
+      "previousYear": "Prošla godina",
+      "nextYear": "Sljedeća godina",
+      "previousDecade": "Prošlo desetljeće",
+      "nextDecade": "Sljedeće desetljeće",
+      "previousCentury": "Prošlo stoljeće",
+      "nextCentury": "Sljedeće stoljeće"
+    },
+    "timePickerLocale": {
+      "placeholder": "Odaberite vrijeme",
+      "rangePlaceholder": [
+        "Vrijeme početka",
+        "Vrijeme završetka"
+      ]
+    }
+  },
+  "TimePicker": {
+    "placeholder": "Odaberite vrijeme",
+    "rangePlaceholder": [
+      "Vrijeme početka",
+      "Vrijeme završetka"
+    ]
+  },
+  "Calendar": {
+    "lang": {
+      "placeholder": "Odaberite datum",
+      "yearPlaceholder": "Odaberite godinu",
+      "quarterPlaceholder": "Odaberite četvrtinu",
+      "monthPlaceholder": "Odaberite mjesec",
+      "weekPlaceholder": "Odaberite tjedan",
+      "rangePlaceholder": [
+        "Početni datum",
+        "Završni datum"
+      ],
+      "rangeYearPlaceholder": [
+        "Početna godina",
+        "Završna godina"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Početna četvrtina",
+        "Završna četvrtina"
+      ],
+      "rangeMonthPlaceholder": [
+        "Početni mjesec",
+        "Završni mjesec"
+      ],
+      "rangeWeekPlaceholder": [
+        "Početni tjedan",
+        "Završni tjedan"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "hr_HR",
+      "today": "Danas",
+      "now": "Sad",
+      "backToToday": "Natrag na danas",
+      "ok": "OK",
+      "clear": "Očisti",
+      "week": "Sedmica",
+      "month": "Mjesec",
+      "year": "Godina",
+      "timeSelect": "odaberite vrijeme",
+      "dateSelect": "odaberite datum",
+      "weekSelect": "Odaberite tjedan",
+      "monthSelect": "Odaberite mjesec",
+      "yearSelect": "Odaberite godinu",
+      "decadeSelect": "Odaberite desetljeće",
+      "previousMonth": "Prošli mjesec",
+      "nextMonth": "Sljedeći mjesec",
+      "previousYear": "Prošla godina",
+      "nextYear": "Sljedeća godina",
+      "previousDecade": "Prošlo desetljeće",
+      "nextDecade": "Sljedeće desetljeće",
+      "previousCentury": "Prošlo stoljeće",
+      "nextCentury": "Sljedeće stoljeće"
+    },
+    "timePickerLocale": {
+      "placeholder": "Odaberite vrijeme",
+      "rangePlaceholder": [
+        "Vrijeme početka",
+        "Vrijeme završetka"
+      ]
+    }
+  },
+  "global": {
+    "placeholder": "Molimo označite",
+    "close": "Zatvori",
+    "show": "Prikaži",
+    "hide": "Sakrij",
+    "sortable": "sortibilan",
+    "clear": "Očisti"
+  },
+  "Table": {
+    "filterTitle": "Filter meni",
+    "filterConfirm": "OK",
+    "filterReset": "Reset",
+    "filterEmptyText": "Nema filtera",
+    "emptyText": "Nema podataka",
+    "selectAll": "Označi trenutnu stranicu",
+    "selectInvert": "Invertiraj trenutnu stranicu",
+    "selectionAll": "Odaberite sve podatke",
+    "selectRow": "Odaberi redak",
+    "selectedRow": "Redak je odabran",
+    "selectionMenu": "Izbornik odabira",
+    "sortTitle": "Sortiraj",
+    "expand": "Proširi redak",
+    "collapse": "Sažmi redak",
+    "expandAll": "Proširi sve retke",
+    "collapseAll": "Sažmi sve retke",
+    "triggerDesc": "Kliknite za sortiranje silazno",
+    "triggerAsc": "Kliknite za sortiranje uzlazno",
+    "cancelSort": "Kliknite da biste otkazali sortiranje",
+    "filterCheckAll": "Odaberite sve stavke",
+    "filterSearchPlaceholder": "Traži u filterima",
+    "selectNone": "Izbriši sve podatke"
+  },
+  "Tour": {
+    "Next": "Slijedeći",
+    "Previous": "Prethodni",
+    "Finish": "Završi"
+  },
+  "Modal": {
+    "okText": "OK",
+    "cancelText": "Odustani",
+    "justOkText": "OK"
+  },
+  "Popconfirm": {
+    "okText": "OK",
+    "cancelText": "Odustani"
+  },
+  "Splitter": {
+    "toggleStartPanel": "Prebaci početnu ploču",
+    "toggleEndPanel": "Prebaci završnu ploču"
+  },
+  "Transfer": {
+    "titles": [
+      "",
+      ""
+    ],
+    "searchPlaceholder": "Pretraži ovdje",
+    "itemUnit": "stavka",
+    "itemsUnit": "stavke",
+    "remove": "Ukloniti",
+    "selectCurrent": "Odaberite trenutnu stranicu",
+    "removeCurrent": "Ukloni trenutnu stranicu",
+    "selectAll": "Odaberite sve podatke",
+    "removeAll": "Uklonite sve podatke",
+    "selectInvert": "Obrni trenutnu stranicu",
+    "deselectAll": "Poništi odabir svih podataka"
+  },
+  "Upload": {
+    "uploading": "Upload u tijeku...",
+    "removeFile": "Makni datoteku",
+    "uploadError": "Greška kod uploada",
+    "previewFile": "Pogledaj datoteku",
+    "downloadFile": "Preuzmi datoteku"
+  },
+  "Empty": {
+    "description": "Nema podataka"
+  },
+  "Icon": {
+    "icon": "ikona"
+  },
+  "Text": {
+    "edit": "Uredi",
+    "copy": "Kopiraj",
+    "copied": "Kopiranje uspješno",
+    "expand": "Proširi",
+    "collapse": "Sažimanje"
+  },
+  "Carousel": {
+    "prevSlide": "Prethodni slajd",
+    "nextSlide": "Sljedeći slajd"
+  },
+  "Form": {
+    "optional": "(neobavezno)",
+    "defaultValidateMessages": {
+      "default": "Pogreška provjere valjanosti polja za ${label}",
+      "required": "Molimo unesite ${label}",
+      "enum": "${label} mora biti jedan od [${enum}]",
+      "whitespace": "${label} ne može biti prazan znak",
+      "date": {
+        "format": "${label} format datuma je nevažeći",
+        "parse": "${label} ne može se pretvoriti u datum",
+        "invalid": "${label} je nevažeći datum"
+      },
+      "types": {
+        "string": "${label} nije valjan ${type}",
+        "method": "${label} nije valjan ${type}",
+        "array": "${label} nije valjan ${type}",
+        "object": "${label} nije valjan ${type}",
+        "number": "${label} nije valjan ${type}",
+        "date": "${label} nije valjan ${type}",
+        "boolean": "${label} nije valjan ${type}",
+        "integer": "${label} nije valjan ${type}",
+        "float": "${label} nije valjan ${type}",
+        "regexp": "${label} nije valjan ${type}",
+        "email": "${label} nije valjan ${type}",
+        "url": "${label} nije valjan ${type}",
+        "hex": "${label} nije valjan ${type}"
+      },
+      "string": {
+        "len": "${label} mora biti ${len} slova",
+        "min": "${label} mora biti najmanje ${min} slova",
+        "max": "${label} mora biti do ${max} slova",
+        "range": "${label} mora biti između ${min}-${max} slova"
+      },
+      "number": {
+        "len": "${label} mora biti jednak ${len}",
+        "min": "${label} mora biti minimalano ${min}",
+        "max": "${label} mora biti maksimalano ${max}",
+        "range": "${label} mora biti između ${min}-${max}"
+      },
+      "array": {
+        "len": "Mora biti ${len} ${label}",
+        "min": "Najmanje ${min} ${label}",
+        "max": "Najviše ${max} ${label}",
+        "range": "Količina ${label} mora biti između ${min}-${max}"
+      },
+      "pattern": {
+        "mismatch": "${label} ne odgovara obrascu ${pattern}"
+      }
+    }
+  },
+  "QRCode": {
+    "expired": "QR kod je istekao",
+    "refresh": "Osvježi",
+    "scanned": "Skenirano"
+  },
+  "ColorPicker": {
+    "presetEmpty": "Prazna",
+    "transparent": "Prozirno",
+    "singleColor": "Jedna boja",
+    "gradientColor": "Gradijent boje"
+  },
+  "Input": {
+    "otpCell": "Znak ${index} od ${total}"
+  }
+}

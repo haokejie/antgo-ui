@@ -32,17 +32,6 @@ type formComponentListValues struct {
 	Members []formComponentMember `json:"members"`
 }
 
-const FormComponentExample = `ref := form.NewRef("project", option.Some(Project{Name: "项目示例"}))
-form.New(form.Props[Project]{
-    Ref: ref, Component: "section", Layout: "vertical", OnFinish: save.Binding(),
-}, form.Item(form.ItemProps{Name: form.Path("name"), Label: "项目名称"},
-    input.New(input.Props{})))
-button.New(button.Props{OnClick: event.Do[button.Click](ref.Submit())}, antgo.Text("提交"))
-button.New(button.Props{OnClick: event.Do[button.Click](ref.Reset())}, antgo.Text("重置"))
-// Component 也可用 element.HTML("section") 等 element.Renderer。
-// Component:false 只渲染控制器标记与原 children，Ref 仍工作，不创建原生 form 元素。
-// NewListRenderer 同样保留 Component:false，列表变更仍通过显式 Go 端点。`
-
 func FormComponentScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	local := func(id, label string, actions ...event.Action) templ.Component {
 		return button.New(button.Props{ID: id, OnClick: event.Do[button.Click](actions...)}, antgo.Text(label))

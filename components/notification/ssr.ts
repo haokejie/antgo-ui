@@ -1,6 +1,6 @@
 import type { ComputedValue } from "../../internal/browser/generated/protocol";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
-import { nativeHolderDuration, nativeStack } from "./native_gen.mjs";
+import { nativeHolderDuration, nativeStack } from "./model.mjs";
 
 export function prepare(input: { duration: ComputedValue; stack: boolean; threshold?: number }) {
   const [enabled, stack] = nativeStack(

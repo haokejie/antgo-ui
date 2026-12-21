@@ -14,9 +14,9 @@ import {
   sliceNodes,
   toList,
   wrapperDecorations,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
-export { resolveShimmer } from "./native_gen.mjs";
+export { resolveShimmer } from "./model.mjs";
 
 export type State = {
   editing: boolean;

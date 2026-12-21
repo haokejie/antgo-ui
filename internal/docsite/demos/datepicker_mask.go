@@ -17,14 +17,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const DatePickerMaskExample = `datepicker.New(datepicker.Props{
-    Format: datepicker.MaskFormat("YYYY-MM-DD"),
-})
-datepicker.Range(datepicker.RangeProps{
-    Format: datepicker.MaskFormat("YYYY/MM/DD"),
-})
-// 使用方向键切换或调整日期分段，也可粘贴符合格式的完整日期。`
-
 type datepickerMaskFormValues struct {
 	Period *datepicker.RangeValue `json:"period"`
 }

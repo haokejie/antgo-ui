@@ -2,22 +2,14 @@
 package demos
 
 import (
-	"github.com/a-h/templ"
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
+	"github.com/haokejie/antgo-ui/internal/docsite/shared"
 	"github.com/haokejie/antgo-ui/option"
 )
 
-type Scenario struct {
-	ID, Title, Description string
-	Content                templ.Component
-	Wide                   bool
-	Source                 []SourceFile
-}
-
-type SourceFile struct {
-	Name, Code string
-}
+type Scenario = shared.Scenario
+type SourceFile = shared.SourceFile
 
 func ButtonFixtures() []Scenario {
 	return []Scenario{

@@ -1,0 +1,75 @@
+{
+  "Group": "数据展示",
+  "Order": 8,
+  "Subtitle": "空状态",
+  "Slug": "empty",
+  "Name": "Empty",
+  "Package": "empty",
+  "Upstream": "empty",
+  "Description": "空状态时的展示占位图。",
+  "When": "当目前没有数据时，用于显式的用户提示。初始化场景时的引导创建流程。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "简单的展示。"
+    },
+    {
+      "Key": "simple",
+      "Title": "选择图片",
+      "Description": "通过 empty.PresentedImageSimple() 使用简洁的空状态插图。"
+    },
+    {
+      "Key": "customize",
+      "Title": "自定义",
+      "Description": "自定义图片链接、图片大小、描述、附属内容。"
+    },
+    {
+      "Key": "config-provider",
+      "Title": "全局化配置",
+      "Description": "自定义全局组件的 Empty 样式。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    },
+    {
+      "Key": "description",
+      "Title": "无描述",
+      "Description": "无描述展示。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置文本对齐、字体和行高样式。"
+    },
+    {
+      "Name": "image",
+      "Description": "图标元素，设置高度、透明度、边距和图片样式。"
+    },
+    {
+      "Name": "description",
+      "Description": "描述元素，设置文本颜色样式。"
+    },
+    {
+      "Name": "footer",
+      "Description": "底部元素，设置顶部边距和操作按钮样式。"
+    }
+  ],
+  "Fields": {
+    "Image": "设置显示图片，为 string 时表示自定义图片地址。",
+    "Description": "自定义描述内容。",
+    "ImageStyle": "图片样式，请使用 styles.image 替代。"
+  },
+  "Defaults": {},
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "什么时候应该显示空状态？",
+      "Answer": "请求已结束且没有数据时显示。加载中可用 Spin 或 Skeleton，请求失败时给出明确的重试入口。"
+    }
+  ]
+}

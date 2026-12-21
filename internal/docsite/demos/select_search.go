@@ -17,15 +17,6 @@ import (
 	"net/http"
 )
 
-const SelectSearchExample = `optionLabel := expr.Get(expr.Get(expr.Value(), expr.Literal("option")), expr.Literal("label"))
-query := expr.Get(expr.Value(), expr.Literal("inputValue"))
-selectbox.New(selectbox.Props[*string]{
-    Options: choices,
-    ShowSearch: selectbox.SearchConfig{
-        FilterOption: expr.Call("includes", expr.Lower(expr.String(optionLabel)), expr.Lower(query)),
-    },
-})`
-
 var SelectSearchProfiles = []string{"empty-object", "legacy-override", "filter-sort", "group-match", "search-sort", "tags-sort", "provider-object", "provider-local-bool", "controlled", "multiple-retain", "legacy-false"}
 
 func select87Options() []selectbox.Option {

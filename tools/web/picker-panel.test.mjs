@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { build } from "esbuild";
-import { buildHeaderCells, buildPanel, eventPlan } from "../../internal/pickerpanel/native_gen.mjs";
+import { buildHeaderCells, buildPanel, eventPlan } from "../../internal/pickerpanel/model.mjs";
 
 const require = createRequire(import.meta.url);
 const React = require("react"),
@@ -189,7 +189,7 @@ test("multiple PickerPanel keeps every selection and toggles only the first dupl
 });
 test("same shared source executes in Goja without React runtime", async () => {
   const bundle = await build({
-      entryPoints: [new URL("../../internal/pickerpanel/native_gen.mjs", import.meta.url).pathname],
+      entryPoints: [new URL("../../internal/pickerpanel/model.mjs", import.meta.url).pathname],
       bundle: true,
       format: "iife",
       globalName: "PickerMath",

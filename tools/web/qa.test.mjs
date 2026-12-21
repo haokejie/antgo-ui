@@ -30,6 +30,15 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dir, "../..");
 const catalog = await inventory(root);
 
+test("component QA includes its template, metadata and examples", () => {
+  const plan = makePlan(catalog, "component", ["Button"]);
+  for (const file of ["index.templ", "reference.json", "basic.go", "page.css"]) {
+    assert.deepEqual(scopeConflicts(plan, [`internal/docsite/components/button/${file}`]), []);
+  }
+  assert.ok(scopeConflicts(plan, ["internal/docsite/components/table/index.templ"]).length);
+  assert.ok(scopeConflicts(plan, ["internal/docsite/shared/gallery.templ"]).length);
+});
+
 test("acceptance releases passed step data but preserves failure diagnostics and attachments", async (t) => {
   const out = await mkdtemp(path.join(os.tmpdir(), "antgo-steps-"));
   t.after(() => rm(out, { recursive: true, force: true }));
@@ -155,6 +164,7 @@ test("narrow scope refuses unrelated components, shared sources and standalone g
     "go.mod",
     "internal/assets/antgo_assets/runtime.js",
     "tools/web/package-lock.json",
+    "internal/webdeps/lock.json",
   ])
     assert.ok(scopeConflicts(button, [file]).includes(file));
   assert.deepEqual(

@@ -10,12 +10,6 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
-const SelectPlaceholderExample = `selectbox.New(selectbox.Props[*string]{
-    Placeholder: content.View(element.HTML("strong")(nil,
-        antgo.Text("请选择城市"))),
-    Options: cities,
-})`
-
 func SelectPlaceholderScenarios() []Scenario {
 	choices := []selectbox.Option{
 		{Value: "beijing", Label: content.Text("北京")},

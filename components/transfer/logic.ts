@@ -23,7 +23,7 @@ import {
   type SelectionState,
   selection,
   splitData,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 export const sectionParts = [
   "section",

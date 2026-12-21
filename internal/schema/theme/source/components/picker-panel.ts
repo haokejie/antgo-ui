@@ -1,6 +1,6 @@
 // Ant Design 6.7.4 f7d669e0 date-picker/style/token.ts, MIT.
 // Calendar and DatePicker share this panel token preparation.
-import { FastColor } from "@ant-design/fast-color";
+import { FastColor } from "../primitives/color";
 
 export function initPanelComponentToken(token) {
   const {

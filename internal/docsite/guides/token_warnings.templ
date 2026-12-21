@@ -1,0 +1,27 @@
+package guides
+
+templ TokenWarnings(gallery templ.Component) {
+	<h1>主题 token <span class="docs-title-cn">诊断</span></h1>
+	<p class="docs-lead">确认真实消费、旧名迁移、算法与提交边界。</p>
+	<div class="docs-notice">开发模式才输出诊断。默认示例使用现代字段；点击旧 token 后，可在浏览器 console 和 Go WarningHandler 查看对应提示。它们不受 Warning.Strict 聚合控制。</div>
+	@gallery
+	<h2>Go 用法</h2>
+	<pre><code>{ tokenWarningExample }</code></pre>
+	<h2>迁移对照</h2>
+	<div class="docs-token-warning-table"><table aria-label="主题 token 迁移"><thead><tr><th>组件</th><th>旧字段</th><th>现代字段</th></tr></thead><tbody><tr><td>Layout</td><td>colorBgBody</td><td>bodyBg</td></tr><tr><td>Layout</td><td>colorBgHeader</td><td>headerBg</td></tr><tr><td>Layout</td><td>colorBgTrigger</td><td>triggerBg</td></tr><tr><td>Skeleton</td><td>color</td><td>gradientFromColor</td></tr><tr><td>Skeleton</td><td>colorGradientEnd</td><td>gradientToColor</td></tr></tbody></table></div>
+	<h2>消费与发布</h2>
+	<p>纯 theme.Resolve / Compute、主题端点及仅 Provider 配置都不发消费警告。算法执行后、默认值合并前产生纯诊断事实，实际 Layout 各区域或 Skeleton 家族消费时才使用；透明加载完成内容与动态主题同样适用。每个 Go 成功请求独立去重；浏览器按当前页面完整消息去重。</p>
+	<p>生产模式省略诊断标记与 wire 文案，保留相同 token 映射。Warning.Strict=false 只聚合 prop 弃用，token 诊断始终逐条 error。Go 失败渲染和浏览器失败事务不发布、不占用去重缓存；原生 React/cssinjs 在 render 时即可输出且 SSR 模块全局缓存，AntGo 按请求隔离和成功提交发布，这是明确的运行时映射。</p>
+}
+
+const tokenWarningExample = `app, err := antgo.New(antgo.Options{Development: true,
+    WarningHandler: func(message antgo.Warning) { log.Print(message.Message) },
+})
+// Theme token warnings do not use Warning.Strict aggregation.
+config.Provider(config.Props{Warning: &config.WarningConfig{Strict: option.Some(false)},
+    Theme: &theme.Config{Components: map[string]theme.Component{
+        "Layout": {Token: theme.Token{"colorBgBody": "#edf2fa"}},
+        "Skeleton": {Token: theme.Token{"color": "#ccd9ea"}},
+    }},
+}, layout.New(layout.Props{}), skeleton.New(skeleton.Props{}))
+`

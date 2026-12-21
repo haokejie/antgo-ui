@@ -1,0 +1,103 @@
+/* Reference: antd@6.7.4 components/rate/style */
+__HASH__[class~="__PREFIX__"] {
+  font-family: var(--ant-font-family);
+  font-size: var(--ant-font-size);
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"]::before,__HASH__[class~="__PREFIX__"]::after {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"],__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"] {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"]::before,__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"]::before,__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"]::after,__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"]::after {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: var(--ant-rate-star-color);
+  font-size: var(--ant-rate-star-size);
+  line-height: 1;
+  list-style: none;
+  font-family: var(--ant-font-family);
+  display: inline-block;
+  outline: none;
+}
+
+__HASH__[class~="__PREFIX__-small"] {
+  font-size: var(--ant-rate-star-size-sm);
+}
+
+__HASH__[class~="__PREFIX__-large"] {
+  font-size: var(--ant-rate-star-size-lg);
+}
+
+__HASH__[class~="__PREFIX__-disabled"][class~="__PREFIX__"] [class~="__PREFIX__-star"] {
+  cursor: default;
+}
+
+__HASH__[class~="__PREFIX__-disabled"][class~="__PREFIX__"] [class~="__PREFIX__-star"] >div:hover {
+  transform: scale(1);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star"] {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  cursor: pointer;
+}
+
+__HASH__[class~="__PREFIX__"]:where([data-antgo-rate-default-stars="true"]) [class~="__PREFIX__-star"]:not([data-antgo-rate-last="true"]),__HASH__[class~="__PREFIX__"]:where(:not([data-antgo-rate-default-stars="true"])) [class~="__PREFIX__-star"]:not(:last-child) {
+  margin-inline-end: var(--ant-margin-xs);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star"] >div {
+  transition: all var(--ant-motion-duration-mid),outline 0s;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star"] >div:hover {
+  transform: var(--ant-rate-star-hover-scale);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star"] >div:focus {
+  outline: 0;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star"] >div:focus-visible {
+  outline: var(--ant-rate-line-width-focus) dashed var(--ant-rate-star-color);
+  transform: var(--ant-rate-star-hover-scale);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star-first"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star-second"] {
+  color: var(--ant-rate-star-bg);
+  transition: all var(--ant-motion-duration-mid);
+  user-select: none;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star-first"] {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star-half"] [class~="__PREFIX__-star-first"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star-half"] [class~="__PREFIX__-star-second"] {
+  opacity: 1;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star-half"] [class~="__PREFIX__-star-first"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-star-full"] [class~="__PREFIX__-star-second"] {
+  color: inherit;
+}
+
+__HASH__[class~="__PREFIX__-rtl"][class~="__PREFIX__"] {
+  direction: rtl;
+}

@@ -1,0 +1,18 @@
+package guides
+
+templ Regions(gallery templ.Component) {
+	<h1>局部更新</h1>
+	<p class="docs-lead">Go 返回区域片段，浏览器准备资源后替换内容，并按稳定身份保留字段状态。</p>
+	<div class="docs-notice">Region 按 revision 校验替换请求。挂载失败时会恢复原区域的内容、字段状态和焦点。</div>
+	@gallery
+	<h2>Go 用法</h2>
+	<pre><code>{ regionExample }</code></pre>
+}
+
+const regionExample = `fragment := event.Replace("profile", profileView())
+// Endpoint must declare event.WithRegions("profile").
+return event.Result{Fragments: []event.Fragment{fragment}}, nil
+
+// Initial document:
+antgo.Region("profile", profileView())
+// Inputs use stable ID or key.String / key.Int identities.`

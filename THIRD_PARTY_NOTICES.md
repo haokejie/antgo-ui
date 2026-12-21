@@ -10,7 +10,7 @@ TimePicker and DatePicker showTime share the pinned picker single-input state ma
 
 DatePicker single input adapts pinned Ant Design 6.7.4 and @rc-component/picker 1.17.0. The shared PickerPanel projections, committed/calendar/submit value rules, strict parsing, clear/confirm/input/open scheduling and placements retain their original source authority. Calendar uses the same panel source. Day.js 1.11.23 remains the common date engine; date.Value representation and the explicit date.ClockPolicy are Go mappings. Real Go cells, footers and panel content use declared HTTP renderers and ownership transactions. CalendarOutlined comes from the existing icons-svg 4.6.0 authority. No React runtime is shipped to consumers. The complete MIT notices below apply.
 
-Calendar adapts Ant Design 6.7.4 and @rc-component/picker 1.17.0 for the date/month panel, week rows, year/month header options, selection rules, six semantic parts and styles. Its 27 component tokens share the original panel token preparer. The same generated source serves Go SSR and the browser through the shared Day.js engine; actual Select/Radio controls, typed Go cell/header content and explicit HTTP renderers use AntGo ownership. The Go clock policy is explicit and does not imply a browser-local time zone. The React rendering runtime is not shipped.
+Calendar adapts Ant Design 6.7.4 and @rc-component/picker 1.17.0 for the date/month panel, week rows, year/month header options, selection rules, six semantic parts and styles. Its 27 component tokens share the original panel token preparer. The same local model serves Go SSR and the browser through the shared Day.js engine; actual Select/Radio controls, typed Go cell/header content and explicit HTTP renderers use AntGo ownership. The Go clock policy is explicit and does not imply a browser-local time zone. The React rendering runtime is not shipped.
 
 The shared date engine uses Day.js 1.11.23 with the pinned @rc-component/picker 1.17.0 adapter. Calendar values, parsing, formatting and locale rules share this source in Go SSR and the browser. AntGo date.Value and atomic model validation preserve civil/instant/presence boundaries; named-zone operations require an explicit resolver. The timezone plugin is not loaded implicitly.
 
@@ -18,17 +18,17 @@ Tour adapts pinned Ant Design 6.7.4 and @rc-component/tour 2.4.1 for target reso
 
 Carousel adapts pinned Ant Design 6.7.4 and @ant-design/react-slick 2.0.0. Source mathematics drive Go SSR and browser layout, transitions, swipes and autoplay; Go physical slide ownership and nonce-backed style publication are AntGo adaptations. The React rendering runtime is not shipped.
 
-Mentions follows pinned Ant Design 6.7.4 and @rc-component/mentions 1.14.1 for keyup search, UTF-16 prefix scanning, insertion, caret measurement and parsing. It reuses the existing native textarea sizing and Menu controller through private candidate capabilities, without antd Input/Menu skins. Source extraction retains one mathematics authority for Go SSR and browser; typed Go content and ownership transactions are AntGo adaptations. Existing full MIT notices apply.
+Mentions follows pinned Ant Design 6.7.4 and @rc-component/mentions 1.14.1 for keyup search, UTF-16 prefix scanning, insertion, caret measurement and parsing. It reuses the existing native textarea sizing and Menu controller through private candidate capabilities, without antd Input/Menu skins. The local model supplies both Go SSR and browser logic; typed Go content and ownership transactions are AntGo adaptations. Existing full MIT notices apply.
 
 AutoComplete uses pinned Ant Design 6.7.4 and @rc-component/select 1.12.1 combobox rules, including input/search/backfill/clear and custom-input clone contracts. Extracted native mathematics serve Go SSR and the shared Select controller; Go declarations, typed models and private child capabilities are AntGo adaptations. No new runtime dependency is introduced. Existing full MIT notices apply.
 
-Transfer data grouping, selection, Shift ranges, filtering, paging, structure and tokens follow pinned Ant Design 6.7.4 components/transfer and _util/hooks/useMultipleSelect. The extracted native functions are shared by browser and Go SSR. AntGo reuses its actual Checkbox, Input, Button, Pagination, Dropdown and Empty controllers through private parent capabilities; Go content, bindings and lifecycle transactions are AntGo adaptations. DeleteOutlined uses the existing icons-svg 4.6.0 authority. Existing complete MIT notices apply.
+Transfer data grouping, selection, Shift ranges, filtering, paging, structure and tokens follow pinned Ant Design 6.7.4 components/transfer and _util/hooks/useMultipleSelect. The adapted functions are shared by browser and Go SSR. AntGo reuses its actual Checkbox, Input, Button, Pagination, Dropdown and Empty controllers through private parent capabilities; Go content, bindings and lifecycle transactions are AntGo adaptations. DeleteOutlined uses the existing icons-svg 4.6.0 authority. Existing complete MIT notices apply.
 
-Notification structure, semantics, closable content and seven tokens follow pinned Ant Design 6.7.4. Keyed queue, maxCount, stack positions and cumulative timers are adapted from locked @rc-component/notification 2.1.1, with the existing @rc-component/motion 1.4.0 lifecycle. One extracted math authority serves browser and Go SSR; typed Go content, explicit HTTP renderers and ownership transactions are AntGo mappings. No React runtime is bundled for Notification. Complete MIT notices follow.
+Notification structure, semantics, closable content and seven tokens follow pinned Ant Design 6.7.4. Keyed queue, maxCount, stack positions and cumulative timers are adapted from locked @rc-component/notification 2.1.1, with the existing @rc-component/motion 1.4.0 lifecycle. One local implementation serves browser and Go SSR; typed Go content, explicit HTTP renderers and ownership transactions are AntGo mappings. No React runtime is bundled for Notification. Complete MIT notices follow.
 
-Slider layout, handle alignment, range stepping, mark alignment, drag rules and tokens follow fixed Ant Design 6.7.4 and locked `@rc-component/slider` 1.2.2. Maintainer source extraction retains one portable math authority for the browser and Goja SSR. Typed Go content, bindings, CSS ownership and derived Tooltip parent capabilities are AntGo adapters. No React runtime is bundled for Slider.
+Slider layout, handle alignment, range stepping, mark alignment, drag rules and tokens follow fixed Ant Design 6.7.4 and locked `@rc-component/slider` 1.2.2. The browser and Goja SSR share the local Slider calculations. Typed Go content, bindings, CSS ownership and derived Tooltip parent capabilities are AntGo adapters. No React runtime is bundled for Slider.
 
-InputNumber decimal arithmetic directly bundles pinned `@rc-component/mini-decimal` 1.1.4, using the same trusted program in the browser and Goja SSR. Input, stepping, formatting and stringMode behavior follow Ant Design 6.7.4 and locked `@rc-component/input-number` 1.8.1. Typed Go values, expressions, model bindings, native Ref ownership and lifecycle adapters are AntGo mappings. MinusOutlined uses the existing icons-svg 4.6.0 authority. Complete MIT notices follow.
+InputNumber uses a local scaled-integer implementation in the browser and Goja SSR, checked against `@rc-component/mini-decimal` 1.1.4. Input, stepping, formatting and stringMode behavior follow Ant Design 6.7.4 and locked `@rc-component/input-number` 1.8.1. Typed Go values, expressions, model bindings, native Ref ownership and lifecycle adapters are AntGo mappings. MinusOutlined uses the existing icons-svg 4.6.0 authority. Complete MIT notices follow.
 
 Modal ordinary dialog structure, controlled actions, footer, transform origin, focus and zoom/fade behavior follow the fixed Ant Design 6.7.4 `components/modal/` and locked `@rc-component/dialog` 1.10.0. It reuses the existing Button, Skeleton, portal, focus-lock, scroll-lock and CSSMotion adaptations. Confirm methods also reuse the fixed `ConfirmDialog`, `useModal/HookModal`, `confirm`, `ConfirmOkBtn`, `ConfirmCancelBtn`, and `_util/ActionButton` rules. Typed Go content preparation, model bindings, explicit HTTP completion and lifecycle transactions are AntGo mappings. The complete MIT notices below apply.
 
@@ -131,7 +131,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Source: https://github.com/a-h/templ/tree/v0.3.1070
 
-Use: Go runtime and generated Go template support. The generator is a maintainer tool.
+Use: Go runtime and generated Go template support. The Go generator builds the templ sources in the application module.
 
 MIT License
 
@@ -310,7 +310,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Source: https://www.npmjs.com/package/@rc-component/pagination/v/1.7.0
 
-Reference: locale data imported by the pinned Ant Design locale packages, generated into locale/catalog_gen.go and the English browser defaults. JavaScript runtime implementation is not included by this extraction.
+Reference: locale data maintained in `locale/messages` and compiled into locale/catalog_gen.go and the English browser defaults. JavaScript runtime implementation is not included by this extraction.
 
 The MIT License (MIT)
 
@@ -331,7 +331,7 @@ DatePicker mask input uses `es/PickerInput/Selector/MaskFormat.js`, `Input.js` a
 
 Source: https://www.npmjs.com/package/@rc-component/picker/v/1.17.0
 
-Reference: locale data imported by the pinned Ant Design locale packages, generated into locale/catalog_gen.go and the English browser defaults. JavaScript runtime implementation is not included by this extraction.
+Reference: locale data maintained in `locale/messages` and compiled into locale/catalog_gen.go and the English browser defaults. JavaScript runtime implementation is not included by this extraction.
 
 MIT License
 
@@ -361,7 +361,7 @@ Source: https://github.com/react-component/async-validator
 
 Package: https://www.npmjs.com/package/@rc-component/async-validator/v/6.0.0
 
-Use: Bundled only by the Form client adapter for declarative field validation.
+Use: Reference for field validation semantics and default messages. The package runs only in comparison tests.
 
 The MIT License (MIT)
 
@@ -380,7 +380,7 @@ Source: https://github.com/babel/babel
 
 Package: https://www.npmjs.com/package/@babel/runtime/v/7.29.10
 
-Use: Runtime helpers bundled by async-validator; no global Babel runtime is required.
+Use: Reference tooling only. The distributed validator uses ESM and the QR encoder uses native static fields.
 
 MIT License
 
@@ -498,7 +498,7 @@ SOFTWARE.
 
 Source: https://github.com/ant-design/ant-design-icons/tree/%40ant-design%2Ficons-svg%404.6.0/packages/icons-svg
 
-The public `icons` package uses the complete set of SVG definitions from this version. `tools/web/icons.mjs` generates Go constructors, reusing the existing templates in `internal/icons` for shared component glyphs.
+The public `icons` package uses the complete set of SVG definitions from this version. `internal/codegen/catalog.go` generates Go constructors, reusing the existing templates in `internal/icons` for shared component glyphs.
 
 Form label tooltips use QuestionCircleOutlined from @ant-design/icons-svg 4.6.0 (lib/asn/QuestionCircleOutlined.js), covered by the same license below.
 
@@ -1468,7 +1468,7 @@ SOFTWARE.
 
 ## @rc-component/qrcode 2.0.0
 
-The pure encoder and SVG/Canvas geometry are bundled for the browser and trusted Go SSR; React adapters remain maintainer references.
+Reference for QR encoding and SVG/Canvas geometry. Only comparison tests load this package.
 
 ```text
 The MIT License (MIT)
@@ -1495,7 +1495,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## QR Code generator library
 
-Bundled through @rc-component/qrcode. Copyright (c) Project Nayuki. (MIT License)
+Reference for the QR Model 2 block parameters and encoding behavior. Copyright (c) Project Nayuki. (MIT License)
 https://www.nayuki.io/page/qr-code-generator-library
 
 ```text
@@ -1864,7 +1864,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Source: https://www.npmjs.com/package/@rc-component/cascader/v/1.26.0
 
-Cascader adapts the pinned path selection, checked-node strategy, search, columns and keyboard rules. Go SSR and browser execution share one generated rule program; the selector reuses the existing Select BaseSelect runtime.
+Cascader adapts the pinned path selection, checked-node strategy, search, columns and keyboard rules. Go SSR and browser execution share one local rule module; the selector reuses the existing Select BaseSelect runtime.
 
 MIT License
 
@@ -1892,7 +1892,7 @@ SOFTWARE.
 
 Source: https://www.npmjs.com/package/@rc-component/tree-select/v/1.19.0
 
-TreeSelect adapts the pinned value, search, checked strategy and OptionList rules. The generated rule program reuses the existing Tree entity and conduction primitives. Input, popup, Tree rendering and virtual ranges use the existing AntGo Select and Tree controllers.
+TreeSelect adapts the pinned value, search, checked strategy and OptionList rules. The local rule module reuses the existing Tree entity and conduction primitives. Input, popup, Tree rendering and virtual ranges use the existing AntGo Select and Tree controllers.
 
 MIT License
 
@@ -1952,7 +1952,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## @rc-component/upload 1.1.1
 
-Upload 直接复用锁定源码中的 XHR/FormData、文件处理、UID 与 accept 规则，构建后随 Go 包分发。
+Upload 的 XHR/FormData、文件处理、UID 和 accept 规则参考此版本，实现在 `components/upload/model.mjs`。
 
 ```text
 The MIT License (MIT)
@@ -1980,7 +1980,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## clsx 2.1.1
 
-App、Carousel、Cascader、ColorPicker、Listy、Message、Modal、Table 和 Upload 的生成代码复用 [clsx 2.1.1](https://www.npmjs.com/package/clsx/v/2.1.1) 中的类名合并逻辑，源码见 `dist/clsx.mjs`。
+类名合并行为参考 [clsx 2.1.1](https://www.npmjs.com/package/clsx/v/2.1.1)，共用实现见 `internal/browser/shared/classes.mjs`。
 
 ```text
 MIT License
@@ -1996,7 +1996,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## @rc-component/image 1.10.1
 
-Image 预览复用 [@rc-component/image 1.10.1](https://www.npmjs.com/package/@rc-component/image/v/1.10.1) 的缩放、位置校正、触摸手势与滚轮处理逻辑，提取入口见 `tools/web/image-source.mjs`。
+Image 预览复用 [@rc-component/image 1.10.1](https://www.npmjs.com/package/@rc-component/image/v/1.10.1) 的缩放、位置校正、触摸手势与滚轮处理逻辑，实现见 `components/image/model.mjs`。
 
 ```text
 MIT License
@@ -2087,3 +2087,33 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
+
+## Web dependencies
+
+AntGo downloads Day.js, unicode-segmenter, scroll-into-view-if-needed and compute-scroll-into-view at generation time. Versions and SHA-512 integrity values are locked in `internal/webdeps/lock.json`. Licenses for the bundled code are reproduced here. SVGs in `icons/svg` originate from @ant-design/icons-svg. Translations, color logic, CSS templates and component models include adaptations of the MIT-licensed references credited above. The generator and application do not load Ant Design, React, React DOM, @rc-component packages or the TypeScript compiler.
+
+## github.com/a-h/parse v0.0.0-20250122154542-74294addb73e
+
+Source: https://github.com/a-h/parse/tree/74294addb73e
+
+MIT License
+
+Copyright (c) 2023 Adrian Hesketh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

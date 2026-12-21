@@ -1,0 +1,444 @@
+/* Reference: antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/typography/style/{index,mixins}.ts (complete common reset, text, title, link, rich text, editable, copy and ellipsis rules) */
+__HASH__[class~="__PREFIX__"] {
+  font-family: var(--ant-font-family);
+  font-size: var(--ant-font-size);
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"]::before,__HASH__[class~="__PREFIX__"]::after {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"],__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"] {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"]::before,__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"]::before,__HASH__[class~="__PREFIX__"] [class^="__PREFIX__"]::after,__HASH__[class~="__PREFIX__"] [class*=" __PREFIX__"]::after {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] {
+  color: var(--ant-color-text);
+  word-break: break-word;
+  line-height: var(--ant-line-height);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-secondary"],__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-secondary"] {
+  color: var(--ant-color-text-description);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-success"],__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-success"] {
+  color: var(--ant-color-success-text);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-warning"],__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-warning"] {
+  color: var(--ant-color-warning-text);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-danger"],__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-danger"] {
+  color: var(--ant-color-error-text);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-danger"][class~="__PREFIX__-link"]:active,__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-danger"][class~="__PREFIX__-link"]:active,__HASH__[class~="__PREFIX__"][class~="__PREFIX__-danger"][class~="__PREFIX__-link"]:focus,__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-danger"][class~="__PREFIX__-link"]:focus {
+  color: var(--ant-color-error-text-active);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-danger"][class~="__PREFIX__-link"]:hover,__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-danger"][class~="__PREFIX__-link"]:hover {
+  color: var(--ant-color-error-text-hover);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-disabled"] {
+  color: var(--ant-color-text-disabled);
+  cursor: not-allowed;
+  user-select: none;
+}
+
+div__HASH__[class~="__PREFIX__"],__HASH__[class~="__PREFIX__"] p {
+  margin-bottom: 1em;
+}
+
+h1__HASH__[class~="__PREFIX__"],div__HASH__[class~="__PREFIX__-h1"],div__HASH__[class~="__PREFIX__-h1"]>textarea,__HASH__[class~="__PREFIX__"] h1 {
+  margin-bottom: var(--ant-typography-title-margin-bottom);
+  color: var(--ant-color-text-heading);
+  font-weight: var(--ant-font-weight-strong);
+  font-size: var(--ant-font-size-heading-1);
+  line-height: var(--ant-line-height-heading-1);
+}
+
+h2__HASH__[class~="__PREFIX__"],div__HASH__[class~="__PREFIX__-h2"],div__HASH__[class~="__PREFIX__-h2"]>textarea,__HASH__[class~="__PREFIX__"] h2 {
+  margin-bottom: var(--ant-typography-title-margin-bottom);
+  color: var(--ant-color-text-heading);
+  font-weight: var(--ant-font-weight-strong);
+  font-size: var(--ant-font-size-heading-2);
+  line-height: var(--ant-line-height-heading-2);
+}
+
+h3__HASH__[class~="__PREFIX__"],div__HASH__[class~="__PREFIX__-h3"],div__HASH__[class~="__PREFIX__-h3"]>textarea,__HASH__[class~="__PREFIX__"] h3 {
+  margin-bottom: var(--ant-typography-title-margin-bottom);
+  color: var(--ant-color-text-heading);
+  font-weight: var(--ant-font-weight-strong);
+  font-size: var(--ant-font-size-heading-3);
+  line-height: var(--ant-line-height-heading-3);
+}
+
+h4__HASH__[class~="__PREFIX__"],div__HASH__[class~="__PREFIX__-h4"],div__HASH__[class~="__PREFIX__-h4"]>textarea,__HASH__[class~="__PREFIX__"] h4 {
+  margin-bottom: var(--ant-typography-title-margin-bottom);
+  color: var(--ant-color-text-heading);
+  font-weight: var(--ant-font-weight-strong);
+  font-size: var(--ant-font-size-heading-4);
+  line-height: var(--ant-line-height-heading-4);
+}
+
+h5__HASH__[class~="__PREFIX__"],div__HASH__[class~="__PREFIX__-h5"],div__HASH__[class~="__PREFIX__-h5"]>textarea,__HASH__[class~="__PREFIX__"] h5 {
+  margin-bottom: var(--ant-typography-title-margin-bottom);
+  color: var(--ant-color-text-heading);
+  font-weight: var(--ant-font-weight-strong);
+  font-size: var(--ant-font-size-heading-5);
+  line-height: var(--ant-line-height-heading-5);
+}
+
+__HASH__[class~="__PREFIX__"]+h1[class~="__PREFIX__"],__HASH__[class~="__PREFIX__"]+h2[class~="__PREFIX__"],__HASH__[class~="__PREFIX__"]+h3[class~="__PREFIX__"],__HASH__[class~="__PREFIX__"]+h4[class~="__PREFIX__"],__HASH__[class~="__PREFIX__"]+h5[class~="__PREFIX__"] {
+  margin-top: var(--ant-typography-title-margin-top);
+}
+
+__HASH__[class~="__PREFIX__"] div +h1,__HASH__[class~="__PREFIX__"] ul +h1,__HASH__[class~="__PREFIX__"] li +h1,__HASH__[class~="__PREFIX__"] p +h1,__HASH__[class~="__PREFIX__"] h1 +h1,__HASH__[class~="__PREFIX__"] h2 +h1,__HASH__[class~="__PREFIX__"] h3 +h1,__HASH__[class~="__PREFIX__"] h4 +h1,__HASH__[class~="__PREFIX__"] h5 +h1,__HASH__[class~="__PREFIX__"] div +h2,__HASH__[class~="__PREFIX__"] ul +h2,__HASH__[class~="__PREFIX__"] li +h2,__HASH__[class~="__PREFIX__"] p +h2,__HASH__[class~="__PREFIX__"] h1 +h2,__HASH__[class~="__PREFIX__"] h2 +h2,__HASH__[class~="__PREFIX__"] h3 +h2,__HASH__[class~="__PREFIX__"] h4 +h2,__HASH__[class~="__PREFIX__"] h5 +h2,__HASH__[class~="__PREFIX__"] div +h3,__HASH__[class~="__PREFIX__"] ul +h3,__HASH__[class~="__PREFIX__"] li +h3,__HASH__[class~="__PREFIX__"] p +h3,__HASH__[class~="__PREFIX__"] h1 +h3,__HASH__[class~="__PREFIX__"] h2 +h3,__HASH__[class~="__PREFIX__"] h3 +h3,__HASH__[class~="__PREFIX__"] h4 +h3,__HASH__[class~="__PREFIX__"] h5 +h3,__HASH__[class~="__PREFIX__"] div +h4,__HASH__[class~="__PREFIX__"] ul +h4,__HASH__[class~="__PREFIX__"] li +h4,__HASH__[class~="__PREFIX__"] p +h4,__HASH__[class~="__PREFIX__"] h1 +h4,__HASH__[class~="__PREFIX__"] h2 +h4,__HASH__[class~="__PREFIX__"] h3 +h4,__HASH__[class~="__PREFIX__"] h4 +h4,__HASH__[class~="__PREFIX__"] h5 +h4,__HASH__[class~="__PREFIX__"] div +h5,__HASH__[class~="__PREFIX__"] ul +h5,__HASH__[class~="__PREFIX__"] li +h5,__HASH__[class~="__PREFIX__"] p +h5,__HASH__[class~="__PREFIX__"] h1 +h5,__HASH__[class~="__PREFIX__"] h2 +h5,__HASH__[class~="__PREFIX__"] h3 +h5,__HASH__[class~="__PREFIX__"] h4 +h5,__HASH__[class~="__PREFIX__"] h5 +h5 {
+  margin-top: var(--ant-typography-title-margin-top);
+}
+
+__HASH__[class~="__PREFIX__"] code {
+  margin: 0 0.2em;
+  padding-inline: 0.4em;
+  padding-block: 0.2em 0.1em;
+  font-size: 85%;
+  font-family: var(--ant-font-family-code);
+  background: rgba(150, 150, 150, 0.1);
+  border: var(--ant-line-width) var(--ant-line-type) rgba(100, 100, 100, 0.2);
+  border-radius: 3px;
+}
+
+__HASH__[class~="__PREFIX__"] kbd {
+  margin: 0 0.2em;
+  padding-inline: 0.4em;
+  padding-block: 0.15em 0.1em;
+  font-size: 90%;
+  font-family: var(--ant-font-family-code);
+  background: rgba(150, 150, 150, 0.06);
+  border: var(--ant-line-width) var(--ant-line-type) rgba(100, 100, 100, 0.2);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+
+__HASH__[class~="__PREFIX__"] mark {
+  padding: 0;
+  background-color: #ffe58f;
+}
+
+__HASH__[class~="__PREFIX__"] u,__HASH__[class~="__PREFIX__"] ins {
+  text-decoration: underline;
+  text-decoration-skip-ink: auto;
+}
+
+__HASH__[class~="__PREFIX__"] s,__HASH__[class~="__PREFIX__"] del {
+  text-decoration: line-through;
+}
+
+__HASH__[class~="__PREFIX__"] strong {
+  font-weight: var(--ant-font-weight-strong);
+}
+
+__HASH__[class~="__PREFIX__"] ul,__HASH__[class~="__PREFIX__"] ol {
+  margin-inline: 0;
+  margin-block: 0 1em;
+  padding: 0;
+}
+
+__HASH__[class~="__PREFIX__"] ul li,__HASH__[class~="__PREFIX__"] ol li {
+  margin-inline: 20px 0;
+  margin-block: 0;
+  padding-inline: 4px 0;
+  padding-block: 0;
+}
+
+__HASH__[class~="__PREFIX__"] ul {
+  list-style-type: circle;
+}
+
+__HASH__[class~="__PREFIX__"] ul ul {
+  list-style-type: disc;
+}
+
+__HASH__[class~="__PREFIX__"] ol {
+  list-style-type: decimal;
+}
+
+__HASH__[class~="__PREFIX__"] pre,__HASH__[class~="__PREFIX__"] blockquote {
+  margin: 1em 0;
+}
+
+__HASH__[class~="__PREFIX__"] pre {
+  padding: 0.4em 0.6em;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: rgba(150, 150, 150, 0.1);
+  border: var(--ant-line-width) var(--ant-line-type) rgba(100, 100, 100, 0.2);
+  border-radius: 3px;
+  font-family: var(--ant-font-family-code);
+}
+
+__HASH__[class~="__PREFIX__"] pre code {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+  background: transparent;
+  border: 0;
+}
+
+__HASH__[class~="__PREFIX__"] blockquote {
+  padding-inline: 0.6em 0;
+  padding-block: 0;
+  border-inline-start: 4px solid rgba(100, 100, 100, 0.2);
+  opacity: 0.85;
+}
+
+__HASH__[class~="__PREFIX__"] table {
+  width: 100%;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-block: 1em;
+}
+
+__HASH__[class~="__PREFIX__"] table th,__HASH__[class~="__PREFIX__"] table td {
+  padding: var(--ant-padding);
+  overflow-wrap: break-word;
+  border-bottom: var(--ant-line-width) var(--ant-line-type) var(--ant-color-split);
+}
+
+__HASH__[class~="__PREFIX__"] table thead>tr:first-child>th:first-child {
+  border-start-start-radius: var(--ant-border-radius-lg);
+}
+
+__HASH__[class~="__PREFIX__"] table thead>tr:first-child>th:last-child {
+  border-start-end-radius: var(--ant-border-radius-lg);
+}
+
+__HASH__[class~="__PREFIX__"] table thead>tr>th {
+  text-align: start;
+  position: relative;
+  color: var(--ant-color-text-heading);
+  font-weight: var(--ant-font-weight-strong);
+  background-color: var(--ant-color-fill-alter);
+  transition: background-color var(--ant-motion-duration-mid) ease;
+}
+
+__HASH__[class~="__PREFIX__"] table thead>tr>th:not(:last-child)::before {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0;
+  width: 1px;
+  height: 1.6em;
+  background-color: var(--ant-color-split);
+  transform: translateY(-50%);
+  content: "";
+}
+
+__HASH__[class~="__PREFIX__"] table tbody>tr >th,__HASH__[class~="__PREFIX__"] table tbody>tr >td {
+  transition: background-color var(--ant-motion-duration-mid) ease;
+}
+
+__HASH__[class~="__PREFIX__"] table tbody>tr:hover>th,__HASH__[class~="__PREFIX__"] table tbody>tr:hover>td {
+  background-color: var(--ant-color-fill-alter);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"] {
+  color: var(--ant-color-link);
+  text-decoration: var(--ant-link-decoration);
+  outline: none;
+  cursor: pointer;
+  transition: all var(--ant-motion-duration-slow);
+  border: 0;
+  padding: 0;
+  background: none;
+  user-select: text;
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"]:focus-visible {
+  outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
+  outline-offset: 1px;
+  transition: outline-offset 0s,outline 0s;
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"]:hover {
+  color: var(--ant-color-link-hover);
+  text-decoration: var(--ant-link-hover-decoration);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"]:focus {
+  color: var(--ant-color-link-hover);
+  text-decoration: var(--ant-link-focus-decoration);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"]:active {
+  color: var(--ant-color-link-active);
+  text-decoration: var(--ant-link-hover-decoration);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][disabled],__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-disabled"] {
+  color: var(--ant-color-text-disabled);
+  cursor: not-allowed;
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][disabled]:active,__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-disabled"]:active,__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][disabled]:hover,__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-disabled"]:hover {
+  color: var(--ant-color-text-disabled);
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][disabled]:active,__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-disabled"]:active {
+  pointer-events: none;
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][disabled]:active [class~="__PREFIX__-actions"],__HASH__[class~="__PREFIX__"][class~="__PREFIX__-link"][class~="__PREFIX__-disabled"]:active [class~="__PREFIX__-actions"] {
+  pointer-events: auto;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-actions"] {
+  display: inline;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-expand"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-collapse"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-edit"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy"] {
+  color: var(--ant-color-link);
+  text-decoration: var(--ant-link-decoration);
+  outline: none;
+  cursor: pointer;
+  transition: all var(--ant-motion-duration-slow);
+  border: 0;
+  padding: 0;
+  background: none;
+  user-select: none;
+  margin-inline-start: var(--ant-margin-xxs);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-expand"]:focus-visible,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-collapse"]:focus-visible,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-edit"]:focus-visible,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy"]:focus-visible {
+  outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
+  outline-offset: 1px;
+  transition: outline-offset 0s,outline 0s;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-expand"]:hover,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-collapse"]:hover,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-edit"]:hover,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy"]:hover {
+  color: var(--ant-color-link-hover);
+  text-decoration: var(--ant-link-hover-decoration);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-expand"]:focus,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-collapse"]:focus,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-edit"]:focus,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy"]:focus {
+  color: var(--ant-color-link-hover);
+  text-decoration: var(--ant-link-focus-decoration);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-expand"]:active,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-collapse"]:active,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-edit"]:active,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy"]:active {
+  color: var(--ant-color-link-active);
+  text-decoration: var(--ant-link-hover-decoration);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-actions-start"] [class~="__PREFIX__-expand"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-actions-start"] [class~="__PREFIX__-collapse"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-actions-start"] [class~="__PREFIX__-edit"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-actions-start"] [class~="__PREFIX__-copy"]:not([class~="__PREFIX__-copy-icon-only"]) {
+  margin-inline-start: 0;
+  margin-inline-end: var(--ant-margin-xxs);
+}
+
+__HASH__[class~="__PREFIX__-edit-content"] {
+  position: relative;
+}
+
+div__HASH__[class~="__PREFIX__-edit-content"] {
+  inset-inline-start: calc(var(--ant-padding-sm) * -1);
+  inset-block-start: calc(var(--ant-padding-sm) / -2 + 1px);
+  margin-bottom: calc(var(--ant-padding-sm) / 2 - 2px);
+}
+
+__HASH__[class~="__PREFIX__-edit-content"] [class~="__PREFIX__-edit-content-confirm"] {
+  position: absolute;
+  inset-inline-end: calc(var(--ant-margin-xs) + 2px);
+  inset-block-end: var(--ant-margin-xs);
+  color: var(--ant-color-icon);
+  font-weight: 400;
+  font-size: var(--ant-font-size);
+  font-style: normal;
+  pointer-events: none;
+}
+
+__HASH__[class~="__PREFIX__-edit-content"][class~="__PREFIX__-edit-content"] textarea {
+  margin: 0!important;
+  font-size: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  -moz-transition: none;
+  height: 1em;
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy-success"],__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy-success"]:hover,__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy-success"]:focus {
+  color: var(--ant-color-success);
+}
+
+__HASH__[class~="__PREFIX__"] [class~="__PREFIX__-copy-icon-only"] {
+  margin-inline-start: 0;
+}
+
+a__HASH__[class~="__PREFIX__-ellipsis"],span__HASH__[class~="__PREFIX__-ellipsis"] {
+  display: inline-block;
+  max-width: 100%;
+}
+
+__HASH__[class~="__PREFIX__-ellipsis-single-line"] {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+a__HASH__[class~="__PREFIX__-ellipsis-single-line"],span__HASH__[class~="__PREFIX__-ellipsis-single-line"] {
+  vertical-align: bottom;
+}
+
+__HASH__[class~="__PREFIX__-ellipsis-single-line"] >code {
+  padding-block: 0;
+  max-width: calc(100% - 1.2em);
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  box-sizing: content-box;
+}
+
+__HASH__[class~="__PREFIX__-ellipsis-multiple-line"] {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+__HASH__[class~="__PREFIX__"][class~="__PREFIX__-shimmer"] {
+  background-clip: text,text;
+  -webkit-background-clip: text,text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), white, rgba(255, 255, 255, 0.8), transparent),linear-gradient(currentColor, currentColor);
+  background-size: 40% 100%,100% 100%;
+  background-repeat: no-repeat;
+  animation-name: __KEYFRAME_PREFIX__antTypographyShimmer;
+  animation-duration: calc((var(--__ROOT_VARIABLE_PREFIX__-typography-shimmer-motion-time, 1) + var(--__ROOT_VARIABLE_PREFIX__-typography-shimmer-wait-time, 1)) * 1s);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+__HASH__[class~="__PREFIX__-rtl"] {
+  direction: rtl;
+}
+
+@keyframes __KEYFRAME_PREFIX__antTypographyShimmer {
+  0% {
+    background-position: -66.6667% 100%,0 0;
+  }
+  100% {
+    background-position: calc(166.6667% + 233.3334% * var(--__ROOT_VARIABLE_PREFIX__-typography-shimmer-wait-time, 1) / var(--__ROOT_VARIABLE_PREFIX__-typography-shimmer-motion-time, 1)) 100%,0 0;
+  }
+}

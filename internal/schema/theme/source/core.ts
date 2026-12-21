@@ -4,7 +4,7 @@ import darkAlgorithm from './themes/dark';
 import compactAlgorithm from './themes/compact';
 import seed from './themes/seed';
 import alias from './util/alias';
-import { run } from '@antgo/go-algorithm';
+import { run } from './primitives/go';
 
 export { seed };
 export function compute(override: Record<string, unknown>, algorithms: string[]) {

@@ -1,0 +1,18 @@
+package spacedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ spaceExample }</code></pre>
+		<h2>逻辑内容与语义样式</h2>
+		<p>New / Compact 的每个非 nil Go 参数是一个不透明逻辑元素；templ 使用 Child 明确每项边界，body 只执行一次。Value(content.Node) 表示标量与空值，布尔不会被当作元素。空 Child 仍是逻辑元素；普通 Space 的空包装由 :empty 隐藏，不能通过渲染输出推断其逻辑存在性。</p>
+		<p>未标记的 templ slot 作为一个不透明元素（空输出省略）；需要多个逻辑项时使用 Child/Value 或循环声明，不能混合未标记输出与声明。Go 分组展开使用 variadic slice，templ 使用循环；Child 内部多节点仍属于一项。Space 的空串/布尔可保留空 root，Compact 过滤布尔但保留空串 cell。</p>
+		<p>Orientation 优先于显式 Vertical，再取弃用 Direction。Size 接受 small/medium/middle/large、有限安全数或二元 [horizontal, vertical]；0 不写 gap。Wrap 与数值 gap 在 Provider/本地语义样式和普通 Style 之前合并。Separator 覆盖 Split，null/省略回退；separator=0 在项间输出裸 0，true 保留空 span。</p>
+		<p>ClassNames/Styles/ResolveSemantic 支持 root/item/separator，函数读取已合并 size、orientation、align，其余 Props 保留调用者存在性。Provider Space 对象整体替换；组件全局 ComponentSize 不影响 gap。</p>
+		<h2>Compact 与 Addon</h2>
+		<p>Compact 不新增 cell 包装。Button/Input 显式 Size 优先于 cell size；嵌套 Compact 的 size 来自自身或 ConfigProvider，不继承外层 size，first/last 延续父边界。NoCompactStyle 清空 item 上下文。目标 Region 单独保存布局胶囊，避免同主题不同 cell 丢失边界；缺失/非法 metadata 在回调前拒绝。</p>
+		<p>Button 支持横/纵拼缝、hover/focus/disabled 层级与 solid 连接线；普通 Style 通过 nonce 样式表最后覆盖。Input 与 Addon 只有固定上游的横向拼缝，纵向保留原生圆角。Button 紧凑子样式按前缀共享、按实际消费者计数，最后销毁清理；anchor 单独不安装此 hook。</p>
+		<p>Addon 使用独立 Addon token；variant 为 outlined/filled/borderless/underlined，status 为 error/warning，Disabled 仅改变视觉，不生成禁用属性。size 只取 Compact，不从 Provider 的 componentSize/disabled 自动合并；自然高度由字体与行高决定。</p>
+	}
+}

@@ -1,0 +1,24 @@
+package tooltipdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre>
+			<code>
+				{ `tooltip.New(tooltip.Props{
+    ID: "help-tip",
+    Title: content.Text("按 Escape 关闭提示"),
+    Trigger: []string{"hover", "focus"},
+    RenderTrigger: element.HTML("button"),
+    TriggerAttrs: templ.Attributes{"type": "button"},
+}, antgo.Text("帮助"))` }
+			</code>
+		</pre>
+		<h2>Go API 与内容所有权</h2>
+		<p>tooltip.New(tooltip.Props, ...templ.Component) 默认用 span 包装不透明 Go/templ 子内容。RenderTrigger 显式接收原生属性并转发到一个原生根；触发根支持既有 aria-describedby。Title 与 Overlay 使用 content.Node；Title 为数字 0 时优先于 Overlay。</p>
+		<p>Open / DefaultOpen / Bind 管理显示，Trigger 指定 hover、focus、click、contextMenu 或 touch。Arrow 与 PointAtCenter 独立保留 Provider 合并语义。Styles / ClassNames 有 root、container、arrow 三个语义部位；Style 与 Class 按固定基准不进入 popup，Provider 的普通样式会进入 popup。PopupContainer 指向容器 ID，inline 在触发器的父级插入。</p>
+		<p>Go View 与 PrepareTitle 在 SSR 准备一次；打开时挂载准备好的有限内容。PrepareTitle 不表示浏览器可以执行 Go 闭包。BindTitle 支持连续字符串模型。Fresh 控制关闭时的内容更新，DestroyOnHidden 控制离场后销毁。Portal 保留主题、Provider 和实际 Form / Radio 上下文，同时隔离 Compact 与 Form.Item 状态。</p>
+		<p>Ref 的 TriggerID、PopupID、ContentID 暴露原生节点标识，ForceAlign 返回本地 event.Command。UniqueProvider 的 ID 指定一组提示的共享显示所有权。演示与协议不替代全部组件及最终整体验收。</p>
+	}
+}

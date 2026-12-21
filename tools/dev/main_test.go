@@ -50,8 +50,8 @@ func TestSourceWatcherRecoversWhenFailedScanLeavesOriginalFiles(t *testing.T) {
 	var hash sourceDigest
 	var failure error
 	builds := 0
-	check := d.sourceWatcher(func() (sourceDigest, error) { return hash, failure }, func(browserOnly bool) {
-		if browserOnly {
+	check := d.sourceWatcher(func() (sourceDigest, error) { return hash, failure }, func(_ sourceDigest, mode buildMode) {
+		if mode != fullBuild {
 			t.Fatal("initial, recovery and backend builds must compile the server")
 		}
 		builds++
@@ -84,12 +84,12 @@ func TestSourceWatcherRecoversWhenFailedScanLeavesOriginalFiles(t *testing.T) {
 func TestBrowserEditsReuseOnlyACurrentDocsBinary(t *testing.T) {
 	t.Chdir(t.TempDir())
 	d := newDev()
-	var builds []bool
-	check := d.sourceWatcher(sourceHash, func(browserOnly bool) {
-		builds = append(builds, browserOnly)
+	var builds []buildMode
+	check := d.sourceWatcher(sourceHash, func(_ sourceDigest, mode buildMode) {
+		builds = append(builds, mode)
 		d.notify("")
 	})
-	edit := func(name string, browserOnly bool) {
+	edit := func(name string, mode buildMode) {
 		t.Helper()
 		if err := os.MkdirAll(filepath.Dir(name), 0755); err != nil {
 			t.Fatal(err)
@@ -99,21 +99,34 @@ func TestBrowserEditsReuseOnlyACurrentDocsBinary(t *testing.T) {
 		}
 		before := len(builds)
 		check()
-		if len(builds) != before+1 || builds[before] != browserOnly {
-			t.Fatalf("edit %s: builds %v, want browserOnly=%t", name, builds, browserOnly)
+		if len(builds) != before+1 || builds[before] != mode {
+			t.Fatalf("edit %s: builds %v, want mode=%d", name, builds, mode)
 		}
 	}
-	edit("components/button/client.ts", false)
-	edit("components/button/client.ts", true)
-	edit("components/button/style.css", true)
-	edit("internal/browser/base.css", true)
-	edit("internal/browser/runtime/csp-diagnostics.ts", true)
-	edit("internal/browser/runtime/models.ts", false)
-	edit("components/table/logic.ts", false)
-	edit("components/pagination/logic.js", false)
-	edit("components/button/button.templ", false)
+	edit("components/button/client.ts", fullBuild)
+	edit("components/button/client.ts", browserBuild)
+	edit("components/button/style.css", browserBuild)
+	edit("internal/browser/base.css", browserBuild)
+	edit("internal/browser/runtime/csp-diagnostics.ts", browserBuild)
+	edit("internal/browser/runtime/models.ts", fullBuild)
+	edit("components/table/logic.ts", fullBuild)
+	edit("components/pagination/logic.js", fullBuild)
+	edit("components/button/button.templ", fullBuild)
+	edit("internal/docsite/components/button/index.templ", docsBuild)
+	edit("internal/docsite/components/button/reference.json", docsBuild)
+	edit("internal/docsite/components/button/basic.go", docsBuild)
+	edit("internal/docsite/guides/start.templ", docsBuild)
+	edit("tests/conformance/coverage.json", docsBuild)
+	if err := os.WriteFile("internal/docsite/components/button/reference_gen.json", []byte("{}"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	before := len(builds)
+	check()
+	if len(builds) != before {
+		t.Fatal("generated references triggered another build")
+	}
 	d.notify("compile failed")
-	edit("components/button/style.css", false)
+	edit("components/button/style.css", fullBuild)
 }
 
 func TestOnlyCurrentDocsProcessCanBecomeReady(t *testing.T) {
@@ -166,11 +179,10 @@ func TestStopBackendReapsRunningAndCanceledChildren(t *testing.T) {
 			child := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestStopBackendReapsRunningAndCanceledChildren$")
 			child.Env = append(os.Environ(), "ANTGO_TEST_DOCS_SERVER=1")
 			child.Stdin = input
-			if err := child.Start(); err != nil {
+			d := newDev()
+			if err := d.startBackend(child); err != nil {
 				t.Fatal(err)
 			}
-			d := newDev()
-			d.backend = child
 			if name == "canceled" {
 				cancel()
 			}

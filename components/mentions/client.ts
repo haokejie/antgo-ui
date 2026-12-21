@@ -52,7 +52,7 @@ import {
   type MentionOption,
   reconcileActive,
   select,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { appendMenuSource } from "./source";
 
 // Mirrors the existing TextArea/React native value frontier; it owns no model.

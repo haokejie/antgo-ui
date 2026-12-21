@@ -3,7 +3,7 @@ import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { validateDOMEvents } from "../../internal/browser/shared/dom-events";
 import { validatePreparedContent } from "../../internal/browser/shared/prepared-content";
 import { key, plan, stylePlan } from "./logic";
-import { toTaggedKey } from "./native_gen.mjs";
+import { toTaggedKey } from "./model.mjs";
 export function read(root: HTMLElement) {
   if (!(root instanceof HTMLDivElement) || !root.id) throw Error("listy: invalid root");
   const c = parseListyConfig(JSON.parse(root.dataset.antgoProps ?? ""));

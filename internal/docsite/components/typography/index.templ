@@ -1,0 +1,18 @@
+package typographydemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ TypographyExample }</code></pre>
+		<h2>异步复制文本来源</h2>
+		<pre><code>{ TypographyCopyExample }</code></pre>
+		<p>New 输出 article，Title 使用 Level 声明标题层级，Text、Paragraph、Link 分别对应文本、段落和链接。Content 声明单个 child，Nodes 保留多个 child 的边界；普通 Go / templ children 作为完整内容来源。Link 的 Href / Target / Rel 使用 option 保留未声明与显式空字符串。</p>
+		<p>Type 支持 secondary / success / warning / danger；Code、Mark、Underline、Delete、Strong、Keyboard、Italic 保留语义标签。Disabled 沿固定上游控制样式，不额外禁止复制、编辑或展开操作。</p>
+		<p>Copyable 接受 bool 或 CopyConfig，Text 支持字符串、同步 expr 或 CopyTextSource，Icon / Tooltips 可分别声明复制前、复制后的节点。Tooltips 支持两个不同的 content.View，复制后保留本地化的无障碍标签。CopyTextSource 的 URL、Headers 与 WithCredentials 声明显式 HTTP 来源；每次点击才发送无正文 POST，响应必须是 JSON string。等待时显示 loading，空字符串沿原规则复制 children；请求或解析失败后停止 loading 并报告错误，移除组件取消未完成请求。</p>
+		<p>Format 支持 text/plain 与 text/html。取得正文后复用浏览器原生复制，底层返回 false 时仍按上游显示 copied 并通知 OnCopy；来源失败不会通知 OnCopy。直接传入 Go 函数仍需改成显式 HTTP 来源。</p>
+		<p>Editable 使用真实 TextArea 和现有输入控制器。Enter 在 keyup 时提交 trim 后的文字并通知 OnEnd，blur 提交，Escape 取消；IME 与修饰键沿原生规则处理。OnChange 不自动替换正文，业务可用显式端点、模型或 Region 更新 Content。</p>
+		<p>Ellipsis 保留 CSS 单/多行与标量 DOM 测量两条路径。Suffix、Expandable、Symbol、Tooltip 及回调按各入口的真实规则生效；ExpandedBind / EditingBind 仅控制 UI 状态。任意 Go 内容的 JS 测量来源仍在实现中，当前强制测量时明确报契约错误，不静默改成 CSS 省略。</p>
+		<p>Provider.Typography 与局部 ClassNames / Styles / ResolveSemantic 支持 root、actions、action、textarea。标题上下间距 token 接受数字或字符串；完整能力与未验项见兼容性清单。</p>
+	}
+}

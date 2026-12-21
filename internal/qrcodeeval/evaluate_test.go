@@ -42,3 +42,17 @@ func TestPlanCancellationAndEncoderErrorsAreReturned(t *testing.T) {
 		t.Fatal("capacity error was hidden", err)
 	}
 }
+
+func TestLargestByteSymbol(t *testing.T) {
+	raw, err := json.Marshal(strings.Repeat("x", 2953))
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := Plan(t.Context(), protocol.QRCodePlanInput{Value: raw, Size: 180, Level: "L", IconWidth: 40, IconHeight: 40})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Cells) != 177 || got.NumCells != 177 {
+		t.Fatalf("version 40 side = %v", got.NumCells)
+	}
+}

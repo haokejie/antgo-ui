@@ -2,7 +2,7 @@ import type { JSONValue } from "../../internal/browser/generated/protocol";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { quote } from "../../internal/browser/shared/semantic-styles";
 import { layoutStyle } from "./logic";
-import type { FilterDropdownPlan, FilterNode } from "./native_gen.mjs";
+import type { FilterDropdownPlan, FilterNode } from "./model.mjs";
 import { paintNativeAttributes } from "./presentation-view";
 
 const nodes = new WeakMap<HTMLElement, Map<string, HTMLElement>>();

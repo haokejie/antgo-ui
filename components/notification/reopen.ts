@@ -9,7 +9,7 @@ import { equalJSON } from "../../internal/browser/shared/json";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { ownSemanticStyle, quote } from "../../internal/browser/shared/semantic-styles";
 import type { createTimer } from "./logic";
-import type { Key } from "./native_gen.mjs";
+import type { Key } from "./model.mjs";
 
 type Timer = ReturnType<typeof createTimer>;
 type State = {

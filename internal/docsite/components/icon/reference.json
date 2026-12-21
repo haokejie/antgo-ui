@@ -1,0 +1,82 @@
+{
+  "Group": "通用",
+  "Order": 3,
+  "Subtitle": "图标",
+  "Slug": "icon",
+  "Name": "Icon",
+  "Package": "icons",
+  "Upstream": "icon",
+  "Description": "语义化的矢量图形。",
+  "When": "使用 icons 包在按钮、菜单和提示中展示图标。图标默认继承文字大小和颜色，可以直接组合到 Go 和 templ 页面中。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本用法",
+      "Description": "直接调用图标函数。Spin 开启旋转动画，Rotate 设置固定角度，LoadingOutlined 默认旋转。"
+    },
+    {
+      "Key": "two-tone",
+      "Title": "多色图标",
+      "Description": "通过 TwoToneColor 设置主色，浅色自动生成，也可以使用 SecondaryColor 指定。"
+    },
+    {
+      "Key": "custom",
+      "Title": "自定义图标",
+      "Description": "通过 Custom 包装自己的 SVG 组件。将宽高设为 1em，图标会随字号缩放。示例中的原始 SVG 均为应用内固定内容。"
+    },
+    {
+      "Key": "iconfont",
+      "Title": "使用 iconfont.cn",
+      "Description": "将从 iconfont.cn 导出的 SVG symbol 内联到页面一次，通过 Symbol 引用其 ID，无需加载外部脚本。"
+    },
+    {
+      "Key": "scriptUrl",
+      "Title": "使用 iconfont.cn 的多个资源",
+      "Description": "同一页面可以引用多组本地 symbol。为不同资源使用独立的 ID 前缀，避免重名。"
+    }
+  ],
+  "Fields": {
+    "Class": "添加到图标外层的 CSS 类名。",
+    "Size": "图标字号，单位为像素。零值继承当前字号。",
+    "Color": "单色图标的前景色，支持 CSS 颜色值。",
+    "Rotate": "内部 SVG 顺时针旋转的角度，可使用负数。",
+    "Spin": "开启持续旋转动画。LoadingOutlined 默认旋转。",
+    "TwoToneColor": "双色图标的主色。只设置主色时按 Ant Design 色板生成辅色。",
+    "SecondaryColor": "双色图标的辅色，与 TwoToneColor 配合使用。",
+    "Style": "外层元素的 CSS 声明，优先于 Size 和 Color。",
+    "Attrs": "外层元素的 HTML 属性，可设置 aria-label 或 aria-hidden。"
+  },
+  "Defaults": {
+    "Props.Size": "1em",
+    "Props.Color": "currentColor",
+    "Props.Rotate": "0",
+    "Props.Spin": "false",
+    "Props.TwoToneColor": "#1677ff",
+    "Props.SecondaryColor": "根据主色生成"
+  },
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "图标外层的 span，接收类名、样式和可访问性属性。"
+    },
+    {
+      "Name": "svg",
+      "Description": "绘制路径的矢量图形，默认宽高为 1em。"
+    }
+  ],
+  "FAQ": [
+    {
+      "Question": "怎样把图标放进按钮？",
+      "Answer": "使用 button.Props{Icon: icons.SearchOutlined()}。只显示图标的按钮应在按钮上提供可读的 aria-label。"
+    },
+    {
+      "Question": "怎样按名字动态选择图标？",
+      "Answer": "icons.Names() 返回所有名称。用 icons.Lookup(name) 检查名称是否存在，或使用 icons.New(name) 渲染，名称须包含风格后缀。动态查找会将完整图标集链接到 Go 程序中。"
+    },
+    {
+      "Question": "需要在浏览器加载图标字体吗？",
+      "Answer": "内置图标由 Go 直接输出 SVG。按名称调用具体函数时，链接器可以去掉未引用的图标。页面无需请求字体、脚本或远程图标。"
+    }
+  ]
+}

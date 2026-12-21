@@ -4,7 +4,10 @@ import { openComponent } from "./component-interaction";
 test("Checkbox Ref uses the real input and focus, blur and keydown callbacks survive a state change", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/checkbox?example=controls");
+  const health = await openComponent(
+    page,
+    "/components/checkbox?fixtures=1&example=checkbox-controls",
+  );
   const input = page.locator("#notify-check"),
     wrapper = page.locator("#notify-check-root"),
     log = page.locator("#notify-status");
@@ -40,7 +43,10 @@ test("Checkbox Ref uses the real input and focus, blur and keydown callbacks sur
 test("Checkbox.Group members inherit provider styles, remain keyboard accessible and share selection @smoke", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/checkbox?example=controls");
+  const health = await openComponent(
+    page,
+    "/components/checkbox?fixtures=1&example=checkbox-controls",
+  );
   const weekly = page.locator("#notify-weekly"),
     monthly = page.locator("#notify-monthly"),
     log = page.locator("#notify-status");

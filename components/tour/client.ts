@@ -43,7 +43,7 @@ import {
   resolve,
   shouldScroll,
   type Event as TourEvent,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 type Group = {
   mask: HTMLDivElement;

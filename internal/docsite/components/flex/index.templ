@@ -1,0 +1,24 @@
+package flexdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ flexExample }</code></pre>
+		<h2>参数与根元素</h2>
+		<div class="docs-table-scroll">
+			<table>
+				<thead><tr><th>参数</th><th>行为</th></tr></thead>
+				<tbody>
+					<tr><td>Orientation / Vertical</td><td>horizontal/vertical 优先；Vertical 区分省略与 false，继承 Provider。</td></tr>
+					<tr><td>Wrap</td><td>true/false 或 wrap、nowrap、wrap-reverse；false 不生成 nowrap 规则。</td></tr>
+					<tr><td>Justify / Align</td><td>支持固定上游所有布局类。垂直省略 Align 自动 stretch；显式 stretch 沿上游不生成类，使用 Style 强制设置。</td></tr>
+					<tr><td>Gap / Flex</td><td>nil、字符串或有限安全数；数值 Gap 使用 px，Flex 数值无单位。预设 small/medium/middle/large 读取 padding token，不使用 ComponentSize。</td></tr>
+					<tr><td>Style / Class / RootClass</td><td>Provider 在前；Style 可覆盖预设规则，显式非预设 Gap 和 Flex 最后覆盖同名 Style。</td></tr>
+					<tr><td>Component</td><td>element.HTML("section") 或 Go/templ element.Renderer；须向单个 HTMLElement 根转发完整 attrs。HTML helper 接受明确的普通容器或自定义元素，拒绝特殊解析标签；子内容须为合法 HTML。内容保持惰性，不额外包裹每个子节点。</td></tr>
+					<tr><td>Ref / Events / AutoFocus / Attrs</td><td>定位、Focus/Blur、原生事件快照、受管焦点和安全 HTML 属性（URL 按 templ 规则校验，不安全值报错）；不是 React 客户端组件或实时 JS 对象。</td></tr>
+				</tbody>
+			</table>
+		</div>
+	}
+}

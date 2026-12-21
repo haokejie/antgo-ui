@@ -1,0 +1,10 @@
+package descriptionsdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ DescriptionsExample }</code></pre>
+		<p>Column 和 Span 接受数字或断点映射；Span 为 filled 时占满当前行剩余空间。SSR 不猜测视口，挂载后按当前断点选择布局。</p>
+	}
+}

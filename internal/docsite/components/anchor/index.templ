@@ -1,0 +1,11 @@
+package anchordemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ AnchorExample }</code></pre>
+		<p>Items 声明链接，Direction 设置纵向或横向。Target 指定滚动容器；OffsetTop、TargetOffset 和每项 TargetOffset 控制定位偏移，Bounds 控制滚动时的高亮判定。Affix 默认为 true，可设 false 或传入 Affix 参数。</p>
+		<p>OnChange 发送当前 href，OnClick 提供事件、href 与原始标量标题；Go 内容标题通过 TitleID 标识真实标题节点。ClickOptions 可阻止默认跳转或事件冒泡。GetCurrentAnchor 使用 expr 表达式转换高亮值，Link 保留子组件写法。ClassNames / Styles 支持 root、item、itemTitle、indicator 四部位，zeroRuntime 使用 anchor.Styles()。</p>
+	}
+}

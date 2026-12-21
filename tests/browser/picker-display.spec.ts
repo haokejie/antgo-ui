@@ -3,7 +3,7 @@ import { openComponent } from "./component-interaction";
 
 const popup = (page: Page, id: string) =>
   page.locator(`[data-antgo-datepicker-popup="${id}-root"]:visible`);
-const datePage = "/components/date-picker?example=display";
+const datePage = "/components/date-picker?fixtures=1&example=datepicker-display";
 
 test("DatePicker shows selectable week numbers, custom navigation and persistent input", async ({
   page,
@@ -93,7 +93,10 @@ test("DatePicker range and multiple keep the week column independent of input pr
 });
 
 test("TimePicker single and range do not write hovered times into the inputs", async ({ page }) => {
-  const health = await openComponent(page, "/components/time-picker?example=preview");
+  const health = await openComponent(
+    page,
+    "/components/time-picker?fixtures=1&example=timepicker-preview",
+  );
   const single = page.locator("#time-preview");
   await single.click();
   const hour = popup(page, "time-preview").locator('ul[data-type="hour"] li[data-value="16"]');
@@ -115,13 +118,16 @@ test("Calendar and empty DatePicker cursors follow browser midnight after hydrat
   page,
 }) => {
   await page.clock.setFixedTime(new Date("2026-12-14T16:30:00Z"));
-  const health = await openComponent(page, "/components/calendar?example=clock");
+  const health = await openComponent(
+    page,
+    "/components/calendar?fixtures=1&example=calendar-clock",
+  );
   await expect(page.locator("#calendar-browser .ant-picker-cell-today")).toHaveAttribute(
     "title",
     "2026-12-15",
   );
   await health();
-  await page.goto("/components/date-picker?example=clock&csp=strict");
+  await page.goto("/components/date-picker?fixtures=1&example=datepicker-clock&csp=strict");
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   for (const id of ["date-browser", "date-browser-range", "date-shanghai"]) {
     const input = page.locator(`#${id}${id.endsWith("-range") ? "-start" : ""}`);
@@ -144,7 +150,10 @@ test("Calendar and empty DatePicker cursors follow browser midnight after hydrat
 
 test("TimePicker Now follows the IANA zone across a daylight saving change", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-03-08T06:59:00Z"));
-  const health = await openComponent(page, "/components/time-picker?example=clock");
+  const health = await openComponent(
+    page,
+    "/components/time-picker?fixtures=1&example=timepicker-clock",
+  );
   const input = page.locator("#time-new-york");
   const now = popup(page, "time-new-york").locator('[data-antgo-part="datepicker-now"]');
   await input.click();

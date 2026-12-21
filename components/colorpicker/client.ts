@@ -49,7 +49,7 @@ import {
   renderContext,
   type SliderPlan,
   transition,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { paintView } from "./view";
 
 const json = (value: unknown): JSONValue => structuredClone(value) as JSONValue;

@@ -29,7 +29,7 @@ import {
   type NativeState,
   NativeTree,
   type NodeProps,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 export type TreeNode = {
   data: ComputedValue;
@@ -450,7 +450,7 @@ export function createTreeModel(
     else run(action);
   };
   let entitiesRef: NativeState["keyEntities"] | undefined;
-  let currentBySource = new Map<number, import("./native_gen.mjs").Entity>(),
+  let currentBySource = new Map<number, import("./model.mjs").Entity>(),
     currentByRecord = new WeakMap<object, number>();
   let sourceFieldSignature = "",
     sourceByKey = new Map<Key, number>(),

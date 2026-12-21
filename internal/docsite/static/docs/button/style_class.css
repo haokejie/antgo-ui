@@ -1,7 +1,0 @@
-.demo-button-semantic-root {
-  border: var(--ant-line-width) var(--ant-line-type) var(--ant-color-border);
-  border-radius: var(--ant-border-radius);
-  padding: var(--ant-padding-xs) var(--ant-padding);
-  height: auto;
-}
-.demo-button-semantic-label { color: var(--ant-color-text); }

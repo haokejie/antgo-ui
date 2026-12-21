@@ -1,0 +1,15 @@
+package imagedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ ImageExample }</code></pre>
+		<p>New 声明图片，PreviewGroup 将实际子 Image 组成透明分组；Items 未指定时使用子图片注册，显式空 Items 保留空集合。Src、Alt、Width / Height 与图片原生属性分别声明，不需要页面脚本。</p>
+		<p>Preview 默认启用，false 关闭单图预览。Preview.Open 与 Bind 分别接入外部受控状态和布尔模型；GroupPreview.Current 与 BindCurrent 控制分组位置。BindCurrent 与 Go 语义函数配合使用时需要非空的 Items。OnOpenChange 对单图发送布尔值，对分组发送 Open 与 Current；OnChange 在导航切换时发送 Current 与 Previous。</p>
+		<p>预览复用真实图片尺寸处理缩放、旋转、翻转与拖动；Wheel、Movable、FocusTrap、Mask、GetContainer 和 ZIndex 声明对应行为。OnTransform 提供 Transform 与 Action；关闭后的内容生命周期遵循原生离场行为。</p>
+		<p>Fallback 在真实加载失败后提供替代地址。Placeholder 可使用 Go 内容或 Image 专属 Progress 配置；进度占位分支不创建 img 或分组注册。Percent 未指定时显示不定进度，指定后按原生规则取整并限制在 0 至 100。</p>
+		<p>普通 Class / Style 作用于图片，根容器样式使用 Styles.root。语义支持 root、image、cover、placeholder.progress.* 与 popup.*；固定 6.7.4 的公开 Image 入口忽略四个 progress 语义类名，四部位 Styles 仍生效。Provider.Image 提供语义、Fallback、预览关闭图标与遮罩默认值。</p>
+		<p>静态 ImageRender / ActionsRender 使用一次准备的 Go Origin 包装；连续变换或页码相关的 Go 渲染函数仍需显式动态来源，当前不将初始内容当成实时结果。BindCurrent 与 Go 语义 resolver 的组合会明确报错。完整能力和未验项见兼容性清单。</p>
+	}
+}

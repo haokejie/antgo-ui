@@ -1,0 +1,16 @@
+package spindemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ spinExample }</code></pre>
+		<h2>状态、进度与内容</h2>
+		<p>RenderIndicator 可用 spin.PercentIndicator 显示进度文字。spin.PercentCSS 可直接用于语义样式的 calc 表达式，绑定或自动进度变化时在浏览器本地更新。</p>
+		<p>Spinning 省略时为 true。Bind 连接 bool 模型；Percent、AutoPercent、BindPercent 分别表达固定进度、自动估算和数值模型，三个入口互斥。Delay 以毫秒计时，等待期间停止会取消显示。Size 使用 small / medium / large，保留弃用 default 别名。全屏根留在声明位置，透明时不拦截指针。</p>
+		<p>Body 使用 content.Node；null、false 和 0 均保留嵌套容器。显式空 templ 内容可用 HasChildren 声明存在性。Description 为 null 或省略时使用弃用 Tip；0 输出裸文本 0，true 输出空说明部位。RenderIndicator 接收并转发原生根属性；EmptyIndicator 表示合法空元素，Indicator 的 false / 0 / 空串沿原生回到默认加载点。</p>
+		<h2>配置、语义与资源</h2>
+		<p>config.SpinConfig 可在根或局部 Provider 设置；非 nil 空对象整体清除继承。Provider 的 Indicator 接受 content.Node，可用 content.Use(ref) 指向已注册的原生根。显式留空用 EmptyIndicator，两者互斥。antgo.Options.SpinIndicator / EmptySpinIndicator 提供 App 默认值，参见 <a href="/components/spin/defaults">App 默认指示器演示</a>。root / section / indicator / description / container 样式沿既有语义入口，mask / tip 为弃用别名。Go callback 为有限 spinning 状态预求值，连续 auto 或 BindPercent 配合 Go callback 会明确报错；固定声明样式照常支持。任意 Go 指示器随每个 percent tick 重执行仍属于动态内容边界。</p>
+		<p>Ref.ID 定位实际 div。Attrs 支持原生 role / aria / data；显式 aria-busy 只覆盖声明，不改变内部加载状态。已准备的有限指示器只在实际显示时挂载控件，隐藏释放监听器；正文始终保留。Region 同身份保留剩余延迟与自动进度，reset 创建新状态。严格 CSP 使用受管理的 nonce 样式，无需消费者脚本或 Node。</p>
+	}
+}

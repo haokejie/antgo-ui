@@ -1,0 +1,13 @@
+package messagedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ MessageExample }</code></pre>
+		<p>Success、Info、Warning、Error 和 Loading 可传文本、content.Node 或 Args；已有 Success / Error 调用仍返回 event.Command。Args.Duration 指定秒数，0 保持显示；Key 用于更新同一条提示，Destroy 可关闭一项或全部。</p>
+		<p>静态方法使用应用根配置。NewHolder 和 Ref 创建当前位置的实例，继承 Provider 的主题、前缀和方向，实例随所在 Region 卸载。仅在 Go HTTP 端点首次触发静态消息的页面，应先渲染 NewGlobalHolder，并通过 App.EventHandler 接入端点。</p>
+		<p>Holder 支持 Top、MaxCount、Stack、PauseOnHover、TransitionName 与容器。Provider.Message 与局部参数提供 list、listContent、root、wrapper、icon、title 六个语义部位；Message 使用 contentBg、contentPadding、zIndexPopup 三个 token。</p>
+		<p>有限的 Go 内容可声明在 Sources 并用 OpenSource 打开。连续 Go 渲染通过 NewRenderer 注册显式查询端点，Version 随捕获的业务来源变化。Renderer 更新会重建 Go 子树，并按稳定身份恢复绑定模型和草稿。OnClose 可发起后续动作；Go 接口不返回浏览器 Promise。完整组合与未验项见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

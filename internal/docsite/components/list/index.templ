@@ -1,0 +1,14 @@
+package listdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ ListExample }</code></pre>
+		<p>DataSource 与 RenderItem 声明当前数据，回调 index 从当前页的 0 开始。RowKey 接受字段名或返回 key.Value 的函数；普通内容也可通过 Item、Meta、Value 与 Fragment 组合。</p>
+		<p>ItemLayout 支持 horizontal / vertical，Size 支持 small / default / large。Header、Footer、LoadMore、Extra 与 Locale.EmptyText 接受真实 content.Node；Item.Actions 和 Item.Extra 分别提供操作与附加内容。Loading 接受 bool 或 Spin Props。</p>
+		<p>GridConfig 复用 Grid 的间距和 xs 至 xxxl 断点。PaginationConfig 复用 Pagination Props，Position 设置 top / bottom / both；上下分页器共享 List 的页码和每页数量，回调仍由真实 Pagination 触发。</p>
+		<p>分页后需要重新执行 Go RenderItem 时，使用 NewRenderer：声明稳定 Ref、版本和显式端点，通过 App.EventHandler 注册，页面渲染 Renderer.List()。固定 Current 与 PageSize 也可由调用方 Region 更新；浏览器不执行 Go 函数。</p>
+		<p>Provider.List 配置根 Class / Style 和 Item 的 actions / extra 语义默认值。固定 6.7.4 中 List 与 Listy 是两个组件，本页对应 List；完整实现状态和未验范围见兼容性清单。</p>
+	}
+}

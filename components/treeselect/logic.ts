@@ -13,9 +13,9 @@ import {
   readState,
   type Spec,
   transition,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
-export * from "./native_gen.mjs";
+export * from "./model.mjs";
 
 export type Inputs = {
   value?: unknown;

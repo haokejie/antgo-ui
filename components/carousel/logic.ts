@@ -15,7 +15,7 @@ import {
   slideDescriptors,
   sliderSettings,
   ssrInit,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 export function responsiveConfig(c: CarouselConfig, bp: CarouselBreakpoint): CarouselConfig {
   const { maxWidth: _, dots: visible, unslick, ...overrides } = bp;
   if (unslick)

@@ -132,7 +132,7 @@ test("computed Color leaf preserves signed zero and rejects malformed snapshot p
 });
 
 const bundled = await build({
-  entryPoints: [new URL("../../components/colorpicker/native_gen.mjs", import.meta.url).pathname],
+  entryPoints: [new URL("../../components/colorpicker/model.mjs", import.meta.url).pathname],
   bundle: true,
   format: "esm",
   platform: "node",

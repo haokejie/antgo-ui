@@ -10,7 +10,7 @@ import {
   nativeResume,
   nativeStep,
   type TimerState,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 export {
   mergeConfig,
@@ -18,7 +18,7 @@ export {
   nativeOpen,
   nativePositions,
   nativeStack,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 export const parts = [
   "list",
   "listContent",

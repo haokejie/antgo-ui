@@ -9,7 +9,7 @@ import (
 	"github.com/haokejie/antgo-ui/config"
 	"github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/event"
-	emptydemo "github.com/haokejie/antgo-ui/internal/docsite/demos/showcase/empty"
+	emptydemo "github.com/haokejie/antgo-ui/internal/docsite/components/empty"
 	"github.com/haokejie/antgo-ui/locale"
 	"github.com/haokejie/antgo-ui/option"
 	"github.com/haokejie/antgo-ui/semantic"

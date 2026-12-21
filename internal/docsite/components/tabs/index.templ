@@ -1,0 +1,30 @@
+package tabsdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre id="tabs-example"><code>{ tabsExample }</code></pre>
+		<h2>标签状态与事件</h2>
+		<div class="docs-table-scroll">
+			<table id="tabs-api" aria-label="Tabs 参数">
+				<thead><tr><th>参数</th><th>行为</th></tr></thead>
+				<tbody>
+					<tr><td>Items</td><td>唯一 key、Label、Body、Disabled、ForceRender、DestroyOnHidden、Closable、CloseIcon；空字符串 key 有效。</td></tr>
+					<tr><td>ActiveKey / DefaultActiveKey / BindActiveKey</td><td>受控值 / 初始值 / 字符串模型绑定，同一属性的所有权互斥。</td></tr>
+					<tr><td>Type / Size / Placement / Centered</td><td>line / card / editable-card；尺寸继承 Provider；top / bottom / start / end 与 RTL。</td></tr>
+					<tr><td>Extra.Left / Extra.Right / Indicator / RenderTabBar</td><td>导航两侧内容、指示线尺寸与对齐、保留默认导航的 Go 包装。</td></tr>
+					<tr><td>Item.BodySource</td><td>首次激活时查询面板内容。与 Body 互斥，面板销毁后打开会重新加载。</td></tr>
+					<tr><td>More.Open / BindOpen</td><td>Open 设置受控状态，BindOpen 绑定布尔模型，两者互斥。未设置时才使用 Visible。OnOpenChange 优先于 OnVisibleChange。</td></tr>
+					<tr><td>More.PopupRenderWithInfo</td><td>Origin 或 RestTabs 可挂载一次溢出菜单。Count 显示筛选前的数量，Search、Empty 与 OnClose 分别控制搜索、空态与关闭。与 PopupRender 和 Overlay 互斥。</td></tr>
+					<tr><td>More / AddIcon / RemoveIcon / HideAdd</td><td>溢出菜单与编辑按钮；编辑事件只通知调用方，Items 由调用方更新。</td></tr>
+					<tr><td>OnChange / OnTabClick / OnEdit / OnTabScroll</td><td>本地动作或显式 Go HTTP 端点。</td></tr>
+					<tr><td>Style / ClassNames / Styles / ResolveSemantic</td><td>沿共享语义样式入口配置，透明根的背景由调用方提供。</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>面板首次访问后默认保留。DestroyOnHidden 在离场结束后卸载内容，ForceRender 使面板始终挂载。滑动标签栏后松手可惯性滚动，再次触摸会停止滚动。</p>
+		<p>语义节点支持 root / item / remove / indicator / body / content / header / popup.root。26 个主题 token 随局部配置与动态主题更新。Indicator.Size 接受数值或声明式 IndicatorScale。RenderTabBar 在 Go 页面渲染或 Region 更新时执行。</p>
+		<p>具有组件身份的 Label 需要独立 MenuLabel，避免导航与溢出菜单共享受管理 ID。Card 的标签栏也复用 Tabs。<a href="/conformance">查看兼容进度</a>。</p>
+	}
+}

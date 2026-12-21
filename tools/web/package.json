@@ -17,20 +17,24 @@
     "qa:full": "node qa.mjs full",
     "qa:visual": "node qa-visual.mjs",
     "test:qa": "node --test qa.test.mjs qa-quick.test.mjs qa-visual.test.mjs",
-    "test:styles": "node --test styles.test.mjs && node select-styles.mjs && node descriptions-styles.mjs",
+    "test:styles": "node --test styles.test.mjs && go -C ../.. test ./internal/codegen -run TestStructuralStyles -count=1",
     "test:build": "node --test build.test.mjs startup.test.mjs",
     "test:theme": "node theme-fixtures.mjs && node theme-scope-fixtures.mjs && node --test live-theme.test.mjs",
     "test:locale": "node locale-fixtures.mjs",
-    "test:select": "node --test select-data.test.mjs select-virtual.test.mjs select-overflow.test.mjs select-search.test.mjs select-mapping.test.mjs select-model.test.mjs select-target-resize.test.mjs select-token-separators.test.mjs && node select-styles.mjs"
+    "test:select": "node --test select-data.test.mjs select-virtual.test.mjs select-overflow.test.mjs select-search.test.mjs select-mapping.test.mjs select-model.test.mjs select-target-resize.test.mjs select-token-separators.test.mjs && go -C ../.. test ./internal/codegen -run TestStructuralStyles -count=1"
   },
   "devDependencies": {
     "@ant-design/cssinjs": "2.1.2",
     "@biomejs/biome": "2.6.3",
     "@playwright/test": "1.64.1",
+    "@rc-component/async-validator": "6.0.0",
     "@rc-component/form": "1.8.6",
+    "@rc-component/mini-decimal": "1.1.4",
+    "@rc-component/qrcode": "2.0.0",
     "@rc-component/select": "1.12.1",
     "@rc-component/slider": "1.2.2",
     "@rc-component/tree": "1.5.3",
+    "@rc-component/util": "1.14.1",
     "@rc-component/virtual-list": "1.6.0",
     "@types/node": "26.6.5",
     "@types/react": "19.2.18",
@@ -43,10 +47,6 @@
     "typescript-ast": "npm:typescript@5.9.3"
   },
   "dependencies": {
-    "@rc-component/async-validator": "6.0.0",
-    "@rc-component/mini-decimal": "1.1.4",
-    "@rc-component/qrcode": "2.0.0",
-    "@rc-component/util": "1.14.1",
     "dayjs": "1.11.23",
     "scroll-into-view-if-needed": "3.2.1",
     "unicode-segmenter": "0.17.3"

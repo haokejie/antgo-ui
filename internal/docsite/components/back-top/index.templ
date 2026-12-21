@@ -1,0 +1,12 @@
+package backtopdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ BackTopExample }</code></pre>
+		<p>同源 iframe 内的文档可以用 container.FrameDocument 指定。参数为 iframe 的元素 ID，更换其文档后会自动重新监听。FloatButton.BackTop 也支持这一目标。</p>
+		<p>VisibilityHeight 设置显示阈值，默认 400px；Duration 为滚动毫秒数，默认 450。Target 使用 container.Element 指定滚动容器，省略时使用组件所在文档。OnClick 接收实际 DOM 事件，普通 Events 绑定外层节点。</p>
+		<p>Child 接受内容；默认使用返回顶部图标。需要把显示状态的 class 交给自定义元素时，使用 backtop.Child 并完整转发 renderer 的属性。Go 内容只准备一次，隐藏与再次显示移动已有节点；zeroRuntime 使用 backtop.Styles()。</p>
+	}
+}

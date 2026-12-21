@@ -1,0 +1,10 @@
+package segmenteddemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ SegmentedExample }</code></pre>
+		<p>Options 接受带标签、图标、禁用状态和 Tooltip 的选项。Value、DefaultValue 和 Bind 三选一，分别用于受控值、初始值和模型绑定；Name 用于原生单选分组。</p>
+	}
+}

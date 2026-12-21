@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url),
 const bundle = await build({
   stdin: {
     contents:
-      'export * from "./components/treeselect/native_gen.mjs";export {readComputed} from "./internal/browser/shared/computed.ts";',
+      'export * from "./components/treeselect/model.mjs";export {readComputed} from "./internal/browser/shared/computed.ts";',
     resolveDir: root,
   },
   bundle: true,

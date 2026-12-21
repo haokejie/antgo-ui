@@ -1,5 +1,5 @@
 // Ant Design 6.7.4 f7d669e0 components/input-number/style/token.ts, MIT.
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from '../primitives/color';
 import { initComponentToken } from './input';
 
 export const prepareComponentToken = (token) => {

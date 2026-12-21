@@ -18,19 +18,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const ListExample = `list.New(list.Props[string]{
-    DataSource: []string{"使用指南", "组件 API", "主题配置"},
-    Bordered: true,
-    RenderItem: func(title string, index int) templ.Component {
-        return list.Item(list.ItemProps{},
-            list.Meta(list.MetaProps{
-                Title: content.Text(title),
-                Description: content.Text("使用普通 Go / templ 内容"),
-            }),
-        )
-    },
-})`
-
 func ListScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	data := []string{"使用指南", "组件 API", "主题配置", "状态与事件", "Go 内容", "应用接入", "文档演示", "资源分发"}
 	item := func(title string, index int) templ.Component {

@@ -1,0 +1,17 @@
+package calendardemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ CalendarExample }</code></pre>
+		<h2>日期与时钟</h2>
+		<p>Value、DefaultValue 与 Bind 使用不可变 date.Value，保留 date-only、local-datetime 或整分钟 offset-datetime。共享 Dayjs 1.11.23 引擎处理日期算术、格式与语言，普通 Go 项目无需 Node。已有选中值也支持带 IANA 时区的 date.Zoned。日历按当地日期运算，遇到重复小时会保留原偏移。超出支持范围或偏移不能用整分钟表达时会返回错误。</p>
+		<p>ClockBrowser 在浏览器接管后使用当地时间。ClockZone 配合 Zone 指定 IANA 时区，例如 Asia/Shanghai。时钟只影响当前时间和默认游标。</p>
+		<p>Now 指定“今天”的基准。显式 Now 且未指定 Clock 时保持快照；两者均省略时，本库使用 UTC calendar 域，与 Ant Design 的浏览器当地时间默认值不同。ClockFixedOffset 可显式指定固定整分钟偏移；今天的时钟更新不重置选中值。</p>
+		<h2>状态、内容与配置</h2>
+		<p>Mode / BindMode 管理 month 或 year，Fullscreen 默认 true。ShowWeek 增加可选择的周号；ValidRange 与同步 DisabledDate 表达式控制禁用日期。OnChange 仅在日期改变时触发，OnPanelChange 提供日期和模式，OnSelect 保留 year、month、date 或 customize 来源，同日选择仍可通知。</p>
+		<p>Cells 声明有限真实 Go 内容。持续 CellRender、FullCellRender、HeaderRender 或 Go DisabledDate 使用 NewRenderer，注册其 Path 与 App.EventHandler(renderer)，并渲染 renderer.Calendar()；导航后通过真实 HTTP 计算新面板。HeaderInfo.Change / ChangeMode 返回 Go 事件动作。CellInfo.Origin() 只可输出一次，FullCellRender 完整替换单元格内容。</p>
+		<p>Provider.Calendar 只提供 Class、Style、ClassNames、Styles 和语义 resolver；六个部位为 root、header、body、content、item、itemContent。日期相关的 Go 语义 resolver 与 Bind 组合需要 NewRenderer。验证依据见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

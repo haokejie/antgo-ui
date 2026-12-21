@@ -16,17 +16,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const ImageExample = `image.PreviewGroup(image.GroupProps{},
-    image.New(image.Props{
-        Src: "/static/card-cover.svg", Width: 240,
-        Alt: option.Some("蓝色山峦插画"),
-    }),
-    image.New(image.Props{
-        Src: "/static/empty-illustration.svg", Width: 120,
-        Alt: option.Some("空状态插画"),
-    }),
-)`
-
 func ImageScenarios(_ *http.ServeMux, _ *antgo.App) ([]Scenario, error) {
 	row := func(children ...templ.Component) templ.Component {
 		return element.New("div", element.Props{Style: semantic.Style{"display": "flex", "flex-wrap": "wrap", "align-items": "center", "gap": "16px", "width": "100%", "min-width": "0"}}, children...)

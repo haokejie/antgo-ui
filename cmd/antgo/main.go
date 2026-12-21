@@ -1,4 +1,4 @@
-// Command antgo compiles the selected AntGo module's browser assets into a Go package.
+// Command antgo generates a module-local UI library from the selected version.
 package main
 
 import (
@@ -11,9 +11,14 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"strings"
 
-	antgo "github.com/haokejie/antgo-ui"
-	"github.com/haokejie/antgo-ui/internal/assetbuild"
+	"github.com/haokejie/antgo-ui/internal/codegen"
+
+	// Record dependencies used only by the generated runtime during go get -tool.
+	_ "golang.org/x/net/html"
+	_ "golang.org/x/net/http/httpguts"
+	_ "golang.org/x/text/cases"
 )
 
 func main() {
@@ -23,82 +28,77 @@ func main() {
 	}
 }
 
-type module struct {
-	Path, Dir, Version string
-	Main               bool
-	Replace            *module
-}
-
-func (m module) version() string {
-	if m.Replace != nil {
-		m = *m.Replace
-	}
-	if m.Version == "" {
-		return "(devel)"
-	}
-	return m.Version
-}
-
-func run(args []string) error {
-	const usage = "usage: go tool antgo generate [package-directory]"
-	if len(args) == 1 && (args[0] == "-h" || args[0] == "--help") {
-		fmt.Println(usage)
-		return nil
-	}
-	if len(args) < 1 || args[0] != "generate" || len(args) > 2 {
-		return errors.New(usage)
-	}
-
-	// Importing the root package also makes go get -tool record the runtime dependencies.
-	var m module
-	if err := goList(&m, "-m", reflect.TypeFor[antgo.App]().PkgPath()); err != nil {
-		return err
-	}
-	if m.Dir == "" {
-		return fmt.Errorf("module source unavailable for %s, download it with go mod download", m.Path)
-	}
-	dir := "."
-	if len(args) == 2 {
-		dir = args[1]
-	}
-	dir, err := filepath.Abs(dir)
-	if err != nil {
-		return err
-	}
-	var pkg struct {
-		Name, Dir, ImportPath string
-		Module                *module
-		Error                 *struct{ Err string }
-	}
-	// -e permits repair when the old go:embed pattern no longer matches.
-	if err := goList(&pkg, "-e", dir); err != nil {
-		return err
-	}
-	if pkg.Module == nil || !pkg.Module.Main || pkg.Name == "" {
-		if pkg.Error != nil {
-			return errors.New(pkg.Error.Err)
-		}
-		return fmt.Errorf("%s is not a package in the main module", dir)
-	}
-	target := assetbuild.Target{Dir: pkg.Dir, Package: pkg.Name, ImportPath: pkg.ImportPath, Module: m.Path, Version: m.version()}
-	if pkg.Module.Path == m.Path {
-		target = assetbuild.Library(m.Dir)
-	}
-	id, err := assetbuild.Generate(m.Dir, target)
-	if err != nil {
-		return err
-	}
-	fmt.Printf("AntGo assets %s generated in %s\n", id, target.Dir)
-	return nil
-}
-
-func goList(dst any, args ...string) error {
-	cmd := exec.Command("go", append([]string{"list", "-json"}, args...)...)
+func goCommand(args ...string) ([]byte, error) {
+	cmd := exec.Command("go", args...)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	out, err := cmd.Output()
 	if err != nil {
-		return fmt.Errorf("%s: %w\n%s", cmd, err, stderr.String())
+		return nil, fmt.Errorf("%s: %w: %s", cmd, err, stderr.String())
 	}
-	return json.Unmarshal(out, dst)
+	return out, nil
+}
+
+type module struct{ Path, Dir string }
+
+func run(args []string) error {
+	const usage = "usage: go tool antgo generate"
+	if len(args) == 1 && (args[0] == "-h" || args[0] == "--help") {
+		fmt.Println(usage)
+		return nil
+	}
+	if len(args) != 1 || args[0] != "generate" {
+		return errors.New(usage)
+	}
+	name := strings.TrimSuffix(reflect.TypeFor[codegen.Generator]().PkgPath(), "/internal/codegen")
+	out, err := goCommand("list", "-m", "-json", name)
+	if err != nil {
+		return err
+	}
+	var lib module
+	if err = json.Unmarshal(out, &lib); err != nil {
+		return err
+	}
+	if lib.Dir == "" {
+		return fmt.Errorf("missing module source for %s", name)
+	}
+	modfile, err := goCommand("env", "GOMOD")
+	if err != nil {
+		return err
+	}
+	file := strings.TrimSpace(string(modfile))
+	if file == "" || file == os.DevNull {
+		return errors.New("run inside a Go module")
+	}
+	out, err = goCommand("mod", "edit", "-json", file)
+	if err != nil {
+		return err
+	}
+	var meta struct{ Module module }
+	if err = json.Unmarshal(out, &meta); err != nil {
+		return err
+	}
+	if meta.Module.Path == "" {
+		return fmt.Errorf("missing module path in %s", file)
+	}
+	app := filepath.Dir(file)
+	if err = os.Chdir(app); err != nil {
+		return err
+	}
+	g := codegen.Generator{Root: lib.Dir, Module: name}
+	var id string
+	if meta.Module.Path == name {
+		id, err = g.Checkout(false)
+	} else {
+		id, err = g.Application(app, meta.Module.Path)
+	}
+	if err != nil {
+		return err
+	}
+	if meta.Module.Path == name {
+		fmt.Println("Generated AntGo checkout", id)
+	} else {
+		fmt.Printf("Generated %s/internal/antgo (%s)\n", meta.Module.Path, id)
+	}
+	return nil
 }

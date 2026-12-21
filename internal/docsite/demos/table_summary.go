@@ -23,26 +23,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const TableSummaryExample = `renderer, err := table.NewRenderer("/queries/reports/render", table.Props[Report]{
-    ID: "reports", RowKey: "key", DataSource: reports, Columns: columns,
-    Pagination: table.PaginationConfig{DefaultPageSize: option.Some(2.0)},
-    Summary: func(ctx context.Context, pageRows []Report) (table.Summary, error) {
-        income, expense := 0, 0
-        for _, row := range pageRows { income += row.Income; expense += row.Expense }
-        return table.Summary{Rows: []table.SummaryRow{{Key: key.String("totals"), Cells: []table.SummaryCell{
-            {Index: 0, ColSpan: option.Some(2), Content: content.Text("本页合计")},
-            {Index: 2, Align: "right", Content: content.Text(fmt.Sprint(income))},
-            {Index: 3, Align: "right", Content: content.Text(fmt.Sprint(expense))},
-            {Index: 4, Align: "right", Content: content.Text(fmt.Sprint(income-expense))},
-        }}}}, nil
-    },
-}, table.RendererConfig[Report]{Version: "reports-v1"})
-if err != nil { return err }
-mux.Handle(renderer.Path(), app.EventHandler(renderer))
-renderer.Table()
-// Summary 读取排序、筛选和分页后的本页记录；固定位置用 SummaryTop / SummaryBottom。
-// Cell.Index 对应最终 leaf 列索引，合并、固定列及滚动条补列由原 SummaryCell 处理。`
-
 type tableSummaryRecord struct {
 	Key        string `json:"key"`
 	Name       string `json:"name"`

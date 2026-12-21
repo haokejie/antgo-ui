@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -27,27 +27,9 @@ test("asset names and bytes track production inputs independently of workspace l
   t.after(() => rm(temp, { recursive: true, force: true }));
   const build = path.join(temp, "generate");
   await exec("go", ["build", "-o", build, "./tools/generate"], { cwd: rootDir });
-  const dependencies = path.join(temp, "dependencies");
-  await mkdir(path.join(dependencies, "fixture-dependency"), { recursive: true });
-  await writeFile(
-    path.join(dependencies, "fixture-dependency/package.json"),
-    JSON.stringify({
-      name: "fixture-dependency",
-      version: "1.0.0",
-      type: "module",
-      exports: "./index.js",
-    }),
-  );
-  await writeFile(
-    path.join(dependencies, "fixture-dependency/index.js"),
-    'export const text = () => ["dependency", "fixture"].join(" ");',
-  );
-
   async function buildFixture(name, overrides = {}) {
     const root = path.join(temp, name);
     const files = {
-      "tools/web/package-lock.json":
-        '{"lockfileVersion": 3, "packages": {"node_modules/fixture-dependency":{"version":"1.0.0"}}}\n',
       "go.mod": "module fixture\n\ngo 1.26.0\n",
       "THIRD_PARTY_NOTICES.md": "Fixture license.\n",
       "internal/schema/protocol.json": '{"version": 1}\n',
@@ -59,7 +41,7 @@ test("asset names and bytes track production inputs independently of workspace l
       "internal/browser/runtime/index.ts":
         "export function boot(build, registry) { globalThis.fixture = { build, registry }; } export function mount() {} export function destroy() {}",
       "components/widget/client.ts":
-        'import { text } from "fixture-dependency"; export const mount = () => text();',
+        'import { collectGraphemes } from "unicode-segmenter/grapheme"; export const mount = () => collectGraphemes("👩‍💻x");',
       "components/widget/style.css": ".widget { display: flex; }\n",
       "components/widget/logic.js": "export const value = 1;\n",
       "components/modal/service-client.ts": "export const mount = () => {};\n",
@@ -70,7 +52,6 @@ test("asset names and bytes track production inputs independently of workspace l
       await mkdir(path.dirname(target), { recursive: true });
       await writeFile(target, content);
     }
-    await symlink(dependencies, path.join(root, "tools/web/node_modules"), "dir");
     await exec(build, ["-assets-only"], { cwd: root });
     return readOutput(path.join(root, "internal/assets/antgo_assets"));
   }
@@ -86,11 +67,24 @@ test("asset names and bytes track production inputs independently of workspace l
     assert.match(output[manifest.cspDiagnostics], /diagnostics/);
     const [widget] = manifest.resources.widget.js;
     assert.ok(output[manifest.runtime].includes(`import("./${widget}")`));
-    assert.doesNotMatch(output[manifest.runtime], /fixture-dependency/);
+    assert.doesNotMatch(output[manifest.runtime], /unicode-segmenter/);
     return output;
   }
 
   const first = await buildFixture("workspace");
+  const firstManifest = JSON.parse(first["manifest.json"]);
+  const widgetCode = first[firstManifest.resources.widget.js[0]];
+  const module = await import(
+    `data:text/javascript;base64,${Buffer.from(widgetCode).toString("base64")}`
+  );
+  assert.deepEqual(module.mount(), ["👩‍💻", "x"]);
+  // A project-local package must not override the locked compiler input.
+  const shadow = path.join(temp, "different/node_modules/unicode-segmenter");
+  await mkdir(shadow, { recursive: true });
+  await writeFile(
+    path.join(shadow, "grapheme.js"),
+    'export const collectGraphemes = () => ["shadow"];',
+  );
   const relocated = await buildFixture("different/depth/workspace");
   assert.deepEqual(relocated, first);
   const tests = {
@@ -110,13 +104,13 @@ test("asset names and bytes track production inputs independently of workspace l
     }),
     first,
   );
-  const originalManifest = JSON.parse(first["manifest.json"]);
+
   await t.test("development keeps TS sources separate from the minified release", async () => {
     const root = path.join(temp, "workspace");
     await exec(build, ["-assets-only", "-dev"], { cwd: root });
     const dev = await readOutput(path.join(root, ".tmp/antgo-assets"));
     const manifest = JSON.parse(dev["manifest.json"]);
-    assert.notEqual(manifest.build, originalManifest.build);
+    assert.notEqual(manifest.build, firstManifest.build);
     assert.deepEqual(await readOutput(path.join(root, "internal/assets/antgo_assets")), first);
     for (const [name, contents] of Object.entries(first)) {
       assert.ok(!name.endsWith(".map"));
@@ -130,9 +124,9 @@ test("asset names and bytes track production inputs independently of workspace l
       assert.match(dev[name], /sourceMappingURL=data:application\/json/);
     }
     assert.match(dev[manifest.runtime], /function boot\(build, registry\)/);
-    assert.doesNotMatch(first[originalManifest.runtime], /function boot\(build, registry\)/);
+    assert.doesNotMatch(first[firstManifest.runtime], /function boot\(build, registry\)/);
     for (const id of ["base", "widget", "modal-static"]) {
-      const [releaseCSS] = originalManifest.resources[id].css;
+      const [releaseCSS] = firstManifest.resources[id].css;
       const [devCSS] = manifest.resources[id].css;
       assert.match(dev[devCSS], /\{\n {2}\w+: /);
       assert.doesNotMatch(first[releaseCSS].trim(), /\s/);
@@ -141,15 +135,15 @@ test("asset names and bytes track production inputs independently of workspace l
   const changedJS = await buildFixture("changed-js", {
     "components/widget/logic.js": "export const value = 2;\n",
   });
-  assert.notEqual(JSON.parse(changedJS["manifest.json"]).build, originalManifest.build);
+  assert.notEqual(JSON.parse(changedJS["manifest.json"]).build, firstManifest.build);
   const changedClient = await buildFixture("changed-client", {
     "components/widget/client.ts": 'export const mount = () => "changed behavior";',
   });
   const changedManifest = JSON.parse(changedClient["manifest.json"]);
-  assert.notEqual(changedManifest.build, originalManifest.build);
+  assert.notEqual(changedManifest.build, firstManifest.build);
   assert.notEqual(
     changedClient[changedManifest.resources.widget.js[0]],
-    first[originalManifest.resources.widget.js[0]],
+    first[firstManifest.resources.widget.js[0]],
   );
   const firstGo = await buildFixture("ssr-first", {
     "components/widget/widget.go": "package widget\nconst value = 1\n",
@@ -157,7 +151,7 @@ test("asset names and bytes track production inputs independently of workspace l
   const changedGo = await buildFixture("ssr-changed", {
     "components/widget/widget.go": "package widget\nconst value = 2\n",
   });
-  assert.notEqual(JSON.parse(firstGo["manifest.json"]).build, originalManifest.build);
+  assert.notEqual(JSON.parse(firstGo["manifest.json"]).build, firstManifest.build);
   assert.notEqual(
     JSON.parse(changedGo["manifest.json"]).build,
     JSON.parse(firstGo["manifest.json"]).build,

@@ -5,8 +5,8 @@ import path from "node:path";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
-import * as adapted from "../../components/message/native_gen.mjs";
-import * as shared from "../../components/notification/native_gen.mjs";
+import * as adapted from "../../components/message/model.mjs";
+import * as shared from "../../components/notification/model.mjs";
 
 const require = createRequire(import.meta.url),
   antd = path.dirname(require.resolve("antd/package.json")),

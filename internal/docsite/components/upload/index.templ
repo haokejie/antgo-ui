@@ -1,0 +1,52 @@
+package uploaddemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ UploadExample }</code></pre>
+		<h3>目录、粘贴与按文件配置请求</h3>
+		<pre><code>{ UploadInputExample }</code></pre>
+		<h3>图片列表与预览、下载</h3>
+		<pre><code>{ UploadPictureExample }</code></pre>
+		<h3>列表内容与图标</h3>
+		<pre><code>{ UploadContentExample }</code></pre>
+		<h3>Go 异步上传与删除决策</h3>
+		<pre><code>{ UploadAsyncExample }</code></pre>
+		<h3>按文件异步配置请求</h3>
+		<pre><code>{ UploadRequestExample }</code></pre>
+		<h3>真实文件转换</h3>
+		<pre><code>{ UploadTransformExample }</code></pre>
+		<h3>自定义请求与 Go 处理进度</h3>
+		<pre><code>{ UploadCustomRequestExample }</code></pre>
+		<h3>自定义缩略图与图像判定</h3>
+		<pre><code>{ UploadPreviewExample }</code></pre>
+		<h3>Ref 状态更新与读取</h3>
+		<pre><code>{ UploadRefExample }</code></pre>
+		<h3>进度配置与 Go 内容</h3>
+		<pre><code>{ UploadProgressExample }</code></pre>
+		<h3>按文件覆盖默认 XHR 选项</h3>
+		<pre><code>{ UploadDefaultOptionsExample }</code></pre>
+		<p>New 与 NewDragger 使用原生文件输入框和真实 XHR/FormData。Action 指向标准 net/http multipart 端点，Name 指定文件字段，Headers、Data 和 WithCredentials 配置实际请求。文件字节由浏览器传输；OnChange 接收可解码的文件元数据和服务器响应。</p>
+		<p>FileList 是受控声明，DefaultFileList 设置初值，Bind 连接 []upload.File 模型；命名 Form.Item 使用同一个字段所有者。MaxCount 截取展示列表，仍遵循原生每文件上传与回调规则。BeforeUpload 的同步表达式返回 upload、keep 或 ignore，分别上传、仅保留列表或完全忽略；OnRemove 只有明确 false 才否决。</p>
+		<p>子内容可组合真实 Go Button、Input 等组件。Ref.Abort 可取消一项或全部上传请求，卸载时清理请求。root、list、item、trigger 四个语义部位与 Provider.Upload 共用配置；普通 Style 作用于 trigger。zeroRuntime 使用 upload.Styles()。</p>
+		<p>Ref.File(uid) 引用当前 Upload 持有的真实 File；OnBatchStart、OnProgress、OnSuccess 与 OnError 共用原状态更新，保留数量限制、Bind/Form 与 OnChange。OnBatchStart 只更新列表，不开始传输。OnProgress 用 option.Value 保留省略、null 和数值；OnSuccess 可传 Ref.XHR(uid)，引用真实已完成的 XHR，省略时保持未定义。预置文件元数据和流响应不会创建 File/XHR 能力。</p>
+		<p>GetFileList 与 GetNativeElement 返回查询描述，用 upload.Capture 写入显式输出模型，同一批命令按顺序读取前面的更新。列表输出是元数据快照；NativeElementDescriptor 包含真实包装节点的 id、root、component，DOM 对象仍留在浏览器。RootID 可用于定位该节点；查询要求目标 Upload 已挂载。</p>
+		<p>Directory 选择整个目录，文件的 OriginFile.webkitRelativePath 保留目录相对路径。Pastable 在当前组件挂载时监听 document 的文件粘贴；它是独立开关，Disabled 不关闭粘贴上传，卸载后移除监听。</p>
+		<p>Accept 可用字符串或 AcceptConfig：Format 提示文件选择器，Native 仅保留浏览器筛选，Filter 用同步 expr 筛选文件元数据。Filter 发生在 UID 分配前；目录拖入时相对路径在筛选后补写。Provider.Upload 的 AcceptConfig 与 Accept 互斥。</p>
+		<p>ActionResolve、DataResolve 按每个原文件在 BeforeUpload 之后依次计算，分别返回 URL 字符串和附加字段对象；它们与静态 Action、Data 互斥。Capture 支持布尔值与原样字符串，false 省略属性，true 输出空属性。</p>
+		<p>ListType 支持 Text、Picture、PictureCard 和 PictureCircle。ShowUploadListConfig 设置默认预览、下载和删除动作，与 ShowUploadList 布尔声明互斥。URL / ThumbURL 可声明初始图片；本地图片使用原生预览算法生成 ThumbURL，其中可包含 data URL 预览字符串。浏览器 File 对象仍由当前组件持有。</p>
+		<p>OnPreview、OnDownload 接收类型化 FileEvent。未设置 OnPreview 时，图片链接按原生 anchor 打开；未设置 OnDownload 时，下载按钮打开文件 URL。默认缩略图的 canvas 样式使用 nonce 样式表，PNG 等格式需要 CSP img-src 允许 blob:；组件卸载会清理临时浏览器资源。</p>
+		<p>PreviewFile 指向标准 Go HTTP 端点：浏览器以 multipart POST 发送当前真实文件与 metadata，响应 JSON 字符串作为缩略图 URL。仅图片列表、实际 File/Blob 且 ThumbURL 未指定时调用；已有缩略图与仅元数据的预置文件不发请求。生成缩略图本身不触发 OnChange。删除、替换文件或卸载会取消对应预览请求；Ref.Abort 只取消上传。</p>
+		<p>IsImageURL 使用同步 expr.Expression 读取当前文件元数据，同时控制原图片图标与缩略图 img 分支；它不决定是否生成缩略图。HTTP 或响应格式错误会报告给运行时并保留空缩略图，不转用默认图片算法。</p>
+		<p>ListConfig 的 Extra、PreviewIcon 与 RemoveIcon.Node / DownloadIcon.Node 接受 content.Node；三个 ShowIconResolve 表达式读取当前文件，且与对应布尔开关互斥。逐文件 Go 内容和 IconRender / ItemRender 使用显式 NewRenderer，通过 App.EventHandler 注册查询来源。ContentRole 提供当前文件及槽位的稳定 PhysicalOwner，可据此声明 Input 和模型身份。</p>
+		<p>ItemRender 接收真实默认条目 Origin，可采用一次，也可自行组合条目与 Actions.Preview / Download / Remove。ActionIcon.OnClick 要求单元素根，默认动作调用后收到文件及真实 Button 事件快照。新增文件和上传状态变化会更新 Go 内容，文件列表和原生上传请求仍由同一 Upload 控制器持有。</p>
+		<p>NewProcessor 为 BeforeUpload、OnRemove、Action 与 Data 注册显式 Go Query，与对应静态值或同步规则互斥，可与 Renderer 共用。BeforeUpload 返回 Upload、Keep 或 Ignore，OnRemove 返回是否允许删除。Processor 接收文件元数据；BeforeInput.FileList 为 []value.Value，后续批次成员可能尚无 UID。BeforeUpload 的错误按原规则保留文件且不上传，删除错误保留条目并报告；卸载会取消等待中的查询。</p>
+		<p>Processor.Action / Data 在 before 之后依次读取原始文件，分别返回上传 URL 与 map[string]any 附加字段。地址或字段查询失败时，本批不会开始上传，错误会报告给运行时；取消已卸载实例不会误报。</p>
+		<p>Processor.Transform 在 upload 决策后返回 FileTransform，nil 跳过转换。浏览器向 URL 以 multipart POST 原 File 和 metadata，读取真实二进制响应；File 描述省略时按 Blob 处理，指定 TransformFileInfo 时构造有明确名称、类型与时间的 File。Action/Data 继续读取原文件，列表在成功后采用实际 parsedFile 的名称与元信息，缩略图也随实际来源更新。转换失败保留原文件，卸载取消等待。</p>
+		<p>Processor.CustomRequest 在 post 阶段接收实际 parsed File 元信息及请求选项，返回 RequestPlan。DefaultRequest 委托原默认 XHR；StreamRequest 指向标准 Go HTTP 端点，multipart 传 file 与 metadata，使用 RequestStreamWriter 显式发布处理进度、Success 或 Error。HTTP200 与流结束不自动表示成功；Stream 没有 XHR，进度表示服务端处理过程。Ref.Abort 可取消等待与传输；局部来源覆盖 Provider.Upload.CustomRequest。</p>
+		<p>DefaultRequestOptions 在默认 XHR 执行前按文件覆盖 Action、Filename、Method、Data、Headers 与 WithCredentials。省略字段继承原选项，null、空字符串、空对象和 false 保留存在性；Data/Headers 整体替换，nil header 值抑制对应请求头。真实 File、回调和 abort 继续由原请求持有。组件 Method 接受 POST/PUT/PATCH 及对应小写值；FileInfo 的 Preview、aria 标签、XHR 与 LastModifiedDate 辅助字段读写元数据。</p>
+		<p>Progress 接受真实 Progress 的尺寸、颜色、Success、steps、语义样式和 aria 配置。FormatTemplate 与 RoundingMode 在客户端计算；Go Format、Rounding、ResolveSemantic 和 Provider Go 语义使用显式 NewRenderer，以当前实际 Progress 输入求值。Format 生成真实 Go 内容，进度根继续由同一 Progress controller 更新。主 Progress.Bind 会被拒绝，文件列表持有默认百分比；Success.Bind 可独立绑定。显式 Type/Percent 保留原运行时覆盖规则。</p>
+		<p>API、交互、主题和跨浏览器验证依据见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

@@ -1,0 +1,167 @@
+{
+  "Group": "数据录入",
+  "Order": 9,
+  "Subtitle": "提及",
+  "Slug": "mentions",
+  "Name": "Mentions",
+  "Package": "mentions",
+  "Upstream": "mentions",
+  "Description": "用于在输入中提及某人或某事。",
+  "When": "用于在输入中提及某人或某事，常用于发布、聊天或评论功能。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本使用",
+      "Description": "基本使用。"
+    },
+    {
+      "Key": "size",
+      "Title": "尺寸",
+      "Description": "通过 Size 属性配置大小。"
+    },
+    {
+      "Key": "variant",
+      "Title": "形态变体",
+      "Description": "Mentions 形态变体，可选 outlined filled borderless underlined 四种形态。"
+    },
+    {
+      "Key": "async",
+      "Title": "异步加载",
+      "Description": "匹配内容列表为异步返回时。"
+    },
+    {
+      "Key": "form",
+      "Title": "配合 Form 使用",
+      "Description": "受控模式，例如配合 Form 使用。"
+    },
+    {
+      "Key": "prefix",
+      "Title": "自定义触发字符",
+      "Description": "通过 Prefix 属性自定义触发字符。默认为 @, 可以定义为数组。"
+    },
+    {
+      "Key": "readonly",
+      "Title": "无效或只读",
+      "Description": "通过 Disabled 属性设置是否生效。通过 ReadOnly 属性设置是否只读。"
+    },
+    {
+      "Key": "placement",
+      "Title": "向上展开",
+      "Description": "向上展开建议。"
+    },
+    {
+      "Key": "popupRender",
+      "Title": "自定义弹出层",
+      "Description": "使用 PopupRender 对下拉菜单进行自定义渲染。"
+    },
+    {
+      "Key": "allowClear",
+      "Title": "带移除图标",
+      "Description": "自定义清除按钮。"
+    },
+    {
+      "Key": "autoSize",
+      "Title": "自动大小",
+      "Description": "自适应内容高度。"
+    },
+    {
+      "Key": "status",
+      "Title": "自定义状态",
+      "Description": "使用 Status 为 Mentions 添加状态。可选 error 或者 warning。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置行内flex布局、相对定位、内边距和边框样式。"
+    },
+    {
+      "Name": "textarea",
+      "Description": "文本域元素，设置字体、行高、文本输入和背景样式。"
+    },
+    {
+      "Name": "suffix",
+      "Description": "后缀元素，包含后缀内容的布局和样式，如清除按钮等。"
+    },
+    {
+      "Name": "popup",
+      "Description": "弹出框元素，设置绝对定位、层级、背景色、圆角、阴影和下拉选项样式。"
+    }
+  ],
+  "Fields": {
+    "Prefix": "设置触发关键字。",
+    "Split": "设置选中项前后分隔符。",
+    "Value": "选择时填充的值。",
+    "Key": "选项的 key 值。",
+    "Label": "选项的标题。",
+    "Disabled": "是否可选。",
+    "Props.Value": "设置值。",
+    "DefaultValue": "默认值。",
+    "Options": "选项配置。",
+    "FilterOption": "设为 false 关闭过滤，或传入本地表达式。Value 包含当前前缀 prefix、输入内容 input 和候选项 option。",
+    "ValidateSearch": "自定义搜索文本的校验逻辑，返回 false 时不显示建议列表。",
+    "Loading": "加载中状态。",
+    "Props.Disabled": "true 时等同于 allowClear={false}。",
+    "AutoSize": "按内容自动调整文本框高度，可限制最少和最多行数。",
+    "AllowClear": "是否显示清除按钮。",
+    "NotFoundContent": "当下拉列表为空时显示的内容。",
+    "Placement": "弹出层展示位置。",
+    "PopupRender": "自定义下拉菜单渲染。",
+    "Size": "控件大小。",
+    "Variant": "形态变体。",
+    "Status": "设置校验状态。",
+    "OnChange": "值改变时触发。",
+    "OnSearch": "搜索时触发。",
+    "OnSelect": "选择选项时触发。",
+    "OnClear": "按下清除按钮的回调。",
+    "OnPopupScroll": "滚动时触发。",
+    "OnResize": "resize 回调。"
+  },
+  "Defaults": {
+    "MentionConfig.Prefix": "@",
+    "Props.Prefix": "@",
+    "Props.Loading": "false",
+    "Props.Disabled": "false",
+    "Props.AutoSize": "false",
+    "Props.AllowClear": "false",
+    "Props.NotFoundContent": "暂无数据",
+    "Props.Placement": "bottom",
+    "Props.Variant": "outlined"
+  },
+  "Tokens": {
+    "activeBg": "输入框激活状态时背景颜色",
+    "activeBorderColor": "激活态边框色",
+    "activeShadow": "激活态阴影",
+    "addonBg": "前/后置标签背景色",
+    "controlItemWidth": "菜单项高度",
+    "dropdownHeight": "弹层高度",
+    "errorActiveShadow": "错误状态时激活态阴影",
+    "hoverBg": "输入框hover状态时背景颜色",
+    "hoverBorderColor": "悬浮态边框色",
+    "inputFontSize": "字体大小",
+    "inputFontSizeLG": "大号字体大小",
+    "inputFontSizeSM": "小号字体大小",
+    "itemPaddingVertical": "条目垂直内边距",
+    "lineWidthFocus": "聚焦边框宽度",
+    "paddingBlock": "输入框纵向内边距",
+    "paddingBlockLG": "大号输入框纵向内边距",
+    "paddingBlockSM": "小号输入框纵向内边距",
+    "paddingInline": "输入框横向内边距",
+    "paddingInlineLG": "大号输入框横向内边距",
+    "paddingInlineSM": "小号输入框横向内边距",
+    "warningActiveShadow": "警告状态时激活态阴影",
+    "zIndexPopup": "弹层 z-index"
+  },
+  "FAQ": [
+    {
+      "Question": "怎样限制触发候选列表的字符？",
+      "Answer": "配置允许的前缀，并根据当前前缀和已输入的关键词筛选候选项。"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ import { logicalContains } from "../../internal/browser/shared/logical-tree";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { sha256 } from "../../internal/browser/shared/sha256";
 import { observeMousePosition } from "./click-position";
-import { type ActionState, nativeActionClick } from "./method-native_gen.mjs";
+import { type ActionState, nativeActionClick } from "./method-model.mjs";
 import {
   keyOf,
   type Operation,

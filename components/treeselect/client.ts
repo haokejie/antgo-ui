@@ -31,7 +31,7 @@ import {
   presentation,
   readState,
   transition,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 const json = (v: unknown) => structuredClone(v) as JSONValue;
 const fieldAttrs = [

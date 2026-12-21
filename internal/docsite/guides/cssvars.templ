@@ -1,0 +1,23 @@
+package guides
+
+templ Cssvars(gallery templ.Component) {
+	<h1>CSS <span class="docs-title-cn">变量命名空间</span></h1>
+	<p class="docs-lead">自定义变量前缀和稳定主题 key，支持嵌套、动态更新和区域恢复。</p>
+	<p><a href="/themes">主题与配置</a> · <a href="/themes/css-vars">变量命名空间</a></p>
+	@gallery
+	<h2>Go 用法</h2>
+	<pre><code>{ cssvarExample }</code></pre>
+	<p>Switch 的轨道高度和滑块直径可分别设置。示例保留默认的 2px 内边距，将轨道高度设为 28px，滑块直径设为 24px，使滑块上下居中。</p>
+	<p>CSSVar.Prefix 使用 option.Value[string]，省略继承，显式空字符串保留。Key 为空时生成稳定 scope key；Theme=nil 继承父 key，显式空 Theme 创建新 key。theme.inherit=false 重置 token，同时保留父级变量前缀。根主题未具体指定前缀时沿当前组件 PrefixCls 解析。</p>
+	<p>修改公开 CSS 变量即可更新外观。相同 key 应配合同一前缀使用，不同前缀请指定不同 key。Hashed 控制样式哈希类。启用 ZeroRuntime 时，按组件的 Styles 接口显式加载结构样式，包括示例中的按钮和弹层。参见 <a href="/configuration#capability-popups">局部主题与统一弹层容器</a>。</p>
+}
+
+const cssvarExample = `config.Provider(config.Props{ID: "brand", Theme: &theme.Config{
+    CSSVar: &theme.CSSVar{Prefix: option.Some("MyBrand"), Key: "brand-theme"},
+    Token: theme.Token{"colorPrimary": "#722ed1"},
+    Components: map[string]theme.Component{
+        "Switch": {Token: theme.Token{"trackHeight": 28, "handleSize": 24, "trackMinWidth": 56}},
+    },
+}}, switcher.New(switcher.Props{DefaultChecked: option.Some(true)}))
+// Public variables: --my-brand-color-primary and --my-brand-switch-track-height.
+// Empty prefix: option.Some(""). Empty key: automatic stable css-var-<scope ID>.`

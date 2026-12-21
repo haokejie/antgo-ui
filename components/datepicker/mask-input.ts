@@ -1,4 +1,4 @@
-import type { MaskAction, MaskSelection } from "./native_gen.mjs";
+import type { MaskAction, MaskSelection } from "./model.mjs";
 
 const editKey = /^(?:[0-9]|Arrow(?:Left|Right|Up|Down)|Backspace|Delete)$/;
 

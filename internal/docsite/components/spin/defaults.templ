@@ -1,0 +1,43 @@
+package spindemo
+
+templ Defaults(gallery templ.Component) {
+	<h1>Spin <span class="docs-title-cn">App 默认指示器</span></h1>
+	<p class="docs-lead">局部与 Provider 之后，独立回落当前 App 默认值。配置保持不可变，请求与 App 之间互不共享可变状态。</p>
+	<p><a href="/components/spin/defaults?app=a">App A</a> · <a href="/components/spin/defaults?app=b">App B</a> · <a href="/components/spin/defaults?app=none">无默认</a> · <a href="/components/spin/defaults?app=empty">空元素</a> · <a href="/components/spin/defaults?app=false">false</a> · <a href="/components/spin/defaults?app=owned">控件内容</a> · <a href="/components/spin">Spin 文档</a></p>
+	@gallery
+	<h2>Go 与 templ 用法</h2>
+	<pre id="spin-default-example"><code>{ spinDefaultsExample }</code></pre>
+	<h2>指示器优先级</h2>
+	<div class="docs-table-scroll">
+		<table id="spin-default-api" aria-label="Spin 默认指示器参数">
+			<thead><tr><th>入口</th><th>行为</th></tr></thead>
+			<tbody>
+				<tr><td>Props.Indicator / RenderIndicator / EmptyIndicator</td><td>局部有效元素或合法空元素优先；null / 省略继续查找，其他标量直接显示内置加载点。</td></tr>
+				<tr><td>SpinConfig.Indicator / EmptyIndicator</td><td>Indicator 接受 content.Node，注册的图标用 content.Use(ref)。EmptyIndicator 显式留空，与 Indicator 互斥。空配置清除父 Provider 的设置后仍使用 App 默认值。</td></tr>
+				<tr><td>Options.SpinIndicator / EmptySpinIndicator</td><td>当前 App 的独立默认值；Ref 须登记 native Root。非元素标量显示内置加载点，两入口互斥。</td></tr>
+			</tbody>
+		</table>
+	</div>
+	<p>App 默认不进入 Provider 配置或客户端展示上下文。局部 / Provider / App 选择后，复用相同指示器与受管内容生命周期，百分比原样转交自定义根。根或局部纯 Go semantic resolver 仍接收原调用方 Indicator，不能把 App 默认伪装成局部 props。</p>
+	<p>App 创建后默认值保持不可变，替代进程级可变 setter；它不模拟原生模块全局 setter 在其他 React render 后生效。Go 有限内容在 SSR 准备一次，隐藏后只保留惰性挂载源，真正 HTTP 懒生成和任意 Go 内容随每次进度变化重执行仍待实现。</p>
+}
+
+const spinDefaultsExample = `roots, err := content.NewRegistry(content.Definition{
+    Name: "go:loading@1",
+    Root: func(attrs templ.Attributes, _ templ.Component) templ.Component {
+        return element.HTML("span")(attrs, antgo.Text("⟳"))
+    },
+})
+if err != nil { return err }
+ref, err := roots.Ref("go:loading@1")
+if err != nil { return err }
+app, err := antgo.New(antgo.Options{
+    Contents: roots, SpinIndicator: content.Use(ref),
+})
+if err != nil { return err }
+// Empty Provider clears inherited context, then falls back to this App.
+page := app.Document(antgo.PageProps{},
+    config.Provider(config.Props{Spin: &config.SpinConfig{}},
+        spin.New(spin.Props{Percent: option.Some(float64(37))})),
+)
+return page.Render(ctx, w)`

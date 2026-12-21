@@ -1,6 +1,6 @@
 import type { DateCivil, DateValue } from "../browser/generated/protocol.js";
 import { epoch, readDateValue } from "../datevalue/native_gen.mjs";
-import { createNative } from "./native_gen.mjs";
+import { createNative } from "./calendar.mjs";
 import type { DateKind, Day, Environment, Request, Result, Unit } from "./types.js";
 
 function fail(message: string): never {

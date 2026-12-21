@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { build } from "esbuild";
-import * as time from "../../internal/pickertime/native_gen.mjs";
+import * as time from "../../internal/pickertime/model.mjs";
 
 const require = createRequire(import.meta.url);
 const dayjs = require("dayjs");
@@ -492,7 +492,7 @@ test("settling does not turn a user's fractional scroll into a tie across enable
 });
 test("time panel program executes identically in Goja", async () => {
   const bundle = await build({
-    entryPoints: [new URL("../../internal/pickertime/native_gen.mjs", import.meta.url).pathname],
+    entryPoints: [new URL("../../internal/pickertime/model.mjs", import.meta.url).pathname],
     bundle: true,
     format: "iife",
     globalName: "PickerTime",

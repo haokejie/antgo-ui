@@ -26,4 +26,4 @@ cascader.New[string](cascader.Props[string]{
 
 普通入口复用真实 Select 的 BaseSelect 私有分支，Select 负责输入、浮层和未受控打开状态；路径、搜索、勾选、活动路径和加载状态共用固定上游的一份 hook State。普通入口同时消费 Select 与 Cascader 结构样式，Panel 仅消费 Cascader 样式。`Styles()` 用于静态资源接入，普通 Go 消费者无需 Node。
 
-基准为 Ant Design 6.7.4 / `@rc-component/cascader` 1.26.0。规则源由 `tools/web/cascader-source.mjs` 从锁定包提取，SSR 和浏览器执行同一程序。组件覆盖和剩余验收以 `tests/conformance/coverage.json` 为准。
+基准为 Ant Design 6.7.4 / `@rc-component/cascader` 1.26.0。级联算法维护在 [model.mjs](model.mjs)，SSR 和浏览器执行同一程序。组件覆盖和剩余验收以 `tests/conformance/coverage.json` 为准。

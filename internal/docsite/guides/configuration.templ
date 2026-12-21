@@ -1,0 +1,22 @@
+package guides
+
+templ Configuration(gallery templ.Component) {
+	<h1>通用配置</h1>
+	<p><a href="/configuration/variants">Variant 外观与继承</a> · <a href="/configuration/warnings">开发诊断与尺寸迁移</a> · <a href="/configuration/components">根组件配置</a></p>
+	<p class="docs-lead">语言、方向、尺寸、禁用和前缀在透明作用域中继承，Go 与浏览器、消息及 Region 共用同一配置。</p>
+	@gallery
+	<h2>Go 用法</h2>
+	<pre><code>{ configurationExample }</code></pre>
+}
+
+const configurationExample = `config.Provider(config.Props{
+    ID: "workspace", PrefixCls: "acme", Direction: config.RTL,
+    ComponentSize: config.Large, ComponentDisabled: option.Some(true),
+    Locale: locale.ArEG(),
+}, button.New(button.Props{
+    Disabled: option.Some(false), // Explicit false overrides the provider.
+}, antgo.Text("Enabled")))
+
+// Locale packages are immutable; With returns a checked new snapshot.
+// The root uses the same fields in PageProps.Config.
+// CurrentConfig reads the effective display settings; Current reads theme tokens.`

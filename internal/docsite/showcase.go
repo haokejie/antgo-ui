@@ -14,6 +14,7 @@ import (
 	doccontent "github.com/haokejie/antgo-ui/content"
 	"github.com/haokejie/antgo-ui/internal/docsite/demos"
 	"github.com/haokejie/antgo-ui/internal/docsite/reference"
+	"github.com/haokejie/antgo-ui/internal/docsite/shared"
 	"github.com/haokejie/antgo-ui/theme"
 )
 
@@ -26,18 +27,11 @@ type exampleFactory struct {
 type showcase struct {
 	reference.Page
 	scenes []demos.Scenario
-	tokens []apiField
+	tokens []reference.Field
+	render func(shared.Page) templ.Component
 }
 
 func loadShowcases(mux *http.ServeMux, app *antgo.App) (map[string]*showcase, error) {
-	data, err := content.ReadFile("content/reference_gen.json")
-	if err != nil {
-		return nil, err
-	}
-	var pages []reference.Page
-	if err := json.Unmarshal(data, &pages); err != nil {
-		return nil, err
-	}
 	defaults, err := theme.Resolve(theme.Config{}, nil)
 	if err != nil {
 		return nil, err
@@ -49,12 +43,15 @@ func loadShowcases(mux *http.ServeMux, app *antgo.App) (map[string]*showcase, er
 		return nil, err
 	}
 	result := map[string]*showcase{}
-	for _, p := range pages {
-		switch p.Slug {
-		case "list", "listy", "table", "tag", "form", "upload":
+	for _, registration := range componentRegistry {
+		p, err := registration.read()
+		if err != nil {
+			return nil, err
+		}
+		if p.Sortable {
 			p.JS = string(sortable) + p.JS
 		}
-		page := &showcase{Page: p}
+		page := &showcase{Page: p, render: registration.render}
 		route := "/components/" + p.Slug
 		result[route] = page
 		for _, e := range p.Examples {
@@ -94,9 +91,9 @@ func loadShowcases(mux *http.ServeMux, app *antgo.App) (map[string]*showcase, er
 			case bool:
 				kind = "bool"
 			}
-			page.tokens = append(page.tokens, apiField{Name: key, Type: kind, Description: p.Tokens[key], Default: fmt.Sprint(val)})
+			page.tokens = append(page.tokens, reference.Field{Name: key, Type: kind, Description: p.Tokens[key], Default: fmt.Sprint(val)})
 		}
-		for file, asset := range map[string]string{"demo.css": p.CSS, "demo.js": p.JS} {
+		for file, asset := range map[string]string{"demo.css": p.CSS + p.PageCSS, "demo.js": p.JS + p.PageJS} {
 			if asset == "" {
 				continue
 			}
@@ -113,7 +110,7 @@ func loadShowcases(mux *http.ServeMux, app *antgo.App) (map[string]*showcase, er
 	return result, nil
 }
 
-// Keep diagnostic routes and old ?example links independent of the public catalogue.
+// Diagnostic requests select test scenarios while using the same component article.
 func (s *showcase) public(query url.Values) bool {
 	if s == nil {
 		return false
@@ -123,10 +120,6 @@ func (s *showcase) public(query url.Values) bool {
 			return false
 		}
 		switch key {
-		case "example":
-			if id := query.Get(key); id != "" && !strings.HasPrefix(id, s.Slug+"-demo-") {
-				return false
-			}
 		case "fixtures", "audit", "fixture", "profile", "capabilities", "workflow", "frame",
 			"actorz", "ant-prefix", "app", "async", "autofocus", "cells", "content", "context",
 			"copy", "custom", "default", "examples", "filters", "formComponent", "icon-prefix",
@@ -153,119 +146,29 @@ func (s *showcase) examples(selected string) []demos.Scenario {
 	return result
 }
 
-func (d documentNav) upstreamURL(id string) string {
-	slug := "button"
-	if d.Showcase != nil {
-		slug = d.Showcase.Upstream
-		id = slug + strings.TrimPrefix(id, d.Showcase.Slug)
-	}
-	if slug == "docs-back-top" {
-		return "https://github.com/ant-design/ant-design/tree/6.7.4/components/back-top/demo"
-	}
-	return "https://ant.design/components/" + slug + "-cn#" + id
+func (s *showcase) article(d documentNav, scenes []demos.Scenario) templ.Component {
+	return s.render(shared.Page{
+		Page: s.Page, TokenRows: s.tokens, Full: len(scenes) == len(s.Examples),
+		Gallery: shared.Gallery(shared.GalleryOptions{Route: d.Route, Section: d.Section, Page: &s.Page}, scenes),
+	})
 }
 
-func (d documentNav) columns() int {
-	if d.Showcase != nil {
-		return d.Showcase.Columns
-	}
-	return 2
+type componentRegistration struct {
+	slug   string
+	render func(shared.Page) templ.Component
 }
 
-func apiTarget(id string, f apiField) string {
-	if f.Target != "" {
-		return f.Target
+func (c componentRegistration) read() (reference.Page, error) {
+	var p reference.Page
+	data, err := content.ReadFile("components/" + c.slug + "/reference_gen.json")
+	if err != nil {
+		return p, err
 	}
-	target := buttonTypeAnchor(f.Type)
-	if target != "" && !strings.HasPrefix(id, "button-") {
-		return "/components/button" + target
+	if err = json.Unmarshal(data, &p); err != nil {
+		return p, err
 	}
-	return target
-}
-
-// The short usage examples also appear on the detailed integration pages.
-var usageExamples = map[string]string{
-	"float-button": demos.FloatButtonExample,
-	"icon": `import (
-    "github.com/haokejie/antgo-ui/icons"
-    "github.com/haokejie/antgo-ui/components/button"
-    antgo "github.com/haokejie/antgo-ui"
-)
-
-button.New(button.Props{
-    Icon: icons.SearchOutlined(),
-}, antgo.Text("搜索"))`,
-	"typography":   demos.TypographyExample,
-	"divider":      dividerExample,
-	"flex":         flexExample,
-	"grid":         gridExample,
-	"layout":       layoutExample,
-	"masonry":      demos.MasonryExample,
-	"space":        spaceExample,
-	"splitter":     demos.SplitterExample,
-	"anchor":       demos.AnchorExample,
-	"breadcrumb":   demos.BreadcrumbExample,
-	"dropdown":     demos.DropdownExample,
-	"menu":         demos.MenuExample,
-	"pagination":   demos.PaginationExample,
-	"steps":        demos.StepsExample,
-	"tabs":         tabsExample,
-	"autocomplete": demos.AutoCompleteExample,
-	"cascader":     demos.CascaderExample,
-	"color-picker": demos.ColorPickerExample,
-	"date-picker":  demos.DatePickerExample,
-	"form":         formExample,
-	"input":        inputExample,
-	"input-number": demos.InputNumberExample,
-	"mentions":     demos.MentionsExample,
-	"radio":        radioExample,
-	"rate":         demos.RateExample,
-	"select":       demos.SelectExample,
-	"slider":       demos.SliderExample,
-	"time-picker":  demos.TimePickerExample,
-	"transfer":     demos.TransferExample,
-	"tree-select":  demos.TreeSelectExample,
-	"upload":       demos.UploadExample,
-	"avatar":       avatarExample,
-	"badge":        badgeExample,
-	"calendar":     demos.CalendarExample,
-	"card":         cardExample,
-	"carousel":     demos.CarouselExample,
-	"collapse":     demos.CollapseExample,
-	"descriptions": demos.DescriptionsExample,
-	"empty":        emptyExample,
-	"image":        demos.ImageExample,
-	"list":         demos.ListExample,
-	"listy":        demos.ListyExample,
-	"popover":      popoverExample,
-	"qr-code":      demos.QRCodeExample,
-	"segmented":    demos.SegmentedExample,
-	"statistic":    demos.StatisticExample,
-	"table":        demos.TableExample,
-	"tag":          tagExample,
-	"timeline":     demos.TimelineExample,
-	"tour":         demos.TourExample,
-	"tree":         demos.TreeExample,
-	"alert":        alertExample,
-	"drawer":       demos.DrawerExample,
-	"message":      demos.MessageExample,
-	"modal":        demos.ModalExample,
-	"notification": demos.NotificationExample,
-	"popconfirm":   demos.PopconfirmExample,
-	"progress":     progressExample,
-	"result":       resultExample,
-	"skeleton":     skeletonExample,
-	"spin":         spinExample,
-	"watermark":    demos.WatermarkExample,
-	"affix":        affixExample,
-	"app":          demos.AppExample,
-	"docs-back-top":     demos.BackTopExample,
-	"border-beam":  demos.BorderBeamExample,
-}
-
-func (s *showcase) usage() string {
-	if code, ok := usageExamples[s.Slug]; ok {
-		return strings.ReplaceAll(code, `"antgo-ui`, `"github.com/haokejie/antgo-ui`)
+	if p.Slug != c.slug {
+		return p, fmt.Errorf("unexpected component %s in %s", p.Slug, c.slug)
 	}
-	return s.Examples[0].Code
+	return p, nil
 }

@@ -1,0 +1,12 @@
+package popconfirmdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ PopconfirmExample }</code></pre>
+		<p>Title、Description 和 Icon 接受 content.Node；RenderTitle / RenderDescription 在 SSR 或 Region 渲染时执行。OkText / CancelText 设置文案，ShowCancel 控制取消按钮，OkButtonProps / CancelButtonProps 复用 Button。</p>
+		<p>Open 为受控声明，Bind 连接布尔模型。Disabled 只阻止用户触发打开；外部模型仍可打开。OnConfirm 的本地动作立即关闭，HTTP endpoint 等待请求及响应事务成功后关闭，期间使用真实 Button 加载状态；失败保留浮层并报告错误。</p>
+		<p>OkButtonLoading 指针可明确覆盖异步加载，包括 Active=false；未指定时使用内建加载。自定义 Button.OnClick 在对应确认或取消动作后执行。Provider 支持 root/container/arrow/title/content/icon 六个语义部位；zeroRuntime 使用 popconfirm.Styles()。</p>
+	}
+}

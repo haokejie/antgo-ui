@@ -9,18 +9,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const SelectExample = `city := state.New("city", (*string)(nil))
-selectbox.New(selectbox.Props[*string]{
-    ID: "city-picker",
-    Bind: state.Bind(city),
-    AllowClear: true,
-    Placeholder: "请选择城市",
-    Options: []selectbox.Option{
-        {Value: "beijing", Label: content.Text("北京")},
-        {Value: "shanghai", Label: content.Text("上海")},
-    },
-})`
-
 func SelectBoxes() []Scenario {
 	choices := []selectbox.Option{
 		{Label: content.Text("常用城市"), Options: []selectbox.Option{

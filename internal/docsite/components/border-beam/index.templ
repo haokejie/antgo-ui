@@ -1,0 +1,10 @@
+package borderbeamdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ BorderBeamExample }</code></pre>
+		<p>Color 接受颜色或 Gradient，Count 设置光束数量，Duration 设置秒数；LineWidth、Size 和 Outset 可用数值或 CSS 长度。组件保留唯一的真实 HTML 子根，容器需要自行设置定位上下文。多个根、文本和 SVG 内容保留显示，不添加光束。zeroRuntime 使用 borderbeam.Styles()。</p>
+	}
+}

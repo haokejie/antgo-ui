@@ -1,7 +1,7 @@
 import { type JSONValue, parseListyScrollControl } from "../../internal/browser/generated/protocol";
 import type { PreparedChange } from "../../internal/browser/runtime/lifecycle";
 import { scrollArgument } from "./logic";
-import type { ScrollConfig } from "./native_gen.mjs";
+import type { ScrollConfig } from "./model.mjs";
 
 type Handle = {
   scrollTo: (config: ScrollConfig | undefined) => void;

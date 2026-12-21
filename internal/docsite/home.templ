@@ -1,5 +1,7 @@
 package docsite
 
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
 import (
 	antgo "github.com/haokejie/antgo-ui"
 	"github.com/haokejie/antgo-ui/components/button"
@@ -40,7 +42,7 @@ templ homePage(nav siteNav) {
 						</div>
 						<div class="docs-install docs-stage">
 							<span aria-hidden="true">$</span>
-							<code>{ installCommand }</code>
+							<code>{ shared.InstallCommand }</code>
 							@button.New(button.Props{Type: button.Text, Icon: icons.CopyOutlined(), Attrs: templ.Attributes{"aria-label": "复制安装命令"}})
 							<output aria-live="polite"></output>
 						</div>

@@ -1,0 +1,56 @@
+/* Reference: antd@6.7.4 f7d669e065e0d1a4cc0f36c9afbb37a98a699812 components/masonry/style/index.ts (complete common reset and Masonry transition rules) */
+__HASH__[class~="__PREFIX__-css-var"] {
+  font-family: var(--ant-font-family);
+  font-size: var(--ant-font-size);
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__-css-var"]::before,__HASH__[class~="__PREFIX__-css-var"]::after {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__-css-var"] [class^="__PREFIX__"],__HASH__[class~="__PREFIX__-css-var"] [class*=" __PREFIX__"] {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__-css-var"] [class^="__PREFIX__"]::before,__HASH__[class~="__PREFIX__-css-var"] [class*=" __PREFIX__"]::before,__HASH__[class~="__PREFIX__-css-var"] [class^="__PREFIX__"]::after,__HASH__[class~="__PREFIX__-css-var"] [class*=" __PREFIX__"]::after {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"] {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+__HASH__[class~="__PREFIX__-rtl"] {
+  direction: rtl;
+}
+
+__HASH__[class~="__PREFIX__"]>[class~="__PREFIX__-item"] {
+  box-sizing: border-box;
+}
+
+__HASH__[class~="__PREFIX__"]>[class~="__PREFIX__-item-fade-appear"] {
+  transition: opacity var(--ant-motion-duration-slow) var(--ant-motion-ease-out);
+  opacity: 0;
+}
+
+__HASH__[class~="__PREFIX__"]>[class~="__PREFIX__-item-fade-appear-active"] {
+  opacity: 1;
+}
+
+__HASH__[class~="__PREFIX__"]>[class~="__PREFIX__-item-fade-leave"] {
+  transition: opacity var(--ant-motion-duration-fast) var(--ant-motion-ease-out);
+  opacity: 1;
+}
+
+__HASH__[class~="__PREFIX__"]>[class~="__PREFIX__-item-fade-leave-active"] {
+  opacity: 0;
+}
+
+__HASH__[class~="__PREFIX__"]>[class~="__PREFIX__-item"]:not([class~="__PREFIX__-item-fade"]) {
+  transition: left var(--ant-motion-duration-slow) var(--ant-motion-ease-out),right var(--ant-motion-duration-slow) var(--ant-motion-ease-out),top var(--ant-motion-duration-slow) var(--ant-motion-ease-out);
+}

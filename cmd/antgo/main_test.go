@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 	"os/exec"
@@ -10,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	antgo "github.com/haokejie/antgo-ui"
+	"github.com/haokejie/antgo-ui/internal/codegen"
 )
 
 func TestGenerateForApplication(t *testing.T) {
@@ -21,7 +22,7 @@ func TestGenerateForApplication(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	modulePath := reflect.TypeFor[antgo.App]().PkgPath()
+	modulePath := strings.TrimSuffix(reflect.TypeFor[codegen.Generator]().PkgPath(), "/internal/codegen")
 	app := t.TempDir()
 	t.Chdir(app)
 	t.Setenv("GOWORK", "off")
@@ -70,11 +71,47 @@ func main(){
  }
  if !seen["css"]||!seen["js"]{panic("missing resources")}
 }
-`, modulePath, modulePath+"/components/button"))
+`, "example.org/consumer/internal/antgo", "example.org/consumer/internal/antgo/components/button"))
 	runGo("get", "-tool", modulePath+"/cmd/antgo")
-	runGo("tool", "antgo", "generate", "./cmd/web")
+	if err := os.Chdir("cmd/web"); err != nil {
+		t.Fatal(err)
+	}
+	runGo("tool", "antgo", "generate")
+	if err := os.Chdir(app); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat("internal/antgo/internal/webdeps"); !os.IsNotExist(err) {
+		t.Fatalf("unexpected compiler dependencies in generated app: %v", err)
+	}
+	manifest := func() []byte {
+		t.Helper()
+		data, err := os.ReadFile("internal/antgo/.antgo.json")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
+	first := manifest()
+	t.Setenv("ANTGO_OFFLINE", "1")
+	runGo("tool", "antgo", "generate")
+	if !bytes.Equal(first, manifest()) {
+		t.Fatal("offline regeneration changed the application")
+	}
+	t.Setenv("ANTGO_CACHE_DIR", t.TempDir())
+	out, err := exec.Command("go", "tool", "antgo", "generate").CombinedOutput()
+	if err == nil || !bytes.Contains(out, []byte("ANTGO_OFFLINE")) {
+		t.Fatalf("expected an offline cache miss, got %v: %s", err, out)
+	}
+	if !bytes.Equal(first, manifest()) {
+		t.Fatal("cache miss replaced the previous application")
+	}
+	entries, err := os.ReadDir("internal")
+	if err != nil || len(entries) != 1 || entries[0].Name() != "antgo" {
+		t.Fatalf("unexpected internal directory: %v, %v", entries, err)
+	}
+	runGo("build", "-mod=readonly", "./internal/antgo/...")
 	runGo("build", "-o", "web.exe", "./cmd/web")
-	if err := os.Rename("cmd", "removed"); err != nil {
+	if err := os.Rename("internal", "removed"); err != nil {
 		t.Fatal(err)
 	}
 	if out, err := exec.Command(filepath.Join(app, "web.exe")).CombinedOutput(); err != nil {

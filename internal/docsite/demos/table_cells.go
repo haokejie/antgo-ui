@@ -21,27 +21,6 @@ import (
 	"github.com/haokejie/antgo-ui/value"
 )
 
-const TableCellExample = `table.New(table.Props[Report]{
-    ID: "reports", RowKey: "key", DataSource: reports, Pagination: false,
-    Columns: []table.Column[Report]{
-        {Key: "department", DataIndex: "department", Title: content.Text("部门"), RowScope: "rowgroup",
-            OnCell: func(ctx context.Context, row Report, index int) (table.CellProps, error) {
-                span := 1
-                if index == 0 { span = 2 }
-                if index == 1 { span = 0 }
-                return table.CellProps{RowSpan: option.Some(span)}, nil
-            },
-        },
-        {Key: "name", DataIndex: "name", Title: content.Text("项目"), RowScope: "row"},
-        {Key: "internal", DataIndex: "internal", Hidden: true},
-    },
-    OnRow: func(ctx context.Context, row Report, index int) (table.RowProps, error) {
-        return table.RowProps{Attrs: templ.Attributes{"aria-label": row.Name}}, nil
-    },
-})
-// Column.ColSpan/RowSpan 声明表头跨度；正文合并由 OnCell 返回的跨度决定。
-// 0 span 的单元格与 Hidden 列不渲染 Go 内容。动态 Go 属性/内容使用显式 NewRenderer。`
-
 func TableCellScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	feedback := state.New("table-cells-feedback", "点击项目单元格查看行与单元格回调")
 	touchFeedback := state.New("table-cells-touch-feedback", "触摸项目单元格查看 touchend 回调")

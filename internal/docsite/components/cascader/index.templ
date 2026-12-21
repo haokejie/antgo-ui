@@ -1,0 +1,15 @@
+package cascaderdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ CascaderExample }</code></pre>
+		<p>RenderMaxTagPlaceholder 按显示顺序接收折叠路径。TagRenderInfo.IsMaxTag 用于识别汇总标签。</p>
+		<p>New[K] 与 Props[K] 使用 []K 路径；Multiple[K] 使用 [][]K。Value、DefaultValue 和 Bind 沿统一所有权约定，未指定、null 和空集合分别保留。Panel 与 MultiplePanel 直接显示选项，不创建输入框。</p>
+		<p>Option 提供 Value、Label、Children、Disabled、DisableCheckbox 和 IsLeaf；FieldNames 可映射业务数据字段。ChangeOnSelect 支持中间层选择，ExpandTrigger 可为 click 或 hover，多选结果沿 SHOW_PARENT / SHOW_CHILD 策略输出。</p>
+		<p>ShowSearch 可启用默认搜索或提供 Filter、Sort、Limit 和 MatchInputWidth 配置。SearchValue / BindSearch 与 Open / BindOpen 独立；LoadData 通知通过真实 Go HTTP 处理，选项由 Region 更新。</p>
+		<p>普通入口复用真实 Select 的输入、标签、焦点、浮层和关闭行为。Ref 提供 Focus 与 Blur。Go OptionRender / PopupRender 使用有限来源，连续变化的 DisplayRender、Search.Render 或 TagRender 使用显式版本 Renderer。</p>
+		<p>Provider.Cascader 提供图标、variant 和十二个语义部位。ClassNames.popup 字符串是 popup.root 的别名；样式使用 popup.root 等完整路径。普通入口同时消费 Select 与 Cascader 两套主题，独立 Panel 只消费 Cascader。完整能力和未验项见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

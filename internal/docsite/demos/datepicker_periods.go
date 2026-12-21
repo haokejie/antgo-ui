@@ -23,23 +23,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const DatePickerPeriodExample = `period := state.New("report-range", (*datepicker.RangeValue)(nil))
-datepicker.Range(datepicker.RangeProps{
-    Ref: datepicker.NewRangeRef("report-months"),
-    Picker: datepicker.Month,
-    Bind: state.Bind(period),
-})
-quarters := state.New("report-quarters", []date.Value{})
-datepicker.Multiple(datepicker.MultipleProps{
-    Ref: datepicker.NewMultipleRef("report-quarter-list"),
-    Picker: datepicker.Quarter,
-    Bind: state.Bind(quarters),
-})
-// 两种入口的 Picker 均支持 Date、Month、Quarter、Year、Week。
-// Range 仍是一对日期，Multiple 仍是日期数组；格式不会截断模型中的日期。
-// 默认多选在点击外部时提交；NeedConfirm: option.Some(true) 改为确定后提交。
-// Form 字段对应 *datepicker.RangeValue 和 []date.Value。`
-
 type datepickerPeriodFormValues struct {
 	Range    *datepicker.RangeValue `json:"range"`
 	Multiple []date.Value           `json:"multiple"`

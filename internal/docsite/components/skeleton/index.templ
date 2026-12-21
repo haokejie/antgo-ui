@@ -1,0 +1,18 @@
+package skeletondemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ skeletonExample }</code></pre>
+		<h2>加载与内容</h2>
+		<p>Loading 省略显示骨架；Some(false) 或 Null 直接透传 Go/templ children，不保留根、ID 或 Ref 元素。加载中不执行子内容；加载完成的内容和 Node 子内容各执行一次，保留 Form/Compact 上下文。Node 默认空内容，Image 自带 aria-hidden 的固定 SVG。</p>
+		<h2>主体配置</h2>
+		<p>Avatar 接受 bool 或 AvatarConfig；Title、Paragraph 分别接受 bool 或对应 Config，nil 表示省略。默认 Avatar=false、Title=true、Paragraph=true；对象覆盖尺寸、形状、宽度、Rows。Rows 省略按组合推导，Some(0) 没有行，负值沿原生 Array.from 输出空行集；</p>
+		<p>Title Width 与 Paragraph Width 接受数字或 CSS 字符串，数字为 px；Paragraph 数组按行指定，标量仅作用末行。内部对象 Style 沿固定源码被主语义样式覆盖；Class 的 Some("") 可清空对应语义 class。对象 PrefixCls 只改对应内部类，不额外注册子样式。</p>
+		<h2>语义、尺寸与主题</h2>
+		<p>主体 root/header/section/avatar/title/paragraph 支持 ClassNames、Styles、ResolveSemantic，函数收到补齐默认 Avatar/Title/Paragraph 的 Props，其他存在性保持调用者输入。Provider Skeleton 对象整体替换，样式按 Provider 语义、Provider Style、本地语义、本地 Style 合并，普通 Style 最后作用 root。</p>
+		<p>Avatar/Button/Input/Image/Node 使用 ElementProps；静态语义部位为 root/content，普通 Style 最后作用 content。这五项按固定源码不消费 Provider Skeleton 语义，也不接收函数 resolver。Avatar 接受数字或尺寸预设，Button/Input 只接受预设并支持 Block；独立前三项继承 componentSize，主体头像默认 large，Node/Image 不读取尺寸。</p>
+		<p>所有元素使用 Skeleton token。旧 color/colorGradientEnd 映射 gradientFromColor/gradientToColor，新名优先。Active 使用 1.4 秒渐变动画。开启 ZeroRuntime 时，通过 skeleton.Styles() 加载结构样式，自定义前缀可作为参数传入。</p>
+	}
+}

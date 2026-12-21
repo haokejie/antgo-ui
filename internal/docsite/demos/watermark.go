@@ -10,10 +10,6 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
-const WatermarkExample = `watermark.New(watermark.Props{
-    Content: []string{"AntGo UI", "内部资料"},
-}, pageContent)`
-
 func watermarkDocument() templ.Component {
 	return element.New("div", element.Props{Style: semantic.Style{"min-height": "160px", "padding": "24px"}},
 		element.HTML("h3")(nil, antgo.Text("项目资料")),

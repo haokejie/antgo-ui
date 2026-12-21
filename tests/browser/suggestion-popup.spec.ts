@@ -4,7 +4,10 @@ import { openComponent } from "./component-interaction";
 test("AutoComplete wraps the original virtual list, forwards the host and supports custom popup commands", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/autocomplete?example=popup");
+  const health = await openComponent(
+    page,
+    "/components/autocomplete?fixtures=1&example=autocomplete-popup",
+  );
   const input = page.locator("#autocomplete-normal-popup");
   const declared = await page
     .locator("#autocomplete-normal-popup-root")
@@ -48,7 +51,10 @@ test("AutoComplete wraps the original virtual list, forwards the host and suppor
 test("Mentions renders one real Menu, supports selection, custom actions, closing and remount", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/mentions?example=popup");
+  const health = await openComponent(
+    page,
+    "/components/mentions?fixtures=1&example=mentions-popup",
+  );
   const input = page.locator("#mentions-normal-popup"),
     popup = page.locator("#mentions-local-host #mentions-menu-wrapper");
   await input.pressSequentially("@al");

@@ -6,7 +6,7 @@ Go + templ 组件库，支持服务端与浏览器协作渲染，以 Ant Design 
 
 ## 安装
 
-需要 Go 1.26.0 或更高版本，无需 Node 或 npm。首次安装或升级到最新正式版时，在调用 `antgo.New` 的 Go 包目录运行以下命令。
+需要 Go 1.26.0 或更高版本，无需 Node 或 npm。首次安装或升级到最新正式版时，在已有 Go 模块中运行以下命令。
 
 ```sh
 go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest
@@ -14,22 +14,24 @@ go tool antgo generate
 go build .
 ```
 
-`go get -tool` 同时安装或更新组件库和资源生成工具，并将选定的版本写入 `go.mod`。日常构建沿用该版本。`go tool antgo generate` 打包 JS 和 CSS，`go build` 将资源嵌入应用。只改业务代码时可直接运行 `go build .` 或 `go run .`。
+`go get -tool` 把生成器及其版本写入 `go.mod`。`go tool antgo generate` 在当前模块根目录生成 `internal/antgo/`，其中包含组件、主题、图标、语言包、服务端渲染代码和浏览器资源。生成和运行均无需 Node、npm、React 或 TypeScript 编译器。`go build` 将资源嵌入可执行文件。
 
-- 如果应用入口在 `cmd/server`，可在模块根目录执行 `go tool antgo generate ./cmd/server` 和 `go build ./cmd/server`。多个入口可共用一个初始化包，每个应用只注册一份资源。
-- 提交 `go.mod` 和 `go.sum`，将 `antgo_assets/` 和 `antgo_assets_gen.go` 加入 `.gitignore`。新工作区和 CI 在测试或编译前执行 `go tool antgo generate`，无需重复运行 `go get`。
-- 自行托管静态资源时，将同一次构建生成的 manifest、JS 和 CSS 一起部署。
+首次生成会从 npm Registry 下载[四个锁定的前端依赖](internal/webdeps/README.md)，校验 SHA-512 后写入用户缓存。后续生成复用缓存，升级时只下载缺失或校验不通过的包。可用 `ANTGO_CACHE_DIR` 指定 CI 缓存目录，用 `ANTGO_NPM_REGISTRY` 指定 HTTPS 镜像。Go 模块和前端缓存准备好后，运行 `GOPROXY=off ANTGO_OFFLINE=1 go tool antgo generate` 可离线生成。
 
-根包名为 `antgo`，按需导入组件。例如，使用 Button 需要以下两个包。
+- 将 `/internal/antgo/` 加入 `.gitignore`，提交 `go.mod`、`go.sum` 和业务源码。新工作区和 CI 在测试或编译前运行 `go tool antgo generate`。只改业务代码时直接编译。
+- 同一模块的多个入口共用这份组件库。例如入口位于 `cmd/server` 时，运行 `go build ./cmd/server`。自行托管资源时，一起部署同一次生成的 manifest、JS 和 CSS。
+- 升级时重新执行安装和生成命令。生成器会检查目录内的文件并拒绝覆盖手动修改。请把自定义代码放在生成目录外。
+
+下文假定业务模块的 `module` 是 `example.com/shop`。请把示例中的 `example.com/shop` 换成自己 `go.mod` 中的模块路径。以 Button 为例，导入以下两个包。
 
 ```go
 import (
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/button"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/button"
 )
 ```
 
-下文示例使用公开模块路径。完整的资源挂载和页面渲染代码见 [net/http 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/nethttp/main.go)和 [templ 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/templ/page.templ)。
+仓库内的示例使用组件库自身的模块路径，复制到业务项目时按上面的方式修改导入。完整的资源挂载和页面渲染代码见 [net/http 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/nethttp/main.go)和 [templ 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/templ/page.templ)。
 
 [运行示例](#本地运行) · [渲染模式](#渲染模式) · [接入严格 CSP](#接入严格-csp) · [状态与事件](#声明式状态与事件) · [表单](#类型化表单) · [开发组件](CONVENTIONS.md)
 
@@ -122,9 +124,9 @@ Color / Variant 显式成对声明时优先于 Type / Danger；单独 `Variant: 
 
 ```go
 import (
-    "github.com/haokejie/antgo-ui/components/button"
-    "github.com/haokejie/antgo-ui/content"
-    "github.com/haokejie/antgo-ui/icons"
+    "example.com/shop/internal/antgo/components/button"
+    "example.com/shop/internal/antgo/content"
+    "example.com/shop/internal/antgo/icons"
 )
 
 // 接收 templ.Component 的位置可直接传入图标。
@@ -283,7 +285,7 @@ preview := antgo.Group(
 )
 ```
 
-`expr.Value()` 读取当前目标模型的值，包含同组前面动作的结果。`expr.Previous()` 读取这一组动作执行前的值。`expr.Values()` 读取本地事件的 JSON 数据，例如 `expr.Get(expr.Values(), expr.Literal("value"))`。计算结果须符合目标模型的类型。详见 [Slider 事件示例](internal/docsite/demos/showcase/slider/examples.go)。
+`expr.Value()` 读取当前目标模型的值，包含同组前面动作的结果。`expr.Previous()` 读取这一组动作执行前的值。`expr.Values()` 读取本地事件的 JSON 数据，例如 `expr.Get(expr.Values(), expr.Literal("value"))`。计算结果须符合目标模型的类型。详见 [Slider 事件示例](internal/docsite/components/slider/examples.go)。
 
 `event.After` 在本地动作提交成功后开始计时，延迟使用正整数毫秒。同一控件再次触发同名事件时会重新计时，控件卸载时取消。它只能放在本地 `event.Do` 中，不能嵌套。真实请求的加载状态应跟随请求结果。
 
@@ -305,7 +307,7 @@ preview := antgo.Group(
 )
 ```
 
-每个参数可以独立绑定。已绑定的参数不能同时设置静态值。文字、颜色、字号、层级、间距和偏移的联动见 [Watermark 示例](internal/docsite/demos/showcase/watermark/examples.go)。
+每个参数可以独立绑定。已绑定的参数不能同时设置静态值。文字、颜色、字号、层级、间距和偏移的联动见 [Watermark 示例](internal/docsite/components/watermark/examples.go)。
 
 ### 大整数与高精度小数
 
@@ -332,7 +334,7 @@ _ = fields
 
 - 两种类型的零值都表示 0。`String()` 返回十进制文本，可保留负号和小数末尾的零。支持负数，整数部分必须有数字，除 0 本身外不能有前导零。小数点后至少一位。空白、正号、科学计数法、NaN 和 Infinity 会报错。
 - State、Event、Form 和 Region 传递带类型的值，例如 `{"kind":"decimal","text":"1.2300"}`。普通字符串不自动转换。普通整数超出安全范围仍报错。HTTP 事件仍受请求体大小限制。
-- InputNumber 的 Bind 和 OnChange 使用可空指针接收清空时的 `nil`。启用 `StringMode`，Min、Max、Step 使用整数或对应类型的十进制文本。控件编辑沿用 mini-decimal 的规范化和 Precision 舍入规则，显示固定小数位时请显式指定 Precision。
+- InputNumber 的 Bind 和 OnChange 使用可空指针接收清空时的 `nil`。启用 `StringMode`，Min、Max、Step 使用整数或对应类型的十进制文本。控件编辑使用本地十进制运算，按 Precision 舍入，显示固定小数位时请显式指定 Precision。
 - 表单字段使用同样的指针类型，命名 Form.Item 独占绑定。Go 端从 `form.Submit[T].Values` 读取类型化结果，用 `Field` 区分未提交和显式清空。精确的业务范围校验可在 Go 端处理。
 
 可运行示例见 `/runtime#runtime-exact` 和 [订单表单与回执](internal/docsite/demos/runtime_exact.go)。
@@ -826,9 +828,9 @@ tokens, err := theme.Compute(theme.Config{
 })
 ```
 
-`github.com/haokejie/antgo-ui/theme` 计算完整 seed/map/alias token，算法顺序与重复执行遵循上游规则。省略 Algorithm 使用默认算法，显式空列表报错；Token 中省略字段采用默认 seed 及派生值，零值和 false 保持原意，未知名称、null、错误类型和参与派生的未识别颜色格式明确报错。结果是独立 map，修改不会影响其他请求。`theme.Resolve` 同时计算继承配置与组件 token。
+`example.com/shop/internal/antgo/theme` 计算完整 seed/map/alias token，算法顺序与重复执行遵循上游规则。省略 Algorithm 使用默认算法，显式空列表报错；Token 中省略字段采用默认 seed 及派生值，零值和 false 保持原意，未知名称、null、错误类型和参与派生的未识别颜色格式明确报错。结果是独立 map，修改不会影响其他请求。`theme.Resolve` 同时计算继承配置与组件 token。
 
-内置规则由固定上游源码统一生成，Go 无需 Node。维护者使用 `npm --prefix tools/web run test:theme` 对照真实上游；128 组 fixture 对比完整结果，期望值仅在显式执行 `node tools/web/theme-fixtures.mjs --update` 时更新。
+内置规则在库内维护，由 Go 统一编译，Go 无需 Node。维护者使用 `npm --prefix tools/web run test:theme` 对照真实上游；128 组 fixture 对比完整结果，期望值仅在显式执行 `node tools/web/theme-fixtures.mjs --update` 时更新。
 
 ## 主题作用域与本地切换
 
@@ -1083,7 +1085,7 @@ control := switcher.New(switcher.Props{
 })
 ```
 
-组件包为 `github.com/haokejie/antgo-ui/components/switcher`。`Checked` 优先于 `Value`，`DefaultChecked` 优先于 `DefaultValue`，包括显式 false；受控值同时存在时默认值不决定当前 UI。`Bind` 和命名 `Form.Item` 仍独占值。Loading 强制禁用，显式 `Disabled: option.Some(false)` 覆盖 Provider 禁用。Small、RTL、自定义前缀、文字槽、左右键与原生按钮激活均使用组件自带资源。
+组件包为 `example.com/shop/internal/antgo/components/switcher`。`Checked` 优先于 `Value`，`DefaultChecked` 优先于 `DefaultValue`，包括显式 false；受控值同时存在时默认值不决定当前 UI。`Bind` 和命名 `Form.Item` 仍独占值。Loading 强制禁用，显式 `Disabled: option.Some(false)` 覆盖 Provider 禁用。Small、RTL、自定义前缀、文字槽、左右键与原生按钮激活均使用组件自带资源。
 
 `OnChange`、`OnClick` 的 `switcher.Change` 携带提议 Checked 及可序列化事件快照。左右键在值相同时也触发 OnChange；OnClick 只在点击时触发。`switcher.NewRef(id)` 的 Focus/Blur 返回本地动作。Form 自动绑定布尔字段，并共用同步 normalize、校验和 reset；事件保留 normalize 前的提议值。
 
@@ -1178,9 +1180,9 @@ Empty 空状态支持本地 Go/templ 内容、语言、语义样式和主题插�
 package main
 
 import (
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/empty"
-    "github.com/haokejie/antgo-ui/content"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/empty"
+    "example.com/shop/internal/antgo/content"
     "github.com/a-h/templ"
 )
 
@@ -1200,12 +1202,12 @@ Space 的逻辑项在 Go 与 templ 中使用相同组件入口：
 package main
 
 import (
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/button"
-    "github.com/haokejie/antgo-ui/components/input"
-    "github.com/haokejie/antgo-ui/components/space"
-    "github.com/haokejie/antgo-ui/config"
-    "github.com/haokejie/antgo-ui/content"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/button"
+    "example.com/shop/internal/antgo/components/input"
+    "example.com/shop/internal/antgo/components/space"
+    "example.com/shop/internal/antgo/config"
+    "example.com/shop/internal/antgo/content"
     "github.com/a-h/templ"
 )
 
@@ -1230,9 +1232,9 @@ Skeleton 使用同一套 Go/templ 入口管理加载内容：
 package main
 
 import (
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/skeleton"
-    "github.com/haokejie/antgo-ui/option"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/skeleton"
+    "example.com/shop/internal/antgo/option"
     "github.com/a-h/templ"
 )
 
@@ -1248,15 +1250,15 @@ func loadingContent(loading bool) templ.Component {
 
 Grid 通过 Row / Col 组织 24 等分与弹性列：
 
-上游独立的 Row、Col 入口重导出 Grid 中的同一实现；Go 接入统一使用 `github.com/haokejie/antgo-ui/components/grid` 的 `grid.Row`、`grid.Col`，两项共享下面的参数、演示与测试。
+上游独立的 Row、Col 入口重导出 Grid 中的同一实现；Go 接入统一使用 `example.com/shop/internal/antgo/components/grid` 的 `grid.Row`、`grid.Col`，两项共享下面的参数、演示与测试。
 
 ```go
 package main
 
 import (
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/grid"
-    "github.com/haokejie/antgo-ui/option"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/grid"
+    "example.com/shop/internal/antgo/option"
     "github.com/a-h/templ"
 )
 
@@ -1279,9 +1281,9 @@ Layout 提供页面区域与响应式 Sider：
 package main
 
 import (
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/layout"
-    "github.com/haokejie/antgo-ui/option"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/layout"
+    "example.com/shop/internal/antgo/option"
     "github.com/a-h/templ"
 )
 
@@ -1305,12 +1307,12 @@ package main
 
 import (
     "log"
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/layout"
-    "github.com/haokejie/antgo-ui/components/skeleton"
-    "github.com/haokejie/antgo-ui/config"
-    "github.com/haokejie/antgo-ui/option"
-    "github.com/haokejie/antgo-ui/theme"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/layout"
+    "example.com/shop/internal/antgo/components/skeleton"
+    "example.com/shop/internal/antgo/config"
+    "example.com/shop/internal/antgo/option"
+    "example.com/shop/internal/antgo/theme"
     "github.com/a-h/templ"
 )
 
@@ -1343,13 +1345,13 @@ package main
 import (
     "log"
     "net/http"
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/tag"
-    "github.com/haokejie/antgo-ui/config"
-    "github.com/haokejie/antgo-ui/content"
-    "github.com/haokejie/antgo-ui/element"
-    "github.com/haokejie/antgo-ui/option"
-    "github.com/haokejie/antgo-ui/state"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/tag"
+    "example.com/shop/internal/antgo/config"
+    "example.com/shop/internal/antgo/content"
+    "example.com/shop/internal/antgo/element"
+    "example.com/shop/internal/antgo/option"
+    "example.com/shop/internal/antgo/state"
     "github.com/a-h/templ"
 )
 
@@ -1397,10 +1399,10 @@ package main
 import (
     "log"
     "net/http"
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/alert"
-    "github.com/haokejie/antgo-ui/content"
-    "github.com/haokejie/antgo-ui/option"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/alert"
+    "example.com/shop/internal/antgo/content"
+    "example.com/shop/internal/antgo/option"
     "github.com/a-h/templ"
 )
 
@@ -1438,9 +1440,9 @@ import (
     "log"
     "net/http"
 
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/result"
-    "github.com/haokejie/antgo-ui/content"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/result"
+    "example.com/shop/internal/antgo/content"
 )
 
 func main() {
@@ -1478,10 +1480,10 @@ import (
     "log"
     "net/http"
 
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/radio"
-    "github.com/haokejie/antgo-ui/option"
-    "github.com/haokejie/antgo-ui/state"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/radio"
+    "example.com/shop/internal/antgo/option"
+    "example.com/shop/internal/antgo/state"
 )
 
 func main() {
@@ -1531,12 +1533,12 @@ import (
     "log"
     "net/http"
 
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/button"
-    "github.com/haokejie/antgo-ui/components/spin"
-    "github.com/haokejie/antgo-ui/content"
-    "github.com/haokejie/antgo-ui/event"
-    "github.com/haokejie/antgo-ui/state"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/button"
+    "example.com/shop/internal/antgo/components/spin"
+    "example.com/shop/internal/antgo/content"
+    "example.com/shop/internal/antgo/event"
+    "example.com/shop/internal/antgo/state"
 )
 
 func main() {
@@ -1578,12 +1580,12 @@ import (
     "log"
     "net/http"
 
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/button"
-    "github.com/haokejie/antgo-ui/components/progress"
-    "github.com/haokejie/antgo-ui/event"
-    "github.com/haokejie/antgo-ui/option"
-    "github.com/haokejie/antgo-ui/state"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/button"
+    "example.com/shop/internal/antgo/components/progress"
+    "example.com/shop/internal/antgo/event"
+    "example.com/shop/internal/antgo/option"
+    "example.com/shop/internal/antgo/state"
 )
 
 func main() {
@@ -1623,12 +1625,12 @@ import (
     "log"
     "net/http"
 
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/badge"
-    "github.com/haokejie/antgo-ui/components/button"
-    "github.com/haokejie/antgo-ui/content"
-    "github.com/haokejie/antgo-ui/event"
-    "github.com/haokejie/antgo-ui/state"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/badge"
+    "example.com/shop/internal/antgo/components/button"
+    "example.com/shop/internal/antgo/content"
+    "example.com/shop/internal/antgo/event"
+    "example.com/shop/internal/antgo/state"
 )
 
 func main() {
@@ -1668,10 +1670,10 @@ package main
 import (
     "log"
     "net/http"
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/tooltip"
-    "github.com/haokejie/antgo-ui/content"
-    "github.com/haokejie/antgo-ui/element"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/tooltip"
+    "example.com/shop/internal/antgo/content"
+    "example.com/shop/internal/antgo/element"
     "github.com/a-h/templ"
 )
 
@@ -1713,10 +1715,10 @@ Provider 具有独立寿命：移除全部触发器后仍保留当前浮层、�
 package main
 
 import (
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/popover"
-    "github.com/haokejie/antgo-ui/content"
-    "github.com/haokejie/antgo-ui/element"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/popover"
+    "example.com/shop/internal/antgo/content"
+    "example.com/shop/internal/antgo/element"
     "github.com/a-h/templ"
     "net/http"
 )
@@ -1752,10 +1754,10 @@ package main
 import (
     "log"
     "net/http"
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/avatar"
-    "github.com/haokejie/antgo-ui/content"
-    "github.com/haokejie/antgo-ui/option"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/avatar"
+    "example.com/shop/internal/antgo/content"
+    "example.com/shop/internal/antgo/option"
 )
 
 func main() {
@@ -1794,9 +1796,9 @@ package main
 import (
     "log"
     "net/http"
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/card"
-    "github.com/haokejie/antgo-ui/content"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/card"
+    "example.com/shop/internal/antgo/content"
 )
 
 func main() {
@@ -1844,9 +1846,9 @@ package main
 import (
     "log"
     "net/http"
-    antgo "github.com/haokejie/antgo-ui"
-    "github.com/haokejie/antgo-ui/components/tabs"
-    "github.com/haokejie/antgo-ui/content"
+    antgo "example.com/shop/internal/antgo"
+    "example.com/shop/internal/antgo/components/tabs"
+    "example.com/shop/internal/antgo/content"
 )
 
 func main() {

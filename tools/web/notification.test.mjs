@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { test } from "node:test";
 import { build } from "esbuild";
-import * as adapted from "../../components/notification/native_gen.mjs";
+import * as adapted from "../../components/notification/model.mjs";
 
 const require = createRequire(import.meta.url),
   ts = require("typescript-ast"),

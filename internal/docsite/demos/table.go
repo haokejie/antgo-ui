@@ -25,23 +25,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const TableExample = `type Row struct {
-    Key string ` + "`json:\"key\"`" + `
-    Name string ` + "`json:\"name\"`" + `
-    Age int ` + "`json:\"age\"`" + `
-}
-table.New(table.Props[Row]{
-    Ref: table.NewRef("members"), RowKey: "key", DataSource: rows,
-    Columns: []table.Column[Row]{
-        {Key: "name", DataIndex: "name", Title: content.Text("姓名")},
-        {Key: "age", DataIndex: "age", Title: content.Text("年龄")},
-    },
-    Pagination: table.PaginationConfig{DefaultPageSize: option.Some(5.0)},
-})
-// 动态分页/筛选中的 Go Render、Title、Footer 使用显式 NewRenderer。
-// Table.OnChange 的 Pagination、Sorter 及 Filters 值保留原生动态形状。
-// event.Extra.Rows() 将完整当前数据（含树形 children）解码回 []Row。`
-
 type tableDemoRow struct {
 	Key      string         `json:"key"`
 	Name     string         `json:"name"`

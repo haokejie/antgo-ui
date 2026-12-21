@@ -22,19 +22,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const DatePickerModesExample = `selected := state.New("report-quarter", date.Null())
-datepicker.New(datepicker.Props{
-    Ref: datepicker.NewRef("report-quarter-picker"),
-    Picker: datepicker.Quarter,
-    Bind: state.Bind(selected),
-    ValueKind: date.KindDateOnly,
-})
-// Picker 可选 Date、Month、Quarter、Year、Week；省略时为 Date。
-// Mode 只控制临时展示面板；Picker 决定何时完成选择。
-// 默认格式来自原组件：YYYY-MM、YYYY-[Q]Q、YYYY、gggg-wo。
-// Week 的周编号与跨年归属跟随当前 locale。
-// 模型仍为完整 date.Value；显示格式不会把日期值变成普通字符串。`
-
 type datepickerModesFormValues struct {
 	Period date.Value `json:"period"`
 }

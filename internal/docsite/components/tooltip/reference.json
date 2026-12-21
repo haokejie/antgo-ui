@@ -1,0 +1,96 @@
+{
+  "Group": "数据展示",
+  "Order": 19,
+  "Subtitle": "文字提示",
+  "Slug": "tooltip",
+  "Name": "Tooltip",
+  "Package": "tooltip",
+  "Upstream": "tooltip",
+  "Description": "简单的文字提示气泡框。",
+  "When": "鼠标移入则显示提示，移出消失，气泡浮层不承载复杂文本和操作。可用来代替系统默认的 title 提示，提供一个 按钮/文字/操作 的文案解释。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法。"
+    },
+    {
+      "Key": "smooth-transition",
+      "Title": "平滑过渡",
+      "Description": "通过 ConfigProvider 全局配置 实现同一时间只显示一个 Tooltip 的平滑过渡效果。"
+    },
+    {
+      "Key": "placement",
+      "Title": "位置",
+      "Description": "位置有 12 个方向。"
+    },
+    {
+      "Key": "arrow",
+      "Title": "箭头展示",
+      "Description": "支持显示、隐藏以及将箭头保持居中定位。"
+    },
+    {
+      "Key": "shift",
+      "Title": "贴边偏移",
+      "Description": "当 Tooltip 贴边时，自动偏移并且调整箭头位置。当超出过多时，则一同滚出屏幕。"
+    },
+    {
+      "Key": "force-align",
+      "Title": "布局变化后重新对齐",
+      "Description": "目标位置变化后，让提示层重新与触发元素对齐。"
+    },
+    {
+      "Key": "colorful",
+      "Title": "多彩文字提示",
+      "Description": "我们添加了多种预设色彩的文字提示样式，用作不同场景使用。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "禁用",
+      "Description": "留空标题即可停用提示。"
+    },
+    {
+      "Key": "wrap-custom-component",
+      "Title": "自定义子组件",
+      "Description": "与自定义组件一起使用.。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素 (包含箭头、内容元素)，设置绝对定位、层级、块级显示、最大宽度、可见性、变换原点和箭头背景色。"
+    },
+    {
+      "Name": "container",
+      "Description": "内容元素，设置最小宽度高度、内边距、颜色、文本对齐、背景色、圆角、阴影和边框样式。"
+    },
+    {
+      "Name": "arrow",
+      "Description": "箭头元素，设置宽高、位置、颜色和边框样式。"
+    }
+  ],
+  "Fields": {
+    "Title": "提示文字。",
+    "Color": "设置背景颜色，使用该属性后内部文字颜色将自适应。"
+  },
+  "Defaults": {},
+  "Tokens": {
+    "arrowOffsetHorizontal": "箭头的水平偏移量",
+    "arrowOffsetVertical": "箭头的垂直偏移量",
+    "arrowShadowWidth": "箭头阴影宽度",
+    "maxWidth": "文字提示最大宽度",
+    "zIndexPopup": "文字提示 z-index"
+  },
+  "FAQ": [
+    {
+      "Question": "禁用的按钮为什么无法触发提示？",
+      "Answer": "原生禁用控件可能不接收鼠标事件。可在外面增加可接收事件的容器，让提示绑定到容器。"
+    }
+  ]
+}

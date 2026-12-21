@@ -1,7 +1,7 @@
 import type { JSONValue } from "../../internal/browser/generated/protocol";
 import { quote } from "../../internal/browser/shared/semantic-styles";
 import { layoutStyle } from "./logic";
-import type { CellPresentation, PresentedCell, PresentedRow } from "./native_gen.mjs";
+import type { CellPresentation, PresentedCell, PresentedRow } from "./model.mjs";
 
 const attributes = new WeakMap<HTMLElement, Set<string>>();
 const booleanAttributes = new Set([

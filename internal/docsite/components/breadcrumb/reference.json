@@ -1,0 +1,96 @@
+{
+  "Group": "导航",
+  "Order": 2,
+  "Subtitle": "面包屑",
+  "Slug": "breadcrumb",
+  "Name": "Breadcrumb",
+  "Package": "breadcrumb",
+  "Upstream": "breadcrumb",
+  "Description": "显示当前页面在系统层级结构中的位置，并能向上返回。",
+  "When": "当系统拥有超过两级以上的层级结构时。当需要告知用户『你在哪里』时。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法。"
+    },
+    {
+      "Key": "withIcon",
+      "Title": "带有图标的",
+      "Description": "图标放在文字前面。"
+    },
+    {
+      "Key": "withParams",
+      "Title": "带有参数的",
+      "Description": "带有路由参数的。"
+    },
+    {
+      "Key": "separator",
+      "Title": "分隔符",
+      "Description": "使用 Separator=\">\" 可以自定义分隔符。"
+    },
+    {
+      "Key": "overlay",
+      "Title": "带下拉菜单的面包屑",
+      "Description": "面包屑支持下拉菜单。"
+    },
+    {
+      "Key": "separator-component",
+      "Title": "独立的分隔符",
+      "Description": "自定义单独的分隔符。"
+    },
+    {
+      "Key": "debug-routes",
+      "Title": "Debug Routes",
+      "Description": "原 Routes 调试。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含文字颜色、字体大小、图标尺寸等基础样式，内部使用 flex 布局的有序列表。"
+    },
+    {
+      "Name": "item",
+      "Description": "Item 元素，包含文字颜色、链接的颜色变化、悬浮效果、内边距、圆角、高度、外边距等样式。"
+    },
+    {
+      "Name": "separator",
+      "Description": "分隔符元素，包含分隔符的外边距和颜色样式。"
+    }
+  ],
+  "Fields": {
+    "Menu": "菜单配置项。",
+    "DropdownProps": "弹出下拉菜单的自定义配置。",
+    "DropdownIcon": "自定义下拉图标。",
+    "Items": "按路径顺序排列的面包屑节点。",
+    "Params": "路由的参数。",
+    "Separator": "分隔符自定义。",
+    "ItemRender": "自定义面包屑各项的链接和内容。"
+  },
+  "Defaults": {
+    "Props.Separator": "/",
+    "SeparatorProps.Separator": "/"
+  },
+  "Tokens": {
+    "iconFontSize": "图标大小",
+    "itemColor": "面包屑项文字颜色",
+    "lastItemColor": "最后一项文字颜色",
+    "linkColor": "链接文字颜色",
+    "linkHoverColor": "链接文字悬浮颜色",
+    "separatorColor": "分隔符颜色",
+    "separatorMargin": "分隔符外间距"
+  },
+  "FAQ": [
+    {
+      "Question": "最后一项需要加链接吗？",
+      "Answer": "最后一项通常表示当前页面，直接显示名称即可。上级节点设置链接，方便用户返回。"
+    }
+  ]
+}

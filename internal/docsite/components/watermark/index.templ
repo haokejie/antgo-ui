@@ -1,0 +1,10 @@
+package watermarkdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ WatermarkExample }</code></pre>
+		<p>Content 接受文字或多行 Text；每行可设置自己的 Font。Image 用于图片水印，Width、Height、Rotate、Gap 和 Offset 控制尺寸与排列。Font.Color 支持颜色字符串、原生渐变与图案定义，OnRemove 接收移除通知。</p>
+	}
+}

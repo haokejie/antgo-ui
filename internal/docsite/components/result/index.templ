@@ -1,0 +1,15 @@
+package resultdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ resultExample }</code></pre>
+		<h2>内容与图标</h2>
+		<p>Status 默认为 info，支持 success / error / warning / 403 / 404 / 500。Icon / Title / SubTitle / Extra / Body 使用 content.Node；0 创建包装，true 与空片段保留空包装，null / false / 空字符串省略。普通状态 Icon 省略或空字符串使用默认图标，null / false 隐藏图标；异常状态始终使用固定插图。PresentedImage403 / 404 / 500 可作为普通组件复用。</p>
+		<p>Go children 和 templ slot 作为 body 内容；非 nil children 切片保留逻辑存在性，templ slot 单次渲染后按非空输出判断，HasBody 可明确表达 opaque 空组件。普通 Style 最后覆盖 root 语义。Provider.Result 非 nil 时整体替换；resolver 只归一默认 Status，不预写 PrefixCls、ID 或内容。</p>
+		<h2>主题与运行时</h2>
+		<p>四个组件 token 为 titleFontSize / subtitleFontSize / iconFontSize / extraMargin，继承组件作用域内全局 alias。标题 token 支持 number|string，CSS 字符串保持原值；非法值按既有规则报错。结构样式按组件前缀、图标前缀、hash 和 CSS 变量命名空间隔离，保留同前缀嵌套规则。Ref.ID() 指向真实 div；ID 与 Events 为 Go 平台扩展。根默认没有 role，Attrs 支持明确 role / aria / data。</p>
+		<p>Region 沿已有事务保存子控件状态并清理卸载资源；Result 没有额外内部状态。长字符串 Icon 在开发模式产生 breaking 诊断，严格模式关闭仍逐条发布。ZeroRuntime 模式下可通过 result.Styles() 显式引入默认样式。</p>
+	}
+}

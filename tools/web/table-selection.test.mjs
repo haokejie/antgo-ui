@@ -514,14 +514,14 @@ test("Ref scrollTo executes original top/key/index/offset rules against real row
 });
 
 test("shared Tree import bundles once without React or cold DOM requirements", async () => {
-  assert.equal(nativeInputs.filter((file) => file === "components/tree/native_gen.mjs").length, 1);
+  assert.equal(nativeInputs.filter((file) => file === "components/tree/model.mjs").length, 1);
   assert.equal(
     nativeInputs.some((file) => /node_modules\/(?:react|react-dom)\//.test(file)),
     false,
   );
   const result = await build({
     absWorkingDir: path.resolve(import.meta.dirname, "../.."),
-    entryPoints: ["components/table/native_gen.mjs"],
+    entryPoints: ["components/table/model.mjs"],
     nodePaths: [path.join(import.meta.dirname, "node_modules")],
     bundle: true,
     format: "iife",

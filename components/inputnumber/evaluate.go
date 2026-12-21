@@ -24,7 +24,7 @@ var compiled = sync.OnceValues(func() (*goja.Program, error) {
 	return goja.Compile("antgo-inputnumber-ssr.js", program, true)
 })
 
-// SSR运行客户端同一份mini-decimal与expr程序，不在Go中另算十进制。
+// SSR 和客户端共用十进制运算和表达式程序。
 func evaluate(ctx context.Context, input any) (numberView, error) {
 	if err := ctx.Err(); err != nil {
 		return numberView{}, err

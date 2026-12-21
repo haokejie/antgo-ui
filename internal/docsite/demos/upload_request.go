@@ -19,31 +19,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const UploadRequestExample = `processor, err := upload.NewProcessor("/queries/attachments/request", upload.ProcessorConfig{
-    Version: "attachment-request-v1",
-    Action: func(ctx context.Context, file upload.File) (string, error) {
-        info, err := file.Info()
-        if err != nil { return "", err }
-        if strings.HasPrefix(info.Name, "report-") { return "/upload/reports", nil }
-        return "/upload/attachments", nil
-    },
-    Data: func(ctx context.Context, file upload.File) (map[string]any, error) {
-        info, err := file.Info()
-        if err != nil { return nil, err }
-        bytes, ok := info.Size.Get()
-        if !ok { return nil, fmt.Errorf("missing file size") }
-        return map[string]any{"originalName": info.Name, "bytes": bytes, "uid": info.UID}, nil
-    },
-})
-if err != nil { return err }
-mux.Handle(processor.Path(), app.EventHandler(processor))
-upload.New(upload.Props{
-    ID: "attachments", Name: option.Some("attachment"),
-    Multiple: option.Some(true), Processor: processor,
-}, button.New(button.Props{}, antgo.Text("选择附件")))
-// Action/Data 按原生顺序读取同一个原始文件的元信息，不接收文件字节。
-// Action 或 Data 返回错误时，本批次不发送 multipart。`
-
 func UploadRequestScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	newProcessor := func(profile string) (*upload.Processor, error) {
 		reportPath := registerUploadMultipart(mux, "request/"+profile+"/report")

@@ -1,7 +1,7 @@
 import type { TableConfig } from "../../internal/browser/generated/protocol";
 import { quote } from "../../internal/browser/shared/semantic-styles";
 import { layoutStyle, semantics } from "./logic";
-import type { ColPlan, Layout, Plan, SummaryLayout } from "./native_gen.mjs";
+import type { ColPlan, Layout, Plan, SummaryLayout } from "./model.mjs";
 
 const join = (...items: (string | false | undefined)[]) => items.filter(Boolean).join(" ");
 function order(parent: Node, nodes: readonly Node[]) {

@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
-import { nativePrepare } from "../../components/app/native_gen.mjs";
+import { nativePrepare } from "../../components/app/model.mjs";
 
 const require = createRequire(import.meta.url),
   react = require("react"),

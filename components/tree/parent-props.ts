@@ -1,6 +1,6 @@
 import { isRecord } from "../../internal/browser/shared/schema";
 import type { TreeParentFrame } from "../../internal/browser/shared/tree-parent";
-import { fillFieldNames, NativeTree } from "./native_gen.mjs";
+import { fillFieldNames, NativeTree } from "./model.mjs";
 
 // The private parent supplies the original OptionList props. Resolve the same
 // class defaults and field names that rc-tree receives, without child bindings.

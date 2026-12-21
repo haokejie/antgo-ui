@@ -50,7 +50,7 @@ datepicker.Multiple(datepicker.MultipleProps{
 
 `Clock` 只决定当前时间、默认面板、今天高亮和空白年份的起点。省略 `Clock` 与 `Now` 时沿用 UTC，单独指定 `Now` 时保持快照。`date.ClockPolicy{Domain: date.ClockBrowser}` 在服务端使用 UTC 快照，浏览器接管后按本地时间更新。需要服务端和浏览器都以业务地区为准时，设置 `date.ClockPolicy{Domain: date.ClockZone, Zone: "Asia/Shanghai"}`，夏令时按所选地区的规则计算。固定整分钟偏移仍可用 `ClockFixedOffset`。这些设置不会转换已选值，`date.Value` 的命名时区运算与时钟分开处理。
 
-在单值、多选和范围中，`ShowWeek: option.Some(true)` 显示周号列，`PreviewValue: option.Some(false)` 在悬停时保留输入内容。`PrevIcon`、`NextIcon`、`SuperPrevIcon`、`SuperNextIcon` 接受 `content.Node`，保留表头原有的导航和禁用行为。可运行示例见 `/components/date-picker?example=display`。
+在单值、多选和范围中，`ShowWeek: option.Some(true)` 显示周号列，`PreviewValue: option.Some(false)` 在悬停时保留输入内容。`PrevIcon`、`NextIcon`、`SuperPrevIcon`、`SuperNextIcon` 接受 `content.Node`，保留表头原有的导航和禁用行为。可运行示例见 `/components/date-picker?fixtures=1&example=datepicker-display`。
 
 `Format` 接受 string 或非空 []string：首项展示、全部用于严格解析。`DisabledDate` 同步表达式的 `expr.Value()` 是 `{date, info:{type, from?}}`，与 Calendar 直接提供 date 的表达式契约不同；日期/月份/年份/十年导航都沿同一共享 PickerPanel。`MinDate`、`MaxDate` 限制选择和导航。`OnChange`、`OnCalendarChange` 的 `DateString` 使用 `value.Value` 保留 string/null/undefined；普通字符串可用 `DateString.Decode(&text)` 读取，不能把清空的 null 当成空串。
 

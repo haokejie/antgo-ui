@@ -1,0 +1,10 @@
+package statisticdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ StatisticExample }</code></pre>
+		<p>Precision 设置小数位，DecimalSeparator 和 GroupSeparator 设置分隔符；Prefix、Suffix 添加数值两侧内容。Timer 的 Type 选择 countdown 或 countup，Value 接受时间或毫秒时间戳，Format 设置显示格式。Formatter 与 ValueRender 在 Go 渲染时执行，使用 Region 更新其结果。</p>
+	}
+}

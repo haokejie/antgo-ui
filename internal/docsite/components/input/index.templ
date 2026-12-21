@@ -1,0 +1,29 @@
+package inputdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ inputExample }</code></pre>
+		<p>input.Search 的 AddonAfter 在按钮之后放置额外内容。EnterButton 可用 content.Number(0)、文本或自定义元素。原生按钮和 button.New 会保留自身的无障碍属性。</p>
+		<h2>参数与语义部位</h2>
+		<div class="docs-table-scroll" role="region" aria-label="Input 参数" tabindex="0">
+			<table class="docs-api">
+				<thead><tr><th>入口</th><th>行为</th></tr></thead>
+				<tbody>
+					<tr><td>Class / RootClass / Style</td><td>普通类和样式作用于实际最外层。无 affix 时 root 和 input 是同一元素，root 样式在 input 样式之后覆盖。</td></tr>
+					<tr><td>ClassNames / Styles / ResolveSemantic</td><td>root、input、prefix、suffix、clear、count 六个部位；纯 Go 函数只归一有效 size/disabled，其他 Props 保留原始声明。</td></tr>
+					<tr><td>Prefix / Suffix</td><td>使用 content.Node 保留 null、false、0、空串与空片段身份；原 templ.Component 接入沿同一内容入口兼容。</td></tr>
+					<tr><td>AllowClear / ClearOptions</td><td>bool 或 ClearOptions 对象；对象可配置 ClearIcon、Disabled。隐藏按钮保留节点并由 visibility 隐藏，真实 Tab 跳过。</td></tr>
+					<tr><td>ShowCount / MaxLength</td><td>基础计数使用 UTF-16 长度；正数上限显示 count / max，0 和负数仅显示 count。该参数不覆盖浏览器原生 maxlength 行为。</td></tr>
+					<tr><td>Count / ShowCountOptions</td><td>Max 独立告警；Strategy、formatter、ExceedFormatter 用 expr 组合描述。count.Show 覆盖旧 ShowCount，空输出保留计数槽；CountElement 提供安全行内内容。graphemes 采用同一 Unicode 17 数据。初值、模型/HTTP 配置更新与清除不执行裁剪，compositionEnd 只在实际裁剪时补发 Change。</td></tr>
+					<tr><td>AutoComplete / OnClear</td><td>自动完成可从 Provider 默认继承，显式空串保留；清除后发送类型化通知。</td></tr>
+					<tr><td>Events / OnPressEnter</td><td>原生 DOMEvent 快照与同步选项沿通用事件入口；PressEnter 先于 KeyDown，Enter 锁在 keyup、blur 或 disabled 改变时释放，isComposing 的 Enter 不触发 PressEnter。</td></tr>
+					<tr><td>Ref</td><td>NewRef 绑定实际 input ID；Focus 支持 cursor:start/end/all 与 PreventScroll，另有 Blur、Select、SetSelectionRange。方法沿事务执行，失败恢复焦点/选区/滚动；Go 接收快照而非 DOM 对象。</td></tr>
+					<tr><td>config.InputConfig</td><td>包含 semantic.Config、Variant、AutoComplete、AllowClear；非 nil 对象整体替换父默认对象。样式按 Provider 语义→Provider 普通 Style→局部语义→局部普通 Style 合并。</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>本地外观与禁用状态切换保留当前节点；结构更换沿 Region 的稳定输入身份与同一模型恢复。纯 Go resolver 预备有限状态，不表示在浏览器持续执行任意 Go 函数。Count 的同步表达式及安全行内内容已接入；任意持续 Go/templ 回调、附加单元和 Input 家族其他能力见兼容性清单。</p>
+	}
+}

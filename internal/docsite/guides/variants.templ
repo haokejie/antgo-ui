@@ -1,0 +1,36 @@
+package guides
+
+templ Variants(gallery templ.Component) {
+	<h1>Variant <span class="docs-title-cn">外观与继承</span></h1>
+	<p class="docs-lead">全局、组件默认值和 Form 原始覆盖共同决定外观。本地切换保留输入草稿与原有节点。</p>
+	@previewThemes()
+	<p><a href="/configuration">通用配置</a></p>
+	@gallery
+	<h2>Go 用法</h2>
+	<pre><code>{ variantExample }</code></pre>
+	<h2>外观参数与本地动作</h2>
+	<div class="docs-table-scroll" role="region" aria-label="外观参数" tabindex="0">
+		<table class="docs-api">
+			<thead><tr><th>入口</th><th>值与行为</th></tr></thead>
+			<tbody>
+				<tr><td>config.Props.Variant / InputConfig.Variant</td><td>outlined、borderless、filled、underlined；Input 默认对象整体替换。</td></tr>
+				<tr><td>form.Props.Variant</td><td>当前 Form 的原始覆盖；空值继续读取组件和全局默认。Card 和非命名输入同样继承。</td></tr>
+				<tr><td>input.Props.Variant / Status</td><td>四种外观；Status 为空、error 或 warning，显式值先于 Form 视觉状态。</td></tr>
+				<tr><td>card.Props.Variant / Bordered</td><td>显式仅 outlined 或 borderless；Bordered=false 强制无边框，true 继续继承。全局/Form filled 和 underlined 保留 Card 边框。</td></tr>
+				<tr><td>config.SetVariant(scope, value)</td><td>更新当前 scope 的局部配置；空值恢复父继承。</td></tr>
+				<tr><td>form.Ref.SetVariant(value)</td><td>更新原 Form 声明；空值清除覆盖，保留模型、字段和 DOM。</td></tr>
+			</tbody>
+		</table>
+	</div>
+	<p>优先级：显式 Variant → Bordered=false → 最近 Form 原始 Variant → 组件默认 Variant → 全局 Variant → outlined。Card 的纯 Go 语义 resolver 预备有限四态；运行时只选择已准备结果。Input 主体的 bare/affix 与六部位语义已接入。</p>
+}
+
+const variantExample = `type Values struct { Draft string }
+ref := form.NewRef[Values]("editor", option.Value[Values]{})
+config.Provider(config.Props{ID: "variant-scope", Variant: config.Underlined},
+    form.New(form.Props[Values]{Ref: ref, Variant: config.Filled},
+        input.New(input.Props{AllowClear: true, DefaultValue: option.Some("草稿")}),
+        button.New(button.Props{OnClick: event.Do[button.Click](ref.SetVariant(""))}, antgo.Text("恢复继承")),
+    ),
+    button.New(button.Props{OnClick: event.Do[button.Click](config.SetVariant("variant-scope", config.Borderless))}, antgo.Text("全局无边框")),
+)`

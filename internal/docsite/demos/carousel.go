@@ -21,16 +21,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const CarouselExample = `carousel.New(carousel.Props{
-    Ref: carousel.NewRef("announcements"),
-    Arrows: true,
-    Slides: []carousel.Slide{
-        {Key: key.String("first"), Content: antgo.Text("第一条公告")},
-        {Key: key.String("second"), Content: antgo.Text("第二条公告")},
-        {Key: key.String("third"), Content: antgo.Text("第三条公告")},
-    },
-})`
-
 func carouselNormalCard(index, height int, children ...templ.Component) templ.Component {
 	colors := []string{"#364d79", "#415e83", "#3f6b82", "#496477"}
 	return element.New("div", element.Props{Style: semantic.Style{"height": fmt.Sprintf("%dpx", height), "box-sizing": "border-box", "padding": "24px", "background": colors[index%len(colors)], "color": "#fff", "display": "flex", "flex-direction": "column", "align-items": "center", "justify-content": "center", "gap": "10px", "text-align": "center", "font-size": "18px"}}, children...)

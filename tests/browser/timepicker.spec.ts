@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
-import { scrollDelay } from "../../internal/pickertime/native_gen.mjs";
+import { scrollDelay } from "../../internal/pickertime/model.mjs";
 import { build, expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
 import { type AuditHost, readAuditHost } from "./fixtures/audit-host";
 import { alignAuditViewport } from "./fixtures/component-audit";

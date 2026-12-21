@@ -115,8 +115,8 @@ func validate(p Props) (json.RawMessage, bool, error) {
 	return raw, present, nil
 }
 
-// Check capacity without starting the SSR encoder. rc-qrcode's makeSegments
-// selects one mode per nonempty string. Version 40 has the largest capacity.
+// Check capacity without starting the SSR encoder. The encoder selects
+// one mode per nonempty string. Version 40 has the largest capacity.
 func fitsCapacity(values []string, level ErrorLevel) bool {
 	remaining := 8 * map[ErrorLevel]int{L: 2956, M: 2334, Q: 1666, H: 1276}[level]
 	for _, value := range values {

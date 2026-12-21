@@ -1,0 +1,15 @@
+package layoutdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ layoutExample }</code></pre>
+		<h2>状态与断点</h2>
+		<p>Collapsed 使用 option.Value[bool]，受控参数优先于 DefaultCollapsed；Bind 绑定 bool 模型，不占用 Form 字段。断点固定为 XS 479.98、SM 575.98、MD 767.98、LG 991.98、XL 1199.98、XXL 1599.98、XXXL 1919.98px，与 Grid token 独立。先 OnBreakpoint，再按需 OnCollapse；清空断点不重置状态。</p>
+		<h2>SSR 与内容</h2>
+		<p>New 可直接识别 variadic Sider；不透明 Go/templ children 用 HasSider 显式声明 SSR 布局，挂载后登记最近 Layout。内容只渲染一次。Header/Footer/Content 不消费 Provider.Layout；自定义 PrefixCls 是最终类名。</p>
+		<h2>有限预备与主题</h2>
+		<p>隐藏但未来可显示的自定义 Go trigger 必须显式 PrepareTrigger；SSR 预声明一次内容、ID、模型与资源，CSS 和控件挂载等待显示。隐藏后再显示使用初值；Region 同身份恢复保留快照。真正按需生成新内容使用 HTTP Region。Layout 的组件 token 同时供 Sider 使用，默认部分依赖父 Layout 变量。启用 ZeroRuntime 时，在页面头部加入 layout.Styles()。</p>
+	}
+}

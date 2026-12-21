@@ -19,21 +19,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const UploadRefExample = `ref := upload.NewRef("attachments")
-captured := state.New("attachment-snapshot", []upload.File{})
-upload.New(upload.Props{Ref: ref, BeforeUpload: upload.BeforeRule{Decision: upload.Keep}},
-    button.New(button.Props{}, antgo.Text("选择文件")))
-// uid 来自当前实例的 OnChange；它只选择浏览器中仍存活的真实 File。
-file := ref.File(uid)
-button.New(button.Props{OnClick: event.Do[button.Click](
-    ref.OnBatchStart([]upload.BatchStartFile{{File: file, ParsedFile: &file}}),
-    ref.OnProgress(option.Some(40.0), file),
-    upload.Capture(ref.GetFileList(), captured),
-)}, antgo.Text("开始处理并捕获列表"))
-// OnSuccess(body, file) 与 OnError(err, body, file) 调用原生列表更新，不发送上传请求。
-// 完成真实默认上传后，才可传 ref.XHR(uid) 给 OnSuccess；元数据不能创建 XHR。
-// ref.ID() 是隐藏文件输入框；ref.RootID() 是实际 nativeElement 的根 ID。`
-
 func UploadRefScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	local := func(id, label string, actions ...event.Action) templ.Component {
 		return button.New(button.Props{ID: id, OnClick: event.Do[button.Click](actions...)}, antgo.Text(label))

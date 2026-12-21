@@ -1,0 +1,29 @@
+package dividerdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ dividerExample }</code></pre>
+		<h2>参数与语义</h2>
+		<div class="docs-table-scroll">
+			<table>
+				<thead><tr><th>参数</th><th>行为</th></tr></thead>
+				<tbody>
+					<tr><td>Orientation / Vertical / Type</td><td>horizontal、vertical；依次优先。Type 已弃用。</td></tr>
+					<tr><td>Title / HasTitle</td><td>Title 接受 content.Node，与 Go 或 templ children 二选一。HasTitle 可声明不透明标题是否存在，例如空 fragment 或隐藏的垂直 templ 子槽。</td></tr>
+					<tr><td>TitlePlacement</td><td>start、end、center；兼容 left、right 物理位置。</td></tr>
+					<tr><td>Variant / Dashed / Plain</td><td>solid、dashed、dotted；Plain 使用正文字体。</td></tr>
+					<tr><td>Size</td><td>small、medium（兼容 middle）、large。省略时继承 Provider。默认主题下，均未指定时水平线间距为 24px，带标题时为 16px。</td></tr>
+					<tr><td>Style / Styles / ClassNames / ResolveSemantic</td><td>root、rail、content；普通 Style 最后覆盖，函数读取合并 Props。</td></tr>
+					<tr><td>OrientationMargin / OrientationMarginNumber</td><td>前者接受数字字符串或 CSS 长度，后者接受数值长度，两者互斥。新代码可通过 Styles.content 设置标题边距。</td></tr>
+					<tr><td>PrefixCls / Class / RootClass</td><td>设置结构样式前缀与根元素的附加类。</td></tr>
+					<tr><td>Ref / ID / Key / Attrs</td><td>Ref.ID() 定位原生 div；自定义安全 HTML 属性，role 固定为 separator。</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<h2>主题与静态样式</h2>
+		<p>组件 token textPaddingInline 控制标题内边距，orientationMargin 控制靠边标题与轨道的比例，verticalMarginInline 控制垂直线两侧的间距。</p>
+		<p>Hashed 控制样式哈希类。开启 ZeroRuntime 时，通过 divider.Styles() 显式加载默认前缀的静态样式，主题变量和语义样式仍随 Provider 生效。</p>
+	}
+}

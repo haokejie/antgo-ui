@@ -1,0 +1,111 @@
+{
+  "Group": "布局",
+  "Order": 6,
+  "Subtitle": "间距",
+  "Slug": "space",
+  "Name": "Space",
+  "Package": "space",
+  "Upstream": "space",
+  "Description": "设置组件之间的间距。",
+  "When": "避免组件紧贴在一起，拉开统一的空间。适合行内元素的水平间距。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "base",
+      "Title": "基本用法",
+      "Description": "相邻组件水平间距。"
+    },
+    {
+      "Key": "vertical",
+      "Title": "垂直间距",
+      "Description": "相邻组件垂直间距。"
+    },
+    {
+      "Key": "size",
+      "Title": "间距大小",
+      "Description": "使用 Size 设置元素之间的间距，预设了 small、medium、large 三种尺寸，也可以自定义间距，若不设置 Size，则默认为 small。"
+    },
+    {
+      "Key": "align",
+      "Title": "对齐",
+      "Description": "设置对齐模式。"
+    },
+    {
+      "Key": "wrap",
+      "Title": "自动换行",
+      "Description": "自动换行。"
+    },
+    {
+      "Key": "separator",
+      "Title": "分隔符",
+      "Description": "相邻组件分隔符。"
+    },
+    {
+      "Key": "compact",
+      "Title": "紧凑布局组合",
+      "Description": "使用 space.Compact 让表单组件之间紧凑连接且合并边框。"
+    },
+    {
+      "Key": "compact-buttons",
+      "Title": "Button 紧凑布局",
+      "Description": "Button 组件紧凑排列的示例。"
+    },
+    {
+      "Key": "compact-button-vertical",
+      "Title": "垂直方向紧凑布局",
+      "Description": "垂直方向的紧凑布局，目前仅支持 Button 组合。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含 flex 布局、间隙设置、对齐方式、换行等间距容器的基础样式。"
+    },
+    {
+      "Name": "item",
+      "Description": "包裹的子组件，包含间距项的布局和样式，为每个子元素提供包装用于内联对齐。"
+    },
+    {
+      "Name": "separator",
+      "Description": "分隔符，包含分隔元素的样式。"
+    }
+  ],
+  "Fields": {
+    "Size": "子组件大小。",
+    "Orientation": "指定排列方向。",
+    "Vertical": "是否垂直，和 orientation 同时配置以 orientation 优先。",
+    "Direction": "指定排列方向。",
+    "Block": "将宽度调整为父元素宽度的选项。",
+    "Props.Size": "间距大小。",
+    "Props.Orientation": "间距方向。",
+    "Props.Direction": "间距方向。",
+    "Split": "设置分隔符, 请使用 separator 替换。",
+    "Separator": "设置分隔符。",
+    "Align": "对齐方式。",
+    "Wrap": "是否自动换行，仅在 horizontal 时有效。"
+  },
+  "Defaults": {
+    "CompactProps.Size": "medium",
+    "CompactProps.Orientation": "horizontal",
+    "CompactProps.Vertical": "false",
+    "CompactProps.Direction": "horizontal",
+    "CompactProps.Block": "false",
+    "Props.Size": "small",
+    "Props.Orientation": "horizontal",
+    "Props.Vertical": "false",
+    "Props.Direction": "horizontal",
+    "Props.Wrap": "false"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "相邻按钮为什么有间隙？",
+      "Answer": "普通 Space 会在子项之间留白。需要相邻控件共用边缘时，请使用紧凑组合示例中的 Compact。"
+    }
+  ]
+}

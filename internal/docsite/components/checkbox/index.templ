@@ -1,0 +1,18 @@
+package checkboxdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre>
+			<code>
+				{ `checkbox.Group(checkbox.GroupProps[string]{
+    Options: []checkbox.GroupOption[string]{{Value: "go"}, {Value: "ts"}},
+    DefaultValue: option.Some([]string{"go"}),
+})` }
+			</code>
+		</pre>
+		<p>OnFocus、OnBlur、OnKeyDown 绑定真实输入。checkbox.NewRef 提供 Focus、Blur 以及输入框、图标容器和标签的 ID。</p>
+		<p>GroupProps[T] 的 T 为同类型字符串、布尔或数值。Value、DefaultValue、Bind 互斥；命名 Form.Item 独占值。GroupChange[T].Values 为按当前注册顺序排列的选择，ChoiceChange[T] 提供单项事件。Options 非空时优先，否则通过 Choice 或字符串 Checkbox 子项组合 Go 内容。未注册值保留在非受控内部值中，事件仅输出当前注册项；显式空数组清空。</p>
+	}
+}

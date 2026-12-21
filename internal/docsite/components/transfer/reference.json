@@ -1,0 +1,164 @@
+{
+  "Group": "数据录入",
+  "Order": 16,
+  "Subtitle": "穿梭框",
+  "Slug": "transfer",
+  "Name": "Transfer",
+  "Package": "transfer",
+  "Upstream": "transfer",
+  "Description": "双栏穿梭选择框。",
+  "When": "需要在多个可选项中进行多选时。比起 Select 和 TreeSelect，穿梭框占据更大的空间，可以展示可选项的更多信息。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本用法",
+      "Description": "最基本的用法，展示了 DataSource、TargetKeys、每行的渲染函数 Render 以及回调函数 OnChange OnSelectChange OnScroll 的用法。"
+    },
+    {
+      "Key": "oneWay",
+      "Title": "单向样式",
+      "Description": "通过 OneWay 将 Transfer 转为单向样式。"
+    },
+    {
+      "Key": "search",
+      "Title": "带搜索框",
+      "Description": "带搜索框的穿梭框，可以自定义搜索函数。"
+    },
+    {
+      "Key": "advanced",
+      "Title": "高级用法",
+      "Description": "穿梭框高级用法，可配置操作文案，可定制宽高，可对底部进行自定义渲染。"
+    },
+    {
+      "Key": "custom-item",
+      "Title": "自定义渲染行数据",
+      "Description": "自定义渲染每一个 Transfer Item，可用于渲染复杂数据。"
+    },
+    {
+      "Key": "actions",
+      "Title": "自定义操作按钮",
+      "Description": "使用 Actions 属性可以自定义操作按钮。"
+    },
+    {
+      "Key": "large-data",
+      "Title": "分页",
+      "Description": "先展示 200 条数据，打开 2,000 Items 开关加载完整数据。可在左右两栏搜索、翻页和移动条目。"
+    },
+    {
+      "Key": "table-transfer",
+      "Title": "表格穿梭框",
+      "Description": "使用 Table 组件作为自定义渲染列表。"
+    },
+    {
+      "Key": "tree-transfer",
+      "Title": "树穿梭框",
+      "Description": "使用 Tree 组件作为自定义渲染列表。"
+    },
+    {
+      "Key": "status",
+      "Title": "自定义状态",
+      "Description": "使用 Status 为 Transfer 添加状态，可选 error 或者 warning。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置flex布局、穿梭框容器的基础样式和布局控制。"
+    },
+    {
+      "Name": "section",
+      "Description": "区域元素，设置flex布局、宽度、高度、最小高度、边框、圆角等单侧穿梭框的容器样式。"
+    },
+    {
+      "Name": "header",
+      "Description": "头部元素，设置flex布局、对齐方式、高度、内边距、颜色、背景色、下边框、圆角等头部区域的样式。"
+    },
+    {
+      "Name": "title",
+      "Description": "标题元素，设置文本省略、flex占比、文本对齐、自动左边距等标题文字的布局和样式。"
+    },
+    {
+      "Name": "body",
+      "Description": "内容元素，设置列表主体区域的容器样式和布局控制。"
+    },
+    {
+      "Name": "list",
+      "Description": "列表元素，设置列表内容的样式、布局和滚动控制。"
+    },
+    {
+      "Name": "item",
+      "Description": "列表项元素，设置相对定位、内边距、边框、悬停态、选中态、禁用态等列表项的交互样式。"
+    },
+    {
+      "Name": "itemIcon",
+      "Description": "列表项图标元素，设置复选框等图标的样式和交互状态。"
+    },
+    {
+      "Name": "itemContent",
+      "Description": "列表项内容元素，设置文本省略、内边距等列表项文本内容的展示样式。"
+    },
+    {
+      "Name": "footer",
+      "Description": "页脚元素，设置底部操作区域的样式和布局。"
+    },
+    {
+      "Name": "actions",
+      "Description": "操作元素，设置穿梭按钮组的样式、布局和交互状态。"
+    }
+  ],
+  "Fields": {
+    "TargetKeys": "显示在右侧框数据的 key 集合。",
+    "Disabled": "是否禁用。",
+    "DataSource": "数据源，其中的数据将会被渲染到左边一栏中，targetKeys 中指定的除外。",
+    "FilteredItems": "过滤后的数据。",
+    "Titles": "标题集合，顺序从左至右。",
+    "Direction": "渲染列表的方向。",
+    "OneWay": "展示为单向样式。",
+    "SelectedKeys": "设置哪些项应该被选中。",
+    "Status": "设置校验状态。",
+    "ShowSearch": "是否显示搜索框，或可对两侧搜索框进行配置。",
+    "FilterOption": "根据关键词、数据项和所在栏判断是否显示该项。",
+    "ShowSelectAll": "是否展示全选勾选框。",
+    "Pagination": "使用分页样式，自定义渲染列表下无效。",
+    "Operations": "操作文案集合，顺序从上至下。使用 actions 代替。",
+    "SelectAllLabels": "自定义顶部多选框标题的集合。",
+    "Footer": "底部渲染函数。",
+    "SelectionsIcon": "自定义下拉菜单图标。",
+    "Locale": "各种语言。",
+    "ListStyle": "两个穿梭框的自定义样式，使用 styles.section 代替。",
+    "OperationStyle": "操作栏的自定义样式，使用 styles.actions 代替。",
+    "OnChange": "选项在两栏之间转移时的回调函数。",
+    "OnSelectChange": "选中项发生改变时的回调函数。",
+    "OnSearch": "搜索框内容时改变时的回调函数。",
+    "OnScroll": "选项列表滚动时的回调函数。"
+  },
+  "Defaults": {
+    "Item.Disabled": "false",
+    "OperationProps.Disabled": "false",
+    "Props.Disabled": "false",
+    "Props.ShowSearch": "false",
+    "Props.ShowSelectAll": "true",
+    "Props.Pagination": "false"
+  },
+  "Tokens": {
+    "headerHeight": "顶部高度",
+    "itemHeight": "列表项高度",
+    "itemPaddingBlock": "列表项纵向内边距",
+    "listHeight": "列表高度",
+    "listWidth": "列表宽度",
+    "listWidthLG": "大号列表宽度",
+    "transferHeaderVerticalPadding": "穿梭框头部垂直内边距"
+  },
+  "FAQ": [
+    {
+      "Question": "已选条目和目标条目有什么区别？",
+      "Answer": "已选条目表示两栏中当前勾选的行，目标条目表示已移到右栏的行。提交结果时通常读取目标条目的键。"
+    }
+  ]
+}

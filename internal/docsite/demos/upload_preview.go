@@ -26,19 +26,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const UploadPreviewExample = `upload.New(upload.Props{
-    ID: "attachments", Action: "/upload", Name: option.Some("attachment"),
-    ListType: upload.Picture,
-    PreviewFile: &upload.PreviewFileSource{
-        URL: "/preview-file", Headers: map[string]string{"X-Preview-App": "attachments"},
-    },
-    IsImageURL: expr.Call("includes", expr.Get(expr.Value(), expr.Literal("name")), expr.Literal("as-image")),
-}, button.New(button.Props{}, antgo.Text("选择文件")))
-// /preview-file 是普通 net/http multipart handler：file 是真实 originFileObj，
-// metadata 是 JSON {file: ComputedValue}，可解码为 struct{File upload.File}。
-// 读取文件后响应 JSON 字符串，例如 json.NewEncoder(w).Encode("/previews/file.svg")。
-// PreviewFile 更新缩略图，不额外发出 OnChange；原生 effect 可能为新文件记录再次请求。`
-
 func UploadPreviewScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	var previewRevision atomic.Uint64
 	assets := map[string]string{

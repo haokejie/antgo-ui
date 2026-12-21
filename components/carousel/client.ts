@@ -53,7 +53,7 @@ import {
   swipeEnd,
   swipeMove,
   swipeStart,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { pagingControls } from "./paging";
 import { reveal, staticLayout } from "./static";
 

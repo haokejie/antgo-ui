@@ -5,7 +5,7 @@ import type {
 } from "../../internal/browser/generated/protocol";
 import { prepareSemanticStyle, quote } from "../../internal/browser/shared/semantic-styles";
 import { cssValue } from "../../internal/browser/theme/css";
-import { type Gap, type Props, panelIcon, resolve } from "./native_gen.mjs";
+import { type Gap, type Props, panelIcon, resolve } from "./model.mjs";
 export const parts = [
   "root",
   "cover",

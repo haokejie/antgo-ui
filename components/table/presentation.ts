@@ -7,7 +7,7 @@ import type {
 } from "../../internal/browser/generated/protocol";
 import { parseTableNativeProps } from "../../internal/browser/generated/protocol";
 import { validateDOMEvents } from "../../internal/browser/shared/dom-events";
-import type { CellSemantics, Column, NativeAttributes, Row, Spec } from "./native_gen.mjs";
+import type { CellSemantics, Column, NativeAttributes, Row, Spec } from "./model.mjs";
 
 export function nativeStyle(
   value: SemanticStyle | undefined,

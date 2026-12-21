@@ -13,9 +13,9 @@ import {
   nativeGutter,
   nativeItemStyle,
   nativePositions,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
-export { diffKeys, parseKeys } from "./native_gen.mjs";
+export { diffKeys, parseKeys } from "./model.mjs";
 export type Item = { key: ComputedValue; data: ComputedValue; render: boolean };
 export type Options = {
   items: Item[];

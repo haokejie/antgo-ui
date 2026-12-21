@@ -1,5 +1,5 @@
 // Ant Design 6.7.4 ColorPresets.isBright and cssinjs unit; portable FastColor adapter.
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from '../primitives/color';
 export const isBright = (value: AggregationColor, bgColorToken: string) => {
   const { r, g, b, a } = value.toRgb();
   const hsv = new FastColor(value.toRgbString()).onBackground(bgColorToken).toHsv();

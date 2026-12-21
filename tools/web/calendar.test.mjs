@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { build } from "esbuild";
-import * as math from "../../components/calendar/native_gen.mjs";
+import * as math from "../../components/calendar/model.mjs";
 
 const require = createRequire(import.meta.url);
 const React = require("react");
@@ -281,7 +281,7 @@ test("cell projections preserve local/offset identity and explicit now domain", 
 });
 test("Goja runs the exact bundled panel and event functions", async () => {
   const result = await build({
-    entryPoints: [new URL("../../components/calendar/native_gen.mjs", import.meta.url).pathname],
+    entryPoints: [new URL("../../components/calendar/model.mjs", import.meta.url).pathname],
     bundle: true,
     format: "iife",
     globalName: "CalendarMath",

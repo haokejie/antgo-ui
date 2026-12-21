@@ -1,0 +1,223 @@
+{
+  "Group": "通用",
+  "Order": 1,
+  "Subtitle": "按钮",
+  "Slug": "button",
+  "Name": "Button",
+  "Package": "button",
+  "Upstream": "button",
+  "Description": "按钮用于开始一个即时操作。",
+  "When": "需要用户主动执行操作时使用按钮。一个操作区域通常只放一个主按钮，其他操作可使用默认、虚线、文本或链接按钮。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "语法糖",
+      "Description": "通过 Type 设置主按钮、默认按钮、虚线按钮、文本按钮和链接按钮。同一操作区域建议只放一个主按钮。"
+    },
+    {
+      "Key": "color-variant",
+      "Title": "颜色与变体",
+      "Description": "组合使用 Color 和 Variant，让同一种颜色呈现六种不同的按钮外观。"
+    },
+    {
+      "Key": "icon",
+      "Title": "按钮图标",
+      "Description": "通过 Icon 添加图标。只有图标时，可以用 Tooltip 提示按钮的用途。"
+    },
+    {
+      "Key": "icon-placement",
+      "Title": "按钮图标位置",
+      "Description": "将 IconPlacement 设为 start 或 end，调整图标在文字前后的位置。"
+    },
+    {
+      "Key": "size",
+      "Title": "按钮尺寸",
+      "Description": "按钮有大、中、小三种尺寸。未设置 Size 时，默认使用 medium。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "不可用状态",
+      "Description": "设置 Disabled 后，按钮会呈现禁用样式，无法点击或跳转。"
+    },
+    {
+      "Key": "loading",
+      "Title": "加载中状态",
+      "Description": "点击第二行的按钮，查看 3 秒的加载效果。最后两个按钮共用加载状态，分别使用默认和自定义图标。"
+    },
+    {
+      "Key": "multiple",
+      "Title": "多个按钮组合",
+      "Description": "突出一个主操作，将次要操作放在旁边。操作较多时，可将更多选项收进下拉菜单。"
+    },
+    {
+      "Key": "ghost",
+      "Title": "幽灵按钮",
+      "Description": "Ghost 让按钮背景透明，适合放在有颜色的背景上。"
+    },
+    {
+      "Key": "danger",
+      "Title": "危险按钮",
+      "Description": "使用 Danger 标记删除等有风险的操作，可搭配不同的按钮类型。"
+    },
+    {
+      "Key": "block",
+      "Title": "Block 按钮",
+      "Description": "设置 Block 后，按钮宽度会随父容器伸展。"
+    },
+    {
+      "Key": "linear-gradient",
+      "Title": "渐变按钮",
+      "Description": "通过 ConfigProvider 自定义主按钮的渐变背景。悬停时恢复主题色。"
+    },
+    {
+      "Key": "wave",
+      "Title": "自定义按钮波纹",
+      "Description": "点击按钮，对比关闭波纹、默认波纹、内扩散、摇摆和彩色波纹。"
+    },
+    {
+      "Key": "chinese-space",
+      "Title": "移除两个汉字之间的空格",
+      "Description": "按钮默认在两个汉字之间添加间距。将 AutoInsertSpace 设为 false 可以关闭。"
+    },
+    {
+      "Key": "custom-disabled-bg",
+      "Title": "自定义禁用样式背景",
+      "Description": "用 defaultBgDisabled 和 dashedBgDisabled 分别设置默认按钮和虚线按钮的禁用背景色。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 设置各部位的样式，也可以用 ResolveSemantic 按按钮属性返回样式。"
+    }
+  ],
+  "Defaults": {
+    "Props.Type": "default",
+    "Props.Color": "default",
+    "Props.Variant": "outlined",
+    "Props.Shape": "default",
+    "Props.IconPlacement": "start",
+    "Props.Loading": "Active = false",
+    "Props.Disabled": "false",
+    "Props.Danger": "false",
+    "Props.Ghost": "false",
+    "Props.Block": "false",
+    "Props.HTMLType": "button",
+    "Props.AutoInsertSpace": "true",
+    "Props.HasContent": "自动判断",
+    "Props.ID": "自动生成",
+    "Props.PrefixCls": "ant-btn",
+    "LoadingConfig.Active": "false",
+    "LoadingConfig.Delay": "0",
+    "LoadingConfig.Icon": "默认加载图标"
+  },
+  "First": [
+    "Type",
+    "Color",
+    "Variant",
+    "Size",
+    "Shape",
+    "Icon",
+    "IconPlacement",
+    "Loading",
+    "LoadingWhen",
+    "Disabled",
+    "DisabledWhen",
+    "OnClick",
+    "Danger",
+    "Ghost",
+    "Block",
+    "HTMLType",
+    "Href",
+    "Target",
+    "AutoInsertSpace",
+    "HasContent"
+  ],
+  "Anchors": {
+    "LoadingConfig": "button-loading-config",
+    "Semantic": "button-semantic",
+    "Click": "button-click"
+  },
+  "Tokens": {
+    "blueShadowColor": "blue 预设色按钮的阴影",
+    "borderColorDisabled": "禁用状态的边框颜色",
+    "contentFontSize": "中号按钮的字号",
+    "contentFontSizeLG": "大号按钮的字号",
+    "contentFontSizeSM": "小号按钮的字号",
+    "contentLineHeight": "中号按钮的文字行高",
+    "contentLineHeightLG": "大号按钮的文字行高",
+    "contentLineHeightSM": "小号按钮的文字行高",
+    "cyanShadowColor": "cyan 预设色按钮的阴影",
+    "dangerColor": "危险按钮文字颜色",
+    "dangerShadow": "危险按钮阴影",
+    "dashedBgDisabled": "虚线按钮禁用时的背景色",
+    "defaultActiveBg": "默认按钮按下时的背景色",
+    "defaultActiveBorderColor": "默认按钮按下时的边框颜色",
+    "defaultActiveColor": "默认按钮按下时的文字颜色",
+    "defaultBg": "默认按钮背景色",
+    "defaultBgDisabled": "默认按钮禁用时的背景色",
+    "defaultBorderColor": "默认按钮边框颜色",
+    "defaultBorderColorDisabled": "默认按钮禁用时的边框颜色",
+    "defaultColor": "默认按钮文字颜色",
+    "defaultGhostBorderColor": "默认幽灵按钮边框颜色",
+    "defaultGhostColor": "默认幽灵按钮文字颜色",
+    "defaultHoverBg": "默认按钮悬停背景色",
+    "defaultHoverBorderColor": "默认按钮悬停边框颜色",
+    "defaultHoverColor": "默认按钮悬停文字颜色",
+    "defaultShadow": "默认按钮阴影",
+    "fontWeight": "按钮文字的字重",
+    "geekblueShadowColor": "geekblue 预设色按钮的阴影",
+    "ghostBg": "幽灵按钮背景色",
+    "goldShadowColor": "gold 预设色按钮的阴影",
+    "greenShadowColor": "green 预设色按钮的阴影",
+    "groupBorderColor": "按钮组的分隔线颜色",
+    "iconGap": "图标与文字之间的间距",
+    "limeShadowColor": "lime 预设色按钮的阴影",
+    "linkHoverBg": "链接按钮悬停背景色",
+    "magentaShadowColor": "magenta 预设色按钮的阴影",
+    "onlyIconSize": "中号纯图标按钮的图标大小",
+    "onlyIconSizeLG": "大号纯图标按钮的图标大小",
+    "onlyIconSizeSM": "小号纯图标按钮的图标大小",
+    "orangeShadowColor": "orange 预设色按钮的阴影",
+    "paddingBlock": "中号按钮的垂直内边距",
+    "paddingBlockLG": "大号按钮的垂直内边距",
+    "paddingBlockSM": "小号按钮的垂直内边距",
+    "paddingInline": "中号按钮的水平内边距",
+    "paddingInlineLG": "大号按钮的水平内边距",
+    "paddingInlineSM": "小号按钮的水平内边距",
+    "pinkShadowColor": "pink 预设色按钮的阴影",
+    "primaryColor": "主按钮文字颜色",
+    "primaryShadow": "主按钮阴影",
+    "purpleShadowColor": "purple 预设色按钮的阴影",
+    "redShadowColor": "red 预设色按钮的阴影",
+    "solidTextColor": "实心按钮文字颜色",
+    "textHoverBg": "文本按钮悬停背景色",
+    "textTextActiveColor": "文本按钮按下时的文字颜色",
+    "textTextColor": "文本按钮文字颜色",
+    "textTextHoverColor": "文本按钮悬停文字颜色",
+    "volcanoShadowColor": "volcano 预设色按钮的阴影",
+    "yellowShadowColor": "yellow 预设色按钮的阴影"
+  },
+  "FAQ": [
+    {
+      "Question": "Type 和 Color、Variant 一起使用时，哪个优先？",
+      "Answer": "同时指定 Color 和 Variant 时，按钮优先使用这组配置。只指定 Color 时不会单独改变按钮外观。若想让按钮显示为紫色填充样式，同时设置 Color: \"purple\" 和 Variant: button.Filled。"
+    },
+    {
+      "Question": "为什么设置了 Disabled 为 false，按钮仍然不可用？",
+      "Answer": "option.Some(false) 可以覆盖 Provider 的禁用设置。如果 DisabledWhen 的条件仍成立，或表单正在提交，按钮仍可能禁用。加载图标显示期间也会阻止重复点击。"
+    },
+    {
+      "Question": "怎样去掉两个汉字之间的空格？",
+      "Answer": "单个按钮设置 AutoInsertSpace: option.Some(false)。批量设置时，在 Provider 的 config.ButtonConfig 中指定 AutoInsertSpace。"
+    },
+    {
+      "Question": "为什么配置了链接却无法跳转？",
+      "Answer": "禁用链接会移除 href 并退出 Tab 顺序。检查 Disabled 和 DisabledWhen，并确认 Href 使用受支持的地址格式。"
+    },
+    {
+      "Question": "启用 ZeroRuntime 后怎样加载按钮样式？",
+      "Answer": "在同一作用域内调用 button.Styles() 预载结构样式。使用自定义组件前缀时，传入匹配的前缀。"
+    }
+  ]
+}

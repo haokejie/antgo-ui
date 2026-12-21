@@ -1,12 +1,10 @@
-import { QrCode, QrSegment } from "@rc-component/qrcode/es/libs/qrcodegen";
-import {
-  ERROR_LEVEL_MAP,
-  excavateModules,
-  generatePath,
-  getImageSettings,
-  getMarginSize,
-} from "@rc-component/qrcode/es/utils";
-import type { QRCodePlan, QRCodePlanInput } from "../../internal/browser/generated/protocol";
+import type {
+  QRCodeExcavation,
+  QRCodeImage,
+  QRCodePlan,
+  QRCodePlanInput,
+} from "../../internal/browser/generated/protocol";
+import { encode } from "./encode";
 
 export function segments(input: QRCodePlanInput) {
   const values = Array.isArray(input.value) ? input.value : [input.value];
@@ -15,49 +13,62 @@ export function segments(input: QRCodePlanInput) {
   return values as string[];
 }
 
-// The fixed rc-qrcode encoder and geometry run in both the browser and trusted SSR bundle.
+function iconGeometry(input: QRCodePlanInput, side: number, margin: number): QRCodeImage {
+  const scale = (side + 2 * margin) / input.size;
+  const standard = Math.floor(input.size * 0.1);
+  const w = (input.iconWidth || standard) * scale,
+    h = (input.iconHeight || standard) * scale;
+  const x = (side - w) / 2,
+    y = (side - h) / 2;
+  const left = Math.floor(x),
+    top = Math.floor(y);
+  return {
+    x,
+    y,
+    w,
+    h,
+    opacity: 1,
+    crossOrigin: "anonymous",
+    excavation: { x: left, y: top, w: Math.ceil(w + x - left), h: Math.ceil(h + y - top) },
+  };
+}
+
+// Emit horizontal runs without mutating the matrix. A failed image load must
+// still be able to draw all modules, including those behind the icon.
+function pathFor(cells: boolean[][], margin: number, hole?: QRCodeExcavation) {
+  const parts: string[] = [];
+  cells.forEach((row, y) => {
+    const cut = hole && y >= hole.y && y < hole.y + hole.h;
+    let start = -1;
+    for (let x = 0; x <= row.length; x++) {
+      if (row[x] && !(cut && x >= hole.x && x < hole.x + hole.w)) {
+        if (start < 0) start = x;
+      } else if (start >= 0) {
+        const left = start + margin,
+          top = y + margin;
+        const move = x === row.length ? `M${left},${top} ` : `M${left} ${top}`;
+        parts.push(`${move}h${x - start}v1H${left}z`);
+        start = -1;
+      }
+    }
+  });
+  return parts.join("");
+}
+
 export function plan(input: QRCodePlanInput): QRCodePlan {
-  const level = ERROR_LEVEL_MAP[input.level as keyof typeof ERROR_LEVEL_MAP];
-  if (!level) throw Error("qrcode: invalid error level");
-  const parts = segments(input).flatMap((value) => QrSegment.makeSegments(value));
-  const code = QrCode.encodeSegments(parts, level, 1, undefined, undefined, input.boostLevel);
-  const cells = code.getModules(),
-    margin = getMarginSize(false, input.marginSize);
-  const image = getImageSettings(
-    cells,
-    input.size,
-    margin,
-    input.icon
-      ? {
-          src: "",
-          width: input.iconWidth,
-          height: input.iconHeight,
-          excavate: true,
-          crossOrigin: "anonymous",
-        }
-      : undefined,
-  );
-  const path = generatePath(cells, margin);
+  const cells = encode(segments(input), input.level, input.boostLevel);
+  const margin = Math.max(0, Math.floor(input.marginSize ?? 0));
+  const path = pathFor(cells, margin);
   const result: QRCodePlan = {
     cells,
     margin,
-    numCells: cells.length + margin * 2,
+    numCells: cells.length + 2 * margin,
     path,
     svgPath: path,
   };
-  if (image) {
-    result.image = {
-      x: image.x,
-      y: image.y,
-      w: image.w,
-      h: image.h,
-      opacity: image.opacity,
-      crossOrigin: "anonymous",
-    };
-    if (image.excavation) {
-      result.image.excavation = image.excavation;
-      result.svgPath = generatePath(excavateModules(cells, image.excavation), margin);
-    }
+  if (input.icon) {
+    result.image = iconGeometry(input, cells.length, margin);
+    result.svgPath = pathFor(cells, margin, result.image.excavation);
   }
   return result;
 }

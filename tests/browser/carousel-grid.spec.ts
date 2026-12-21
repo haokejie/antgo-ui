@@ -4,7 +4,7 @@ import { openComponent } from "./component-interaction";
 test("Slick groups rows, displays custom arrows, loads each row and navigates a partially filled last slide", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/carousel?example=grid");
+  const health = await openComponent(page, "/components/carousel?fixtures=1&example=carousel-grid");
   const grid = page.locator("#carousel-normal-grid"),
     current = grid.locator(".slick-current:not(.slick-cloned)"),
     previous = grid.locator(".slick-prev"),
@@ -47,7 +47,7 @@ test("Slick groups rows, displays custom arrows, loads each row and navigates a 
 test("Unslick removes the track, clones, dots and arrows, then restores the input, index and responsive controls", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/carousel?example=grid");
+  const health = await openComponent(page, "/components/carousel?fixtures=1&example=carousel-grid");
   const main = page.locator("#carousel-normal-grid"),
     input = page.locator("#carousel-grid-draft"),
     other = page.locator("#carousel-normal-responsive"),
@@ -97,7 +97,7 @@ test("A narrow initial viewport starts with the plain original children, then at
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 840 });
-  const health = await openComponent(page, "/components/carousel?example=grid");
+  const health = await openComponent(page, "/components/carousel?fixtures=1&example=carousel-grid");
   const root = page.locator("#carousel-normal-responsive");
   await expect(root.locator(".regular.slider > div")).toHaveCount(7);
   await page.setViewportSize({ width: 820, height: 950 });

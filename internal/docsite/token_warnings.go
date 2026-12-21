@@ -58,15 +58,3 @@ func tokenWarningDemo(mux *http.ServeMux) (*antgo.App, *antgo.App, func(bool, st
 		return demos.TokenWarnings(p.Binding(), initial, view)
 	}, nil
 }
-
-const tokenWarningExample = `app, err := antgo.New(antgo.Options{Development: true,
-    WarningHandler: func(message antgo.Warning) { log.Print(message.Message) },
-})
-// Theme token warnings do not use Warning.Strict aggregation.
-config.Provider(config.Props{Warning: &config.WarningConfig{Strict: option.Some(false)},
-    Theme: &theme.Config{Components: map[string]theme.Component{
-        "Layout": {Token: theme.Token{"colorBgBody": "#edf2fa"}},
-        "Skeleton": {Token: theme.Token{"color": "#ccd9ea"}},
-    }},
-}, layout.New(layout.Props{}), skeleton.New(skeleton.Props{}))
-`

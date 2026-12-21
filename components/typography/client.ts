@@ -42,7 +42,7 @@ import {
   type State,
   values,
 } from "./logic";
-import { createNativeCopy, isEleEllipsis } from "./native_gen.mjs";
+import { createNativeCopy, isEleEllipsis } from "./model.mjs";
 
 function read(source: HTMLElement) {
   const c = parseTypographyConfig(JSON.parse(source.dataset.antgoProps ?? ""));

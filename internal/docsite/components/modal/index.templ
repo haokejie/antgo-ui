@@ -1,0 +1,18 @@
+package modaldemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ ModalExample }</code></pre>
+		<p>Open 与 Bind 互斥。OK、Cancel、关闭按钮、遮罩和 Escape 发送回调；调用方在本地动作或服务端校验通过后显式修改打开模型。Title、Body、Footer、OkText、CancelText 与 CloseIcon 接受 content.Node，普通 Go 和 templ 共用同一入口。</p>
+		<p>默认页脚使用真实 Button。Footer 为 content.Null() 时隐藏页脚；FooterRender 可采用一次 Origin，或调用 OkBtn / CancelBtn 组合自定义按钮。确定按钮先执行 OnOk，再执行 OkButtonProps.OnClick；取消按钮先执行 OnCancel，再执行用户 Button 回调。ConfirmLoading 控制确定按钮 loading，并阻止内建 Cancel。</p>
+		<p>Width 默认 520，支持数字、CSS 字符串与七个断点的宽度 map。Centered 控制垂直居中，Loading 显示 Skeleton，ForceRender 预挂载内容，DestroyOnHidden 在关闭动画结束后卸载。GetContainer 支持 selector、container.Ref 或 false；焦点与页面滚动由真实 portal 生命周期管理。</p>
+		<p>ClassNames / Styles / ResolveSemantic 支持 root、header、body、footer、container、title、wrapper、mask、close。普通 Style 对应 dialog panel；RootStyle 对应外层根。Provider.Modal 支持语义、居中、遮罩、关闭按钮与焦点配置。主题提供 Modal 组件 token，样式随主题作用域加载。</p>
+		<h2>实例与静态方法</h2>
+		<pre><code>{ ModalMethodExample }</code></pre>
+		<p>NewHolder / Ref 提供 Info、Success、Error、Warning、Confirm、OpenSource、Update 和 Destroy。静态方法使用应用根配置；显式 Holder 继承声明位置的 Provider，实例随 Holder 所在区域销毁。五类方法默认宽度 416；Confirm 显示取消和确定按钮，其余类型默认只有确定按钮。OkCancel、AutoFocusButton、Icon 和普通 Modal Props 可继续配置。</p>
+		<p>OnOk / OnCancel 的本地动作同步执行；HTTP Binding 等待真实端点完成，成功后关闭，失败时清除按钮 loading 并保留弹窗。AfterClose 在关闭动画结束后发送。Go 方法返回可组合的 event.Command，不提供 JavaScript Promise。</p>
+		<p>真实 Go 内容可通过 Holder.Sources / OpenSource 声明；动态内容使用带 Version 的 MethodRenderer。稳定 ID / Key 恢复模型与草稿。局部 Holder 的直接方法不能在未知 Holder 配置的 HTTP 上下文中重新生成内容，应使用显式来源或 Renderer。App 上下文、完整 Provider ButtonProps 和自定义主题断点仍见兼容性清单。</p>
+	}
+}

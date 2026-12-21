@@ -1,0 +1,16 @@
+package carouseldemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ CarouselExample }</code></pre>
+		<p>OnLazyLoad 和 OnLazyLoadError 分别通知按需加载及失败的索引。OnSwipeEnd 在滑动手势结束时触发。</p>
+		<h2>主要 API</h2>
+		<p>Slides 使用明确的子根声明；Class 和 Style 作用于内部 slick-slider，RootClass 和 ID 作用于外层。InitialSlide 指定初页，Ref.Next、Prev、GoTo、AutoPlay 操作当前实例，BeforeChange 与 AfterChange 可更新业务状态。</p>
+		<p>支持横向、纵向、RTL、scrollx/fade、有限或无限切换、四侧指示点、真实拖动/触摸和自动播放。Provider.Carousel 只提供 Class/Style；主题使用独立 Carousel token。</p>
+		<p>Rows 和 SlidesPerRow 按行列分组，序号以分组为单位。Breakpoint.Unslick 在匹配的窗口宽度下停用轮播并直接显示内容。</p>
+		<p>CustomPaging 接收从零开始的索引。指示器需要把属性转交给实际可点击的元素。AppendDots 设置列表外层，所有指示器须在同一父节点下各渲染一次。</p>
+		<p>无限轮播中的原片与前后副本是独立 Go 实例。自动 ID 各自生成；需要显式 ID 时通过 ContentFor 按角色和逻辑序号派生。PrevArrow、NextArrow 接受内容或转发按钮属性的元素渲染器。</p>
+	}
+}

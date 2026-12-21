@@ -1,0 +1,33 @@
+package carddemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ cardExample }</code></pre>
+		<p>New、Grid、Meta 返回 templ.Component；Ref.ID 指实际 div。Grid 与 Meta 的 Go Ref 对应 nativeElement。templ children 用 card.Child 声明不透明内容、card.Value 声明标量、card.Fragment 展开逻辑项；New / Grid / Meta 可直接声明。所有业务内容只执行一次，loading 时正文内容不执行。</p>
+		<h2>内容和状态</h2>
+		<p>Title、Extra、Cover、Meta 三槽使用逻辑 Renderable：0、true 和空 View 保留包装，null、false 与空文本省略。正文按逻辑项计数，0、空文本和不透明空组件保留正文；bool、null 与空 Fragment 不生成正文。Actions 按切片长度均分，空内容也占一项。Grid 默认 hoverable=true。</p>
+		<h2>尺寸、变体与语义</h2>
+		<p>尺寸支持 medium / small，省略时继承 ComponentSize。variant 支持 outlined / borderless；显式 variant 优先，Bordered=false 其次，再取 Provider.Card。Card 有 root / header / body / extra / title / actions / cover；Meta 有 root / section / avatar / title / description。普通 Style 最后覆盖 root，HeadStyle / BodyStyle 低于对应语义样式。</p>
+		<h2>主题与接入边界</h2>
+		<p>Card 主题提供 13 个 token，支持局部继承、暗色、紧凑及动态更新；Grid / Meta 本身不安装 Card 结构样式，作为卡片后代时沿祖先规则呈现。</p>
+		<h2>标签页</h2>
+		<pre id="card-tabs-example"><code>{ cardTabsExample }</code></pre>
+		<div class="docs-table-scroll">
+			<table id="card-tabs-api" aria-label="Card 标签页参数">
+				<thead><tr><th>参数</th><th>行为</th></tr></thead>
+				<tbody>
+					<tr><td>TabList</td><td>[]card.TabItem；nil 不渲染，非 nil 空切片保留导航头。Label 显式值优先于旧 Tab，Body 为标签面板内容。</td></tr>
+					<tr><td>ActiveTabKey / DefaultActiveTabKey</td><td>显式受控值优先；未指定时保留 TabProps.ActiveKey，默认值回落 TabProps.DefaultActiveKey。</td></tr>
+					<tr><td>TabBarExtraContent</td><td>content.Node 或 tabs.Extra 左右插槽，未指定也清除 TabProps 同字段。</td></tr>
+					<tr><td>TabItem.BodySource</td><td>复用 Tabs 的按需面板。首次激活时加载，不能与静态面板内容同时指定。</td></tr>
+					<tr><td>TabProps</td><td>复用 tabs.Props；Card 最后覆盖 Items / Class 与额外内容。切换时依次调用 TabProps.OnChange 和 Card.OnTabChange，两者都收到实际 key。OnTabClick 等继续透传。</td></tr>
+					<tr><td>OnTabChange</td><td>event.Binding[card.TabChange]，收到实际 key。模型可用 TabProps.BindActiveKey 连接。</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p>内部使用唯一公开 Tabs，默认尺寸为 large，Card small 时为 small；TabProps.Size 优先。未指定内层 ID / Ref 时由 Card ID 加 -tabs，Region 同身份保留选择和草稿；loading 仅替换卡片正文，导航继续挂载。Go 面板内容沿 Tabs 有限预备与真实 HTTP Region 契约。</p>
+		<p>六项 Tabs API 和旧 Tab 入口已接入。TabItem.BodySource 在面板首次激活时加载。保留面板时复用已加载内容，销毁后重开会重新请求。<a href="/conformance">查看兼容进度</a>。</p>
+	}
+}

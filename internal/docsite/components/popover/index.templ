@@ -1,0 +1,16 @@
+package popoverdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ popoverExample }</code></pre>
+		<h2>标题、内容与交互</h2>
+		<p>Title / Content 接受 content.Node，RenderTitle / RenderContent 在实际 Go SSR 或 Region 中执行；两段单独使用 null / false / 空字符串省略，0、true 和空组件保留包装。BindTitle / BindContent 是显式本地字符串扩展，复用唯一模型。任意 Go 工厂不会被序列化为浏览器函数；需要连续任意内容时使用真实 Go Region。</p>
+		<p>共享 Placement、Trigger、Open / DefaultOpen / Bind、Arrow / PointAtCenter、延迟、自动溢出调整、颜色、容器、销毁、Fresh、ZIndex、MotionName、Ref 与原生 Events。默认 hover、top 和 0.1s 进入/离开延迟。RenderTrigger 显式转发属性到一个原生根；Go / templ opaque 内容使用 span 包装。空卡片的内层受控桥保留已打开状态，空内容的交互不触发外层打开变更。</p>
+		<h2>配置与主题</h2>
+		<p>Provider.Popover 整体覆盖，五部位为 root / container / arrow / title / content；Tooltip 专属默认不参与，通用前缀、方向、主题与 popup container 仍继承。局部 OverlayStyle 最后覆盖 root；普通 Class / Style 沿固定公开 Popover 行为忽略，使用 OverlayClass / OverlayStyle 或现代语义入口。Panel 是独立静态调试路径，普通 Class / Style 生效且不读取 Popover 默认配置。</p>
+		<p>App.Options.Development 启用时，width / minWidth 弃用 token 按实际样式消费发布诊断；同页面去重，生产不输出诊断描述。可查看 <a href="/components/popover?tokens=development">开发诊断</a> 与 <a href="/components/popover?tokens=production">生产对照</a>。</p>
+		<p>默认独立于 UniqueProvider；Unique 是显式互操作入口。统一定位、Escape、portal、受管内容和 Region 事务来自同一弹层控制器。主题包含圆角箭头、线框布局、titleMinWidth 与 zIndexPopup 等 token，旧 width / minWidth 通过既有弃用 token 规则处理。</p>
+	}
+}

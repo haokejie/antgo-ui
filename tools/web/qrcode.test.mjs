@@ -30,9 +30,9 @@ before(async () => {
   });
   assert.ok(
     Object.keys(bundled.metafile.inputs).every(
-      (file) => !/node_modules\/(react|react-dom)\//.test(file),
+      (file) => !/(?:node_modules|third_party)\//.test(file),
     ),
-    "the shared encoder must not include React runtime adapters",
+    "the shared encoder must use only local sources",
   );
   ({ plan } = await import(pathToFileURL(output).href));
 });
@@ -129,4 +129,32 @@ test("QRCode segments, boostLevel and native capacity errors are preserved", () 
   assert.ok(nativeError instanceof Error);
   assert.throws(() => plan(tooLong), { name: nativeError.name, message: nativeError.message });
   assert.throws(() => plan({ ...vectors[0], value: ["valid", false] }), /value must be a string/);
+});
+
+test("QR Model 2 matches the reference matrix for all versions and error levels", () => {
+  const { QrCode, QrSegment, Ecc } = require("@rc-component/qrcode/lib/libs/qrcodegen");
+  for (const [level, correction] of Object.entries({
+    L: Ecc.LOW,
+    M: Ecc.MEDIUM,
+    Q: Ecc.QUARTILE,
+    H: Ecc.HIGH,
+  })) {
+    for (let version = 1; version <= 40; version++) {
+      // Fill the last complete byte of this version, including the wider
+      // length field that starts at version 10. Force byte mode with ASCII lowercase.
+      const capacity = QrCode.getNumDataCodewords(version, correction) - (version < 10 ? 2 : 3);
+      const value = "x".repeat(capacity);
+      const expected = QrCode.encodeSegments(
+        QrSegment.makeSegments(value),
+        correction,
+        version,
+        version,
+        -1,
+        false,
+      );
+      const actual = plan({ ...vectors[0], value, level, boostLevel: false });
+      assert.equal(actual.cells.length, 17 + 4 * version);
+      assert.deepEqual(actual.cells, expected.getModules(), `version ${version}, level ${level}`);
+    }
+  }
 });

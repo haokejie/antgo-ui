@@ -23,7 +23,7 @@ import {
   paintFilterContent,
   paintFilterTrigger,
 } from "./filter-view";
-import type { Action, FilterNode, Key, Plan } from "./native_gen.mjs";
+import type { Action, FilterNode, Key, Plan } from "./model.mjs";
 
 type Options = {
   root: HTMLElement;

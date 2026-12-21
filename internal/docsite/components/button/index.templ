@@ -1,0 +1,57 @@
+package buttondemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/button"
+import "github.com/haokejie/antgo-ui/internal/icons"
+import "fmt"
+import "strings"
+
+templ Article(page shared.Page) {
+	@shared.Introduction(page)
+	@shared.Examples(page)
+	<h2 id="usage">基础用法</h2>
+	<p>使用 <code>button.New</code> 创建按钮。第一个参数设置外观和行为，后面可以传入文字或其他 templ 组件。</p>
+	<pre><code>{ buttonExample }</code></pre>
+	<h2 id="api">API</h2>
+	<p>下表列出默认主题下的配置。点击类型可查看枚举值或对应的结构体。</p>
+	@shared.APIHeading("button-props", "button.Props", len(page.Fields("button.Props")), "搜索参数名或说明")
+	@shared.APITable("button-props", "button.Props", page.Fields("button.Props"), "参数", true)
+	<h3 id="button-loading-config">button.LoadingConfig</h3>
+	<p>传给 <code>Loading</code>。例如 <code>{ "button.LoadingConfig{Active: true, Delay: 300}" }</code> 会在 300 毫秒后显示加载图标。</p>
+	@shared.APITable("button-loading-config", "button.LoadingConfig", page.Fields("button.LoadingConfig"), "参数", true)
+	<h3 id="button-click">button.Click</h3>
+	<p><code>OnClick</code> 接收的事件数据。使用 <code>event.Do[button.Click]</code> 绑定本地操作，或使用 <code>event.NewEndpoint[button.Click]</code> 处理服务端请求。</p>
+	@shared.APITable("button-click", "button.Click", page.Fields("button.Click"), "字段", false)
+	<h3 id="button-enums">枚举值</h3>
+	<p>在 Go 代码中使用常量，例如 <code>button.Primary</code>。每个常量右侧是对应的字符串值。</p>
+	@shared.APIEnums("Button", "button", page.Enums)
+	<p>Color 接受 default、primary、danger 和预设色名称，例如 blue、purple、cyan。可以在<a href="/components/button#button-demo-color-variant">颜色与变体</a>中查看搭配效果。</p>
+	<h2 id="semantic-dom">语义化结构</h2>
+	<p>使用 <code>ClassNames</code> 添加类名，或用 <code>Styles</code> 设置样式。选择下方部位，查看它在按钮中的位置。</p>
+	<div class="docs-button-parts" data-part="root">
+		<div class="docs-button-part-preview">
+			@button.New(button.Props{ID: "button-semantic-preview", Type: button.Primary, Icon: icons.Builtin("search", nil)}, antgo.Text("搜索"))
+		</div>
+		<div class="docs-button-part-list" role="group" aria-label="高亮按钮部位">
+			for i, field := range page.Fields("button.Semantic") {
+				<button type="button" data-highlight={ strings.ToLower(field.Name) } aria-pressed={ fmt.Sprint(i == 0) }>
+					<code>{ strings.ToLower(field.Name) }</code>
+					{ field.Description }
+				</button>
+			}
+		</div>
+	</div>
+	<h3 id="button-semantic">button.Semantic</h3>
+	<p>设置 <code>ClassNames</code> 时使用下表中的 Go 字段名。设置 <code>Styles</code> 时使用对应的小写名称。</p>
+	@shared.APITable("button-semantic", "button.Semantic", page.Fields("button.Semantic"), "字段", false)
+	<pre><code>{ buttonPartsExample }</code></pre>
+	<h2 id="design-token">主题 Token</h2>
+	<p>通过 <code>theme.Config.Components</code> 单独调整 Button。下例仅修改当前 Provider 内的图标间距和字重。</p>
+	<pre><code>{ buttonTokenExample }</code></pre>
+	<p>下表使用默认浅色主题。字号和间距的数值单位为 px。当前版本保留 paddingBlock 和 contentLineHeight 系列参数，按钮实际高度由 controlHeight 系列控制。</p>
+	@shared.APIHeading("button-tokens", "组件 Token", len(page.TokenRows), "搜索 Token 或说明")
+	@shared.APITable("button-tokens", "Button 组件 Token", page.TokenRows, "名称", true)
+	@shared.FAQ(page)
+}

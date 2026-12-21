@@ -1,7 +1,7 @@
 import type { ValueBinding } from "../../internal/browser/generated/protocol";
 import type { ComponentContext } from "../../internal/browser/runtime/lifecycle";
 import { fieldChange, fieldValidate, normalize } from "../../internal/browser/shared/fields";
-import type { Key } from "./native_gen.mjs";
+import type { Key } from "./model.mjs";
 
 // Dropdown's forwarded trigger and inert controller source are sibling owners.
 export function replaceHeaderDropdown(

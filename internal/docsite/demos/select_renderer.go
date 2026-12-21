@@ -13,17 +13,6 @@ import (
 	"net/http"
 )
 
-const SelectRendererExample = `renderer, err := selectbox.NewRenderer("/actions/city-content",
-    selectbox.Props[*string]{Ref: selectbox.NewRef("city"), Options: cities},
-    selectbox.RendererConfig{
-        Version: "cities-v1",
-        Option: func(ctx context.Context, info selectbox.OptionRenderInfo) (content.Node, error) {
-            return content.View(cityDetails(info)), nil
-        },
-    })
-// Handle err, register once, then render renderer.Select().
-mux.Handle(renderer.Path(), app.EventHandler(renderer))`
-
 type selectRendererCity struct {
 	Code   string `json:"code"`
 	Name   string `json:"name"`

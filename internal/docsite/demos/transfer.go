@@ -18,20 +18,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const TransferExample = `target := state.New("enabled-features", []string{"theme"})
-transfer.New(transfer.Props[string]{
-    Ref: transfer.NewRef("feature-transfer"),
-    DataSource: []transfer.Item{
-        {Key: "guide", Title: "使用指南"},
-        {Key: "theme", Title: "主题配置"},
-        {Key: "runtime", Title: "状态与事件"},
-    },
-    BindTargetKeys: state.Bind(target),
-    Render: func(item transfer.Item) transfer.RenderResult {
-        return transfer.RenderResult{Label: content.Text(item.Title)}
-    },
-})`
-
 func transferViewport(id string, child templ.Component) templ.Component {
 	return element.New("div", element.Props{ID: id + "-viewport", Style: semantic.Style{"width": "100%", "max-width": "100%", "overflow-x": "auto", "padding-block-end": "4px"}, Attrs: templ.Attributes{"role": "region", "aria-label": "穿梭框双栏区域，窄屏可横向滚动", "tabindex": 0}},
 		element.New("div", element.Props{Style: semantic.Style{"width": "max-content"}}, child),

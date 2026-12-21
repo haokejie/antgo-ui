@@ -1,5 +1,5 @@
 // Ant Design 6.7.4 f7d669e0 components/tour/style/index.ts, MIT.
-import { FastColor } from "@ant-design/fast-color";
+import { FastColor } from "../primitives/color";
 import { prepareArrowToken } from "./tooltip";
 
 export const prepareComponentToken = (token) => ({

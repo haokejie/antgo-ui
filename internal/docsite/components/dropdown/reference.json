@@ -1,0 +1,160 @@
+{
+  "Group": "导航",
+  "Order": 3,
+  "Subtitle": "下拉菜单",
+  "Slug": "dropdown",
+  "Name": "Dropdown",
+  "Package": "dropdown",
+  "Upstream": "dropdown",
+  "Description": "向下弹出的列表。",
+  "When": "当页面上的操作命令过多时，用此组件可以收纳操作元素。点击或移入触点，会出现一个下拉菜单。可在列表中进行选择，并执行相应的命令。用于收罗一组命令操作。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的下拉菜单。"
+    },
+    {
+      "Key": "extra",
+      "Title": "额外节点",
+      "Description": "带有快捷方式的下拉菜单。"
+    },
+    {
+      "Key": "placement",
+      "Title": "弹出位置",
+      "Description": "支持 12 个弹出位置。"
+    },
+    {
+      "Key": "arrow",
+      "Title": "箭头",
+      "Description": "可以展示一个箭头。"
+    },
+    {
+      "Key": "item",
+      "Title": "其他元素",
+      "Description": "分割线和不可用菜单项。"
+    },
+    {
+      "Key": "arrow-center",
+      "Title": "箭头指向",
+      "Description": "设置 Arrow 为 { PointAtCenter: true } 后，箭头将指向目标元素的中心。"
+    },
+    {
+      "Key": "trigger",
+      "Title": "触发方式",
+      "Description": "默认是移入触发菜单，可以点击触发。"
+    },
+    {
+      "Key": "event",
+      "Title": "触发事件",
+      "Description": "点击菜单项后会触发事件，用户可以通过相应的菜单项 Key 进行不同的操作。"
+    },
+    {
+      "Key": "dropdown-button",
+      "Title": "带下拉框的按钮",
+      "Description": "左边是按钮，右边是额外的相关功能菜单。可设置 Icon 属性来修改右边的图标。"
+    },
+    {
+      "Key": "custom-dropdown",
+      "Title": "扩展菜单",
+      "Description": "使用 PopupRender 对下拉菜单进行自由扩展。如果你并不需要 Menu 内容，请直接使用 Popover 组件。"
+    },
+    {
+      "Key": "sub-menu",
+      "Title": "多级菜单",
+      "Description": "传入的菜单里有多个层级。"
+    },
+    {
+      "Key": "overlay-open",
+      "Title": "菜单隐藏方式",
+      "Description": "默认是点击关闭菜单，可以关闭此功能。"
+    },
+    {
+      "Key": "context-menu",
+      "Title": "右键菜单",
+      "Description": "默认是移入触发菜单，可以点击鼠标右键触发。弹出菜单位置会跟随右键点击位置变动。"
+    },
+    {
+      "Key": "loading",
+      "Title": "加载中状态",
+      "Description": "添加 Loading 属性即可让按钮处于加载状态，最后两个按钮演示点击后进入加载状态。"
+    },
+    {
+      "Key": "selectable",
+      "Title": "菜单可选选择",
+      "Description": "添加 Menu 中的 selectable 属性可以开启选择能力。"
+    },
+    {
+      "Key": "selection",
+      "Title": "划词操作",
+      "Description": "通过 Dropdown 和浏览器 Selection API 组合，实现划词后的自定义操作菜单。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "dropdown 的根元素，设置定位、层级和容器样式。"
+    },
+    {
+      "Name": "menu",
+      "Description": "dropdown 的菜单元素，设置菜单容器样式。"
+    },
+    {
+      "Name": "itemTitle",
+      "Description": "dropdown 选项的标题内容区域，设置布局和文字样式。"
+    },
+    {
+      "Name": "item",
+      "Description": "dropdown 的单个选项元素，设置选项的交互状态和背景样式。"
+    },
+    {
+      "Name": "itemContent",
+      "Description": "dropdown 选项的主要内容区域，设置内容布局和链接样式。"
+    },
+    {
+      "Name": "itemIcon",
+      "Description": "dropdown 选项的图标区域，设置图标的尺寸和间距样式。"
+    }
+  ],
+  "Fields": {
+    "Menu": "菜单配置项。",
+    "Open": "菜单是否显示。",
+    "Disabled": "菜单是否禁用。",
+    "Arrow": "下拉框箭头是否显示。",
+    "Trigger": "触发下拉的行为，移动端不支持 hover。",
+    "Placement": "菜单弹出位置：top topLeft topRight bottom bottomLeft bottomRight left leftTop leftBottom right rightTop rightBottom。",
+    "AutoAdjustOverflow": "下拉框被遮挡时自动调整位置。",
+    "DestroyOnHidden": "关闭后是否销毁 Dropdown。",
+    "DestroyPopupOnHide": "关闭后是否销毁 Dropdown，使用 destroyOnHidden 替换。",
+    "PopupRender": "自定义弹出框内容。",
+    "DropdownRender": "自定义下拉框内容，使用 popupRender 替换。",
+    "OverlayStyle": "下拉根元素的样式，请使用 styles.root。",
+    "OnOpenChange": "菜单显示状态改变时调用。"
+  },
+  "Defaults": {
+    "Props.Arrow": "false",
+    "Props.Placement": "bottomLeft",
+    "Props.AutoAdjustOverflow": "true",
+    "Props.DestroyOnHidden": "false",
+    "Props.DestroyPopupOnHide": "false"
+  },
+  "Tokens": {
+    "arrowOffsetHorizontal": "箭头的水平偏移量",
+    "arrowOffsetVertical": "箭头的垂直偏移量",
+    "arrowShadowWidth": "箭头阴影宽度",
+    "paddingBlock": "下拉菜单纵向内边距",
+    "zIndexPopup": "下拉菜单 z-index"
+  },
+  "FAQ": [
+    {
+      "Question": "为什么点击触发器没有打开菜单？",
+      "Answer": "默认交互与鼠标悬停有关。需要支持点击或触摸时，明确指定点击触发，并确保触发元素可以接收事件。"
+    }
+  ]
+}

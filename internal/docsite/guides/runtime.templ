@@ -1,0 +1,36 @@
+package guides
+
+templ Runtime(gallery templ.Component) {
+	<h1>状态与事件</h1>
+	<p class="docs-lead">Go 声明模型、条件和类型化端点，浏览器执行本地交互。无需编写业务 JavaScript。</p>
+	<div class="docs-notice">用模型绑定受控字段，用类型化 POST 发送事件。查询可按通道取消过期请求。</div>
+	@gallery
+	<h2>本地状态</h2>
+	<pre><code>{ runtimeExample }</code></pre>
+	<h2>显式 Go 端点</h2>
+	<pre><code>{ eventExample }</code></pre>
+	<h2>大整数与高精度小数</h2>
+	<p>用 value.ParseBigInt 或 value.ParseDecimal 从十进制文本构造值。模型和事件保留类型及原始位数，普通字符串仍按字符串处理。InputNumber 开启 StringMode，绑定指针以接收清空时的 null。</p>
+	<pre><code>{ exactExample }</code></pre>
+}
+
+const runtimeExample = `enabled := state.New("enabled", false)
+checkbox.New(checkbox.Props{Bind: state.Bind(enabled)}, antgo.Text("允许继续"))
+button.New(button.Props{DisabledWhen: state.Not(enabled)}, antgo.Text("继续"))
+button.New(button.Props{OnClick: event.Do[button.Click](state.Toggle(enabled))}, antgo.Text("切换"))`
+
+const eventExample = `save, err := event.NewEndpoint[button.Click]("/actions/save",
+    func(ctx context.Context, e button.Click) (event.Result, error) {
+        return event.Result{Commands: []event.Command{message.Success("已保存")}}, nil
+    })
+if err != nil { log.Fatal(err) }
+mux.Handle(save.Path(), app.EventHandler(save))
+button.New(button.Props{OnClick: save.Binding()}, antgo.Text("保存"))`
+
+const exactExample = `amount, err := value.ParseDecimal("123.000000000000000001")
+if err != nil { return err }
+model := state.New("amount", &amount)
+inputnumber.New(inputnumber.Props[*value.Decimal]{
+    Bind: state.Bind(model), StringMode: true,
+    Step: "0.000000000000000001",
+})`

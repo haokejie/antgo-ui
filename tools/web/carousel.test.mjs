@@ -4,7 +4,7 @@ import Module, { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
-import * as math from "../../components/carousel/native_gen.mjs";
+import * as math from "../../components/carousel/model.mjs";
 
 const require = createRequire(import.meta.url),
   React = require("react"),
@@ -462,12 +462,9 @@ test("autoplay priorities and interval +50 come from the original class methods"
   }
 });
 
-test("generated mathematics executes without React, DOM or external runtime imports", () => {
+test("carousel calculations execute without React, DOM or external runtime imports", () => {
   const ts = require("typescript-ast"),
-    source = readFileSync(
-      new URL("../../components/carousel/native_gen.mjs", import.meta.url),
-      "utf8",
-    );
+    source = readFileSync(new URL("../../components/carousel/model.mjs", import.meta.url), "utf8");
   assert.equal(
     ts
       .createSourceFile("native.mjs", source, ts.ScriptTarget.Latest, true)

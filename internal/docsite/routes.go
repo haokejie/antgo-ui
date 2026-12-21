@@ -36,7 +36,7 @@ import (
 	"github.com/haokejie/antgo-ui/internal/docsite/demos"
 )
 
-//go:embed static/* content/catalog.json content/reference_gen.json demos/buttondemo/*.go
+//go:embed static/* content/catalog.json components/*/reference_gen.json
 var content embed.FS
 
 func AppOptions() (antgo.Options, error) {
@@ -70,10 +70,9 @@ type component struct {
 	Gaps         []string    `json:"gaps"`
 }
 type catalog struct {
-	ButtonTokens []apiField      `json:"-"`
-	QuickBuild   string          `json:"quickBuild"`
-	Components   []component     `json:"components"`
-	Coverage     coverageSummary `json:"-"`
+	QuickBuild string          `json:"quickBuild"`
+	Components []component     `json:"components"`
+	Coverage   coverageSummary `json:"-"`
 }
 
 func New(app *antgo.App, devScript string) (http.Handler, error) {
@@ -83,10 +82,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 	}
 	var c catalog
 	if err = json.Unmarshal(data, &c); err != nil {
-		return nil, err
-	}
-	c.ButtonTokens, err = buttonTokens()
-	if err != nil {
 		return nil, err
 	}
 	c.Coverage, err = summarizeCoverage(c.Components)
@@ -1359,13 +1354,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 		return nil, err
 	}
 	mux.Handle(buttonProviderRefresh.Path(), app.EventHandler(buttonProviderRefresh))
-	buttonExamples, err := demos.Button(mux, app)
-	if err != nil {
-		return nil, err
-	}
-	if err = attachButtonSources(buttonExamples); err != nil {
-		return nil, err
-	}
 	buttonLoading, err := demos.ButtonLoadingEndpoints(mux, app)
 	if err != nil {
 		return nil, err
@@ -2005,15 +1993,17 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				serveDocument(w, r, app, props, layout(documentation(nav), page.Name, c, scenes), devScript)
 				return
 			}
-			title := map[string]string{"/": "概览", overviewRoute: "组件总览", "/getting-started": "快速开始", "/rendering": "渲染模式", "/components/button": "Button 按钮", "/runtime": "状态与事件", "/regions": "局部更新", "/themes": "主题与配置", "/themes/region": "主题与区域更新", "/conformance": "兼容性覆盖"}[route]
+			// Only guides and diagnostic requests reach the fixture handlers below.
+			title := map[string]string{"/": "概览", overviewRoute: "组件总览", "/getting-started": "快速开始", "/rendering": "渲染模式", "/runtime": "状态与事件", "/regions": "局部更新", "/themes": "主题与配置", "/themes/region": "主题与区域更新", "/conformance": "兼容性覆盖"}[route]
+			if page := showcases[route]; page != nil {
+				title = page.Name + " " + page.Subtitle
+			}
 			var scenarios []demos.Scenario
 			if route == "/components/button" {
 				selected := query.Get("example")
-				scenarios = buttonExamples
-				// Keep old single-example links, but expose test fixtures only on audit pages.
-				_, found := componentExample(route, selected, scenarios)
+
 				switch {
-				case query.Get("audit") == "provider" || strings.HasPrefix(selected, "button-provider-") || strings.HasPrefix(selected, "provider-"):
+				case query.Get("audit") == "provider" || strings.HasPrefix(selected, "button-provider-"):
 					title = "Button 样式回归测试"
 					providerScenarios, err := demos.ButtonProvider(buttonProviderRefresh.Binding())
 					if err != nil {
@@ -2021,14 +2011,13 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 						return
 					}
 					scenarios = providerScenarios
-				case query.Get("audit") == "appearance" || (selected != "" && !found):
+				default:
 					scenarios = demos.ButtonFixtures()
 					scenarios = append(scenarios, demos.ButtonAppearance()...)
 					scenarios = append(scenarios, demos.ButtonLoadingDemo(buttonLoading))
 				}
 			}
 			if route == "/components/descriptions" {
-				title = "Descriptions"
 				scenarios = demos.DescriptionsScenarios()
 				if r.URL.Query().Get("audit") == "descriptions" {
 					scenarios = nil
@@ -2045,7 +2034,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/segmented" {
-				title = "Segmented"
 				scenarios = demos.SegmentedScenarios()
 				if r.URL.Query().Get("audit") == "segmented" {
 					scenarios = nil
@@ -2062,7 +2050,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/steps" {
-				title = "Steps"
 				scenarios = demos.StepsScenarios()
 				if r.URL.Query().Get("audit") == "steps" {
 					scenarios = nil
@@ -2079,7 +2066,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/timeline" {
-				title = "Timeline"
 				scenarios = demos.TimelineScenarios()
 				if r.URL.Query().Get("audit") == "timeline" {
 					scenarios = nil
@@ -2096,7 +2082,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/statistic" {
-				title = "Statistic"
 				scenarios = demos.StatisticScenarios()
 				if r.URL.Query().Get("audit") == "statistic" {
 					scenarios = nil
@@ -2113,7 +2098,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/watermark" {
-				title = "Watermark"
 				scenarios = demos.WatermarkScenarios()
 				if r.URL.Query().Get("audit") == "watermark" {
 					scenarios = nil
@@ -2130,7 +2114,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/qr-code" {
-				title = "QRCode"
 				scenarios = qrcodeNormal
 				if r.URL.Query().Get("audit") == "qrcode" {
 					scenarios = nil
@@ -2147,7 +2130,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/border-beam" {
-				title = "BorderBeam"
 				scenarios = demos.BorderBeamScenarios()
 				if r.URL.Query().Get("audit") == "borderbeam" {
 					scenarios = nil
@@ -2164,7 +2146,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/slider" {
-				title = "Slider"
 				scenarios = demos.SliderScenarios()
 				if r.URL.Query().Get("audit") == "slider" {
 					scenarios = nil
@@ -2180,7 +2161,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/date-picker" {
-				title = "DatePicker"
 				scenarios = datePickerScenes
 				if examples := r.URL.Query().Get("examples"); examples == "range" || examples == "multiple" {
 					scenarios = nil
@@ -2264,7 +2244,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/time-picker" {
-				title = "TimePicker"
 				scenarios = timePickerScenes
 				if r.URL.Query().Get("audit") == "timepicker" {
 					scenarios = nil
@@ -2280,7 +2259,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/calendar" {
-				title = "Calendar"
 				scenarios = calendarScenes
 				if r.URL.Query().Get("audit") == "calendar" {
 					scenarios = nil
@@ -2296,7 +2274,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/tour" {
-				title = "Tour"
 				scenarios = tourScenes
 				if r.URL.Query().Get("audit") == "tour" {
 					scenarios = nil
@@ -2312,7 +2289,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/carousel" {
-				title = "Carousel"
 				scenarios = carouselScenes
 				if r.URL.Query().Get("audit") == "carousel" {
 					scenarios = nil
@@ -2328,7 +2304,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/mentions" {
-				title = "Mentions"
 				scenarios = mentionsScenes
 				if r.URL.Query().Get("audit") == "mentions" {
 					scenarios = nil
@@ -2344,7 +2319,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/autocomplete" {
-				title = "AutoComplete"
 				scenarios = autocompleteScenes
 				if r.URL.Query().Get("audit") == "autocomplete" {
 					scenarios = nil
@@ -2360,7 +2334,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/transfer" {
-				title = "Transfer"
 				scenarios = transferScenes
 				if r.URL.Query().Get("audit") == "transfer" {
 					scenarios = nil
@@ -2376,7 +2349,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/notification" {
-				title = "Notification"
 				scenarios = notificationScenes
 				if r.URL.Query().Get("audit") == "notification" {
 					scenarios = nil
@@ -2392,7 +2364,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/image" {
-				title = "Image"
 				scenarios = imageScenes
 				if r.URL.Query().Get("audit") == "image" {
 					scenarios = nil
@@ -2408,7 +2379,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/typography" {
-				title = "Typography"
 				scenarios = typographyScenes
 				if r.URL.Query().Get("audit") == "typography" {
 					scenarios = nil
@@ -2435,7 +2405,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/masonry" {
-				title = "Masonry"
 				scenarios = masonryScenes
 				if r.URL.Query().Get("audit") == "masonry" {
 					scenarios = nil
@@ -2451,7 +2420,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/table" {
-				title = "Table"
 				scenarios = append(append([]demos.Scenario{}, tableScenes...), tableSummaryScenes...)
 				scenarios = append(scenarios, tableStickyScenes...)
 				scenarios = append(scenarios, tableCellScenes...)
@@ -2560,7 +2528,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/message" {
-				title = "Message"
 				scenarios = messageScenes
 				if r.URL.Query().Get("audit") == "message" {
 					scenarios = nil
@@ -2576,7 +2543,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/tree-select" {
-				title = "TreeSelect"
 				scenarios = treeSelectScenes
 				if r.URL.Query().Get("audit") == "treeselect" {
 					scenarios = nil
@@ -2592,7 +2558,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/cascader" {
-				title = "Cascader"
 				scenarios = cascaderScenes
 				if r.URL.Query().Get("audit") == "cascader" {
 					scenarios = nil
@@ -2608,7 +2573,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/listy" {
-				title = "Listy"
 				scenarios = listyScenes
 				if r.URL.Query().Get("audit") == "listy" {
 					scenarios = nil
@@ -2624,7 +2588,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/color-picker" {
-				title = "ColorPicker"
 				scenarios = colorPickerScenes
 				if r.URL.Query().Get("audit") == "colorpicker" {
 					scenarios = nil
@@ -2640,7 +2603,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/list" {
-				title = "List"
 				scenarios = listScenes
 				if r.URL.Query().Get("audit") == "list" {
 					scenarios = nil
@@ -2656,7 +2618,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/tree" {
-				title = "Tree"
 				scenarios = demos.TreeScenarios()
 				if r.URL.Query().Get("audit") == "tree" {
 					scenarios = nil
@@ -2672,7 +2633,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/input-number" {
-				title = "InputNumber"
 				scenarios = demos.InputNumberScenarios()
 				if r.URL.Query().Get("audit") == "inputnumber" {
 					scenarios = nil
@@ -2688,7 +2648,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/app" {
-				title = "App"
 				scenarios = appScenes
 				if r.URL.Query().Get("audit") == "app" {
 					scenarios = nil
@@ -2704,7 +2663,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/upload" {
-				title = "Upload"
 				scenarios = append(append(append([]demos.Scenario{}, uploadScenes...), uploadInputScenes...), uploadPictureScenes...)
 				scenarios = append(scenarios, uploadContentScenes...)
 				scenarios = append(scenarios, uploadAsyncScenes...)
@@ -2856,7 +2814,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/modal" {
-				title = "Modal"
 				scenarios = modalScenes
 				if r.URL.Query().Get("method") == "normal" {
 					scenarios = modalMethodScenes
@@ -2887,7 +2844,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/pagination" {
-				title = "Pagination"
 				scenarios = paginationScenes
 				if r.URL.Query().Get("audit") == "pagination" {
 					scenarios = nil
@@ -2903,7 +2859,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/drawer" {
-				title = "Drawer"
 				scenarios = demos.DrawerScenarios()
 				if r.URL.Query().Get("audit") == "drawer" {
 					scenarios = nil
@@ -2919,7 +2874,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/splitter" {
-				title = "Splitter"
 				scenarios = demos.SplitterScenarios()
 				if r.URL.Query().Get("audit") == "splitter" {
 					scenarios = nil
@@ -2935,7 +2889,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/popconfirm" {
-				title = "Popconfirm"
 				scenarios = popconfirmScenes
 				if r.URL.Query().Get("audit") == "popconfirm" {
 					scenarios = nil
@@ -2951,7 +2904,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/breadcrumb" {
-				title = "Breadcrumb"
 				scenarios = demos.BreadcrumbScenarios()
 				if r.URL.Query().Get("audit") == "breadcrumb" {
 					scenarios = nil
@@ -2967,7 +2919,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/dropdown" {
-				title = "Dropdown"
 				scenarios = demos.DropdownScenarios()
 				if r.URL.Query().Get("audit") == "dropdown" {
 					scenarios = nil
@@ -2983,7 +2934,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/back-top" {
-				title = "BackTop"
 				scenarios = demos.BackTopScenarios()
 				if r.URL.Query().Get("audit") == "backtop" {
 					scenarios = nil
@@ -2999,7 +2949,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/menu" {
-				title = "Menu"
 				scenarios = demos.MenuScenarios()
 				if r.URL.Query().Get("audit") == "menu" {
 					scenarios = nil
@@ -3015,7 +2964,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/rate" {
-				title = "Rate"
 				scenarios = rateScenes
 				if r.URL.Query().Get("audit") == "rate" {
 					scenarios = nil
@@ -3027,7 +2975,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/anchor" {
-				title = "Anchor"
 				scenarios = demos.AnchorScenarios()
 				if r.URL.Query().Get("audit") == "anchor" {
 					scenarios = nil
@@ -3039,7 +2986,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/collapse" {
-				title = "Collapse"
 				scenarios = demos.CollapseScenarios()
 				if r.URL.Query().Get("audit") == "collapse" {
 					scenarios = nil
@@ -3056,7 +3002,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/float-button" {
-				title = "FloatButton"
 				scenarios = demos.FloatButtonScenarios()
 				if r.URL.Query().Get("audit") == "floatbutton" {
 					scenarios = nil
@@ -3073,7 +3018,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/select" {
-				title = "Select 选择器"
 				scenarios = append(demos.SelectBoxes(), demos.SelectDataMapping())
 				scenarios = append(scenarios, selectRendererScenes...)
 				scenarios = append(scenarios, demos.SelectPlaceholderScenarios()...)
@@ -3090,7 +3034,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 			}
 
 			if route == "/components/affix" {
-				title = "Affix 固钉"
 				scenarios = demos.AffixDocumentation(affixChanged.Binding(), affixRefresh.Binding())
 				if r.URL.Query().Get("fixture") == "lifecycle" {
 					scenarios = demos.Affixes(affixChanged.Binding(), affixRefresh.Binding())
@@ -3149,7 +3092,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 			}
 
 			if route == "/components/tooltip" {
-				title = "Tooltip 文字提示"
 				scenarios = demos.Tooltips(tooltipRegion.Binding())
 				scenarios = append(scenarios, demos.TooltipUniqueScenarios(tooltipUniqueRegion.Binding())...)
 				scenarios = append(scenarios, demos.TooltipLifetimeScenario(tooltipLifetimeRegion.Binding(), r.URL.Query().Get("lifetime") == "implicit"))
@@ -3161,7 +3103,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 			}
 
 			if route == "/components/badge" {
-				title = "Badge 徽标数"
 				scenarios = demos.Badges(badgeRegion.Binding())
 				if audit := r.URL.Query().Get("audit"); audit != "" {
 					scenarios = []demos.Scenario{{ID: "badge-audit-demo", Title: "固定上游独立向量", Wide: true, Content: demos.BadgeNativeAudit(audit)}}
@@ -3169,24 +3110,20 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 			}
 
 			if route == "/components/tabs" {
-				title = "Tabs 标签页"
 				scenarios = demos.Tabs()
 			}
 			if route == "/components/card" {
-				title = "Card 卡片"
 				scenarios = demos.Cards(cardRegion.Binding())
 				scenarios = append(scenarios, demos.CardTabsDemos(cardTabChange.Binding(), cardTabClick.Binding(), cardTabsRegion.Binding())...)
 				scenarios = append(scenarios, cardAsyncDemo)
 			}
 			if route == "/components/avatar" {
-				title = "Avatar 头像"
 				scenarios = demos.Avatars(avatarRegion.Binding())
 				if audit := r.URL.Query().Get("audit"); audit != "" {
 					scenarios = []demos.Scenario{{ID: "avatar-audit-demo", Title: "固定上游独立向量", Wide: true, Content: demos.AvatarNativeAudit(audit)}}
 				}
 			}
 			if route == "/components/popover" {
-				title = "Popover 气泡卡片"
 				scenarios = demos.Popovers(popoverRegion.Binding())
 				if mode := r.URL.Query().Get("tokens"); mode == "development" || mode == "production" {
 					pageApp = tokenWarningProd
@@ -3200,21 +3137,18 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/progress" {
-				title = "Progress 进度条"
 				scenarios = demos.Progresses(progressRegion.Binding())
 				if audit := r.URL.Query().Get("audit"); audit != "" {
 					scenarios = []demos.Scenario{{ID: "progress-audit-demo", Title: "固定上游独立向量", Wide: true, Content: demos.ProgressNativeAudit(audit)}}
 				}
 			}
 			if route == "/components/spin" {
-				title = "Spin 加载中"
 				scenarios = demos.Spins(spinRegion.Binding())
 				if audit := r.URL.Query().Get("audit"); audit != "" {
 					scenarios = []demos.Scenario{{ID: "spin-audit-demo", Title: "固定上游独立向量", Wide: true, Content: demos.SpinNativeAudit(audit)}}
 				}
 			}
 			if route == "/components/radio" {
-				title = "Radio 单选框"
 				scenarios = demos.Radios(radioSingle.Binding(), radioGroup.Binding(), radioMember.Binding(), radioRegion.Binding())
 				scenarios = append(scenarios, demos.RadioContexts(radioContextRegion.Binding(), radioContextGroup.Binding(), radioContextMember.Binding(), radioGroup.Binding(), radioMember.Binding())...)
 				if id := r.URL.Query().Get("context"); id != "" {
@@ -3228,7 +3162,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/result" {
-				title = "Result 结果页"
 				scenarios = demos.Results(resultRegion.Binding(), resultExtra.Binding())
 				if prefix := r.URL.Query().Get("prefix"); prefix != "" {
 					scenarios = []demos.Scenario{{ID: "result-prefix-demo", Title: "字面前缀", Wide: true, Content: demos.ResultPrefixAudit(prefix, r.URL.Query().Get("icon-prefix"))}}
@@ -3238,21 +3171,18 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/alert" {
-				title = "Alert 警告提示"
 				scenarios = demos.Alerts(alertRegion.Binding(), alertFocus.Binding())
 				if audit := r.URL.Query().Get("audit"); audit != "" {
 					scenarios = []demos.Scenario{{ID: "alert-audit-demo", Title: "固定上游独立样式向量", Wide: true, Content: demos.AlertNativeAudit(audit)}}
 				}
 			}
 			if route == "/components/tag" {
-				title = "Tag 标签"
 				scenarios = demos.Tags(tagCheck.Binding(), tagSingle.Binding(), tagMultiple.Binding(), tagRegion.Binding())
 				if audit := r.URL.Query().Get("audit"); audit != "" {
 					scenarios = []demos.Scenario{{ID: "tag-audit-demo", Title: "固定上游独立样式向量", Wide: true, Content: demos.TagNativeAudit(audit)}}
 				}
 			}
 			if route == "/components/layout" {
-				title = "Layout 布局"
 				scenarios = demos.Layouts(layoutUpdate.Binding(), layoutCollapse.Binding(), layoutBreakpoint.Binding(), layoutChild.Binding())
 				if audit := r.URL.Query().Get("audit"); audit != "" {
 					if node := demos.LayoutNativeAudit(audit); node != nil {
@@ -3261,7 +3191,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/grid" {
-				title = "Grid 栅格"
 				scenarios = demos.Grids(gridUpdate.Binding(), gridRemount.Binding(), gridPortals["a"], gridPortals["none"], gridGap.Binding(), gridChanged.Binding())
 				if audit := r.URL.Query().Get("audit"); audit != "" {
 					if audit == "reset" {
@@ -3272,34 +3201,27 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/skeleton" {
-				title = "Skeleton 骨架屏"
 				scenarios = demos.Skeleton(skeletonUpdate.Binding())
 			}
 			if route == "/components/space" {
-				title = "Space 间距"
 				scenarios = demos.Spaces(spaceUpdate.Binding())
 			}
 			if route == "/components/empty" {
-				title = "Empty 空状态"
 				scenarios = demos.Empty(emptyRef, emptyUpdate.Binding(), emptyDOM.Binding())
 			}
 			if route == "/components/flex" {
-				title = "Flex 弹性布局"
 				scenarios = demos.Flex(flexUpdate.Binding(), flexDOM.Binding())
 			}
 			if route == "/components/divider" {
-				title = "Divider 分割线"
 				scenarios = demos.Dividers(dividerUpdate.Binding())
 			}
 			if route == "/components/switch" {
-				title = "Switch 开关"
 				scenarios = switchDemos
 				if focus := r.URL.Query().Get("autofocus"); focus != "" {
 					scenarios = append(append([]demos.Scenario{}, scenarios...), demos.SwitchFocusDemo(focus))
 				}
 			}
 			if route == "/components/checkbox" {
-				title = "Checkbox 多选框"
 				scenarios = demos.CheckboxGroups(groupChange.Binding(), groupNumber.Binding(), groupRegion.Binding(), groupChoice.Binding())
 			}
 			if route == "/runtime" {
@@ -3333,7 +3255,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if route == "/components/form" {
-				title = "Form 表单"
 				scenarios = demos.Forms(formFinish.Binding(), formFailed.Binding(), formRegion.Binding(), formValidator.Binding(), formAsyncRegion.Binding(), formPreserve.Binding())
 				scenarios = append(scenarios, demos.SparseForm(sparseFinish.Binding(), sparseRegion.Binding(), sparseValidator.Binding()))
 				scenarios = append(scenarios, demos.ProjectionForm(projectionFinish.Binding(), projectionFailed.Binding(), projectionValidator.Binding()))
@@ -3371,7 +3292,6 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				scenarios = demos.Variants(variantRegion.Binding())
 			}
 			if route == "/components/input" {
-				title = "Input 输入框"
 				scenarios = demos.Inputs(inputUpdate.Binding(), inputClear.Binding())
 				scenarios = append(scenarios, demos.InputEvents(domInput.Binding(), enterInput.Binding(), methodsRefresh.Binding()), demos.InputCounts(countChanged.Binding(), countRefresh.Binding()), demos.InputSearches(searchInput.Binding(), searchChanged.Binding(), searchCleared.Binding(), searchEntered.Binding(), searchRefresh.Binding()), demos.InputSearchConfiguration(searchInput.Binding()), demos.InputSearchClones(searchClones), demos.InputPasswords(passwords), demos.InputTextAreas(textAreas), demos.InputOTPs(otps))
 			}
@@ -3399,14 +3319,14 @@ func New(app *antgo.App, devScript string) (http.Handler, error) {
 				}
 			}
 			if selected != "" && strings.HasPrefix(route, "/components/") {
-				scene, found := componentExample(route, selected, scenarios)
+				scene, found := componentExample(selected, scenarios)
 				if !found {
 					http.NotFound(w, r)
 					return
 				}
 				scenarios = []demos.Scenario{scene}
 			}
-			nav, pageProps := documentProps(w, r, title, pageConfig, nil)
+			nav, pageProps := documentProps(w, r, title, pageConfig, showcases[route])
 			nonce := pageProps.Nonce
 			var pageBody templ.Component
 			if route == "/" {

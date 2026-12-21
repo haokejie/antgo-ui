@@ -1,5 +1,5 @@
 import { isRecord } from "../../internal/browser/shared/schema";
-import type { NativeAttributes } from "./native_gen.mjs";
+import type { NativeAttributes } from "./model.mjs";
 
 // Expressions describe finite native input props; checked remains owned by
 // useSelection. Event functions are declared through the typed Table bindings.

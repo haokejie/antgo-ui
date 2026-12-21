@@ -640,7 +640,7 @@ func actionLabel(direction string) string {
 
 func boolText(value bool) string { return strconv.FormatBool(value) }
 
-// Exact model bounds and steps must reach mini-decimal without float conversion.
+// Exact model bounds and steps must reach the decimal parser without float conversion.
 func numberOption(kind string, raw any) (protocol.ComputedValue, error) {
 	if raw == nil || !exact.IsKind(kind) {
 		return scalar(raw)

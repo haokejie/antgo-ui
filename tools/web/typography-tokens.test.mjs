@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { isEleEllipsis, resolveShimmer } from "../../components/typography/native_gen.mjs";
+import { isEleEllipsis, resolveShimmer } from "../../components/typography/model.mjs";
 
 const require = createRequire(process.env.ANTGO_WEB_PACKAGE ?? import.meta.url);
 assert.equal(require("antd/package.json").version, "6.7.4");

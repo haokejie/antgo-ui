@@ -43,7 +43,7 @@ import {
   nonNullish,
   renderable,
 } from "./logic";
-import { type Key, nativeHolderDuration, nativeStack } from "./native_gen.mjs";
+import { type Key, nativeHolderDuration, nativeStack } from "./model.mjs";
 import { mountNoticeContent, rendererQueries } from "./reopen";
 
 type Notice = {

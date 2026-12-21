@@ -1,0 +1,5 @@
+import type {DateCivil, DateValue} from "../browser/generated/protocol.js";
+export declare function validateDateValue(value: unknown): asserts value is DateValue;
+export declare function readDateValue(value: unknown): DateValue;
+export declare function dateValueStatus(value: unknown): "empty" | "invalid" | "valid";
+export declare function epoch(civil: DateCivil, offsetSeconds: number): number;

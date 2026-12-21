@@ -7,7 +7,7 @@ import type {
   VirtualCellPlan,
   VirtualPresentation,
   VirtualRowPlan,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { paintNativeAttributes } from "./presentation-view";
 
 type Axis = "vertical" | "horizontal";

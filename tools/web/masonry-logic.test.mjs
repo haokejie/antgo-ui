@@ -27,7 +27,7 @@ await build({
   absWorkingDir: root,
   stdin: {
     contents:
-      'export * from "./components/masonry/logic";export * from "./components/masonry/native_gen.mjs";export {computedValue,readComputed} from "./internal/browser/shared/computed";',
+      'export * from "./components/masonry/logic";export * from "./components/masonry/model.mjs";export {computedValue,readComputed} from "./internal/browser/shared/computed";',
     resolveDir: root,
     loader: "ts",
   },

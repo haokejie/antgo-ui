@@ -8,7 +8,7 @@ import type {
 import type { ClientModule } from "../../internal/browser/runtime/lifecycle";
 import { evaluateExpression } from "../../internal/browser/shared/expression";
 import { read } from "./descriptor";
-import type { Key } from "./native_gen.mjs";
+import type { Key } from "./model.mjs";
 
 export function shouldUpdateCell(expression: Expression, record: JSONValue, prevRecord: JSONValue) {
   const update = evaluateExpression(expression, { value: { record, prevRecord } });

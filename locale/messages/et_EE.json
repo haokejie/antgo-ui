@@ -1,0 +1,307 @@
+{
+  "locale": "et",
+  "Pagination": {
+    "items_per_page": "/ leheküljel",
+    "jump_to": "Hüppa",
+    "jump_to_confirm": "Kinnitage",
+    "page": "",
+    "prev_page": "Eelmine leht",
+    "next_page": "Järgmine leht",
+    "prev_5": "Eelmised 5 lehekülge",
+    "next_5": "Järgmised 5 lehekülge",
+    "prev_3": "Eelmised 3 lehekülge",
+    "next_3": "Järgmised 3 lehekülge",
+    "page_size": "lehe suurus"
+  },
+  "DatePicker": {
+    "lang": {
+      "placeholder": "Vali kuupäev",
+      "yearPlaceholder": "Vali aasta",
+      "quarterPlaceholder": "Vali kvartal",
+      "monthPlaceholder": "Vali kuu",
+      "weekPlaceholder": "Vali nädal",
+      "rangePlaceholder": [
+        "Algus kuupäev",
+        "Lõpu kuupäev"
+      ],
+      "rangeYearPlaceholder": [
+        "Algus aasta",
+        "Lõpu aasta"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Algus kvartal",
+        "Lõpu kvartal"
+      ],
+      "rangeMonthPlaceholder": [
+        "Algus kuu",
+        "Lõpu kuu"
+      ],
+      "rangeWeekPlaceholder": [
+        "Algus nädal",
+        "Lõpu nädal"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "et_EE",
+      "today": "Täna",
+      "now": "Praegu",
+      "backToToday": "Tagasi tänase juurde",
+      "ok": "OK",
+      "clear": "Tühista",
+      "week": "Nädal",
+      "month": "Kuu",
+      "year": "Aasta",
+      "timeSelect": "Vali aeg",
+      "dateSelect": "Vali kuupäev",
+      "monthSelect": "Vali kuu",
+      "yearSelect": "Vali aasta",
+      "decadeSelect": "Vali dekaad",
+      "previousMonth": "Eelmine kuu",
+      "nextMonth": "Järgmine kuu",
+      "previousYear": "Eelmine aasta",
+      "nextYear": "Järgmine aasta",
+      "previousDecade": "Eelmine dekaad",
+      "nextDecade": "Järgmine dekaad",
+      "previousCentury": "Eelmine sajand",
+      "nextCentury": "Järgmine sajand"
+    },
+    "timePickerLocale": {
+      "placeholder": "Vali aeg",
+      "rangePlaceholder": [
+        "Algusaeg",
+        "Lõpuaeg"
+      ]
+    }
+  },
+  "TimePicker": {
+    "placeholder": "Vali aeg",
+    "rangePlaceholder": [
+      "Algusaeg",
+      "Lõpuaeg"
+    ]
+  },
+  "Calendar": {
+    "lang": {
+      "placeholder": "Vali kuupäev",
+      "yearPlaceholder": "Vali aasta",
+      "quarterPlaceholder": "Vali kvartal",
+      "monthPlaceholder": "Vali kuu",
+      "weekPlaceholder": "Vali nädal",
+      "rangePlaceholder": [
+        "Algus kuupäev",
+        "Lõpu kuupäev"
+      ],
+      "rangeYearPlaceholder": [
+        "Algus aasta",
+        "Lõpu aasta"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Algus kvartal",
+        "Lõpu kvartal"
+      ],
+      "rangeMonthPlaceholder": [
+        "Algus kuu",
+        "Lõpu kuu"
+      ],
+      "rangeWeekPlaceholder": [
+        "Algus nädal",
+        "Lõpu nädal"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "et_EE",
+      "today": "Täna",
+      "now": "Praegu",
+      "backToToday": "Tagasi tänase juurde",
+      "ok": "OK",
+      "clear": "Tühista",
+      "week": "Nädal",
+      "month": "Kuu",
+      "year": "Aasta",
+      "timeSelect": "Vali aeg",
+      "dateSelect": "Vali kuupäev",
+      "monthSelect": "Vali kuu",
+      "yearSelect": "Vali aasta",
+      "decadeSelect": "Vali dekaad",
+      "previousMonth": "Eelmine kuu",
+      "nextMonth": "Järgmine kuu",
+      "previousYear": "Eelmine aasta",
+      "nextYear": "Järgmine aasta",
+      "previousDecade": "Eelmine dekaad",
+      "nextDecade": "Järgmine dekaad",
+      "previousCentury": "Eelmine sajand",
+      "nextCentury": "Järgmine sajand"
+    },
+    "timePickerLocale": {
+      "placeholder": "Vali aeg",
+      "rangePlaceholder": [
+        "Algusaeg",
+        "Lõpuaeg"
+      ]
+    }
+  },
+  "global": {
+    "placeholder": "Palun vali",
+    "close": "Sulge",
+    "show": "Näita",
+    "hide": "Peida",
+    "sortable": "sorteeritav"
+  },
+  "Table": {
+    "filterTitle": "Filtri menüü",
+    "filterConfirm": "OK",
+    "filterReset": "Nulli",
+    "filterEmptyText": "Filtreid pole",
+    "filterCheckAll": "Vali kõik",
+    "filterSearchPlaceholder": "Otsi filtritest",
+    "emptyText": "Andmed puuduvad",
+    "selectAll": "Vali kõik",
+    "selectInvert": "Inverteeri valik",
+    "selectNone": "Kustuta kõik andmed",
+    "selectionAll": "Vali kõik andmed",
+    "selectRow": "Vali rida",
+    "selectedRow": "Rida valitud",
+    "selectionMenu": "Valikumenüü",
+    "sortTitle": "Sorteeri",
+    "expand": "Laienda rida",
+    "collapse": "Ahenda rida",
+    "expandAll": "Laienda kõik read",
+    "collapseAll": "Ahenda kõik read",
+    "triggerDesc": "Klõpsa kahanevalt sortimiseks",
+    "triggerAsc": "Klõpsa kasvavalt sortimiseks",
+    "cancelSort": "Klõpsa sortimise tühistamiseks"
+  },
+  "Tour": {
+    "Next": "Järgmine",
+    "Previous": "Eelmine",
+    "Finish": "Lõpetada"
+  },
+  "Modal": {
+    "okText": "OK",
+    "cancelText": "Tühista",
+    "justOkText": "OK"
+  },
+  "Popconfirm": {
+    "okText": "OK",
+    "cancelText": "Tühista"
+  },
+  "Splitter": {
+    "toggleStartPanel": "Lülita alguspaneeli",
+    "toggleEndPanel": "Lülita lõpupaneeli"
+  },
+  "Transfer": {
+    "titles": [
+      "",
+      ""
+    ],
+    "searchPlaceholder": "Otsi siit",
+    "itemUnit": "kogus",
+    "itemsUnit": "kogused",
+    "remove": "Eemalda",
+    "selectCurrent": "Vali praegune leht",
+    "removeCurrent": "Eemalda praegune leht",
+    "selectAll": "Vali kõik",
+    "removeAll": "Eemalda kõik andmed",
+    "selectInvert": "Inverteeri valik",
+    "deselectAll": "Tühista kõik andmed"
+  },
+  "Upload": {
+    "uploading": "Üleslaadimine...",
+    "removeFile": "Eemalda fail",
+    "uploadError": "Üleslaadimise tõrge",
+    "previewFile": "Faili eelvaade",
+    "downloadFile": "Lae fail alla"
+  },
+  "Empty": {
+    "description": "Andmed puuduvad"
+  },
+  "Icon": {
+    "icon": "ikoon"
+  },
+  "Text": {
+    "edit": "Muuda",
+    "copy": "Kopeeri",
+    "copied": "Kopeeritud",
+    "expand": "Laienda",
+    "collapse": "Ahenda"
+  },
+  "Carousel": {
+    "prevSlide": "Eelmine slaid",
+    "nextSlide": "Järgmine slaid"
+  },
+  "Form": {
+    "optional": "(valikuline)",
+    "defaultValidateMessages": {
+      "default": "${label} välja valideerimise viga",
+      "required": "Palun sisesta ${label}",
+      "enum": "${label} peab olema üks järgmistest: [${enum}]",
+      "whitespace": "${label} ei saa olla tühi märk",
+      "date": {
+        "format": "${label} kuupäevavorming on kehtetu",
+        "parse": "${label} ei saa kuupäevaks teisendada",
+        "invalid": "${label} on vale kuupäev"
+      },
+      "types": {
+        "string": "${label} ei ole kehtiv ${type}",
+        "method": "${label} ei ole kehtiv ${type}",
+        "array": "${label} ei ole kehtiv ${type}",
+        "object": "${label} ei ole kehtiv ${type}",
+        "number": "${label} ei ole kehtiv ${type}",
+        "date": "${label} ei ole kehtiv ${type}",
+        "boolean": "${label} ei ole kehtiv ${type}",
+        "integer": "${label} ei ole kehtiv ${type}",
+        "float": "${label} ei ole kehtiv ${type}",
+        "regexp": "${label} ei ole kehtiv ${type}",
+        "email": "${label} ei ole kehtiv ${type}",
+        "url": "${label} ei ole kehtiv ${type}",
+        "hex": "${label} ei ole kehtiv ${type}"
+      },
+      "string": {
+        "len": "${label} peab koosnema ${len} tähemärgist",
+        "min": "${label} peab olema vähemalt ${min} tähemärki",
+        "max": "${label} peab olema kuni ${max} tähemärki",
+        "range": "${label} peab olema vahemikus ${min}–${max} tähemärki"
+      },
+      "number": {
+        "len": "${label} must be equal to ${len}",
+        "min": "${label} peab olema vähemalt ${min}",
+        "max": "${label} peab olema maksimaalne ${max}",
+        "range": "${label} peab olema vahemikus ${min}–${max}"
+      },
+      "array": {
+        "len": "Peab olema ${len} ${label}",
+        "min": "Vähemalt ${min} ${label}",
+        "max": "Maksimaalselt ${max} ${label}",
+        "range": "${label} summa peab olema vahemikus ${min}–${max}"
+      },
+      "pattern": {
+        "mismatch": "${label} ei vasta mustrile ${pattern}"
+      }
+    }
+  },
+  "QRCode": {
+    "expired": "QR-kood aegus",
+    "refresh": "Värskenda",
+    "scanned": "Skaneeritud"
+  },
+  "ColorPicker": {
+    "presetEmpty": "Tühi",
+    "transparent": "Läbipaistev",
+    "singleColor": "Ühevärviline",
+    "gradientColor": "Gradiendi värv"
+  }
+}

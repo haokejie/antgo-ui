@@ -45,7 +45,7 @@ import {
   sliderValue,
   tooltipText,
 } from "./logic";
-import { completionKey, getIndex } from "./native_gen.mjs";
+import { completionKey, getIndex } from "./model.mjs";
 
 function read(root: HTMLElement, context: ComponentContext) {
   const raw = parseSliderConfig(JSON.parse(root.dataset.antgoProps ?? ""));

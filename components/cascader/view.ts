@@ -5,7 +5,7 @@ import { checkpointDOM } from "../../internal/browser/shared/dom-checkpoint";
 import { captureFocus, restoreFocus } from "../../internal/browser/shared/focus";
 import { signature } from "../../internal/browser/shared/json";
 import { isRecord } from "../../internal/browser/shared/schema";
-import { type Presentation, SEARCH_MARK, scrollIntoParentView } from "./native_gen.mjs";
+import { type Presentation, SEARCH_MARK, scrollIntoParentView } from "./model.mjs";
 
 export function valueNode(
   value: unknown,

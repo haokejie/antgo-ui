@@ -1,0 +1,359 @@
+{
+  "locale": "pt",
+  "Pagination": {
+    "items_per_page": "/ página",
+    "jump_to": "Saltar",
+    "jump_to_confirm": "confirmar",
+    "page": "Página",
+    "prev_page": "Página Anterior",
+    "next_page": "Página Seguinte",
+    "prev_5": "Recuar 5 Páginas",
+    "next_5": "Avançar 5 Páginas",
+    "prev_3": "Recuar 3 Páginas",
+    "next_3": "Avançar 3 Páginas",
+    "page_size": "mărimea paginii"
+  },
+  "DatePicker": {
+    "lang": {
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": false,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "pt_PT",
+      "today": "Hoje",
+      "now": "Agora",
+      "backToToday": "Hoje",
+      "ok": "OK",
+      "clear": "Limpar",
+      "week": "Semana",
+      "month": "Mês",
+      "year": "Ano",
+      "timeSelect": "Hora",
+      "dateSelect": "Selecionar data",
+      "monthSelect": "Selecionar mês",
+      "yearSelect": "Selecionar ano",
+      "decadeSelect": "Selecionar década",
+      "previousMonth": "Mês anterior (PageUp)",
+      "nextMonth": "Mês seguinte (PageDown)",
+      "previousYear": "Ano anterior (Control + left)",
+      "nextYear": "Ano seguinte (Control + right)",
+      "previousDecade": "Última década",
+      "nextDecade": "Próxima década",
+      "previousCentury": "Último século",
+      "nextCentury": "Próximo século",
+      "shortWeekDays": [
+        "Dom",
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui",
+        "Sex",
+        "Sáb"
+      ],
+      "shortMonths": [
+        "Jan",
+        "Fev",
+        "Mar",
+        "Abr",
+        "Mai",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Set",
+        "Out",
+        "Nov",
+        "Dez"
+      ],
+      "placeholder": "Data",
+      "yearPlaceholder": "Ano",
+      "quarterPlaceholder": "Trimestre",
+      "monthPlaceholder": "Mês",
+      "weekPlaceholder": "Semana",
+      "rangePlaceholder": [
+        "Data inicial",
+        "Data final"
+      ],
+      "rangeYearPlaceholder": [
+        "Ano inicial",
+        "Ano final"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Trimestre inicial",
+        "Trimestre final"
+      ],
+      "rangeMonthPlaceholder": [
+        "Mês inicial",
+        "Mês final"
+      ],
+      "rangeWeekPlaceholder": [
+        "Semana inicial",
+        "Semana final"
+      ],
+      "monthFormat": "MMMM"
+    },
+    "timePickerLocale": {
+      "placeholder": "Hora",
+      "rangePlaceholder": [
+        "Hora de início",
+        "Hora de fim"
+      ]
+    }
+  },
+  "TimePicker": {
+    "placeholder": "Hora",
+    "rangePlaceholder": [
+      "Hora de início",
+      "Hora de fim"
+    ]
+  },
+  "Calendar": {
+    "lang": {
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": false,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "pt_PT",
+      "today": "Hoje",
+      "now": "Agora",
+      "backToToday": "Hoje",
+      "ok": "OK",
+      "clear": "Limpar",
+      "week": "Semana",
+      "month": "Mês",
+      "year": "Ano",
+      "timeSelect": "Hora",
+      "dateSelect": "Selecionar data",
+      "monthSelect": "Selecionar mês",
+      "yearSelect": "Selecionar ano",
+      "decadeSelect": "Selecionar década",
+      "previousMonth": "Mês anterior (PageUp)",
+      "nextMonth": "Mês seguinte (PageDown)",
+      "previousYear": "Ano anterior (Control + left)",
+      "nextYear": "Ano seguinte (Control + right)",
+      "previousDecade": "Última década",
+      "nextDecade": "Próxima década",
+      "previousCentury": "Último século",
+      "nextCentury": "Próximo século",
+      "shortWeekDays": [
+        "Dom",
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui",
+        "Sex",
+        "Sáb"
+      ],
+      "shortMonths": [
+        "Jan",
+        "Fev",
+        "Mar",
+        "Abr",
+        "Mai",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Set",
+        "Out",
+        "Nov",
+        "Dez"
+      ],
+      "placeholder": "Data",
+      "yearPlaceholder": "Ano",
+      "quarterPlaceholder": "Trimestre",
+      "monthPlaceholder": "Mês",
+      "weekPlaceholder": "Semana",
+      "rangePlaceholder": [
+        "Data inicial",
+        "Data final"
+      ],
+      "rangeYearPlaceholder": [
+        "Ano inicial",
+        "Ano final"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Trimestre inicial",
+        "Trimestre final"
+      ],
+      "rangeMonthPlaceholder": [
+        "Mês inicial",
+        "Mês final"
+      ],
+      "rangeWeekPlaceholder": [
+        "Semana inicial",
+        "Semana final"
+      ],
+      "monthFormat": "MMMM"
+    },
+    "timePickerLocale": {
+      "placeholder": "Hora",
+      "rangePlaceholder": [
+        "Hora de início",
+        "Hora de fim"
+      ]
+    }
+  },
+  "global": {
+    "placeholder": "Por favor, selecione",
+    "close": "Fechar",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "sortable": "classificável",
+    "clear": "Limpar"
+  },
+  "Table": {
+    "filterTitle": "Filtro",
+    "filterConfirm": "Aplicar",
+    "filterReset": "Repor",
+    "filterEmptyText": "Sem filtros",
+    "filterCheckAll": "Selecionar todos os itens",
+    "filterSearchPlaceholder": "Pesquisar nos filtros",
+    "emptyText": "Sem dados",
+    "selectAll": "Selecionar página atual",
+    "selectInvert": "Inverter página atual",
+    "selectNone": "Limpar todos os dados",
+    "selectionAll": "Selecionar todos os dados",
+    "selectRow": "Selecionar linha",
+    "selectedRow": "Linha selecionada",
+    "selectionMenu": "Menu de seleção",
+    "sortTitle": "Ordenar",
+    "expand": "Expandir linha",
+    "collapse": "Colapsar linha",
+    "expandAll": "Expandir todas as linhas",
+    "collapseAll": "Colapsar todas as linhas",
+    "triggerDesc": "Clique para ordenar decrescente",
+    "triggerAsc": "Clique para ordenar crescente",
+    "cancelSort": "Clique para cancelar ordenação"
+  },
+  "Tour": {
+    "Next": "Próximo",
+    "Previous": "Anterior",
+    "Finish": "Terminar"
+  },
+  "Modal": {
+    "okText": "OK",
+    "cancelText": "Cancelar",
+    "justOkText": "OK"
+  },
+  "Popconfirm": {
+    "okText": "OK",
+    "cancelText": "Cancelar"
+  },
+  "Splitter": {
+    "toggleStartPanel": "Alternar painel inicial",
+    "toggleEndPanel": "Alternar painel final"
+  },
+  "Transfer": {
+    "titles": [
+      "",
+      ""
+    ],
+    "searchPlaceholder": "Procurar...",
+    "itemUnit": "item",
+    "itemsUnit": "itens",
+    "remove": "Remover",
+    "selectCurrent": "Selecionar página atual",
+    "removeCurrent": "Remover página atual",
+    "selectAll": "Selecionar tudo",
+    "deselectAll": "Desmarcar tudo",
+    "removeAll": "Remover tudo",
+    "selectInvert": "Inverter página actual"
+  },
+  "Upload": {
+    "uploading": "A carregar...",
+    "removeFile": "Remover",
+    "uploadError": "Erro ao carregar",
+    "previewFile": "Pré-visualizar",
+    "downloadFile": "Descarregar"
+  },
+  "Empty": {
+    "description": "Sem dados"
+  },
+  "Icon": {
+    "icon": "ícone"
+  },
+  "Text": {
+    "edit": "Editar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "expand": "Expandir",
+    "collapse": "Colapsar"
+  },
+  "Carousel": {
+    "prevSlide": "Diapositivo anterior",
+    "nextSlide": "Diapositivo seguinte"
+  },
+  "Form": {
+    "optional": "(opcional)",
+    "defaultValidateMessages": {
+      "default": "Erro de validação no campo ${label}",
+      "required": "Por favor, introduza ${label}",
+      "enum": "${label} deve ser um dos valores [${enum}]",
+      "whitespace": "${label} não pode ser um carácter em branco",
+      "date": {
+        "format": "Formato da data ${label} é inválido",
+        "parse": "${label} não pode ser convertido para data",
+        "invalid": "${label} é uma data inválida"
+      },
+      "types": {
+        "string": "${label} não é um(a) ${type} válido(a)",
+        "method": "${label} não é um(a) ${type} válido(a)",
+        "array": "${label} não é um(a) ${type} válido(a)",
+        "object": "${label} não é um(a) ${type} válido(a)",
+        "number": "${label} não é um(a) ${type} válido(a)",
+        "date": "${label} não é um(a) ${type} válido(a)",
+        "boolean": "${label} não é um(a) ${type} válido(a)",
+        "integer": "${label} não é um(a) ${type} válido(a)",
+        "float": "${label} não é um(a) ${type} válido(a)",
+        "regexp": "${label} não é um(a) ${type} válido(a)",
+        "email": "${label} não é um(a) ${type} válido(a)",
+        "url": "${label} não é um(a) ${type} válido(a)",
+        "hex": "${label} não é um(a) ${type} válido(a)"
+      },
+      "string": {
+        "len": "${label} deve ter ${len} caracteres",
+        "min": "${label} deve ter pelo menos ${min} caracteres",
+        "max": "${label} deve ter até ${max} caracteres",
+        "range": "${label} deve ter entre ${min}-${max} caracteres"
+      },
+      "number": {
+        "len": "${label} deve ser igual a ${len}",
+        "min": "${label} deve ser no mínimo ${min}",
+        "max": "${label} deve ser no máximo ${max}",
+        "range": "${label} deve estar entre ${min}-${max}"
+      },
+      "array": {
+        "len": "Deve ter ${len} ${label}",
+        "min": "Pelo menos ${min} ${label}",
+        "max": "No máximo ${max} ${label}",
+        "range": "A quantidade de ${label} deve estar entre ${min}-${max}"
+      },
+      "pattern": {
+        "mismatch": "${label} não corresponde ao padrão ${pattern}"
+      }
+    }
+  },
+  "QRCode": {
+    "expired": "Código QR expirou",
+    "refresh": "Atualizar",
+    "scanned": "Digitalizado"
+  },
+  "ColorPicker": {
+    "presetEmpty": "Vazio",
+    "transparent": "Transparente",
+    "singleColor": "Simples",
+    "gradientColor": "Gradiente"
+  },
+  "Input": {
+    "otpCell": "Carácter ${index} de ${total}"
+  }
+}

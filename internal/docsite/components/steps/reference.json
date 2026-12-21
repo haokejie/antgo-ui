@@ -1,0 +1,220 @@
+{
+  "Group": "导航",
+  "Order": 6,
+  "Subtitle": "步骤条",
+  "Slug": "steps",
+  "Name": "Steps",
+  "Package": "steps",
+  "Upstream": "steps",
+  "Description": "引导用户按照流程完成任务的导航条。",
+  "When": "当任务复杂或者存在先后关系时，将其分解成一系列步骤，从而简化任务。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "simple",
+      "Title": "基本用法",
+      "Description": "简单的步骤条，使用 Variant 属性来设置不同的样式，使用 Size 控制大小。"
+    },
+    {
+      "Key": "error",
+      "Title": "步骤运行错误",
+      "Description": "使用 Steps 的 Status 属性来指定当前步骤的状态。"
+    },
+    {
+      "Key": "vertical",
+      "Title": "竖直方向的步骤条",
+      "Description": "简单的竖直方向的步骤条。"
+    },
+    {
+      "Key": "clickable",
+      "Title": "可点击",
+      "Description": "设置 OnChange 后，Steps 变为可点击状态。"
+    },
+    {
+      "Key": "panel",
+      "Title": "面板式步骤",
+      "Description": "面板类型的步骤条。"
+    },
+    {
+      "Key": "icon",
+      "Title": "带图标的步骤条",
+      "Description": "通过设置 Items 的 Icon 属性，可以启用自定义图标。"
+    },
+    {
+      "Key": "title-placement",
+      "Title": "标签放置位置与进度",
+      "Description": "使用 TitlePlacement 设置标签位置，通过 Percent 显示进度。"
+    },
+    {
+      "Key": "max-count",
+      "Title": "限量展示",
+      "Description": "通过 MaxCount 限制可见步骤数量，多余步骤会聚合为省略号步骤。"
+    },
+    {
+      "Key": "progress-dot",
+      "Title": "点状步骤条",
+      "Description": "包含步骤点的进度条。"
+    },
+    {
+      "Key": "nav",
+      "Title": "导航步骤",
+      "Description": "导航类型的步骤条。"
+    },
+    {
+      "Key": "inline",
+      "Title": "内联步骤",
+      "Description": "内联类型的步骤条，适用于列表内容场景中展示对象所在流程、当前状态的情况。"
+    },
+    {
+      "Key": "inline-variant",
+      "Title": "内联样式组合",
+      "Description": "内联步骤条修改样式，通过 Offset 进行对齐。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含 flex 布局、禁止换行、对齐方式、CSS 变量等步骤条容器的基础样式。"
+    },
+    {
+      "Name": "item",
+      "Description": "步骤项元素，包含 flex 布局、相对定位等单个步骤项的基础容器样式。"
+    },
+    {
+      "Name": "itemWrapper",
+      "Description": "步骤项内裹元素，包含 flex 布局、禁止换行、顶部内边距等步骤项内容的包装样式。"
+    },
+    {
+      "Name": "itemIcon",
+      "Description": "步骤项图标元素，包含图标的尺寸、定位、字体大小等图标显示相关样式。"
+    },
+    {
+      "Name": "itemHeader",
+      "Description": "步骤项头部元素，包含 flex 布局、禁止换行、对齐方式等头部区域的布局样式。"
+    },
+    {
+      "Name": "itemTitle",
+      "Description": "步骤项标题元素，包含颜色、字体大小、行高、文字换行、过渡动画等标题文字样式。"
+    },
+    {
+      "Name": "itemSubtitle",
+      "Description": "步骤项副标题元素，包含颜色、字体权重、字体大小、行高、外边距、文字换行等副标题样式。"
+    },
+    {
+      "Name": "itemSection",
+      "Description": "步骤项区域元素，包含步骤项内容区域的布局和样式。"
+    },
+    {
+      "Name": "itemContent",
+      "Description": "步骤项内容元素，包含颜色、字体大小、行高、文字换行、过渡动画等内容文字样式。"
+    },
+    {
+      "Name": "itemRail",
+      "Description": "步骤项连接线元素，包含边框样式、边框宽度、过渡动画等连接线的样式。"
+    },
+    {
+      "Name": "wrapper",
+      "Description": "步骤项内裹元素。"
+    },
+    {
+      "Name": "icon",
+      "Description": "步骤项图标元素。"
+    },
+    {
+      "Name": "header",
+      "Description": "步骤项头部元素。"
+    },
+    {
+      "Name": "title",
+      "Description": "步骤项标题元素。"
+    },
+    {
+      "Name": "subtitle",
+      "Description": "步骤项副标题元素。"
+    },
+    {
+      "Name": "section",
+      "Description": "步骤项区域元素。"
+    },
+    {
+      "Name": "content",
+      "Description": "步骤项内容元素。"
+    },
+    {
+      "Name": "rail",
+      "Description": "步骤项连接线元素。"
+    }
+  ],
+  "Fields": {
+    "Content": "步骤的详情描述，可选。",
+    "Title": "标题。",
+    "SubTitle": "子标题。",
+    "Description": "步骤的详情描述，可选。",
+    "Icon": "步骤图标的类型，可选。",
+    "Disabled": "禁用点击。",
+    "Status": "指定当前步骤的状态，可选 wait process finish error。",
+    "Items": "配置选项卡内容。",
+    "Current": "指定当前步骤，从 0 开始记数。在子 Step 元素中，可以通过 status 属性覆盖状态。",
+    "Initial": "起始序号，从 0 开始记数。",
+    "Type": "步骤条类型，可选 default dot inline navigation panel。",
+    "Orientation": "指定步骤条方向。目前支持水平（horizontal）和竖直（vertical）两种方向。",
+    "Direction": "指定步骤条方向。目前支持水平（horizontal）和竖直（vertical）两种方向。",
+    "TitlePlacement": "指定标签放置位置，默认水平放图标右侧，可选 vertical 放图标下方。",
+    "LabelPlacement": "指定标签放置位置，默认水平放图标右侧，可选 vertical 放图标下方。",
+    "Variant": "设置样式变体。",
+    "Size": "指定大小，目前支持普通（medium）和迷你（small）。",
+    "Responsive": "当屏幕宽度小于 xs 断点（默认 576px）时自动变为垂直模式。",
+    "Percent": "当前 process 步骤显示的进度条进度（只对基本类型的 Steps 生效）。",
+    "BindItemCount": "绑定参与布局的前 N 个步骤，N 为 0 到 len(Items) 的整数。先按 N 取值，再应用 MaxCount。",
+    "MaxCount": "最大可见步骤项数量（>= 3）。超出数量的步骤区间会聚合成禁用的省略号步骤。",
+    "IconRender": "自定义渲染图标，请优先使用 items.icon。",
+    "ProgressDot": "点状步骤条，可以设置为一个 function，请使用 type=\"dot\" 替代。titlePlacement 将强制为 vertical。",
+    "OnChange": "点击切换步骤时触发。"
+  },
+  "Defaults": {
+    "Item.Disabled": "false",
+    "Item.Status": "process",
+    "Props.Current": "0",
+    "Props.Initial": "0",
+    "Props.Type": "default",
+    "Props.Orientation": "horizontal",
+    "Props.Direction": "horizontal",
+    "Props.TitlePlacement": "horizontal",
+    "Props.LabelPlacement": "horizontal",
+    "Props.Variant": "filled",
+    "Props.Size": "medium",
+    "Props.Responsive": "true",
+    "Props.Status": "process",
+    "Props.ProgressDot": "false"
+  },
+  "Tokens": {
+    "customIconFontSize": "自定义图标大小",
+    "customIconSize": "自定义图标容器尺寸",
+    "customIconTop": "自定义图标 top",
+    "dotCurrentSize": "点状步骤点当前大小",
+    "dotSize": "点状步骤点大小",
+    "finishIconBgColor": "已完成步骤图标背景色",
+    "finishIconBorderColor": "已完成步骤图标边框颜色",
+    "iconFontSize": "图标大小",
+    "iconSize": "图标容器尺寸",
+    "iconSizeSM": "小号步骤条图标大小",
+    "iconTop": "图标 top",
+    "navArrowColor": "可跳转步骤条箭头颜色",
+    "navContentMaxWidth": "可跳转步骤条内容最大宽度",
+    "titleLineHeight": "标题行高",
+    "waitIconBgColor": "等待步骤图标背景色",
+    "waitIconBorderColor": "等待步骤图标边框色",
+    "waitIconColor": "等待步骤图标颜色"
+  },
+  "FAQ": [
+    {
+      "Question": "第一步的序号是多少？",
+      "Answer": "当前步骤从 0 开始计数。将步骤切换事件绑定到页面状态，可以让步骤指示器与正文同步切换。"
+    }
+  ]
+}

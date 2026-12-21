@@ -29,13 +29,13 @@ import { activateStructuralStyle } from "../../internal/browser/shared/structura
 import { resolveZIndex } from "../../internal/browser/shared/z-index";
 import { styleHashClass } from "../../internal/browser/theme/style-mode";
 import { clockValue } from "../../internal/dateclock/clock";
-import type { Action as PanelAction } from "../../internal/pickerpanel/native_gen.mjs";
+import type { Action as PanelAction } from "../../internal/pickerpanel/model.mjs";
 import {
   type ColumnType,
   dateTimeEvent,
   timeEvent,
   type UnitValue,
-} from "../../internal/pickertime/native_gen.mjs";
+} from "../../internal/pickertime/model.mjs";
 import rules from "../../internal/schema/datepickerstyles/rules.json";
 import links from "../../internal/schema/sharedlinkstyles/rules.json";
 import { syncAppearance } from "./appearance";
@@ -71,7 +71,7 @@ import {
   rangeRenderValues,
   rangeTimeInput,
   transitionRange,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import {
   focusPanelForModeChange,
   type PanelRows,

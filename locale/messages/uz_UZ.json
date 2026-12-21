@@ -1,0 +1,309 @@
+{
+  "locale": "uz-latn",
+  "Pagination": {
+    "items_per_page": "/ sah.",
+    "jump_to": "O'tish",
+    "jump_to_confirm": "tasdiqlash",
+    "page": "Sahifa",
+    "prev_page": "Orqaga",
+    "next_page": "Oldinga",
+    "prev_5": "Oldingi 5",
+    "next_5": "Keyingi 5",
+    "prev_3": "Oldingi 3",
+    "next_3": "Keyingi 3",
+    "page_size": "sahifa hajmi"
+  },
+  "DatePicker": {
+    "lang": {
+      "placeholder": "Sanani tanlang",
+      "yearPlaceholder": "Yilni tanlang",
+      "quarterPlaceholder": "Chorakni tanlang",
+      "monthPlaceholder": "Oyni tanlang",
+      "weekPlaceholder": "Haftani tanlang",
+      "rangePlaceholder": [
+        "Boshlanish sanasi",
+        "Tugallanish sanasi"
+      ],
+      "rangeYearPlaceholder": [
+        "Boshlanish yili",
+        "Tugallanish yili"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Boshlanish choragi",
+        "Tugallanish choragi"
+      ],
+      "rangeMonthPlaceholder": [
+        "Boshlanish oyi",
+        "Tugallanish oyi"
+      ],
+      "rangeWeekPlaceholder": [
+        "Boshlanish haftasi",
+        "Tugallanish haftasi"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "uz_UZ",
+      "today": "Bugun",
+      "now": "Hozir",
+      "backToToday": "Bugunga qaytish",
+      "ok": "OK",
+      "clear": "Toza",
+      "week": "Xafta",
+      "month": "Oy",
+      "year": "Yil",
+      "timeSelect": "vaqtni tanlang",
+      "dateSelect": "sanani tanlang",
+      "weekSelect": "Haftani tanlang",
+      "monthSelect": "Oyni tanlang",
+      "yearSelect": "Yilni tanlang",
+      "decadeSelect": "O'n yilni tanlang",
+      "previousMonth": "Oldingi oy",
+      "nextMonth": "Keyingi oy",
+      "previousYear": "O'tgan yili",
+      "nextYear": "Keyingi yil",
+      "previousDecade": "Oxirgi o'n yil",
+      "nextDecade": "Keyingi o'n yil",
+      "previousCentury": "O'tgan asr",
+      "nextCentury": "Keyingi asr"
+    },
+    "timePickerLocale": {
+      "placeholder": "Vaqtni tanlang",
+      "rangePlaceholder": [
+        "Boshlanish vaqti",
+        "Tugallanish vaqti"
+      ]
+    }
+  },
+  "TimePicker": {
+    "placeholder": "Vaqtni tanlang",
+    "rangePlaceholder": [
+      "Boshlanish vaqti",
+      "Tugallanish vaqti"
+    ]
+  },
+  "Calendar": {
+    "lang": {
+      "placeholder": "Sanani tanlang",
+      "yearPlaceholder": "Yilni tanlang",
+      "quarterPlaceholder": "Chorakni tanlang",
+      "monthPlaceholder": "Oyni tanlang",
+      "weekPlaceholder": "Haftani tanlang",
+      "rangePlaceholder": [
+        "Boshlanish sanasi",
+        "Tugallanish sanasi"
+      ],
+      "rangeYearPlaceholder": [
+        "Boshlanish yili",
+        "Tugallanish yili"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Boshlanish choragi",
+        "Tugallanish choragi"
+      ],
+      "rangeMonthPlaceholder": [
+        "Boshlanish oyi",
+        "Tugallanish oyi"
+      ],
+      "rangeWeekPlaceholder": [
+        "Boshlanish haftasi",
+        "Tugallanish haftasi"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "uz_UZ",
+      "today": "Bugun",
+      "now": "Hozir",
+      "backToToday": "Bugunga qaytish",
+      "ok": "OK",
+      "clear": "Toza",
+      "week": "Xafta",
+      "month": "Oy",
+      "year": "Yil",
+      "timeSelect": "vaqtni tanlang",
+      "dateSelect": "sanani tanlang",
+      "weekSelect": "Haftani tanlang",
+      "monthSelect": "Oyni tanlang",
+      "yearSelect": "Yilni tanlang",
+      "decadeSelect": "O'n yilni tanlang",
+      "previousMonth": "Oldingi oy",
+      "nextMonth": "Keyingi oy",
+      "previousYear": "O'tgan yili",
+      "nextYear": "Keyingi yil",
+      "previousDecade": "Oxirgi o'n yil",
+      "nextDecade": "Keyingi o'n yil",
+      "previousCentury": "O'tgan asr",
+      "nextCentury": "Keyingi asr"
+    },
+    "timePickerLocale": {
+      "placeholder": "Vaqtni tanlang",
+      "rangePlaceholder": [
+        "Boshlanish vaqti",
+        "Tugallanish vaqti"
+      ]
+    }
+  },
+  "global": {
+    "placeholder": "Iltimos tanlang",
+    "close": "Yopish",
+    "show": "Ko'rsat",
+    "hide": "Yashir",
+    "sortable": "saralanadigan"
+  },
+  "Table": {
+    "filterTitle": "Filtr",
+    "filterConfirm": "OK",
+    "filterReset": "Bekor qilish",
+    "filterEmptyText": "Filtrlarsiz",
+    "filterCheckAll": "Barcha elementlarni tanlash",
+    "filterSearchPlaceholder": "Filtrlarda qidiruv",
+    "emptyText": "Ma'lumotlar topilmadi",
+    "selectAll": "Barchasini tanlash",
+    "selectInvert": "Tanlovni aylantirish",
+    "selectNone": "Barcha ma'lumotlarni tozalang",
+    "selectionAll": "Barchasini tanlash",
+    "selectRow": "Qatorni tanlash",
+    "selectedRow": "Qator tanlandi",
+    "selectionMenu": "Tanlash menyusi",
+    "sortTitle": "Tartiblash",
+    "expand": "Qatorni yoyish",
+    "collapse": "Qatorni yig'ish",
+    "expandAll": "Barcha qatorlarni yoyish",
+    "collapseAll": "Barcha qatorlarni yig'ish",
+    "triggerDesc": "Kamayish tartibida tartiblash uchun bosing",
+    "triggerAsc": "O'sish tartibida tartiblash uchun bosing",
+    "cancelSort": "Tartiblashni bekor qilish uchun bosing"
+  },
+  "Tour": {
+    "Next": "Keyingi",
+    "Previous": "Ortga",
+    "Finish": "Tugatish"
+  },
+  "Modal": {
+    "okText": "OK",
+    "cancelText": "Yopish",
+    "justOkText": "OK"
+  },
+  "Popconfirm": {
+    "okText": "OK",
+    "cancelText": "Bekor qilish"
+  },
+  "Splitter": {
+    "toggleStartPanel": "Boshlang‘ich panelni almashtirish",
+    "toggleEndPanel": "Yakuniy panelni almashtirish"
+  },
+  "Transfer": {
+    "titles": [
+      "",
+      ""
+    ],
+    "searchPlaceholder": "Qidiruv",
+    "itemUnit": "elem.",
+    "itemsUnit": "elem.",
+    "remove": "Oʻchirish",
+    "selectAll": "Barcha ma'lumotlarni tanlash",
+    "selectCurrent": "Joriy sahifani tanlash",
+    "selectInvert": "Tanlovni aylantirish",
+    "removeAll": "Barcha ma'lumotlarni o'chirish",
+    "removeCurrent": "Joriy sahifani o'chirish",
+    "deselectAll": "Barcha ma'lumotlarni bekor qiling"
+  },
+  "Upload": {
+    "uploading": "Yuklanmoqda...",
+    "removeFile": "Faylni o'chirish",
+    "uploadError": "Yuklashda xatolik yuz berdi",
+    "previewFile": "Faylni oldindan ko'rish",
+    "downloadFile": "Faylni yuklash"
+  },
+  "Empty": {
+    "description": "Maʼlumot topilmadi"
+  },
+  "Icon": {
+    "icon": "ikonka"
+  },
+  "Text": {
+    "edit": "Tahrirlash",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "expand": "Yoyish",
+    "collapse": "Yigʻish"
+  },
+  "Carousel": {
+    "prevSlide": "Oldingi slayd",
+    "nextSlide": "Keyingi slayd"
+  },
+  "Form": {
+    "optional": "(shart emas)",
+    "defaultValidateMessages": {
+      "default": "${label} maydonini tekshirishda xatolik yuz berdi",
+      "required": "Iltimos, ${label} kiriting",
+      "enum": "${label}, [${enum}] dan biri boʻlishi kerak",
+      "whitespace": "${label} boʻsh boʻlishi mumkin emas",
+      "date": {
+        "format": "${label} toʻgʻri sana formatida emas",
+        "parse": "${label} sanaga aylantirilmaydi",
+        "invalid": "${label} toʻgʻri sana emas"
+      },
+      "types": {
+        "string": "${label} ${type} turi emas",
+        "method": "${label} ${type} turi emas",
+        "array": "${label} ${type} turi emas",
+        "object": "${label} ${type} turi emas",
+        "number": "${label} ${type} turi emas",
+        "date": "${label} ${type} turi emas",
+        "boolean": "${label} ${type} turi emas",
+        "integer": "${label} ${type} turi emas",
+        "float": "${label} ${type} turi emas",
+        "regexp": "${label} ${type} turi emas",
+        "email": "${label} ${type} turi emas",
+        "url": "${label} ${type} turi emas",
+        "hex": "${label} ${type} turi emas"
+      },
+      "string": {
+        "len": "${label}, ${len} ta belgidan iborat boʻlishi kerak",
+        "min": "${label} kamida ${min} ta belgidan iborat boʻlishi kerak",
+        "max": "${label} koʻpi bilan ${max} ta belgidan iborat boʻlishi kerak",
+        "range": "${label} uzunligi ${min}-${max} belgilar orasida boʻlishi kerak"
+      },
+      "number": {
+        "len": "${label}, ${len} ga teng boʻlishi kerak",
+        "min": "${label}, ${min} dan katta yoki teng boʻlishi kerak",
+        "max": "${label}, ${max} dan kichik yoki teng boʻlishi kerak",
+        "range": "${label}, ${min}-${max} orasida boʻlishi kerak"
+      },
+      "array": {
+        "len": "${label} elementlari soni ${len} ga teng boʻlishi kerak",
+        "min": "${label} elementlari soni ${min} dan katta yoki teng boʻlishi kerak",
+        "max": "${label} elementlari soni ${max} dan kam yoki teng boʻlishi kerak",
+        "range": "${label} elementlari soni ${min} va ${max} orasida boʻlishi kerak"
+      },
+      "pattern": {
+        "mismatch": "${label}, ${pattern} andazasiga mos emas"
+      }
+    }
+  },
+  "QRCode": {
+    "expired": "QR-kod eskirgan",
+    "refresh": "Yangilash",
+    "scanned": "Skanerlangan"
+  },
+  "ColorPicker": {
+    "presetEmpty": "Bo'sh",
+    "transparent": "Shaffof",
+    "singleColor": "Yagona rang",
+    "gradientColor": "Gradient rangi"
+  }
+}

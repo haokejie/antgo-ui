@@ -1,5 +1,5 @@
 // Ant Design 6.7.4 Tag style/index.ts and hooks/useColor.ts. MIT.
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from '../primitives/color';
 export const prepareComponentToken = (token) => {
  const color = new FastColor(token.colorBgSolid);
  const rgb = color.toRgb();

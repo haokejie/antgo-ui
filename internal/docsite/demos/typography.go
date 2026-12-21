@@ -19,17 +19,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const TypographyExample = `typography.Title(typography.TitleProps{
-    BlockProps: typography.BlockProps{
-        Props: typography.Props{Content: content.Text("开始使用 AntGo UI")},
-    },
-    Level: option.Some(2.0),
-})
-typography.Paragraph(typography.ParagraphProps{
-    Props: typography.Props{Content: content.Text("使用 Go / templ 组织正文。")},
-    Copyable: true,
-})`
-
 func TypographyScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	wrap := func(children ...templ.Component) templ.Component {
 		return element.New("div", element.Props{Style: semantic.Style{"width": "100%", "min-width": "0"}}, children...)

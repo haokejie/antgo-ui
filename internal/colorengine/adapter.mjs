@@ -5,7 +5,7 @@ import {
   getColorAlpha,
   getGradientPercentColor,
   RcColor,
-} from "@antgo/color-native-source";
+} from "./channels.mjs";
 import { computedValue } from "../browser/shared/computed";
 import { cacheFields, channels, decodeColor, plain, readColor } from "./snapshot.mjs";
 

@@ -1,0 +1,12 @@
+package affixdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ affixExample }</code></pre>
+		<p>OffsetTop / OffsetBottom 保留显式零值、负数与小数。两者均省略时默认 top=0，同时指定时 top 优先。Target 零值继承 Provider.TargetContainer，根默认 Window；Element 每次按 ID 解析，尚未存在时返回原生 null，None 显式阻断继承。null 或四项全零的隐藏矩形保持已有固定状态，首次 null 不固定。</p>
+		<p>Class / Provider.Affix.Class 与 Style 在外层占位根，RootClass / prefix / hash / CSSVar 类只在固定后的内部根。OnChange 接收 affix.Change.Affixed，按创建测量任务时的渲染状态判断；两个独立 RAF 可分别通知相同的 true，与原生一致。Ref.UpdatePosition 返回本地命令。Provider.Affix 是整体替换的静态 class/style 对象。</p>
+		<p>theme.Components["Affix"].Token 支持 zIndexPopup，默认为 zIndexBase+10。hash 随当前主题更新，zeroRuntime 保留实例首次挂载模式；零运行时结构样式需显式包含 affix.Styles()。动态几何继续使用 nonce CSS。外层 padding 会形成原生同样的占位尺寸反馈，内容间距应放在 children 内层。</p>
+	}
+}

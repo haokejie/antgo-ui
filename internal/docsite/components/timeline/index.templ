@@ -1,0 +1,10 @@
+package timelinedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ TimelineExample }</code></pre>
+		<p>Items 的 Title 和 Content 分别显示时间与事件内容，Color、Icon 和 Loading 设置节点。Mode 支持 start、end、alternate；Reverse 反转显示顺序，TitleSpan 设置标题所占列数或百分比。</p>
+	}
+}

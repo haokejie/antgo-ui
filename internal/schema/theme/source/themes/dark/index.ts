@@ -1,5 +1,5 @@
-import { generate } from '@ant-design/colors';
-import type { DerivativeFunc } from '@ant-design/cssinjs';
+import { generate } from '../../palette';
+type DerivativeFunc<S, M> = (seed: S, previous?: M) => M;
 
 import type { MapToken, PresetColorType, SeedToken } from '../../interface';
 import { PresetColors } from '../../interface/presetColors';

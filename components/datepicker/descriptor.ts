@@ -4,7 +4,7 @@ import { validateExpression } from "../../internal/browser/shared/expression";
 import { validatePreparedContent } from "../../internal/browser/shared/prepared-content";
 import { validateClock } from "../../internal/dateclock/clock";
 import { spec, stylePlan } from "./logic";
-import { initial, initialRange } from "./native_gen.mjs";
+import { initial, initialRange } from "./model.mjs";
 import { validatePresets } from "./presets";
 import { rangeSpec } from "./range-logic";
 export function read(root: HTMLElement) {

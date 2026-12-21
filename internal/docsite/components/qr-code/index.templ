@@ -1,0 +1,10 @@
+package qrcodedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ QRCodeExample }</code></pre>
+		<p>Type 选择 Canvas 或 SVG，Size 设置尺寸，ErrorLevel 设置纠错等级。Color、BgColor、MarginSize 和 Bordered 控制外观；Status 展示加载、过期或已扫描状态，OnRefresh 通过 Go 事件刷新内容。StatusRender 支持自定义状态内容。</p>
+	}
+}

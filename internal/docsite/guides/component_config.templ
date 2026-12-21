@@ -1,0 +1,50 @@
+package guides
+
+templ ComponentConfig(gallery templ.Component) {
+	<h1>根组件配置</h1>
+	<p class="docs-lead">页面与局部 Provider 共用配置编码，组件默认值按对象替换，Region 继承目标作用域。</p>
+	@previewThemes()
+	<p><a href="/configuration">通用配置</a></p>
+	@gallery
+	<h2>Go 与 templ 用法</h2>
+	<pre id="root-config-example"><code>{ rootConfigurationExample }</code></pre>
+	<h2>根组件默认值</h2>
+	<div class="docs-table-scroll">
+		<table id="root-config-api" aria-label="根组件配置参数">
+			<thead><tr><th>PageProps.Config 字段</th><th>行为</th></tr></thead>
+			<tbody>
+				<tr><td>Radio / Result</td><td>semantic.Config 提供普通 Class / Style、语义部位 ClassNames / Styles 与注册的纯 Go Resolve。</td></tr>
+				<tr><td>Tag</td><td>TagConfig 提供样式、Variant、Closable、CloseIcon、CloseRenderer 与安全的关闭属性。</td></tr>
+				<tr><td>Alert</td><td>AlertConfig 提供样式、Variant、状态图标与关闭默认值；Close 对象只提供图标及 aria/data 属性。</td></tr>
+				<tr><td>局部 Provider</td><td>nil 继承；非 nil 空组件对象整体清除继承。组件自身参数优先，主题 inherit=false 只重置主题。</td></tr>
+			</tbody>
+		</table>
+	</div>
+	<p>PageProps.Config 的 ID / Key 固定；局部作用域使用 config.Provider。无效配置和未注册的语义或内容引用在业务渲染前拒绝。Region 使用目标作用域恢复相同配置，普通 Go 与 templ 使用同一入口，消费者无需 Node。</p>
+}
+
+const rootConfigurationExample = `registry, err := content.NewRegistry(content.Definition{
+    Name: "go:close@1", Content: icons.CloseOutlined(),
+})
+if err != nil { return err }
+closeIcon, err := registry.Ref("go:close@1")
+if err != nil { return err }
+app, err := antgo.New(antgo.Options{Contents: registry})
+if err != nil { return err }
+defaults := config.Props{
+    Radio: &semantic.Config{Class: "radio-default"},
+    Result: &semantic.Config{Style: semantic.Style{"padding": "20px"}},
+    Tag: &config.TagConfig{Closable: option.Some(true)},
+    Alert: &config.AlertConfig{Close: &config.AlertCloseConfig{
+        Icon: content.Use(closeIcon),
+        Attrs: map[string]string{"aria-label": "关闭提示"},
+    }},
+}
+app.Document(antgo.PageProps{Config: defaults},
+    radio.New(radio.Props{}, antgo.Text("选择")),
+    tag.New(tag.Props{}, antgo.Text("标签")),
+    alert.New(alert.Props{Title: content.Text("提示")}),
+    result.New(result.Props{Title: content.Text("结果")}),
+    config.Provider(config.Props{Tag: &config.TagConfig{}},
+        tag.New(tag.Props{}, antgo.Text("清除关闭默认值"))),
+)`

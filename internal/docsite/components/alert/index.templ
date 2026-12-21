@@ -1,0 +1,14 @@
+package alertdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ alertExample }</code></pre>
+		<h2>内容与配置</h2>
+		<p>Title / Message / Description / Icon / Action / CloseIcon 使用 content.Node，保留未指定、null、false、true、空字符串和 0。Title 采用 title ?? message；Description / Action 按固定上游逻辑存在性创建包装。Alert 只有具名槽位，不渲染 templ children。Provider.Alert 整体替换；七个语义部位支持静态与纯 Go resolver，Props 只归一 prefix / variant / type / showIcon / closable。</p>
+		<h2>关闭与生命周期</h2>
+		<p>Closable 为 option.Value[bool]，Close 对象包含 Icon / Disabled / Attrs / OnClose / AfterClose，两入口互斥。CloseText 真值可越过 Closable=false；CloseIcon=0 或空字符串仍开启按钮。关闭点击忽略 preventDefault，继续冒泡；动画结束移除真实根和其子组件，完成事务后发布 AfterClose。Provider 的关闭对象只提供 Icon 与 aria/data 属性，禁用和回调取局部 Close。</p>
+		<p>Ref.ID() 指向真实 Alert div。内部 display:contents 控制节点保持关闭快照，额外 DOM 为 Go 生命周期映射；Class / RootClass / Style / Attrs / Role 均只作用真实 div。Region 同身份保留关闭，reset 则重新创建。ErrorBoundary 明确接收 Go Error / Stack；Error=nil 时透明输出 children，渲染错误与 panic 仍由应用处理，不执行 React CSR componentDidCatch。</p>
+	}
+}

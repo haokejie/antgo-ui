@@ -9,7 +9,7 @@ before(async () => {
       resolveDir: new URL("../../", import.meta.url).pathname,
       loader: "ts",
       contents:
-        'export {tableSpec} from "./components/table/logic"; export {initial,plan,transition} from "./components/table/native_gen.mjs"; export {Models} from "./internal/browser/runtime/models";',
+        'export {tableSpec} from "./components/table/logic"; export {initial,plan,transition} from "./components/table/model.mjs"; export {Models} from "./internal/browser/runtime/models";',
     },
     nodePaths: [new URL("../../tools/web/node_modules", import.meta.url).pathname],
     bundle: true,

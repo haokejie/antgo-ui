@@ -1,0 +1,167 @@
+{
+  "Group": "通用",
+  "Order": 2,
+  "Subtitle": "悬浮按钮",
+  "Slug": "float-button",
+  "Name": "FloatButton",
+  "Package": "floatbutton",
+  "Upstream": "float-button",
+  "Description": "悬浮于页面上方的按钮。",
+  "When": "用于网站上的全局功能。无论浏览到何处都可以看见的按钮。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的用法。"
+    },
+    {
+      "Key": "type",
+      "Title": "类型",
+      "Description": "通过 Type 改变悬浮按钮的类型。"
+    },
+    {
+      "Key": "shape",
+      "Title": "形状",
+      "Description": "通过 Shape 设置不同的形状。"
+    },
+    {
+      "Key": "content",
+      "Title": "描述",
+      "Description": "可以通过 Content 设置文字内容。"
+    },
+    {
+      "Key": "tooltip",
+      "Title": "含有气泡卡片的悬浮按钮",
+      "Description": "设置 Tooltip 属性，即可开启气泡卡片。"
+    },
+    {
+      "Key": "group",
+      "Title": "悬浮按钮组",
+      "Description": "使用 floatbutton.Group 组合多个按钮，统一设置按钮形状。"
+    },
+    {
+      "Key": "group-menu",
+      "Title": "菜单模式",
+      "Description": "设置 Trigger 属性即可开启菜单模式。提供 hover 和 click 两种触发方式。"
+    },
+    {
+      "Key": "controlled",
+      "Title": "受控模式",
+      "Description": "两组菜单通过 OpenWhen 读取同一个开关。只有切换开关才会展开或收起菜单，点击悬浮按钮或空白处不会改变开关状态。"
+    },
+    {
+      "Key": "placement",
+      "Title": "弹出方向",
+      "Description": "自定义弹出位置，提供了四个预设值：top、right、bottom、left，默认值为 top。"
+    },
+    {
+      "Key": "draggable",
+      "Title": "可拖拽",
+      "Description": "拖动悬浮按钮来改变位置。"
+    },
+    {
+      "Key": "back-top",
+      "Title": "回到顶部",
+      "Description": "返回页面顶部的操作按钮。"
+    },
+    {
+      "Key": "progress-ring",
+      "Title": "滚动进度",
+      "Description": "通过 ShowProgress 在回到顶部按钮边缘展示当前滚动进度。"
+    },
+    {
+      "Key": "badge",
+      "Title": "徽标数",
+      "Description": "右上角附带圆形徽标数字的悬浮按钮。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置悬浮按钮的基础样式、形状尺寸、类型主题、固定定位、层级、阴影、间距等容器样式。"
+    },
+    {
+      "Name": "icon",
+      "Description": "图标元素，设置按钮内图标的尺寸、颜色、行高、对齐等图标显示样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "内容元素，设置按钮内文字内容的字体大小、颜色、对齐、换行等文本显示样式。"
+    },
+    {
+      "Name": "list",
+      "Description": "列表元素，设置按钮组列表的Flex布局、圆角、阴影、动画过渡、垂直对齐等列表容器样式。"
+    },
+    {
+      "Name": "item",
+      "Description": "列表项元素，设置单个悬浮按钮的样式、尺寸、形状、类型、状态、图标内容等按钮基础样式。"
+    },
+    {
+      "Name": "itemIcon",
+      "Description": "列表项图标元素，设置悬浮按钮内图标的尺寸、颜色、对齐等图标显示样式。"
+    },
+    {
+      "Name": "itemContent",
+      "Description": "列表项内容元素，设置悬浮按钮内文字内容、徽标、描述等内容区域样式。"
+    },
+    {
+      "Name": "trigger",
+      "Description": "触发元素，设置菜单模式下触发按钮的样式、形状、图标、悬停态、展开收起状态等交互样式。"
+    },
+    {
+      "Name": "triggerIcon",
+      "Description": "触发图标元素，设置触发按钮内图标的样式、旋转动画、切换状态等图标交互样式。"
+    },
+    {
+      "Name": "triggerContent",
+      "Description": "触发内容元素，设置触发按钮内容区域的文字、标识、状态指示等内容样式。"
+    }
+  ],
+  "Fields": {
+    "Target": "设置需要监听其滚动事件的元素。",
+    "VisibilityHeight": "滚动高度达到此参数值才出现 BackTop。",
+    "Duration": "回到顶部所需时间（ms）。开启“减弱动态效果”（prefers-reduced-motion: reduce）时不生效。",
+    "ShowProgress": "在 BackTop 按钮边缘展示当前滚动进度环。",
+    "Trigger": "触发方式（有触发方式为菜单模式）。",
+    "Open": "固定菜单的展开状态，需配合 Trigger 使用。与 OpenWhen、Bind 互斥。",
+    "OpenWhen": "按条件控制菜单展开。只读取条件，点击或悬停时可通过 OnOpenChange 接收展开或收起请求。与 Open、Bind 互斥。",
+    "GroupProps.Bind": "双向绑定菜单展开状态。触发按钮和外部点击可以更新绑定值。与 Open、OpenWhen 互斥。",
+    "OnOpenChange": "菜单请求展开或收起时的回调，参数为期望的展开状态。需配合 Trigger 使用。",
+    "CloseIcon": "自定义关闭按钮。",
+    "Placement": "自定义菜单弹出位置。",
+    "Type": "设置按钮类型。",
+    "Shape": "设置按钮形状。",
+    "Icon": "自定义图标。",
+    "Content": "文字及其它内容。",
+    "Description": "请使用 content 代替。",
+    "Tooltip": "气泡卡片的内容。",
+    "Badge": "带徽标数字的悬浮按钮（不支持 status 以及相关属性）。",
+    "Href": "点击跳转的地址，指定此属性 button 的行为和 a 链接一致。",
+    "Props.Target": "相当于 a 标签的 target 属性，href 存在时生效。",
+    "HTMLType": "设置 button 原生的 type 值，可选值请参考 HTML 标准。",
+    "Disabled": "按钮是否禁用。",
+    "OnClick": "点击按钮时的回调。"
+  },
+  "Defaults": {
+    "BackTopProps.VisibilityHeight": "400",
+    "BackTopProps.Duration": "450",
+    "BackTopProps.ShowProgress": "false",
+    "GroupProps.Placement": "top",
+    "Props.Type": "default",
+    "Props.Shape": "circle",
+    "Props.HTMLType": "button"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "如何让悬浮按钮只出现在卡片里？",
+      "Answer": "给容器设置相对定位，再给按钮设置绝对定位和边距。页面级按钮可以保留默认的固定定位。"
+    }
+  ]
+}

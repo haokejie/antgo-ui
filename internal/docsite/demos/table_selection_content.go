@@ -22,28 +22,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const TableSelectionContentExample = `selection := table.RowSelection[Member, string]{
-    Selection: table.Selection[string]{Bind: state.Bind(selected)},
-    RenderCell: func(ctx context.Context, checked bool, member Member, index int, origin content.Node) (content.Node, error) {
-        label := "未选"
-        if checked { label = "已选" }
-        return content.View(element.New("span", element.Props{},
-            origin.Component(), antgo.Text(label))), nil
-    },
-    OnCell: func(ctx context.Context, member Member, index int) (table.CellProps, error) {
-        return table.CellProps{Attrs: templ.Attributes{"title": member.Name}}, nil
-    },
-}
-renderer, err := table.NewRenderer("/queries/members/render", table.Props[Member]{
-    ID: "members", RowKey: "key", DataSource: members, Columns: columns,
-    RowSelection: selection,
-}, table.RendererConfig[Member]{Version: "members-selection-v1"})
-if err != nil { return err }
-mux.Handle(renderer.Path(), app.EventHandler(renderer))
-renderer.Table()
-// Origin 是真实 Checkbox/Radio，仅采用一次。RenderColumnTitle 的 radio Origin 未设置。
-// checked 与原选择状态同步；记录属性和 Go 内容更新继续通过显式 Renderer。`
-
 func TableSelectionContentScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	register := func(profile string, props table.Props[tableDemoRow]) (*table.Renderer[tableDemoRow], error) {
 		renderer, err := table.NewRenderer("/queries/table-selection-content/"+profile+"/render", props, table.RendererConfig[tableDemoRow]{Version: "table-selection-content-" + profile + "-v1"})

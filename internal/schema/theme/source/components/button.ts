@@ -1,5 +1,5 @@
 // Ant Design 6.7.4 components/button/style/token.ts; imports adapted for portable rules.
-import { FastColor as AggregationColor } from '@ant-design/fast-color';
+import { FastColor as AggregationColor } from '../primitives/color';
 import { PresetColors } from '../interface/presetColors';
 import { getLineHeight } from '../themes/shared/genFontSizes';
 import getAlphaColor from '../util/getAlphaColor';

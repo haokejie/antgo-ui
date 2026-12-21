@@ -1,7 +1,7 @@
 // Primitive contract: recognized color syntax only; invalid input is an error.
 // FastColor otherwise silently turns an unrecognized string into black.
-import { FastColor as BaseColor } from '../third_party/color/FastColor';
-import names from '../third_party/color/presetColors';
+import { FastColor as BaseColor } from '../../../../colorengine/color.mjs';
+import names from '../../../../colorengine/names.json';
 import formats from './formats.json';
 
 const hexPattern = new RegExp(formats.hex);

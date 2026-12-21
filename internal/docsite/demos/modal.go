@@ -17,18 +17,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const ModalExample = `opened := state.New("dialog-open", false)
-antgo.Group(
-    button.New(button.Props{
-        OnClick: event.Do[button.Click](state.Set(opened, true)),
-    }, antgo.Text("打开对话框")),
-    modal.New(modal.Props{
-        Title: content.Text("编辑资料"), Bind: state.Bind(opened),
-        OnOk: event.Do[event.DOMEvent](state.Set(opened, false)),
-        OnCancel: event.Do[event.DOMEvent](state.Set(opened, false)),
-    }, antgo.Text("由业务回调明确关闭对话框。")),
-)`
-
 func ModalScenarios(_ *http.ServeMux, _ *antgo.App) ([]Scenario, error) {
 	makeModal := func(id, label string, p modal.Props, children ...templ.Component) templ.Component {
 		opened := state.New(id+"-open", false)

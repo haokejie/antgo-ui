@@ -6,18 +6,6 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
-const SelectDataExample = `selectbox.New(selectbox.Props[*string]{
-    FieldNames: selectbox.FieldNames{Value: "code", Label: "name", Options: "cities", GroupLabel: "region"},
-    ShowSearch: selectbox.SearchConfig{OptionFilterProp: []string{"name", "pinyin"}},
-    Options: []selectbox.Option{{
-        Data: map[string]any{"region": "华东"},
-        Options: []selectbox.Option{
-            {Data: map[string]any{"code": "hz", "name": "杭州", "pinyin": "hangzhou"}},
-            {Data: map[string]any{"code": "sh", "name": "上海", "pinyin": "shanghai"}},
-        },
-    }},
-})`
-
 // The data record can also be a JSON-serializable application DTO. Its original
 // fields remain available to search rules and selection callbacks.
 func SelectDataMapping() Scenario {

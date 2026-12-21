@@ -378,12 +378,11 @@ export async function main(argv, { quick = false } = {}) {
       env.PATH = [path.dirname(go.binary), path.dirname(process.execPath), env.PATH].join(
         path.delimiter,
       );
-      const exitCode = await runProcess(
-        go.binary,
-        ["run", "./tools/generate", "-check"],
-        root,
-        env,
-      );
+      let exitCode = await runProcess(go.binary, ["run", "./tools/generate", "-check"], root, env);
+      for (const check of ["typecheck", "lint"]) {
+        if (exitCode !== 0) break;
+        exitCode = await runProcess("npm", ["run", check], toolsDir, env);
+      }
       summary.generationMs = Date.now() - generationStart;
       summary.generationExitCode = exitCode;
       if (exitCode !== 0) {

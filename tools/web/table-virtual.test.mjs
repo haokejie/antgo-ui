@@ -532,7 +532,7 @@ test("native virtual Ref proxy preserves align/index/top and remains cold withou
   assert.deepEqual(calls, originalCalls);
   assert.ok(!nativeInputs.some((input) => /node_modules\/(react|react-dom)\//.test(input)));
   const bundle = await build({
-    entryPoints: [new URL("../../components/table/native_gen.mjs", import.meta.url).pathname],
+    entryPoints: [new URL("../../components/table/model.mjs", import.meta.url).pathname],
     bundle: true,
     platform: "browser",
     format: "iife",

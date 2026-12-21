@@ -30,26 +30,6 @@ import (
 	"github.com/haokejie/antgo-ui/value"
 )
 
-const UploadTransformExample = `processor, err := upload.NewProcessor("/queries/attachments/transform", upload.ProcessorConfig{
-    Version: "attachment-transform-v1",
-    Transform: func(ctx context.Context, data upload.BeforeInput) (*upload.FileTransform, error) {
-        info, err := data.File.Info()
-        if err != nil { return nil, err }
-        return &upload.FileTransform{
-            URL: "/transform-file", Headers: map[string]string{"X-Transform-App": "attachments"},
-            File: &upload.TransformFileInfo{Name: "processed-" + info.Name, Type: "text/plain"},
-        }, nil
-    },
-})
-if err != nil { return err }
-mux.Handle(processor.Path(), app.EventHandler(processor))
-// /transform-file 是普通 net/http multipart handler：FormFile("file") 读取原文件，
-// FormValue("metadata") 解码 {file: upload.File, fileList: []value.Value}，响应真实转换字节。
-upload.New(upload.Props{ID: "attachments", Action: "/upload", Name: option.Some("attachment"), Processor: processor},
-    button.New(button.Props{}, antgo.Text("选择文件")))
-// 不声明 File 时使用响应 Blob；声明 File 时按 Name/Type/LastModified 创建真实 File。
-// Action/Data 继续读取原始文件元信息，最终 multipart 发送转换后的文件。`
-
 func UploadTransformScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	orange := image.NewNRGBA(image.Rect(0, 0, 96, 64))
 	for y := 0; y < 64; y++ {

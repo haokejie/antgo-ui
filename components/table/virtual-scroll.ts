@@ -19,7 +19,7 @@ import {
   type VirtualMetrics,
   type VirtualPresentation,
   virtualScrollbarPresentation,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 type Axis = "vertical" | "horizontal";
 type Bar = {

@@ -36,6 +36,19 @@ export async function inventory(root) {
         for (const embedded of match[1].split(/\s+/))
           if (/^[\w-]+\.[\w]+$/.test(embedded)) own(`${demoDir}/${embedded}`, component.upstream);
     }
+  const docs = "internal/docsite/components";
+  for (const entry of await readdir(path.join(root, docs), { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith(".")) continue;
+    const slug = entry.name;
+    const dir = path.join(root, docs, slug);
+    const metadata = JSON.parse(await readFile(path.join(dir, "reference.json"), "utf8"));
+    const owners = coverage.components.filter(
+      (entry) => entry.package === metadata.Package || entry.upstream === metadata.Name,
+    );
+    for (const file of await readdir(dir)) {
+      for (const owner of owners) own(`${docs}/${slug}/${file}`, owner.upstream);
+    }
+  }
   return { components: coverage.components, files, demoOwners };
 }
 

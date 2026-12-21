@@ -1,6 +1,6 @@
 import type { SemanticState } from "../../internal/browser/generated/protocol";
 import { mergeStyle } from "../notification/logic";
-import { mergeClassNames, nativePrepare } from "./native_gen.mjs";
+import { mergeClassNames, nativePrepare } from "./model.mjs";
 
 export {
   blankSemantic,
@@ -20,7 +20,7 @@ export {
   nativePurePanel,
   nativeStack,
   nativeTypeOpen,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 export const parts = ["list", "listContent", "root", "wrapper", "icon", "title"];
 export const noticeParts = parts.slice(2);

@@ -1,0 +1,66 @@
+package icondemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+import "fmt"
+import "strings"
+import "github.com/haokejie/antgo-ui/icons"
+
+templ iconExplorer() {
+	<h2 id="list-of-icons">图标列表</h2>
+	<div class="docs-icon-explorer">
+		<div class="docs-icon-toolbar">
+			<div class="docs-icon-styles" role="group" aria-label="图标风格">
+				<button type="button" data-style="" aria-pressed="true">全部</button>
+				<button type="button" data-style="Outlined" aria-label="线框风格" aria-pressed="false">@icons.StarOutlined() 线框风格</button>
+				<button type="button" data-style="Filled" aria-label="实底风格" aria-pressed="false">@icons.StarFilled() 实底风格</button>
+				<button type="button" data-style="TwoTone" aria-label="双色风格" aria-pressed="false">@icons.StarTwoTone() 双色风格</button>
+			</div>
+			<label class="docs-filter">
+				@shared.Glyph("search")
+				<input type="search" aria-label="搜索图标" placeholder={ fmt.Sprintf("搜索 %d 个图标，点击复制 Go 代码", len(icons.Names())) }/>
+			</label>
+			<button type="button" class="docs-icon-preview-toggle" aria-label="预览" aria-pressed="false" title="开启后点击图标预览并配置代码">@icons.EyeOutlined() 预览</button>
+		</div>
+		<div class="docs-icon-hint" role="status" hidden></div>
+		for _,group:=range iconGroups() {
+			<section class="docs-icon-category">
+				<h3>{ group.Title }<small>{ fmt.Sprint(len(group.Icons)) }</small></h3>
+				<div class="docs-icon-grid">
+					for _,item:=range group.Icons {
+						<button type="button" data-style={ item.Style } data-tags={ item.Tags } data-copy={ "icons." + item.Name + "()" } title={ item.Name } aria-label={ item.Name }>
+							@icons.New(item.Name)
+							<span class="docs-icon-name">{ strings.TrimSuffix(item.Name,item.Style) }<wbr/>{ item.Style }</span>
+						</button>
+					}
+				</div>
+			</section>
+		}
+		<div class="docs-icon-empty" hidden>
+			@icons.SearchOutlined()
+			<p>没有找到匹配的图标</p>
+			<button type="button" class="docs-tool">清空筛选</button>
+		</div>
+		<dialog class="docs-dialog docs-icon-preview" aria-labelledby="icon-preview-name">
+			<form method="dialog">
+				<div class="docs-icon-dialog-head">
+					<strong id="icon-preview-name"></strong>
+					<button type="submit" class="docs-tool" aria-label="关闭预览">@icons.CloseOutlined()</button>
+				</div>
+				<div class="docs-icon-sample"></div>
+				<label>大小 <input type="range" name="size" min="12" max="96" step="1" value="48"/><output></output></label>
+				<label>旋转 <input type="range" name="rotate" min="0" max="360" step="15" value="0"/><output></output></label>
+				<div class="docs-icon-options">
+					<label>颜色 <input type="color" name="color" value="#1677ff"/></label>
+					<label hidden>辅色 <input type="color" name="secondary" value="#e6f4ff"/></label>
+					<label><input type="checkbox" name="spin"/> 旋转动画</label>
+				</div>
+				<code class="docs-icon-call"></code>
+				<div class="docs-icon-actions">
+					<span role="status"></span>
+					<button type="button" class="docs-tool" aria-label="复制 Go 代码" data-copy="">@icons.CopyOutlined() 复制 Go 代码</button>
+				</div>
+			</form>
+		</dialog>
+	</div>
+}

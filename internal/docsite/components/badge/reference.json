@@ -1,0 +1,127 @@
+{
+  "Group": "数据展示",
+  "Order": 2,
+  "Subtitle": "徽标数",
+  "Slug": "badge",
+  "Name": "Badge",
+  "Package": "badge",
+  "Upstream": "badge",
+  "Description": "图标右上角的圆形徽标数字。",
+  "When": "一般出现在通知图标或头像的右上角，用于显示需要处理的消息条数，通过醒目视觉形式吸引用户处理。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "简单的徽章展示，当 Count 为 0 时，默认不显示，但是可以使用 ShowZero 修改为显示。"
+    },
+    {
+      "Key": "no-wrapper",
+      "Title": "独立使用",
+      "Description": "不包裹任何元素即是独立使用，可自定样式展现。"
+    },
+    {
+      "Key": "overflow",
+      "Title": "封顶数字",
+      "Description": "超过 OverflowCount 的会显示为 ${OverflowCount}+，默认的 OverflowCount 为 99。"
+    },
+    {
+      "Key": "dot",
+      "Title": "讨嫌的小红点",
+      "Description": "没有具体的数字。"
+    },
+    {
+      "Key": "change",
+      "Title": "动态",
+      "Description": "展示动态变化的效果。"
+    },
+    {
+      "Key": "link",
+      "Title": "可点击",
+      "Description": "用 a 标签进行包裹即可。"
+    },
+    {
+      "Key": "offset",
+      "Title": "自定义位置偏移",
+      "Description": "设置状态点的位置偏移，格式为 [left, top]，表示状态点距默认位置左侧、上方的偏移量。"
+    },
+    {
+      "Key": "size",
+      "Title": "大小",
+      "Description": "可以设置有数字徽标的大小。"
+    },
+    {
+      "Key": "status",
+      "Title": "状态点",
+      "Description": "用于表示状态的小圆点。"
+    },
+    {
+      "Key": "colorful",
+      "Title": "多彩徽标",
+      "Description": "我们添加了多种预设色彩的徽标样式，用作不同场景使用。如果预设值不能满足你的需求，可以设置为具体的色值。"
+    },
+    {
+      "Key": "ribbon",
+      "Title": "缎带",
+      "Description": "使用缎带型的徽标。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含相对定位、行内块布局、适应内容宽度等基础布局样式。"
+    },
+    {
+      "Name": "indicator",
+      "Description": "指示器元素，包含定位、层级、尺寸、颜色、字体、文本对齐、背景、圆角、阴影、过渡动画等完整的徽标样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "文本元素，设置文本颜色和缎带内容显示样式。"
+    }
+  ],
+  "Fields": {
+    "Count": "展示的数字，大于 overflowCount 时显示为 ${overflowCount}+，为 0 时隐藏。",
+    "Text": "在设置了 status 的前提下有效，设置状态点的文本。",
+    "Title": "悬停在徽标上时显示的文字。",
+    "Size": "在设置了 count 的前提下有效，设置小圆点的大小。",
+    "OverflowCount": "展示封顶的数字值。",
+    "Dot": "不展示数字，只有一个小红点。",
+    "ShowZero": "当数值为 0 时，是否展示 Badge。",
+    "Status": "设置 Badge 为状态点。",
+    "Color": "自定义小圆点的颜色。",
+    "Offset": "设置状态点的位置偏移。",
+    "RibbonProps.Text": "缎带中填入的内容。",
+    "RibbonProps.Color": "自定义缎带的颜色。",
+    "Placement": "缎带的位置，start 和 end 随文字方向（RTL 或 LTR）变动。"
+  },
+  "Defaults": {
+    "Props.Size": "medium",
+    "Props.OverflowCount": "99",
+    "Props.Dot": "false",
+    "Props.ShowZero": "false",
+    "RibbonProps.Placement": "end"
+  },
+  "Tokens": {
+    "dotSize": "点状徽标尺寸",
+    "indicatorHeight": "徽标高度",
+    "indicatorHeightSM": "小号徽标高度",
+    "indicatorZIndex": "徽标 z-index",
+    "paddingInline": "多字符徽标水平内边距",
+    "statusSize": "状态徽标尺寸",
+    "textFontSize": "徽标文本尺寸",
+    "textFontSizeSM": "小号徽标文本尺寸",
+    "textFontWeight": "徽标文本粗细"
+  },
+  "FAQ": [
+    {
+      "Question": "计数为零时如何继续显示？",
+      "Answer": "启用 ShowZero。如果只需提示有新内容，可使用圆点模式。"
+    }
+  ]
+}

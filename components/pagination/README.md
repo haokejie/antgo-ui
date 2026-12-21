@@ -4,7 +4,7 @@
 
 `ShowSizeChanger` 接受 bool 或 `SizeChangerConfig{SelectProps: ...}`，后者复用完整真实 Select。分页按照原生优先级覆盖 value、size、onChange 的父调用顺序和组合 class；用户事件随后执行。`SelectProps.ID` / `Ref` 保留，未指定时使用分页 ID 加 `-size`。原生 `SelectPrefixCls` 已无实际消费者，因此兼容声明不改变真实 Select 前缀；使用 `SelectProps.PrefixCls` 自定义 Select。
 
-用 `Components: pagination.Components{SizeChanger: renderSize}` 替换尺寸控件。`renderSize` 的类型为 `func(pagination.SizeChangerInfo) templ.Component`。`Value`、`Options` 和 `Disabled` 提供渲染时的页大小、选项与禁用状态。原生 input 或 select 转发 `info.Attributes` 即可同步值，自定义按钮可组合 `info.OnChange(20)` 和 `info.ValueText()`。`Table` 的 `PaginationConfig.Components` 使用相同接口。两个示例见 `/components/pagination?example=size`。
+用 `Components: pagination.Components{SizeChanger: renderSize}` 替换尺寸控件。`renderSize` 的类型为 `func(pagination.SizeChangerInfo) templ.Component`。`Value`、`Options` 和 `Disabled` 提供渲染时的页大小、选项与禁用状态。原生 input 或 select 转发 `info.Attributes` 即可同步值，自定义按钮可组合 `info.OnChange(20)` 和 `info.ValueText()`。`Table` 的 `PaginationConfig.Components` 使用相同接口。两个示例见 `/components/pagination?fixtures=1&example=pagination-size`。
 
 快速跳转和 simple 模式使用原生裸 input。`SimpleConfig.ReadOnly` 可设只读；`QuickJumperConfig.GoButton` 可以是 Go 内容。`ItemRenderInfo.Original` 延迟采用且只执行一次。自定义控件通过 `info.Render(renderer, ...)` 或转发 `info.Attributes` 接收分页的无障碍属性。页码、跳页和前后翻页的焦点在内部控件上。默认页码支持 Enter 和空格，当前页标记 `aria-current="page"`，禁用项不进入 Tab 顺序。
 

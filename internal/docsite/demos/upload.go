@@ -34,49 +34,9 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const UploadExample = `// Binary files use a normal net/http multipart endpoint.
-mux.HandleFunc("/upload", func(w http.ResponseWriter, r *http.Request) {
-    r.Body = http.MaxBytesReader(w, r.Body, 2<<20)
-    if err := r.ParseMultipartForm(1 << 20); err != nil {
-        http.Error(w, "invalid upload", http.StatusBadRequest); return
-    }
-    defer r.MultipartForm.RemoveAll()
-    file, header, err := r.FormFile("attachment")
-    if err != nil { http.Error(w, "file required", 400); return }
-    defer file.Close()
-    // Validate and store file here. header.Filename is untrusted input.
-    _ = header
-    w.Header().Set("Content-Type", "application/json")
-    io.WriteString(w, "{\"ok\":true}")
-})
-upload.New(upload.Props{
-    ID: "project-upload", Action: "/upload", Name: option.Some("attachment"),
-    Accept: ".txt", Multiple: option.Some(true),
-    MaxCount: option.Some(2.0),
-}, button.New(button.Props{}, antgo.Text("选择文件")))`
-
 func uploadColumn(children ...templ.Component) templ.Component {
 	return element.New("div", element.Props{Style: semantic.Style{"display": "flex", "flex-direction": "column", "align-items": "flex-start", "gap": "12px", "width": "100%", "min-width": "0"}}, children...)
 }
-
-const UploadContentExample = `renderer, err := upload.NewRenderer("/queries/attachments/render", upload.Props{
-    ID: "attachments", Action: "/upload", Name: option.Some("attachment"),
-    ShowUploadListConfig: &upload.ListConfig{
-        ExtraRender: func(ctx context.Context, file upload.File) (content.Node, error) {
-            role, ok := upload.ContentRole(ctx)
-            if !ok { return content.Node{}, fmt.Errorf("missing Upload content role") }
-            return content.View(input.New(input.Props{
-                ID: role.PhysicalOwner + "-note", Key: key.String("note"),
-                Bind: state.Bind(state.New(role.PhysicalOwner + "-model", "文件备注")),
-            })), nil
-        },
-    },
-}, upload.RendererConfig{Version: "attachments-v1"})
-if err != nil { return err }
-mux.Handle(renderer.Path(), app.EventHandler(renderer))
-renderer.Upload(button.New(button.Props{}, antgo.Text("选择文件")))
-// ItemRender 可采用 info.Origin 一次，并用 info.Actions 创建真实动作按钮。
-// Renderer 只更新 Go 列表内容，文件列表、File 与 XHR 仍由原 Upload 控制器管理。`
 
 func UploadContentScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	makeFile := func(uid, name, media, url, thumb string) (upload.File, error) {
@@ -250,20 +210,6 @@ func uploadContentGlyph(ctx context.Context, glyph templ.Component) (content.Nod
 	}
 	return content.View(element.New("span", element.Props{ID: role.PhysicalOwner + "-glyph", Attrs: templ.Attributes{"data-upload-content-glyph": role.Part}}, glyph)), nil
 }
-
-const UploadInputExample = `name := expr.Get(expr.Value(), expr.Literal("name"))
-upload.New(upload.Props{
-    ID: "routed-upload", Name: option.Some("attachment"),
-    Multiple: option.Some(true),
-    ActionResolve: expr.If(expr.Call("includes", name, expr.Literal("report-")),
-        expr.Literal("/upload/report"), expr.Literal("/upload/other")),
-    DataResolve: expr.Object(map[string]expr.Expression{
-        "originalName": name,
-        "bytes": expr.Get(expr.Value(), expr.Literal("size")),
-    }),
-}, button.New(button.Props{}, antgo.Text("按文件上传")))
-// Directory/Pastable 使用 option.Some(true)。
-// AcceptConfig.Filter 在 uid 分配前读取 File 元信息；Action/Data 读取原始文件。`
 
 func UploadInputScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	directoryPath := registerUploadMultipart(mux, "inputs/directory")
@@ -537,21 +483,6 @@ func registerUploadMultipart(mux *http.ServeMux, profile string) string {
 	})
 	return path
 }
-
-const UploadPictureExample = `photo, err := upload.NewFile(upload.FileInfo{
-    UID: "photo", Name: "photo.svg", Status: option.Some(upload.Done),
-    Type: option.Some("image/svg+xml"),
-    URL: option.Some("/upload-samples/scenery.svg"),
-    ThumbURL: option.Some("/upload-samples/scenery.png"),
-})
-if err != nil { return err }
-upload.New(upload.Props{
-    ID: "photos", Action: "/upload", ListType: upload.PictureCard,
-    DefaultFileList: option.Some([]upload.File{photo}),
-    ShowUploadListConfig: &upload.ListConfig{ShowDownloadIcon: option.Some(true)},
-}, button.New(button.Props{}, antgo.Text("选择图片")))
-// 不声明 OnPreview 时，预览保持原生 _blank 链接。
-// 不声明 OnDownload 时，仅使用 file.url 打开下载目标。`
 
 func registerUploadPictureSamples(mux *http.ServeMux) (string, string, string, error) {
 	canvas := image.NewNRGBA(image.Rect(0, 0, 96, 64))

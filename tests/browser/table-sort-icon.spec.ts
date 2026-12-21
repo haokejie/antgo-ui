@@ -4,7 +4,7 @@ import { openComponent } from "./component-interaction";
 test("Table custom sort icon follows mouse and keyboard changes with a working tooltip", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/table?example=sort-icon");
+  const health = await openComponent(page, "/components/table?fixtures=1&example=table-sort-icon");
   const root = page.locator("#table-normal-sort-icon"),
     header = root.locator('th[data-antgo-table-header="age"]'),
     icon = header.locator(".age-direction"),
@@ -34,7 +34,7 @@ test("Table custom sort icon follows mouse and keyboard changes with a working t
 test("Table root sortDirections reaches nested columns and cycles back to source order", async ({
   page,
 }) => {
-  const health = await openComponent(page, "/components/table?example=basic");
+  const health = await openComponent(page, "/components/table?fixtures=1&example=table-basic");
   const table = page.locator("#table-normal-basic");
   const age = table.locator('th[data-antgo-table-header="age"]');
   const keys = () =>

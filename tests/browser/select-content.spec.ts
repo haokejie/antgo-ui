@@ -578,7 +578,7 @@ test("Select prepared SSR uses the selection-role subtree once and ready preserv
     await route.continue();
   });
   try {
-    await page.goto("/components/select?csp=strict&example=select-content", {
+    await page.goto("/components/select?csp=strict&fixtures=1&example=select-content", {
       waitUntil: "commit",
     });
     const id = "select84-content";

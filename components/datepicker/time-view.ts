@@ -6,7 +6,7 @@ import {
   type ScrollProps,
   type Panel as TimePanel,
   type UnitValue,
-} from "../../internal/pickertime/native_gen.mjs";
+} from "../../internal/pickertime/model.mjs";
 import { language, signature, timeCellKey } from "./logic";
 export type TimeColumns = Map<
   string,

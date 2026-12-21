@@ -1,8 +1,8 @@
-export { prepareList } from "./native_gen.mjs";
+export { prepareList } from "./model.mjs";
 
 import type { SemanticStyle } from "../../internal/browser/generated/protocol";
-import type { Input } from "./native_gen.mjs";
-import { prepareList } from "./native_gen.mjs";
+import type { Input } from "./model.mjs";
+import { prepareList } from "./model.mjs";
 // On the zero/zero edge, List's own slice uses a NaN current. Carry only
 // the original finite source across JSON and derive that page in the pager.
 export function paginationPlan(input: Input) {

@@ -6,7 +6,7 @@ import {
 } from "../../internal/browser/shared/layout-transitions";
 import { ownSemanticStyle, quote } from "../../internal/browser/shared/semantic-styles";
 import { diffKeys } from "./logic";
-import type { Key } from "./native_gen.mjs";
+import type { Key } from "./model.mjs";
 
 type Motion = ReturnType<typeof createPopupMotion>;
 type Leaving = {

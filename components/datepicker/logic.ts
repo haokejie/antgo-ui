@@ -29,13 +29,13 @@ import {
   type Locale,
   type Mode,
   type Panel,
-} from "../../internal/pickerpanel/native_gen.mjs";
+} from "../../internal/pickerpanel/model.mjs";
 import {
   buildTimePanel,
   resolveTimeConfig,
   type TimeOptions,
   type TimeSpec,
-} from "../../internal/pickertime/native_gen.mjs";
+} from "../../internal/pickertime/model.mjs";
 import {
   type AnySpec,
   type AnyState,
@@ -49,7 +49,7 @@ import {
   presentation,
   type Spec,
   timeInput,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { prepareRange, rangeProbes } from "./range-logic";
 export const parts = [
   "root",

@@ -14,15 +14,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const SplitterExample = `splitter.New(splitter.Props{
-    Style: semantic.Style{"height": "200px"},
-},
-    splitter.Panel(splitter.PanelProps{
-        DefaultSize: "40%", Min: "20%", Max: "70%",
-    }, antgo.Text("左侧面板")),
-    splitter.Panel(splitter.PanelProps{}, antgo.Text("右侧面板")),
-)`
-
 func SplitterScenarios() []Scenario {
 	panel := func(text string, size any) splitter.PanelProps {
 		return splitter.PanelProps{Content: content.Text(text), DefaultSize: size, Style: semantic.Style{"padding": "20px"}}

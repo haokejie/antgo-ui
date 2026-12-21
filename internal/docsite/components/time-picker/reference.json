@@ -1,0 +1,182 @@
+{
+  "Group": "数据录入",
+  "Order": 15,
+  "Subtitle": "时间选择框",
+  "Slug": "time-picker",
+  "Name": "TimePicker",
+  "Package": "timepicker",
+  "Upstream": "time-picker",
+  "Description": "输入或选择时间的控件。",
+  "When": "当用户需要输入一个时间，可以点击标准输入框，弹出时间面板进行选择。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "点击 TimePicker，然后可以在浮层中选择或者输入某一时间。"
+    },
+    {
+      "Key": "value",
+      "Title": "受控组件",
+      "Description": "Value 和 OnChange 需要配合使用。"
+    },
+    {
+      "Key": "size",
+      "Title": "三种大小",
+      "Description": "三种大小的输入框，大的用在表单中，中的为默认。"
+    },
+    {
+      "Key": "need-confirm",
+      "Title": "选择确认",
+      "Description": "TimePicker 默认会根据 picker 的交互行为，自动选择是否需要确认按钮。"
+    },
+    {
+      "Key": "disabled",
+      "Title": "禁用",
+      "Description": "禁用时间选择。"
+    },
+    {
+      "Key": "hide-column",
+      "Title": "选择时分",
+      "Description": "TimePicker 浮层中的列会随着 Format 变化，当略去 Format 中的某部分时，浮层中对应的列也会消失。"
+    },
+    {
+      "Key": "interval-options",
+      "Title": "步长选项",
+      "Description": "可以使用 HourStep MinuteStep SecondStep 按步长展示可选的时分秒。"
+    },
+    {
+      "Key": "addon",
+      "Title": "附加内容",
+      "Description": "在 TimePicker 选择框底部显示自定义的内容。"
+    },
+    {
+      "Key": "12hours",
+      "Title": "12 小时制",
+      "Description": "12 小时制的时间选择器，默认的 Format 为 h:mm:ss a。"
+    },
+    {
+      "Key": "change-on-scroll",
+      "Title": "滚动即改变",
+      "Description": "通过 ChangeOnScroll 与 NeedConfirm 使其滚动时改变数值。"
+    },
+    {
+      "Key": "range-picker",
+      "Title": "范围选择器",
+      "Description": "在同一次操作中选择起止时间。"
+    },
+    {
+      "Key": "variant",
+      "Title": "形态变体",
+      "Description": "TimePicker 形态变体，可选 outlined filled borderless underlined 四种形态。"
+    },
+    {
+      "Key": "status",
+      "Title": "自定义状态",
+      "Description": "使用 Status 为 TimePicker 添加状态，可选 error 或者 warning。"
+    },
+    {
+      "Key": "suffix",
+      "Title": "前后缀",
+      "Description": "自定义前缀 Prefix 和后缀 Suffix。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Fields": {
+    "Components": "自定义面板、输入框和底部按钮，详见 DatePicker Components。",
+    "Value": "当前时间。",
+    "DefaultValue": "默认时间。",
+    "Open": "面板是否打开。",
+    "Format": "展示的时间格式。",
+    "Disabled": "禁用全部操作。",
+    "Size": "输入框大小，large 高度为 40px，small 为 24px，默认是 32px。",
+    "Status": "设置校验状态。",
+    "Variant": "形态变体。",
+    "InputReadOnly": "设置输入框为只读（避免在移动设备上打开虚拟键盘）。",
+    "NeedConfirm": "是否需要确认按钮，为 false 时失去焦点即代表选择。",
+    "PreviewValue": "当用户选择时间悬停选项时，输入字段的值会发生临时更改。",
+    "ShowNow": "面板是否显示“此刻”按钮。",
+    "Placeholder": "没有值的时候显示的内容。",
+    "AllowClear": "是否显示清除按钮。",
+    "Prefix": "自定义前缀。",
+    "Suffix": "自定义后缀。",
+    "SuffixIcon": "自定义的选择框后缀图标，请使用 suffix 替代。",
+    "ClearIcon": "自定义清除图标。",
+    "Placement": "选择框弹出的位置。",
+    "PopupClassName": "弹出层类名。",
+    "PopupStyle": "弹出层样式对象, 请使用 styles.popup 替换。",
+    "OnChange": "时间发生变化的回调。",
+    "OnCalendarChange": "待选时间范围改变时触发。",
+    "Addon": "TimePicker 面板底部的附加内容渲染函数，请使用 renderExtraFooter 替代。",
+    "OnOpenChange": "面板打开/关闭时的回调。",
+    "OnClear": "点击清除按钮时的回调。",
+    "Use12Hours": "使用 12 小时制，为 true 时 format 默认为 h:mm:ss a。",
+    "HourStep": "小时选项间隔。",
+    "MinuteStep": "分钟选项间隔。",
+    "SecondStep": "秒选项间隔。",
+    "HideDisabledOptions": "隐藏禁止选择的选项。",
+    "ChangeOnScroll": "在滚动时改变选择值。",
+    "DisabledTime": "不可选择的时间。",
+    "Order": "始末时间是否自动排序。",
+    "CellRender": "自定义单元格的内容。",
+    "RenderExtraFooter": "选择框底部显示自定义的内容。"
+  },
+  "Defaults": {
+    "Props.Open": "false",
+    "Props.Format": "HH:mm:ss",
+    "Props.Disabled": "false",
+    "Props.Variant": "outlined",
+    "Props.InputReadOnly": "false",
+    "Props.PreviewValue": "hover",
+    "Props.Placeholder": "请选择时间",
+    "Props.AllowClear": "true",
+    "Props.Placement": "bottomLeft",
+    "Props.Use12Hours": "false",
+    "Props.HourStep": "1",
+    "Props.MinuteStep": "1",
+    "Props.SecondStep": "1",
+    "Props.HideDisabledOptions": "false",
+    "Props.ChangeOnScroll": "false",
+    "RangeProps.InputReadOnly": "false",
+    "RangeProps.Open": "false",
+    "RangeProps.Format": "HH:mm:ss",
+    "RangeProps.Disabled": "false",
+    "RangeProps.Order": "true",
+    "RangeProps.Variant": "outlined",
+    "RangeProps.PreviewValue": "hover",
+    "RangeProps.Placeholder": "请选择时间",
+    "RangeProps.AllowClear": "true",
+    "RangeProps.Placement": "bottomLeft",
+    "RangeProps.Use12Hours": "false",
+    "RangeProps.HourStep": "1",
+    "RangeProps.MinuteStep": "1",
+    "RangeProps.SecondStep": "1",
+    "RangeProps.HideDisabledOptions": "false",
+    "RangeProps.ChangeOnScroll": "false"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "如何只显示小时和分钟？",
+      "Answer": "使用只包含小时与分钟的时间格式，检查输入、面板和提交值所需的精度是否一致。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "时间选择框。"
+    },
+    {
+      "Name": "input",
+      "Description": "显示时间的输入框。"
+    },
+    {
+      "Name": "popup.root",
+      "Description": "时间选择面板。"
+    }
+  ]
+}

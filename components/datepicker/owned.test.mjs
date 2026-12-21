@@ -44,7 +44,7 @@ for (const node of logic.statements)
   if (ts.isFunctionDeclaration(node) && node.name?.getText(logic) === "pickerPlacement")
     placementAdapter = node.getText(logic).replace(/^export /, "");
 assert.ok(placementAdapter);
-const { placements } = await import("./native_gen.mjs"),
+const { placements } = await import("./model.mjs"),
   pickerPlacement = runInNewContext(transpile(`${placementAdapter};pickerPlacement`), {
     placements,
   });
@@ -313,7 +313,7 @@ test("dynamic tag removal uses the same pristine CloseOutlined source", () => {
 });
 
 test("null Multiple renderer frames compare the original selectorValues projection", async () => {
-  const { initial, renderValues } = await import("./native_gen.mjs");
+  const { initial, renderValues } = await import("./model.mjs");
   assert.ok(serverFrame);
   const now = { kind: "date-only", civil: { year: 2026, month: 11, day: 12 } },
     spec = {
@@ -504,7 +504,7 @@ test("closed Region restoration recreates only a previously mounted popup before
 
 test("Range active-bar CSS retains the original absolute positioning and measured width", async () => {
   const range = await source("range-client.ts"),
-    { rangeActiveBar, rangePopupRetries, rangePopupLayout } = await import("./native_gen.mjs");
+    { rangeActiveBar, rangePopupRetries, rangePopupLayout } = await import("./model.mjs");
   let action;
   const find = (node) => {
     if (ts.isFunctionDeclaration(node) && node.name?.getText(range) === "activePosition")

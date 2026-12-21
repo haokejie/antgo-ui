@@ -1,0 +1,16 @@
+package listydemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ ListyExample }</code></pre>
+		<h3>条目、分组与滚动</h3>
+		<p>Items 提供数据，RowKey 指定 JSON 字段名或 Go key 函数。ItemRender 收到原数据和原始索引，返回 Go 内容。Group.Key 决定分组，Group.Title 接收组 key 和完整组数据；组按首次出现排列，保留条目的原始索引。</p>
+		<p>Virtual 未指定时继承全局 Provider.Virtual，再默认 false。Height 设置滚动容器高度；Sticky 在分组列表中显示吸顶标题。虚拟模式沿真实测量更新范围，条目高度可由内容决定。</p>
+		<p>Ref.ScrollTo 返回可绑定到事件的动作，支持数值位置、Top / Left、条目 Key 或 GroupKey；Align 可为 top、bottom 或 auto，Offset 调整定位偏移。省略参数与 null 保留各自的原生分支。</p>
+		<h3>Go 内容与配置</h3>
+		<p>条目与标题使用真实 Go 组件。ContentRole 提供逻辑 key、原始索引和 PhysicalOwner；含 ID 的输入等内容应按 PhysicalOwner 派生独立身份，吸顶标题与普通标题分别准备。虚拟条目卸载后按原生规则重建，需要跨窗口保留编辑值时使用 Bind；Region 沿共享生命周期和稳定身份更新内容。</p>
+		<p>Provider.Listy 提供 root、item、groupHeader 三个语义部位，局部配置对象整体覆盖父级对象。两个专属 token 为 itemPaddingBlock 和 itemPaddingInline。完整能力与验收状态见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

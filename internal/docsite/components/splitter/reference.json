@@ -1,0 +1,128 @@
+{
+  "Group": "布局",
+  "Order": 7,
+  "Subtitle": "分隔面板",
+  "Slug": "splitter",
+  "Name": "Splitter",
+  "Package": "splitter",
+  "Upstream": "splitter",
+  "Description": "自由切分指定区域",
+  "When": "可以水平或垂直地分隔区域。当需要自由拖拽调整各区域大小。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "size",
+      "Title": "基本用法",
+      "Description": "初始化面板大小，面板大小限制。"
+    },
+    {
+      "Key": "control",
+      "Title": "受控模式",
+      "Description": "受控调整尺寸。当 Panel 之间任意一方禁用 Resizable，则其拖拽将被禁用。"
+    },
+    {
+      "Key": "vertical",
+      "Title": "垂直方向",
+      "Description": "使用垂直布局。"
+    },
+    {
+      "Key": "collapsible",
+      "Title": "可折叠",
+      "Description": "配置 Collapsible 提供快捷收缩能力。可以通过 Min 限制收缩后不能通过拖拽展开。"
+    },
+    {
+      "Key": "collapsibleIcon",
+      "Title": "可折叠图标显示",
+      "Description": "配置 Collapsible.ShowCollapsibleIcon 控制可折叠图标的显示方式。"
+    },
+    {
+      "Key": "multiple",
+      "Title": "多面板",
+      "Description": "多面板。"
+    },
+    {
+      "Key": "group",
+      "Title": "复杂组合",
+      "Description": "复杂组合面板，快捷折叠，禁止改变大小。"
+    },
+    {
+      "Key": "lazy",
+      "Title": "延迟渲染模式",
+      "Description": "延迟渲染模式，拖拽时不会立即更新大小，而是等到松手时才更新。"
+    },
+    {
+      "Key": "customize",
+      "Title": "自定义样式",
+      "Description": "自定义操作元素样式。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    },
+    {
+      "Key": "reset",
+      "Title": "双击重置",
+      "Description": "双击拖拽条 splitter.Panel 重置为默认大小。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，设置flex布局、宽度高度、对齐方式和拉伸样式。"
+    },
+    {
+      "Name": "panel",
+      "Description": "面板元素，设置flex基础值、增长比例和面板容器样式。"
+    },
+    {
+      "Name": "dragger",
+      "Description": "拖拽控制元素，设置绝对定位、用户选择、层级、居中对齐、背景色、悬停态和激活态样式。"
+    }
+  ],
+  "Fields": {
+    "BindReset": "布尔值变化时，将非受控面板恢复为各自的 DefaultSize。与 Bind 和面板 Size 互斥。",
+    "BindResizable": "用本地布尔值控制面板能否拖动，切换时保留宽高。与 Resizable 互斥。",
+    "Size": "受控面板大小，支持数字 px 或者文字 '百分比%' 类型。",
+    "DefaultSize": "初始面板大小，支持数字 px 或者文字 '百分比%' 类型。",
+    "Min": "最小阈值，支持数字 px 或者文字 '百分比%' 类型。",
+    "Max": "最大阈值，支持数字 px 或者文字 '百分比%' 类型。",
+    "Resizable": "是否开启拖拽伸缩。",
+    "Collapsible": "快速折叠。",
+    "DestroyOnHidden": "折叠时（size 为 0）销毁面板内容，覆盖 Splitter 的 destroyOnHidden。",
+    "Orientation": "布局方向。",
+    "Layout": "布局方向。",
+    "Vertical": "排列方向，与 orientation 同时存在，以 orientation 优先。",
+    "Lazy": "延迟渲染模式。",
+    "Props.DestroyOnHidden": "折叠时（size 为 0）销毁面板内容，应用于所有面板，可在单个面板上覆盖。",
+    "Props.Collapsible": "motion 是否开启折叠动画，icon 自定义折叠图标。可在自定义图标上设置 aria-label 覆盖本地化的控件名称。",
+    "CollapsibleIcon": "折叠图标。",
+    "DraggerIcon": "拖拽图标。",
+    "OnResizeStart": "开始拖拽之前回调。",
+    "OnResize": "面板大小变化回调。",
+    "OnResizeEnd": "拖拽结束回调。",
+    "OnCollapse": "展开-收起时回调。",
+    "OnDraggerDoubleClick": "双击拖拽条回调。"
+  },
+  "Defaults": {
+    "PanelProps.Resizable": "true",
+    "PanelProps.Collapsible": "false",
+    "Props.Orientation": "horizontal",
+    "Props.Layout": "horizontal",
+    "Props.Vertical": "false",
+    "Props.Lazy": "false",
+    "Props.DestroyOnHidden": "false"
+  },
+  "Tokens": {
+    "resizeSpinnerSize": "调整尺寸时的加载图标大小",
+    "splitBarDraggableSize": "拖拽标识元素大小",
+    "splitBarSize": "拖拽元素显示大小",
+    "splitTriggerSize": "拖拽触发区域大小"
+  },
+  "FAQ": [
+    {
+      "Question": "拖动时如何限制面板宽度？",
+      "Answer": "为面板配置最小值和最大值，并检查各面板的最小尺寸之和是否超出容器宽度。"
+    }
+  ]
+}

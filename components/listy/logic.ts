@@ -17,9 +17,9 @@ import {
   resolveOptions,
   scrollbar,
   toTaggedKey,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
-export { resolveOptions } from "./native_gen.mjs";
+export { resolveOptions } from "./model.mjs";
 
 export function key(raw: unknown): Key {
   if (

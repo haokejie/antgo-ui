@@ -1,0 +1,32 @@
+package guides
+
+templ ThemeGo(gallery templ.Component) {
+	<h1>Go 自定义算法</h1>
+	@themeIntroduction()
+	@gallery
+	<h2>Go 用法</h2>
+	<pre><code>{ goThemeExample }</code></pre>
+}
+
+const goThemeExample = `const brand theme.Algorithm = "go:brand@1"
+registry, err := theme.NewRegistry(theme.Definition{
+    Name: brand,
+    Derive: func(seed, previous theme.Token) (theme.Token, error) {
+        seed["controlHeight"] = seed["controlHeight"].(float64) + 4
+        return theme.Builtin(theme.DefaultAlgorithm, seed, previous)
+    },
+})
+if err != nil { return err }
+app, err := antgo.New(antgo.Options{
+    Algorithms: registry, ThemeEndpoint: "/actions/theme",
+})
+if err != nil { return err }
+mux.Handle(app.ThemeEndpoint(), app.ThemeHandler())
+
+// The host applies its authentication / CSRF policy to this route.
+// Version algorithm names when rules change; callbacks must be pure.
+custom := theme.Config{Algorithm: []theme.Algorithm{brand}}
+snapshot, err := registry.Resolve(custom, nil)
+if err != nil { return err }
+switchAction := config.SetResolved("editor", snapshot)
+// SetTheme / SetTokenFrom request new Go results through the explicit endpoint.`

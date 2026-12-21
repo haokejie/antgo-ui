@@ -2,11 +2,9 @@ package docsite
 
 import "fmt"
 import "github.com/haokejie/antgo-ui/internal/docsite/demos"
-import antgo "github.com/haokejie/antgo-ui"
-import "github.com/haokejie/antgo-ui/components/button"
-import "github.com/haokejie/antgo-ui/config"
-import "github.com/haokejie/antgo-ui/event"
-import "github.com/haokejie/antgo-ui/theme"
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+import "github.com/haokejie/antgo-ui/internal/docsite/guides"
+import spindemo "github.com/haokejie/antgo-ui/internal/docsite/components/spin"
 
 templ docsHead(nonce string, nav siteNav) {
 	@siteHead(nonce, nav)
@@ -15,25 +13,19 @@ templ docsHead(nonce string, nav siteNav) {
 	<script defer src="/static/docs/layout.js" if nonce != "" {
 	nonce={ nonce }
 }></script>
-	if nav.Route == "/components/button" || nav.Showcase != nil {
-  <link rel="stylesheet" href="/static/docs/gallery.css"/>
-  <script defer src="/static/docs/gallery.js" if nonce != "" { nonce={ nonce } }></script>
- }
- if page := nav.Showcase; page != nil {
-  if page.CSS != "" {
-   <link rel="stylesheet" href={ "/showcase/" + page.Slug + "/demo.css" }/>
-  }
-  if page.JS != "" {
-   <script defer src={ "/showcase/" + page.Slug + "/demo.js" } if nonce != "" { nonce={ nonce } }></script>
-  }
- }
- if nav.Route == "/components/icon" {
-  <link rel="stylesheet" href="/static/docs/icons.css"/>
-  <script defer src="/static/docs/icons.js" if nonce != "" { nonce={ nonce } }></script>
- }
- if nav.Route == "/components/button" {
-		<link rel="stylesheet" href="/static/docs/button.css"/>
-		<script defer src="/static/docs/button.js" if nonce != "" { nonce={ nonce } }></script>
+	if page := nav.Showcase; page != nil {
+		<link rel="stylesheet" href="/static/docs/gallery.css"/>
+		<script defer src="/static/docs/gallery.js" if nonce != "" {
+	nonce={ nonce }
+}></script>
+		if page.CSS != "" || page.PageCSS != "" {
+			<link rel="stylesheet" href={ "/showcase/" + page.Slug + "/demo.css" }/>
+		}
+		if page.JS != "" || page.PageJS != "" {
+			<script defer src={ "/showcase/" + page.Slug + "/demo.js" } if nonce != "" {
+	nonce={ nonce }
+}></script>
+		}
 	}
 }
 
@@ -52,7 +44,7 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 		@siteHeader(d.siteNav)
 		<div class="docs-mobile-bar">
 			<button class="docs-tool" type="button" aria-controls="docs-side" aria-expanded="false">
-				@siteGlyph("side")
+				@shared.Glyph("side")
 				目录
 			</button>
 			if d.Section == "组件" {
@@ -61,7 +53,7 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 				<a href={ overviewRoute }>组件总览</a>
 			}
 			<button class="docs-tool" type="button" aria-controls="docs-outline" aria-expanded="false">
-				@siteGlyph("list")
+				@shared.Glyph("list")
 				本页
 			</button>
 		</div>
@@ -75,7 +67,7 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 						} else {
 							<a href="/getting-started">开发文档</a>
 						}
-						@siteGlyph("right")
+						@shared.Glyph("right")
 						if d.Category != "" {
 							<span>{ d.Category }</span>
 						} else {
@@ -84,34 +76,30 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 					</div>
 					if d.Package != "" {
 						<div class="docs-package-tools">
-							<button type="button" class="docs-tool" data-copy={ "github.com/haokejie/antgo-ui/" + d.packagePath() } title="复制 Go 包路径">
-								@siteGlyph("copy")
+							<button type="button" class="docs-tool" data-copy={ "example.com/shop/internal/antgo/" + d.packagePath() } title="复制 Go 包路径">
+								@shared.Glyph("copy")
 								复制包路径
 							</button>
 							<a class="docs-tool" href={ repositoryURL + "/tree/main/" + d.packagePath() } target="_blank" rel="noopener noreferrer">
-								@siteGlyph("github")
+								@shared.Glyph("github")
 								源码
 							</a>
 						</div>
 					}
 				</div>
-				if d.Showcase != nil {
-     @componentArticle(d, scenarios)
-    } else {
-     @article(d, catalog, scenarios)
-    }
+				@article(d, catalog, scenarios)
 				if d.Previous.Path != "" || d.Next.Path != "" {
 					<nav class="docs-pager" aria-label="相邻页面">
 						if d.Previous.Path != "" {
 							<a href={ templ.SafeURL(d.Previous.Path) } rel="prev">
-								@siteGlyph("prev")
+								@shared.Glyph("prev")
 								<span><small>上一篇</small>{ d.Previous.Label }</span>
 							</a>
 						}
 						if d.Next.Path != "" {
 							<a href={ templ.SafeURL(d.Next.Path) } rel="next">
 								<span><small>下一篇</small>{ d.Next.Label }</span>
-								@siteGlyph("arrow")
+								@shared.Glyph("arrow")
 							</a>
 						}
 					</nav>
@@ -120,13 +108,13 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 					<span>AntGo UI · MIT</span>
 					<a href="/conformance">
 						对照 Ant Design 6.7.4
-						@siteGlyph("right")
+						@shared.Glyph("right")
 					</a>
 				</footer>
 			</main>
 			<aside id="docs-outline" aria-label="本页目录">
 				<strong>
-					@siteGlyph("list")
+					@shared.Glyph("list")
 					本页目录
 				</strong>
 				<nav></nav>
@@ -134,7 +122,7 @@ templ documentationPage(d documentNav, title string, catalog catalog, scenarios 
 		</div>
 		@siteDirectory()
 		<button class="docs-tool docs-back-top" type="button" aria-label="回到页首" hidden>
-			@siteGlyph("top")
+			@shared.Glyph("top")
 		</button>
 		<output class="docs-feedback" aria-live="polite"></output>
 	</div>
@@ -144,7 +132,7 @@ templ docSidebar(d documentNav) {
 	<aside class="docs-sidebar" id="docs-side" aria-label="文档目录">
 		if d.Section == "组件" {
 			<a class={ "docs-overview-link", templ.KV("docs-active", d.Route == overviewRoute) } href={ overviewRoute }>
-				@siteGlyph("grid")
+				@shared.Glyph("grid")
 				组件总览<span>{ fmt.Sprint(len(componentPages)) }</span>
 			</a>
 		}
@@ -169,7 +157,7 @@ templ docSidebar(d documentNav) {
 				<a class={ templ.KV("docs-active", d.Route == "/conformance") } href="/conformance">兼容性覆盖</a>
 				<a href={ repositoryURL + "/releases" } target="_blank" rel="noopener noreferrer">
 					更新日志
-					@siteGlyph("arrow")
+					@shared.Glyph("arrow")
 				</a>
 			</section>
 		}
@@ -181,7 +169,7 @@ templ overview() {
 	<p class="docs-lead">按用途浏览 { fmt.Sprint(len(componentPages)) } 个组件，查看交互演示、Go 用法和参数说明。</p>
 	<div class="docs-catalog-bar">
 		<label class="docs-filter">
-			@siteGlyph("search")
+			@shared.Glyph("search")
 			<input type="search" placeholder="搜索组件名称" aria-label="筛选组件"/>
 		</label>
 		<output aria-live="polite"></output>
@@ -202,72 +190,50 @@ templ overview() {
 	<p class="docs-no-results" hidden>没有找到匹配的组件，请尝试其他名称。</p>
 }
 
-templ gallery(d documentNav, scenarios []demos.Scenario) {
-	<h2 id="examples">代码演示</h2>
-	{{ hasCode := len(scenarios) > 0 && len(scenarios[0].Source) > 0 }}
-	if d.Route == "/components/button" && !hasCode {
-		<p class="docs-notice">此页用于 Button 回归测试，部分示例会清除边框或改变间距。<a href="/components/button#examples">返回按钮示例</a></p>
-	}
-	<div class={ "demo-grid", templ.KV("docs-button-gallery", d.Route == "/components/button" && hasCode), templ.KV("docs-example-gallery",hasCode),templ.KV("docs-single-column",hasCode && d.columns()==1) }>
-		for _, scenario := range scenarios {
-			<section class={ "demo-card", templ.KV("demo-wide", scenario.Wide) } id={ scenario.ID }>
-				<div class="demo-stage">@scenario.Content</div>
-				<div class="demo-description">
-					<h3>{ scenario.Title }</h3>
-					<p>{ scenario.Description }</p>
-				</div>
-				<div class="demo-tools">
-					if len(scenario.Source) > 0 {
-						<a class="docs-tool" href={ templ.SafeURL(d.upstreamURL(scenario.ID)) } target="_blank" rel="noopener noreferrer" aria-label={ "对照 antd · " + scenario.Title }>对照 antd @siteGlyph("export")</a>
-					}
-					<button type="button" class="docs-tool" data-copy-anchor={ scenario.ID } title="复制示例链接" aria-label={ "复制示例链接 · " + scenario.Title }>
-						@siteGlyph("link")
-					</button>
-					if d.Section == "组件" {
-						<a class="docs-tool" href={ templ.SafeURL(d.exampleURL(scenario.ID)) } target="_blank" rel="noopener noreferrer" title="单独查看示例" aria-label={ "单独查看 · " + scenario.Title }>
-							@siteGlyph("export")
-						</a>
-					}
-					if len(scenario.Source) > 0 {
-						<button type="button" class="docs-tool demo-code-toggle" aria-expanded="false" aria-controls={ scenario.ID + "-source" }>
-							@siteGlyph("code")
-							<span>展开代码</span>
-						</button>
-					}
-				</div>
-				if len(scenario.Source) > 0 {
-					<div class="demo-source" id={ scenario.ID + "-source" } hidden>
-						for _, file := range scenario.Source {
-							<div class="docs-code-block">
-								<div class="docs-code-bar">
-									<span>{ file.Name }</span>
-									<button type="button" class="docs-tool docs-copy-code" title="复制代码" aria-label={ "复制代码 · " + file.Name }>
-										@siteGlyph("copy")
-										复制
-									</button>
-								</div>
-								<pre tabindex="0"><code>{ file.Code }</code></pre>
-							</div>
-						}
-					</div>
-				}
-			</section>
+templ article(d documentNav, catalog catalog, scenarios []demos.Scenario) {
+	if page := d.Showcase; page != nil {
+		@page.article(d, scenarios)
+	} else {
+		{{ gallery := shared.Gallery(shared.GalleryOptions{Route: d.Route, Section: d.Section}, scenarios) }}
+		switch d.Route {
+			case overviewRoute:
+				@overview()
+			case "/getting-started":
+				@guides.GettingStarted()
+			case "/rendering":
+				@guides.Rendering()
+			case "/configuration/csp":
+				@guides.CSP()
+			case "/configuration":
+				@guides.Configuration(gallery)
+			case "/configuration/components":
+				@guides.ComponentConfig(gallery)
+			case "/configuration/variants":
+				@guides.Variants(gallery)
+			case "/configuration/token-warnings":
+				@guides.TokenWarnings(gallery)
+			case "/configuration/warnings":
+				@guides.Warnings(gallery)
+			case "/themes", "/themes/region":
+				@guides.Theme(gallery)
+			case "/themes/css-vars":
+				@guides.Cssvars(gallery)
+			case "/themes/go":
+				@guides.ThemeGo(gallery)
+			case "/regions":
+				@guides.Regions(gallery)
+			case "/runtime":
+				@guides.Runtime(gallery)
+			case "/components/spin/defaults":
+				@spindemo.Defaults(gallery)
+			case "/conformance":
+				@coverageArticle(catalog)
 		}
-	</div>
+	}
 }
 
-templ previewThemes() {
-	<div class="demo-theme-preview" role="group" aria-label="预览示例主题">
-		<span>示例主题</span>
-		for _, choice := range []struct {
-			Label string
-			Algorithm theme.Algorithm
-		}{{"默认", theme.DefaultAlgorithm}, {"暗色", theme.DarkAlgorithm}, {"紧凑", theme.CompactAlgorithm}} {
-			@button.New(button.Props{
-				Type: button.Link,
-				Size: button.Small,
-				OnClick: event.Do[button.Click](config.SetTheme(config.RootScope, theme.Config{Algorithm: []theme.Algorithm{choice.Algorithm}})),
-			}, antgo.Text(choice.Label))
-		}
-	</div>
+templ developmentScript(url, nonce string) {
+	<script type="module" src={ templ.SafeURL(url) } if nonce != "" {
+	nonce={ nonce }
+}></script>
 }

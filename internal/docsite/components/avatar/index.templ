@@ -1,0 +1,19 @@
+package avatardemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ avatarExample }</code></pre>
+		<h2>内容、尺寸与图像</h2>
+		<p>Src / Icon / Body 接受 content.Node；Src 字符串优先渲染 img，Src 元素优先于 Icon。图片失败后使用图标或文字，不自动注入用户图标。数字尺寸包括 0；响应式 map 按 xxxl 到 xs 选择第一个匹配且存在的值，选中 0 时使用基准样式。七个断点来自全局主题，未知 key 不参与匹配。</p>
+		<p>Shape 为 circle / square，Gap 默认 4。只观察未缩放文字容器的 offsetWidth；size 或 window resize 单独变化不会重算已有 scale。Gap 或文字宽度改变时重测；gap 过大或宽度为 0 保留旧 scale。SSR 的文字先 opacity:0，挂载后展示。</p>
+		<p>Alt / SrcSet / CrossOrigin / Draggable 传递给实际 img。PreserveImageOnError / PreserveImageWhen 对应原生 onError 严格返回 false；OnError 是独立通知，Go 回调不序列化为同步浏览器函数。BindSrc / BindSrcSet / BindText 为显式字符串模型扩展；复杂变化使用真实 Go Region。Ref.ID 指真实 span；Attrs / Events 转发到该根。</p>
+		<h2>头像组</h2>
+		<p>Group.Size / Shape 由成员继承，局部 Avatar 优先。Group 的 0 尺寸回落父 Group 或全局尺寸。Max.Count 为 truthy 时生效；0 回退旧 MaxCount，负数和小数沿原生 slice 规则处理，溢出数字保留原始 count。Max.Style 的空 map 清除旧 MaxStyle。Max.Popover 复用真实 Popover，默认 hover / top / DestroyOnHidden=true；显式 false 保留内容。</p>
+		<p>Go variadic 子项每个计一个逻辑元素；templ 中可直接声明 Avatar，其他 opaque 内容用 avatar.Child，标量用 avatar.Value，片段用 avatar.Fragment。片段被展开，null / bool 不计数，0 / 空文本保留，空 Go 组件仍计一项。不得混用未标记的 templ 输出，子节点不会为了计数重复执行。Group.Ref.ID 指 div；Group 只接收公开参数，不转发任意原生属性。</p>
+		<h2>配置与主题</h2>
+		<p>Provider.Avatar 仅提供 Class / Style，非 nil 空对象整体清除父对象；Global ComponentSize 仍继承。普通 Avatar 不添加 RTL 类或 dir，Group 只添加组 RTL 类。十二个 Avatar token、组件算法、动态主题、CSP nonce 和 Region 共用现有主题及运行时。</p>
+		<p>MaxCount / MaxStyle / MaxPopoverPlacement / MaxPopoverTrigger 保留弃用兼容与开发诊断。启用 ZeroRuntime 时，使用 avatar.Styles() 加载样式。若为头像单独设置 PrefixCls，将这个前缀也传给 avatar.Styles。</p>
+	}
+}

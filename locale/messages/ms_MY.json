@@ -1,0 +1,314 @@
+{
+  "locale": "ms-my",
+  "Pagination": {
+    "items_per_page": "/ halaman",
+    "jump_to": "Lompat ke",
+    "jump_to_confirm": "Sahkan",
+    "page": "",
+    "prev_page": "Halaman sebelumnya",
+    "next_page": "Halam seterusnya",
+    "prev_5": "5 halaman sebelum",
+    "next_5": "5 halaman seterusnya",
+    "prev_3": "3 halaman sebelumnya",
+    "next_3": "3 halaman seterusnya",
+    "page_size": "Page Size"
+  },
+  "DatePicker": {
+    "lang": {
+      "placeholder": "Pilih tarikh",
+      "yearPlaceholder": "Pilih tahun",
+      "quarterPlaceholder": "Pilih suku tahun",
+      "monthPlaceholder": "Pilih bulan",
+      "weekPlaceholder": "Pilih minggu",
+      "rangePlaceholder": [
+        "Tarikh mula",
+        "Tarikh akhir"
+      ],
+      "rangeYearPlaceholder": [
+        "Tahun mula",
+        "Tahun akhir"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Suku tahun mula",
+        "Suku tahun akhir"
+      ],
+      "rangeMonthPlaceholder": [
+        "Bulan mula",
+        "Bulan akhir"
+      ],
+      "rangeWeekPlaceholder": [
+        "Minggu mula",
+        "Minggu akhir"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": false,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "ms_MY",
+      "today": "Hari ini",
+      "now": "Sekarang",
+      "backToToday": "Kembali ke hari ini",
+      "ok": "OK",
+      "timeSelect": "Pilih masa",
+      "dateSelect": "Pilih tarikh",
+      "weekSelect": "Pilih minggu",
+      "clear": "Padam",
+      "week": "Minggu",
+      "month": "Bulan",
+      "year": "Tahun",
+      "previousMonth": "Bulan lepas",
+      "nextMonth": "Bulan depan",
+      "monthSelect": "Pilih bulan",
+      "yearSelect": "Pilih tahun",
+      "decadeSelect": "Pilih dekad",
+      "previousYear": "Tahun lepas",
+      "nextYear": "Tahun depan",
+      "previousDecade": "Dekad lepas",
+      "nextDecade": "Dekad depan",
+      "previousCentury": "Abad lepas",
+      "nextCentury": "Abad depan"
+    },
+    "timePickerLocale": {
+      "placeholder": "Sila pilih masa",
+      "rangePlaceholder": [
+        "Masa mula",
+        "Masa tamat"
+      ]
+    }
+  },
+  "TimePicker": {
+    "placeholder": "Sila pilih masa",
+    "rangePlaceholder": [
+      "Masa mula",
+      "Masa tamat"
+    ]
+  },
+  "Calendar": {
+    "lang": {
+      "placeholder": "Pilih tarikh",
+      "yearPlaceholder": "Pilih tahun",
+      "quarterPlaceholder": "Pilih suku tahun",
+      "monthPlaceholder": "Pilih bulan",
+      "weekPlaceholder": "Pilih minggu",
+      "rangePlaceholder": [
+        "Tarikh mula",
+        "Tarikh akhir"
+      ],
+      "rangeYearPlaceholder": [
+        "Tahun mula",
+        "Tahun akhir"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Suku tahun mula",
+        "Suku tahun akhir"
+      ],
+      "rangeMonthPlaceholder": [
+        "Bulan mula",
+        "Bulan akhir"
+      ],
+      "rangeWeekPlaceholder": [
+        "Minggu mula",
+        "Minggu akhir"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": false,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "ms_MY",
+      "today": "Hari ini",
+      "now": "Sekarang",
+      "backToToday": "Kembali ke hari ini",
+      "ok": "OK",
+      "timeSelect": "Pilih masa",
+      "dateSelect": "Pilih tarikh",
+      "weekSelect": "Pilih minggu",
+      "clear": "Padam",
+      "week": "Minggu",
+      "month": "Bulan",
+      "year": "Tahun",
+      "previousMonth": "Bulan lepas",
+      "nextMonth": "Bulan depan",
+      "monthSelect": "Pilih bulan",
+      "yearSelect": "Pilih tahun",
+      "decadeSelect": "Pilih dekad",
+      "previousYear": "Tahun lepas",
+      "nextYear": "Tahun depan",
+      "previousDecade": "Dekad lepas",
+      "nextDecade": "Dekad depan",
+      "previousCentury": "Abad lepas",
+      "nextCentury": "Abad depan"
+    },
+    "timePickerLocale": {
+      "placeholder": "Sila pilih masa",
+      "rangePlaceholder": [
+        "Masa mula",
+        "Masa tamat"
+      ]
+    }
+  },
+  "global": {
+    "placeholder": "Sila pilih",
+    "close": "Tutup",
+    "show": "Tunjukkan",
+    "hide": "Sembunyikan",
+    "sortable": "boleh disusun",
+    "clear": "Kosongkan"
+  },
+  "Table": {
+    "filterTitle": "Cari dengan tajuk",
+    "filterConfirm": "OK",
+    "filterReset": "Menetapkan semula",
+    "emptyText": "Tiada data",
+    "selectAll": "Pilih Semua",
+    "selectInvert": "Terbalikkan",
+    "filterEmptyText": "Tiada Saringan",
+    "filterCheckAll": "Semak Semua",
+    "filterSearchPlaceholder": "Cari",
+    "selectNone": "Kosong Semua",
+    "selectionAll": "Semua Data",
+    "selectRow": "Pilih baris",
+    "selectedRow": "Baris dipilih",
+    "selectionMenu": "Menu pilihan",
+    "sortTitle": "Urutkan",
+    "expand": "Buka",
+    "collapse": "Tutup",
+    "expandAll": "Buka semua baris",
+    "collapseAll": "Tutup semua baris",
+    "triggerDesc": "Turun",
+    "triggerAsc": "Naik",
+    "cancelSort": "Batal Urut"
+  },
+  "Modal": {
+    "okText": "OK",
+    "cancelText": "Batal",
+    "justOkText": "OK"
+  },
+  "Tour": {
+    "Next": "Seterusnya",
+    "Previous": "Sebelumnya",
+    "Finish": "Tamat"
+  },
+  "Popconfirm": {
+    "okText": "OK",
+    "cancelText": "Batal"
+  },
+  "Splitter": {
+    "toggleStartPanel": "Togol panel mula",
+    "toggleEndPanel": "Togol panel akhir"
+  },
+  "Transfer": {
+    "titles": [
+      "",
+      ""
+    ],
+    "notFoundContent": "Tidak dijumpai",
+    "searchPlaceholder": "Carian di sini",
+    "itemUnit": "item",
+    "itemsUnit": "item",
+    "remove": "Buang",
+    "selectCurrent": "Pilih Halaman Ini",
+    "removeCurrent": "Buang Dari Halaman Ini",
+    "selectAll": "Pilih Semua",
+    "removeAll": "Buang Semua",
+    "selectInvert": "Balik Pilihan",
+    "deselectAll": "Nyahpilih semua data"
+  },
+  "Upload": {
+    "uploading": "Sedang memuat naik...",
+    "removeFile": "Buang fail",
+    "uploadError": "Masalah muat naik",
+    "previewFile": "Tengok fail",
+    "downloadFile": "Muat turun fail"
+  },
+  "Empty": {
+    "description": "Tiada data"
+  },
+  "Icon": {
+    "icon": "ikon"
+  },
+  "Text": {
+    "edit": "Sunting",
+    "copy": "Salin",
+    "copied": "Berjaya menyalin",
+    "expand": "Kembang",
+    "collapse": "Runtuh"
+  },
+  "Carousel": {
+    "prevSlide": "Slaid sebelumnya",
+    "nextSlide": "Slaid seterusnya"
+  },
+  "Form": {
+    "optional": "(Opsional)",
+    "defaultValidateMessages": {
+      "default": "Ralat pengesahan untuk ${label}",
+      "required": "Isi ${label}",
+      "enum": "${label} mesti salah satu dari [${enum}]",
+      "whitespace": "${label} tidak boleh kosong",
+      "date": {
+        "format": "Format tarikh ${label} salah",
+        "parse": "${label} tidak boleh jadi tarikh",
+        "invalid": "${label} adalah tarikh tidak sah"
+      },
+      "types": {
+        "string": "${label} bukan ${type} jenis yang sah",
+        "method": "${label} bukan ${type} jenis yang sah",
+        "array": "${label} bukan ${type} jenis yang sah",
+        "object": "${label} bukan ${type} jenis yang sah",
+        "number": "${label} bukan ${type} jenis yang sah",
+        "date": "${label} bukan ${type} jenis yang sah",
+        "boolean": "${label} bukan ${type} jenis yang sah",
+        "integer": "${label} bukan ${type} jenis yang sah",
+        "float": "${label} bukan ${type} jenis yang sah",
+        "regexp": "${label} bukan ${type} jenis yang sah",
+        "email": "${label} bukan ${type} jenis yang sah",
+        "url": "${label} bukan ${type} jenis yang sah",
+        "hex": "${label} bukan ${type} jenis yang sah"
+      },
+      "string": {
+        "len": "${label} mesti ${len} aksara",
+        "min": "${label} mesti sekurang-kurangnya ${min} aksara",
+        "max": "${label} tidak boleh melebihi ${max} aksara",
+        "range": "${label} antara ${min}-${max} aksara"
+      },
+      "number": {
+        "len": "${label} sama dengan ${len}",
+        "min": "${label} mesti sekurang-kurangnya ${min}",
+        "max": "${label} tidak boleh melebihi ${max}",
+        "range": "${label} antara ${min}-${max}"
+      },
+      "array": {
+        "len": "${len} ${label}",
+        "min": "Min ${min} ${label}",
+        "max": "Max ${max} ${label}",
+        "range": "${label} antara ${min}-${max}"
+      },
+      "pattern": {
+        "mismatch": "${label} tidak sesuai ${pattern}"
+      }
+    }
+  },
+  "QRCode": {
+    "expired": "Kod QR luput",
+    "refresh": "Segar Semula",
+    "scanned": "Diimbas"
+  },
+  "ColorPicker": {
+    "presetEmpty": "Tiada",
+    "transparent": "Lut sinar",
+    "singleColor": "Warna tunggal",
+    "gradientColor": "Warna gradien"
+  },
+  "Input": {
+    "otpCell": "Aksara ${index} daripada ${total}"
+  }
+}

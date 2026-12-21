@@ -1,0 +1,58 @@
+package selectboxdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre id="select-example"><code>{ SelectExample }</code></pre>
+		<p>单选使用可空的 Go 值，例如 <code>*string</code>；多选和 tags 使用切片，例如 <code>[]string</code>。Value、DefaultValue 与 Bind 只选择一种值来源，绑定沿用同一份模型。</p>
+		<h2>选项配置与选择行为</h2>
+		<div class="docs-table-scroll">
+			<table id="select-api" aria-label="Select 参数">
+				<thead><tr><th>字段</th><th>说明</th></tr></thead>
+				<tbody>
+					<tr><td>Options / Mode</td><td>Option 声明字符串或数值选项；非 nil 的 Options 子列表声明分组，空列表仍保留分组。Mode 支持 Single、Multiple、Tags。</td></tr>
+					<tr><td>FieldNames / Option.Data</td><td>FieldNames 映射 value、label、options、groupLabel。Data 接受 JSON object 或可序列化 DTO，构造时快照；原始字段用于搜索、显示和事件。typed 字段只补缺失字段，重复声明明确报错。</td></tr>
+					<tr><td>Value / DefaultValue / Bind</td><td>区分受控、初始值和模型绑定；option.Null 表示显式 null，省略保留未指定语义。</td></tr>
+					<tr><td>ShowSearch / SearchValue / OptionFilterProp</td><td>ShowSearch 接受 bool 或 SearchConfig；空对象启用搜索，已设置的对象字段覆盖旧顶层配置。OptionFilterProp 的空切片清除旧筛选字段。多选默认开启搜索，tags 始终开启。</td></tr>
+					<tr><td>FilterOption / FilterSort</td><td>FilterOption 支持 bool 或同步 expr 表达式，FilterSort 返回数值。表达式 Value 分别为 &#123;inputValue, option&#125; 与 &#123;optionA, optionB, searchValue&#125;；分组优先过滤，排序在 tags 补项后进行。</td></tr>
+					<tr><td>AllowClear / Disabled / DisabledWhen</td><td>清空、禁用及随模型变化的禁用条件。</td></tr>
+					<tr><td>LabelInValue / OptionLabelProp</td><td>使用带 value/label 的值对象，或从选项的指定字段取得显示标签。</td></tr>
+					<tr><td>PrepareContent</td><td>显式预备少量已知 Go 选项内容；须关闭虚拟列表。按选项来源和显示角色保留独立内容身份；切换不同来源会重新挂载，共享持久状态可用 Bind。</td></tr>
+					<tr><td>Placeholder</td><td>支持原字符串或 content.Node，可组合 Go/templ 内容。未指定、null、false 和零值保留原生占位结构；不要求关闭虚拟列表。</td></tr>
+					<tr><td>NewRenderer / RendererConfig</td><td>通过显式 HTTP 端点按需执行 Option、Label、Tag、Popup 和 MaxTagPlaceholder Go 回调，可与虚拟列表组合。Ref 与不可变 Options 版本 Version 必须指定。</td></tr>
+					<tr><td>TokenSeparators / MaxCount</td><td>标签分隔符与多选数量限制。</td></tr>
+					<tr><td>Virtual / ListHeight / ListItemHeight</td><td>虚拟窗口及列表高度；高度使用 option.Value[float64]，只在未指定时采用默认值。</td></tr>
+					<tr><td>Open / DefaultOpen / Placement / PopupMatchSelectWidth</td><td>浮层状态、定位与同宽规则；PopupMatchSelectWidth 支持 bool 或数值，false 同时关闭虚拟滚动。</td></tr>
+					<tr><td>Size / Variant / Status</td><td>尺寸、外观与 success、warning、error、validating 状态；支持 Form 状态与反馈。</td></tr>
+					<tr><td>OnChange / OnSearch / OnOpenChange</td><td>类型化的值变化、搜索与浮层状态事件。OnChange 的 Option 保留原选项快照，可用 value.Value.Decode 读取。</td></tr>
+					<tr><td>Prefix / SuffixIcon / Loading / LoadingIcon / SearchIcon</td><td>前后内容与加载、搜索图标，使用 content.Node 保留未指定、null 和显式零值。</td></tr>
+					<tr><td>AllowClear / ClearIcon / RemoveIcon / MenuItemSelectedIcon</td><td>AllowClear 支持 bool 或 ClearOptions；ClearOptions 可设置图标与标签。多选移除和列表选中图标可单独设置。</td></tr>
+					<tr><td>MaxTagCount / MaxTagTextLength / MaxTagPlaceholder</td><td>标签数量、UTF-16 长度截断和静态收纳内容；MaxTagCount 支持数值或 selectbox.Responsive。</td></tr>
+					<tr><td>NotFoundContent / PopupClassName / PopupStyle / Option.Class / Option.Style</td><td>空结果、弹层和选项展示。未指定空结果使用标准 Empty；选项样式也用于单选标签。</td></tr>
+					<tr><td>OnSelect / OnDeselect / OnClear</td><td>选择、移除与清空回调；Selection 的 Value / Option 保留未指定与 null 的区别，整体清空不逐项发取消选择。</td></tr>
+					<tr><td>AutoFocus / OnFocus / OnBlur / OnInputKeyDown / Events</td><td>自动聚焦、输入框原生事件和根 DOMEvents；回调快照保留原生属性，Events 可同步阻止默认行为或冒泡。</td></tr>
+					<tr><td>OnActive / OnPopupScroll</td><td>活动选项通知及实际列表滚动事件；滚动数据包含原生 Event、位置与视口和内容尺寸。</td></tr>
+					<tr><td>ClassNames / Styles / Style / ResolveSemantic</td><td>语义部位、根样式及纯 Go resolver；按实际禁用、外观和表单状态预备有限结果，沿 CSP 样式收集机制输出。</td></tr>
+					<tr><td>config.SelectConfig</td><td>Provider 支持 bool 或 SelectSearchConfig 搜索对象、清空与图标、语义部位和外观默认值；非 nil 空对象清除父级 Select 默认对象。全局 Virtual 和 PopupMatchSelectWidth 可由组件覆盖。</td></tr>
+					<tr><td>Form / Space.Compact</td><td>值沿用 Form 的字段模型；Form 外观优先于 Provider 默认值。尺寸优先级为组件、最近 Compact、Provider；局部 Status 覆盖表单状态。</td></tr>
+					<tr><td>Ref</td><td>NewRef 标识实际输入与根节点；Focus 支持 PreventScroll 与可选 FocusVisible，Blur 及 ScrollTo 沿现有事务执行。ScrollTo 数字表示选项索引，ScrollConfig.Top 表示像素位置；Index、Key 和位置分支互斥。</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<h2>同步搜索规则</h2>
+		<pre><code>{ SelectSearchExample }</code></pre>
+		<p>规则由库内同步执行，无需自行编写浏览器脚本；Go 回调通过 OnSearch 接收通知。</p>
+		<h2>选项数据映射</h2>
+		<pre><code>{ SelectDataExample }</code></pre>
+		<p>Data 标签支持递归标量数组；普通 JSON object 不视为 Go 内容。选项样式沿用 semantic.Style 的 CSS 属性名与字符串值。内部内容和样式标识单独保存，不占用业务字段。</p>
+		<h2>占位内容</h2>
+		<pre><code>{ SelectPlaceholderExample }</code></pre>
+		<p>字符串用法继续有效，数值、布尔或空值使用对应的 content.Node。单选搜索时保留并隐藏占位内容，选中值或多选搜索替代占位内容时卸载其中的子控件；持久状态可通过 Bind 连接外层模型。</p>
+		<h2>按需 Go 内容</h2>
+		<pre id="select-renderer-example"><code>{ SelectRendererExample }</code></pre>
+		<p>OptionRenderInfo.GroupOption 标记分组中的叶选项，Index 保留分组标题占据的扁平位置，Option 仍为原始业务数据。使用 renderer.Select() 输出组件。关闭时不生成列表选项；打开、搜索或滚动后只请求实际窗口所需内容。回调在 Go 服务端执行，新内容返回前对应位置等待响应。更换 Options 时以新 Version 替换所在 Region；同一来源内容变化可通过 renderer.Refresh() 显式刷新。</p>
+		<p>Popup 回调可返回包含 info.Origin() 的 Go 内容，也可省略菜单；Origin 只能输出一次。Tag 的 Label.Value() 保留精确值，Label.Content() 提供可渲染内容；OnClose 沿现有本地命令执行。子控件可使用稳定 Key 与 Bind 保存身份和模型。</p>
+		<p>取消、失败恢复、主题与 Form / Region 组合的验证依据见<a href="/conformance">兼容性覆盖</a>。</p>
+	}
+}

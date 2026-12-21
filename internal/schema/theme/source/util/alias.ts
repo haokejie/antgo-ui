@@ -1,4 +1,4 @@
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from '../primitives/color';
 
 import type { AliasToken, MapToken, OverrideToken, SeedToken } from '../interface';
 import seedToken from '../themes/seed';
@@ -14,7 +14,7 @@ export function primaryAliases(mergedToken) {
   };
 }
 
-/** Raw merge of `@ant-design/cssinjs` token. Which need additional process */
+/** Merge the component and global tokens. Which need additional process */
 type RawMergedToken = MapToken & OverrideToken & { override: Partial<AliasToken> };
 
 /**

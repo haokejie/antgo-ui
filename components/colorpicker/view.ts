@@ -2,7 +2,7 @@ import type { ColorPickerConfig, SemanticState } from "../../internal/browser/ge
 import { quote, validateCSSProperty } from "../../internal/browser/shared/semantic-styles";
 import { cssValue } from "../../internal/browser/theme/css";
 import { geometryStyle } from "./logic";
-import type { Presentation } from "./native_gen.mjs";
+import type { Presentation } from "./model.mjs";
 
 type View = {
   root: HTMLElement;

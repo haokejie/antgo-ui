@@ -1,0 +1,14 @@
+package treedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ TreeExample }</code></pre>
+		<p>TreeData 使用 Node 声明层级，Key 保留业务身份，Title、Icon 与 SwitcherIcon 接受真实 content.Node。TitleRender 处理不可变声明数据，动态 Go 内容通过 Region 更新；不会把 Go 函数传给浏览器。</p>
+		<p>ExpandedKeys、SelectedKeys、CheckedKeys 分别控制展开、选择与勾选；BindExpanded、BindSelected、BindChecked 连接各自模型。DefaultExpandAll / DefaultExpandedKeys 设置初始展开。Multiple 开启多选，Checkable 开启勾选，CheckStrictly 让父子独立，勾选值使用 checked / halfChecked 两组键。</p>
+		<p>Disabled、DisableCheckbox、Selectable 和 Checkable 可控制具体节点。ShowLine 显示连接线；Provider 的 Direction、Disabled、Virtual 与 Tree 语义默认值沿同一配置作用域继承。</p>
+		<p>Height 与 ItemHeight 控制虚拟列表。Ref.Focus / Blur 操作实际树，ScrollTo 使用节点 Key、Index 或 Top 定位。键盘上下移动，左右展开或收起，Enter / Space 执行当前节点操作。</p>
+		<p>OnExpand、OnSelect、OnCheck 提供类型化键与节点信息，原生事件使用可序列化快照。ClassNames / Styles 支持 root、item、itemIcon、itemTitle、itemSwitcher。普通 Style 作用于树列表，RootStyle 与 root 语义作用于外层；完整能力与未验项见兼容性清单。</p>
+	}
+}

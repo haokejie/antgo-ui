@@ -1,0 +1,120 @@
+{
+  "Group": "数据展示",
+  "Order": 7,
+  "Subtitle": "描述列表",
+  "Slug": "descriptions",
+  "Name": "Descriptions",
+  "Package": "descriptions",
+  "Upstream": "descriptions",
+  "Description": "展示多个只读字段的组合。",
+  "When": "在详情页中按行或按列展示名称与对应的值。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "简单的展示。"
+    },
+    {
+      "Key": "border",
+      "Title": "带边框的",
+      "Description": "带边框和背景颜色列表。"
+    },
+    {
+      "Key": "size",
+      "Title": "自定义尺寸",
+      "Description": "自定义尺寸，适应在各种容器中展示。"
+    },
+    {
+      "Key": "responsive",
+      "Title": "响应式",
+      "Description": "通过响应式的配置可以实现在小屏幕设备上的完美呈现。"
+    },
+    {
+      "Key": "vertical",
+      "Title": "垂直",
+      "Description": "垂直的列表。"
+    },
+    {
+      "Key": "vertical-border",
+      "Title": "垂直带边框的",
+      "Description": "垂直带边框和背景颜色的列表。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    },
+    {
+      "Key": "block",
+      "Title": "整行",
+      "Description": "整行的展示。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含描述列表容器的基础样式、重置样式、边框样式、布局方向等整体样式。"
+    },
+    {
+      "Name": "header",
+      "Description": "头部元素，包含flex布局、对齐方式、下边距等头部区域的布局和样式控制。"
+    },
+    {
+      "Name": "title",
+      "Description": "标题元素，包含文本省略、flex占比、颜色、字体权重、字体大小、行高等标题文字样式。"
+    },
+    {
+      "Name": "extra",
+      "Description": "额外内容元素，包含左边距、颜色、字体大小等额外操作区域的样式。"
+    },
+    {
+      "Name": "label",
+      "Description": "标签元素，包含颜色、字体权重、字体大小、行高、文本对齐、冒号样式等标签文字的样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "内容元素，包含表格单元格布局、颜色、字体大小、行高、文字换行等内容展示样式。"
+    }
+  ],
+  "Fields": {
+    "Label": "内容的描述。",
+    "Span": "包含列的数量（filled 铺满当前行剩余部分）。",
+    "LabelStyle": "自定义标签样式，请使用 styles.label 替换。",
+    "ContentStyle": "自定义内容样式，请使用 styles.content 替换。",
+    "Items": "描述列表项内容。",
+    "Column": "一行容纳的字段数，可按断点设置。",
+    "Bordered": "是否展示边框。",
+    "Layout": "描述布局。",
+    "Colon": "配置 Descriptions.Item 的 colon 的默认值。表示是否显示 label 后面的冒号。",
+    "Size": "设置列表的大小。可以设置为 medium 、small, 或不填。",
+    "Title": "描述列表的标题，显示在最顶部。",
+    "Extra": "描述列表的操作区域，显示在右上方。"
+  },
+  "Defaults": {
+    "Item.Span": "1",
+    "Props.Column": "3",
+    "Props.Bordered": "false",
+    "Props.Layout": "horizontal",
+    "Props.Colon": "true",
+    "Props.Size": "large"
+  },
+  "Tokens": {
+    "colonMarginLeft": "冒号左间距",
+    "colonMarginRight": "冒号右间距",
+    "contentColor": "内容区域文字颜色",
+    "extraColor": "额外区域文字颜色",
+    "itemPaddingBottom": "子项下间距",
+    "itemPaddingEnd": "子项结束间距",
+    "labelBg": "标签背景色",
+    "labelColor": "标签文字颜色",
+    "titleColor": "标题文字颜色",
+    "titleMarginBottom": "标题下间距"
+  },
+  "FAQ": [
+    {
+      "Question": "怎样让最后一个字段占满剩余空间？",
+      "Answer": "将该项的跨度设为 filled。使用响应式列数时，实际占用的列数随当前断点变化。"
+    }
+  ]
+}

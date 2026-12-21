@@ -1,4 +1,4 @@
-import type { DerivativeFunc } from '@ant-design/cssinjs';
+type DerivativeFunc<S, M> = (seed: S, previous?: M) => M;
 
 import type { MapToken, SeedToken } from '../../interface';
 import defaultAlgorithm from '../default';

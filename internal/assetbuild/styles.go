@@ -6,8 +6,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/haokejie/antgo-ui/internal/assets"
 	"github.com/evanw/esbuild/pkg/api"
+	"github.com/haokejie/antgo-ui/internal/assetmanifest"
 )
 
 var staticIDs = strings.Fields(`flex empty skeleton form upload app divider result button
@@ -141,12 +141,12 @@ func (b *builder) staticStyles() error {
 		if err != nil {
 			return err
 		}
-		r := assets.Resource{JS: []string{}, CSS: []string{file}, Imports: []string{"base"}}
+		r := assetmanifest.Resource{JS: []string{}, CSS: []string{file}, Imports: []string{"base"}}
 		switch id {
 		case "floatbutton":
 			r.Imports = append(r.Imports, "button-static")
 		case "form":
-			resources["form-carrier-static"] = assets.Resource{JS: []string{}, CSS: resources["form"].CSS, Imports: []string{"base"}}
+			resources["form-carrier-static"] = assetmanifest.Resource{JS: []string{}, CSS: resources["form"].CSS, Imports: []string{"base"}}
 			r.Imports = append(r.Imports, "form-carrier-static")
 		}
 		resources[id+"-static"] = r

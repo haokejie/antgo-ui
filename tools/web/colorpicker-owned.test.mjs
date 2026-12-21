@@ -197,7 +197,7 @@ test("ColorPicker destroys its source panel frontier without reentering Popover 
     absWorkingDir: directory,
     nodePaths: [path.join(directory, "tools/web/node_modules")],
     stdin: {
-      contents: `export {initial,presentation,transition} from './components/colorpicker/native_gen.mjs'; export {construct} from './internal/colorengine/native_gen.mjs';`,
+      contents: `export {initial,presentation,transition} from './components/colorpicker/model.mjs'; export {construct} from './internal/colorengine/native_gen.mjs';`,
       resolveDir: directory,
     },
     bundle: true,

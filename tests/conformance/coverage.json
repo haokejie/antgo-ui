@@ -277,7 +277,7 @@
         "/components/autocomplete",
         "internal/docsite/demos/autocomplete_audit.go",
         "/components/autocomplete?workflow=1",
-        "/components/autocomplete?example=popup"
+        "/components/autocomplete?fixtures=1&example=autocomplete-popup"
       ],
       "goTests": [
         "components/autocomplete/autocomplete_test.go",
@@ -669,7 +669,7 @@
         "internal/docsite/demos/calendar.go",
         "/components/calendar",
         "internal/docsite/demos/calendar_audit.go",
-        "/components/calendar?example=clock"
+        "/components/calendar?fixtures=1&example=calendar-clock"
       ],
       "goTests": [
         "components/calendar/calendar_test.go",
@@ -805,7 +805,7 @@
         "/components/carousel",
         "internal/docsite/demos/carousel_audit.go",
         "/components/carousel?workflow=1",
-        "/components/carousel?example=grid"
+        "/components/carousel?fixtures=1&example=carousel-grid"
       ],
       "goTests": [
         "components/carousel/carousel_test.go",
@@ -975,7 +975,7 @@
         "checkbox-group-region",
         "form-array-rules",
         "/components/switch",
-        "/components/checkbox?example=controls",
+        "/components/checkbox?fixtures=1&example=checkbox-controls",
         "internal/docsite/demos/checkbox_controls.go"
       ],
       "goTests": [
@@ -1259,8 +1259,8 @@
         "internal/docsite/demos/button_provider.go",
         "internal/docsite/demos/affix.go",
         "/configuration?capabilities=1",
-        "/components/autocomplete?example=popup",
-        "/components/checkbox?example=controls",
+        "/components/autocomplete?fixtures=1&example=autocomplete-popup",
+        "/components/checkbox?fixtures=1&example=checkbox-controls",
         "/components/form?formComponent=update"
       ],
       "goTests": [
@@ -1472,8 +1472,8 @@
         "internal/docsite/demos/datepicker_periods.go",
         "internal/docsite/demos/datepicker_mask.go",
         "/components/date-picker?capabilities=1",
-        "/components/date-picker?example=display",
-        "/components/date-picker?example=clock"
+        "/components/date-picker?fixtures=1&example=datepicker-display",
+        "/components/date-picker?fixtures=1&example=datepicker-clock"
       ],
       "goTests": [
         "components/datepicker/datepicker_test.go",
@@ -2863,7 +2863,7 @@
         "internal/docsite/demos/mentions.go",
         "/components/mentions",
         "internal/docsite/demos/mentions_audit.go",
-        "/components/mentions?example=popup"
+        "/components/mentions?fixtures=1&example=mentions-popup"
       ],
       "goTests": [
         "components/mentions/mentions_test.go",
@@ -3283,8 +3283,8 @@
         "internal/docsite/demos/pagination_audit.go",
         "/components/pagination",
         "/components/table?capabilities=1",
-        "/components/pagination?example=size",
-        "/components/table?example=page-size"
+        "/components/pagination?fixtures=1&example=pagination-size",
+        "/components/table?fixtures=1&example=table-page-size"
       ],
       "goTests": [
         "components/pagination/pagination_test.go",
@@ -4687,8 +4687,8 @@
         "internal/docsite/demos/table_selection_content.go",
         "internal/docsite/demos/table_filters.go",
         "/components/table?capabilities=1",
-        "/components/table?example=sort-icon",
-        "/components/table?example=page-size"
+        "/components/table?fixtures=1&example=table-sort-icon",
+        "/components/table?fixtures=1&example=table-page-size"
       ],
       "goTests": [
         "components/table/table_test.go",
@@ -4974,8 +4974,8 @@
         "/components/time-picker",
         "internal/docsite/demos/timepicker_audit.go",
         "/components/form?capabilities=1",
-        "/components/time-picker?example=preview",
-        "/components/time-picker?example=clock"
+        "/components/time-picker?fixtures=1&example=timepicker-preview",
+        "/components/time-picker?fixtures=1&example=timepicker-clock"
       ],
       "goTests": [
         "components/timepicker/timepicker_test.go",

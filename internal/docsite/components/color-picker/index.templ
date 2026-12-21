@@ -1,0 +1,16 @@
+package colorpickerdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ ColorPickerExample }</code></pre>
+		<h3>颜色值与状态</h3>
+		<p>Color 是不可变颜色值。Parse 接受颜色字符串，FromRGB、FromHSB 和 FromHSL 创建通道颜色，Gradient 使用颜色与百分比声明渐变。转换由固定上游颜色引擎执行，保留原通道精度和缓存；ToCSS 返回可用的 CSS 颜色或渐变。</p>
+		<p>Value、DefaultValue 与 Bind 管理同一个 Color；未指定、null 和已清除的颜色分别保留。Form 使用同一颜色值，无需手写客户端脚本。Open / BindOpen 控制浮层，Format / DefaultFormat 选择 hex、rgb 或 hsb 显示格式。</p>
+		<h3>面板、内容与配置</h3>
+		<p>Mode 可指定 single、gradient 或包含两者的数组。AllowClear、DisabledAlpha 和 DisabledFormat 分别控制清除、透明度与格式切换；Presets 提供真实 Go 标题和单色或渐变预设。ShowText 展示当前颜色文本，OnChange 提供 Color 与 CSS，OnChangeComplete 提供完成后的颜色。</p>
+		<p>浮层使用真实 Popover，滑条、数字输入、模式和预设分组复用公共组件。TextRender、PanelRender 和 RenderTrigger 支持 Go 内容，持续变化的 Go 内容通过显式版本 Renderer 更新。PanelParts 提供实际 Picker 与 Presets 声明。</p>
+		<p>Provider.ColorPicker 提供语义样式与箭头设置。公开语义路径为 root、body、content、description 和 popup.root，popup 是 popup.root 的别名。弹出层容器使用 popup.container。旧 popupOverlayInner 样式在组件和 Provider 中仍可用，新字段优先。完整实现和验证状态见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

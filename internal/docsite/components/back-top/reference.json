@@ -1,0 +1,36 @@
+{
+  "Group": "其他",
+  "Order": 3,
+  "Subtitle": "返回顶部",
+  "Slug": "back-top",
+  "Name": "BackTop",
+  "Package": "backtop",
+  "Upstream": "back-top",
+  "Description": "快速返回页面或容器顶部。",
+  "When": "页面或滚动容器较长时，为用户提供快速回到顶部的入口。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本使用",
+      "Description": "向下滚动超过指定高度，再点击按钮返回页面顶部。"
+    }
+  ],
+  "Fields": {},
+  "Defaults": {},
+  "Tokens": {
+    "zIndexPopup": "弹出层的 z-index"
+  },
+  "FAQ": [
+    {
+      "Question": "怎样控制按钮何时出现？",
+      "Answer": "用 VisibilityHeight 指定显示按钮所需的最小滚动距离。新页面还可使用 FloatButton 的回到顶部示例。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "返回顶部的触发按钮。"
+    }
+  ]
+}

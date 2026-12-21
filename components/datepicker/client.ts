@@ -42,14 +42,14 @@ import {
   type Mode,
   type Panel,
   type Action as PanelAction,
-} from "../../internal/pickerpanel/native_gen.mjs";
+} from "../../internal/pickerpanel/model.mjs";
 import {
   type ColumnType,
   dateTimeEvent,
   type Panel as TimePanel,
   timeEvent,
   type UnitValue,
-} from "../../internal/pickertime/native_gen.mjs";
+} from "../../internal/pickertime/model.mjs";
 import rules from "../../internal/schema/datepickerstyles/rules.json";
 import links from "../../internal/schema/sharedlinkstyles/rules.json";
 import { syncAppearance } from "./appearance";
@@ -88,7 +88,7 @@ import {
   renderValues,
   timeInput,
   transition,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { focusPanelForModeChange, type PanelSelection, paintDatePanel } from "./panel-view";
 import {
   panelFocus,

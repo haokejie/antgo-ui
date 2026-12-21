@@ -1,0 +1,18 @@
+package tagdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ tagExample }</code></pre>
+		<h2>状态与事件</h2>
+		<p>Color 使用 option.Value[string]：solid 下省略映射 default，显式空字符串保持原意。Variant 为 filled / outlined / solid；bordered=false 与 xxx-inverse 为弃用别名，现代 Variant 优先。Href 选择 a 根，禁用移除 href；关闭保留 DOM 并阻止父级点击和链接导航。</p>
+		<p>Checkable 绝对受控，没有 DefaultChecked；静态 Checked 只提出 !Checked，Bind 或命名 Form 字段提供值。Space 在未 preventDefault、未禁用且非 repeat 时提出变化，Enter 不切换。OnChange 先于 OnClick；Space 不调用 OnClick。</p>
+		<h2>单选、多选与 Form</h2>
+		<p>Group[T] 使用 option.Value[*T] / state.Binding[*T]，取消选择为 nil；MultipleGroup[T] 使用 []T。T 为 string / number 或 value.Value 异构标量，数字 1 与字符串 1 不相等。多选按交互顺序追加，取消过滤相同值，保留未知项与其他重复值，不按 Options 排序。命名 Form 字段与 Bind 独占同一值，重置与 Region 复用既有 store 和生命周期。</p>
+		<h2>语义、原生根与同步取消</h2>
+		<p>Tag 的 root / icon / content / close，Group 的 root / item 支持 ClassNames、Styles、ResolveSemantic。Provider.Tag 整体替换；Checkable 只读取普通 Class / Style。Tag resolver 接收归一化 color / variant / disabled，Group 接收 caller Props，不注入内部合并值。普通 Style 最后覆盖 root，Group option Style 最后覆盖成员。</p>
+		<p>Icon 与 CloseRenderer 使用 element.Renderer，须转发属性到单个 span / SVG 根；Content / CloseIcon 保留标量与 opaque Go 内容，HasContent 显式描述 opaque 内容存在性。已知单个 a 子项用 HasAnchorChild 声明 Wave。Provider 自定义根使用 content.Definition.Root 注册及 content.Ref 引用；Root capability 随内容注册表校验，普通 content.Use(rootRef) 使用空属性渲染。渲染器为可信 Go 代码，不解析 HTML 克隆未知节点。</p>
+		<p>CancelClose / CancelCloseWhen、CloseEvents.PreventDefault 提供浏览器同步取消；异步 Go OnClose 只接收快照。CloseAttrs 是关闭根的安全属性通道；映射固定上游 closable 对象时只取 ARIA，对象的 data 属性不转发，disabled 也不采用，禁用由组件 Disabled 或 Provider.ComponentDisabled 控制。启用 ZeroRuntime 时，在页面头部加入 tag.Styles()。</p>
+	}
+}

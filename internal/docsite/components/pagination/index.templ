@@ -1,0 +1,16 @@
+package paginationdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ PaginationExample }</code></pre>
+		<h3>注册 Go 内容来源</h3>
+		<pre><code>{ PaginationRendererExample }</code></pre>
+		<p>Total 设置记录总数，DefaultCurrent / DefaultPageSize 设置初值。Current / PageSize 为受控声明，Bind / PageSizeBind 分别连接数值模型。OnChange 和 OnShowSizeChange 提供 Current、PageSize；尺寸变化先通知尺寸回调，再通知分页回调。</p>
+		<p>用 Components.SizeChanger 自定义每页条数控件。原生输入框或下拉框转发 info.Attributes，按钮调用 info.OnChange，info.ValueText() 显示当前值。</p>
+		<p>ShowQuickJumper 启用快速跳转，Simple 启用简洁模式并可设置 ReadOnly。ShowSizeChanger 默认使用真实 Select，PageSizeOptions 设置条数选项。HideOnSinglePage 隐藏单页分页，ShowLessItems 减少页码数量，Responsive 根据视口调整尺寸。</p>
+		<p>ItemRender / ShowTotal 接受 Go 内容回调。需要用户翻页后重新执行 Go 内容时，使用显式注册的 NewRenderer，通过 Query 与 Region 更新；HTTP 更新保留稳定逻辑身份、草稿与选区，默认及 Bind 本地分页保留实际节点。</p>
+		<p>ClassNames / Styles 支持 root、item 两个部位；Provider 提供语义样式、ShowSizeChanger、SizeChanger 配置和 TotalBoundaryShowSizeChanger。完整覆盖仍见兼容性清单。</p>
+	}
+}

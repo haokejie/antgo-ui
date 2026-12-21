@@ -1,0 +1,19 @@
+package griddemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ gridExample }</code></pre>
+		<h2>Row 与 Col</h2>
+		<p>RowProps.Gutter 接受数字、CSS 长度、Responsive[any] 或二元数组；Wrap 为 option.Value[bool]，省略换行，Some(false) 不换行。Align / Justify 接受字符串或 Responsive[string]。Row、Col 是 div，Ref.ID 定位实际 DOM；Class、RootClass、PrefixCls、Attrs 和 Events 沿安全属性与类型化事件接口使用。</p>
+		<p>上游的独立 Row / Col 入口共享 Grid 实现；Go 统一使用 grid.Row / grid.Col。</p>
+		<p>ColProps 的 Span / Order / Offset / Push / Pull 接受数字或字符串；XS / SM / MD / LG / XL / XXL / XXXL 接受数字或 ColSize。响应式裸字符串沿固定源码忽略；对象字段保留显式零值。Span=0 隐藏；基础数字 Push=0 不生成 class，字符串 Push="0" 生成原生复位 class，可覆盖响应式位移。</p>
+		<p>Flex 接受数字、auto、CSS 长度或 flex 字符串。响应式字段逐 CSS 属性级联，基础 flex 声明优先于响应式 class。Style 使用 kebab-case 属性和带单位的字符串；计算声明先写，普通 Style 覆盖既有位置，新属性按字典序追加，响应式 flex 变量最后写。Go map 不承诺 JavaScript 对象任意插入顺序。</p>
+		<p>Style 的写入保留原生更新语义：初挂时应用空 longhand 的清除操作，之后只重写变化字段；断点重写 gutter 时，不会再次清除未变的 longhand。数值 gutter 与相同 CSS 字符串的覆盖也保留类型差异。SSR 输出原始非空声明，稳定 ID / Ref / Key 的 Region 更新及失败回滚保留样式状态；真正重挂后重新建立初始状态。</p>
+		<h2>断点、主题与区域</h2>
+		<p>Observe 将七档结果写入 state.Binding[grid.Screens]，并可调用 event.Binding[grid.Screens]；它是 Go 对 useBreakpoint 的适配，SSR 无视口结果。XS 查询用 screenXSMax，其余查询用 screenSM 等值；列 SM 以上媒体用 screenSMMin 等值。Grid 组件 token 可改字体，媒体与观察器读取全局 token。</p>
+		<p>固定基准的观察器保留挂载时查询，动态主题或 cssVar.key 不主动重订阅；重挂后读取新值。同一页面根前缀与 Col 前缀组合的列媒体保留首次配置。Row SSR 的响应式 gutter 使用最高已声明断点，响应式 Align / Justify 暂不加 class。Region 恢复目标实际 Row gutter / wrap 与当前匹配状态；嵌套 Row 清除外层布局，Compact 独立保留。通用 Region 带 div 边界，列作为 Row 弹性项时可由宿主 CSS 对该边界使用 display:contents；本页区域示例采用此方式。</p>
+		<p>Row / Col 重置字体与 box-sizing，继承颜色和宿主行高；仅对应前缀的后代和受管组件按各自规则重置，普通子内容保留原生盒模型。弹层挂入其它 Row 时，Col 与 Region 仍沿声明位置的逻辑 Row 读取 gutter，无 Row 来源时保持无 gutter。Provider direction=rtl 加类；实际 CSS direction 由宿主 dir 决定。</p>
+	}
+}

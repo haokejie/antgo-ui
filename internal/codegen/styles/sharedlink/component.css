@@ -1,0 +1,78 @@
+/* Reference: antd@6.7.4 style/genLinkStyle; theme/util/genStyleUtils Shared */
+a__HASH__ {
+  color: var(--ant-color-link);
+  text-decoration: var(--ant-link-decoration);
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+  transition: color var(--ant-motion-duration-slow);
+  -webkit-text-decoration-skip: objects;
+}
+
+a__HASH__:hover {
+  color: var(--ant-color-link-hover);
+}
+
+a__HASH__:active {
+  color: var(--ant-color-link-active);
+}
+
+a__HASH__:active,a__HASH__:hover {
+  text-decoration: var(--ant-link-hover-decoration);
+  outline: 0;
+}
+
+a__HASH__:focus {
+  text-decoration: var(--ant-link-focus-decoration);
+  outline: 0;
+}
+
+a__HASH__:focus-visible {
+  outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
+  outline-offset: 1px;
+  transition: outline-offset 0s,outline 0s;
+}
+
+a__HASH__[disabled] {
+  color: var(--ant-color-text-disabled);
+  cursor: not-allowed;
+}
+
+__HASH__ a {
+  color: var(--ant-color-link);
+  text-decoration: var(--ant-link-decoration);
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+  transition: color var(--ant-motion-duration-slow);
+  -webkit-text-decoration-skip: objects;
+}
+
+__HASH__ a:hover {
+  color: var(--ant-color-link-hover);
+}
+
+__HASH__ a:active {
+  color: var(--ant-color-link-active);
+}
+
+__HASH__ a:active,__HASH__ a:hover {
+  text-decoration: var(--ant-link-hover-decoration);
+  outline: 0;
+}
+
+__HASH__ a:focus {
+  text-decoration: var(--ant-link-focus-decoration);
+  outline: 0;
+}
+
+__HASH__ a:focus-visible {
+  outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
+  outline-offset: 1px;
+  transition: outline-offset 0s,outline 0s;
+}
+
+__HASH__ a[disabled] {
+  color: var(--ant-color-text-disabled);
+  cursor: not-allowed;
+}

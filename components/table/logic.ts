@@ -49,7 +49,7 @@ import {
   virtualItemHeight,
   virtualPresentation,
   virtualScrollbarPresentation,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 import { cellSemantics, type PresentationResolver, presentationSpec } from "./presentation";
 import { selectionProps } from "./selection-props";
 

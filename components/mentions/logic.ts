@@ -7,13 +7,7 @@ import {
   type SemanticOverrides,
 } from "../../internal/browser/shared/semantic-styles";
 import { cssValue } from "../../internal/browser/theme/css";
-import {
-  type Filter,
-  getMentions,
-  getOptions,
-  type MentionOption,
-  type State,
-} from "./native_gen.mjs";
+import { type Filter, getMentions, getOptions, type MentionOption, type State } from "./model.mjs";
 export const parts = ["root", "textarea", "popup", "suffix"];
 export function initial(): State {
   return {

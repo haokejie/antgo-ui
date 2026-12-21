@@ -6,7 +6,7 @@
 
 ## 日常开发
 
-首次检出或更新源码后，在仓库根目录执行 `go tool antgo generate`。文档站、示例和使用 `antgo.New` 的测试共用这份本地资源。只运行这些程序时无需安装 Node。
+首次检出或更新源码后，在仓库根目录执行 `go tool antgo generate`，再测试或编译。文档站、示例和测试共用本地生成的代码和资源。首次生成会下载锁定的前端依赖，无需安装 Node。缓存与离线用法见[前端依赖](internal/webdeps/README.md)。
 
 | 要做的事 | 从这里开始 |
 | --- | --- |
@@ -18,7 +18,7 @@
 
 维护环境参考 [`.tool-versions`](.tool-versions)。执行 Go 命令前用 `asdf current golang` 和 `go version` 核对工具链。模块最低 Go 版本及 templ 依赖以 [go.mod](go.mod) 为准。公开模块路径为 `github.com/haokejie/antgo-ui`，根包名为 `antgo`。源码、模板、生成器与示例统一使用该路径。
 
-前端工具按需准备。统一生成、开发服务和前端检查需要 Node。首次安装维护依赖或按锁文件重装时用 `npm ci --prefix tools/web`。浏览器测试缺少引擎时用 `npm --prefix tools/web exec -- playwright install chromium firefox`。已有依赖可直接复用，`npm ci` 会重建依赖目录。
+前端工具按需准备。生成和开发服务只依赖 Go。类型检查、Biome、浏览器测试和独立上游对照使用 Node。首次安装维护依赖或按锁文件重装时用 `npm ci --prefix tools/web`。浏览器测试缺少引擎时用 `npm --prefix tools/web exec -- playwright install chromium firefox`。已有依赖可直接复用，`npm ci` 会重建依赖目录。
 
 ## 源码入口
 
@@ -30,9 +30,9 @@
 | 页面、事件和局部更新 | [App](antgo.go)、[event](event/)、[Region](region.go) | [请求作用域](internal/render/)、[浏览器运行时](internal/browser/runtime/) |
 | 通用配置、主题和语言 | [config](config/)、[theme](theme/)、[locale](locale/) | [配置编解码](internal/configuration/)、[主题规则](internal/schema/theme/)、[语言源](internal/schema/locales.json) |
 | 数据结构和跨端字段 | [协议定义](internal/schema/protocol.json)、[应用数据编码](internal/codec/) | [Go 校验](internal/protocol/validate.go)、[浏览器校验](internal/browser/shared/schema.ts) |
-| 图标 | 公开的 [icons](icons/icons.go) 和 [图标生成器](tools/web/icons.mjs) 共用锁定的 Ant Design Icons 数据。组件内部需要为 SVG 传递受管属性时使用 [internal/icons](internal/icons/)。 |
-| 文档站与导航 | [首页](internal/docsite/home.templ)、[全站导航](internal/docsite/navigation.templ)、[文档布局与组件总览](internal/docsite/docs.templ) | [快速开始](internal/docsite/start.templ)、[正文](internal/docsite/pages.templ)、[站点样式与交互](internal/docsite/static/) |
-| 组件演示和测试场景 | [页面登记](internal/docsite/component_pages.go)、[路由](internal/docsite/routes.go)、[演示](internal/docsite/demos/) | [覆盖清单](tests/conformance/coverage.json)、[浏览器测试](tests/browser/) |
+| 图标 | 公开的 [icons](icons/icons.go) 和 [图标生成器](internal/codegen/catalog.go) 从[本地图标源](icons/svg/)读取 SVG。组件内部需要为 SVG 传递受管属性时使用 [internal/icons](internal/icons/)。 |
+| 文档站与导航 | [首页](internal/docsite/home.templ)、[全站导航](internal/docsite/navigation.templ)、[文档布局与组件总览](internal/docsite/docs.templ) | [指南](internal/docsite/guides/)、[组件页](internal/docsite/components/)、[公共模板](internal/docsite/shared/)、[站点样式与交互](internal/docsite/static/) |
+| 组件演示和测试场景 | [组件目录](internal/docsite/components/)、[文档生成器](internal/gendocs/showcase.go)、[场景路由](internal/docsite/routes.go) | [回归场景](internal/docsite/demos/)、[覆盖清单](tests/conformance/coverage.json)、[浏览器测试](tests/browser/) |
 
 组件包在 `components/` 下。Select 对应 `selectbox`，Switch 对应 `switcher`。其余映射可在覆盖清单中按 `upstream` 查 `package`、`demos`、`goTests` 和 `browserTests`。
 
@@ -53,7 +53,7 @@
 - 对外统一使用 [antgo.RenderMode](antgo.go) 和 `antgo.Auto`、`antgo.Browser`、`antgo.Server`。组件包通过 [rendering.Mode](rendering/mode.go) 引用同一类型。只有存在两种真实实现时才提供 RenderMode。静态结构由 Go 直接输出。
 - 用 [render.ResolveMode](internal/render/mode.go) 合并组件配置、`config.CurrentConfig(ctx).RenderMode` 和组件策略。只有一种可行实现时，使用 `ServerOnly` 或 `BrowserOnly`。一般数据集合统一用 `render.CollectionMode` 判断数量和虚拟滚动条件。空值继承，显式 Auto 重置偏好。组件明确请求不支持的模式要报错，上层偏好不能导致丢失 Go 回调或子组件。将实际模式写到声明节点的 `data-antgo-render-mode`。
 - Browser 只准备容器、必要结构和配置。复用浏览器既有的更新逻辑生成首屏，避免 Go 完整算一遍再丢掉结果。Server 复用既有 SSR 投影，保持初始值、语义和键的一致性。用真实内容验证挂载、局部刷新、焦点、卸载和回滚。临时首屏样式与运行时样式分开管理，遵循同一套 nonce 和归属检查。
-- 模式只控制首屏。模型、事件、权限和按需取数仍按原协议处理。新增策略时，在 [渲染模式说明](internal/docsite/rendering.templ) 和组件 API 中记录选择条件。测试需对照原始 HTML 和挂载后的实际交互，并覆盖不支持的组合。
+- 模式只控制首屏。模型、事件、权限和按需取数仍按原协议处理。新增策略时，在 [渲染模式说明](internal/docsite/guides/rendering.templ) 和组件 API 中记录选择条件。测试需对照原始 HTML 和挂载后的实际交互，并覆盖不支持的组合。
 - 多次复用同一声明时，只可复用与当前请求无关的不可变数据。以 [Table](components/table/records.go) 为例，固定行键的浏览器表格可通过 `protocol.PrepareField` 预先校验行数据。同一声明在不同 Provider 下渲染时，要重新判断行键和适用的渲染模式。模型、事件、主题及 Go 回调按请求处理。
 - 同一组件依次调用多个纯 JSON 投影时，可用 [ssreval](internal/ssreval/program.go) 在渲染入口调用 `evaluation.Begin(ctx)`。编译结果可以共享，运行时仅限本次渲染，执行失败后丢弃。循环中的纯数据转换尽量合并，保留 Go 回调顺序和原有类型语义。
 - 浏览器端校验和挂载重复读取同一份稳定声明时，可用 [readDeclaration](internal/browser/runtime/lifecycle.ts) 复用结果。缓存只在这次挂载内有效。模型、当前时间、主题等动态值按实际使用时的上下文读取。局部事务能确定受影响的模型时，向 `checkpointNative` 传入模型名，依赖范围不明时保留完整回滚。
@@ -63,7 +63,7 @@
 1. 先核对[固定上游](tests/conformance/upstream.json)中实际的参数、默认值、DOM 和交互。沿用同类组件的 Props、事件和内容类型。只供一个组件使用的逻辑就近维护，有共同语义时复用共享实现。
 2. 依照[首屏渲染模式](#首屏渲染模式)输出 HTML 和配置。需要脚本或样式时，通过 `scope.Require` 声明资源。[构建器](internal/assetbuild/build.go)按组件目录发现 `client.ts` 和 `style.css`。另有静态样式、特殊前缀或独立入口时，再核对相应登记。
 3. 有交互的组件在真实根节点登记，通过现有 `mount` 和 `lifecycle` 管理订阅和清理。包装已有组件时保留真实控件和事件来源，不重复实现值、焦点、键盘或浮层控制。
-4. 在 [componentGroups](internal/docsite/component_pages.go) 的对应分类登记组件页，路由、搜索、侧栏和总览共用这份清单。总览配图放在 [covers](internal/docsite/static/covers/)，按路由末段命名并记录来源。正常演示使用公共 API，压力测试和故障注入场景与正常演示隔离。新增浏览器用例要登记测试归属。
+4. 在 [components](internal/docsite/components/) 中按 URL 末段创建目录，提供 `index.templ`、`reference.json` 和 Go 示例。清单中的 `Group` 和组内唯一的 `Order` 决定导航顺序。生成器自动登记路由、示例和导航，首页、侧栏与总览读取同一份清单。总览配图放在 [covers](internal/docsite/static/covers/)，按目录名命名并记录来源。
 
 ### 文档放在哪里
 
@@ -109,8 +109,8 @@
 - 组件描述、语义回调和算法按请求隔离。回调读取独立快照，不修改调用方或其他组件的对象。注册的 Go 能力按 App 隔离，名称带版本，语义改变时更新版本。失效的引用要报错，不能悄悄切换到另一种算法。
 - 变体复用 [variantcontext](internal/variantcontext/context.go)。通常先看组件显式值，再看 Form、组件级配置和全局 Variant。兼容旧属性或限制可用变体时，在共享解析入口处理，并覆盖不支持的继承值。
 - 预览内置主题时，优先把 `config.Props.TokenBindings` 和控件绑定到同一份标量状态。增量计算和 CSSOM 变更必须与完整主题结果一致。验证动态样式时读取生效的 CSS 规则和计算样式，`style.textContent` 只反映上一次写入的文本。
-- 主题派生只维护一份[规则源](internal/schema/theme/source/)，由[生成器](tools/web/theme.mjs)供两端使用。第三方颜色源码放在规则源的 `third_party/` 中，避免 Go 打包时排除 `vendor/` 下的文件。浏览器直接导入 [生成的主题模块](internal/browser/generated/theme.mjs)。资源指纹包含两端生成的主题代码，跳过仅供生成器使用的规则源。新增 token 时核对类型、默认值、派生规则和 CSS 变量。内部渲染用 `configuration.CurrentStyle(ctx)` 读取样式哈希、ZeroRuntime 和当前作用域的只读 Token。不能修改其中的 map，也不能把它们传给业务回调。对外提供主题时用 `config.Current(ctx)` 返回独立副本。
-- 语言包由[固定来源](internal/schema/locales.json)提取，缺失翻译和非法类型分别处理。
+- 主题派生只维护一份[规则源](internal/schema/theme/source/)，[Go 编译器](internal/codegen/theme_program.go)将规则转换为服务端求值指令。颜色、数值及自定义算法由 Go 实现。浏览器直接导入 [生成的主题模块](internal/browser/generated/theme.mjs)。资源指纹包含两端生成的主题代码，跳过仅供生成器使用的规则源。新增 token 时核对类型、默认值、派生规则和 CSS 变量。内部渲染用 `configuration.CurrentStyle(ctx)` 读取样式哈希、ZeroRuntime 和当前作用域的只读 Token。不能修改其中的 map，也不能把它们传给业务回调。对外提供主题时用 `config.Current(ctx)` 返回独立副本。
+- 语言数据按语言维护在 [locale/messages](locale/messages/)，生成器根据[命名规则](internal/schema/locales.json)校验并生成 Go 目录和浏览器类型，缺失翻译和非法类型分别处理。
 - 只有单独使用时完全依赖 SSR 的布局才用 `scope.RequireLayout`。同一组件带事件、自动聚焦等交互时用 `scope.Require`。测试要覆盖纯布局、混合页面和动态挂载。
 - 首屏配置通过 `resultFrom` 引用同页已出现的完整主题结果。每个 Provider 保留自己的作用域、绑定和样式。Region 返回独立结果，不能依赖初始页面里的引用。
 - 资源由 manifest 和 `App.Assets()` 提供，保持按需加载、内容指纹和完整性校验。用户内容安全编码，内部属性冲突明确报错。局部片段不能带任意脚本、内联事件或未受管理的样式。宿主控制 CSP 响应头，受管样式、浮层和局部更新沿用页面 nonce。见 [严格 CSP 示例](examples/csp/main.go)。
@@ -137,7 +137,7 @@
 #### 样式来源与覆盖
 
 - 颜色、字号、间距、圆角、阴影、动效和层级优先取对应的主题或组件 Token。固定上游要求的常量、测量得到的几何值和示例特意展示的配色可以保留。站点独有的视觉值在站点作用域内定义，不覆盖组件的全局 Token。
-- 全局重置和全库通用规则放在 [base.css](internal/browser/base.css)。组件专用的运行时补充规则放在本组件的 `style.css`。从上游提取的结构样式维护对应提取脚本和模板，由 SSR、浏览器和静态资源共用。
+- 全局重置和全库通用规则放在 [base.css](internal/browser/base.css)。组件专用的运行时补充规则放在本组件的 `style.css`。[结构样式模板](internal/codegen/styles/) 由 SSR、浏览器和静态资源共用。每行写一个选择器、声明或结束括号，保留哈希和前缀占位符。
 - 共享结构样式用 `scope.RequireSharedStyle(id, build)` 注册，ID 包含影响 CSS 的前缀、哈希、变量作用域等全部参数，同一请求同一 ID 只展开一次。实例尺寸、定位和局部覆盖按节点注册并随实例清理。
 - 批量定制用 Provider 的组件默认配置，单个实例通过组件支持的 `RootClass`、`ClassNames`、`Styles` 或 `ResolveSemantic` 指定部位。遵循各组件的部位和覆盖顺序，避免依赖内部 DOM 层级。用 [Go 语义样式](internal/semanticstyles/)和[客户端实现](internal/browser/shared/semantic-styles.ts)合并，只影响所属节点。[semantic.Style](semantic/semantic.go) 用短横线分隔的 CSS 属性名和带必要单位的字符串，保留简写与长写顺序、空值清除和数值精度。
 
@@ -154,17 +154,18 @@
 
 #### 样式检查
 
-- 用 `npm --prefix tools/web run test:styles` 检查自定义前缀、弹层规则和 Select、Descriptions 的上游样式。日常 `lint` 会运行其中的静态检查。
-- 按[检查范围](#选择检查)选用例。改前缀或提取脚本时，先对照默认输出，再给根、组件、图标和 CSS 变量设置互不相同的前缀。核对选择器与实际节点、变量声明与引用，参考 [Dropdown 提取检查](tools/web/dropdown-styles.mjs)。
+- 用 `npm --prefix tools/web run test:styles` 检查自定义前缀、弹层规则和全部上游结构样式。日常 `lint` 会运行其中的静态检查。
+- 按[检查范围](#选择检查)选用例。改前缀或 CSS 模板时，先对照默认输出，再给根、组件、图标和 CSS 变量设置互不相同的前缀。核对选择器与实际节点、变量声明与引用，参考 [Dropdown 模板](internal/codegen/styles/dropdown/component.css)。
 - 改共享弹层时，检查单独加载、同页混用和嵌套打开，核对主题切换、位置、层级和关闭清理。对能稳定复现的前缀遗漏、硬编码主题值或重复注册，在已有脚本或测试中补断言。
 
 ### 文档示例的样式与验证
 
 - 示例按官方示例的图标名调用 `icons.XxxOutlined()` 等函数。参数为 `content.Node` 时用 `content.View` 包装，原生根渲染器用 `icons.Renderer`。Provider 中的 Go 内容需注册后用 `content.Use` 引用。保留纯文本和特殊字符输入用例，避免用文字或符号模拟操作图标。
 
-- 组件页共用[示例卡片](internal/docsite/docs.templ)和 [API 模板](internal/docsite/reference.templ)。按[固定版本](tests/conformance/upstream.json)的中文文档登记公开示例，保留顺序、交互和单栏或双栏布局。示例说明要写清 Go 中的实际操作，标明本地模拟数据和规模差异。语义结构单独展示，回归测试通过 `?fixtures=1` 或对应的 audit 参数访问。
-- 在 [showcase](internal/docsite/demos/showcase/) 的组件目录中编写独立的 Go 示例。给导出函数添加 `// Demo: basic` 这样的注释，标识与[组件清单](tools/generate/reference/)的 `Examples[].Key` 一致。普通示例返回 `templ.Component`，需要注册端点时参考 [Masonry](internal/docsite/demos/showcase/masonry/) 的写法，接收 mux 和 app，返回组件和错误。生成器从真实函数提取代码和依赖。示例专用的 `demo.css` 和 `demo.js` 仅在对应页面加载。Button 沿用[独立示例文件](internal/docsite/demos/buttondemo/)与[源码登记](internal/docsite/demo_sources.go)。
-- [API 生成器](tools/generate/reference.go)读取公开 Go 结构体、类型、枚举和注释。中文说明和有效默认值在组件清单中维护，重名字段可写成 `结构体.字段`。通用说明放在 [common.json](tools/generate/reference/common.json)。Button 使用 [Go 字段注释](components/button/button.go)和[显式顺序与默认值](tools/generate/docapi.go)。组件 Token 的默认值由站点调用 `theme.Resolve` 读取。
+- 每个组件的 `index.templ` 导出 `Article(page shared.Page)`，正文和用法片段归组件维护。共用[示例卡片](internal/docsite/shared/gallery.templ)和[介绍、API、语义结构、主题 Token 与常见问题](internal/docsite/shared/reference.templ)。按固定版本的上游中文文档维护示例顺序、交互与布局，注明本地模拟数据和规模差异。
+- 在组件自己的目录中编写 Go 示例，参见 [Descriptions](internal/docsite/components/descriptions/) 和 [Masonry](internal/docsite/components/masonry/)。给导出函数添加 `// Demo: basic`，标识与同目录 `reference.json` 的 `Examples[].Key` 一致。普通示例返回 `templ.Component`，也可以接收内容注册表，或接收 mux 和 app 注册端点。生成器从真实函数提取源码和依赖。`demo.css` 与 `demo.js` 随示例展示，页面专用交互用 `page.css` 与 `page.js`。
+- [API 生成器](internal/gendocs/reference.go)提取 Go 结构体、字段、类型和枚举。说明和默认值在组件清单中维护，重名字段写成 `结构体.字段`。通用说明放在 [common.json](internal/docsite/reference/common.json)。主题 Token 默认值由站点调用 `theme.Resolve` 读取。
+- 公开示例使用 `?example=<slug>-demo-<key>` 独立展示。回归测试和故障注入留在 [demos](internal/docsite/demos/) 中，通过 `?fixtures=1&example=<完整场景 ID>` 或专用 audit 参数访问。
 - 示例应能独立渲染。启用 `ZeroRuntime` 时，按各组件的 `Styles` 接口预载结构样式，检查操作按钮、嵌套控件和弹层。不要依赖同页其他示例加载的样式。
 - 自定义组件前缀时，确认静态样式选择器与实际前缀匹配。若切换主题还会更换 CSS 变量前缀，在默认作用域按组件前缀预载静态样式，让样式通过公共别名读取当前主题，参见 [组合主题示例](internal/docsite/demos/workflows.go)。
 - 局部主题的文字和背景取自同一作用域。普通容器需要读取局部变量时，用 `config.ScopeID` 和 `data-antgo-theme` 关联主题，参见 [主题面板](internal/docsite/demos/themes.go)。使用原生元素演示自定义控件时，保留其交互语义，用示例专用类和主题变量设置外观。仅添加组件类名不能保证加载对应样式。
@@ -194,25 +195,26 @@
 
 ## 生成文件
 
-交付前用 `go run ./tools/generate`。它生成图标、语言、主题、协议、组件计算代码、站点清单和 templ，再执行 TS 类型检查、Biome 检查及 esbuild 打包。[Go 构建器](internal/assetbuild/)按锁文件校验浏览器用到的依赖版本，将实际引用的源码和包描述同步到 `internal/assetbuild/sources/`，供业务端离线打包。组件维护和上游提取仍使用 Node。浏览器按页面和局部更新所需的组件动态加载资源。
+首次检出或修改生成输入后，执行 `go tool antgo generate`。[CLI](cmd/antgo/main.go) 可在未生成的源码目录中编译。[生成器](internal/codegen/) 从本地 CSS、SVG、翻译 JSON、主题规则和组件模型生成代码与资源。生成由 Go 工具链完成，首次运行需要获取 Go 模块和锁定的前端包。类型和格式检查单独执行。
 
-`go run ./tools/dev` 首次启动时执行生成和检查，将开发资源写入 `.tmp/antgo-assets/`。开发期间 templ 用 `-lazy` 跳过未更新的模板。只改组件 `client.ts`、`*-client.ts`、`style.css` 或基础样式时，保存后仅重新打包浏览器资源并重启已有文档服务。共享逻辑可能参与 Go 端渲染，改动后仍执行完整开发构建。开发服务不会覆盖 `go tool antgo generate` 生成的生产资源。
+组件的共享行为直接维护在对应包的 `model.mjs` 和 TypeScript 源文件中，公开给类型检查的接口使用同名 `.d.mts`。esbuild Go API 编译客户端资源和 SSR 程序。部分组件复用同一份模型，服务端通过 Goja 执行。主题元数据和 ColorPicker 的状态布局也由本地模型计算。外部输入见[前端依赖](internal/webdeps/README.md)。
 
-只用 Go 生成生产资源时执行 `go tool antgo generate`。在本仓库运行会写入 `internal/assets/antgo_assets/` 和同目录的 `antgo_assets_gen.go`，这两项由 Git 忽略。业务模块的首次安装、升级和输出位置见 [README](README.md#安装)。维护端单独刷新浏览器依赖并打包用 `go run ./tools/generate -assets-only`，开发包用 `go run ./tools/generate -assets-only -dev`。两者使用不同的构建指纹。
+在组件库中，生成器同时更新文档站和示例。生产资源位于 `internal/assets/antgo_assets/`，由同级 `antgo_assets_gen.go` 嵌入。业务模块只在 `internal/antgo/` 下接收运行时代码和资源，安装和升级见 [README](README.md#安装)。
+
+`go run ./tools/dev` 首次启动会生成开发文件和 `.tmp/antgo-assets/` 下的调试资源。重启时根据 `.tmp/antgo-dev.sha256` 核对 Go 版本、源码和开发生成物。全部一致时跳过生成，仍由 `go build` 检查文档服务。删除该校验文件即可在下次启动时强制重新生成。运行期间只改组件 `client.ts`、`*-client.ts`、`style.css` 或基础样式时，仅重新打包浏览器资源。只改文档站或覆盖清单时重新生成受影响的文档并编译文档站。运行库共享代码改动触发完整开发构建。单独打包已有浏览器源码用 `go run ./tools/generate -assets-only`，开发包追加 `-dev`。
 
 | 修改了什么 | 需要做什么 |
 | --- | --- |
 | 库内 Go、templ、TS、CSS、schema、构建配置、依赖锁或许可 | 运行统一生成，检查实际变化的生成物。即使只改服务端代码，构建指纹也可能变化。 |
 | 协议字段 | 开发中可先运行 `go run ./tools/generate -protocol-only` 生成两端类型。完成后运行统一生成。 |
-| 从上游提取的结构样式 | 先看组件对应的样式脚本。以 Select 为例，`node tools/web/select-styles.mjs` 只比对，确认需要更新才加 `--write`，再统一生成。 |
-| 单独预览组件 API | `go run ./tools/generate -api-only` 更新示例登记、展开源码和 API 文档，输出到 `internal/docsite/showcase_gen.go`、`content/reference_gen.json` 和 `button_api_gen.go`。完整生成和开发服务也会执行这一步。 |
-| 仅改文档站模板 | 开发服务会自动生成。单独更新站点页面可用 `go run github.com/a-h/templ/cmd/templ@v0.3.1070 generate -f internal/docsite/pages.templ`，版本与[生成入口](tools/generate/main.go)保持一致。 |
+| 结构样式 | 修改 [CSS 模板](internal/codegen/styles/) 后统一生成。对应组件的 `rules.json` 是产物。运行 `go test ./internal/codegen -run TestStructuralStyles` 与独立的上游样式摘要比对。 |
+| 组件文档、示例、指南或模板 | 运行 `go run ./tools/generate -docs-only`。每页独立生成 `reference_gen.json` 和 `*_templ.go`，导航和函数登记写入 `internal/docsite/showcase_gen.go`。开发服务和完整生成也会执行此步骤。 |
 | 测试覆盖清单 | 修改 [coverage.json](tests/conformance/coverage.json)，统一生成会复制到 [catalog.json](internal/docsite/content/catalog.json)。 |
 | 只改 Go 测试、浏览器用例或说明文字 | 按下节验证。没有改变生成输入时，无需单独构建。 |
 
-**检查也会写文件。** `go run ./tools/generate -check` 会在当前工作区完整生成，再比较运行前后的文件内容。若报差异，先确认输入和生成结果，检查 `git diff` 及新增文件。保留必要的生成物，不要手改输出或靠重复运行消除报错。
+文档生成器通过 `.tmp/antgo-docs.json` 核对输入和输出摘要。模板变化只编译对应模板，示例、清单、样式或组件 Go API 变化时重新提取相关页面。输出缺失或内容变化会触发重建。
 
-[生成器](tools/generate/main.go)检查 `*_templ.go`、`*_gen.go`、`*_gen.mjs`、`*_gen.d.mts`、[浏览器生成目录](internal/browser/generated/)、站点清单和浏览器依赖源码。上述编译输入随模块交付。生产 JS、CSS、manifest 和嵌入注册文件由应用构建时生成，不提交到 Git。
+`go run ./tools/generate -check` 在工作区绕过文档缓存连续生成两次并比较文件内容和构建指纹。不要手改或提交生成结果。新增产物时同步更新 [IsGenerated](internal/codegen/application.go)、[忽略规则](.gitignore) 和相关测试。上游对照 fixture 独立维护，常规生成不得覆盖。
 
 ## 选择检查
 
@@ -224,7 +226,7 @@
 | Go 行为或 SSR | `go test ./components/button`，定位单例时可加 `-run` | 共享 API、编码或组合变化时，加测直接使用它的包 |
 | 浏览器纯逻辑 | `node --test tools/web/button-parent.test.mjs` | 涉及真实 DOM、焦点、键盘、输入法、滚动或动画时用 Playwright |
 | 主题、语言或 Select 计算 | 运行 `npm --prefix tools/web run test:theme`，语言包或 Select 对应的脚本名为 `test:locale` 或 `test:select` | 样式或交互变化时补相关组件和视口 |
-| 资源、生成器或 QA 工具 | 按需运行 `go test ./cmd/antgo ./internal/assetbuild ./internal/assets ./tools/generate`、`npm --prefix tools/web run test:build` 或 `npm --prefix tools/web run test:qa` | 影响实际加载时，检查资源组、严格 CSP 和示例 |
+| 资源、生成器或 QA 工具 | 按需运行 `go test ./cmd/antgo ./internal/webdeps ./internal/codegen ./internal/gendocs ./internal/assetbuild ./internal/assets ./tools/generate`、`npm --prefix tools/web run test:build` 或 `npm --prefix tools/web run test:qa` | 影响实际加载时，检查资源组、严格 CSP 和示例 |
 | 跨组件或发布验收 | 按影响选择 `go test ./...`、`go vet ./...`、相关包 `go test -race` 和下方共享回归 | 无法界定影响或最终整库验收时，执行完整回归并核对视觉、触摸和分发 |
 
 修改 TS 时，可用 `npm --prefix tools/web run typecheck` 或 `npm --prefix tools/web run lint` 单独定位问题。`npm --prefix tools/web run format` 会写入多处文件，局部修改优先只格式化目标文件。
@@ -262,7 +264,7 @@ npm --prefix tools/web run perf:components
 
 - `--plan` 列出文件，`--list` 收集用例，均不计通过。`qa:quick` 默认只跑 Chromium 冒烟。指定 `--file` 后运行选中的文件，可重复传参。快速检查和单文件检查用于开发定位，不能替代完整验收。直接执行 `npm test --prefix tools/web` 会跑 Chromium 全套。
 - 共享组按[测试策略](tools/web/qa-policy.mjs)选取。`layout`、`forms`、`assets` 有明确范围，`runtime`、`styles`、`theme`、`configuration`、`locale` 会覆盖整库。遇到范围冲突时，查看[选集规则](tools/web/qa-plan.mjs)和未覆盖变更，按实际影响选择更宽的范围。
-- 执行浏览器用例时，[QA 入口](tools/web/qa.mjs)会先运行 `generate -check`。默认启动隔离的文档服务，8090 被占用时可在命令前加 `ANTGO_QA_PORT=8095`。测试使用配置提供的 `baseURL`。避免开发服务重建和 QA 同时改写生成物，验证期间工作区变化会使结果失效。
+- 执行浏览器用例时，[QA 入口](tools/web/qa.mjs)会先运行 `generate -check`、类型检查和 Biome 检查。默认启动隔离的文档服务，8090 被占用时可在命令前加 `ANTGO_QA_PORT=8095`。测试使用配置提供的 `baseURL`。避免开发服务重建和 QA 同时改写生成物，验证期间工作区变化会使结果失效。
 - 查看输出目录中的 `summary.json` 和失败 trace。完整回归失败时，可在相同范围的正式命令后加 `--failed-from /绝对路径/summary.json`，按需用 `--also 文件名.spec.ts` 补充。保留原失败和未执行项，开发检查不能作为补验来源。
 - 只对受影响的主题、视口和交互补证据。`npm --prefix tools/web run qa:visual -- --current /绝对路径/summary.json` 用于安排截图复用和复核，可用 `--reuse` 指定历史报告。视觉结论需要看图，焦点、动画、触摸和 CSP 需要实际操作。
 - 保留原有精度和断言，不能靠放宽超时或容差、跳过用例、盲改快照或无依据重试掩盖失败。比较文本节点时保留所有字符和空白。同一 BrowserContext 共用 Playwright Clock，计时测试优先用可控时钟。
@@ -270,12 +272,12 @@ npm --prefix tools/web run perf:components
 ## 上游和依赖
 
 - [upstream.json](tests/conformance/upstream.json) 固定 React 版本和提交。核对行为时使用对应提交和 [npm 锁文件](tools/web/package-lock.json)。更新样式、语言或主题对照时记录真实采样来源，保留未重采数据的原版本。常规生成不改写独立期望值。
-- 新能力先查现有实现。确有收益再评估新依赖的行为兼容性、体积、维护和许可。运行时直接使用的 npm 包放在 [dependencies](tools/web/package.json)，构建、测试和 React 对照工具放在 `devDependencies`。固定直接版本并同步锁文件，不依赖偶然安装的传递包。
-- 客户端库由组件或共享适配器封装。类型检查与构建解析指向同一依赖，组件源码不硬编码 `node_modules` 路径。SSR 和业务接入无需 Node、React 或 CDN。第三方源码、样式、算法和资源的来源、版本及完整许可记入 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，并随资源分发。
+- 新能力先查现有实现。确有收益再评估新依赖的行为兼容性、体积、维护和许可。运行时直接使用的 npm 包放在 [dependencies](tools/web/package.json)，构建、测试和 React 对照工具放在 `devDependencies`。升级运行依赖时固定直接版本并更新 npm 锁文件，再执行 `go run ./tools/generate -sync-web-deps` 同步[构建锁文件](internal/webdeps/lock.json)。核对版本、校验值和许可，重新生成并运行 `go test ./internal/webdeps`。
+- 客户端库由组件或共享适配器封装。类型检查与构建解析指向同一依赖，组件源码不硬编码 `node_modules` 路径。Ant Design、React 和 `@rc-component` 包仅供行为与样式对照，常规生成只读取内嵌的构建锁文件，不依赖维护工具的安装目录或 npm 锁文件。第三方源码、样式、算法和资源的来源、版本及完整许可记入 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)，并随资源分发。
 - [覆盖清单](tests/conformance/coverage.json)分别记录 `planned`、`partial` 和 `verified`。只有具备 API、状态、交互、视觉、主题和响应式证据后才标为 `verified`。确需刷新全部快速检查记录时，用 `npm --prefix tools/web run qa:quick -- --all --record-coverage`，成功后再统一生成站点清单。该命令不改变兼容性状态。
 
 ## 交付检查
 
 1. 用 `git status -sb` 和 `git diff` 检查源码、文档、生成物及新增文件。用 `git diff --check` 核对格式。验证记录说明实际范围和缺口，日志、截图和临时报告放在仓库外。
 2. 获授权提交时复核 `git diff --cached` 和 `git diff --cached --check`。使用 Conventional Commits。不要提交凭证、缓存、私有资料和无关改动。
-3. 同步或发布前，确认目标分支、公开模块路径、导入示例、第三方许可和对应构建。确认用选定模块版本执行 `go tool antgo generate` 后，协议、manifest、JS 与 CSS 匹配。在公开工作区用 Go 打包候选提交，或下载对应的 Go 模块。将 `ANTGO_MODULE_DIR` 设为模块解压目录的绝对路径，执行 `go test -count=1 ./internal/assetbuild -run TestModuleDistribution` 核对主题源码、资源指纹和文件内容。普通 `git archive` 不执行 Go 模块的文件筛选。对外发布时从独立 Go 模块验证指定版本安装、SSR、资源读取和示例编译。
+3. 同步或发布前，确认目标分支、公开模块路径、导入示例、第三方许可和对应构建。确认用选定模块版本执行 `go tool antgo generate` 后，协议、manifest、JS 与 CSS 匹配。在公开工作区用 Go 打包候选提交，或下载对应的 Go 模块。将 `ANTGO_MODULE_DIR` 设为模块解压目录的绝对路径，执行 `go test -count=1 ./internal/codegen -run TestModuleDistribution` 核对主题源码、资源指纹和文件内容。普通 `git archive` 不执行 Go 模块的文件筛选。对外发布时从独立 Go 模块验证指定版本安装、SSR、资源读取和示例编译。

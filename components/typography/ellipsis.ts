@@ -1,6 +1,6 @@
 // DOM测量与二分步骤沿固定antd 6.7.4 Base/Ellipsis；截取始终使用同源sliceNodes。
 import { ownMutableStyle, quote } from "../../internal/browser/shared/semantic-styles";
-import { getNodesLen, sliceNodes } from "./native_gen.mjs";
+import { getNodesLen, sliceNodes } from "./model.mjs";
 
 export function createEllipsisMeasure(
   source: HTMLElement,

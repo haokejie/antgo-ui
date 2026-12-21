@@ -5,7 +5,7 @@ import { build } from "esbuild";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const bundle = await build({
   absWorkingDir: root,
-  entryPoints: ["components/table/native_gen.mjs"],
+  entryPoints: ["components/table/model.mjs"],
   nodePaths: [path.join(root, "tools/web/node_modules")],
   bundle: true,
   write: false,

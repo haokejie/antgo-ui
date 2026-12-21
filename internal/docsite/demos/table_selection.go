@@ -24,25 +24,6 @@ import (
 	"github.com/haokejie/antgo-ui/value"
 )
 
-const TableSelectionExample = `selected := state.New("member-selection", []string{})
-table.New(table.Props[Member]{
-    ID: "members", RowKey: "key", DataSource: members, Columns: columns,
-    RowSelection: table.Selection[string]{
-        Type: table.RadioSelection,
-        Bind: state.Bind(selected),
-        GetCheckboxProps: expr.Object(map[string]expr.Expression{
-            "disabled": expr.Call("not", expr.Get(expr.Get(expr.Value(), expr.Literal("record")), expr.Literal("active"))),
-        }),
-        OnSelect: selectedEndpoint.Binding(),
-        OnChange: changedEndpoint.Binding(),
-    },
-})
-// CheckboxSelection 可配 CheckStrictly:false 关联父子，以及 Selections 内置/业务菜单。
-ref := table.NewRef("scrollable-members")
-ref.ScrollToRow(table.ScrollToOptions{Key: "member-8", Align: table.ScrollStart, Offset: option.Some(-12.0)})
-native := state.New("members-native", table.NativeElementDescriptor{})
-table.Capture(ref.GetNativeElement(), native) // 将实际根描述写入明确模型；不传递 DOM 对象。`
-
 func TableSelectionScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	feedback := func(id string, model state.Ref[string], label string) templ.Component {
 		return input.New(input.Props{ID: id, Bind: state.Bind(model), ReadOnly: true, Attrs: templ.Attributes{"aria-label": label}, Style: semantic.Style{"width": "100%"}})

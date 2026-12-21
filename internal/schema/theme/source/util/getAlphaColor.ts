@@ -1,4 +1,4 @@
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from '../primitives/color';
 
 function isStableColor(color: number): boolean {
   return color >= 0 && color <= 255;

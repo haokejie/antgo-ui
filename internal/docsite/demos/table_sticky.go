@@ -23,24 +23,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const TableStickyExample = `table.New(table.Props[Report]{
-    ID: "sticky-reports", RowKey: "key", DataSource: reports, Columns: columns,
-    Pagination: false,
-    Scroll: &table.ScrollConfig{X: 1200},
-    Sticky: table.StickyConfig{
-        OffsetHeader: option.Some(72.0),
-        OffsetSummary: option.Some(16.0),
-        OffsetScroll: option.Some(0.0),
-        Container: container.Window(),
-    },
-    Summary: func(ctx context.Context, pageRows []Report) (table.Summary, error) {
-        return table.Summary{Fixed: table.SummaryBottom, Rows: summaryRows(pageRows)}, nil
-    },
-})
-// 局部滚动容器使用 container.Element("report-scroll")，并在容器设置 overflow:auto。
-// Sticky 不要求 Scroll.Y；Header/Summary 跟随最近滚动祖先，Container 决定底部滚动条的视口。
-// Go 内容随分页重算时使用 table.NewRenderer，稳定的汇总行 Key/PhysicalOwner 用于恢复模型草稿。`
-
 func tableStickyRecords(count int) []tableSummaryRecord {
 	rows := make([]tableSummaryRecord, count)
 	departments := []string{"产品", "平台", "运营"}

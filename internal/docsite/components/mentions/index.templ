@@ -1,0 +1,15 @@
+package mentionsdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ MentionsExample }</code></pre>
+		<p>Count 复用 input.CountConfig，支持按字素计数、格式化和超限裁剪。输入法组字期间不会截断未确认的内容。</p>
+		<p>Value、DefaultValue 与 Bind 管理同一个实际 textarea 的字符串值，命名 Form.Item 认领该字段。Prefix 接受字符串或字符串列表，Split 区分未指定与显式空串。Options 保留原始数据、缺省 key/value、禁用状态和有限 Go 标签。</p>
+		<p>PopupRender 可在候选菜单前后加入 Go 内容。渲染一次 info.Origin 保留原菜单，省略它可完全自定义浮层。</p>
+		<p>建议搜索由 keyup 触发；默认匹配 option.value，不区分大小写。FilterOption 与 ValidateSearch 支持同步 expr，远程建议通过显式 HTTP 和 Region 更新。选择建议后按原生规则插入前缀、内容和分隔符，恢复真实 UTF-16 光标，再通知 OnSelect。</p>
+		<p>浮层以透明镜像中的前缀 span 为锚点，支持 top、bottom、RTL、多行与滚动。GetMentions 使用独立的 token 解析规则，不能用交互中的最后前缀扫描代替。Ref 的 Focus、Blur 和选择操作作用于真实 textarea。</p>
+		<p>Provider.Mentions 支持 Variant、AllowClear、Class/Style 与 root、textarea、popup、suffix 四个语义部位；不继承 Input 或 Select 的组件默认对象。Loading 使用真实小号 Spin，并暂停候选选择。任意 Go 动态渲染、旧 Option 声明及完整验收范围以兼容性清单为准。</p>
+	}
+}

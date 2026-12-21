@@ -26,34 +26,6 @@ import (
 	"github.com/haokejie/antgo-ui/value"
 )
 
-const UploadCustomRequestExample = `processor, err := upload.NewProcessor("/queries/attachments/request", upload.ProcessorConfig{
-    Version: "attachment-request-v1",
-    CustomRequest: func(ctx context.Context, data upload.RequestInput) (upload.RequestPlan, error) {
-        return upload.RequestPlan{Mode: upload.StreamRequest, Source: &upload.RequestStreamSource{
-            URL: "/attachment-stream", Headers: map[string]string{"X-Request-App": "attachments"},
-        }}, nil
-    },
-})
-if err != nil { return err }
-mux.Handle(processor.Path(), app.EventHandler(processor))
-mux.HandleFunc("/attachment-stream", func(w http.ResponseWriter, r *http.Request) {
-    r.Body = http.MaxBytesReader(w, r.Body, 2<<20)
-    if err := r.ParseMultipartForm(1 << 20); err != nil { http.Error(w, "invalid multipart", 400); return }
-    defer r.MultipartForm.RemoveAll()
-    file, _, err := r.FormFile("file")
-    if err != nil { http.Error(w, "file required", 400); return }
-    defer file.Close()
-    digest := sha256.New()
-    size, err := io.Copy(digest, file)
-    if err != nil { http.Error(w, "read failed", 400); return }
-    writer := upload.NewRequestStreamWriter(w)
-    if err := writer.Progress(option.Some(25.0)); err != nil { return }
-    if err := writer.Success(map[string]any{"size": size, "sha256": hex.EncodeToString(digest.Sum(nil))}); err != nil { return }
-})
-// 这里的进度表示服务端业务处理进度。DefaultRequest 则交回真实原生 XHR 上传。
-upload.New(upload.Props{ID: "attachments", Action: "/upload", Name: option.Some("attachment"), Processor: processor},
-    button.New(button.Props{}, antgo.Text("选择文件")))`
-
 func UploadCustomRequestScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	feedback := state.New("upload-custom-request-feedback", "上传后显示当前文件的状态与业务处理进度")
 	changed, err := event.NewEndpoint[upload.Change]("/events/upload-custom-request/change", func(_ context.Context, data upload.Change) (event.Result, error) {

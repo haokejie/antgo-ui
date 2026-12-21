@@ -1,0 +1,14 @@
+package icondemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Introduction(page)
+	if page.Full {
+		@iconExplorer()
+	}
+	@shared.Examples(page)
+	<h2 id="usage">基础用法</h2>
+	<pre><code>{ iconExample }</code></pre>
+	@shared.Reference(page)
+}

@@ -1,0 +1,107 @@
+{
+  "Group": "反馈",
+  "Order": 8,
+  "Subtitle": "结果页",
+  "Slug": "result",
+  "Name": "Result",
+  "Package": "result",
+  "Upstream": "result",
+  "Description": "用于反馈一系列操作任务的处理结果。",
+  "When": "当有重要操作需告知用户处理结果，且反馈内容较为复杂时使用。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "success",
+      "Title": "Success",
+      "Description": "成功的结果。"
+    },
+    {
+      "Key": "info",
+      "Title": "Info",
+      "Description": "展示处理结果。"
+    },
+    {
+      "Key": "warning",
+      "Title": "Warning",
+      "Description": "警告类型的结果。"
+    },
+    {
+      "Key": "403",
+      "Title": "403",
+      "Description": "你没有此页面的访问权限。"
+    },
+    {
+      "Key": "404",
+      "Title": "404",
+      "Description": "此页面未找到。"
+    },
+    {
+      "Key": "500",
+      "Title": "500",
+      "Description": "服务器发生了错误。"
+    },
+    {
+      "Key": "error",
+      "Title": "Error",
+      "Description": "复杂的错误反馈。"
+    },
+    {
+      "Key": "customIcon",
+      "Title": "自定义 icon",
+      "Description": "自定义 Icon。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含文本对齐、布局样式等基础容器样式。"
+    },
+    {
+      "Name": "icon",
+      "Description": "图标元素，包含外边距、文本对齐、字体大小、状态颜色等图标样式。"
+    },
+    {
+      "Name": "title",
+      "Description": "标题元素，包含字体大小、文字颜色、行高、对齐方式等文字样式。"
+    },
+    {
+      "Name": "subTitle",
+      "Description": "副标题元素，包含字体大小、文字颜色、行高等文字样式。"
+    },
+    {
+      "Name": "extra",
+      "Description": "操作区域元素，包含外边距、文本对齐、内部元素间距等布局样式。"
+    },
+    {
+      "Name": "body",
+      "Description": "内容元素，包含外边距、内边距、背景色等内容区域样式。"
+    }
+  ],
+  "Fields": {
+    "Status": "结果的状态，决定图标和颜色。",
+    "Icon": "自定义 icon。",
+    "Title": "title 文字。",
+    "SubTitle": "subTitle 文字。",
+    "Extra": "操作区。"
+  },
+  "Defaults": {
+    "Props.Status": "info"
+  },
+  "Tokens": {
+    "extraMargin": "额外区域外间距",
+    "iconFontSize": "图标大小",
+    "subtitleFontSize": "副标题字体大小",
+    "titleFontSize": "标题字体大小"
+  },
+  "FAQ": [
+    {
+      "Question": "操作失败后如何提供下一步？",
+      "Answer": "在说明中写明失败原因，并在 Extra 区域放置重试、返回或联系支持的操作。"
+    }
+  ]
+}

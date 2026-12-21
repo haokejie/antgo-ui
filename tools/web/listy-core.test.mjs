@@ -11,7 +11,7 @@ const bundle = await build({
   absWorkingDir: root,
   nodePaths: [path.join(root, "tools/web/node_modules")],
   stdin: {
-    contents: `export * from './components/listy/logic.ts'; export * from './components/listy/control.ts'; export {read as readDescriptor} from './components/listy/descriptor.ts'; export {getHeightCorrection,keepInRange} from './components/listy/native_gen.mjs';`,
+    contents: `export * from './components/listy/logic.ts'; export * from './components/listy/control.ts'; export {read as readDescriptor} from './components/listy/descriptor.ts'; export {getHeightCorrection,keepInRange} from './components/listy/model.mjs';`,
     resolveDir: root,
   },
   bundle: true,

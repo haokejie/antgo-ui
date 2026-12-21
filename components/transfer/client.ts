@@ -38,14 +38,7 @@ import {
   semantics,
   stylePlan,
 } from "./logic";
-import {
-  invertKeys,
-  move,
-  type OperationResult,
-  remove,
-  selectAll,
-  selectItem,
-} from "./native_gen.mjs";
+import { invertKeys, move, type OperationResult, remove, selectAll, selectItem } from "./model.mjs";
 
 type Parent = { sync: () => void; dispose: () => void };
 type Row = { node: HTMLLIElement; checkbox?: Parent | undefined };

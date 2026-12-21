@@ -1,0 +1,15 @@
+package tourdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ TourExample }</code></pre>
+		<h2>主要 API</h2>
+		<p>Open、Current 支持初值、受控值与独立 Bind。Steps 为每步指定真实 Target、Title、Description、Cover、Placement、遮罩与按钮。正常演示从关闭状态开始，由业务按钮打开。</p>
+		<p>上一、下一和完成使用真实 Button。OnChange 提供下一步索引，OnClose 提供关闭时的索引；步骤自己的 OnPrev、OnNext、OnClose、OnFinish 会覆盖对应默认动作。Tour 不自动聚焦或锁定焦点。</p>
+		<p>连续步骤在同一个 Title、Description 或 Cover 位置复用同一份 tour.Shared 内容时，子树和焦点会保留。切换到其他内容后卸载。</p>
+		<p>Provider.Tour 提供 Class、Style、CloseIcon 和十二个语义部位。普通 Style 与 root 样式映射到遮罩，Step.Style 作用于弹层；步骤显式语义 map 整体替换对应面板 map。</p>
+		<p>有限 Go 内容按步骤准备，稳定 ID/Key 用于 Region 保留。跨步骤不透明内容复用、多层 Escape 和任意持续动态渲染等完整范围见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

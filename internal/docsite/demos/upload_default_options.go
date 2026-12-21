@@ -19,17 +19,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const UploadDefaultOptionsExample = `CustomRequest: func(ctx context.Context, data upload.RequestInput) (upload.RequestPlan, error) {
-    return upload.RequestPlan{Mode: upload.DefaultRequest, DefaultOptions: &upload.DefaultRequestOptions{
-        Action: option.Some("/upload/documents"), Filename: option.Some("document"), Method: option.Some("put"),
-        Data: option.Some[any](map[string]any{"count": 0, "approved": false, "tags": []string{"alpha", "beta"}}),
-        Headers: option.Some(map[string]*string{"X-Requested-With": nil}),
-        WithCredentials: option.Some(false),
-    }}, nil
-},
-// 不指定的选项继承原 post 配置；Data/Headers 显式空对象整体清空，不与原配置合并。
-// 文件与回调仍交给真实默认 XHR，不能通过 DefaultOptions 替换浏览器文件能力。`
-
 type uploadDefaultOptionsReceipt struct {
 	Route   string                     `json:"route"`
 	Method  string                     `json:"method"`

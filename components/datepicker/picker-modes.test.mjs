@@ -5,7 +5,7 @@ import { build } from "../../tools/web/node_modules/esbuild/lib/main.js";
 const result = await build({
   stdin: {
     contents:
-      'export * from "./logic.ts"; export { initial } from "./native_gen.mjs"; export { rangeSpec } from "./range-logic.ts";',
+      'export * from "./logic.ts"; export { initial } from "./model.mjs"; export { rangeSpec } from "./range-logic.ts";',
     resolveDir: new URL(".", import.meta.url).pathname,
   },
   bundle: true,

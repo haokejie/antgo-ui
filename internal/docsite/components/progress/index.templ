@@ -1,0 +1,15 @@
+package progressdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ progressExample }</code></pre>
+		<h2>参数与内容</h2>
+		<p>Type 为 line / circle / dashboard，Percent 与 Success.Percent 分别限制绘制值为 0–100，ARIA 从原始值读取整数部分。Status 可固定 normal / active / exception / success；未指定时在原始整数值到达 100 后显示成功。ShowInfo 默认 true；Format 接收限制后的两个数值，隐藏文字时不执行。children 沿固定原生行为忽略。</p>
+		<p>Size 支持 small / medium、数字、SizePair 或 SizeBox；圆形采用数字或预设。Steps 与 StepOptions 互斥；线条分段支持颜色数组和 Rounding，圆形分段固定 Math.round。Gradient 使用有序 ColorStop 列表；线条按百分比排序，圆形按插入顺序。GapPlacement 支持 top / bottom / start / end；保留 Width / TrailColor / GapPosition 等弃用入口并在开发模式诊断。</p>
+		<h2>主题与运行时</h2>
+		<p>Provider.Progress 整体覆盖配置，ClassNames / Styles / ResolveSemantic 使用 root / body / rail / track / indicator。Provider 的 ComponentSize 不改变 Progress 尺寸。六个组件 token 与全局、组件算法和动态主题共用唯一规则。小圆环通过 Tooltip 展示内容，格式控件按实际显示挂载与销毁。Ref.ID 指真实 div；Attrs 与 Events 使用原生 DOM 入口。</p>
+		<p>Bind 与 Success.Bind 复用唯一数值模型；本地 FormatTemplate 支持 { "{percent}" } / { "{successPercent}" }，RoundingMode 为 round / floor / ceil。任意 Go Format / Rounding / semantic callback 在真实 Go SSR 或 Region 中执行，不能与本地连续 Bind 同用；组合会明确报错。启用 ZeroRuntime 时，在页面头部加入 progress.Styles()。</p>
+	}
+}

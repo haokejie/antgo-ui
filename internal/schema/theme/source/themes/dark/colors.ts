@@ -1,4 +1,4 @@
-import { generate } from '@ant-design/colors';
+import { generate } from '../../palette';
 
 import type { GenerateColorMap, GenerateNeutralColorMap } from '../ColorMap';
 import { getAlphaColor, getSolidColor } from './colorAlgorithm';

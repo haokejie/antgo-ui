@@ -6,8 +6,8 @@ import type {
 import { evaluateExpression } from "../../internal/browser/shared/expression";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { readDateValue } from "../../internal/datevalue/native_gen.mjs";
-import { buildPanel } from "../../internal/pickerpanel/native_gen.mjs";
-import { buildTimePanel } from "../../internal/pickertime/native_gen.mjs";
+import { buildPanel } from "../../internal/pickerpanel/model.mjs";
+import { buildTimePanel } from "../../internal/pickertime/model.mjs";
 import {
   cellFormatter,
   rootClasses,
@@ -28,7 +28,7 @@ import {
   rangePanelInputs,
   rangePresentation,
   rangeTimeInput,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 export function rangeValues(value: unknown): RangeValue | null {
   if (value === null) return null;

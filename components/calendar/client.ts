@@ -40,7 +40,7 @@ import {
   type Source,
   select,
   type Transition,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 type Row = { node: HTMLTableRowElement; cells: Map<string, HTMLTableCellElement> };
 const json = (value: unknown): JSONValue => JSON.parse(JSON.stringify(value));

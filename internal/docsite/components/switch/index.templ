@@ -1,0 +1,44 @@
+package switcherdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre>
+			<code>
+				{ `switcher.New(switcher.Props{
+    Bind: state.Bind(enabled),
+    CheckedChildren: antgo.Text("开启"),
+    UncheckedChildren: antgo.Text("关闭"),
+})` }
+			</code>
+		</pre>
+		<p>Checked 优先于 Value，DefaultChecked 优先于 DefaultValue，显式 false 保留原意。受控值同时存在时默认值不决定当前状态；Bind 与命名 Form.Item 仍独占值。Loading 强制禁用；显式 Disabled=false 覆盖 Provider 的禁用配置。</p>
+		<p>Class、RootClass 和 ClassNames 合并；Style 与 Styles 使用 CSS kebab-case 属性名、带单位的字符串值。root、content、indicator 对应根按钮、两个文字节点和滑块。ResolveSemantic 接收 semantic.Info，其中 Props 为 switcher.Props；函数须纯净，SSR 对 checked/disabled 的有限状态求值，浏览器选择对应结果。模型与 Form 提供当前 Checked，非受控模式保留调用者未指定的 Checked。</p>
+		<p>OnChange、OnClick 接收提议 Checked 及可序列化的事件快照。左右键即使保持当前值也触发 OnChange，只有点击触发 OnClick。Ref.Focus / Ref.Blur 返回本地动作。事件对象不提供跨 Go/浏览器的 DOM 方法。New 不接收普通 children，文字使用两个命名槽位。</p>
+		<p>Provider 函数使用 semantic.Registry、App.Options.Semantics 与 config.Props.Switch.Resolve 的版本化引用；内层省略 Switch 继承父默认对象，显式空对象整体清除。Region 恢复引用后按新控件 Props 重新求值。普通 Provider.Style 的根声明先于局部语义与 Style；未指定也未继承时，Switch 回调里的 Size 为空字符串，Disabled 为 false。</p>
+		<p>Events 使用 event.DOMEvents 的原生事件名与 event.DOMEvent 快照。Capture、Passive、PreventDefault、StopPropagation 在发送前执行；Properties 保存 value.Value 标量及 touch/clipboard 元信息，DOM 方法与文件字节不跨 Go。禁用控件仍可能收到指针、触摸和部分悬停事件。AutoFocus 针对实际新挂载处理，重复 mount 不抢焦点，失败恢复原焦点。</p>
+		<h2>尺寸、图标和原生 Reset</h2>
+		<p>config.Medium/button.Medium 和 Input 的 medium 接受显式标准尺寸；未指定也未继承时 ComponentSize 为空字符串，由各组件决定默认尺寸。上游的 middle 和 Switch 的 default 仍显示中等尺寸。IconPrefixCls 在根/局部配置独立继承，默认 anticon，空值继承；内置 Loading 与 Form 反馈图标共用前缀与 ARIA，Region 恢复保持该配置。</p>
+		<p>普通 HTML form.reset() 保留非受控 Switch 状态。AntGo Form Reset 由模型和命名字段边界处理，未命名开关不被重置。方向键使用浏览器数字 keyCode 37/39，对应固定上游 React keydown 的 which；仅手工设置 key 字符串不会激活。</p>
+		<p>内置 Loading 在 motion=false/reduce 下仍为一秒旋转；自定义 Loading.Icon 不被自动旋转。</p>
+		<h2>全局 Wave</h2>
+		<p>config.Props.Wave 支持 Disabled、五种 TriggerType 与 ShowEffect 声明效果。省略继承；空对象整体重置。ShowEffect=nil 使用默认波纹，空 Effect 完全替换为不绘制。wave.Set(scope, Config) 与模型和主题动作原子提交，配置随 Region 请求恢复。</p>
+		<pre>
+			<code>
+				{ `wave.Config{TriggerType: wave.PointerUp, ShowEffect: &wave.Effect{
+    Layers: []wave.Layer{{
+        Style: semantic.Style{"border": "2px solid"},
+        Styles: map[string]expr.Expression{"border-color": wave.Token("colorPrimary")},
+        Duration: 800*time.Millisecond,
+        Keyframes: []wave.Keyframe{
+            {Offset: 0, Style: semantic.Style{"opacity": "0.8"}},
+            {Offset: 1, Style: semantic.Style{"opacity": "0"}},
+        },
+    }},
+}}` }
+			</code>
+		</pre>
+		<p>表达式在实际 RAF 使用最新 token、node 几何和原生 event 字段；wave.Info/Token/Node/Event/Pixels 提供取值和尺寸表达。图层支持 When、动态时长/延迟/easing、Iterations 与 Loop。监听 antgo:wave 可接收 detail 快照。效果使用 nonce 样式和受管动画；创建失败会报告，卸载清除待执行帧及运行效果。任意 JavaScript DOM 副作用及 CSS-in-JS hashId 未映射为 Go 实时函数。</p>
+	}
+}

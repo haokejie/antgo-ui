@@ -1,7 +1,7 @@
 // Ant Design 6.7.4 Progress and @rc-component/progress 1.1.0. MIT.
 // These trusted layout rules run through the existing Go interpreter and JS
 // generator. Renderers only publish their result; geometry has one authority.
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from '../primitives/color';
 
 export function prepareComponentToken(token) {
   return {

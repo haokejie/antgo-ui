@@ -1,0 +1,28 @@
+.demo-button-loading-tasks > [data-antgo-region] { display: contents; }
+.demo-button-gradient.demo-button-gradient-primary::before {
+  content: "";
+  background: linear-gradient(135deg, #6253e1, #04befe);
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  transition: opacity var(--ant-motion-duration-slow);
+}
+.demo-button-gradient.demo-button-gradient-primary > [data-antgo-button-part] { position: relative; }
+.demo-button-gradient.demo-button-gradient-primary:hover::before { opacity: 0; }
+.demo-button-semantic-root {
+  border: var(--ant-line-width) var(--ant-line-type) var(--ant-color-border);
+  border-radius: var(--ant-border-radius);
+  padding: var(--ant-padding-xs) var(--ant-padding);
+  height: auto;
+}
+.demo-button-semantic-label { color: var(--ant-color-text); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-antgo-component="button"]:has(> .demo-button-shake) { animation: demo-button-shake 830ms linear; }
+}
+@keyframes demo-button-shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-15deg); }
+  40% { transform: rotate(15deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+}

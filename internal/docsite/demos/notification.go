@@ -17,17 +17,6 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
-const NotificationExample = `notices := notification.NewRef("page-notices")
-antgo.Group(
-    notification.NewHolder(notification.HolderProps{Ref: notices}),
-    button.New(button.Props{
-        OnClick: event.Do[button.Click](notices.Success(notification.Args{
-            Title: content.Text("保存成功"),
-            Description: content.Text("修改已保存，可以继续编辑。"),
-        })),
-    }, antgo.Text("显示通知")),
-)`
-
 func NotificationScenarios(_ *http.ServeMux, _ *antgo.App) ([]Scenario, error) {
 	row := func(children ...templ.Component) templ.Component {
 		return element.New("div", element.Props{Style: semantic.Style{"display": "flex", "flex-wrap": "wrap", "align-items": "center", "gap": "12px", "width": "100%", "min-width": "0"}}, children...)

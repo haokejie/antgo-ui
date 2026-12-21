@@ -12,12 +12,6 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
-const BackTopExample = `backtop.New(backtop.Props{
-    Target: container.Element("scroll-content"),
-    VisibilityHeight: option.Some(80.0),
-    Duration: option.Some(450.0),
-})`
-
 func backTopScroll(id string) templ.Component {
 	rows := []templ.Component{}
 	for range 18 {

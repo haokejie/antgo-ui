@@ -10,7 +10,7 @@ const root = path.resolve(import.meta.dirname, "../..");
 const rc = path.dirname(require.resolve("@rc-component/listy/package.json"));
 const ant = path.dirname(require.resolve("antd/package.json"));
 const bundled = await build({
-  entryPoints: [path.join(root, "components/listy/native_gen.mjs")],
+  entryPoints: [path.join(root, "components/listy/model.mjs")],
   nodePaths: [path.join(root, "tools/web/node_modules")],
   bundle: true,
   write: false,

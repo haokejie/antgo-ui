@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"github.com/haokejie/antgo-ui/internal/assetmanifest"
 	"github.com/haokejie/antgo-ui/internal/protocol"
 	"io/fs"
 	"net/http"
@@ -17,19 +18,8 @@ import (
 	"time"
 )
 
-type Resource struct {
-	JS      []string `json:"js"`
-	CSS     []string `json:"css"`
-	Imports []string `json:"imports"`
-}
-type Manifest struct {
-	Build          string              `json:"build"`
-	Protocol       int                 `json:"protocol"`
-	Runtime        string              `json:"runtime"`
-	CSPDiagnostics string              `json:"cspDiagnostics"`
-	Resources      map[string]Resource `json:"resources"`
-	Files          map[string]string   `json:"files"`
-}
+type Resource = assetmanifest.Resource
+type Manifest = assetmanifest.Manifest
 type Bundle struct {
 	manifest  Manifest
 	files     map[string][]byte

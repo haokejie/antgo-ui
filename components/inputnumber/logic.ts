@@ -1,18 +1,18 @@
-import getMiniDecimal, {
-  type DecimalClass,
-  getNumberPrecision,
-  num2str,
-  toFixed,
-  trimNumber,
-  type ValueType,
-  validateNumber,
-} from "@rc-component/mini-decimal";
 import type { Codec, Expression, JSONValue } from "../../internal/browser/generated/protocol";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
 import { isExact, readExact } from "../../internal/browser/shared/exact";
 import { evaluateExpression, validateExpression } from "../../internal/browser/shared/expression";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { logicalValue } from "../../internal/browser/shared/sparse";
+import {
+  Decimal,
+  getNumberPrecision,
+  num2str,
+  toFixed,
+  trimNumber,
+  type ValueType,
+  validateNumber,
+} from "./decimal";
 
 export type NumberValue = ValueType | null | undefined;
 export type Emitter = "handler" | "keyboard" | "wheel";
@@ -62,12 +62,12 @@ export function changeValue(codec: Codec, value: NumberValue) {
   return readExact(codec.kind, { kind: codec.kind, text: value });
 }
 
-const decimal = (value: NumberValue): DecimalClass => getMiniDecimal(value ?? "");
-const validDecimal = (value: NumberValue): DecimalClass | null => {
+const decimal = (value: NumberValue): Decimal => new Decimal(value ?? "");
+const validDecimal = (value: NumberValue): Decimal | null => {
   const result = decimal(value);
   return result.isInvalidate() ? null : result;
 };
-const decimalValue = (stringMode: boolean, value: DecimalClass): ValueType =>
+const decimalValue = (stringMode: boolean, value: Decimal): ValueType =>
   stringMode || value.isEmpty() ? value.toString() : value.toNumber();
 
 // 与锁定rc-input-number的getDecupleSteps一致，包括整数step的字符串offset。
@@ -77,7 +77,7 @@ export function decupleSteps(step: ValueType): string {
   return trimNumber(value.replace(/(\d)\.(\d)/g, "$1$2.")).fullStr;
 }
 
-// 十进制运算只调用锁定mini-decimal；输入草稿与十进制值对应原生的两项状态。
+// 十进制计算与输入草稿分别保存，编辑期间保留未完成的小数。
 export function createNumberState(options: NumberOptions) {
   if (options.formatter) validateExpression(options.formatter, false);
   if (options.parser) validateExpression(options.parser, false);
@@ -104,11 +104,11 @@ export function createNumberState(options: NumberOptions) {
     if (options.decimalSeparator) result = result.replace(options.decimalSeparator, ".");
     return result.replace(/[^\w.-]+/g, "");
   };
-  const parse = (value: string): DecimalClass | null => {
+  const parse = (value: string): Decimal | null => {
     const parsed = parseInput(value);
     const kind = options.valueCodec?.kind;
     if (!kind || !isExact(kind) || parsed == null) return decimal(parsed);
-    // mini-decimal expands exponents through Number. Keep invalid input as
+    // The decimal parser expands exponents through Number. Keep invalid input as
     // a draft and restore the previous exact value on blur.
     if (
       typeof parsed !== "string" ||
@@ -142,7 +142,7 @@ export function createNumberState(options: NumberOptions) {
     }
     return result;
   };
-  const setInput = (value: DecimalClass, typing: boolean) => {
+  const setInput = (value: Decimal, typing: boolean) => {
     inputValue = format(
       value.isInvalidate() ? value.toString(false) : value.toString(!typing),
       typing,
@@ -152,17 +152,17 @@ export function createNumberState(options: NumberOptions) {
   if (current.isInvalidate() && (typeof initial === "string" || typeof initial === "number"))
     inputValue = Number.isNaN(initial) ? "" : String(initial);
   else inputValue = format(current.toString(), false);
-  const rangeValue = (value: DecimalClass): DecimalClass | null => {
+  const rangeValue = (value: Decimal): Decimal | null => {
     if (max && !value.lessEquals(max)) return max;
     if (min && !min.lessEquals(value)) return min;
     return null;
   };
   const update = (
-    next: DecimalClass,
+    next: Decimal,
     typing: boolean,
     events: NumberEvent[],
     previous = current,
-  ): DecimalClass => {
+  ): Decimal => {
     let value = next;
     let inRange = !rangeValue(value) || value.isEmpty();
     if (!value.isEmpty() && !typing) {

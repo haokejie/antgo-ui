@@ -21,6 +21,7 @@ type Table struct {
 }
 type Example struct {
 	Key, Title, Description string
+	Function, Kind          string
 	Wide                    bool   `json:",omitempty"`
 	Code                    string `json:",omitempty"`
 }
@@ -28,7 +29,12 @@ type Part struct{ Name, Description string }
 type Question struct{ Question, Answer string }
 
 type Page struct {
+	Sortable                      bool   `json:",omitempty"`
+	PageCSS                       string `json:",omitempty"`
+	PageJS                        string `json:",omitempty"`
 	Slug, Name, Package, Upstream string
+	Group, Subtitle               string
+	Order                         int
 	Description, When             string
 	Columns                       int
 	Examples                      []Example

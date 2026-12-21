@@ -11,16 +11,6 @@ import (
 	"github.com/haokejie/antgo-ui/semantic"
 )
 
-const AnchorExample = `anchor.New(anchor.Props{
-    Affix: false,
-    Target: container.Element("article-scroll"),
-    TargetOffset: option.Some(12.0),
-    Items: []anchor.Item{
-        {Key: key.String("intro"), Href: "#intro", Title: "介绍"},
-        {Key: key.String("usage"), Href: "#usage", Title: "使用方法"},
-    },
-})`
-
 func anchorNormalTargets(prefix string) templ.Component {
 	titles := []string{"介绍", "安装", "使用方法"}
 	nodes := make([]templ.Component, len(titles))

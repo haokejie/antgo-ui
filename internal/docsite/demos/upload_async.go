@@ -19,25 +19,6 @@ import (
 	"github.com/haokejie/antgo-ui/state"
 )
 
-const UploadAsyncExample = `processor, err := upload.NewProcessor("/queries/attachments/decide", upload.ProcessorConfig{
-    Version: "attachments-policy-v1",
-    BeforeUpload: func(ctx context.Context, data upload.BeforeInput) (upload.BeforeDecision, error) {
-        info, err := data.File.Info()
-        if err != nil { return "", err }
-        if strings.HasSuffix(info.Name, ".ignore.txt") { return upload.Ignore, nil }
-        if strings.HasSuffix(info.Name, ".keep.txt") { return upload.Keep, nil }
-        return upload.Upload, nil
-    },
-})
-if err != nil { return err }
-mux.Handle(processor.Path(), app.EventHandler(processor))
-upload.New(upload.Props{
-    ID: "attachments", Action: "/upload", Name: option.Some("attachment"),
-    Multiple: option.Some(true), Processor: processor,
-}, button.New(button.Props{}, antgo.Text("选择文件")))
-// Processor 只接收元信息。原始文件仍通过 Action 的 multipart handler 上传。
-// BeforeInput.FileList 为 []value.Value；逐项保留元信息，后续成员可以尚无 UID。`
-
 func UploadAsyncScenarios(mux *http.ServeMux, server *antgo.App) ([]Scenario, error) {
 	before, err := upload.NewProcessor("/queries/upload-async/before", upload.ProcessorConfig{
 		Version: "upload-async-before-v1",

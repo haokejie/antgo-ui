@@ -1,4 +1,4 @@
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from '../../primitives/color';
 
 import type { ColorMapToken, SeedToken } from '../../interface';
 import { PresetColors } from '../../interface/presetColors';

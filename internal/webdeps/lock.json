@@ -1,0 +1,22 @@
+[
+  {
+    "name": "compute-scroll-into-view",
+    "version": "3.2.2",
+    "integrity": "sha512-X+jf3y2j3TbtxA3fq3/kBNiSnD1QlIChiIQdAc2Yo1LtOc0yjO1TzgxWJf8PwtKPGgSvSfWUlVvrb7vGx1eYWA=="
+  },
+  {
+    "name": "dayjs",
+    "version": "1.11.23",
+    "integrity": "sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ=="
+  },
+  {
+    "name": "scroll-into-view-if-needed",
+    "version": "3.2.1",
+    "integrity": "sha512-dgeJvJhSV9MY6hyhtsivbSxHoZVm+lumsWTObtUdAchJflwOGmKKHNkEpU8pVYMomZ8h/yrfzVQkcPlObQNDWQ=="
+  },
+  {
+    "name": "unicode-segmenter",
+    "version": "0.17.3",
+    "integrity": "sha512-hKZwqBjJDmqNrq1+LjDxck1qLzJFcLLJM2Xq92ORRHOuau6GSHeELmn+uyk6zNH1CK9mogrUJGP9WJCJUQXMAw=="
+  }
+]

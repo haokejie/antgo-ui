@@ -1,0 +1,97 @@
+{
+  "Group": "数据展示",
+  "Order": 11,
+  "Subtitle": "长列表",
+  "Slug": "listy",
+  "Name": "Listy",
+  "Package": "listy",
+  "Upstream": "listy",
+  "Description": "高性能列表，支持分组，并可为长列表开启虚拟滚动。",
+  "When": "需要渲染长列表，又不想为每一行都付出挂载成本时 —— 开启 virtual 后只渲染视口内的行。列表需要分组，并让分组标题吸顶时。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基础用法",
+      "Description": "基础示例，渲染一个简单的列表。"
+    },
+    {
+      "Key": "virtual",
+      "Title": "虚拟滚动",
+      "Description": "一万条数据的长列表。通过设置 Virtual 和 Height 开启虚拟滚动，仅渲染视口内的行。"
+    },
+    {
+      "Key": "horizontal",
+      "Title": "横向滚动",
+      "Description": "设置 ScrollWidth 后，内容宽度超出容器时可以横向滚动，仅在开启 Virtual 时生效。"
+    },
+    {
+      "Key": "group",
+      "Title": "分组与吸顶",
+      "Description": "通过 Group 从数据项中取出分组键并渲染分组标题，开启 Sticky 后分组标题会在滚动时吸顶。"
+    },
+    {
+      "Key": "rich",
+      "Title": "复杂内容",
+      "Description": "ItemRender 可以渲染任意复杂的内容，行高不必相同。"
+    },
+    {
+      "Key": "drag-sorting",
+      "Title": "拖拽排序",
+      "Description": "拖动条目调整排列顺序。"
+    },
+    {
+      "Key": "infinite",
+      "Title": "无限加载",
+      "Description": "在 OnScroll 中判断列表即将滚动到底部时，按需加载下一页数据，实现无限滚动。配合 Virtual，数据积累也只渲染视口内的行。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，即滚动容器，设置字体与相对定位。"
+    },
+    {
+      "Name": "item",
+      "Description": "条目元素，设置内间距、分割线与悬浮背景。"
+    },
+    {
+      "Name": "groupHeader",
+      "Description": "分组标题元素，设置吸顶定位与背景色。"
+    }
+  ],
+  "Fields": {
+    "Key": "计算每条数据所属的分组键，返回值相同的数据归为一组。",
+    "Items": "列表数据源。",
+    "RowKey": "每一项的唯一键，字段名或取值函数。",
+    "ItemRender": "渲染单行。",
+    "Group": "分组配置，见下方 Group。",
+    "Height": "滚动容器高度，内容超出后滚动。",
+    "ScrollWidth": "内容的横向滚动宽度，超出容器宽度时可横向滚动，仅在 virtual 下生效。",
+    "RowHoverable": "列表行是否开启 hover 交互。",
+    "Virtual": "是否开启虚拟滚动，仅渲染视口内的行，需配合 height 使用。",
+    "Sticky": "分组标题是否吸顶。",
+    "OnScroll": "原生滚动事件回调。"
+  },
+  "Defaults": {
+    "Props.RowHoverable": "true",
+    "Props.Virtual": "false",
+    "Props.Sticky": "false"
+  },
+  "Tokens": {
+    "itemPaddingBlock": "列表项的纵向内间距。",
+    "itemPaddingInline": "列表项的横向内间距。"
+  },
+  "FAQ": [
+    {
+      "Question": "何时需要开启虚拟滚动？",
+      "Answer": "列表很长、可视区域高度有限时开启。为容器提供可用高度，并让预估条目高度接近实际高度。"
+    }
+  ],
+  "Sortable": true
+}

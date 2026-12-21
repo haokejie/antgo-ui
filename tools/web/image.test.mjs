@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import { build } from "esbuild";
-import { fixPosition, getCenter, wheelRatio, zoom } from "../../components/image/native_gen.mjs";
+import { fixPosition, getCenter, wheelRatio, zoom } from "../../components/image/model.mjs";
 
 const require = createRequire(import.meta.url),
   base = path.dirname(require.resolve("@rc-component/image/package.json"));

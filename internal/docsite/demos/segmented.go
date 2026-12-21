@@ -8,11 +8,6 @@ import (
 	"github.com/haokejie/antgo-ui/option"
 )
 
-const SegmentedExample = `segmented.New(segmented.Props[string]{
-    Options: segmented.Values("每日", "每周", "每月"),
-    DefaultValue: option.Some("每周"),
-})`
-
 func SegmentedScenarios() []Scenario {
 	return []Scenario{
 		{ID: "segmented-basic", Title: "基本用法", Description: "点击或使用方向键切换选项。", Content: segmented.New(segmented.Props[string]{ID: "segmented-normal", Options: segmented.Values("每日", "每周", "每月"), DefaultValue: option.Some("每周")})},

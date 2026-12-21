@@ -1,7 +1,7 @@
 import type { ComputedValue } from "../../internal/browser/generated/protocol";
 import { computedValue, readComputed } from "../../internal/browser/shared/computed";
 import { isRecord } from "../../internal/browser/shared/schema";
-import { nativePrepare } from "./native_gen.mjs";
+import { nativePrepare } from "./model.mjs";
 
 export function prepare(input: { props: ComputedValue; context?: ComputedValue }): ComputedValue {
   const props = readComputed(input.props),

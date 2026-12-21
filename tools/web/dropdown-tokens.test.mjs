@@ -11,11 +11,6 @@ const dropdown = require("antd/lib/dropdown/style").prepareComponentToken;
 const tooltip = require("antd/lib/tooltip/style").prepareComponentToken;
 const rawArrow = require("antd/lib/style/roundedArrow").getArrowToken;
 const output = await build({
-  alias: {
-    "@ant-design/fast-color": fileURLToPath(
-      new URL("../../internal/schema/theme/source/primitives/color.ts", import.meta.url),
-    ),
-  },
   stdin: {
     contents: `export {prepareComponentToken as dropdown} from "./dropdown";
       export {prepareComponentToken as tooltip, prepareArrowToken} from "./tooltip";`,

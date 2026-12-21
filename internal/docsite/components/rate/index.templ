@@ -1,0 +1,11 @@
+package ratedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ RateExample }</code></pre>
+		<p>DefaultValue 设置初始评分，Value 由外部控制，Bind 连接数值模型。AllowHalf 启用半星，AllowClear 默认允许清除相同评分，Count 设置字符数量。Disabled 与 DisabledWhen 控制只读状态；Size 支持 Small、Medium、Large。</p>
+		<p>OnChange 发送数值，OnHoverChange 使用 value.Value 保留移出时的 undefined；焦点、键盘与鼠标事件可连接类型化端点。Ref.Focus / Blur 在禁用时不执行。Character 接受静态 content.Node。只读评分可直接使用 Go CharacterFunc 或 CharacterRender。交互式评分使用 rate.NewRenderer 注册独立的查询端点和稳定 Ref，页面渲染 renderer.Rate()。悬停分数、焦点和禁用状态随查询传给 Go。放入具名 Form.Item 时，重置会同步恢复评分和自定义字符。局部刷新前发出的旧查询不会覆盖新值。Tooltips 支持字符串或 Tooltip 参数；Provider 仅支持 Class / Style。zeroRuntime 使用 rate.Styles()。</p>
+	}
+}

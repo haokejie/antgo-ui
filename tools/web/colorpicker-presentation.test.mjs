@@ -11,7 +11,7 @@ const built = await build({
   stdin: {
     contents: `
 export {prepare,preparedSpec,stylePlan,geometryStyle} from './components/colorpicker/logic.ts';
-export {presentation,readState} from './components/colorpicker/native_gen.mjs';
+export {presentation,readState} from './components/colorpicker/model.mjs';
 export {constructEncoded} from './internal/colorengine/native_gen.mjs';
 export {ownSemanticStyle,ownMutableStyle,semanticStyleID} from './internal/browser/shared/semantic-styles.ts';`,
     resolveDir: root,

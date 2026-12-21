@@ -1,0 +1,14 @@
+package masonrydemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ MasonryExample }</code></pre>
+		<p>Items 声明稳定 Key、Data 与 Children；Columns 接受数值或 xs 至 xxxl 的断点映射，Gutter 沿用 Grid 的数值、双向间距及断点格式。条目的 Column 从 0 开始，Height 保留数据，不代替实际 DOM 测量。</p>
+		<p>Fresh 额外观察每个条目的尺寸；容器尺寸和后代 load / error 也会触发布局。固定上游的 SSR 根高度为 0，条目在浏览器挂载后测量并排布；显式 Style.height 可覆盖布局高度。</p>
+		<p>普通内容使用 Item.Children。ItemRender 依赖测量后的列号时，使用 NewRenderer，声明稳定 Ref、版本和 HTTP 端点，通过 App.EventHandler 注册，页面渲染 Renderer.Masonry()。初始请求为每个内容角色按 column 0 预备一次，浏览器测量后列号变化才重新请求；Go 函数不传给浏览器。</p>
+		<p>OnLayoutChange 接收原始条目与实际 column 的完整数组；Go 元素的 children 使用 ContentRole 来源描述。ClassNames / Styles / ResolveSemantic 与 Provider.Masonry 支持 root、item；普通 Style 沿 root 语义覆盖。</p>
+		<p>Provider 的 RTL 决定逻辑排列方向。当前没有公开组件 token，主题样式沿共享机制计算；完整能力和未验项见兼容性清单。</p>
+	}
+}

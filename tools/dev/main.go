@@ -24,6 +24,8 @@ import (
 	"sync"
 	"syscall"
 	"time"
+
+	"github.com/haokejie/antgo-ui/internal/codegen"
 )
 
 const rebuilding = "Rebuilding; see development terminal."
@@ -34,6 +36,7 @@ type dev struct {
 	failure     string
 	subscribers map[chan int]struct{}
 	backend     *exec.Cmd // Owned by the rebuild loop.
+	backendExit <-chan error
 }
 
 func (d *dev) notify(failure string) {
@@ -77,14 +80,23 @@ func (d *dev) documentation(proxy http.Handler) http.HandlerFunc {
 	}
 }
 
+type buildMode uint8
+
+const (
+	fullBuild buildMode = iota
+	browserBuild
+	docsBuild
+)
+
 type sourceDigest struct {
+	docs    [sha256.Size]byte
 	backend [sha256.Size]byte
 	browser [sha256.Size]byte
 }
 
 // Invalidate the last successful scan after a read error. An editor can remove
 // its temporary file without changing the hash of the original sources.
-func (d *dev) sourceWatcher(read func() (sourceDigest, error), rebuild func(browserOnly bool)) func() {
+func (d *dev) sourceWatcher(read func() (sourceDigest, error), rebuild func(inputs sourceDigest, mode buildMode)) func() {
 	var last *sourceDigest
 	var failure string
 	return func() {
@@ -100,11 +112,19 @@ func (d *dev) sourceWatcher(read func() (sourceDigest, error), rebuild func(brow
 		failure = ""
 		if last == nil || next != *last {
 			d.mu.Lock()
-			browserOnly := last != nil && last.backend == next.backend && d.failure == ""
+			mode := fullBuild
+			if last != nil && last.backend == next.backend && d.failure == "" {
+				switch {
+				case last.docs == next.docs:
+					mode = browserBuild
+				case last.browser == next.browser:
+					mode = docsBuild
+				}
+			}
 			d.failure = rebuilding
 			d.mu.Unlock()
 			last = &next
-			rebuild(browserOnly)
+			rebuild(next, mode)
 		}
 	}
 }
@@ -119,6 +139,16 @@ func ownsPage(body io.Reader, script string) (bool, error) {
 	return bytes.Contains(data, []byte(`src="`+script+`"`)), nil
 }
 
+func (d *dev) startBackend(process *exec.Cmd) error {
+	if err := process.Start(); err != nil {
+		return err
+	}
+	done := make(chan error, 1)
+	d.backend, d.backendExit = process, done
+	go func() { done <- process.Wait() }()
+	return nil
+}
+
 // The docs server has no shutdown hook. Kill also works on Windows, where
 // sending SIGTERM to a child is unsupported.
 func (d *dev) stopBackend() bool {
@@ -127,8 +157,8 @@ func (d *dev) stopBackend() bool {
 	}
 	err := d.backend.Process.Kill()
 	if err == nil || errors.Is(err, os.ErrProcessDone) {
-		err = d.backend.Wait()
-		d.backend = nil
+		err = <-d.backendExit
+		d.backend, d.backendExit = nil, nil
 		var exit *exec.ExitError
 		if err == nil || errors.As(err, &exit) || errors.Is(err, context.Canceled) {
 			return true
@@ -195,18 +225,30 @@ events.onmessage = e => {
 			stop()
 		}
 	}()
-	rebuild := func(browserOnly bool) {
+	firstBuild := true
+	rebuild := func(inputs sourceDigest, mode buildMode) {
 		if !d.stopBackend() {
 			return
 		}
-		commands := [][]string{
-			{"go", "run", "./tools/generate", "-dev"},
-			{"go", "build", "-tags=antgo_dev", "-o", ".tmp/antgo-docs", "./cmd/docs"},
+		reuse := firstBuild && canReuseGeneration(inputs)
+		firstBuild = false
+		var commands [][]string
+		switch {
+		case reuse:
+			log.Print("Reusing generated development files")
+		case mode == docsBuild:
+			commands = append(commands, []string{"go", "run", "./tools/generate", "-docs-only"})
+		case mode == browserBuild:
+			commands = append(commands, []string{"go", "run", "./tools/generate", "-assets-only", "-dev"})
+		default:
+			commands = append(commands, []string{"go", "run", "./tools/generate", "-dev"})
 		}
-		if browserOnly {
-			commands = [][]string{{"go", "run", "./tools/generate", "-assets-only", "-dev"}}
+		// Always let Go check the server binary on startup.
+		if mode != browserBuild {
+			commands = append(commands, []string{"go", "build", "-tags=antgo_dev", "-o", ".tmp/antgo-docs", "./cmd/docs"})
 		}
 		for _, args := range commands {
+			log.Print(strings.Join(args, " "))
 			cmd := buildCommand(ctx, args[0], args[1:]...)
 			cmd.Stdout = os.Stdout
 			cmd.Stderr = os.Stderr
@@ -222,14 +264,16 @@ events.onmessage = e => {
 		process := exec.CommandContext(ctx, ".tmp/antgo-docs", "-addr", *backend, "-dev-script", script)
 		process.Stdout = os.Stdout
 		process.Stderr = os.Stderr
-		if err := process.Start(); err != nil {
+		if err := d.startBackend(process); err != nil {
 			d.notify(err.Error())
 			return
 		}
-		d.backend = process
+		// A busy machine may spend several seconds loading the new binary
+		// before it opens the port. Stop immediately if the process exits.
 		client := http.Client{Timeout: time.Second}
 		ready := false
-		for range 50 {
+		deadline := time.Now().Add(30 * time.Second)
+		for time.Now().Before(deadline) {
 			response, err := client.Get(target.String())
 			if err == nil {
 				if response.StatusCode == http.StatusOK {
@@ -249,14 +293,29 @@ events.onmessage = e => {
 			select {
 			case <-ctx.Done():
 				return
+			case exit := <-d.backendExit:
+				d.backend, d.backendExit = nil, nil
+				message := "docs server exited during startup"
+				if exit != nil {
+					message += ": " + exit.Error()
+				}
+				log.Print(message)
+				d.notify(message)
+				return
 			case <-time.After(100 * time.Millisecond):
 			}
 		}
 		if !ready {
 			if d.stopBackend() {
-				d.notify("docs server did not become ready; see terminal diagnostics")
+				log.Print("Docs server did not become ready within 30s")
+				d.notify("docs server did not become ready within 30s")
 			}
 			return
+		}
+		if !reuse {
+			if err := recordGeneration(inputs); err != nil {
+				log.Printf("Record development generation: %v", err)
+			}
 		}
 		d.notify("")
 		log.Printf("Development ready: http://%s", *addr)
@@ -291,7 +350,7 @@ func browserOnlySource(name string) bool {
 }
 
 func sourceHash() (sourceDigest, error) {
-	backend, browser := sha256.New(), sha256.New()
+	backend, browser, docs := sha256.New(), sha256.New(), sha256.New()
 	err := filepath.WalkDir(".", func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -303,11 +362,11 @@ func sourceHash() (sourceDigest, error) {
 			}
 			return nil
 		}
-		if strings.HasSuffix(name, "_templ.go") || strings.HasSuffix(name, "_gen.go") || strings.HasSuffix(name, "_gen.mjs") || strings.HasSuffix(name, "_gen.d.mts") || name == "internal/docsite/content/catalog.json" || name == "internal/docsite/content/reference_gen.json" {
+		if codegen.IsGenerated(name) {
 			return nil
 		}
 		switch filepath.Ext(name) {
-		case ".go", ".templ", ".ts", ".mts", ".js", ".css", ".json", ".mjs", ".mod", ".sum":
+		case ".go", ".templ", ".ts", ".mts", ".js", ".css", ".json", ".mjs", ".mod", ".sum", ".in", ".svg":
 		default:
 			if name != "THIRD_PARTY_NOTICES.md" {
 				return nil
@@ -318,7 +377,9 @@ func sourceHash() (sourceDigest, error) {
 			return err
 		}
 		h := backend
-		if browserOnlySource(name) {
+		if strings.HasPrefix(name, "internal/docsite/") || name == "tests/conformance/coverage.json" {
+			h = docs
+		} else if browserOnlySource(name) {
 			h = browser
 		}
 		fmt.Fprintln(h, name)
@@ -326,6 +387,7 @@ func sourceHash() (sourceDigest, error) {
 		return nil
 	})
 	var sum sourceDigest
+	copy(sum.docs[:], docs.Sum(nil))
 	copy(sum.backend[:], backend.Sum(nil))
 	copy(sum.browser[:], browser.Sum(nil))
 	return sum, err

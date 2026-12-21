@@ -1,0 +1,311 @@
+{
+  "locale": "fa",
+  "Pagination": {
+    "items_per_page": "/ صفحه",
+    "jump_to": "برو به",
+    "jump_to_confirm": "تایید",
+    "page": "",
+    "prev_page": "صفحه قبلی",
+    "next_page": "صفحه بعدی",
+    "prev_5": "۵ صفحه قبلی",
+    "next_5": "۵ صفحه بعدی",
+    "prev_3": "۳ صفحه قبلی",
+    "next_3": "۳ صفحه بعدی",
+    "page_size": "اندازه صفحه"
+  },
+  "DatePicker": {
+    "lang": {
+      "placeholder": "انتخاب تاریخ",
+      "yearPlaceholder": "انتخاب سال",
+      "quarterPlaceholder": "انتخاب فصل",
+      "monthPlaceholder": "انتخاب ماه",
+      "weekPlaceholder": "انتخاب هفته",
+      "rangePlaceholder": [
+        "تاریخ شروع",
+        "تاریخ پایان"
+      ],
+      "rangeYearPlaceholder": [
+        "سال شروع",
+        "سال پایان"
+      ],
+      "rangeQuarterPlaceholder": [
+        "فصل شروع",
+        "فصل پایان"
+      ],
+      "rangeMonthPlaceholder": [
+        "ماه شروع",
+        "ماه پایان"
+      ],
+      "rangeWeekPlaceholder": [
+        "هفته شروع",
+        "هفته پایان"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "fa_IR",
+      "today": "امروز",
+      "now": "اکنون",
+      "backToToday": "بازگشت به روز",
+      "ok": "باشه",
+      "clear": "پاک کردن",
+      "week": "هفته",
+      "month": "ماه",
+      "year": "سال",
+      "timeSelect": "انتخاب زمان",
+      "dateSelect": "انتخاب تاریخ",
+      "monthSelect": "یک ماه را انتخاب کنید",
+      "yearSelect": "یک سال را انتخاب کنید",
+      "decadeSelect": "یک دهه را انتخاب کنید",
+      "previousMonth": "ماه قبل",
+      "nextMonth": "ماه بعد",
+      "previousYear": "سال قبل",
+      "nextYear": "سال بعد",
+      "previousDecade": "دهه قبل",
+      "nextDecade": "دهه بعد",
+      "previousCentury": "قرن قبل",
+      "nextCentury": "قرن بعد"
+    },
+    "timePickerLocale": {
+      "placeholder": "انتخاب زمان",
+      "rangePlaceholder": [
+        "زمان شروع",
+        "زمان پایان"
+      ]
+    }
+  },
+  "TimePicker": {
+    "placeholder": "انتخاب زمان",
+    "rangePlaceholder": [
+      "زمان شروع",
+      "زمان پایان"
+    ]
+  },
+  "Calendar": {
+    "lang": {
+      "placeholder": "انتخاب تاریخ",
+      "yearPlaceholder": "انتخاب سال",
+      "quarterPlaceholder": "انتخاب فصل",
+      "monthPlaceholder": "انتخاب ماه",
+      "weekPlaceholder": "انتخاب هفته",
+      "rangePlaceholder": [
+        "تاریخ شروع",
+        "تاریخ پایان"
+      ],
+      "rangeYearPlaceholder": [
+        "سال شروع",
+        "سال پایان"
+      ],
+      "rangeQuarterPlaceholder": [
+        "فصل شروع",
+        "فصل پایان"
+      ],
+      "rangeMonthPlaceholder": [
+        "ماه شروع",
+        "ماه پایان"
+      ],
+      "rangeWeekPlaceholder": [
+        "هفته شروع",
+        "هفته پایان"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "fa_IR",
+      "today": "امروز",
+      "now": "اکنون",
+      "backToToday": "بازگشت به روز",
+      "ok": "باشه",
+      "clear": "پاک کردن",
+      "week": "هفته",
+      "month": "ماه",
+      "year": "سال",
+      "timeSelect": "انتخاب زمان",
+      "dateSelect": "انتخاب تاریخ",
+      "monthSelect": "یک ماه را انتخاب کنید",
+      "yearSelect": "یک سال را انتخاب کنید",
+      "decadeSelect": "یک دهه را انتخاب کنید",
+      "previousMonth": "ماه قبل",
+      "nextMonth": "ماه بعد",
+      "previousYear": "سال قبل",
+      "nextYear": "سال بعد",
+      "previousDecade": "دهه قبل",
+      "nextDecade": "دهه بعد",
+      "previousCentury": "قرن قبل",
+      "nextCentury": "قرن بعد"
+    },
+    "timePickerLocale": {
+      "placeholder": "انتخاب زمان",
+      "rangePlaceholder": [
+        "زمان شروع",
+        "زمان پایان"
+      ]
+    }
+  },
+  "global": {
+    "placeholder": "لطفاً انتخاب کنید",
+    "close": "بستن",
+    "show": "نمایش",
+    "hide": "مخفی کردن",
+    "sortable": "قابل مرتب سازی",
+    "clear": "پاک کردن"
+  },
+  "Table": {
+    "filterTitle": "منوی فیلتر",
+    "filterConfirm": "تایید",
+    "filterReset": "پاک کردن",
+    "filterEmptyText": "بدون فیلتر",
+    "filterCheckAll": "انتخاب همه‌ی موارد",
+    "filterSearchPlaceholder": "جستجو در فیلترها",
+    "emptyText": "بدون داده",
+    "selectAll": "انتخاب صفحه‌ی کنونی",
+    "selectInvert": "معکوس کردن انتخاب‌ها در صفحه‌ی کنونی",
+    "selectNone": "انتخاب هیچکدام",
+    "selectionAll": "انتخاب همه‌ی داده‌ها",
+    "selectRow": "انتخاب ردیف",
+    "selectedRow": "ردیف انتخاب شد",
+    "selectionMenu": "منوی انتخاب",
+    "sortTitle": "مرتب سازی",
+    "expand": "باز شدن ردیف",
+    "collapse": "بستن ردیف",
+    "expandAll": "باز کردن همه ردیف‌ها",
+    "collapseAll": "بستن همه ردیف‌ها",
+    "triggerDesc": "ترتیب نزولی",
+    "triggerAsc": "ترتیب صعودی",
+    "cancelSort": "لغوِ ترتیبِ داده شده"
+  },
+  "Tour": {
+    "Next": "بعدی",
+    "Previous": "قبلی",
+    "Finish": "پایان"
+  },
+  "Modal": {
+    "okText": "تایید",
+    "cancelText": "لغو",
+    "justOkText": "تایید"
+  },
+  "Popconfirm": {
+    "okText": "تایید",
+    "cancelText": "لغو"
+  },
+  "Splitter": {
+    "toggleStartPanel": "تغییر وضعیت پنل آغازین",
+    "toggleEndPanel": "تغییر وضعیت پنل پایانی"
+  },
+  "Transfer": {
+    "titles": [
+      "",
+      ""
+    ],
+    "searchPlaceholder": "جستجو",
+    "itemUnit": "عدد",
+    "itemsUnit": "عدد",
+    "remove": "حذف",
+    "selectCurrent": "انتخاب صفحه فعلی",
+    "removeCurrent": "پاک کردن انتخاب‌های صفحه فعلی",
+    "selectAll": "انتخاب همه",
+    "deselectAll": "لغو انتخاب همه",
+    "removeAll": "پاک کردن همه انتخاب‌ها",
+    "selectInvert": "معکوس کردن انتخاب‌ها در صفحه‌ی کنونی"
+  },
+  "Upload": {
+    "uploading": "در حال آپلود...",
+    "removeFile": "حذف فایل",
+    "uploadError": "خطا در آپلود",
+    "previewFile": "مشاهده‌ی فایل",
+    "downloadFile": "دریافت فایل"
+  },
+  "Empty": {
+    "description": "داده‌ای موجود نیست"
+  },
+  "Icon": {
+    "icon": "آیکن"
+  },
+  "Text": {
+    "edit": "ویرایش",
+    "copy": "کپی",
+    "copied": "کپی شد",
+    "expand": "توسعه",
+    "collapse": "بستن"
+  },
+  "Carousel": {
+    "prevSlide": "اسلاید قبلی",
+    "nextSlide": "اسلاید بعدی"
+  },
+  "Form": {
+    "optional": "(اختیاری)",
+    "defaultValidateMessages": {
+      "default": "خطا در ${label}",
+      "required": "فیلد ${label} اجباریست",
+      "enum": "${label} باید یکی از [${enum}] باشد",
+      "whitespace": "${label} نمیتواند خالی باشد",
+      "date": {
+        "format": "ساختار تاریخ در ${label} نامعتبر است",
+        "parse": "${label} قابل تبدیل به تاریخ نیست",
+        "invalid": "${label} تاریخی نا معتبر است"
+      },
+      "types": {
+        "string": "${label} از نوع ${type} معتبر نیست",
+        "method": "${label} از نوع ${type} معتبر نیست",
+        "array": "${label} از نوع ${type} معتبر نیست",
+        "object": "${label} از نوع ${type} معتبر نیست",
+        "number": "${label} از نوع ${type} معتبر نیست",
+        "date": "${label} از نوع ${type} معتبر نیست",
+        "boolean": "${label} از نوع ${type} معتبر نیست",
+        "integer": "${label} از نوع ${type} معتبر نیست",
+        "float": "${label} از نوع ${type} معتبر نیست",
+        "regexp": "${label} از نوع ${type} معتبر نیست",
+        "email": "${label} از نوع ${type} معتبر نیست",
+        "url": "${label} از نوع ${type} معتبر نیست",
+        "hex": "${label} از نوع ${type} معتبر نیست"
+      },
+      "string": {
+        "len": "${label} باید ${len} کاراکتر باشد",
+        "min": "${label} باید حداقل ${min} کاراکتر باشد",
+        "max": "${label} باید حداکثر ${max} کاراکتر باشد",
+        "range": "${label} باید بین ${min}-${max} کاراکتر باشد"
+      },
+      "number": {
+        "len": "${label} باید برابر ${len}",
+        "min": "${label} حداقل میتواند ${min} باشد",
+        "max": "${label} حداکثر میتواند ${max} باشد",
+        "range": "${label} باید بین ${min}-${max} باشد"
+      },
+      "array": {
+        "len": "تعداد ${label} باید ${len} باشد.",
+        "min": "تعداد ${label} حداقل باید ${min} باشد",
+        "max": "تعداد ${label} حداکثر باید ${max} باشد",
+        "range": "مقدار ${label} باید بین ${min}-${max} باشد"
+      },
+      "pattern": {
+        "mismatch": "الگوی ${label} با ${pattern} برابری نمی‌کند"
+      }
+    }
+  },
+  "QRCode": {
+    "expired": "کد QR منقضی شد",
+    "refresh": "به‌روزرسانی",
+    "scanned": "اسکن شد"
+  },
+  "ColorPicker": {
+    "presetEmpty": "خالی",
+    "transparent": "شفاف",
+    "singleColor": "تک‌رنگ",
+    "gradientColor": "گرادینت"
+  },
+  "Input": {
+    "otpCell": "کاراکتر ${index} از ${total}"
+  }
+}

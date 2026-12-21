@@ -2,7 +2,7 @@
 
 `New(Props[T])` 返回真实数字输入组件，普通 Go 与 templ 使用同一入口。`Value`、`DefaultValue`、`Bind` 沿用共享控制合同。清空会产生 null；需要模型或 OnChange 时使用 `*float64`，StringMode 支持 `*string`、`value.Value`、`*value.BigInt` 和 `*value.Decimal`。非 nullable Bind/OnChange 会明确报错，不将 null 改写为 0 或空串。
 
-Min、Max、Step 接受数字或十进制字符串，精确计算使用锁定的 mini-decimal。浏览器与 Goja SSR 执行同一程序。Precision 省略时按值与步长推导显示精度，例如 Step=0.1 的值 3 显示 3.0。Formatter/Parser 接收同步 expr：Formatter.Value 包含 value、info.userTyping、info.input；Parser.Value 为输入文本。
+Min、Max、Step 接受数字或十进制字符串，精确计算使用 [decimal.ts](decimal.ts) 中按小数位对齐的 BigInt。浏览器与 Goja SSR 执行同一程序。Precision 省略时按值与步长推导显示精度，例如 Step=0.1 的值 3 显示 3.0。Formatter/Parser 接收同步 expr：Formatter.Value 包含 value、info.userTyping、info.input；Parser.Value 为输入文本。
 
 绑定大整数或高精度小数时必须启用 StringMode。用 `value.ParseBigInt("9007199254740993")` 或 `value.ParseDecimal("1.000000000000000001")` 构造模型值。Min、Max、Step 使用整数、对应的精确值或规范十进制字符串，不能使用浮点数。大整数不接受小数步长。指数形式和大整数字段中的小数输入不会写入模型，默认失焦时恢复已接受的值。编辑后按 mini-decimal 规则规范化，Precision 可以显式舍入。表单示例见 `/runtime#runtime-exact`。
 

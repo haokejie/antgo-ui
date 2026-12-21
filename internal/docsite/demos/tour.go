@@ -21,21 +21,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const TourExample = `opened := state.New("guide-open", false)
-antgo.Group(
-    button.New(button.Props{
-        OnClick: event.Do[button.Click](state.Set(opened, true)),
-    }, antgo.Text("开始引导")),
-    tour.New(tour.Props{
-        BindOpen: state.Bind(opened), DefaultOpen: option.Some(false),
-        Steps: []tour.Step{
-            {Target: tour.Target{ID: "save-button"},
-                Title: content.Text("保存"),
-                Description: content.Text("在这里保存当前内容。")},
-        },
-    }),
-)`
-
 func tourNormalColumn(children ...templ.Component) templ.Component {
 	return element.New("div", element.Props{Style: semantic.Style{"display": "flex", "flex-direction": "column", "align-items": "flex-start", "gap": "12px", "width": "100%", "max-width": "100%", "min-width": "0"}}, children...)
 }

@@ -7,9 +7,9 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { build } from "esbuild";
-import * as math from "../../components/datepicker/native_gen.mjs";
-import { buildPanel, eventPlan } from "../../internal/pickerpanel/native_gen.mjs";
-import { timeEvent } from "../../internal/pickertime/native_gen.mjs";
+import * as math from "../../components/datepicker/model.mjs";
+import { buildPanel, eventPlan } from "../../internal/pickerpanel/model.mjs";
+import { timeEvent } from "../../internal/pickertime/model.mjs";
 
 const require = createRequire(import.meta.url),
   dayjs = require("dayjs");
@@ -998,7 +998,7 @@ test("original multiple ordering preserves each offset carrier instead of matchi
 });
 test("multiple array state, tags and native null slots execute identically in Goja", async () => {
   const bundle = await build({
-    entryPoints: [new URL("../../components/datepicker/native_gen.mjs", import.meta.url).pathname],
+    entryPoints: [new URL("../../components/datepicker/model.mjs", import.meta.url).pathname],
     bundle: true,
     format: "iife",
     globalName: "MultipleMath",
@@ -1121,9 +1121,7 @@ test("representation survives clear; readonly presentation and pending frames st
 });
 test("single program executes in Goja with the same three-layer result", async () => {
   const bundle = await build({
-      entryPoints: [
-        new URL("../../components/datepicker/native_gen.mjs", import.meta.url).pathname,
-      ],
+      entryPoints: [new URL("../../components/datepicker/model.mjs", import.meta.url).pathname],
       bundle: true,
       format: "iife",
       globalName: "DatePickerMath",
@@ -1390,7 +1388,7 @@ test("original RangeSelector and Popup keep active-bar and arrow geometry projec
 
 test("Range two-field source program and lossless snapshot execute identically in Goja", async () => {
   const bundle = await build({
-    entryPoints: [new URL("../../components/datepicker/native_gen.mjs", import.meta.url).pathname],
+    entryPoints: [new URL("../../components/datepicker/model.mjs", import.meta.url).pathname],
     bundle: true,
     format: "iife",
     globalName: "RangeMath",

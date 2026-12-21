@@ -1,0 +1,23 @@
+package guides
+
+import antgo "github.com/haokejie/antgo-ui"
+import "github.com/haokejie/antgo-ui/components/button"
+import "github.com/haokejie/antgo-ui/config"
+import "github.com/haokejie/antgo-ui/event"
+import "github.com/haokejie/antgo-ui/theme"
+
+templ previewThemes() {
+	<div class="demo-theme-preview" role="group" aria-label="预览示例主题">
+		<span>示例主题</span>
+		for _, choice := range []struct {
+			Label string
+			Algorithm theme.Algorithm
+		}{{"默认", theme.DefaultAlgorithm}, {"暗色", theme.DarkAlgorithm}, {"紧凑", theme.CompactAlgorithm}} {
+			@button.New(button.Props{
+				Type:    button.Link,
+				Size:    button.Small,
+				OnClick: event.Do[button.Click](config.SetTheme(config.RootScope, theme.Config{Algorithm: []theme.Algorithm{choice.Algorithm}})),
+			}, antgo.Text(choice.Label))
+		}
+	</div>
+}

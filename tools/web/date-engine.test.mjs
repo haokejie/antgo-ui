@@ -133,7 +133,7 @@ test("fixed and named offset projections preserve the instant and reject mismatc
 });
 
 test("private factory preserves original Dayjs clone locale and cross-year week numbering", async () => {
-  const { createNative } = await import("../../internal/dateengine/native_gen.mjs"),
+  const { createNative } = await import("../../internal/dateengine/calendar.mjs"),
     dayjs = require("dayjs");
   dayjs.extend(require("dayjs/plugin/utc"));
   require("dayjs/locale/zh-cn");

@@ -14,7 +14,7 @@ import { preparedSpec as parentSpec } from "../treeselect/logic";
 import {
   transition as parentTransition,
   readState as readParentState,
-} from "../treeselect/native_gen.mjs";
+} from "../treeselect/model.mjs";
 import { createTreeModel, type TreeResult } from "./logic";
 import { parentFrame } from "./parent-config";
 

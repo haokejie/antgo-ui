@@ -1,0 +1,17 @@
+package notificationdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ NotificationExample }</code></pre>
+		<p>NewHolder 声明空的通知出口，稳定 Ref 提供 Open、Success、Info、Warning、Error 与 Destroy 动作。Holder 继承其声明位置的主题、语言、方向和 Provider.Notification；首次 SSR 不展示活动通知。</p>
+		<p>Key 保留字符串与数值身份，相同 Key 更新内容并保留顺序。MaxCount 限制整个 Holder 的通知数量；Placement 支持 top、topLeft、topRight、bottom、bottomLeft、bottomRight。</p>
+		<p>Duration 默认 4.5 秒，显式 null、false 或非正数关闭自动移除。ShowProgress 显示剩余进度，PauseOnHover 控制悬停暂停；同 Key 只更新内容不会重置计时。Stack 可关闭或声明 Threshold，悬停堆叠组可展开内容。</p>
+		<p>Title、Description、Actions 和 Icon 接受 content.Node。已知有界的 Go 内容通过 Sources 声明稳定 Key，再用 OpenSource 打开；NewRenderer 提供显式 Go HTTP 来源，使用稳定版本并通过 App.EventHandler 注册，内容在资源、模型及主题校验通过后发布。</p>
+		<p>关闭按钮及自动关闭依次触发 Closable.OnClose 和 Args.OnClose；Destroy 与超出 MaxCount 的移除不触发关闭回调。关闭动作没有 MouseEvent 参数，通知动作也不返回 Promise。</p>
+		<p>ClassNames / Styles / ResolveSemantic 支持 list、listContent、wrapper、root、title、description、actions、icon、section、close、progress。Provider.Notification 提供通知类名、样式、关闭图标及语义默认值；单次 Args 的 list / listContent 不改变整个 Holder。</p>
+		<p>包级静态动作从 App 根配置创建独立 Holder；若初页只通过 HTTP 端点发送静态动作，可预先声明 NewGlobalHolder。GetContainer 当前支持页面元素选择器和元素 Ref；ShadowRoot 的完整样式与资源接入仍在实现中。完整能力与未验项见兼容性清单。</p>
+		<p>动态通知中的 Input 会以指定宽度首次显示，后续宽度变化沿用正常过渡。</p>
+	}
+}

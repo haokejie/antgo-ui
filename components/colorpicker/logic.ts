@@ -14,7 +14,7 @@ import {
   readState,
   resolvedSpec,
   type Spec,
-} from "./native_gen.mjs";
+} from "./model.mjs";
 
 const formats = new Set(["hex", "rgb", "hsb"]);
 export function colorLocale(value: unknown): NonNullable<Spec["locale"]> {

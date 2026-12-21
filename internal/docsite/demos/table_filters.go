@@ -22,18 +22,6 @@ import (
 	"github.com/a-h/templ"
 )
 
-const TableFiltersExample = `columns := []table.Column[Member]{
-    {Key: "team", DataIndex: "team", Title: content.Text("团队"),
-     Filters: []table.Filter{{Text: "Platform", Value: "platform"}, {Text: "Product", Value: "product"}},
-     FilterMode: table.FilterTree, FilterSearch: true,
-     OnFilter: expr.Call("equal", expr.Get(expr.Get(expr.Value(), expr.Literal("record")), expr.Literal("team")), expr.Get(expr.Value(), expr.Literal("value"))),
-    },
-}
-// FilterMenu 支持真实子菜单；FilterMultiple=false 使用 Radio。
-// FilterOnClose=false 时先改草稿，再显式确认。
-// 自定义 Go 面板通过 RenderFilterDropdown 获得当前 SelectedKeys、Visible 与 FilterRef，使用 NewRenderer。
-// info.Ref.SetSelectedKeys([]string{"platform"})、Confirm()、ClearFilters()、Close() 都是同一筛选状态上的动作。`
-
 func TableFiltersScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	result := func(id string, model state.Ref[string]) templ.Component {
 		return input.New(input.Props{ID: id, ReadOnly: true, Bind: state.Bind(model), Attrs: templ.Attributes{"aria-label": "筛选结果"}, Style: semantic.Style{"width": "100%"}})

@@ -1,0 +1,359 @@
+{
+  "locale": "ja",
+  "Pagination": {
+    "items_per_page": "件 / ページ",
+    "jump_to": "移動",
+    "jump_to_confirm": "確認する",
+    "page": "ページ",
+    "prev_page": "前のページ",
+    "next_page": "次のページ",
+    "prev_5": "前 5ページ",
+    "next_5": "次 5ページ",
+    "prev_3": "前 3ページ",
+    "next_3": "次 3ページ",
+    "page_size": "ページサイズ"
+  },
+  "DatePicker": {
+    "lang": {
+      "placeholder": "日付を選択",
+      "yearPlaceholder": "年を選択",
+      "quarterPlaceholder": "四半期を選択",
+      "monthPlaceholder": "月を選択",
+      "weekPlaceholder": "週を選択",
+      "rangePlaceholder": [
+        "開始日付",
+        "終了日付"
+      ],
+      "rangeYearPlaceholder": [
+        "開始年",
+        "終了年"
+      ],
+      "rangeMonthPlaceholder": [
+        "開始月",
+        "終了月"
+      ],
+      "rangeQuarterPlaceholder": [
+        "開始四半期",
+        "終了四半期"
+      ],
+      "rangeWeekPlaceholder": [
+        "開始週",
+        "終了週"
+      ],
+      "shortWeekDays": [
+        "日",
+        "月",
+        "火",
+        "水",
+        "木",
+        "金",
+        "土"
+      ],
+      "shortMonths": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月",
+        "12月"
+      ],
+      "yearFormat": "YYYY年",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": false,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "ja_JP",
+      "today": "今日",
+      "now": "現在時刻",
+      "backToToday": "今日に戻る",
+      "ok": "確定",
+      "timeSelect": "時間を選択",
+      "dateSelect": "日時を選択",
+      "weekSelect": "週を選択",
+      "clear": "クリア",
+      "week": "週",
+      "month": "月",
+      "year": "年",
+      "previousMonth": "前月",
+      "nextMonth": "翌月",
+      "monthSelect": "月を選択",
+      "yearSelect": "年を選択",
+      "decadeSelect": "年代を選択",
+      "previousYear": "前年",
+      "nextYear": "翌年",
+      "previousDecade": "前の年代",
+      "nextDecade": "次の年代",
+      "previousCentury": "前の世紀",
+      "nextCentury": "次の世紀"
+    },
+    "timePickerLocale": {
+      "placeholder": "時間を選択",
+      "rangePlaceholder": [
+        "開始時間",
+        "終了時間"
+      ]
+    }
+  },
+  "TimePicker": {
+    "placeholder": "時間を選択",
+    "rangePlaceholder": [
+      "開始時間",
+      "終了時間"
+    ]
+  },
+  "Calendar": {
+    "lang": {
+      "placeholder": "日付を選択",
+      "yearPlaceholder": "年を選択",
+      "quarterPlaceholder": "四半期を選択",
+      "monthPlaceholder": "月を選択",
+      "weekPlaceholder": "週を選択",
+      "rangePlaceholder": [
+        "開始日付",
+        "終了日付"
+      ],
+      "rangeYearPlaceholder": [
+        "開始年",
+        "終了年"
+      ],
+      "rangeMonthPlaceholder": [
+        "開始月",
+        "終了月"
+      ],
+      "rangeQuarterPlaceholder": [
+        "開始四半期",
+        "終了四半期"
+      ],
+      "rangeWeekPlaceholder": [
+        "開始週",
+        "終了週"
+      ],
+      "shortWeekDays": [
+        "日",
+        "月",
+        "火",
+        "水",
+        "木",
+        "金",
+        "土"
+      ],
+      "shortMonths": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月",
+        "12月"
+      ],
+      "yearFormat": "YYYY年",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": false,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "ja_JP",
+      "today": "今日",
+      "now": "現在時刻",
+      "backToToday": "今日に戻る",
+      "ok": "確定",
+      "timeSelect": "時間を選択",
+      "dateSelect": "日時を選択",
+      "weekSelect": "週を選択",
+      "clear": "クリア",
+      "week": "週",
+      "month": "月",
+      "year": "年",
+      "previousMonth": "前月",
+      "nextMonth": "翌月",
+      "monthSelect": "月を選択",
+      "yearSelect": "年を選択",
+      "decadeSelect": "年代を選択",
+      "previousYear": "前年",
+      "nextYear": "翌年",
+      "previousDecade": "前の年代",
+      "nextDecade": "次の年代",
+      "previousCentury": "前の世紀",
+      "nextCentury": "次の世紀"
+    },
+    "timePickerLocale": {
+      "placeholder": "時間を選択",
+      "rangePlaceholder": [
+        "開始時間",
+        "終了時間"
+      ]
+    }
+  },
+  "global": {
+    "placeholder": "選んでください",
+    "close": "閉じる",
+    "show": "表示",
+    "hide": "非表示",
+    "sortable": "並べ替え可能",
+    "clear": "クリア"
+  },
+  "Table": {
+    "filterTitle": "フィルター",
+    "filterConfirm": "OK",
+    "filterReset": "リセット",
+    "filterEmptyText": "フィルターなし",
+    "filterCheckAll": "すべてを選択",
+    "filterSearchPlaceholder": "フィルターで検索",
+    "emptyText": "データなし",
+    "selectAll": "ページ単位で選択",
+    "selectInvert": "ページ単位で反転",
+    "selectNone": "クリア",
+    "selectionAll": "すべてを選択",
+    "selectRow": "行を選択",
+    "selectedRow": "行が選択されています",
+    "selectionMenu": "選択メニュー",
+    "sortTitle": "ソート",
+    "expand": "展開する",
+    "collapse": "折り畳む",
+    "expandAll": "すべての行を展開する",
+    "collapseAll": "すべての行を折り畳む",
+    "triggerDesc": "クリックで降順にソート",
+    "triggerAsc": "クリックで昇順にソート",
+    "cancelSort": "ソートをキャンセル"
+  },
+  "Tour": {
+    "Next": "次",
+    "Previous": "前の",
+    "Finish": "仕上げる"
+  },
+  "Modal": {
+    "okText": "OK",
+    "cancelText": "キャンセル",
+    "justOkText": "OK"
+  },
+  "Popconfirm": {
+    "okText": "OK",
+    "cancelText": "キャンセル"
+  },
+  "Splitter": {
+    "toggleStartPanel": "開始パネルを切り替える",
+    "toggleEndPanel": "終了パネルを切り替える"
+  },
+  "Transfer": {
+    "titles": [
+      "",
+      ""
+    ],
+    "searchPlaceholder": "ここを検索",
+    "itemUnit": "アイテム",
+    "itemsUnit": "アイテム",
+    "remove": "削除",
+    "selectCurrent": "現在のページを選択",
+    "removeCurrent": "現在のページを削除",
+    "selectAll": "ページ単位で選択",
+    "deselectAll": "すべてのデータの選択を解除する",
+    "removeAll": "ページ単位で削除",
+    "selectInvert": "ページ単位で反転"
+  },
+  "Upload": {
+    "uploading": "アップロード中...",
+    "removeFile": "ファイルを削除",
+    "uploadError": "アップロードエラー",
+    "previewFile": "ファイルをプレビュー",
+    "downloadFile": "ダウンロードファイル"
+  },
+  "Empty": {
+    "description": "データがありません"
+  },
+  "Icon": {
+    "icon": "アイコン"
+  },
+  "Text": {
+    "edit": "編集",
+    "copy": "コピー",
+    "copied": "コピーされました",
+    "expand": "展開する",
+    "collapse": "折り畳む"
+  },
+  "Carousel": {
+    "prevSlide": "前のスライド",
+    "nextSlide": "次のスライド"
+  },
+  "Form": {
+    "optional": "(オプション)",
+    "defaultValidateMessages": {
+      "default": "${label}のフィールド検証エラー",
+      "required": "${label}を入力してください",
+      "enum": "${label}は[${enum}]のいずれかである必要があります",
+      "whitespace": "${label}は空白文字にすることはできません",
+      "date": {
+        "format": "${label}の日付形式は不正です",
+        "parse": "${label}は日付に変換できません",
+        "invalid": "${label}は不正な日付です"
+      },
+      "types": {
+        "string": "${label}は有効な${type}ではありません",
+        "method": "${label}は有効な${type}ではありません",
+        "array": "${label}は有効な${type}ではありません",
+        "object": "${label}は有効な${type}ではありません",
+        "number": "${label}は有効な${type}ではありません",
+        "date": "${label}は有効な${type}ではありません",
+        "boolean": "${label}は有効な${type}ではありません",
+        "integer": "${label}は有効な${type}ではありません",
+        "float": "${label}は有効な${type}ではありません",
+        "regexp": "${label}は有効な${type}ではありません",
+        "email": "${label}は有効な${type}ではありません",
+        "url": "${label}は有効な${type}ではありません",
+        "hex": "${label}は有効な${type}ではありません"
+      },
+      "string": {
+        "len": "${label}は${len}文字である必要があります",
+        "min": "${label}は${min}文字以上である必要があります",
+        "max": "${label}は${max}文字以下である必要があります",
+        "range": "${label}は${min}-${max}文字の範囲である必要があります"
+      },
+      "number": {
+        "len": "${label}は${len}と等しい必要があります",
+        "min": "${label}の最小値は${min}です",
+        "max": "${label}の最大値は${max}です",
+        "range": "${label}は${min}-${max}の範囲である必要があります"
+      },
+      "array": {
+        "len": "${label}は${len}である必要があります",
+        "min": "${label}の最小は${min}です",
+        "max": "${label}の最大は${max}です",
+        "range": "${label}の合計は${min}-${max}の範囲である必要があります"
+      },
+      "pattern": {
+        "mismatch": "${label}はパターン${pattern}と一致しません"
+      }
+    }
+  },
+  "QRCode": {
+    "expired": "QRコードの有効期限が切れました",
+    "refresh": "リフレッシュ",
+    "scanned": "スキャン済み"
+  },
+  "ColorPicker": {
+    "presetEmpty": "空の",
+    "transparent": "透明",
+    "singleColor": "単色",
+    "gradientColor": "グラデーション"
+  },
+  "Input": {
+    "otpCell": "${total}文字中の${index}文字目"
+  }
+}

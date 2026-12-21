@@ -22,17 +22,6 @@ import (
 	"github.com/haokejie/antgo-ui/value"
 )
 
-const TableVirtualExample = `ref := table.NewRef("virtual-reports")
-table.New(table.Props[Report]{
-    Ref: ref, RowKey: "key", DataSource: reports, Columns: columns,
-    Virtual: true, Pagination: false,
-    Scroll: &table.ScrollConfig{X: 1040, Y: 320},
-})
-ref.ScrollToRow(table.ScrollToOptions{Key: "report-2501", Align: table.ScrollStart})
-// Virtual 使用原 VirtualTable 的 div/flex BodyGrid 与虚拟滚动条，不裁剪 tbody 行。
-// 静态 DataIndex 直接在浏览器切换窗口；含 Go OnCell/Render 的窗口使用显式 NewRenderer。
-// Scroll.X/Y 提供数值尺寸，行高从实际 token、size 和已挂载行测量取得。`
-
 func TableVirtualScenarios(mux *http.ServeMux, app *antgo.App) ([]Scenario, error) {
 	frame := func(children ...templ.Component) templ.Component {
 		return element.New("div", element.Props{Style: semantic.Style{"width": "100%", "max-width": "820px", "min-width": "0"}}, children...)

@@ -1,0 +1,311 @@
+{
+  "locale": "lv",
+  "Pagination": {
+    "items_per_page": "/ lappuse",
+    "jump_to": "iet uz",
+    "jump_to_confirm": "apstiprināt",
+    "page": "",
+    "prev_page": "Iepriekšējā lapa",
+    "next_page": "Nākamā lapaspuse",
+    "prev_5": "Iepriekšējās 5 lapas",
+    "next_5": "Nākamās 5 lapas",
+    "prev_3": "Iepriekšējās 3 lapas",
+    "next_3": "Nākamās 3 lapas",
+    "page_size": "Page Size"
+  },
+  "DatePicker": {
+    "lang": {
+      "placeholder": "Izvēlieties datumu",
+      "yearPlaceholder": "Izvēlieties gadu",
+      "quarterPlaceholder": "Izvēlieties ceturksni",
+      "monthPlaceholder": "Izvēlieties mēnesi",
+      "weekPlaceholder": "Izvēlieties nedēļu",
+      "rangePlaceholder": [
+        "Sākuma datums",
+        "Beigu datums"
+      ],
+      "rangeYearPlaceholder": [
+        "Sākuma gads",
+        "Beigu gads"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Sākuma ceturksnis",
+        "Beigu ceturksnis"
+      ],
+      "rangeMonthPlaceholder": [
+        "Sākuma mēnesis",
+        "Beigu mēnesis"
+      ],
+      "rangeWeekPlaceholder": [
+        "Sākuma nedēļa",
+        "Beigu nedēļa"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "lv_LV",
+      "today": "Šodien",
+      "now": "Tagad",
+      "backToToday": "Atpakaļ pie šodienas",
+      "ok": "OK",
+      "clear": "Skaidrs",
+      "week": "Nedēļa",
+      "month": "Mēnesis",
+      "year": "Gads",
+      "timeSelect": "Izvēlieties laiku",
+      "dateSelect": "Izvēlieties datumu",
+      "monthSelect": "Izvēlieties mēnesi",
+      "yearSelect": "Izvēlieties gadu",
+      "decadeSelect": "Izvēlieties desmit gadus",
+      "previousMonth": "Iepriekšējais mēnesis",
+      "nextMonth": "Nākammēnes",
+      "previousYear": "Pagājušais gads",
+      "nextYear": "Nākamgad",
+      "previousDecade": "Pēdējā desmitgadē",
+      "nextDecade": "Nākamā desmitgade",
+      "previousCentury": "Pagājušajā gadsimtā",
+      "nextCentury": "Nākamajā gadsimtā"
+    },
+    "timePickerLocale": {
+      "placeholder": "Izvēlieties laiku",
+      "rangePlaceholder": [
+        "Sākuma laiks",
+        "Beigu laiks"
+      ]
+    }
+  },
+  "TimePicker": {
+    "placeholder": "Izvēlieties laiku",
+    "rangePlaceholder": [
+      "Sākuma laiks",
+      "Beigu laiks"
+    ]
+  },
+  "Calendar": {
+    "lang": {
+      "placeholder": "Izvēlieties datumu",
+      "yearPlaceholder": "Izvēlieties gadu",
+      "quarterPlaceholder": "Izvēlieties ceturksni",
+      "monthPlaceholder": "Izvēlieties mēnesi",
+      "weekPlaceholder": "Izvēlieties nedēļu",
+      "rangePlaceholder": [
+        "Sākuma datums",
+        "Beigu datums"
+      ],
+      "rangeYearPlaceholder": [
+        "Sākuma gads",
+        "Beigu gads"
+      ],
+      "rangeQuarterPlaceholder": [
+        "Sākuma ceturksnis",
+        "Beigu ceturksnis"
+      ],
+      "rangeMonthPlaceholder": [
+        "Sākuma mēnesis",
+        "Beigu mēnesis"
+      ],
+      "rangeWeekPlaceholder": [
+        "Sākuma nedēļa",
+        "Beigu nedēļa"
+      ],
+      "yearFormat": "YYYY",
+      "dayFormat": "D",
+      "cellMeridiemFormat": "A",
+      "monthBeforeYear": true,
+      "hourSelect": "Select an hour",
+      "minuteSelect": "Select a minute",
+      "secondSelect": "Select a second",
+      "millisecondSelect": "Select a millisecond",
+      "meridiemSelect": "Select a meridiem",
+      "locale": "lv_LV",
+      "today": "Šodien",
+      "now": "Tagad",
+      "backToToday": "Atpakaļ pie šodienas",
+      "ok": "OK",
+      "clear": "Skaidrs",
+      "week": "Nedēļa",
+      "month": "Mēnesis",
+      "year": "Gads",
+      "timeSelect": "Izvēlieties laiku",
+      "dateSelect": "Izvēlieties datumu",
+      "monthSelect": "Izvēlieties mēnesi",
+      "yearSelect": "Izvēlieties gadu",
+      "decadeSelect": "Izvēlieties desmit gadus",
+      "previousMonth": "Iepriekšējais mēnesis",
+      "nextMonth": "Nākammēnes",
+      "previousYear": "Pagājušais gads",
+      "nextYear": "Nākamgad",
+      "previousDecade": "Pēdējā desmitgadē",
+      "nextDecade": "Nākamā desmitgade",
+      "previousCentury": "Pagājušajā gadsimtā",
+      "nextCentury": "Nākamajā gadsimtā"
+    },
+    "timePickerLocale": {
+      "placeholder": "Izvēlieties laiku",
+      "rangePlaceholder": [
+        "Sākuma laiks",
+        "Beigu laiks"
+      ]
+    }
+  },
+  "global": {
+    "close": "Aizvērt",
+    "show": "Rādīt",
+    "hide": "Slēpt",
+    "placeholder": "Lūdzu, atlasiet",
+    "sortable": "šķirojams",
+    "clear": "Notīrīt"
+  },
+  "Table": {
+    "filterTitle": "Filtrēšanas izvēlne",
+    "filterConfirm": "OK",
+    "filterReset": "Atiestatīt",
+    "selectAll": "Atlasiet pašreizējo lapu",
+    "selectInvert": "Pārvērst pašreizējo lapu",
+    "filterEmptyText": "Nav filtru",
+    "filterCheckAll": "Atlasiet visus vienumus",
+    "filterSearchPlaceholder": "Meklēt filtros",
+    "emptyText": "Nav datu",
+    "selectNone": "Notīrīt visus datus",
+    "selectionAll": "Atlasiet visus datus",
+    "selectRow": "Atlasīt rindu",
+    "selectedRow": "Rinda atlasīta",
+    "selectionMenu": "Atlases izvēlne",
+    "sortTitle": "Kārtot",
+    "expand": "Izvērst rindu",
+    "collapse": "Sakļaut rindu",
+    "expandAll": "Izvērst visas rindas",
+    "collapseAll": "Sakļaut visas rindas",
+    "triggerDesc": "Noklikšķiniet, lai kārtotu dilstošā secībā",
+    "triggerAsc": "Noklikšķiniet, lai kārtotu augošā secībā",
+    "cancelSort": "Noklikšķiniet, lai atceltu kārtošanu"
+  },
+  "Tour": {
+    "Next": "Nākamais",
+    "Previous": "Iepriekšējais",
+    "Finish": "Pabeigt"
+  },
+  "Modal": {
+    "okText": "OK",
+    "cancelText": "Atcelt",
+    "justOkText": "OK"
+  },
+  "Popconfirm": {
+    "okText": "OK",
+    "cancelText": "Atcelt"
+  },
+  "Splitter": {
+    "toggleStartPanel": "Pārslēgt sākuma paneli",
+    "toggleEndPanel": "Pārslēgt beigu paneli"
+  },
+  "Transfer": {
+    "titles": [
+      "",
+      ""
+    ],
+    "searchPlaceholder": "Meklēt šeit",
+    "itemUnit": "vienumu",
+    "itemsUnit": "vienumus",
+    "remove": "Noņemt",
+    "selectCurrent": "Atlasiet pašreizējo lapu",
+    "removeCurrent": "Noņemt pašreizējo lapu",
+    "selectAll": "Atlasiet visus datus",
+    "deselectAll": "Noņemiet visu datu atlasi",
+    "removeAll": "Noņemiet visus datus",
+    "selectInvert": "Apgriezt pašreizējo lapu"
+  },
+  "Upload": {
+    "uploading": "Augšupielāde...",
+    "removeFile": "Noņemt failu",
+    "uploadError": "Augšupielādes kļūda",
+    "previewFile": "Priekšskatiet failu",
+    "downloadFile": "Lejupielādēt failu"
+  },
+  "Empty": {
+    "description": "Nav datu"
+  },
+  "Icon": {
+    "icon": "ikonu"
+  },
+  "Text": {
+    "edit": "Rediģēt",
+    "copy": "Kopēt",
+    "copied": "Kopēts",
+    "expand": "Izvērst",
+    "collapse": "Sakļaut"
+  },
+  "Carousel": {
+    "prevSlide": "Iepriekšējais slaids",
+    "nextSlide": "Nākamais slaids"
+  },
+  "Form": {
+    "optional": "(pēc izvēles)",
+    "defaultValidateMessages": {
+      "default": "Lauka ${label} validācijas kļūda",
+      "required": "Lūdzu ievadiet ${label}",
+      "enum": "${label} ir jābūt vienam no: [${enum}]",
+      "whitespace": "${label} nevar būt tukša rakstzīme",
+      "date": {
+        "format": "${label} datuma formāts ir nederīgs",
+        "parse": "${label} nav iespējams konvertēt par datumu",
+        "invalid": "${label} ir nederīgs datums"
+      },
+      "types": {
+        "string": "${label} nav derīgs ${type}",
+        "method": "${label} nav derīgs ${type}",
+        "array": "${label} nav derīgs ${type}",
+        "object": "${label} nav derīgs ${type}",
+        "number": "${label} nav derīgs ${type}",
+        "date": "${label} nav derīgs ${type}",
+        "boolean": "${label} nav derīgs ${type}",
+        "integer": "${label} nav derīgs ${type}",
+        "float": "${label} nav derīgs ${type}",
+        "regexp": "${label} nav derīgs ${type}",
+        "email": "${label} nav derīgs ${type}",
+        "url": "${label} nav derīgs ${type}",
+        "hex": "${label} nav derīgs ${type}"
+      },
+      "string": {
+        "len": "${label} jābūt tieši ${len} rakstzīmju garam",
+        "min": "${label} jābūt vismaz ${min} rakstzīmju garam",
+        "max": "${label} drīkst būt ne vairāk kā ${max} rakstzīmes",
+        "range": "${label} jābūt ${min}–${max} rakstzīmju garam"
+      },
+      "number": {
+        "len": "${label} jābūt vienādam ar ${len}",
+        "min": "${label} jābūt vismaz ${min}",
+        "max": "${label} drīkst būt ne vairāk kā ${max}",
+        "range": "${label} jābūt starp ${min}–${max}"
+      },
+      "array": {
+        "len": "${label} jāsatur tieši ${len} elements(-i)",
+        "min": "${label} jāsatur vismaz ${min} elements(-i)",
+        "max": "${label} drīkst saturēt ne vairāk kā ${max} elementus",
+        "range": "${label} jāsatur ${min}–${max} elementi"
+      },
+      "pattern": {
+        "mismatch": "${label} neatbilst šablonam ${pattern}"
+      }
+    }
+  },
+  "QRCode": {
+    "expired": "QR kods ir beidzies",
+    "refresh": "Atsvaidzināt",
+    "scanned": "Skenēts"
+  },
+  "ColorPicker": {
+    "presetEmpty": "Tukšs",
+    "transparent": "Caurspīdīgs",
+    "singleColor": "Vienkrāsains",
+    "gradientColor": "Gradienta krāsa"
+  },
+  "Input": {
+    "otpCell": "Zīme ${index} no ${total}"
+  }
+}

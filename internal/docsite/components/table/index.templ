@@ -1,0 +1,53 @@
+package tabledemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ TableExample }</code></pre>
+		<p>Column.ShouldCellUpdate 接受布尔表达式。通过 record 与 prevRecord 比较当前记录和上次渲染记录，按行键、列键保留无需更新的单元格内容。</p>
+		<p>PaginationConfig.Placement 可同时指定 topStart 与 bottomEnd 等位置，两端共享当前页和每页条数。空数组或仅含 none 时隐藏分页器并保留数据分页。仅当 Placement 为 nil 时才读取上游的 Position 列表，例如 topLeft 和 bottomRight。两者都未设置时默认在底部末端显示。</p>
+		<p>Expandable.ForceRender 可在首次展开前挂载详情。虚拟表格仅保留当前窗口内的详情。</p>
+		<h3>本页汇总与固定汇总</h3>
+		<pre><code>{ TableSummaryExample }</code></pre>
+		<h3>粘性表头与同步滚动条</h3>
+		<pre><code>{ TableStickyExample }</code></pre>
+		<h3>单元格合并与行属性</h3>
+		<pre><code>{ TableCellExample }</code></pre>
+		<h3>真实虚拟滚动与按需 Go 内容</h3>
+		<pre><code>{ TableVirtualExample }</code></pre>
+		<p>Virtual 使用原 BodyGrid 的 div/flex 正文与共享虚拟范围，数值 Scroll.X、Scroll.Y 约束真实窗口。纯 DataIndex 在本地换窗，选择、固定列、拖动滚动条和 Ref 定位共用同一 Table 状态；窗口外不会保留全部隐藏组件。</p>
+		<p>带 Go Render、OnCell、OnRow 或展开内容时使用显式 NewRenderer。服务器只为当前窗口与原 rowSpan 补行准备 Go 内容；被隐藏的占位单元格不执行 Render。实际行高包含自然高度的展开内容，跨窗口保留编辑值使用 Bind。虚拟模式的 OnScroll 只通知真实纵向事件。</p>
+		<h3>选择列的 Go 内容与单元格属性</h3>
+		<pre><code>{ TableSelectionContentExample }</code></pre>
+		<p>SortDirections 优先读取当前列、公共列，再读取表格配置。空切片表示显式指定空顺序。NoDefaults 仅跳过公共列。</p>
+		<p>Column.SortIcon 接收 NoSort、Ascend 或 Descend，返回当前表头图标。PaginationConfig.Components.SizeChanger 可替换每页条数控件。</p>
+		<p>RowSelection[T,K] 嵌入原 Selection[K]，RenderCell 接收 checked、typed record、同层 renderIndex 与真实 Checkbox/Radio Origin；OnCell 的 index 是展开后 flat 行索引。Origin 只采用一次，未采用时不挂载原控件。RenderCell 和 RenderColumnTitle 使用显式 NewRenderer，选择后文字与内容按真实选中状态更新。</p>
+		<p>RenderColumnTitle 接收原表头 Checkbox，radio 的 Origin 未设置；Origin 不带默认选择菜单。静态 ColumnTitle 的空值、false、0 和空字符串使用默认表头，函数返回这些值则保留结果。普通零跨度格会调用 RenderCell 工厂但不渲染其组件；虚拟隐藏格不调用工厂，合并补行使用独立 PhysicalOwner。</p>
+		<h3>菜单、树与 Go 筛选面板</h3>
+		<pre><code>{ TableFiltersExample }</code></pre>
+		<p>FilterMode 选择 menu 或 tree，FilterSearch 支持默认搜索或纯表达式。菜单保留实际子菜单与 Radio/Checkbox，树形模式使用关联勾选；搜索在浏览器执行。FilterOnClose 默认 true，设为 false 时只由确认应用草稿；Filtered 只控制筛选图标的活动状态。</p>
+		<p>FilterDropdown 与 FilterIcon 接受静态 Go 内容，RenderFilterDropdown 和 RenderFilterIcon 使用显式 NewRenderer 读取当前状态。面板回调提供 PrefixCls、SelectedKeys、Filters、Visible 与 FilterRef；SetSelectedKeys、Confirm、ClearFilters 和 Close 继续操作该列的原筛选状态。Confirm 默认关闭，ClearFilters 默认只清草稿且保持打开；Close 只关闭自定义面板。</p>
+		<p>FilterDropdownProps 的配置复用真实 Dropdown，OnOpenChange 单独接收 bool。nil Filters 不创建默认筛选入口，显式空数组保留入口与 Empty。FilterSearch 表达式的 Value 为 input 与 record；菜单传 trim 后的小写搜索，树函数保留原搜索文字。</p>
+		<h3>选择模式与实例定位</h3>
+		<pre><code>{ TableSelectionExample }</code></pre>
+		<p>RowSelection 支持 checkbox 与 radio、树形 CheckStrictly、内置与业务选择菜单及独立选择回调。GetCheckboxProps 是以 record 为输入的纯表达式，返回 disabled、name、title、aria 等原生标量属性；checked 始终由 Table 选择状态拥有。OnSelect 的 NativeEvent 保留实际原生点击快照。</p>
+		<p>Ref.ScrollTo 保留像素定位；ScrollToRow 可按当前数据索引或行键定位，并支持 align 与 offset，显式 top 优先且忽略 offset。未挂载的行按原规则不滚动。GetNativeElement 与 Capture 将实际包装根的类型化地址写入明确模型；OnScroll 读取真实正文滚动事件，DOM 对象不进入 HTTP。</p>
+		<h3>记录、列与状态</h3>
+		<p>Column.ColSpan、RowSpan 设置表头矩阵，正文合并通过 OnCell 返回 CellProps 的 ColSpan、RowSpan。普通正文的显式 0 会省略该单元格，不执行其 Go 内容；Hidden 通过原列规则过滤，RowScope 可令正文使用 th 与 row/rowgroup 语义。OnCell 的 index 是展开后真实行索引，Render 的 index 保留记录在当前层级内的索引。</p>
+		<p>OnRow、OnHeaderRow、OnCell、OnHeaderCell 返回类型化原生属性，支持 Class、Style、Attrs、OnClick 和 DOMEvents；原生 DOMEvent 只传快照，可用显式 id 识别业务节点。RowClassName 接受字符串或带 index/indent 的 Go 回调。动态 Go 属性和内容继续使用 NewRenderer，原 Cell 计划控制属性覆盖与跨度。OnHeaderRow 的 Class/Style 按原 HeaderRow 由头部语义覆盖，其余原生属性与事件保留。</p>
+		<p>table.New 使用泛型 Props 与 DataSource。Columns 可嵌套分组，DataIndex 使用字段名或由字段名、数组索引组成的路径。RowKey 使用字段名或 Go 函数，默认读取 record.key；行和列需要稳定且唯一的 key，不能用页内位置代替记录身份。</p>
+		<p>Sorter 和 OnFilter 使用纯表达式，分别接收 record1、record2、sortOrder 以及 value、record。排序、筛选与分页按顺序处理；OnChange.Extra.CurrentDataSource 是分页前结果。SortOrder、FilteredValue 与分页选项通过 option 保留受控、默认和显式空值，分页及 Selection 的 Bind 复用同一模型。</p>
+		<p>OnChange.Extra.CurrentDataSource 使用 value.Value 完整保留记录和递归子树，调用 Extra.Rows() 解码为 []T；Expand 的 Record 同样通过 Row() 解码。不存在的值、null 和空数组仍保持区别。</p>
+		<h3>滚动、固定与展开</h3>
+		<p>Scroll.X 接受数值、CSS 字符串或 true，Scroll.Y 接受数值或 CSS 字符串，显式零值保持有效。Column.Fixed 可指定 start/end，也支持 left/right 与 bool；Column.Width 和选择列宽接受 number 或 CSS 字符串。固定表头、列宽与滚动同步沿真实浏览器尺寸计算；显式空的局部 Scroll 对象会整体覆盖 Provider 的 Scroll。</p>
+		<p>Expandable 的 ExpandedRowKeys、DefaultExpandedRowKeys 和 Bind 保留受控、默认与 null/空数组语义。ExpandedRowRender 提供 Go 详情内容，首次展开后收起仍保留当前页的真实内容和草稿。树数据默认使用 children，也可指定 ChildrenColumnName；先对顶层记录分页，再展开子节点，RowKey 在整棵树中保持唯一。</p>
+		<h3>Go 内容与局部更新</h3>
+		<p>列 Render 接收 context、value.Value、原 typed record 和当前行索引，返回 content.Node。仅当前页可见单元格执行 Go 回调；需要在翻页、排序或筛选后更新 Go 内容时使用 NewRenderer，并显式注册其 HTTP 路径。ContentRole 提供所属表格、行和列身份，Region 更新沿稳定身份恢复草稿和焦点。</p>
+		<p>Summary 回调接收排序、筛选和分页后的当前页记录，返回 Summary、SummaryRow 与 SummaryCell 声明。单元格的 Index 指向最终展开的列，包含选择列与展开列；ColSpan、RowSpan 保留省略与显式 0，Content 接受真实 Go 内容。行可声明 Key、Class、Style、Attrs 与 OnClick。</p>
+		<p>Fixed 省略或 false 时显示普通汇总；true 与 SummaryBottom 请求底部汇总，SummaryTop 请求顶部汇总。固定汇总沿原固定表头或 sticky 门禁；当前可与 Scroll.Y 或 Sticky 组合，单独声明 Fixed 不会开启 sticky。固定列、跨滚动条单元格与横向滚动继续共用原表格布局。</p>
+		<p>Sticky 接受 true、false 或 StickyConfig。OffsetHeader、OffsetSummary、OffsetScroll 分别设置表头、底部固定汇总与底部同步滚动条的偏移；数值可为零或负数。Container 通过 container.Window 或 container.Element(ID) 指定滚动条可见范围；表头本身遵循 CSS 最近滚动祖先。Sticky 可独立于 Scroll.Y 使用，滚动条拖动、表头、正文和汇总仍同步同一横向位置。Container 返回空时，沿原 useSticky 规则使用 window。</p>
+		<p>需要在客户端翻页、筛选或排序后重算 Go 汇总时使用 NewRenderer。汇总内容通过同一来源与 ContentRole 管理，PhysicalOwner 可用于声明汇总内的输入框及模型身份；表格状态继续由原 Table 控制器持有。</p>
+		<p>Provider.Table 提供语义样式、默认 RowKey 字段和 Scroll。语义路径包括 root、section、title、footer、content，以及 header、body 的 wrapper/row/cell 和 pagination.root/item。其余完整 API、复杂组合与未验能力见<a href="/conformance">兼容性清单</a>。</p>
+	}
+}

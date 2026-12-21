@@ -26,7 +26,7 @@ import { styleHashClass } from "../../internal/browser/theme/style-mode";
 import rules from "../../internal/schema/masonrystyles/rules.json";
 import sharedLinks from "../../internal/schema/sharedlinkstyles/rules.json";
 import { keyOf, presentation, recordOf } from "./logic";
-import type { ItemHeight } from "./native_gen.mjs";
+import type { ItemHeight } from "./model.mjs";
 import { projectItems, transferItems } from "./transfer";
 
 function read(root: HTMLElement) {

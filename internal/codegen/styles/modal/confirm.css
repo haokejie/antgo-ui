@@ -1,0 +1,94 @@
+__HASH__[class~="__PREFIX__-confirm-rtl"] {
+  direction: rtl;
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__ROOT_PREFIX__-modal-header"] {
+  display: none;
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-body-wrapper"]::before {
+  display: table;
+  content: "";
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-body-wrapper"]::after {
+  display: table;
+  clear: both;
+  content: "";
+}
+
+__HASH__[class~="__PREFIX__-confirm"][class~="__PREFIX__"] [class~="__PREFIX__-body"] {
+  padding: var(--ant-modal-confirm-body-padding);
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-body"] {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: start;
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-body"] >[class~="__ICON_PREFIX__"] {
+  flex: none;
+  font-size: var(--ant-font-height);
+  margin-inline-end: var(--ant-modal-confirm-icon-margin-inline-end);
+  margin-top: calc(calc(var(--ant-font-height) - var(--ant-font-height)) / 2);
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-body-has-title"]>[class~="__ICON_PREFIX__"] {
+  margin-top: calc(calc(calc(var(--ant-modal-title-font-size) * var(--ant-modal-title-line-height)) - var(--ant-font-height)) / 2);
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-paragraph"] {
+  display: flex;
+  flex-direction: column;
+  flex: auto;
+  row-gap: var(--ant-margin-xs);
+  max-width: calc(100% - var(--ant-margin-sm));
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-body-no-icon"] [class~="__PREFIX__-confirm-paragraph"] {
+  max-width: 100%;
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__ICON_PREFIX__"]+[class~="__PREFIX__-confirm-paragraph"] {
+  max-width: calc(100% - calc(var(--ant-font-height) + var(--ant-margin-sm)));
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-title"] {
+  color: var(--ant-color-text-heading);
+  font-weight: var(--ant-font-weight-strong);
+  font-size: var(--ant-modal-title-font-size);
+  line-height: var(--ant-modal-title-line-height);
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-content"] {
+  color: var(--ant-color-text);
+  font-size: var(--ant-font-size);
+  line-height: var(--ant-line-height);
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-btns"] {
+  text-align: end;
+  margin-top: var(--ant-modal-confirm-btns-margin-top);
+}
+
+__HASH__[class~="__PREFIX__-confirm"] [class~="__PREFIX__-confirm-btns"] [class~="__ROOT_PREFIX__-btn"]+[class~="__ROOT_PREFIX__-btn"] {
+  margin-bottom: 0;
+  margin-inline-start: var(--ant-margin-xs);
+}
+
+__HASH__[class~="__PREFIX__-confirm-error"] [class~="__PREFIX__-confirm-body"]>[class~="__ICON_PREFIX__"] {
+  color: var(--ant-color-error);
+}
+
+__HASH__[class~="__PREFIX__-confirm-warning"] [class~="__PREFIX__-confirm-body"]>[class~="__ICON_PREFIX__"],__HASH__[class~="__PREFIX__-confirm-confirm"] [class~="__PREFIX__-confirm-body"]>[class~="__ICON_PREFIX__"] {
+  color: var(--ant-color-warning);
+}
+
+__HASH__[class~="__PREFIX__-confirm-info"] [class~="__PREFIX__-confirm-body"]>[class~="__ICON_PREFIX__"] {
+  color: var(--ant-color-info);
+}
+
+__HASH__[class~="__PREFIX__-confirm-success"] [class~="__PREFIX__-confirm-body"]>[class~="__ICON_PREFIX__"] {
+  color: var(--ant-color-success);
+}

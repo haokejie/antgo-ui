@@ -30,7 +30,7 @@ import { activateStructuralStyle } from "../../internal/browser/shared/structura
 import { styleHashClass } from "../../internal/browser/theme/style-mode";
 import rules from "../../internal/schema/messagestyles/rules.json";
 import sharedLinks from "../../internal/schema/sharedlinkstyles/rules.json";
-import type { Key } from "../notification/native_gen.mjs";
+import type { Key } from "../notification/model.mjs";
 import { mountNoticeContent, rendererQueries } from "../notification/reopen";
 import { type Operation, registerMessage } from "./control";
 import { keyOf, read, type Source, validateOpen, validateSource } from "./descriptor";

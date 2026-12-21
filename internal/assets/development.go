@@ -3,7 +3,6 @@
 package assets
 
 import (
-	"embed"
 	"io/fs"
 	"os"
 )
@@ -11,8 +10,6 @@ import (
 const production = false
 
 // tools/dev always uses the unminified development build.
-func Register(embed.FS, string, string) {}
-
 func source() (fs.FS, error) {
 	return os.DirFS(".tmp/antgo-assets"), nil
 }

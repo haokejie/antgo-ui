@@ -1,0 +1,17 @@
+package emptydemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ emptyExample }</code></pre>
+		<h2>内容与样式</h2>
+		<p>Image 与 Description 使用 content.Node：Text、Number、Bool、Null、View、Use；零值表示省略。Image 为省略或 Null 时继承 Provider，再取默认插图；Text 图片按 URL 处理。Description 只有省略时使用语言包，false/null/空字符串隐藏，true/0/空 View 保留包装。</p>
+		<p>New 的普通 Go 与 templ children 按顺序执行一次。HasFooter=false 不执行隐藏内容；HasFooter=true 保留空片段的页脚。未指定时，非 nil 的显式 Go child 或非空 templ 输出表示存在。</p>
+		<p>PresentedImageSimple 保留原生内置图身份；content.View(empty.SimpleImage()) 只渲染 SVG。Empty 没有 Size 参数。Ref.ID 定位实际 div；Attrs 与 Events 转发原生属性及快照，不自动添加 role。</p>
+		<p>ClassNames、Styles 与 ResolveSemantic 对应 root/image/description/footer，函数接收原始 Props。Provider 样式在前，本地样式在后，普通 Style 最后覆盖 root；弃用 ImageStyle 在所有 image 语义样式之前。空字符串清除已有声明。</p>
+		<h2>Provider 与资源</h2>
+		<p>config.EmptyConfig 的非 nil 对象整体替换继承配置；Image 可使用两种内置描述或注册内容。Provider 的 Go/templ 内容须先在 content.NewRegistry 注册，再把注册表交给 antgo.Options.Contents，并使用 content.Use(ref)。名称包含版本，Registry/Ref 在初始页面与 Region 恢复时均校验；本地 content.View 无需注册。注册组件应保持不可变、可并发渲染。</p>
+		<p>图片 URL 接受相对地址、HTTP(S)、blob 和 raster data:image 类型，URL 使用 URI 编码（空格写成 %20），缺少 HTTP authority、无效百分号转义与不安全 scheme 报错。入场采用共享安全词法规则，不验证地址能否按浏览器原生规则解析、加载和解码；图片加载失败不阻止页面启动。SVG URL 可作为普通同源图片地址；内置 SVG 配色从全局 token 计算，Empty 组件覆盖只影响布局和透明度。局部样式使用 nonce 样式表，支持严格 CSP。</p>
+	}
+}

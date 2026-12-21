@@ -452,7 +452,7 @@ test("Button examples expose their Go source and keep interactive previews worki
   const basic = gallery.locator("#button-demo-basic");
   await basic.getByRole("button", { name: "展开代码" }).click();
   const code = basic.locator("pre code");
-  await expect(code).toContainText("github.com/haokejie/antgo-ui/components/button");
+  await expect(code).toContainText("example.com/shop/internal/antgo/components/button");
   await expect(code).toContainText('antgo.Text("Primary Button")');
   await basic.getByRole("button", { name: "复制代码 · basic.go" }).click();
   const source = await code.textContent();
@@ -469,7 +469,7 @@ test("Button examples expose their Go source and keep interactive previews worki
     ["Small", 24],
     ["Medium", 32],
   ] as const) {
-    await sizes.getByText(name, { exact: true }).click();
+    await sizes.locator(".demo-stage").getByText(name, { exact: true }).click();
     await expect(sizes.locator(".demo-stage button:visible").first()).toHaveCSS(
       "height",
       `${height}px`,
@@ -481,7 +481,7 @@ test("Button examples expose their Go source and keep interactive previews worki
     .filter({ hasText: "Search" })
     .first();
   await expect(search).toHaveClass(/ant-btn-icon-end/);
-  await position.getByText("start", { exact: true }).click();
+  await position.locator(".demo-stage").getByText("start", { exact: true }).click();
   await expect(search).not.toHaveClass(/ant-btn-icon-end/);
   const loading = gallery.locator("#button-demo-loading .demo-button-loading-tasks");
   await loading.locator("button:visible").last().click();
@@ -643,6 +643,7 @@ test("documentation renders a live first example and copies its Go source", asyn
   const source = await example.locator("pre code").textContent();
   if (!source) throw Error("missing first example");
   expect(source).toContain("func main()");
+  expect(source).toContain("example.com/shop/internal/antgo/components/button");
   await expect(page.locator("html")).toHaveAttribute("data-copied", source);
   await page.locator("#docs-outline").getByRole("link", { name: "运行页面" }).click();
   await expect(page).toHaveURL(/#run$/);

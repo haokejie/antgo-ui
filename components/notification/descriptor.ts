@@ -6,7 +6,7 @@ import {
 import { readComputed } from "../../internal/browser/shared/computed";
 import { componentPrefix } from "../../internal/browser/shared/configuration";
 import { validatePreparedContent } from "../../internal/browser/shared/prepared-content";
-import type { Key } from "./native_gen.mjs";
+import type { Key } from "./model.mjs";
 
 export type Source = { key: string; html: string };
 

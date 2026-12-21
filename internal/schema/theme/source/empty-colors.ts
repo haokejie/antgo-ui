@@ -1,6 +1,6 @@
 // Ant Design 6.7.4 Empty simple.tsx / empty.tsx: SVGs read global tokens.
 // $color is the existing versioned FastColor primitive in both target runtimes.
-import { FastColor } from '@ant-design/fast-color';
+import { FastColor } from './primitives/color';
 function solid(color, background) {
   if (color.startsWith('var(') || background.startsWith('var(')) return color;
   return new FastColor(color).onBackground(background).toHexString();

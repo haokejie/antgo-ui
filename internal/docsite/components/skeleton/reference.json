@@ -1,0 +1,121 @@
+{
+  "Group": "反馈",
+  "Order": 9,
+  "Subtitle": "骨架屏",
+  "Slug": "skeleton",
+  "Name": "Skeleton",
+  "Package": "skeleton",
+  "Upstream": "skeleton",
+  "Description": "在需要等待加载内容的位置提供一个占位图形组合。",
+  "When": "网络较慢，需要长时间等待加载处理的情况下。图文信息内容较多的列表/卡片中。",
+  "Columns": 1,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本",
+      "Description": "最简单的占位效果。"
+    },
+    {
+      "Key": "complex",
+      "Title": "复杂的组合",
+      "Description": "更复杂的组合。"
+    },
+    {
+      "Key": "active",
+      "Title": "动画效果",
+      "Description": "显示动画效果。"
+    },
+    {
+      "Key": "element",
+      "Title": "按钮/头像/输入框/图像/自定义节点",
+      "Description": "骨架按钮、头像、输入框、图像和自定义节点。"
+    },
+    {
+      "Key": "children",
+      "Title": "包含子组件",
+      "Description": "加载占位图包含子组件。"
+    },
+    {
+      "Key": "list",
+      "Title": "列表",
+      "Description": "在列表组件中使用加载占位符。"
+    },
+    {
+      "Key": "style-class",
+      "Title": "自定义语义结构的样式和类",
+      "Description": "通过 ClassNames 和 Styles 分别设置各个部位的类名和样式。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "根元素，包含表格显示、宽度、动画效果、圆角等骨架屏容器的基础样式。"
+    },
+    {
+      "Name": "header",
+      "Description": "头部元素，包含表格单元格、内边距、垂直对齐等头像占位区域的布局样式。"
+    },
+    {
+      "Name": "section",
+      "Description": "区块元素，包含骨架屏内容区域的布局样式。"
+    },
+    {
+      "Name": "avatar",
+      "Description": "头像元素，包含行内块显示、垂直对齐、背景色、尺寸、圆角等头像占位的样式。"
+    },
+    {
+      "Name": "title",
+      "Description": "标题元素，包含宽度、高度、背景色、圆角等标题占位的样式。"
+    },
+    {
+      "Name": "paragraph",
+      "Description": "段落元素，包含内边距、列表项样式、背景色、圆角等段落占位的样式。"
+    },
+    {
+      "Name": "content",
+      "Description": "内容元素。"
+    }
+  ],
+  "Fields": {
+    "Size": "设置头像占位图的大小。",
+    "Shape": "指定头像的形状。",
+    "Active": "是否展示动画效果。",
+    "Block": "将按钮宽度调整为其父宽度的选项。",
+    "Rows": "设置段落占位图的行数。",
+    "Width": "设置标题占位图的宽度。",
+    "Round": "为 true 时，段落和标题显示圆角。",
+    "Loading": "为 true 时，显示占位图。反之则直接展示子组件。",
+    "Avatar": "是否显示头像占位图。",
+    "Title": "是否显示标题占位图。",
+    "Paragraph": "是否显示段落占位图。"
+  },
+  "Defaults": {
+    "AvatarConfig.Size": "medium",
+    "AvatarConfig.Shape": "circle",
+    "ElementProps.Active": "false",
+    "ElementProps.Block": "false",
+    "ElementProps.Size": "medium",
+    "ElementProps.Shape": "circle",
+    "Props.Active": "false",
+    "Props.Round": "false",
+    "Props.Avatar": "false",
+    "Props.Title": "true",
+    "Props.Paragraph": "true"
+  },
+  "Tokens": {
+    "blockRadius": "骨架屏圆角",
+    "color": "基础颜色",
+    "colorGradientEnd": "渐变结束色",
+    "gradientFromColor": "渐变色起点颜色",
+    "gradientToColor": "渐变色终点颜色",
+    "paragraphLiHeight": "段落骨架屏单行高度",
+    "paragraphMarginTop": "段落骨架屏上间距",
+    "titleHeight": "标题骨架屏高度"
+  },
+  "FAQ": [
+    {
+      "Question": "如何减少加载完成时的页面跳动？",
+      "Answer": "让头像、标题与段落的尺寸接近真实内容。列表中按预计的首屏条目数渲染占位。"
+    }
+  ]
+}

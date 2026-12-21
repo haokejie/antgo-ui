@@ -1,0 +1,45 @@
+{
+  "Group": "其他",
+  "Order": 2,
+  "Subtitle": "包裹组件",
+  "Slug": "app",
+  "Name": "App",
+  "Package": "app",
+  "Upstream": "app",
+  "Description": "为应用提供统一的样式和消息、通知、对话框容器。",
+  "When": "在同一局部主题和语言环境中使用消息、通知与对话框。",
+  "Columns": 2,
+  "Examples": [
+    {
+      "Key": "basic",
+      "Title": "基本用法",
+      "Description": "获取 Message、Notification、Modal 实例。"
+    },
+    {
+      "Key": "config",
+      "Title": "局部配置",
+      "Description": "对 Message、Notification 进行配置。"
+    }
+  ],
+  "Fields": {
+    "Message": "App 内 Message 的全局配置。",
+    "Notification": "App 内 Notification 的全局配置。",
+    "Component": "包裹应用内容的根元素。"
+  },
+  "Defaults": {
+    "Props.Component": "div"
+  },
+  "Tokens": {},
+  "FAQ": [
+    {
+      "Question": "为什么要把消息和弹窗放在同一作用域？",
+      "Answer": "让它们读取同一套局部主题和语言配置。使用对应 App 的引用调用操作，可以明确提示出现的位置。"
+    }
+  ],
+  "Parts": [
+    {
+      "Name": "root",
+      "Description": "应用内容和反馈组件的作用域。"
+    }
+  ]
+}

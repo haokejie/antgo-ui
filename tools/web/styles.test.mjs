@@ -28,7 +28,8 @@ test("custom classes, private variables and animations stay in their own namespa
     const docs = file.startsWith("internal/docsite/");
     let allowed = /^antgo-[a-z0-9]+(?:-[a-z0-9]+)*$/;
     if (docs) allowed = /^(?:docs|demo)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
-    if (file.includes("/demos/showcase/")) allowed = /^demo-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+    if (file.includes("/docsite/components/") && file.endsWith("/demo.css"))
+      allowed = /^demo-[a-z0-9]+(?:-[a-z0-9]+)*$/;
     for (const node of walk(compile(read(file)))) {
       const check = (name) => {
         if (!allowed.test(name)) violations.push(`${file}:${node.line} ${name}`);
@@ -64,10 +65,7 @@ test("custom classes, private variables and animations stay in their own namespa
 
 test("site templates and showcase components use namespaced class literals", () => {
   const violations = [];
-  const files = sources(
-    "internal/docsite",
-    /\.templ$|^demos\/showcase\/.*(?<!_templ)(?<!_test)\.go$/,
-  );
+  const files = sources("internal/docsite", /\.templ$|^components\/.*(?<!_templ)(?<!_test)\.go$/);
   for (const file of files) {
     const pattern = file.endsWith(".templ")
       ? /\bclass="([^"]+)"/g

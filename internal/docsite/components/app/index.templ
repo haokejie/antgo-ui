@@ -1,0 +1,13 @@
+package appdemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre><code>{ AppExample }</code></pre>
+		<p>app.New 在子内容前挂载 Modal、Message 和 Notification 三个真实 Holder。Current(ctx) 取得最近的 App 实例，Ref.Instance() 在显式 Go 事件动作中引用同一组服务；HTTP 回调和 Region 保留该上下文。应用入口仍使用根包 antgo.New。</p>
+		<p>嵌套 App 逐字段合并 Message 和 Notification 配置。未指定字段继承父配置，显式 false 和零值保留；ClassNames / Styles 使用新字典整体替换。Undefined 指定需要覆盖为 JavaScript undefined 的字段，用于恢复该服务的默认值。</p>
+		<p>Component 默认 div，也可指定容器标签或 false。false 保持内容透明并提供实例，根 Class / RootClass / Style 不作用到子元素。Provider.App 提供根类名与样式；主题、前缀、方向和动态 token 沿用现有 Provider。</p>
+		<p>MessageSources、NotificationSources 和 ModalSources 声明真实 Go 内容，用 OpenSource 打开。App 自身不增加业务队列；三个服务的持续 Go Renderer 接入与完整组合验收仍见兼容性清单。</p>
+	}
+}

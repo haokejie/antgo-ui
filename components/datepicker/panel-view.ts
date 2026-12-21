@@ -1,6 +1,6 @@
 import type { DatePickerConfig, SemanticState } from "../../internal/browser/generated/protocol";
 import type { ComponentContext } from "../../internal/browser/runtime/lifecycle";
-import type { Cell, Panel } from "../../internal/pickerpanel/native_gen.mjs";
+import type { Cell, Panel } from "../../internal/pickerpanel/model.mjs";
 import { cellClasses } from "./logic";
 export type PanelSelection = Pick<Cell, "value" | "disabled"> & { doubleClick?: false };
 export type PanelRows = Map<

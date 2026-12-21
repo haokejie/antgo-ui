@@ -12,14 +12,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/haokejie/antgo-ui/internal/assets"
 	"github.com/evanw/esbuild/pkg/api"
+	"github.com/haokejie/antgo-ui/internal/assetmanifest"
+	"github.com/haokejie/antgo-ui/internal/webdeps"
 )
 
-const (
-	sourceDir      = "internal/assetbuild/sources"
-	themeSourceDir = "internal/schema/theme/source"
-)
+const themeSourceDir = "internal/schema/theme/source"
 
 type component struct {
 	id, client, style string
@@ -31,7 +29,7 @@ type builder struct {
 	components []component
 	static     []string
 	files      map[string][]byte
-	manifest   assets.Manifest
+	manifest   assetmanifest.Manifest
 }
 
 func newBuilder(root string, dev bool) (*builder, error) {
@@ -44,7 +42,7 @@ func newBuilder(root string, dev bool) (*builder, error) {
 		return nil, err
 	}
 	b := &builder{root: root, dev: dev, files: make(map[string][]byte)}
-	b.manifest.Resources = make(map[string]assets.Resource)
+	b.manifest.Resources = make(map[string]assetmanifest.Resource)
 	b.components = append(b.components, component{id: "base", style: "internal/browser/base.css"})
 	ids := map[string]bool{}
 	for _, d := range entries {
@@ -92,15 +90,12 @@ func (b *builder) fingerprint() (string, error) {
 		if d.IsDir() {
 			switch name {
 			case themeSourceDir:
-				// tools/web/theme.mjs emits both runtime implementations, which are hashed below.
+				// The theme generator emits both runtime implementations, which are hashed below.
 				return fs.SkipDir
-			case "tests", "examples", "cmd", "internal/docsite", "internal/assets/antgo_assets", "tools/web/node_modules", "tools/web/test-results", "tools/web/playwright-report":
+			case "tools", "tests", "examples", "cmd", "internal/docsite", "internal/codegen", "internal/gendocs", "internal/assetbuild", "internal/webdeps", "internal/assets/antgo_assets":
 				return fs.SkipDir
 			}
 			if name != "." && strings.HasPrefix(d.Name(), ".") {
-				return fs.SkipDir
-			}
-			if strings.HasPrefix(name, "tools/") && name != "tools/web" {
 				return fs.SkipDir
 			}
 			return nil
@@ -114,10 +109,6 @@ func (b *builder) fingerprint() (string, error) {
 		}
 		include := false
 		switch {
-		case strings.HasPrefix(name, sourceDir+"/"):
-			include = true
-		case strings.HasPrefix(name, "tools/"):
-			include = name == "tools/web/package-lock.json"
 		case ext == ".go" || ext == ".templ" || name == "go.mod" || name == "go.sum" || name == "THIRD_PARTY_NOTICES.md":
 			include = true
 		case strings.HasPrefix(name, "internal/") || strings.HasPrefix(name, "components/"):
@@ -138,7 +129,7 @@ func (b *builder) fingerprint() (string, error) {
 	}
 	slices.Sort(names)
 	h := sha256.New()
-	fmt.Fprintf(h, "development=%t\n", b.dev)
+	fmt.Fprintf(h, "development=%t\nwebdeps=%x\n", b.dev, webdeps.Fingerprint())
 	for _, n := range names {
 		data, err := b.read(n)
 		if err != nil {
@@ -203,9 +194,9 @@ type metadata struct {
 	}
 }
 
-func (b *builder) bundle(deps string) (metadata, error) {
+func (b *builder) bundle(deps *webdeps.Sources) (metadata, error) {
 	opts := api.BuildOptions{
-		AbsWorkingDir: b.root, PreserveSymlinks: true, NodePaths: []string{filepath.Join(b.root, deps)},
+		AbsWorkingDir: b.root, PreserveSymlinks: true, Plugins: []api.Plugin{deps.Plugin()},
 		Stdin:  &api.StdinOptions{Contents: b.entry(), ResolveDir: b.root, Sourcefile: "antgo-runtime.ts", Loader: api.LoaderTS},
 		Outdir: "dist", EntryNames: "runtime-[hash]", ChunkNames: "chunk-[hash]",
 		Bundle: true, Splitting: true, Format: api.FormatESModule, Target: api.ES2022, LegalComments: api.LegalCommentsInline,
@@ -226,7 +217,7 @@ func (b *builder) bundle(deps string) (metadata, error) {
 		if strings.HasPrefix(n, themeSourceDir+"/") {
 			return meta, fmt.Errorf("browser import %s must use the generated theme module", n)
 		}
-		if n == "antgo-runtime.ts" || strings.HasPrefix(n, "components/") || strings.HasPrefix(n, "internal/") || strings.HasPrefix(n, deps+"/") {
+		if n == "antgo-runtime.ts" || strings.HasPrefix(n, "components/") || strings.HasPrefix(n, "internal/") || webdeps.IsInput(n) {
 			continue
 		}
 		return meta, fmt.Errorf("browser import outside AntGo sources: %s", n)
@@ -282,7 +273,7 @@ func (m metadata) imports(name string) ([]string, error) {
 	return files, nil
 }
 
-func (b *builder) compile() error {
+func (b *builder) compile(deps *webdeps.Sources) error {
 	build, err := b.fingerprint()
 	if err != nil {
 		return err
@@ -300,7 +291,7 @@ func (b *builder) compile() error {
 		return fmt.Errorf("missing protocol version")
 	}
 	b.manifest.Protocol = schema.Version
-	meta, err := b.bundle(sourceDir)
+	meta, err := b.bundle(deps)
 	if err != nil {
 		return err
 	}
@@ -321,7 +312,7 @@ func (b *builder) compile() error {
 	b.manifest.CSPDiagnostics = "csp-diagnostics-" + digest(js)[:12] + ".js"
 	b.files[b.manifest.CSPDiagnostics] = js
 	for _, c := range b.components {
-		r := assets.Resource{JS: []string{}, CSS: []string{}, Imports: []string{}}
+		r := assetmanifest.Resource{JS: []string{}, CSS: []string{}, Imports: []string{}}
 		if c.id != "base" {
 			r.Imports = []string{"base"}
 		}

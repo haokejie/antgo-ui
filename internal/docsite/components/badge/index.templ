@@ -1,0 +1,16 @@
+package badgedemo
+
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
+templ Article(page shared.Page) {
+	@shared.Article(page) {
+		<pre id="badge-example"><code>{ badgeExample }</code></pre>
+		<h2>计数与状态</h2>
+		<p>Count、Text、Body 使用 content.Node，保留省略、null、false、0 和空串。OverflowCount 默认 99；Dot 在严格零值时关闭，ShowZero 控制零值显示。Size 为 medium / small，default 为弃用别名。Status 支持 success / processing / default / error / warning，Color 支持预设色及安全 CSS 值。Offset 的 X 按 parseFloat 换算像素，Y 保留 CSS 单位。Title 为 null 或 false 时取消自动标题。</p>
+		<h2>配置、内容和生命周期</h2>
+		<p>config.Props.Badge / Ribbon 使用 semantic.Config；非 nil 空对象整体清除继承。Badge 的语义部位为 root / indicator，独立状态的普通 Style 作用于 root，其余路径作用于计数。RenderCount 转发原生根，CountStyle 为原元素样式，不自动接收 indicator 语义样式。Count 的 content.View 支持有限 SSR 内容；可交互内容用 RenderCount 提供单根。HasChildren 可声明不透明空内容的存在性。</p>
+		<p>BindCount / BindText 使用 badge.Bind(state.Bind(model))，接受 string / bool / number 及 nullable / optional 标量。BindDot / BindShowZero 使用 bool 绑定；静态值与同一属性绑定互斥。连续标量绑定不执行 Go 语义 callback，可使用声明样式。数字滚动和显隐缓存属于展示状态；正文节点保持身份，隐藏的自定义计数释放子控件。</p>
+		<h2>Ribbon 与主题</h2>
+		<p>badge.Ribbon 使用 RibbonProps：Text、Color、Placement=start/end、Class、RootClass、PrefixCls、Style、ClassNames、Styles、ResolveSemantic。root / content / indicator 对应包装层、文本和缎带；Class 与普通 Style 作用于 indicator。Ref 指向包装 div；Go 的 ID / Attrs / Events 为显式扩展。Ribbon 共用 Badge 的 9 个组件 token，不另建 Ribbon token 域。局部主题、RTL 和严格 CSP 均经共享运行时处理。</p>
+	}
+}

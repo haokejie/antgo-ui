@@ -1,5 +1,7 @@
 package docsite
 
+import "github.com/haokejie/antgo-ui/internal/docsite/shared"
+
 import "fmt"
 
 templ siteHead(nonce string, nav siteNav) {
@@ -15,14 +17,14 @@ templ siteHead(nonce string, nav siteNav) {
 
 templ siteHeader(nav siteNav) {
 	<header class="docs-masthead docs-site-header">
-		@siteSymbols()
+		@shared.Symbols()
 		<div class="docs-header-row">
 			<a class="docs-brand" href="/" aria-label="AntGo UI 首页">
 				<img src="/static/home/mark.webp" alt="" width="63" height="45"/>
 				AntGo UI
 			</a>
 			<button type="button" class="docs-search-trigger" aria-label="搜索文档和组件" aria-haspopup="dialog" aria-controls="directory" aria-keyshortcuts="Meta+k Control+k" data-search="all">
-				@siteGlyph("search")
+				@shared.Glyph("search")
 				<span class="docs-search-label">搜索文档和组件</span>
 				<kbd>⌘ K</kbd>
 			</button>
@@ -54,23 +56,23 @@ templ siteHeader(nav siteNav) {
 			</nav>
 			<a class="docs-version" href={ repositoryURL + "/releases" } target="_blank" rel="noopener noreferrer">
 				更新记录
-				@siteGlyph("arrow")
+				@shared.Glyph("arrow")
 			</a>
 			<div class="docs-tools">
 				if nav.Dark {
 					<button type="button" data-theme-choice="light" aria-label="切换到浅色模式">
-						@siteGlyph("moon")
+						@shared.Glyph("moon")
 					</button>
 				} else {
 					<button type="button" data-theme-choice="dark" aria-label="切换到深色模式">
-						@siteGlyph("sun")
+						@shared.Glyph("sun")
 					</button>
 				}
 				<a href={ repositoryURL } target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-					@siteGlyph("github")
+					@shared.Glyph("github")
 				</a>
 				<button type="button" class="docs-mobile-menu" aria-label="导航菜单" aria-expanded="false" aria-controls="home-nav">
-					@siteGlyph("menu")
+					@shared.Glyph("menu")
 				</button>
 			</div>
 		</div>
@@ -82,7 +84,7 @@ templ siteDirectory() {
 		<header>
 			<h2 id="directory-title">搜索文档和组件</h2>
 			<button type="button" aria-label="关闭">
-				@siteGlyph("close")
+				@shared.Glyph("close")
 			</button>
 		</header>
 		<input autofocus type="search" aria-label="搜索关键词" placeholder="输入中文或英文名称" autocomplete="off"/>
