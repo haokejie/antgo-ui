@@ -1,5 +1,4 @@
 import {
-  calculateRange,
   calculateScrollTarget,
   createSizeGetter,
   getHeightCorrection,
@@ -34,8 +33,8 @@ type Options = {
   holder: HTMLElement;
   keys: () => readonly Key[];
   presentation: () => VirtualPresentation;
-  onChange: () => void;
-  onScroll: (info: { x: number; y: number; event?: Event }) => void;
+  onChange: (scrolling?: boolean) => void;
+  onScroll: (info: { x: number; y: number; horizontal: boolean; event?: Event }) => void;
   paintScrollbar: (axis: Axis, plan: { root: ElementPlan; thumb: ElementPlan }) => void;
   report: (error: unknown) => void;
 };
@@ -69,6 +68,7 @@ export function createVirtualScroller(options: Options): {
     target: ScrollToState | null = null,
     targetFrame: number | undefined,
     input: ReturnType<typeof mountVirtualInput> | undefined,
+    measuredHeights: [Key, number][] | undefined,
     dimensions = "";
 
   const run = (callback: () => void) => {
@@ -118,55 +118,45 @@ export function createVirtualScroller(options: Options): {
       throw Error("table: missing original virtual filler inner");
     return inner.offsetHeight;
   };
-  const metrics = (): VirtualMetrics => ({
-    scrollTop: top,
-    scrollLeft: left,
-    heights: [...heights],
-    componentWidth: root.clientWidth,
-    holderWidth: holder.offsetWidth,
-    holderHeight: holder.offsetHeight,
-    clientWidth: holder.clientWidth,
-    scrollMoving: moving,
-    fillerHeight: fillerHeight(),
-  });
-  const range = () => {
-    const presentation = options.presentation();
-    return calculateRange({
-      itemCount: options.keys().length,
-      itemKeys: options.keys(),
-      height: presentation.scrollY,
-      itemHeight: presentation.itemHeight,
+  const metrics = (): VirtualMetrics => {
+    measuredHeights ??= [...heights];
+    return {
       scrollTop: top,
-      scrollWidth: presentation.scrollX,
+      scrollLeft: left,
+      heights: measuredHeights,
+      componentWidth: root.clientWidth,
       holderWidth: holder.offsetWidth,
+      holderHeight: holder.offsetHeight,
+      clientWidth: holder.clientWidth,
+      scrollMoving: moving,
       fillerHeight: fillerHeight(),
-      heights,
-    });
+    };
   };
   const rtl = () => options.presentation().root?.attrs.dir === "rtl";
   const scrollInfo = () => ({ x: rtl() ? -left : left, y: top });
   const notify = (event?: Event) => {
     const info = scrollInfo();
-    if (!event && info.x === lastX && info.y === lastY) return;
+    const horizontal = info.x !== lastX;
+    if (!event && !horizontal && info.y === lastY) return;
     lastX = info.x;
     lastY = info.y;
-    options.onScroll({ ...info, ...(event ? { event } : {}) });
+    options.onScroll({ ...info, horizontal, ...(event ? { event } : {}) });
   };
   const flash = () => {
     for (const bar of bars.values()) bar.controller.delayHidden();
   };
   const applyTop = (next: number) => {
-    const aligned = keepInRange(next, range().maxScrollHeight),
+    const aligned = keepInRange(next, options.presentation().range.maxScrollHeight),
       changed = aligned !== top;
     top = aligned;
     if (holder.scrollTop !== top) holder.scrollTop = top;
-    if (changed) options.onChange();
+    if (changed) options.onChange(true);
   };
   const applyLeft = (next: number) => {
     const aligned = keepInHorizontalRange(next, options.presentation().scrollX, holder.offsetWidth);
     if (aligned === left) return;
     left = aligned;
-    options.onChange();
+    options.onChange(true);
   };
   const collect = () => {
     if (disposed) return;
@@ -178,13 +168,15 @@ export function createVirtualScroller(options: Options): {
         height =
           element.offsetHeight +
           (parseFloat(css.marginTop) || 0) +
-          (parseFloat(css.marginBottom) || 0),
-        previous = getMeasuredHeight(heights, key);
+          (parseFloat(css.marginBottom) || 0);
+      if (heights.get(key) === height) continue;
+      const previous = getMeasuredHeight(heights, key);
       if (previous === height) continue;
       heights.set(key, height);
       changes.set(key, previous);
     }
     if (!changes.size) return;
+    measuredHeights = undefined;
     const correction = getHeightCorrection({
       start: before.range.start,
       itemCount: options.keys().length,
@@ -373,7 +365,7 @@ export function createVirtualScroller(options: Options): {
           enabled: () => options.presentation().range.useVirtual,
           inVirtual: () => !!options.presentation().range.inVirtual,
           top: () => top,
-          max: () => range().maxScrollHeight,
+          max: () => options.presentation().range.maxScrollHeight,
           left: () => left,
           scrollWidth: () => options.presentation().scrollX,
           rtl,
@@ -421,6 +413,7 @@ export function createVirtualScroller(options: Options): {
       cancelFrame(targetFrame);
       targetFrame = undefined;
       heights.clear();
+      measuredHeights = undefined;
       for (const [key, height] of saved.heights || []) heights.set(key, height);
       top = saved.scrollTop ?? 0;
       left = saved.scrollLeft ?? 0;

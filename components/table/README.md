@@ -114,6 +114,8 @@ Scroll: &table.ScrollConfig{X: 1200},
 
 `Ref.ScrollTo(top)` 保留像素简写；`ScrollToRow(ScrollToOptions{Key: "a", Align: ScrollStart, Offset: option.Some(-12.0)})` 可按当前行键定位，或使用零起始 Index。Top 显式提供时优先；Align 支持 ScrollNearest/Start/Center/End，Offset 保留正负值与显式零。`OnScroll` 提供真实正文滚动事件。`NativeElementID()` 指向实际 Table 根；`GetNativeElement()` 返回 typed Query，通过 `table.Capture(query, state.Ref[table.NativeElementDescriptor])` 将 `{id,root,component}` 写入明确模型，DOM 对象仍留在浏览器。排序、Renderer 和 Region 继续恢复同一个 Table 的选择、滚动与 Go 内容模型；物理子节点身份仍沿已有内容边界。
 
+固定列按表格容器的实际宽度调整。表格需要横向滚动，且两侧固定列之间的剩余空间放不下最窄的一列时，表头、表体和汇总行会暂时解除列固定，让所有列都能横向滚动查看。容器变宽后自动恢复原有固定设置。
+
 `Virtual:true` 使用原 VirtualTable 的 BodyGrid/BodyLine/VirtualCell 和共享虚拟列表，正文为 div/flex 布局，表头与固定汇总仍使用原 Table。它不会生成全部 tbody 行再裁剪。推荐给 `Scroll.X` 和 `Scroll.Y` 提供数值尺寸；行高由实际 token、size、已挂载行与展开内容测量取得。静态 DataIndex 直接随窗口切换，选择、固定列和 Ref 定位仍属于同一个 Table 状态。
 
 带 Go `OnCell`、`OnRow`、RowClassName 回调、Render 或展开内容的虚拟表格使用显式 `NewRenderer`，服务器按实际窗口及合并补行准备内容，不预先渲染所有记录的 Go 组件。RowSpan 跨窗口时由原 extraRender 扫描补出合并单元格；VirtualCell 沿原规则隐藏普通占位单元格，并按列宽与跨度设置 flex 布局。不要依赖虚拟正文中的 td/th 标签或用普通 tbody 选择器定位行。

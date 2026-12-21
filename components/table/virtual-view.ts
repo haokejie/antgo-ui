@@ -1,13 +1,12 @@
 import { quote } from "../../internal/browser/shared/semantic-styles";
 import { sha256 } from "../../internal/browser/shared/sha256";
 import { virtualStyle } from "./logic";
-import {
-  type ElementPlan,
-  type Key,
-  type VirtualCellPlan,
-  type VirtualPresentation,
-  type VirtualRowPlan,
-  virtualScrollbarPresentation,
+import type {
+  ElementPlan,
+  Key,
+  VirtualCellPlan,
+  VirtualPresentation,
+  VirtualRowPlan,
 } from "./native_gen.mjs";
 import { paintNativeAttributes } from "./presentation-view";
 
@@ -15,6 +14,8 @@ type Axis = "vertical" | "horizontal";
 type BarPlan = { root: ElementPlan; thumb: ElementPlan };
 export type VirtualViewHooks = {
   prefix: string;
+  scalar: boolean;
+  reuse: boolean;
   // Undefined is a pending source; a resolved empty value uses an empty Text/Fragment.
   content: (row: VirtualRowPlan, cell: VirtualCellPlan) => Node | undefined;
   expanded: (row: VirtualRowPlan) => Node | undefined;
@@ -24,7 +25,7 @@ export type VirtualViewHooks = {
   contentKey?: (row: VirtualRowPlan, cell?: VirtualCellPlan) => string;
   refreshContent?: boolean;
   place?: (body: HTMLElement) => void;
-  styles?: (css: string) => void;
+  styles: (css: string, offset: string) => void;
 };
 
 const hashKey = (key: Key) =>
@@ -70,14 +71,16 @@ function barCSS(owner: string, axis: Axis, plan: BarPlan) {
 }
 
 // The caller can install geometry before mounting newly prepared child components.
-export function virtualGeometryCSS(owner: string, plan: VirtualPresentation): string {
+function virtualGeometryCSS(owner: string, plan: VirtualPresentation, scalar: boolean): string {
   const rules: string[] = [];
-  for (const part of ["root", "holder", "filler", "inner"] as const) {
+  for (const part of ["root", "holder", "filler"] as const) {
     const node = plan[part];
     if (node) rules.push(cssRule(owner, part, virtualStyle(node.style)));
   }
-  for (const row of [...plan.rows, ...plan.extraRows]) {
-    const part = rowPart(row);
+  // Scalar rows have neither per-record styles nor merged cells.
+  // One rule per column stays valid as different records enter the window.
+  for (const row of scalar ? plan.rows.slice(0, 1) : [...plan.rows, ...plan.extraRows]) {
+    const part = scalar ? "row" : rowPart(row);
     rules.push(cssRule(owner, part, virtualStyle(row.row.style)));
     if (row.wrapper) rules.push(cssRule(owner, `${part}-wrapper`, virtualStyle(row.wrapper.style)));
     for (const cell of row.cells) {
@@ -93,10 +96,6 @@ export function virtualGeometryCSS(owner: string, plan: VirtualPresentation): st
       rules.push(cssRule(owner, expandedPart(part, row), virtualStyle(row.expanded.row.style)));
       rules.push(cssRule(owner, `${part}-expanded-cell`, virtualStyle(row.expanded.cell.style)));
     }
-  }
-  for (const axis of ["vertical", "horizontal"] as const) {
-    const props = plan.scrollbars[axis];
-    if (props) rules.push(barCSS(owner, axis, virtualScrollbarPresentation(props)));
   }
   return rules.join("");
 }
@@ -123,11 +122,11 @@ export function paintVirtual(
   root: HTMLElement,
   plan: VirtualPresentation,
   hooks: VirtualViewHooks,
-): { rows: { key: Key; element: HTMLElement }[]; css: string } {
+): { rows: { key: Key; element: HTMLElement }[] } {
   if (plan.bodyKind !== "virtual" || !plan.root || !plan.holder || !plan.filler || !plan.inner)
     throw Error("table: virtual View requires a complete Grid plan");
-  const css = virtualGeometryCSS(root.id, plan);
-  hooks.styles?.(css);
+  const css = virtualGeometryCSS(root.id, plan, hooks.scalar);
+  hooks.styles(css, cssRule(root.id, "inner", virtualStyle(plan.inner.style)));
   const mounts = new Set<HTMLElement>();
   const retire = (node: Node) => {
     const parent = node.parentNode;
@@ -152,20 +151,20 @@ export function paintVirtual(
       if (!container) throw Error("table: missing virtual body container");
       container.insertBefore(body, direct(container, "[data-antgo-table-summary-holder]") ?? null);
     }
-  } else element(root, body, plan.root, "root");
+  } else if (!hooks.reuse) element(root, body, plan.root, "root");
   const shell = (parent: HTMLElement, part: "holder" | "filler" | "inner", value: ElementPlan) => {
     let node = direct(parent, `[data-antgo-table-virtual-${part}]`);
     if (!node) {
       node = create(root, value, part);
       node.setAttribute(`data-antgo-table-virtual-${part}`, "");
       parent.prepend(node);
-    } else element(root, node, value, part);
+    } else if (!hooks.reuse) element(root, node, value, part);
     return node;
   };
   const holder = shell(body, "holder", plan.holder),
     filler = shell(holder, "filler", plan.filler),
     inner = shell(filler, "inner", plan.inner);
-  inner.dataset.antgoTableBody = "";
+  if (!inner.hasAttribute("data-antgo-table-body")) inner.dataset.antgoTableBody = "";
   const previous = new Map<string, { outer: HTMLElement; row: HTMLElement }>();
   for (const outer of [...inner.children]) {
     if (!(outer instanceof HTMLElement)) throw Error("table: invalid virtual row node");
@@ -221,8 +220,15 @@ export function paintVirtual(
   const result: { key: Key; element: HTMLElement }[] = [],
     ordered: HTMLElement[] = [];
   for (const row of [...plan.rows, ...plan.extraRows]) {
-    const part = rowPart(row),
-      old = previous.get(identity(row));
+    const part = hooks.scalar ? "row" : rowPart(row),
+      key = identity(row),
+      old = previous.get(key);
+    if (hooks.reuse && old) previous.delete(key);
+    if (hooks.reuse && old && old.row.dataset.antgoTableVirtualIndex === String(row.index)) {
+      ordered.push(old.outer);
+      result.push({ key: row.key, element: old.outer });
+      continue;
+    }
     let node = old?.row;
     const created = !node;
     if (!node) node = create(root, row.row, part);
@@ -337,16 +343,16 @@ export function paintVirtual(
     ordered.push(outer);
     if (!row.extra) result.push({ key: row.key, element: outer });
   }
+  // Remove departing scalar rows first so retained rows never leave the DOM.
+  if (hooks.reuse) for (const { outer } of previous.values()) retire(outer);
   order(inner, ordered);
   for (const axis of ["vertical", "horizontal"] as const) {
-    const props = plan.scrollbars[axis];
-    if (props) paintVirtualScrollbar(root, axis, virtualScrollbarPresentation(props));
-    else {
+    if (!plan.scrollbars[axis]) {
       const bar = direct(body, `[data-antgo-table-virtual-scrollbar="${axis}"]`);
       if (bar) retire(bar);
     }
   }
   for (const node of mounts)
     if (![...mounts].some((other) => other !== node && other.contains(node))) hooks.mount(node);
-  return { rows: result, css };
+  return { rows: result };
 }

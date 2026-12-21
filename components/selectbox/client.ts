@@ -805,6 +805,9 @@ const mountSelect: Mount = (root, context) =>
     let selectedMemo: SelectionMemo | undefined;
     let ariaMemo: SelectionMemo | undefined;
     let flattened: FlatOption[] = [];
+    let keySource: FlatOption[] | undefined,
+      windowKeys: unknown[] = [];
+    let paintedTop: number | undefined;
     let displayOptions: FlatOption[] = [];
     let active = -1;
     let currentNativeEvent: Event | undefined;
@@ -1040,7 +1043,19 @@ const mountSelect: Mount = (root, context) =>
     let accessibleInfo: ReturnType<typeof optionAccessibility>;
     const accessibleGroups = new WeakMap<FlatOption, HTMLDivElement>();
     let emptyOption: HTMLDivElement | undefined;
-    const optionResize = new ResizeObserver(() => schedule());
+    // A custom suffix, parent or search expression does not make a plain
+    // option window stateful. Keep the transaction for actual owned content.
+    const ownedWindow = () =>
+      !!(c.preparedContent || (labels.length && contentID(slotValue(c.presentation.selected))));
+    const optionResize = new ResizeObserver(() => {
+      // Observation starts with a notification for every newly visible row.
+      // Its height was already read by paintOptions.
+      if (inVirtual && !c.renderer) {
+        collectHeight();
+        if (!changedHeights.size) return;
+      }
+      schedule();
+    });
     owner.cleanup(() => optionResize.disconnect());
     const targetResize = createTargetResize(root, owner.signal, () => {
       syncPopupSize();
@@ -1360,7 +1375,7 @@ const mountSelect: Mount = (root, context) =>
         currentNativeEvent = previous;
       }
     };
-    const commitUpdate = (action: () => void, propagate = false) => {
+    const commitUpdate = (action: () => void, propagate = false, render = refresh) => {
       if (rollingBack || owner.signal.aborted) return;
       if ((!atomicContent() && !baseOnly) || updating || transacting || painting) {
         updating++;
@@ -1422,6 +1437,7 @@ const mountSelect: Mount = (root, context) =>
         scrollState,
         scrollHeight,
         scrollOffset,
+        paintedTop,
         inVirtual,
         useVirtual,
         maxScrollHeight,
@@ -1500,7 +1516,7 @@ const mountSelect: Mount = (root, context) =>
         action();
         batch.commit();
         updating--;
-        refresh();
+        render();
       } catch (error) {
         const errors: unknown[] = [error];
         const attempt = (work: () => void) => {
@@ -1585,6 +1601,7 @@ const mountSelect: Mount = (root, context) =>
           scrollState,
           scrollHeight,
           scrollOffset,
+          paintedTop,
           inVirtual,
           useVirtual,
           maxScrollHeight,
@@ -2714,8 +2731,10 @@ const mountSelect: Mount = (root, context) =>
     const flashScrollbar = () => {
       if (c.showScrollBar !== undefined) return;
       if (scrollbarTimer !== undefined) clearTimeout(scrollbarTimer);
-      scrollbarVisible = true;
-      paintScrollbar();
+      if (!scrollbarVisible) {
+        scrollbarVisible = true;
+        paintScrollbar();
+      }
       scrollbarUntil = performance.now() + 3000;
       scrollbarTimer = setTimeout(() => {
         scrollbarVisible = false;
@@ -2857,7 +2876,7 @@ const mountSelect: Mount = (root, context) =>
           attribute(node, "aria-selected", String(ariaSelected(value)));
         }
     };
-    const paintOptions = (restoreStatic = false) => {
+    const paintOptions = (restoreStatic = false, scrolling = false) => {
       if (baseOnly) return;
       remote.begin("window");
       const parent = menuParent();
@@ -2908,6 +2927,10 @@ const mountSelect: Mount = (root, context) =>
       if (list.parentNode !== parent) parent.insertBefore(list, menuAnchor);
       prepared.flush();
       collectHeight();
+      if (keySource !== flattened) {
+        keySource = flattened;
+        windowKeys = flattened.map((row) => row.key);
+      }
       let range = calculateRange({
         itemCount: flattened.length,
         scrollTop: holder.scrollTop,
@@ -2915,13 +2938,13 @@ const mountSelect: Mount = (root, context) =>
         itemHeight: c.listItemHeight,
         virtual,
         heights,
-        itemKeys: flattened.map((row) => row.key),
+        itemKeys: windowKeys,
         fillerHeight: items.offsetHeight,
       });
       const correction = getHeightCorrection({
         start: range.start,
         itemCount: flattened.length,
-        itemKeys: flattened.map((row) => row.key),
+        itemKeys: windowKeys,
         itemHeight: c.listItemHeight,
         heights,
         changes: changedHeights,
@@ -2939,10 +2962,11 @@ const mountSelect: Mount = (root, context) =>
           itemHeight: c.listItemHeight,
           virtual,
           heights,
-          itemKeys: flattened.map((row) => row.key),
+          itemKeys: windowKeys,
           fillerHeight: items.offsetHeight,
         });
       }
+      paintedTop = holder.scrollTop;
       inVirtual = !!range.inVirtual;
       useVirtual = range.useVirtual;
       maxScrollHeight = range.maxScrollHeight;
@@ -2967,7 +2991,8 @@ const mountSelect: Mount = (root, context) =>
         const existing = previousIndex < 0 ? undefined : bucket?.splice(previousIndex, 1)[0];
         const reusable = existing !== undefined;
         const node = existing?.node ?? document.createElement("div");
-        paintOptionRow(node, row, index, reusable, labelsToFill);
+        if (!scrolling || existing?.row !== row)
+          paintOptionRow(node, row, index, reusable, labelsToFill);
         rendered.push(node);
         nextInstances.set(node, row);
       }
@@ -2989,7 +3014,7 @@ const mountSelect: Mount = (root, context) =>
         : "max-height:none;overflow-y:visible;overflow-anchor:auto";
       virtualCSS = `${popupSelector} [data-antgo-select-accessible]{height:0;width:0;overflow:hidden}${popupSelector} [data-antgo-select-list]{position:relative}${popupSelector} [data-antgo-select-window]{${holderCSS};${dragging ? "pointer-events:none;" : ""}}${popupSelector} [data-antgo-select-spacer]{${inVirtual ? `height:${scrollHeight}px;position:relative;overflow:hidden` : ""}}${popupSelector} [data-antgo-select-items]{display:flex;flex-direction:column;${inVirtual ? `transform:translateY(${range.offset ?? 0}px);position:absolute;top:0;left:0;right:0` : ""}}`;
       flushStyle();
-      if (accessible) {
+      if (accessible && !scrolling) {
         if (flattened !== accessibleSource) {
           accessibleInfo = optionAccessibility(flattened);
           accessibleSource = flattened;
@@ -3064,20 +3089,22 @@ const mountSelect: Mount = (root, context) =>
           if (!retained.has(index)) accessibleRows.delete(index);
       }
       collectHeight();
-      if (changedHeights.size) schedule();
+      if (changedHeights.size) {
+        const resized = [...changedHeights].some(
+          ([key, previous]) => (previous ?? c.listItemHeight) !== heights[key as PropertyKey],
+        );
+        if (resized || !inVirtual) schedule();
+        else changedHeights.clear();
+      }
       if (scrollState) {
         const result = calculateScrollTarget({
           state: scrollState,
-          itemKeys: flattened.map((row) => row.key),
+          itemKeys: windowKeys,
           heights,
           itemHeight: c.listItemHeight,
           height: holder.clientHeight,
           scrollTop: holder.scrollTop,
-          getSize: createSizeGetter(
-            flattened.map((row) => row.key),
-            heights,
-            c.listItemHeight,
-          ),
+          getSize: createSizeGetter(windowKeys, heights, c.listItemHeight),
         });
         if (result.targetTop !== null) syncScrollTop(result.targetTop);
         scrollState = result.nextState ?? null;
@@ -3100,6 +3127,19 @@ const mountSelect: Mount = (root, context) =>
           }
         }
       });
+    };
+    const paintScrolledWindow = () => {
+      if (!holder || !inVirtual || !popupDisplayed() || owner.signal.aborted) return;
+      if (paintedTop === holder.scrollTop) return;
+      // The gesture scheduler has already coalesced wheel/touch deltas.
+      // Do not wait for a second frame or realign a fixed-size popup.
+      const render = () => {
+        paintOptions(false, true);
+        prepared.flush();
+      };
+      if (c.renderer) update(() => {});
+      else if (ownedWindow()) commitUpdate(() => {}, false, render);
+      else render();
     };
     const ensurePopup = () => {
       const initialMount = !selectedMemo;
@@ -3244,7 +3284,8 @@ const mountSelect: Mount = (root, context) =>
               scrollWidth: holder.scrollWidth,
             });
           flashScrollbar();
-          schedule();
+          if (inVirtual) paintScrolledWindow();
+          else schedule();
         },
         { signal: owner.signal },
       );
@@ -3262,7 +3303,7 @@ const mountSelect: Mount = (root, context) =>
         },
         vertical: (top) => {
           syncScrollTop(top);
-          schedule();
+          paintScrolledWindow();
         },
       });
       const thumbTop = () => {
@@ -3286,7 +3327,7 @@ const mountSelect: Mount = (root, context) =>
               ),
         );
         flashScrollbar();
-        schedule();
+        paintScrolledWindow();
       };
       scrollbar.addEventListener(
         "mousedown",
@@ -4060,7 +4101,28 @@ const mountSelect: Mount = (root, context) =>
       },
       { signal: owner.signal },
     );
-    document.addEventListener("scroll", schedule, { signal: owner.signal, capture: true });
+    // A scroll inside the popup moves its options, not the trigger or the
+    // portal. Only scrolling their ancestors can change the alignment.
+    const alignOnScroll = latestFrame(
+      () => {
+        if (popupDisplayed()) align();
+      },
+      owner.signal,
+      "effect",
+    );
+    document.addEventListener(
+      "scroll",
+      (event) => {
+        if (!popup || !popupDisplayed()) return;
+        const scroller = event.target;
+        if (
+          scroller === document ||
+          (scroller instanceof Element && (scroller.contains(root) || scroller.contains(popup)))
+        )
+          alignOnScroll.schedule(undefined);
+      },
+      { signal: owner.signal, capture: true },
+    );
     globalThis.addEventListener("resize", schedule, { signal: owner.signal });
 
     owner.cleanup(

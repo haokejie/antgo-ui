@@ -1177,3 +1177,98 @@ test("floating measurement resets only the intended family on a mixed page", asy
   expect(result.tooltip).toEqual({ ...reset, overflow: "hidden" });
   expect(result.unrelated).toEqual({ left: "auto", right: "auto", overflow: "visible" });
 });
+
+for (const [slug, query, holder, row, trigger] of [
+  [
+    "select",
+    "example=select-demo-big-data",
+    "[data-antgo-select-window]",
+    ".ant-select-item",
+    ".demo-stage .ant-select",
+  ],
+  [
+    "tree-select",
+    "audit=treeselect&profile=virtual-load",
+    ".ant-select-tree-list-holder",
+    "[data-antgo-tree-node]",
+    "#ts-virtual",
+  ],
+  [
+    "tree",
+    "example=tree-demo-virtual-scroll",
+    "[data-antgo-tree-holder]",
+    "[data-antgo-tree-node]",
+    "",
+  ],
+  ["listy", "example=listy-demo-virtual", ".ant-listy-holder", "[data-antgo-listy-row]", ""],
+] as const) {
+  test(`Virtual scroll in ${slug} fills each frame without rewriting retained content`, async ({
+    page,
+  }) => {
+    const healthy = await openComponent(page, `/components/${slug}?${query}`);
+    if (trigger) await page.locator(trigger).first().click();
+    const view = page.locator(`${holder}:visible`).first();
+    await expect(view).toBeVisible();
+    await view.scrollIntoViewIfNeeded();
+    if (trigger)
+      await expect(page.locator(".ant-select-dropdown:visible")).not.toHaveClass(
+        /-(appear|enter)-active/,
+      );
+    if (slug === "select") {
+      await view.locator(row).first().click();
+      await expect(view.locator(".ant-select-item-option-selected")).toHaveCount(1);
+    }
+    const report = await view.evaluate(async (node, row) => {
+      const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      await frame();
+      await frame();
+      const items = () => [...node.querySelectorAll<HTMLElement>(row)];
+      const retained = items()[4];
+      if (!retained) throw Error("missing virtual rows");
+      let writes = 0,
+        gaps = 0;
+      const observer = new MutationObserver((ms) => {
+        writes += ms.length;
+      });
+      observer.observe(retained, { attributes: true, childList: true, subtree: true });
+      let overlap = false;
+      for (const deltaY of [64, 330, 170, -90, -220, 210]) {
+        node.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY }));
+        await frame();
+        const visible = items();
+        if (deltaY === 64) overlap = visible.includes(retained);
+        const box = node.getBoundingClientRect(),
+          first = visible[0],
+          last = visible.at(-1);
+        if (
+          !first ||
+          !last ||
+          first.getBoundingClientRect().top > box.top + 1 ||
+          last.getBoundingClientRect().bottom < box.bottom - 1
+        )
+          gaps++;
+      }
+      await frame();
+      observer.disconnect();
+      return { gaps, overlap, writes, top: node.scrollTop, count: items().length };
+    }, row);
+    expect(report).toMatchObject({ gaps: 0, overlap: true, writes: 0, top: 464 });
+    expect(report.count).toBeLessThan(20);
+    if (slug === "select") {
+      await view.evaluate((node) => {
+        node.scrollTop = 0;
+      });
+      await expect(view.locator(row).first()).toHaveClass(/ant-select-item-option-selected/);
+      await expect(view.locator(".ant-select-item-option-selected svg")).toHaveCount(1);
+    }
+    if (slug === "tree-select") {
+      const entry = view.locator(".ant-select-tree-title").nth(2);
+      const title = await entry.textContent();
+      if (!title) throw Error("missing scrolled tree label");
+      await entry.click();
+      await expect(page.locator(".ant-select-dropdown:visible")).toHaveCount(0);
+      await expect(page.locator("#ts-virtual-root")).toContainText(title);
+    }
+    await healthy();
+  });
+}

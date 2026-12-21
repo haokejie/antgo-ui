@@ -35,6 +35,33 @@ function cols(root: HTMLElement, part: "header" | "body" | "summary", plans: Col
   });
   order(group, nodes);
 }
+// Use measured columns so the same rule works in a phone viewport, a narrow
+// panel and a resized desktop table. Leave room for at least one column.
+export function fitFixedColumns(root: HTMLElement, plan: Plan, available: number) {
+  const release = () => {
+    if (!available || !plan.leafColumns.some((column) => column.fixed)) return false;
+    const owner = `[data-antgo-table-geometry-owner="${quote(root.id)}"]`;
+    const header = root.querySelectorAll<HTMLElement>(`[data-antgo-table-header-col]${owner}`);
+    const columns = header.length
+      ? header
+      : root.querySelectorAll<HTMLElement>(`[data-antgo-table-body-col]${owner}`);
+    let pinned = 0,
+      total = 0,
+      smallest = Infinity;
+    for (const col of columns) {
+      const index = Number(col.dataset.antgoTableHeaderCol ?? col.dataset.antgoTableBodyCol);
+      const column = plan.leafColumns[index],
+        width = col.offsetWidth;
+      if (!column || !width) continue;
+      if (column.fixed) pinned += width;
+      total += width;
+      smallest = Math.min(smallest, width);
+    }
+    return total > available && pinned > 0 && available - pinned < smallest;
+  };
+  root.toggleAttribute("data-antgo-table-unpinned", release());
+}
+
 export function paintNativeLayout(
   root: HTMLElement,
   c: TableConfig,
@@ -82,6 +109,12 @@ export function paintNativeLayout(
   const write = (selector: string, style: string) => {
     if (style) rules.push(`${scope} ${selector}{${style}}`);
   };
+  if (l.fixColumn) {
+    const cell = `${scope}[data-antgo-table-unpinned] .${CSS.escape(prefix)}-cell-fix${owner}`;
+    rules.push(
+      `${cell}{position:relative;inset-inline:auto;z-index:auto;}${cell}::after{display:none;}`,
+    );
+  }
   const scroll = layoutStyle({ ...l.scrollXStyle, ...l.scrollYStyle });
   write(`[data-antgo-table-scroll-body]${owner}`, scroll);
   write(`[data-antgo-table-content]${owner}`, scroll);

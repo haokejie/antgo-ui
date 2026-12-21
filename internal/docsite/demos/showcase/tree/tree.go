@@ -248,9 +248,6 @@ func VirtualScroll() templ.Component {
 		DefaultExpandAll: true,
 		Height:           option.Some(233.0),
 		Virtual:          option.Some(true),
-		TitleRender: func(n tree.Node) content.Node {
-			return content.View(element.New("span", element.Props{Attrs: templ.Attributes{"title": n.Key.(string)}}, antgo.Text(n.Title.TextValue())))
-		},
 	})
 }
 

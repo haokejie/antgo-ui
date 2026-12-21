@@ -40,7 +40,7 @@ import { cellChildren, retainedText, shouldUpdateCell } from "./cell-update";
 import { registerTable } from "./control";
 import { read } from "./descriptor";
 import { createFilters } from "./filter";
-import { paintNativeLayout } from "./layout-view";
+import { fitFixedColumns, paintNativeLayout } from "./layout-view";
 import {
   cellText,
   layoutStyle,
@@ -258,11 +258,24 @@ export const mount: Mount = (root, context) =>
         ? preparedVirtualMetrics(c)
         : undefined,
       virtualCSS = "",
-      virtualFrame = 0;
+      virtualOffset = "",
+      virtualFrame = 0,
+      virtualQueued = false;
     const virtualControllers = new Map<HTMLElement, ReturnType<typeof createVirtualScroller>>();
     const virtualBars = new Map<"vertical" | "horizontal", string>();
     const geometry = ownMutableStyle(root, "table-layout", "/* Table measured layout */");
     owner.cleanup(geometry.dispose);
+    // Scrolling changes the window transform and thumbs, not the columns.
+    // Keep their short rules separate from the full table layout sheet.
+    const viewportStyle = c.virtual
+      ? ownMutableStyle(root, "table-viewport", "/* Table window */")
+      : undefined;
+    owner.cleanup(() => viewportStyle?.dispose());
+    function writeViewport() {
+      viewportStyle?.write(
+        virtualOffset + [...virtualBars.values()].join("") || "/* Table window */",
+      );
+    }
     const filters = createFilters({
       root,
       config: c,
@@ -304,7 +317,8 @@ export const mount: Mount = (root, context) =>
       virtualScrollX: () => (virtualScroller ? viewportVirtual()?.scrollX : undefined),
     });
     owner.cleanup(scrollController.dispose);
-    function paintGeometry(p = current()) {
+    let headerGeometry: string | undefined;
+    function paintGeometry(p = current(), scrolling = false) {
       if (
         responsive &&
         canonical(p.leafColumns.map((col) => col.key)) !==
@@ -312,8 +326,15 @@ export const mount: Mount = (root, context) =>
       )
         return;
       const spec = sp(),
-        native = layout(p, spec, metrics),
-        summary = c.summary && summaryLayout(p, spec, c.summary, metrics),
+        native = layout(p, spec, metrics);
+      // Between fixed-column boundaries the native header and its shadows
+      // are unchanged. Moving the scroll surface has already aligned it.
+      if (virtualScroller && scalarGrid && !c.summary) {
+        const next = canonical([native.classes, native.headerFixed]);
+        if (scrolling && next === headerGeometry) return;
+        headerGeometry = next;
+      }
+      const summary = c.summary && summaryLayout(p, spec, c.summary, metrics),
         presentation = presented();
       layoutCSS =
         paintNativeLayout(root, c, prefix, p, native, summary) + presentedCSS(root, presentation);
@@ -334,7 +355,7 @@ export const mount: Mount = (root, context) =>
       writeGeometry();
     }
     function writeGeometry() {
-      const css = layoutCSS + virtualCSS + [...virtualBars.values()].join("");
+      const css = layoutCSS + virtualCSS;
       if (css !== lastGeometry) {
         lastGeometry = css;
         geometry.write(css || "/* Table measured layout */");
@@ -432,6 +453,7 @@ export const mount: Mount = (root, context) =>
           scrollWidth: virtual.scrollX,
         };
         paintGeometry();
+        fitFixedColumns(root, current(), metrics.clientWidth ?? 0);
         virtualScroller.sync();
         return;
       }
@@ -457,6 +479,7 @@ export const mount: Mount = (root, context) =>
         metrics = next;
         paintGeometry(p);
       }
+      fitFixedColumns(root, p, target.clientWidth);
       stickyController?.sync();
       stickyController?.checkScrollBarVisible();
     }
@@ -478,13 +501,16 @@ export const mount: Mount = (root, context) =>
       });
       const measured = target ?? scrollBody();
       if (!measured) throw Error("table: missing real scroll body");
+      const scrollLeft = left ?? measured.scrollLeft;
+      // Header scroll events also fire when the body synchronized it.
+      if (virtualScroller && metrics.scrollLeft === scrollLeft) return;
       metrics = {
         ...metrics,
-        scrollLeft: left ?? measured.scrollLeft,
+        scrollLeft,
         scrollWidth: measured.scrollWidth,
         clientWidth: measured.clientWidth,
       };
-      paintGeometry();
+      paintGeometry(current(), true);
     }
     const scrollSurfaces = new WeakSet<HTMLElement>();
     function wireScrollSurface(target: HTMLElement) {
@@ -856,7 +882,8 @@ export const mount: Mount = (root, context) =>
     // Plain data rows contain no Go slots or child controllers. Running an
     // owned mount per row would checkpoint the whole page for each new record.
     const scalarRows = !hasRowContent && !c.selection && !c.expandable;
-    const scalarGrid = c.virtual && scalarRows;
+    // Tree rows can have per-row indentation even without explicit Expandable props.
+    const scalarGrid = c.virtual && scalarRows && !c.rows.some((row) => row.children !== undefined);
     const virtualKeys = new WeakMap<Plan, Key[]>();
     function rowKeys() {
       const rows = current();
@@ -879,6 +906,7 @@ export const mount: Mount = (root, context) =>
           state: typeof state;
           width: number | undefined;
           metrics: string;
+          heights: VirtualMetrics["heights"];
           plan: VirtualPresentation;
           project: ReturnType<typeof prepareVirtualPresentation>;
         }
@@ -888,10 +916,10 @@ export const mount: Mount = (root, context) =>
       const spec = sp(),
         measured = virtualMetrics(),
         width = measured.componentWidth,
-        key = canonical(measured);
+        key = canonical({ ...measured, heights: undefined });
       const cached =
         cachedVirtual?.spec === spec && cachedVirtual.state === state ? cachedVirtual : undefined;
-      if (cached?.metrics === key) return cached.plan;
+      if (cached?.metrics === key && cached.heights === measured.heights) return cached.plan;
       // Selection, expansion and Go callbacks can change a row independently
       // of the viewport. Reuse the source only for a fixed scalar grid.
       let project = scalarGrid && cached && cached.width === width ? cached.project : undefined;
@@ -900,7 +928,15 @@ export const mount: Mount = (root, context) =>
         project = prepareVirtualPresentation(state, source, width);
       }
       const result = project(measured, cellSemantics(semantics(c)));
-      cachedVirtual = { spec, state, width, metrics: key, plan: result, project };
+      cachedVirtual = {
+        spec,
+        state,
+        width,
+        metrics: key,
+        heights: measured.heights,
+        plan: result,
+        project,
+      };
       return result;
     }
     function windowFrame(value: { start: number; end: number; rows: Key[] }) {
@@ -1464,14 +1500,30 @@ export const mount: Mount = (root, context) =>
       grid.replaceWith(outer);
       retire(grid);
       virtualScroller = undefined;
+      paintedVirtual = undefined;
+      headerGeometry = undefined;
       virtualCSS = "";
       virtualBars.clear();
+      virtualOffset = "";
+      writeViewport();
       body = rows;
       wireScrollSurface(outer);
     }
-    function paintVirtualRows(p: VirtualPresentation) {
+    let paintedVirtual: typeof cachedVirtual;
+    function paintVirtualRows(p: VirtualPresentation, viewportOnly = false) {
+      const projection = cachedVirtual;
+      const reuse = !!(
+        viewportOnly &&
+        paintedVirtual &&
+        projection?.project === paintedVirtual.project &&
+        paintedVirtual.plan.rows[0]?.cells.every(
+          (cell, index) => cell.className === p.rows[0]?.cells[index]?.className,
+        )
+      );
       const rendered = paintVirtual(root, p, {
         prefix,
+        scalar: scalarGrid,
+        reuse,
         content: virtualContent,
         expanded: (row) => {
           const entry = c.expanded?.find((entry) => canonical(entry.row) === canonical(row.key));
@@ -1500,13 +1552,18 @@ export const mount: Mount = (root, context) =>
           context.mountOwned(node);
         },
         place: placeVirtual,
-        styles: (css) => {
+        styles: (css, offset) => {
           virtualCSS = css;
+          virtualOffset = offset;
+          for (const axis of virtualBars.keys()) if (!p.scrollbars[axis]) virtualBars.delete(axis);
+          // Read viewport dimensions before replacing rows. A single layout
+          // can then resolve the changed rows, offset and scrollbar together.
+          if (reuse && virtualScroller) virtualScroller.sync();
+          else writeViewport();
           if (scalarGrid && layoutCSS) writeGeometry();
           else paintGeometry();
         },
       });
-      virtualCSS = rendered.css;
       const grid = ownedNode("[data-antgo-table-virtual-root]"),
         holder = ownedNode("[data-antgo-table-virtual-holder]");
       if (!grid || !holder) throw Error("table: missing physical Grid scroll owner");
@@ -1522,22 +1579,30 @@ export const mount: Mount = (root, context) =>
             if (plan?.bodyKind !== "virtual") throw Error("table: stale virtual scroll owner");
             return plan;
           },
-          onChange: () => {
-            if (!restoring && grid.isConnected && !virtualFrame)
-              virtualFrame = requestAnimationFrame(() => {
-                virtualFrame = 0;
-                if (!disposed && grid.isConnected) run(() => {}, scalarGrid);
-              });
+          onChange: (scrolling) => {
+            if (restoring || !grid.isConnected || virtualQueued) return;
+            // Wheel and drag inputs already run on a frame. Fill the new window
+            // before the browser paints the changed scrollTop.
+            const flush = () => {
+              virtualQueued = false;
+              virtualFrame = 0;
+              if (!disposed && grid.isConnected) run(() => {}, scalarGrid);
+            };
+            if (scrolling && scalarGrid) {
+              if (virtualFrame) cancelAnimationFrame(virtualFrame);
+              virtualQueued = true;
+              queueMicrotask(flush);
+            } else if (!virtualFrame) virtualFrame = requestAnimationFrame(flush);
           },
-          onScroll: ({ x, event }) => {
+          onScroll: ({ x, horizontal, event }) => {
             if (!grid.isConnected) return;
-            scroll(grid, x);
+            if (horizontal) scroll(grid, x);
             if (event && c.onScroll)
               publishBusiness("table.scroll", c.onScroll, domSnapshot(holder, event));
           },
           paintScrollbar: (axis, value) => {
             virtualBars.set(axis, paintVirtualScrollbar(root, axis, value));
-            writeGeometry();
+            writeViewport();
           },
           report: context.report,
         });
@@ -1549,8 +1614,10 @@ export const mount: Mount = (root, context) =>
         pendingVirtual = undefined;
         scroller.restore(pending);
       }
+      paintedVirtual = projection;
       scroller.observeRows(rendered.rows);
-      scroller.sync();
+      if (!reuse) scroller.sync();
+      writeViewport();
       for (const [old, controller] of virtualControllers)
         if (old !== grid && !old.isConnected)
           context.events.afterCommit(() => {
@@ -1936,7 +2003,7 @@ export const mount: Mount = (root, context) =>
         work();
         return;
       }
-      const undo = checkpoint(true),
+      const undo = checkpoint(!viewportOnly, !viewportOnly),
         batch = context.models.batch(),
         publication = context.events.publication();
       busy = true;
@@ -1944,7 +2011,7 @@ export const mount: Mount = (root, context) =>
         work();
         // Scroll offsets do not change columns, sort, pagination or row data.
         const viewport = viewportOnly && viewportVirtual();
-        if (viewport && viewport.bodyKind === "virtual") paintVirtualRows(viewport);
+        if (viewport && viewport.bodyKind === "virtual") paintVirtualRows(viewport, true);
         else paint();
         batch.commit();
       } catch (error) {

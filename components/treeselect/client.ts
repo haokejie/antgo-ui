@@ -427,7 +427,11 @@ export const mount: Mount = (root, context) =>
             if (key !== null && typeof key !== "string" && typeof key !== "number")
               throw Error("treeselect: invalid active key");
             attempt({ type: "treeActive", key });
-          } else if (name === "Scroll") attempt({ type: "treeScroll", event: args[0] });
+          } else if (name === "Scroll" && c.onPopupScroll) {
+            // OptionList forwards onScroll without changing selection or search.
+            // The Tree has already moved its window. Keep that work local.
+            effects(transition(state, { type: "treeScroll", event: args[0] }, sp()));
+          }
         },
         ...(loader
           ? {

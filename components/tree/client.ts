@@ -484,7 +484,16 @@ export const mount: Mount = (root, context) =>
       style.write(presentation().prepared);
       motion.afterPaint();
     };
+    const plainRows =
+      !c.leafIconBinding &&
+      !c.customLoadingIcon &&
+      c.leafIcon !== "custom" &&
+      c.iconKind !== "custom" &&
+      c.switcherKind !== "custom" &&
+      !c.nodes.some((node) => node.customTitle || node.customIcon || node.customSwitcher);
     const owned = (node: HTMLElement, visible: boolean) => {
+      // Built-in tree labels and icons have no child controllers to transfer.
+      if (plainRows) return;
       if (visible) {
         if (ready) context.mountOwned(node);
       } else context.destroyOwned(node);
@@ -789,7 +798,7 @@ export const mount: Mount = (root, context) =>
       }
       painting = true;
       try {
-        if (parent && treeSelectParent) {
+        if (!viewportOnly && parent && treeSelectParent) {
           const frame = parentState();
           c.semantics = parentSemantics(frame);
           // Scalar presentation follows the same resolved class defaults as SSR.
@@ -820,15 +829,15 @@ export const mount: Mount = (root, context) =>
             else throw Error("tree: invalid original parent dimension");
           }
         }
-        if (c.showIconWhen) c.showIcon = context.models.condition(c.showIconWhen);
-        if (c.showLineWhen) c.showLine = context.models.condition(c.showLineWhen);
-        if (c.leafIconBinding) {
-          const kind = context.models.read(c.leafIconBinding, "string");
-          if (kind !== "line" && kind !== "file" && kind !== "custom")
-            throw Error("tree: invalid leaf icon");
-          c.leafIcon = kind;
-        }
         if (!viewportOnly) {
+          if (c.showIconWhen) c.showIcon = context.models.condition(c.showIconWhen);
+          if (c.showLineWhen) c.showLine = context.models.condition(c.showLineWhen);
+          if (c.leafIconBinding) {
+            const kind = context.models.read(c.leafIconBinding, "string");
+            if (kind !== "line" && kind !== "file" && kind !== "custom")
+              throw Error("tree: invalid leaf icon");
+            c.leafIcon = kind;
+          }
           model.disabled(off());
           model.sync();
           lastResult = model.result();
@@ -836,28 +845,36 @@ export const mount: Mount = (root, context) =>
         const result = lastResult,
           sem = c.semantics.find((s) => s.key === (off() ? "disabled" : "normal"));
         if (!sem) throw Error("tree: missing semantics");
-        root.dataset.antgoSemanticState = sem.key;
-        root.className = [
-          root.dataset.antgoTreeBaseclass ?? "",
-          c.showLineWhen && c.showLine ? `${prefix}-show-line` : "",
-          c.showIconWhen && !c.showIcon ? `${prefix}-icon-hide` : "",
-          treeSelectParent ? "" : hash,
-          treeSelectParent ? "" : (root.dataset.antgoCssVar ?? ""),
-          sem.classNames.root ?? "",
-          off() ? `${prefix}-disabled` : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
-        list.className = `${prefix}-list`;
-        if (c.focusable && !off()) list.tabIndex = c.tabIndex;
-        else list.removeAttribute("tabindex");
+        if (!viewportOnly) {
+          root.dataset.antgoSemanticState = sem.key;
+          root.className = [
+            root.dataset.antgoTreeBaseclass ?? "",
+            c.showLineWhen && c.showLine ? `${prefix}-show-line` : "",
+            c.showIconWhen && !c.showIcon ? `${prefix}-icon-hide` : "",
+            treeSelectParent ? "" : hash,
+            treeSelectParent ? "" : (root.dataset.antgoCssVar ?? ""),
+            sem.classNames.root ?? "",
+            off() ? `${prefix}-disabled` : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+          list.className = `${prefix}-list`;
+          if (c.focusable && !off()) list.tabIndex = c.tabIndex;
+          else list.removeAttribute("tabindex");
+        }
         const active = result.rows.find((row) => row.active);
         if (active) {
           const node = rows.get(active.index);
           if (node) list.setAttribute("aria-activedescendant", node.id);
         } else list.removeAttribute("aria-activedescendant");
         if (motionNode && !motionEnabled()) finishMotion();
-        if (ready && !restoring && motionEnabled() && !model.native.state.draggingNodeKey) {
+        if (
+          !viewportOnly &&
+          ready &&
+          !restoring &&
+          motionEnabled() &&
+          !model.native.state.draggingNodeKey
+        ) {
           const diff = findExpandedKeys(previousExpanded, model.native.state.expandedKeys);
           if (diff.key !== null && !motionNode) {
             const shorter = diff.add ? previousRows : result.rows,
@@ -920,9 +937,15 @@ export const mount: Mount = (root, context) =>
             }
           if (active && rows.has(active.index))
             list.setAttribute("aria-activedescendant", `${list.id}-node-${active.index}`);
-        } else if (!viewportOnly)
-          for (const row of treeSelectParent ? visible : result.all)
-            if (row.index !== -1) draw(row);
+        } else if (treeSelectParent) {
+          // Filtered rows are prepared lazily. Apply the latest selection and
+          // disabled state to a parked row only as it enters the window.
+          for (const row of visible)
+            if (row.index !== -1 && (!viewportOnly || rows.get(row.index)?.parentNode !== inner))
+              draw(row);
+        } else if (!viewportOnly) {
+          for (const row of result.all) if (row.index !== -1) draw(row);
+        }
         let order: HTMLElement[] = visible.map((view) => {
           const row = view.index === -1 ? motionNode : rows.get(view.index);
           if (!row) throw Error("tree: missing visible row");
@@ -1301,7 +1324,7 @@ export const mount: Mount = (root, context) =>
         batch = context.models.batch(),
         publication = context.events.publication(),
         focus = captureFocus(),
-        native = context.checkpointNative();
+        native = viewportOnly && plainRows ? undefined : context.checkpointNative();
       const restoreParent = parent?.checkpoint();
       busy = true;
       try {
@@ -1346,7 +1369,7 @@ export const mount: Mount = (root, context) =>
         attempt(() => context.models.refresh());
         attempt(() => publication.rollback());
         attempt(() => restoreFocus(focus));
-        attempt(native);
+        if (native) attempt(native);
         repaint = false;
         throw errors.length === 1 ? error : new AggregateError(errors, "tree: rollback failed");
       } finally {
@@ -1368,10 +1391,10 @@ export const mount: Mount = (root, context) =>
     function viewport(action: () => void) {
       const simple =
         ready &&
-        !parent &&
+        (!parent || treeSelectParent) &&
         !motionNode &&
         !restoring &&
-        !c.loadData &&
+        !loader &&
         scrollRange.useVirtual &&
         !model.native.state.draggingNodeKey;
       report(action, simple);
@@ -1657,7 +1680,9 @@ export const mount: Mount = (root, context) =>
     for (const [type, method] of [
       ["mouseover", "onNodeMouseEnter"],
       ["mouseout", "onNodeMouseLeave"],
-    ] as const)
+    ] as const) {
+      // Moving rows under a stationary pointer also fires these events.
+      if (type === "mouseover" ? !c.onMouseEnter : !c.onMouseLeave) continue;
       list.addEventListener(
         type,
         (event) =>
@@ -1679,6 +1704,7 @@ export const mount: Mount = (root, context) =>
           }),
         { signal: owner.signal },
       );
+    }
     list.addEventListener(
       "mousemove",
       () => {
@@ -1759,15 +1785,21 @@ export const mount: Mount = (root, context) =>
         // scroll event still belongs to onScroll, except during restoration.
         const restored = restoredTop;
         restoredTop = undefined;
-        if (holder.scrollTop === restored || (holder.scrollTop === top && !parent && !c.onScroll))
-          return;
-        viewport(() => {
-          top = holder.scrollTop;
-          barShow();
+        if (holder.scrollTop === restored) return;
+        if (holder.scrollTop !== top)
+          viewport(() => {
+            top = holder.scrollTop;
+            barShow();
+          });
+        // Wheel/touch already painted this offset. Its native notification
+        // still belongs to the caller, without another Tree transaction.
+        try {
           if (parent) parent.event("Scroll", [eventData(event, holder)]);
           else if (c.onScroll)
             context.events.emit(root, "tree.scroll", c.onScroll, eventData(event, holder));
-        });
+        } catch (error) {
+          context.report(error);
+        }
       },
       { passive: true, signal: owner.signal },
     );

@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { expect, type Page, recordConsoleError, test } from "../../tools/web/testing";
+import { openComponent } from "./component-interaction";
 
 type Entry = {
   path: string;
@@ -493,3 +494,121 @@ test("Virtual grouped headers retain row and column spans across downward and re
   );
   await healthy(page, run);
 });
+
+test("Virtual Table keeps each wheel frame filled without repainting retained records or headers", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 979, height: 854 });
+  const healthy = await openComponent(page, "/components/table?example=table-demo-virtual-list");
+  const table = page.locator("#table-window");
+  const viewport = table.locator("[data-antgo-table-virtual-holder]");
+  await viewport.scrollIntoViewIfNeeded();
+  const rows = viewport.locator("[data-antgo-table-row]");
+  await expect(rows.first()).toHaveAttribute("data-row-key", "0");
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") requests.push(request.url());
+  });
+  const trace = await viewport.evaluate(async (holder) => {
+    const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    const visible = () => [...holder.querySelectorAll<HTMLElement>("[data-antgo-table-row]")];
+    const header = holder.closest("#table-window")?.querySelector("thead");
+    if (!header) throw Error("missing virtual header");
+    await nextFrame();
+    await nextFrame();
+    const retained = visible()[5];
+    if (!retained) throw Error("missing overlapping row");
+    let writes = 0;
+    const observer = new MutationObserver((changes) => {
+      writes += changes.length;
+    });
+    const options = { attributes: true, childList: true, subtree: true };
+    observer.observe(header, options);
+    observer.observe(retained, options);
+    let gaps = 0,
+      reused = false,
+      maxRows = 0;
+    for (const deltaY of [170, 530, 460, 360, -510, -250, 350, 420]) {
+      holder.dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY }));
+      await nextFrame();
+      const items = visible(),
+        box = holder.getBoundingClientRect();
+      if (deltaY === 170) reused = items.includes(retained);
+      maxRows = Math.max(maxRows, items.length);
+      const first = items[0],
+        last = items.at(-1);
+      if (
+        !first ||
+        !last ||
+        first.getBoundingClientRect().top > box.top + 1 ||
+        last.getBoundingClientRect().bottom < box.bottom - 1
+      )
+        gaps++;
+    }
+    await nextFrame();
+    observer.disconnect();
+    return { writes, reused, gaps, maxRows, top: holder.scrollTop };
+  });
+  expect(trace).toMatchObject({ writes: 0, reused: true, gaps: 0, top: 1530 });
+  expect(trace.maxRows).toBeLessThanOrEqual(11);
+  await viewport.hover();
+  await page.mouse.wheel(360, 0);
+  await expect
+    .poll(() => table.locator(".ant-table-header").evaluate((node) => node.scrollLeft))
+    .toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Scroll To index 999" }).click();
+  await expect(viewport.locator('[data-row-key="999"]')).toBeVisible();
+  expect(requests).toEqual([]);
+  await healthy();
+});
+
+for (const example of ["virtual-list", "fixed-columns", "fixed-columns-header"]) {
+  test(`Table ${example} releases overlapping fixed columns on narrow containers and restores them`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 854 });
+    const healthy = await openComponent(page, `/components/table?example=table-demo-${example}`);
+    const table = page.locator(".demo-stage [data-antgo-component=table]").first();
+    const row = table.locator("[data-antgo-table-row]").first();
+    const header = table.locator("thead tr").first();
+    const first = row.locator(".ant-table-cell").first(),
+      last = row.locator(".ant-table-cell").last();
+    const lastHeader = header.locator(".ant-table-cell-fix-end").last();
+    const viewport = table
+      .locator(
+        "[data-antgo-table-virtual-holder], [data-antgo-table-content], [data-antgo-table-scroll-body]",
+      )
+      .first();
+    await viewport.scrollIntoViewIfNeeded();
+    await expect(first).toHaveCSS("position", "relative");
+    await expect(last).toHaveCSS("position", "relative");
+    await expect(lastHeader).toHaveCSS("position", "relative");
+    await expect(first).toBeInViewport();
+    const distance = async () => {
+      const edge = await viewport.evaluate((n) => n.getBoundingClientRect().left + n.clientWidth);
+      const right = await last.evaluate((n) => n.getBoundingClientRect().right);
+      const head = await lastHeader.evaluate((n) => n.getBoundingClientRect().right);
+      return Math.max(Math.abs(right - edge), Math.abs(right - head));
+    };
+    await viewport.hover();
+    await page.mouse.wheel(5000, 0);
+    await expect.poll(distance).toBeLessThanOrEqual(2);
+    await expect(first).not.toBeInViewport();
+    await page.setViewportSize({ width: 1280, height: 854 });
+    await expect(first).toHaveCSS("position", "sticky");
+    await expect(last).toHaveCSS("position", "sticky");
+    await expect(lastHeader).toHaveCSS("position", "sticky");
+    // The controls above this table wrap differently after the resize.
+    await viewport.scrollIntoViewIfNeeded();
+    await expect(first).toBeInViewport();
+    await expect
+      .poll(async () => {
+        const edge = await viewport.evaluate((n) => n.getBoundingClientRect().left);
+        return Math.abs((await first.evaluate((n) => n.getBoundingClientRect().left)) - edge);
+      })
+      .toBeLessThanOrEqual(2);
+    await page.setViewportSize({ width: 390, height: 854 });
+    await expect(first).toHaveCSS("position", "relative");
+    await healthy();
+  });
+}

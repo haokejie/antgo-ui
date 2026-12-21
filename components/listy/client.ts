@@ -114,9 +114,14 @@ export const mount: Mount = (root, context) =>
       node.append(template.content.cloneNode(true));
       return { node, source };
     }
+    // Text nodes need no component, Region or theme lifecycle. Retain the
+    // full lifecycle for markup and invisible declarations in comments.
+    const needsMount = (node: HTMLElement) =>
+      node.childElementCount > 0 ||
+      [...node.childNodes].some((child) => child.nodeType !== Node.TEXT_NODE);
     function dispose(row: Row) {
       resize.unobserve(row.node);
-      context.destroyOwned(row.node);
+      if (needsMount(row.node)) context.destroyOwned(row.node);
       row.node.remove();
     }
     function schedule() {
@@ -133,7 +138,7 @@ export const mount: Mount = (root, context) =>
     for (const row of rows.values()) resize.observe(row.node);
     function setClasses(row: Row, part: "item" | "groupHeader", fixed = false) {
       const state = semantic(c);
-      row.node.className = [
+      const next = [
         `${c.prefix}-${part === "item" ? "item" : "group-header"}`,
         state.classNames[part],
         fixed ? `${c.prefix}-group-header-fixed` : "",
@@ -143,6 +148,7 @@ export const mount: Mount = (root, context) =>
       ]
         .filter(Boolean)
         .join(" ");
+      if (row.node.className !== next) row.node.className = next;
     }
     function measure(p: Plan) {
       const changes = new Map<string, number | undefined>();
@@ -183,7 +189,7 @@ export const mount: Mount = (root, context) =>
           theme.result.effective.hashed ?? true,
           context.themes.development,
         );
-        root.className = [
+        const rootClass = [
           c.prefix,
           c.rtl ? `${c.prefix}-rtl` : "",
           c.callerClass,
@@ -196,6 +202,7 @@ export const mount: Mount = (root, context) =>
         ]
           .filter(Boolean)
           .join(" ");
+        if (root.className !== rootClass) root.className = rootClass;
         if (!theme.result.effective.zeroRuntime)
           activateStructuralStyle(
             "listy",
@@ -236,7 +243,7 @@ export const mount: Mount = (root, context) =>
             if (row.node !== before) inner.insertBefore(row.node, before);
             before = row.node.nextSibling;
             if (fresh) {
-              context.mountOwned(row.node);
+              if (needsMount(row.node)) context.mountOwned(row.node);
               resize.observe(row.node);
             }
           }
@@ -275,7 +282,7 @@ export const mount: Mount = (root, context) =>
               root.append(stickyHolder);
             }
             stickyHolder.append(sticky.node);
-            context.mountOwned(sticky.node);
+            if (needsMount(sticky.node)) context.mountOwned(sticky.node);
           }
           setClasses(sticky, "groupHeader", true);
         } else if (sticky) {
@@ -462,6 +469,7 @@ export const mount: Mount = (root, context) =>
     let barVisible = false,
       barTimer: ReturnType<typeof setTimeout> | undefined;
     function showBar() {
+      if (!barVisible) schedule();
       barVisible = true;
       if (barTimer !== undefined) clearTimeout(barTimer);
       barTimer = setTimeout(() => {
@@ -469,7 +477,6 @@ export const mount: Mount = (root, context) =>
         barVisible = false;
         schedule();
       }, 3000);
-      schedule();
     }
     function syncTop(next: number) {
       const p = current();
@@ -615,8 +622,8 @@ export const mount: Mount = (root, context) =>
           });
         }
         const result = currentBar(p);
-        bar.className = result.className;
-        thumb.className = result.thumbClassName;
+        if (bar.className !== result.className) bar.className = result.className;
+        if (thumb.className !== result.thumbClassName) thumb.className = result.thumbClassName;
         return result;
       }
       owner.cleanup(() => {
@@ -629,10 +636,11 @@ export const mount: Mount = (root, context) =>
       "scroll",
       (event) => {
         if (disposed) return;
+        const moved = top !== holder.scrollTop;
         top = holder.scrollTop;
         if (!initial.options.virtual || !c.scrollWidth) left = holder.scrollLeft;
         showBar();
-        if (initial.options.virtual) attempt(paint);
+        if (moved && initial.options.virtual) attempt(paint);
         if (c.onScroll)
           context.events.emit(root, "listy.scroll", c.onScroll, domSnapshot(holder, event));
       },
