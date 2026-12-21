@@ -441,6 +441,12 @@ func SwitchMode() templ.Component {
 			DefaultOpenKeys:  option.Some([]string{"sub1"}),
 			BindSelectedKeys: state.Bind(selected),
 			Style:            semantic.Style{"width": "256px"},
+			BuiltinPlacements: map[string]tooltip.Align{
+				"rightTop": {
+					Points:   []string{"tl", "tr"},
+					Overflow: &tooltip.Overflow{AdjustX: true, AdjustY: true, ShiftX: true},
+				},
+			},
 			Items: []menu.Item{
 				{Key: key.String("1"), Icon: content.View(icons.MailOutlined()), Label: content.Text("Navigation One")},
 				{Key: key.String("2"), Icon: content.View(icons.AppstoreOutlined()), Label: content.Text("Navigation Two")},

@@ -811,6 +811,58 @@ test("Menu disabled entries cannot activate through a dispatched Enter", async (
   await oracle.close();
 });
 
+test("Showcase Menu only shows the default popup of the visible branch", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/menu?example=menu-demo-switch-mode");
+  const demo = page.locator("#menu-demo-switch-mode"),
+    popup = page.locator("[data-antgo-menu-popup]:visible");
+  // Popup visibility is scheduled on the frame after mount.
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+  await expect(popup).toHaveCount(0);
+
+  // Keyboard changes preserve the open keys without an outside mousedown.
+  await demo.getByRole("radio", { name: "inline" }).press("ArrowRight");
+  await expect(popup).toHaveCount(1);
+  await expect(popup).toHaveClass(/ant-menu-light/);
+  await demo.getByRole("radio", { name: "light" }).press("ArrowRight");
+  await expect(popup).toHaveCount(1);
+  await expect(popup).toHaveClass(/ant-menu-dark/);
+  const trigger = demo.locator(".ant-menu-root:visible .ant-menu-submenu-title").first();
+  const bounds = await trigger.boundingBox();
+  const panel = await popup.boundingBox();
+  if (!bounds || !panel) throw Error("missing Menu popup or trigger");
+  expect(Math.abs(panel.x - bounds.x - bounds.width)).toBeLessThan(1);
+  expect(Math.abs(panel.y - bounds.y)).toBeLessThan(1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await trigger.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(popup).toBeInViewport({ ratio: 1 });
+  await demo.getByRole("radio", { name: "vertical" }).press("ArrowLeft");
+  await expect(popup).toHaveCount(0);
+  await healthy();
+});
+
+test("Menu aligns the popup before its opening animation starts", async ({ page }) => {
+  const healthy = await openComponent(page, "/components/menu?example=menu-demo-horizontal");
+  const trigger = page.locator("#menu-demo-horizontal .ant-menu-submenu-title").first();
+  const start = await trigger.evaluateHandle((title) => {
+    const offsets: number[] = [];
+    document.addEventListener("animationstart", ({ target }) => {
+      if (!(target instanceof HTMLElement) || !target.matches("[data-antgo-menu-popup]")) return;
+      const anchor = title.getBoundingClientRect();
+      const popup = target.getBoundingClientRect();
+      offsets.push(Math.abs(popup.left - anchor.left), Math.abs(popup.top - anchor.bottom));
+    });
+    return offsets;
+  });
+  await trigger.hover();
+  await expect(page.locator("[data-antgo-menu-popup]:visible")).toContainText("Option 1");
+  await expect.poll(() => start.evaluate((offsets) => offsets.length)).toBe(2);
+  expect(await start.evaluate((offsets) => Math.max(...offsets))).toBeLessThan(1);
+  await healthy();
+});
+
 test("Showcase Menu collapses in place and retains the selected item", async ({ page }) => {
   const healthy = await openComponent(page, "/components/menu?example=menu-demo-inline-collapsed");
   const menu = page.locator("#menu-collapsed-items");

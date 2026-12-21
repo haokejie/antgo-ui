@@ -10,6 +10,7 @@ import { createHeightMotion } from "../../internal/browser/shared/height-motion"
 import { linkPortal } from "../../internal/browser/shared/logical-tree";
 import { isRecord } from "../../internal/browser/shared/schema";
 import { ownMutableStyle, quote } from "../../internal/browser/shared/semantic-styles";
+import { createTargetResize } from "../../internal/browser/shared/target-resize";
 import { resolveZIndex } from "../../internal/browser/shared/z-index";
 import type { Mode } from "./logic";
 
@@ -108,10 +109,14 @@ export function createSubmenu(options: Options) {
         .join("")}}`;
     css.write(value);
   };
+  // A portal can outlive the layout box of its title (for example under ShowWhen).
+  const hasAnchor = () => title.getClientRects().length > 0;
+  const resize = createTargetResize(title, signal, () => options.commit(paint));
   const popup = createPopupMotion({
     signal,
     name: () => `${config.rootPrefix}-${lastMode === "horizontal" ? "slide-up" : "zoom-big"}`,
-    enabled: options.enabled,
+    enabled: () => options.enabled() && hasAnchor(),
+    prepare: align,
     commit: (run) =>
       options.commit(() => {
         run();
@@ -212,6 +217,7 @@ export function createSubmenu(options: Options) {
     const mode = options.mode();
     if (mode !== lastMode) placement = mode === "horizontal" ? "bottomLeft" : "rightTop";
     lastMode = mode;
+    resize.sync(mode !== "inline" && shown);
     if (mode === "inline") {
       if (frame) frame.hidden = true;
       if (!list) return;
@@ -240,7 +246,8 @@ export function createSubmenu(options: Options) {
       height.afterPaint();
       return;
     }
-    if (!shown && !frame && !config.forceSubMenuRender) return;
+    const visible = shown && hasAnchor();
+    if (!visible && !frame && !config.forceSubMenuRender) return;
     ensure();
     if (!frame) return;
     const marker = frame.querySelector<HTMLTemplateElement>(
@@ -251,7 +258,7 @@ export function createSubmenu(options: Options) {
       context.mountOwned(list);
       options.onMounted();
     }
-    popup.sync(shown);
+    popup.sync(visible);
     const item = index >= 0 ? config.items[index] : undefined,
       theme = item?.theme || config.theme;
     frame.className = [
@@ -288,7 +295,7 @@ export function createSubmenu(options: Options) {
     }
     write();
     popup.afterPaint();
-    align();
+    if (!popup.classes().length) align();
   }
   function sync(visible: boolean) {
     const mode = options.mode();
@@ -330,6 +337,7 @@ export function createSubmenu(options: Options) {
     placement,
     visibilityPending: visibilityPending ?? null,
     geometry,
+    resize: resize.snapshot(),
     popup: popup.snapshot(),
     height: height.snapshot(),
   });
@@ -380,6 +388,7 @@ export function createSubmenu(options: Options) {
         arrowY: raw.geometry.arrowY,
       };
     }
+    resize.restore(raw.resize);
     popup.restore(raw.popup);
     height.restore(raw.height);
     visibilityPending = raw.visibilityPending === null ? undefined : raw.visibilityPending;
@@ -443,6 +452,7 @@ export function createSubmenu(options: Options) {
     },
     dispose() {
       if (visibilityFrame) cancelAnimationFrame(visibilityFrame);
+      resize.dispose();
       popup.dispose();
       height.dispose();
       if (frame) {
