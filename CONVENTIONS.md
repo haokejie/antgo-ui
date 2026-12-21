@@ -46,7 +46,7 @@
 - 声明可以复用。构造时按需要复制调用方可变的 map、slice 和嵌套配置，渲染时校验参数。App 共享不可变配置，ID、模型、主题和资源由当前请求持有。
 - `Document` 使用 `Prepare` 缓冲首屏。显式子项在前，templ 插槽在后，消费后清除继承的 children。同一份内容只执行一次，收集资源时不预渲染第二遍。无效配置、重复 ID 和保留属性冲突应明确报错。
 - 用 [`option.Value`](option/) 区分省略、null 和显式零值。对 [`content.Node`](content/content.go) 分清声明存在、可渲染和条件判断。数字 `0` 可以渲染，但逻辑值为假。例如 Input 的前后缀用 `Renderable()`，不能因为值为 0 丢掉插槽。
-- 以 AntGo UI v1.0.0 为基线，不为 v0.x 单独保留过渡接口。固定上游仍支持的旧字段在一个入口明确优先级和冲突处理。使用方可观察的变化要更新对应 README 或演示。Go 用 `gofmt`，TypeScript 遵循[严格类型配置](tools/web/tsconfig.browser.json)和 [Biome](biome.json)。
+- 以 AntGo UI v1 为基线，不为 v0.x 单独保留过渡接口。固定上游仍支持的旧字段在一个入口明确优先级和冲突处理。使用方可观察的变化要更新对应 README 或演示。Go 用 `gofmt`，TypeScript 遵循[严格类型配置](tools/web/tsconfig.browser.json)和 [Biome](biome.json)。
 
 ### 首屏渲染模式
 
@@ -109,7 +109,7 @@
 - 组件描述、语义回调和算法按请求隔离。回调读取独立快照，不修改调用方或其他组件的对象。注册的 Go 能力按 App 隔离，名称带版本，语义改变时更新版本。失效的引用要报错，不能悄悄切换到另一种算法。
 - 变体复用 [variantcontext](internal/variantcontext/context.go)。通常先看组件显式值，再看 Form、组件级配置和全局 Variant。兼容旧属性或限制可用变体时，在共享解析入口处理，并覆盖不支持的继承值。
 - 预览内置主题时，优先把 `config.Props.TokenBindings` 和控件绑定到同一份标量状态。增量计算和 CSSOM 变更必须与完整主题结果一致。验证动态样式时读取生效的 CSS 规则和计算样式，`style.textContent` 只反映上一次写入的文本。
-- 主题派生只维护一份[规则源](internal/schema/theme/source/)，由[生成器](tools/web/theme.mjs)供两端使用。新增 token 时核对类型、默认值、派生规则和 CSS 变量。内部渲染用 `configuration.CurrentStyle(ctx)` 读取样式哈希、ZeroRuntime 和当前作用域的只读 Token。不能修改其中的 map，也不能把它们传给业务回调。对外提供主题时用 `config.Current(ctx)` 返回独立副本。
+- 主题派生只维护一份[规则源](internal/schema/theme/source/)，由[生成器](tools/web/theme.mjs)供两端使用。第三方颜色源码放在规则源的 `third_party/` 中，避免 Go 打包时排除 `vendor/` 下的文件。浏览器直接导入 [生成的主题模块](internal/browser/generated/theme.mjs)。资源指纹包含两端生成的主题代码，跳过仅供生成器使用的规则源。新增 token 时核对类型、默认值、派生规则和 CSS 变量。内部渲染用 `configuration.CurrentStyle(ctx)` 读取样式哈希、ZeroRuntime 和当前作用域的只读 Token。不能修改其中的 map，也不能把它们传给业务回调。对外提供主题时用 `config.Current(ctx)` 返回独立副本。
 - 语言包由[固定来源](internal/schema/locales.json)提取，缺失翻译和非法类型分别处理。
 - 只有单独使用时完全依赖 SSR 的布局才用 `scope.RequireLayout`。同一组件带事件、自动聚焦等交互时用 `scope.Require`。测试要覆盖纯布局、混合页面和动态挂载。
 - 首屏配置通过 `resultFrom` 引用同页已出现的完整主题结果。每个 Provider 保留自己的作用域、绑定和样式。Region 返回独立结果，不能依赖初始页面里的引用。
@@ -278,4 +278,4 @@ npm --prefix tools/web run perf:components
 
 1. 用 `git status -sb` 和 `git diff` 检查源码、文档、生成物及新增文件。用 `git diff --check` 核对格式。验证记录说明实际范围和缺口，日志、截图和临时报告放在仓库外。
 2. 获授权提交时复核 `git diff --cached` 和 `git diff --cached --check`。使用 Conventional Commits。不要提交凭证、缓存、私有资料和无关改动。
-3. 同步或发布前，确认目标分支、公开模块路径、导入示例、第三方许可和对应构建。确认用选定模块版本执行 `go tool antgo generate` 后，协议、manifest、JS 与 CSS 匹配。对外发布时从独立 Go 模块验证指定版本安装、SSR、资源读取和示例编译。
+3. 同步或发布前，确认目标分支、公开模块路径、导入示例、第三方许可和对应构建。确认用选定模块版本执行 `go tool antgo generate` 后，协议、manifest、JS 与 CSS 匹配。在公开工作区用 Go 打包候选提交，或下载对应的 Go 模块。将 `ANTGO_MODULE_DIR` 设为模块解压目录的绝对路径，执行 `go test -count=1 ./internal/assetbuild -run TestModuleDistribution` 核对主题源码、资源指纹和文件内容。普通 `git archive` 不执行 Go 模块的文件筛选。对外发布时从独立 Go 模块验证指定版本安装、SSR、资源读取和示例编译。

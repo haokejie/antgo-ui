@@ -3,6 +3,7 @@ import type {ThemeSpec} from './protocol';
 export type Token = Record<string, string | number | boolean>;
 export type Resolved = {effective:ThemeSpec;token:Token;components:Record<string,Token>};
 export const seed: Token;
+export function tokenWarningCatalog(): Record<string, string[]>;
 export const componentDefaults: Record<string, (token: Token) => Token>;
 export function genRadius(value:number):Token;
 export function resolveComponent(name: string, token: Token, effective: ThemeSpec): { token: Token; warnings: string[] };

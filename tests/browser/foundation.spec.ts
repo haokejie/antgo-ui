@@ -2,7 +2,7 @@ import { parsePageConfig } from "../../internal/browser/generated/protocol";
 import { expect, test } from "../../tools/web/testing";
 import { openComponent, watchControlStyles, watchDOMWrites } from "./component-interaction";
 
-const releaseVersion = "v1.0.0";
+const releaseVersion = "v1.0.1";
 const installCommand = `go get -tool github.com/haokejie/antgo-ui/cmd/antgo@${releaseVersion}`;
 
 test("docs render meaningful SSR HTML and only their required resources", {

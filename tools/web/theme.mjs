@@ -11,7 +11,7 @@ const aliases = (colorExternal) => ({
   name: "theme-sources",
   setup(api) {
     api.onResolve({ filter: /^@ant-design\/colors$/ }, () => ({
-      path: path.join(source, "vendor/colors/index.js"),
+      path: path.join(source, "third_party/colors/index.js"),
     }));
     api.onResolve({ filter: /^@ant-design\/fast-color$/ }, () =>
       colorExternal
@@ -178,7 +178,7 @@ await writeFile(
 );
 await writeFile(
   path.join(root, "internal/browser/generated/theme.d.mts"),
-  `// Generated. DO NOT EDIT.\nimport type {ThemeSpec} from './protocol';\nexport type Token = Record<string, string | number | boolean>;\nexport type Resolved = {effective:ThemeSpec;token:Token;components:Record<string,Token>};\nexport const seed: Token;\nexport const componentDefaults: Record<string, (token: Token) => Token>;\nexport function genRadius(value:number):Token;\nexport function resolveComponent(name: string, token: Token, effective: ThemeSpec): { token: Token; warnings: string[] };\nexport function generateColorPalettes(color: string): Record<number, string>;\nexport const darkPalettes: typeof generateColorPalettes;\nexport function primaryMap(colors: Record<number, string>): Token;\nexport function darkPrimaryBackground(colors: Token): Token;\nexport function primaryAliases(colors: Token): Token;\nexport function compute(override: Token, algorithms: ("default" | "dark" | "compact")[]): Token;\nexport function builtin(name:"default"|"dark"|"compact",seed:Token,previous?:Token):Token;\nexport function derive(seed:Token,override:Token,algorithms:string[],component?:string):Token;\nexport function resolve(parent:ThemeSpec|undefined,local:ThemeSpec):Resolved;\nexport function merge(parent:ThemeSpec|undefined,local:ThemeSpec):ThemeSpec;\n`,
+  `// Generated. DO NOT EDIT.\nimport type {ThemeSpec} from './protocol';\nexport type Token = Record<string, string | number | boolean>;\nexport type Resolved = {effective:ThemeSpec;token:Token;components:Record<string,Token>};\nexport const seed: Token;\nexport function tokenWarningCatalog(): Record<string, string[]>;\nexport const componentDefaults: Record<string, (token: Token) => Token>;\nexport function genRadius(value:number):Token;\nexport function resolveComponent(name: string, token: Token, effective: ThemeSpec): { token: Token; warnings: string[] };\nexport function generateColorPalettes(color: string): Record<number, string>;\nexport const darkPalettes: typeof generateColorPalettes;\nexport function primaryMap(colors: Record<number, string>): Token;\nexport function darkPrimaryBackground(colors: Token): Token;\nexport function primaryAliases(colors: Token): Token;\nexport function compute(override: Token, algorithms: ("default" | "dark" | "compact")[]): Token;\nexport function builtin(name:"default"|"dark"|"compact",seed:Token,previous?:Token):Token;\nexport function derive(seed:Token,override:Token,algorithms:string[],component?:string):Token;\nexport function resolve(parent:ThemeSpec|undefined,local:ThemeSpec):Resolved;\nexport function merge(parent:ThemeSpec|undefined,local:ThemeSpec):ThemeSpec;\n`,
 );
 const { compute, componentDefaults, builtin, seed } = await import(
   `data:text/javascript;base64,${Buffer.from(browser).toString("base64")}`
@@ -274,7 +274,7 @@ await writeFile(
   `// Generated. DO NOT EDIT.\nexport type CSSVariable = {name:string;css:string;unitless:boolean};\nexport const cssMetadata: {global:CSSVariable[];components:Record<string,{selectors:string[];resource:string;variables:CSSVariable[]}>} = ${JSON.stringify(cssMetadata)};\n`,
 );
 // Named colors are primitive parsing data, shared with the Go FastColor adapter.
-const colorSource = await readFile(path.join(source, "vendor/color/presetColors.js"), "utf8");
+const colorSource = await readFile(path.join(source, "third_party/color/presetColors.js"), "utf8");
 const colorTree = ts.createSourceFile(
   "colors.js",
   colorSource,

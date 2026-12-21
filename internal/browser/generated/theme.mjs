@@ -1,5 +1,5 @@
 // Generated from internal/schema/theme/source. DO NOT EDIT.
-// internal/schema/theme/source/vendor/color/presetColors.js
+// internal/schema/theme/source/third_party/color/presetColors.js
 var presetColors_default = {
   aliceblue: "9ehhb",
   antiquewhite: "9sgk7",
@@ -151,7 +151,7 @@ var presetColors_default = {
   yellowgreen: "61fzm"
 };
 
-// internal/schema/theme/source/vendor/color/FastColor.js
+// internal/schema/theme/source/third_party/color/FastColor.js
 var round = Math.round;
 function splitColorStr(str, parseNum) {
   const match = str.replace(/^[^(]*\((.*)/, "$1").replace(/\).*/, "").match(/\d*\.?\d+%?/g) || [];
@@ -694,7 +694,7 @@ var FastColor2 = class extends FastColor {
   }
 };
 
-// internal/schema/theme/source/vendor/colors/generate.js
+// internal/schema/theme/source/third_party/colors/generate.js
 var hueStep = 2;
 var saturationStep = 0.16;
 var saturationStep2 = 0.05;
@@ -810,7 +810,7 @@ function generate(color, opts = {}) {
   return patterns.map((c) => c.toHexString());
 }
 
-// internal/schema/theme/source/vendor/colors/presets.js
+// internal/schema/theme/source/third_party/colors/presets.js
 var presetPrimaryColors = {
   "red": "#F5222D",
   "volcano": "#FA541C",

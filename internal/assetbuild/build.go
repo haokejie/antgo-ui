@@ -16,7 +16,10 @@ import (
 	"github.com/evanw/esbuild/pkg/api"
 )
 
-const sourceDir = "internal/assetbuild/sources"
+const (
+	sourceDir      = "internal/assetbuild/sources"
+	themeSourceDir = "internal/schema/theme/source"
+)
 
 type component struct {
 	id, client, style string
@@ -88,6 +91,9 @@ func (b *builder) fingerprint() (string, error) {
 		}
 		if d.IsDir() {
 			switch name {
+			case themeSourceDir:
+				// tools/web/theme.mjs emits both runtime implementations, which are hashed below.
+				return fs.SkipDir
 			case "tests", "examples", "cmd", "internal/docsite", "internal/assets/antgo_assets", "tools/web/node_modules", "tools/web/test-results", "tools/web/playwright-report":
 				return fs.SkipDir
 			}
@@ -217,6 +223,9 @@ func (b *builder) bundle(deps string) (metadata, error) {
 		return meta, err
 	}
 	for n := range meta.Inputs {
+		if strings.HasPrefix(n, themeSourceDir+"/") {
+			return meta, fmt.Errorf("browser import %s must use the generated theme module", n)
+		}
 		if n == "antgo-runtime.ts" || strings.HasPrefix(n, "components/") || strings.HasPrefix(n, "internal/") || strings.HasPrefix(n, deps+"/") {
 			continue
 		}

@@ -2,6 +2,9 @@ module github.com/haokejie/antgo-ui
 
 go 1.26.0
 
+// Git checkouts and module downloads produce different asset build IDs. Use v1.0.1 or later.
+retract v1.0.0
+
 require (
 	github.com/a-h/templ v0.3.1070
 	github.com/dop251/goja v0.0.0-20261028213108-85be1416108e

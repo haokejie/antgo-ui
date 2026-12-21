@@ -1,5 +1,4 @@
 import componentMetadata from "../../schema/theme/components.json";
-import { tokenWarningCatalog } from "../../schema/theme/source/deprecated-tokens";
 import publicTokenTypes from "../../schema/theme/token-types.json";
 import {
   type ComponentAlgorithm,
@@ -15,6 +14,7 @@ import {
   resolve as resolveRules,
   seed,
   type Token,
+  tokenWarningCatalog,
 } from "../generated/theme.mjs";
 import { componentKinds, componentOptionalDefaults, tokenKinds } from "../generated/theme-kinds";
 import { isRecord } from "../shared/schema";

@@ -6,10 +6,10 @@ Go + templ 组件库，支持服务端与浏览器协作渲染，以 Ant Design 
 
 ## 安装
 
-首次安装和直接升级到 **AntGo UI v1.0.0** 使用同一组命令。需要 Go 1.26.0 或更高版本，无需 Node 或 npm。在调用 `antgo.New` 的 Go 包目录执行以下命令。
+首次安装和直接升级到 **AntGo UI v1.0.1** 使用同一组命令。需要 Go 1.26.0 或更高版本，无需 Node 或 npm。在调用 `antgo.New` 的 Go 包目录执行以下命令。
 
 ```sh
-go get -tool github.com/haokejie/antgo-ui/cmd/antgo@v1.0.0
+go get -tool github.com/haokejie/antgo-ui/cmd/antgo@v1.0.1
 go tool antgo generate
 go build .
 ```
