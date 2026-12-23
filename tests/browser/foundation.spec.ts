@@ -626,6 +626,10 @@ test("all baseline exports are visible and responsive docs do not overflow", {
   );
   await page.getByRole("link", { name: "开发文档", exact: true }).click();
   await expect(page).toHaveURL(/\/getting-started$/);
+  await expect(page.getByRole("heading", { name: "从旧版迁移" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
 });
 
 test("documentation renders a live first example and copies its Go source", async ({ page }) => {
@@ -634,7 +638,12 @@ test("documentation renders a live first example and copies its Go source", asyn
   await page.addInitScript(captureClipboard);
   await page.goto("/getting-started?csp=strict");
   await expect(page.getByRole("heading", { name: "安装与升级" })).toBeVisible();
-  await expect(page.getByText(installCommand, { exact: true })).toBeVisible();
+  const setup = page.locator(".docs-shell").filter({ hasText: installCommand });
+  const commands = `${installCommand}\ngo tool antgo generate`;
+  await expect(setup.locator("code")).toBeVisible();
+  await expect(setup.locator("code")).toHaveText(commands);
+  await setup.getByRole("button", { name: "复制代码" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-copied", commands);
   await expect(page.locator("html")).toHaveAttribute("data-antgo-ready", "true");
   await page.getByRole("button", { name: "点击体验" }).click();
   await expect(page.getByText("你好，AntGo UI！", { exact: true })).toBeVisible();
@@ -645,6 +654,9 @@ test("documentation renders a live first example and copies its Go source", asyn
   expect(source).toContain("func main()");
   expect(source).toContain("example.com/shop/internal/antgo/components/button");
   await expect(page.locator("html")).toHaveAttribute("data-copied", source);
+  await page.getByRole("link", { name: "迁移到最新正式版" }).click();
+  await expect(page).toHaveURL(/#migration$/);
+  await expect(page.getByRole("heading", { name: "从旧版迁移" })).toBeInViewport();
   await page.locator("#docs-outline").getByRole("link", { name: "运行页面" }).click();
   await expect(page).toHaveURL(/#run$/);
   await page.keyboard.press("Control+k");

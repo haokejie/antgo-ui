@@ -146,11 +146,11 @@
 .docs-content > h2, .docs-catalog-group h2 { font-size: 24px; margin: 42px 0 18px; line-height: 1.5; letter-spacing: -.35px; }
 .docs-content > h3 { font-size: 18px; margin: 26px 0 12px; }
 .docs-content :is(h2,h3,.demo-card,.docs-coverage-heading,tr[id]):where(:not(.demo-stage *)) { scroll-margin-top: calc(var(--docs-header) + 24px); }
-.docs-content > p, .docs-content > ul { font-size: 15px; color: var(--docs-content-ink); margin: 0 0 16px; line-height: 1.9; overflow-wrap: anywhere; }
+.docs-content > :is(p,ul,ol) { font-size: 15px; color: var(--docs-content-ink); margin: 0 0 16px; line-height: 1.9; overflow-wrap: anywhere; }
 .docs-content > .docs-lead { font-size: 16px; margin-bottom: 23px; line-height: 1.8; color: var(--docs-muted); }
-.docs-content > p a, .docs-content > ul a, .docs-table-scroll a, .docs-notice a { color: var(--docs-accent); text-decoration: none; }
+.docs-content > :is(p,ul,ol) a, .docs-table-scroll a, .docs-notice a { color: var(--docs-accent); text-decoration: none; }
 .docs-content > p a:hover, .docs-table-scroll a:hover { text-decoration: underline; }
-.docs-content > p code, .docs-table-scroll td code, .docs-notice code {
+.docs-content > :is(p,ol) code, .docs-table-scroll td code, .docs-notice code {
   background: var(--docs-code);
   border: 1px solid var(--docs-border);
   border-radius: 5px;

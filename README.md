@@ -1,37 +1,81 @@
 # AntGo UI
 
-Go + templ 组件库，支持服务端与浏览器协作渲染，以 Ant Design **6.7.4**（`f7d669e065e0d1a4cc0f36c9afbb37a98a699812`）为固定实现基准。项目代码采用 [MIT 许可](LICENSE)。第三方代码、样式和资源沿用各自的许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+用 Go 和 templ 构建 Ant Design 风格的交互页面。需要 Go 1.26.0 或更高版本，无需安装 Node.js 或 npm。
 
-兼容范围以 Ant Design React 6.7.4 为基准，涵盖 75 项公开组件及基础能力。查看[兼容性清单](tests/conformance/coverage.json)中的 API 对照、验证依据和 Go 使用边界。文档站的 `/conformance` 根据这份清单统计进度，快速检查与完整验证分别计数。
+## 使用方式
 
-## 安装
+> **旧版项目请尽快[迁移到最新正式版](#从旧版迁移)。** 从 v1.1.0 起，组件和资源统一生成到业务模块的 `internal/antgo/`，旧项目需要更新导入路径。
 
-需要 Go 1.26.0 或更高版本，无需 Node 或 npm。首次安装或升级到最新正式版时，在已有 Go 模块中运行以下命令。
+### 安装
+
+在业务模块根目录执行以下两条命令。新建项目时，先在空目录运行 `go mod init example.com/shop`。已有 `go.mod` 的项目跳过初始化。
 
 ```sh
 go get -tool github.com/haokejie/antgo-ui/cmd/antgo@latest
 go tool antgo generate
-go build .
 ```
 
-`go get -tool` 把生成器及其版本写入 `go.mod`。`go tool antgo generate` 在当前模块根目录生成 `internal/antgo/`，其中包含组件、主题、图标、语言包、服务端渲染代码和浏览器资源。生成和运行均无需 Node、npm、React 或 TypeScript 编译器。`go build` 将资源嵌入可执行文件。
+### 运行第一个页面
 
-首次生成会从 npm Registry 下载[四个锁定的前端依赖](internal/webdeps/README.md)，校验 SHA-512 后写入用户缓存。后续生成复用缓存，升级时只下载缺失或校验不通过的包。可用 `ANTGO_CACHE_DIR` 指定 CI 缓存目录，用 `ANTGO_NPM_REGISTRY` 指定 HTTPS 镜像。Go 模块和前端缓存准备好后，运行 `GOPROXY=off ANTGO_OFFLINE=1 go tool antgo generate` 可离线生成。
-
-- 将 `/internal/antgo/` 加入 `.gitignore`，提交 `go.mod`、`go.sum` 和业务源码。新工作区和 CI 在测试或编译前运行 `go tool antgo generate`。只改业务代码时直接编译。
-- 同一模块的多个入口共用这份组件库。例如入口位于 `cmd/server` 时，运行 `go build ./cmd/server`。自行托管资源时，一起部署同一次生成的 manifest、JS 和 CSS。
-- 升级时重新执行安装和生成命令。生成器会检查目录内的文件并拒绝覆盖手动修改。请把自定义代码放在生成目录外。
-
-下文假定业务模块的 `module` 是 `example.com/shop`。请把示例中的 `example.com/shop` 换成自己 `go.mod` 中的模块路径。以 Button 为例，导入以下两个包。
+将下面的代码保存为 `main.go`。如果你的模块名不是 `example.com/shop`，请将导入路径中的 `example.com/shop` 换成 `go.mod` 中的模块名。
 
 ```go
+package main
+
 import (
+    "log"
+    "net/http"
+
+    "github.com/a-h/templ"
     antgo "example.com/shop/internal/antgo"
     "example.com/shop/internal/antgo/components/button"
+    "example.com/shop/internal/antgo/components/message"
+    "example.com/shop/internal/antgo/event"
 )
+
+func main() {
+    app, err := antgo.New(antgo.Options{})
+    if err != nil {
+        log.Fatal(err)
+    }
+    hello := button.New(button.Props{
+        Type: button.Primary,
+        OnClick: event.Do[button.Click](message.Success("你好，AntGo UI！")),
+    }, antgo.Text("点击体验"))
+
+    mux := http.NewServeMux()
+    mux.Handle(app.AssetPrefix(), app.Assets())
+    mux.Handle("/", templ.Handler(app.Document(
+        antgo.PageProps{Title: "AntGo UI"}, hello,
+    )))
+    log.Fatal(http.ListenAndServe("127.0.0.1:8083", mux))
+}
 ```
 
-仓库内的示例使用组件库自身的模块路径，复制到业务项目时按上面的方式修改导入。完整的资源挂载和页面渲染代码见 [net/http 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/nethttp/main.go)和 [templ 示例](https://github.com/haokejie/antgo-ui/blob/main/examples/templ/page.templ)。
+运行 `go run .`，打开 <http://127.0.0.1:8083/>。按下“点击体验”按钮，页面会显示“你好，AntGo UI！”。
+
+## 从旧版迁移
+
+仍在使用 v1.0.x 或更早版本的项目，请尽快升级到[最新正式版](https://github.com/haokejie/antgo-ui/releases/latest)。新版用纯 Go 生成组件和资源，减少了 DatePicker 等组件在服务端的重复计算。
+
+1. 在业务模块根目录执行[安装](#安装)中的两条命令。生成器的安装路径仍为 `github.com/haokejie/antgo-ui/cmd/antgo`。
+2. 修改业务 Go 代码和 `.templ` 模板的导入路径。以模块 `example.com/shop` 为例，根包从 `github.com/haokejie/antgo-ui` 改为 `example.com/shop/internal/antgo`，按钮包从 `github.com/haokejie/antgo-ui/components/button` 改为 `example.com/shop/internal/antgo/components/button`。
+3. 移除旧版工具在应用入口包中生成的 `antgo_assets_gen.go` 和 `antgo_assets/`。如果修改了业务模板，运行 `templ generate`。
+4. 运行 `go build ./...` 和项目测试。自行托管资源时，一起部署同一次生成的 manifest、JS 和 CSS。
+
+已经使用 `internal/antgo` 的项目升级时，重新执行[安装](#安装)中的两条命令，再构建应用即可。
+
+## 日常构建与 CI
+
+- `go get -tool` 将生成器和版本写入 `go.mod`。提交 `go.mod`、`go.sum` 和业务源码，将 `/internal/antgo/` 加入 `.gitignore`。生成器会拒绝覆盖手动修改的文件，请将自定义代码放在生成目录外。
+- 新工作区和 CI 在测试或编译前运行 `go tool antgo generate`，沿用 `go.mod` 中的版本。只改业务 Go 代码时直接编译。多个入口共用同一份生成结果，例如 `go build ./cmd/server` 会将资源嵌入可执行文件。
+- 首次生成会从 npm Registry 下载[四个锁定的前端依赖](internal/webdeps/README.md)，校验 SHA-512 后写入用户缓存。后续生成复用缓存，升级时只下载缺失或校验不通过的包。可用 `ANTGO_CACHE_DIR` 指定 CI 缓存目录，用 `ANTGO_NPM_REGISTRY` 指定 HTTPS 镜像。Go 模块和前端缓存准备好后，运行 `GOPROXY=off ANTGO_OFFLINE=1 go tool antgo generate` 可离线生成。
+
+## 兼容范围与示例
+
+AntGo UI 以 Ant Design React **6.7.4**（`f7d669e065e0d1a4cc0f36c9afbb37a98a699812`）为基准，涵盖 75 项公开组件及基础能力。[兼容性清单](tests/conformance/coverage.json)列出 API 对照、验证依据和 Go 使用边界。文档站的 `/conformance` 分别统计快速检查与完整验证。项目代码采用 [MIT 许可](LICENSE)。第三方代码、样式和资源沿用各自的许可，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+仓库中的 [net/http 示例](examples/nethttp/main.go)和 [templ 示例](examples/templ/page.templ)使用组件库自身的模块路径。复制到业务项目时，请改用当前模块下的 `internal/antgo`。
 
 [运行示例](#本地运行) · [渲染模式](#渲染模式) · [接入严格 CSP](#接入严格-csp) · [状态与事件](#声明式状态与事件) · [表单](#类型化表单) · [开发组件](CONVENTIONS.md)
 

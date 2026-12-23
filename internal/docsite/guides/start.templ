@@ -9,14 +9,14 @@ import "github.com/haokejie/antgo-ui/event"
 
 templ GettingStarted() {
 	<h1>快速开始</h1>
-	<p class="docs-lead">用 Go 和 templ 创建第一个交互页面。示例使用标准库 net/http，无需安装 Node.js。</p>
-	<div class="docs-notice">准备好 Go 1.26.0 或更高版本，在一个已初始化的 Go 模块中运行以下示例。</div>
+	<p class="docs-lead">用 Go 和 net/http 创建一个可点击的按钮。需要 Go 1.26.0 或更高版本，无需安装 Node.js 或 npm。</p>
+	<div class="docs-notice">旧版项目请尽快<a href="#migration">迁移到最新正式版</a>。从 v1.1.0 起，业务代码从当前模块的 <code>internal/antgo</code> 导入组件。</div>
 	<h2 id="install">安装与升级</h2>
-	<p>首次安装或升级到最新正式版时，运行以下命令。Go 会将生成工具和选定的版本写入 <code>go.mod</code>。</p>
-	<pre><code>{ shared.InstallCommand }</code></pre>
-	<p>示例假定模块名为 <code>example.com/shop</code>。复制代码后，将导入路径中的 <code>example.com/shop</code> 替换为自己 <code>go.mod</code> 中的模块名。</p>
+	<p>在业务模块根目录执行以下两条命令。新建项目时，先在空目录运行 <code>go mod init example.com/shop</code>。已有 <code>go.mod</code> 的项目跳过初始化。</p>
+	<pre><code>{ shared.InstallCommand + "\ngo tool antgo generate" }</code></pre>
+	<p>第一条命令将最新版生成器写入 <code>go.mod</code>，第二条命令在 <code>internal/antgo/</code> 下生成组件代码和浏览器资源。</p>
 	<h2 id="first-button">第一个按钮</h2>
-	<p>点击下面的按钮试试。Button 通过本地事件显示 Message 提示，无需额外请求。</p>
+	<p>把下面的代码保存为 <code>main.go</code>。将导入路径里的 <code>example.com/shop</code> 换成你在 <code>go.mod</code> 中声明的模块名。</p>
 	<section class="demo-card docs-first-button">
 		<div class="demo-stage">
 			@button.New(button.Props{ID: "quick-hello", Type: button.Primary, OnClick: event.Do[button.Click](message.Success("你好，AntGo UI！"))}, antgo.Text("点击体验"))
@@ -24,15 +24,24 @@ templ GettingStarted() {
 		<pre><code>{ goExample }</code></pre>
 	</section>
 	<h2 id="run">运行页面</h2>
-	<p>将上面的代码保存为 <code>main.go</code>，在同一目录运行以下命令，浏览器打开 <a href="http://127.0.0.1:8080/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8080/</a>。如果本地文档站占用了 8080 端口，请修改示例中的监听地址。</p>
-	<pre><code>{ "go tool antgo generate\ngo run ." }</code></pre>
-	<p>升级组件库后，或在新工作区和 CI 中构建时，先运行 <code>go tool antgo generate</code>，再执行 <code>go build .</code>。日常构建沿用 <code>go.mod</code> 中的版本。只改业务代码时可直接编译。</p>
-	<p>首次生成时，Go 会从 npm Registry 下载四个锁定版本的前端依赖，校验后缓存。可用 <code>ANTGO_CACHE_DIR</code> 指定缓存目录，或用 <code>ANTGO_NPM_REGISTRY</code> 指定 HTTPS 镜像。准备好 Go 模块和前端缓存后，设置 <code>GOPROXY=off</code> 和 <code>ANTGO_OFFLINE=1</code> 即可离线生成。</p>
-	<p>提交 <code>go.mod</code> 和 <code>go.sum</code>，将生成目录 <code>/internal/antgo/</code> 加入 <code>.gitignore</code>。</p>
-	<p>准备展示大量数据时，参阅<a href="/rendering">渲染模式</a>，选择由 Go 或浏览器生成表格首屏。</p>
+	<pre><code>go run .</code></pre>
+	<p>打开 <a href="http://127.0.0.1:8083/" target="_blank" rel="noopener noreferrer">http://127.0.0.1:8083/</a>，按下“点击体验”按钮。浏览器会直接显示“你好，AntGo UI！”，无需额外请求。</p>
+	<h2 id="migration">从旧版迁移</h2>
+	<p>仍在使用 v1.0.x 或更早版本的项目，请尽快升级。新版本统一生成 Go 代码和资源，减少了 DatePicker 等组件在服务端的重复计算。</p>
+	<ol>
+		<li>在业务模块根目录执行<a href="#install">安装与升级</a>中的两条命令。生成器的安装路径仍为 <code>github.com/haokejie/antgo-ui/cmd/antgo</code>。</li>
+		<li>将业务代码和 <code>.templ</code> 模板里的导入前缀 <code>github.com/haokejie/antgo-ui</code> 替换为自己的模块名加 <code>/internal/antgo</code>。例如，按钮包改为 <code>example.com/shop/internal/antgo/components/button</code>。</li>
+		<li>移除旧版工具在应用入口包中生成的 <code>antgo_assets_gen.go</code> 和 <code>antgo_assets/</code>。如果修改了业务模板，运行 <code>templ generate</code>。</li>
+		<li>执行 <code>go build ./...</code>，再运行项目测试。自行托管资源时，一起部署同一次生成的 manifest、JS 和 CSS。</li>
+	</ol>
+	<p>已使用 <code>internal/antgo</code> 的项目升级时，只需重新安装生成器、生成代码并构建应用。</p>
 	<h2 id="templates">使用 templ</h2>
-	<p>已有 templ 项目可以直接组合相同的组件。<code>go tool antgo generate</code> 会在模块根目录下生成组件库、服务端渲染代码和浏览器资源。同一模块的多个入口共用这份代码。业务项目自己的 <code>.templ</code> 文件仍需运行 <code>templ generate</code>。</p>
+	<p>在业务模板中也可以直接导入生成的组件。保存或修改自己的 <code>.templ</code> 文件后，运行 <code>templ generate</code>。</p>
 	<pre><code>{ firstTemplate }</code></pre>
+	<h2 id="build">日常构建与 CI</h2>
+	<p>提交 <code>go.mod</code>、<code>go.sum</code> 和业务源码，将 <code>/internal/antgo/</code> 加入 <code>.gitignore</code>。同一模块的多个入口共用这份生成结果。</p>
+	<p>新工作区和 CI 先运行 <code>go tool antgo generate</code>，再执行 <code>go build ./...</code>。日常构建沿用 <code>go.mod</code> 锁定的版本，只改业务 Go 代码时可直接编译。</p>
+	<p>首次生成会从 npm Registry 下载四个锁定版本的前端依赖，校验后缓存。可用 <code>ANTGO_CACHE_DIR</code> 指定缓存目录，或用 <code>ANTGO_NPM_REGISTRY</code> 指定 HTTPS 镜像。准备好 Go 模块和前端缓存后，运行 <code>GOPROXY=off ANTGO_OFFLINE=1 go tool antgo generate</code> 可离线生成。</p>
 	<h2 id="examples-in-repo">运行仓库示例</h2>
 	<p>在 AntGo UI 仓库根目录执行 <code>go tool antgo generate</code> 后，选择一种接入方式运行。</p>
 	<pre><code>{ "go run ./examples/nethttp\ngo run ./examples/templ" }</code></pre>
@@ -41,6 +50,10 @@ templ GettingStarted() {
 		<a href={ shared.OverviewRoute }>
 			@shared.Glyph("grid")
 			组件总览
+		</a>
+		<a href="/rendering">
+			@shared.Glyph("read")
+			渲染模式
 		</a>
 		<a href="/runtime">
 			@shared.Glyph("code")
@@ -81,7 +94,7 @@ func main() {
     mux.Handle("/", templ.Handler(app.Document(
         antgo.PageProps{Title: "AntGo UI"}, hello,
     )))
-    log.Fatal(http.ListenAndServe("127.0.0.1:8080", mux))
+    log.Fatal(http.ListenAndServe("127.0.0.1:8083", mux))
 }`
 
 const firstTemplate = `package main
